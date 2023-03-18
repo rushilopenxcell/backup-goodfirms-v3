@@ -1,0 +1,264 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Blog;
+use App\Models\BlogType;
+use App\Models\Category;
+use App\Support\Mailgun;
+use Illuminate\Http\Request;
+use App\Models\SoftwareCategory;
+use App\Models\ResourceDownload;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Redirector;
+use Illuminate\Contracts\View\View;
+use App\Models\ResearchSubscription;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Contracts\Foundation\Application;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Http\Requests\ResearchSubscription as ResearchSubscriptionRequest;
+
+class ResearchesController extends Controller
+{
+    public function index(Request $request): View|Factory|RedirectResponse|Application
+    {
+        $type = $request->input('type');
+        $type = isset($type) ? $type : null;
+
+        if (isset($type) && !empty($type)) {
+
+            $types = BlogType::where(['slug' => $type])->firstOrFail();
+            $conditions = ['is_active' => 1, 'is_research' => 1, 'blog_type_id' => $types->id];
+            $this->set('type', $types);
+        } else
+            $conditions = ['is_active' => 1, 'is_research' => 1];
+
+        $featuredResearches = Blog::popularBlogs(true);
+        $featuredResearchesIds = $featuredResearches->pluck('id')->toArray();
+        $researches = Blog::listing($conditions, $featuredResearchesIds);
+
+        if ($researches->currentPage() == 1)
+            $this->set('featuredResearches', $featuredResearches);
+
+        if ($researches->currentPage() > $researches->lastPage())
+            return redirect()->route('research');
+
+        return view('researches.index', compact('researches'));
+    }
+
+    public function resourceByCategory($categorySlug): View|Factory|RedirectResponse|Application
+    {
+        if (empty($categorySlug))
+            return redirect()->route('research');
+
+        $category = Category::where(['is_active' => 1, 'slug4' => $categorySlug])->firstOrFail();
+
+        $researches = Blog::where([
+                'is_active' => 1,
+                'is_research' => 1,
+                'category_id' => $category->id
+            ])
+            ->with([
+                'type' => function ($query) {
+                    $query->select(['id', 'name', 'slug'])
+                        ->where('is_active', 1);
+                },
+                'category' => function ($query) {
+                    $query->select(['id', 'name', 'slug4'])
+                        ->where([
+                            'is_active' => 1
+                        ]);
+                }
+            ])
+            ->orderBy('id', 'desc')
+            ->paginate(12);
+
+        if ($researches->currentPage() > $researches->lastPage())
+            return redirect()->route('research.service.category', ['categorySlug' => $categorySlug]);
+
+        $metaTitleReplacer = ['category_name' => $category->name];
+        $metaDescriptionReplacer = ['category_name' => strtolower($category->name)];
+
+        return view('researches.index', compact('researches', 'category', 'metaTitleReplacer', 'metaDescriptionReplacer'));
+    }
+
+    public function resourceBySoftwareCategory($categorySlug): View|Factory|RedirectResponse|Application
+    {
+        if (empty($categorySlug))
+            return redirect()->route('research');
+
+        $category = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
+
+        $researches = Blog::where([
+                'is_active' => 1,
+                'is_research' => 1,
+                'software_category_id' => $category->id
+            ])
+            ->with([
+                'type' => function ($query) {
+                    $query->select(['id', 'name', 'slug'])
+                        ->where('is_active', 1);
+                },
+                'softwareCategory' => function ($query) {
+                    $query->select(['name', 'slug']);
+                }
+            ])
+            ->orderBy('id', 'desc')
+            ->paginate(12);
+
+        $metaTitleReplacer = ['category_name' => $category->name];
+        $metaDescriptionReplacer = ['category_name' => strtolower($category->name)];
+
+        return view('researches.index', compact('researches', 'category', 'metaTitleReplacer', 'metaDescriptionReplacer'));
+    }
+
+    public function view($slug): Factory|View|RedirectResponse|Application
+    {
+        if (empty($slug))
+            abort(404);
+
+        $research = Blog::where(['slug' => $slug, 'is_research' => 1])->first();
+
+        if (empty($research))
+            abort(404);
+
+        /* Read more recent research */
+        $recentResearches = Blog::where([
+                'is_active' => 1,
+                'is_research' => 1
+            ])
+            ->where('slug', '!=', $slug)
+            ->with([
+                'type' => function ($query) {
+                    $query->select(['id', 'name', 'slug'])
+                        ->where('is_active', 1);
+                },
+                'category' => function ($query) {
+                    $query->select(['id', 'name', 'slug4'])
+                        ->where([
+                            'is_active' => 1
+                        ]);
+                },
+                'softwareCategory' => function ($query) {
+                    $query->select(['name', 'slug']);
+                }
+            ])
+            ->orderBy('id', 'desc')
+            ->take(3)
+            ->get();
+
+        if (in_array($slug, config('global.static_researches', [])))
+            $view = 'researches.partials.static.' . $slug;
+        else {
+
+            if ($slug == 'mobile-app-development-cost')
+                return redirect()->route('research.view', ['slug' => 'how-to-build-app-like-whatsapp-instagram-uber-guidelines'])->setStatusCode(301);
+            else
+                $view = 'researches.view';
+        }
+
+        $metaTitle = $research->meta_title;
+        $metaDescription = $research->meta_description;
+
+        return view($view, compact('research', 'recentResearches', 'metaTitle', 'metaDescription'));
+    }
+
+    public function subscribe(ResearchSubscriptionRequest $request): JsonResponse|Redirector|RedirectResponse|Application
+    {
+        if (Mailgun::validate($request->input('email', ''))) {
+
+            $request->request->add(['ip_address' => $request->ip()]);
+            $subscriptionRequest = $request->only(['email', 'ip_address']);
+
+            if (ResearchSubscription::create($subscriptionRequest)) {
+
+                if ($request->ajax())
+                    return Response()->json([
+                        'success' => true,
+                        'message' => 'You have subscribed successfully!!'
+                    ]);
+                else
+                    return redirect(route('research'))->with(['success' => 'You have subscribed successfully!!']);
+            } else {
+
+                if ($request->ajax())
+                    return response()->json([
+                        'success' => false,
+                        'error' => 'Something went wrong! Please try again later'
+                    ], 500);
+                else
+                    return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later']);
+            }
+        } else {
+
+            if ($request->ajax())
+                return response()->json([
+                    'success' => false,
+                    'error' => trans('validation.mailgun_email')
+                ], 422);
+            else
+                return redirect(route('research'))->with(['error' => trans('validation.mailgun_email')]);
+        }
+    }
+
+    public function unsubscribe(Request $request): View|Factory|Application|RedirectResponse
+    {
+        if (!empty($request->get('email', ''))) {
+
+            $validator = Validator::make(
+                $request->all(),
+                ['email' => 'required|email']
+            );
+
+            if ($validator->fails())
+                return redirect()->back()->withErrors($validator)->withInput($request->input());
+
+            if (ResearchSubscription::where('email', $request->get('email'))->delete())
+                return redirect()->route('home')->with('success', 'You have been successfully unsubscribed from email communications.');
+            else
+                return redirect()->route('blog.unsubscribe')->with('error', 'Error while unsubscribe user. Please try again');
+        }
+
+        return view('researches.unsubscribe');
+    }
+
+    public function download(Request $request): StreamedResponse|JsonResponse|RedirectResponse
+    {
+        if (Mailgun::validate($request->input('email', ''))) {
+
+            $downloadRequest = $request->only(['resource_id', 'file', 'email']);
+
+            if (ResourceDownload::create($downloadRequest)) {
+                if ($request->ajax())
+                    return Response()->json([
+                        'success' => true,
+                        'file' => asset_url('blog/' . $downloadRequest['file'], true),
+                        'fileName' => $downloadRequest['file']
+                    ]);
+                else
+                    return Storage::download('blog/' . $downloadRequest['file'], $downloadRequest['file']);
+            } else {
+
+                if ($request->ajax())
+                    return response()->json([
+                        'success' => false,
+                        'error' => 'Something went wrong! Please try again later'
+                    ], 500);
+                else
+                    return redirect()->back()->with(['error' => 'Something went wrong! Please try again later']);
+            }
+        } else {
+
+            if ($request->ajax())
+                return response()->json([
+                    'success' => false,
+                    'error' => trans('validation.mailgun_email')
+                ], 422);
+            else
+                return redirect()->back()->with(['error' => trans('validation.mailgun_email')]);
+        }
+    }
+}

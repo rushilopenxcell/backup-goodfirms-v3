@@ -1,0 +1,63 @@
+@extends('layouts.default')
+
+@include('blogs.partials.detail.header')
+@include('blogs.partials.detail.author')
+@include('blogs.partials.detail.similar-blog')
+
+@section('content')
+    @yield('detailHeader')
+    <main class="blog-content-wrapper" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="container">
+            <div class="schema-meta">
+                <link itemprop="mainEntityOfPage" href="/blog/{{ $blog->slug }}"/>
+                <meta itemprop="headline" content="{{ $blog->title }}"/>
+                <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
+                    <meta itemprop="url" content="{{ asset_url('blog/'. $blog->image, true) }}">
+                    <meta itemprop="width" content="700">
+                    <meta itemprop="height" content="390">
+                </div>
+                <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+                    <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+                        <meta itemprop="url" content="https://www.goodfirms.co/img/goodfirm-n-logo.png">
+                        <meta itemprop="width" content="30">
+                        <meta itemprop="height" content="150">
+                    </div>
+                    <meta itemprop="name" content="GoodFirms">
+                </div>
+                <meta itemprop="datePublished" content="{{ date('Y-m-d', strtotime($blog->created))  }}"/>
+                <meta itemprop="dateModified" content="{{ date('Y-m-d', strtotime($blog->updated))  }}"/>
+                <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+                    <meta itemprop="name" content="GoodFirms">
+                </div>
+            </div>
+            <div class="blog-content nofollow" itemprop="description">
+                {!! $blog->detail_description !!}
+            </div>
+        </div>
+    </main>
+    @yield('author')
+    @yield('similarBlog')
+@endsection
+
+@section('css')
+    <link rel="stylesheet" href="{{ asset_url('static/css/blog.css') }}">
+@endsection
+
+@section('js')
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.nofollow a').each(function() {
+                let href = new URL( $(this).attr('href') ).hostname;
+                if (href) {
+                    if (href.indexOf('goodfirms.co') < 0)
+                        $(this).attr('rel', 'nofollow');
+                }
+            });
+
+            $.post('{{ route('blog.view.log', ['slug' => $blog->slug]) }}', {
+                _token: $('meta[name="csrf-token"]').attr('content')
+            });
+        });
+    </script>
+@endsection

@@ -1,0 +1,693 @@
+h1{font-size:46px;margin-bottom:15px;line-height: normal;}
+#static-banner-image{position: relative;padding-top:65px; height: 410px;background: var(--background);}
+#static-banner-image p{margin-bottom:20px;color:var(--gray);font-weight:600;}
+.page-container{display: flex; justify-content: space-between;position: relative;z-index: 1}
+.page-info{max-width:580px}
+.static-image-top-left {position: absolute;left: 0;top: 0;display: flex;}
+.static-image-bottom-right {position: absolute;right: 0;bottom: 0;display: flex;}
+.static-image-center {position: absolute;left: 10%;bottom: 27%;}
+#pricing-information-wrapper{background: var(--white);padding-bottom:100px}
+.pricing_plan{display: flex;margin-top: -110px;position: relative;background: var(--white);}
+.gf_plan{flex:1 1 0px}
+.plan_name{height:55px;display: flex;justify-content: center;align-items: center;color: var(--white);font-weight:600;text-transform: uppercase;background: #7FACFF;font-size:20px}
+.plan_featured .plan_name{background: #3A7AF3}
+.plan_premium .plan_name{background: #FF9A7A}
+.plan_sponsored .plan_name{background: var(--orange) }
+.plan_free{border:1px solid var(--primary);border-radius: 5px 0 0 5px;}
+.plan_featured{border:1px solid var(--primary);border-left:none}
+.plan_premium{border:1px solid var(--orange);border-left:none}
+.plan_sponsored{border:1px solid var(--orange);border-left:none;border-radius: 0 5px 5px 0;}
+.gf_plan_bg{display: flex;padding:30px;flex-direction: column;height: calc(100% - 55px);}
+.plan_featured .gf_plan_bg{background:#F5FAFF;height: calc(100% - 55px);}
+.plan_sponsored .gf_plan_bg{background:#FFFAF8;border-radius: 0 0 5px 0;}
+.plan_value {font-weight: 600;font-size: 50px;color: var(--secondary);display: flex;position: relative;gap: 5px;line-height: normal;align-items: baseline;padding-bottom: 15px;}
+.plan_value::before {content: '$';font-size: 20px;color: var(--gray);position: relative;bottom: 5px;}
+.plan_time{color: var(--gray);font-size:15px;font-weight:400;position: relative;bottom: 5px;margin-left:3px}
+.plan_sponsored .plan_value::before{display: none}
+.plan_tagline{font-weight:600}
+.plan_details{margin-top:25px;border-top:1px solid var(--border-color);padding-top:30px}
+
+.listing_priority_box{display: flex;padding: 20px 0 40px 0;flex-direction: column;gap: 4px;justify-content: center;font-weight: 600}
+.lp_ele,.lp_active_ele{height:36px;display: flex;align-items: center;border-radius: var(--border-radius);background:#EEF5FC;justify-content: center}
+.lp_active_ele{background:#7FACFF;color: var(--white)}
+
+.plan_featured .lp_ele{background:#DDECFC;}
+.plan_featured .lp_active_ele{background:#7FACFF;color: var(--white)}
+.plan_premium .lp_ele{background:#FFF8F4;}
+.plan_premium .lp_active_ele{background:#FC9778;color: var(--white)}
+.plan_sponsored .lp_ele{background:#FFEFE8;}
+.plan_sponsored .lp_active_ele{background:var(--orange);color: var(--white)}
+.plan-features-label{font-size:20px;font-weight:600}
+.spo_spe_feature{display: flex;flex-direction: column;padding-top:25px;color: var(--gray);gap: 15px;padding-bottom: 30px;}
+.spo_spe_right_icon, .spo_spe_wrong_icon {position: relative;padding-left: 25px;line-height: 24px;}
+.spo_spe_right_icon,.spo_spe_wrong_icon{position: relative;display: flex;}
+.spo_spe_right_icon::before,.spo_spe_right_icon::after{position:absolute;left:8px;content:"";height:10px;width:1.403px;background-color:#67BD45;transform:rotate(45deg);top: 6px;}
+.spo_spe_right_icon::after{transform: rotate(-45deg);height: 5px;top: 10px;left: 3px;}
+.spo_spe_wrong_icon::before,.spo_spe_wrong_icon::after{position: absolute;left:6px;content:"";height:12px;width:1.5px;background-color: #F55F53;transform:rotate(45deg);top: 6px;}
+.spo_spe_wrong_icon::after{transform: rotate(-45deg);}
+main .link-button{height:50px;display: flex;align-items: center;justify-content: center;font-weight:600;}
+.gf_plan .link-button{margin-top: auto}
+.plan_premium .link-button{background: var(--orange);border-color: var(--orange)}
+.plan_premium .link-button:hover{background: var(--orange-hover)}
+.plan_sponsored .link-button{background: transparent;border-color: var(--orange);color: var(--orange)}
+.plan_sponsored .link-button:hover{background: var(--orange);color: var(--white)}
+#sponsor-detail-section{padding:70px 0}
+.offering-text{display: flex;text-align: center;justify-content: center;padding-bottom: 50px;border-bottom: 1px solid var(--border-color);}
+.offering-text p{max-width:840px;}
+.sponsor_info {display: flex;justify-content: space-between;max-width: 850px;margin: 50px auto 0 auto;}
+.sponsor_parts{position: relative}
+.sponsor_partner {background: url(https://assets.goodfirms.co/images/ic_sponsors.svg) 0 5px no-repeat;padding-left:75px;display:flex;flex-direction:column;line-height:normal;}
+.verified-count {font-weight:600;font-size: 38px;color: #3a7af3;text-align: center;padding: 10px 0 5px 0;}
+.sponsor_info .verified-count {padding: 0 !important;text-align: left !important;}
+.featured_partner {background: url(https://assets.goodfirms.co/images/ic_featured.svg) 0 5px no-repeat;padding-left:75px;display:flex;flex-direction:column;line-height:normal;}
+.comp_prod_partner {background: url(https://assets.goodfirms.co/images/ic_companies_products.svg) 0 5px no-repeat;padding-left:75px;display:flex;flex-direction:column;line-height: normal;}
+#pricing-sponsor{background: var(--white);padding:50px 0}
+h2{font-size:24px;margin-bottom:15px}
+.opportunities p{color: var(--gray)}
+.organization-plan{padding-top:30px}
+.organization-plan ul.plan-menu{display: flex}
+ul.plan-menu li{width:50%;font-size:20px;font-weight:600;padding-bottom:20px;border-bottom:4px solid var(--gray);padding-left:30px}
+ul.plan-menu li:first-child{padding-left:0}
+ul.plan-menu li.active{border-color: var(--primary)}
+.tab-content{padding-top:50px}
+.pricing-category{display: flex;justify-content: space-between;gap: 30px; align-items: center;}
+.pricing-category-info h3{color: var(--primary)}
+.category-selection .filter-selection {border-radius: var(--border-radius);border: 1px solid var(--border-color);height:50px;padding: 0px 10px 0px 18px;display: flex;
+    justify-content: space-between;align-items: center;cursor: pointer;font-weight:600;width: 270px;font-size: 15px;}
+
+.category-selection ul {padding: 15px 12px;border: 1px solid var(--border-color);border-radius: var(--border-radius);box-shadow: var(--box-shadow);position: absolute;
+    background: var(--white);display: none;width:270px;z-index: 3;}
+.category-selection.open ul {display: flex !important;flex-direction: column;gap:10px;max-height: 500px; overflow-x: auto;}
+.category-selection ul li{padding:  8px 7px;cursor: pointer;}
+.category-selection ul li:hover{background: #EEF5FC;border-radius: var(--border-radius);}
+.pricing-category-info p{color: var(--gray)}
+.pricing_div{margin-top:30px;border: 1px solid var(--border-color);border-radius: var(--border-radius);}
+.common_price{display: flex;padding: 30px;align-items: center;border-bottom:1px solid var(--border-color);line-height: normal;}
+.spo_spe_price{margin-left: auto;color: var(--gray);gap: 6px;display: flex;align-items: center;}
+.spo_spe_header{display: flex;flex-direction: column; gap:10px; color: var(--gray);}
+.spo_spe_header .uppercase{font-size:18px;font-weight:600;color: var(--secondary);text-transform: uppercase}
+.spo_spe_link .link-button{height:40px;text-transform: uppercase;width: 136px;}
+.spo_spe_link{margin-left:30px}
+.spo-amount{color: var(--secondary);font-size:28px;font-weight:600;margin-right:5px}
+.pricing_div .common_price:last-child{border-bottom: 0}
+.plan-menu button{font-size:20px;font-weight:600;cursor: pointer;width: 100%;display: flex;}
+#service-pricing,#software-pricing{display: none}
+#service-pricing.active,#software-pricing.active{display: block;}
+.pricing-faqs,.research-faqs{padding:60px 0}
+
+.faq-question,.faq-section{position:relative;border-bottom:1px solid var(--border-color)}
+summary.pointer{cursor:pointer}
+.faq-questions-header {display: flex;padding: 25px 15px 25px 0;justify-content: space-between;}
+.faq-questions-group .faq-question:first-child .faq-questions-header{padding-top:15px}
+.faq-questions-title{font-size:22px;padding-right: 20px;}
+details > summary::-webkit-details-marker, details > summary::marker {display: none;content: "";}
+
+.faq-chevron {width: 16px;height: 16px;margin-top:8px;}
+.faq-expandable-details[open] .faq-chevron{margin-top:11px;}
+.faq-chevron-lines,.lm-item-chevron-lines {transition:transform .4s;transform:translateY(24px)}
+.faq-expandable-details[open] .faq-chevron-lines,.lm-item-expandable[open] .lm-item-chevron-lines {transform:translateY(calc(16px * -1))}
+.faq-chevron-line {stroke:var(--primary);stroke-width:16px;stroke-linecap:square;transform-origin:50%;transform:rotate(42deg);transition:transform .3s,stroke .3s}
+.faq-chevron-line.faq-chevron-line-right,.faq-expandable-details[open] .faq-chevron-line-left{transform:rotate(-42deg)}
+.faq-expandable-details[open] .faq-chevron-line-right{transform:rotate(42deg)}
+.faq-questions-description{color: var(--gray);padding-bottom: 30px;}
+.plan-features-label button.collapse{display: none}
+#performance-algorithm-section,#leader-matrix{background: var(--white);padding:70px 0}
+#research-methodology-wrapper .page-info{max-width:700px}
+#research-methodology-wrapper h1{font-size:36px;margin-bottom:30px}
+#research-methodology-wrapper p{font-weight:400;margin-bottom: 30px;}
+#research-methodology-wrapper .link-button{background: var(--orange);width:192px;border: 1px solid var(--orange)}
+#research-methodology-wrapper .link-button:hover{background: var(--orange-hover)}
+#performance-algorithm-section p{margin-bottom:25px;color: var(--gray);}
+#performance-algorithm-section h2{margin-bottom:20px}
+.performance-graph-container{display: flex;padding-top: 40px;justify-content: space-between;gap: 50px;}
+.transparent-box-wrapper{width:613px;display: flex; flex-direction: column; gap: 40px;}
+.transparent-box{border:1px solid var(--border-color);border-radius: var(--border-radius);padding:30px}
+.transparent-box-title{text-transform: uppercase;font-weight: 600;font-size:22px;padding-bottom: 15px;}
+.transparent-box p{color: var(--gray)}
+#core-competencies{padding:70px 0;position: relative}
+#core-competencies p{color: var(--gray);padding-bottom:25px}
+#core-competencies h3{padding-bottom:6px;margin:0;font-size:18px}
+
+.section-competencies-one-wrapper,.section-competencies-two-wrapper{display: flex;justify-content: space-between;align-items: center;gap: 50px;}
+.section-competencies-one-content{width:655px}
+.section-competencies-two-content{width:683px}
+.core-image-bottom-left{position: absolute;left:0;bottom: 0;display: flex}
+.core-image-top-right{position: absolute;top:0;right: 0;display: flex}
+.core-image-center{position: absolute;left: 9%;bottom: 50%;}
+.section-competencies-two-wrapper{margin-top:70px;border-top:1px solid var(--border-color);padding-top:50px}
+.section-competencies-one-content p:last-child,.section-competencies-two-content p:last-child{margin-bottom:0}
+.center{text-align: center}
+#leader-matrix p,#leader-matrix ul li{color: var(--gray)}
+.leaders-matrix-view-box-wrapper{display: flex;gap: 40px;flex-wrap: wrap;padding-top: 30px;}
+.leaders-matrix-view-box{width:calc(50% - 20px);border:1px solid var(--border-color);border-radius:var(--border-radius);padding:25px 30px}
+
+.leaders-matrix-view-box:nth-of-type(1) {
+    background:url(https://assets.goodfirms.co/images/lm-ic-industry-contender.svg) 94% 25px no-repeat
+}
+.leaders-matrix-view-box:nth-of-type(2) {
+    background:url(https://assets.goodfirms.co/images/lm-ic-industry-leader.svg) 94% 25px no-repeat
+}
+.leaders-matrix-view-box:nth-of-type(3) {
+    background:url(https://assets.goodfirms.co/images/lm-ic-upcoming-achiever.svg) 94% 25px no-repeat
+}
+.leaders-matrix-view-box:nth-of-type(4) {
+    background:url(https://assets.goodfirms.co/images/lm-ic-market-influencer.svg) 94% 25px no-repeat
+}
+.leaders-matrix-view-box h3{text-transform: uppercase;font-size: 22px;}
+.leaders-matrix-view-box ul,.faq-questions-group ul,.faq-questions-group ol{display: flex;flex-direction: column;gap: 15px;padding-top: 10px;}
+.faq-questions-group ul,.faq-questions-group ol{padding-bottom:20px}
+.faq-questions-group ol{padding-left:20px}
+.faq-questions-group ol li{list-style: decimal;padding-left:10px}
+.leaders-matrix-view-box ul li{padding-left:20px;display: flex;position: relative;}
+.faq-questions-group ul li{padding-left:20px;position: relative;}
+.leaders-matrix-view-box ul li::before,.faq-questions-group ul li::before{content:"";background: var(--orange);height:10px;width:10px;border-radius: 10px;position: absolute;left: 0;top: 6px;}
+.leaders-matrix-view-box ul li:first-child{width:70%}
+.leaders-matrix-view-box ul li:nth-of-type(2){width:85%}
+.faq-page-wrapper{padding:30px 0;background: var(--white)}
+
+#goodfirms-faqs-wrapper #static-banner-image{height: 243px;text-align: center}
+#goodfirms-faqs-wrapper #static-banner-image h1{margin-bottom:30px}
+#goodfirms-faqs-wrapper .static-image-bottom-right{height: 211px}
+
+.faq-page-wrapper .container{max-width: 1054px;}
+.faq-page {display: flex;gap: 50px;}
+.faq-page-left{width: 225px;display: flex;}
+.faq-page-right {width: calc(100% - 275px);}
+.faq-page-left ul{width:100%}
+.faq-page-left li a{color: var(--secondary);height: 40px;border-radius: var(--border-radius);display: flex;align-items: center;padding: 0 14px;cursor: pointer;}
+.faq-page-left li a:hover {color: var(--secondary);background: #fff2ee;}
+.faq-page-left li.active a {background: var(--orange);color: var(--white);cursor: pointer;}
+.tablet-explore-faqs{font-size:24px;font-weight:600;color: var(--secondary);}
+.tablet-explore-faqs svg{display: none}
+.faq-questions-group{padding-top:30px}
+.faq-entity {
+    display: none;
+    opacity:0;
+    -webkit-transition:opacity .15s linear;
+    -o-transition:opacity .15s linear;
+    transition:opacity .15s linear
+}
+.faq-entity.active {
+    opacity:1;
+    display: block;
+}
+.faq-questions-group p{margin-bottom:10px}
+.col-half{flex:1 1 auto}
+.faq-questions-group .flex{padding-bottom:25px}
+.faq-questions-description h4{color: var(--secondary);margin-bottom:10px}
+.bold{font-weight:600;color: var(--secondary)}
+.italic{font-style: italic}
+#goodfirms-about-us-wrapper{position: relative;position: relative;background-image: linear-gradient(180deg, #EEF5FC 0%, #FFFFFF 100%);padding: 0px 0 120px 0;}
+.about-page-container{padding:100px 0 70px 0;display: flex;align-items: center;justify-content: space-around;border-bottom: 1px solid var(--border-color);}
+.static-image-top-right {position: absolute;right: 0;top: 0;display: flex;}
+#goodfirms-about-us-wrapper #static-banner-image{padding-top:0;height: auto;background: transparent}
+#goodfirms-stands{position: relative;padding:70px 0}
+#client-wrapper{position: relative;padding:70px 0;text-align: center;min-height: 645px;}
+#specification-wrapper,#partner-wrapper{position: relative;background: var(--white)}
+#goodfirms-about-us-wrapper p{font-size:20px;font-weight:400;color: var(--gray)}
+#goodfirms-about-us-wrapper h1{margin-bottom:30px}
+.trust-wrapper{padding-top: 130px;display: flex;justify-content: center;align-items: center;gap: 130px;}
+.trust-information{max-width:600px}
+.goodfirms-about-us h2{font-size:36px;margin-bottom:20px}
+.goodfirms-about-us h3{font-size:22px}
+#goodfirms-about-us-wrapper .static-image-center{top: 27%;bottom: auto;}
+.stands-text{text-align: center}
+.stands-text p{color: var(--gray)}
+.specification-info{display: flex;padding:70px 0;gap:30px}
+.specification-block{border:1px solid var(--border-color);border-radius: var(--border-radius);display: flex;flex-direction: column;justify-content: center;align-items: center;padding: 35px;}
+.specification-block h3{padding:20px 0;margin:0}
+.specification-block p{text-align: center;color: var(--gray)}
+.principal-title{text-align: center;font-size:20px}
+.principal-info{display: flex;justify-content: center;align-items: center;gap: 50px;padding: 70px 0 30px 0;}
+.principal-info p{color: var(--gray)}
+.principal-info h3{padding-top:15px;margin-bottom:10px}
+.browse-bottom-left-bg{display: flex;position: absolute;left: 0;bottom: 0}
+.browse-top-right-bg{display: flex;position: absolute;right: 0;top: 0}
+.browse-center-bg{display: flex;position: absolute;left: 6%;bottom:18%}
+#specification-wrapper{padding:100px 0}
+#specification-wrapper p{color: var(--gray)}
+.specification-container{display: flex;flex-wrap: wrap;padding-top: 90px;gap:75px 0}
+.spec-block{width:33.33%;display: flex;gap: 20px;}
+.spec-info h3{font-size:32px;margin-bottom:0;font-weight:400}
+#specification-wrapper .spec-info p{color: var(--orange)}
+#client-wrapper blockquote {position: relative;padding: 10px 40px 10px 60px;font-size: 20px;margin: 70px auto;max-width: 830px;min-height: 150px;display: flex;
+    align-items: center;}
+#client-wrapper blockquote::before {
+    background: url("https://assets.goodfirms.co/images/testimonial-quote-start.svg") 0 0 no-repeat;content: "";
+    width: 41px;height: 30px;display: block;position: absolute;left: 0;top: 0;
+}
+#client-wrapper blockquote::after {
+    background: url("https://assets.goodfirms.co/images/testimonial-quote-end.svg") 0 0 no-repeat;
+    content: "";width: 41px;height: 30px;display: block;position: absolute;right: 0;bottom: 0;
+}
+#client-wrapper img{width: 60px;height: 60px;border: 1.5px solid #B6B8B9;border-radius: 60px;}
+#client-wrapper figure p {padding: 0;}
+#client-wrapper figure p cite.author {font-size: 20px;font-style: normal;font-weight: 600;display: block;margin-top:20px}
+#client-wrapper figure p cite.company {color: var(--gray);padding-top: 10px;font-style: normal;display: block;}
+#client-wrapper .core-image-center{right: 20%;bottom: 10%;left: auto}
+#partner-wrapper{padding:90px 0 100px 0}
+.partner-container{background: url("https://assets.goodfirms.co/images/about-ic-world-map.svg") 100% 0 no-repeat;height: 338px;display: flex;flex-direction: column;justify-content: center;}
+.partner-container h2{margin-bottom:35px}
+.partner-container p{color: var(--gray);max-width:560px;margin-bottom:40px}
+.directories-link a{width:174px;background: var(--orange);border-color: var(--orange)}
+.directories-link a:hover{background: var(--orange-hover)}
+.directories-link a.software-browse{border:1px solid var(--primary);color: var(--primary);background: var(--white)}
+.directories-link a.software-browse:hover{background:var(--primary);color: var(--white)}
+.directories-link{display: flex;gap:20px}
+.carousel {position: relative;}
+.carousel-indicators {bottom: -40px;position: absolute;left: 50%;z-index: 15;width: 60%;padding-left: 0;margin-left: -30%;text-align: center;list-style: none;bottom: -40px;}
+.carousel-indicators li {display: inline-block;width: 30px;height: 3px;margin: 1px;text-indent: -999px;cursor: pointer;background-color: #D4E0ED;}
+.carousel-indicators .active {width: 30px;height: 3px;background-color: #FF7042;}
+.carousel-inner {position: relative;width: 100%;overflow: hidden;}
+.carousel-inner figure{margin:0 auto}
+.carousel-inner>.item {display:none;position:relative;-webkit-transition:left .6s ease-in-out;-o-transition:left .6s ease-in-out;transition:left .6s ease-in-out}
+@media all and (transform-3d),(-webkit-transform-3d) {
+    .carousel-inner>.item {-webkit-transition:-webkit-transform .6s ease-in-out;-moz-transition:-moz-transform .6s ease-in-out;-o-transition:-o-transform .6s ease-in-out;transition:transform .6s ease-in-out;-webkit-backface-visibility:hidden;-moz-backface-visibility:hidden;backface-visibility:hidden;-webkit-perspective:1000px;-moz-perspective:1000px;perspective:1000px}
+    .carousel-inner>.item.active.right,.carousel-inner>.item.next {-webkit-transform:translate3d(100%,0,0);transform:translate3d(100%,0,0);left:0}
+    .carousel-inner>.item.active.left,.carousel-inner>.item.prev {-webkit-transform:translate3d(-100%,0,0);transform:translate3d(-100%,0,0);left:0}
+    .carousel-inner>.item.active,.carousel-inner>.item.next.left,.carousel-inner>.item.prev.right {-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);left:0}
+}
+.carousel-inner>.active,.carousel-inner>.next,.carousel-inner>.prev {display:-ms-flexbox;display:-webkit-flex;display:flex;justify-content:space-between;padding:0 22px}
+
+.staticContentHeader{
+    padding: 70px 0;
+    position: relative;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+}.staticContentHeader h1{margin-bottom:0 !important;font-size:36px}
+
+.staticDetailWrapper {
+    background: var(--white);
+    padding: 20px 0 40px 0;
+}
+.static-article {
+    line-height: 30px;
+    font-size: 16px;
+}
+.static-article h2{font-size:28px;margin:0}
+.static-article h3{font-size:24px;margin-bottom:15px;}
+.static-article{line-height:30px;font-size:16px}
+
+.staticDetailWrapper .container {
+    max-width: 1024px;
+}
+.static-detail {
+    padding-top: 20px;
+}
+.static-detail p{margin-bottom:30px}
+.static-detail{padding-top:20px}
+.static-detail ol,.static-detail ul{margin-top: 0;margin-bottom: 22px;}
+.static-detail ol li,.static-detail ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+.static-detail ul li::before {
+    background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg) 0 4px no-repeat;
+    height: 14px;
+    width: 10px;
+    position: absolute;
+    left: 0;
+    content: "";
+    top: 5px;
+}
+.static-detail ul.subpoint li::before {
+    background-image: url(https://assets.goodfirms.co/images/sub-bullet.svg);
+    height: 14px;
+    width: 10px;
+    position: absolute;
+    left: 0;
+    content: "";
+    top: 5px;
+}
+.subpoint {
+    padding-left: 36px;
+}
+.static-article h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+.why-get-listed section.banner{position: relative}
+.banner-static-image{position:absolute;display: flex;}
+.bg-image-top-left{top:0;left: 0}
+.bg-image-bottom-right{bottom:0%;right: 0}
+.bg-image-center{left: 10%;top: 27%;}
+.banner-section {padding: 50px 0;}
+.hero {display: flex; gap: 80px; padding: 0 50px; align-items: center;}
+.headline-wrapper {position: relative; max-width: calc(100% - 530px);}
+.headline-wrapper h1{line-height: 1.5;font-size: 36px;}
+.headline-wrapper p{font-size: 16px; color: #7F8BA5; padding-top: 30px; line-height: 28px;}
+.pricing-wrapper {width: 450px;}
+.price-table {border: 1px solid #3A7AF3;border-radius: 5px;}
+.price-title {color: #3A7AF3;font-size: 20px;font-weight: 600;text-align: center;padding: 10px 0;border-bottom: 1px solid #3A7AF3;}
+.pricing-btn a:hover{background-color: #fff; color:var(--primary)}
+.plan-feature{padding: 30px;}
+.plan-feature p{color: #7F8BA5; font-size: 15px; font-weight: 500; padding-bottom: 20px;}
+.signup-button{height: 50px;line-height: 50px; margin-top: 20px; justify-content: center; }
+main .singIn-link svg{display: none}
+.paid-option {background-color: #3A7AF3;}
+.pricing-bar { display: flex; padding: 50px;}
+.pricing-text {width:calc(100% - 165px) ;}
+.pricing-text h3{ color: #fff;} .pricing-text p{ color: #fff; font-weight: normal;}
+.pricing-btn {align-self:center ;}
+.pricing-btn a{background-color: #3A7AF3; border: 1px solid #fff; color:#fff; padding: 15px 40px; border-radius: 5px;}
+.goodfirms-process{display: flex;align-items: center;flex-direction: column;background:#fff;padding:100px 50px}
+.goodfirms-process h2{font-size:36px;font-weight:600; margin-bottom: 30px; text-align: center;}
+.process-block {display: flex;gap: 100px; padding: 70px 50px 0;}
+.process-block h4{font-size: 15px; font-weight: 600; color: var(--primary); margin: 12px 0;}
+.process-block p{font-size: 12px; font-weight: normal; color: #7F8BA5; line-height: 1.8;}
+.single-block {max-width: 200px; background: #EEF5FC; border: 1px solid var(--primary);border-radius: 20px 0; padding: 20px; min-width: 200px; position: relative;}
+.single-block:last-child {background: #FFF0EC; border: 1px solid var(--orange);border-radius: 20px 0;}
+.single-block:last-child h4{color: var(--orange);}
+.single-block::after {background-image: url(data:image/svg+xml;base64,Cjxzdmcgd2lkdGg9IjdweCIgaGVpZ2h0PSIxMnB4IiB2aWV3Qm94PSIwIDAgNyAxMiIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KICAgIDxnIGlkPSJEZXNpZ24iIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSJHZXQtTGlzdGVkLUNvcHkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC02NDcuMDAwMDAwLCAtMTE3MS4wMDAwMDApIiBmaWxsPSIjM0E3QUYzIiBmaWxsLXJ1bGU9Im5vbnplcm8iPgogICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMjYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwMC4wMDAwMDAsIDEwOTkuMDAwMDAwKSI+CiAgICAgICAgICAgICAgICA8ZyBpZD0iR3JvdXAtMjQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzNy4wMDAwMDAsIDY1LjAwMDAwMCkiPgogICAgICAgICAgICAgICAgICAgIDxwYXRoIGQ9Ik0xNS45NDk3NDc1LDEyLjI5Mjg5MzIgQzE2LjM0MDI3MTgsMTIuNjgzNDE3NSAxNi4zNDAyNzE4LDEzLjMxNjU4MjUgMTUuOTQ5NzQ3NSwxMy43MDcxMDY4IEwxMS43MDcxMDY4LDE3Ljk0OTc0NzUgQzExLjMxNjU4MjUsMTguMzQwMjcxOCAxMC42ODM0MTc1LDE4LjM0MDI3MTggMTAuMjkyODkzMiwxNy45NDk3NDc1IEM5LjkwMjM2ODkzLDE3LjU1OTIyMzIgOS45MDIzNjg5MywxNi45MjYwNTgyIDEwLjI5Mjg5MzIsMTYuNTM1NTMzOSBMMTMuODI4NDI3MSwxMyBMMTAuMjkyODkzMiw5LjQ2NDQ2NjA5IEM5LjkzMDI2MzUyLDkuMTAxODM2MzkgOS45MDQzNjE0LDguNTI5OTkxIDEwLjIxNTE4NjksOC4xMzc0NzMzNCBMMTAuMjkyODkzMiw4LjA1MDI1MjUzIEMxMC42ODM0MTc1LDcuNjU5NzI4MjQgMTEuMzE2NTgyNSw3LjY1OTcyODI0IDExLjcwNzEwNjgsOC4wNTAyNTI1MyBMMTUuOTQ5NzQ3NSwxMi4yOTI4OTMyIFoiIGlkPSJQYXRoIj48L3BhdGg+CiAgICAgICAgICAgICAgICA8L2c+CiAgICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==);background-repeat: no-repeat no-repeat;background-position:11px;background-size: auto;content: "";height:28px;width:28px;display: inline-block;position: absolute;left: -66px;top: 68px;padding:0px;border: 2px solid #3a7af3;border-radius: 50%; background-color: #fff;}
+.single-block:first-child::before, .single-block:first-child::after{display:none;}
+.single-block::before {content: "";border: 1px dashed #3a7af3;display: block;position: absolute;width: 94px;top: 84px;left: -99px;}
+.marketing-page {display: flex;gap: 40px;padding: 70px 50px 0;border-bottom: 1px solid #E4E8F2;padding-bottom: 70px;}
+.marketing-block {padding: 25px;border: 1px solid #E4E8F2;border-radius: 4px;display: flex; position: relative;}
+.marketing-block::before{content:"";border-left: 1px solid #E4E8F2;position: absolute;top: -71px;right: 130px; height: 70px;}
+.marketing-block:last-child::before{left: 130px;}
+.marketing-block h4{font-size: 18px;margin-bottom: 10px;font-weight: 600;margin-top: 0;}
+.marketing-block p{font-size: 15px;color: #7F8BA5;font-weight: normal; margin-bottom: 20px;}
+.marketing-block a {padding: 10px;border: 1px solid #e4e8f2;border-radius: 5px;margin-top: 10px;}
+.marketing-block a:hover{background-color: #ebf1f7; border:1px solid #ebf1f7;}
+.marketing-block a::after{background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='8' xmlns:v='https://vecta.io/nano'%3E%3Cpath d='M.692 7.023l.951.951 3.999-3.999L1.644-.024.692.927 3.74 3.975z' fill='%233A7AF3'/%3E%3C/svg%3E");background-repeat: no-repeat no-repeat;background-position: center center;background-size: cover;content: "";height: 8px;width: 6px;margin: 0px 0 0 5px;display: inline-block;}
+.block-img {background: #EEF5FC;padding: 40px;border-radius: 10px;}
+.block-content {padding-left: 20px;}
+.counter-block {padding: 70px 50px 0;}
+.counter-block h3{font-size: 20px; font-weight: normal; text-align: center;}
+.specification-container{display: flex;flex-wrap: wrap;padding-top: 70px;gap:75px 0}
+.spec-block{width:33.33%;display: flex;gap: 20px;}
+.spec-info h3{font-size:32px;margin-bottom:0;font-weight:400}
+.core-image-bottom-left{position: absolute;left:0;bottom: 0;display: flex}
+.core-image-top-right{position: absolute;top:0;right: 0;display: flex}
+.core-image-center{position: absolute;left: 9%;bottom: 50%;}
+#client-wrapper {position: relative; padding: 70px 0; text-align: center; min-height: 645px;}
+#client-wrapper h2{font-size: 36px; margin-bottom: 20px;}
+#client-wrapper blockquote {position: relative;padding: 10px 40px 10px 60px;font-size: 20px;margin: 70px auto;max-width: 830px;min-height: 150px;display: flex;align-items: center;}
+#client-wrapper blockquote::before { background: url("https://assets.goodfirms.co/images/testimonial-quote-start.svg") 0 0 no-repeat;content: "";width: 41px;height: 30px;display: block;position: absolute;left: 0;top: 0;}
+#client-wrapper blockquote::after {background: url("https://assets.goodfirms.co/images/testimonial-quote-end.svg") 0 0 no-repeat;content: "";width: 41px;height: 30px;display: block;position: absolute;right: 0;bottom: 0;}
+#client-wrapper img{width: 60px;height: 60px;border: 1.5px solid #B6B8B9;border-radius: 60px;}
+#client-wrapper figure p {padding: 0;}
+#client-wrapper figure p cite.author {font-size: 20px;font-style: normal;font-weight: 600;display: block;margin-top:20px}
+#client-wrapper figure p cite.company {color: var(--gray);padding-top: 10px;font-style: normal;display: block;}
+#client-wrapper .core-image-center{right: 20%;bottom: 10%;left: auto}
+.write-review{background:#fff;padding:120px 0}
+.write-review-wrapper{display: flex;justify-content: space-evenly;;align-items: center;}
+.write-review-description{width:450px}
+.write-review-description h2{font-size:36px;margin-bottom:30px}
+.write-review-description p{font-size:18px;color: var(--gray);margin-bottom:30px}
+.write-review-description a{width:auto; display: inline-block; height: 46px; line-height: 46px;}
+
+
+@media (max-width:1700px) {
+    .static-image-center {position: absolute;left: 5%;bottom: 34%;}
+    .core-image,.browse-center-bg{display: none}
+}
+
+@media (max-width:1500px) {
+    .static-image-center {display: none;}
+}
+@media (max-width:1366px) {
+    .process-block{padding: 70px 0 0;}
+    .marketing-page{padding:70px 0;}
+    .process-flow{display: flex; justify-content: center;}
+}
+
+@media (max-width:1280px) {
+    .static-image-top-left,.static-image-bottom-right,.static-image-center,.static-image-top-right{display: none}
+    #research-methodology-wrapper .page-info{max-width: 660px;}
+    #research-methodology-wrapper  .page-container{gap:50px}
+    .partner-container{background-size: 530px;}
+    #partner-wrapper{padding: 80px 0;}
+}
+@media (max-width:1279px){
+    .banner-section .bg-image-center{display:none;}
+    .headline-wrapper{max-width: calc(100% - 480px);}
+    .pricing-wrapper{width: 400px;}
+    .goodfirms-process{padding: 70px 0px;}
+    .process-block{gap: 60px;}
+    .single-block::before{width: 58px;left: -60px;}
+    .single-block::after{left: -45px;}
+}
+
+@media (max-width:1024px) {
+    .staticHeader{padding:50px 0}
+    .staticContentHeader h1 {font-size: 28px;margin-bottom:20px}
+    main .container { padding:0 34px }
+    h1{font-size:28px;line-height: 1.5;}
+    .static-image{display: none}
+    .page-info{max-width:none;}
+    #static-banner-image p{font-weight:400;font-size: 15px;}
+    #static-banner-image{padding-top: 35px; height: 334px;}
+    .pricing_plan{margin-top: -145px;flex-wrap: wrap;}
+    .gf_plan{width:50%;flex: 1 1 auto;}
+    .plan_featured{border-radius: 0 5px 5px 0;}
+    .plan_featured .gf_plan_bg{border-radius: 0 0  5px 0;}
+    .plan_premium{border-radius:5px 0 0 5px;margin-top:30px;border-left: 1px solid var(--orange)}
+    .plan_premium .gf_plan_bg{border-radius: 0 0 0 5px;}
+    .plan_sponsored{margin-top:30px}
+    .verified-count{font-size:32px}
+    #sponsor-detail-section{padding:60px 0}
+    .offering-text{padding-bottom:35px}
+    .sponsor_partner,.featured_partner,.comp_prod_partner{line-height:1.5;background-position: 0 10px;}
+    .opportunities{text-align: center;max-width:580px;margin:0 auto}
+    .offering-text p{max-width:550px}
+
+    #research-methodology-wrapper .static-image{display: flex}
+    #research-methodology-wrapper .page-container{flex-direction: column;padding: 0 30px;}
+    #research-methodology-wrapper #static-banner-image{height: auto;padding:70px 0}
+    #research-methodology-wrapper .static-price-image{order:1;justify-content: center;}
+    #research-methodology-wrapper .page-info {order:2;max-width:none}
+    #research-methodology-wrapper .static-image img{max-width:300px}
+    #research-methodology-wrapper h1{margin-bottom:20px}
+
+    #research-methodology-wrapper .static-image-top-left svg{width: 243px;height: auto;}
+    #research-methodology-wrapper .static-image-bottom-right svg{width: 243px;height: auto;}
+    #research-methodology-wrapper .static-image-center svg{width: 42px;height: auto;}
+    #research-methodology-wrapper .static-image-center{top:10%;bottom: auto}
+    .transparent-box-wrapper{gap:30px;max-width: 613px;width: auto;}
+    .performance-graph-container,.section-competencies-one-wrapper, .section-competencies-two-wrapper{flex-direction: column;align-items: center;}
+    .core-image{display: none}
+    .section-competencies-two-animation{order:2}
+    #core-competencies, #leader-matrix{padding:50px 0}
+    .leaders-matrix-view-box-wrapper{flex-direction: column;gap: 25px;}
+    .leaders-matrix-view-box{width:100%;max-width: 580px;margin: 0 auto;}
+    #performance-algorithm-section p{margin-bottom:0}
+    .section-competencies-one-content,.section-competencies-two-content{width: auto;max-width: 655px}
+    .tablet-explore-faqs{display: flex;cursor: pointer;align-items: center;gap: 10px;font-size: 20px;}
+    .tablet-explore-faqs::before {content: "";background: url("https://assets.goodfirms.co/images/explore-icon-categories.svg");height: 16px;width: 16px;}
+    .tablet-explore-faqs svg{display: block}
+    .faq-page-left {bottom: 0;left: 0;position: fixed;z-index: 1001;display: none;top: 0;background-color: var(--white);overflow: hidden;width: 309px;border-radius: 0;border: 0;box-shadow: var(--box-shadow);padding:20px}
+    .explore-overlay {position: fixed;top: 0;right: 0;bottom: 0;left: 0;z-index: 15;background-color: rgba(0,0,0,.10);display: none;}
+    #goodfirms-faqs-wrapper #static-banner-image{height:185px}
+    .faq-page-right{width:100%}
+    .about-page-container .static-image{display: flex;order: 1;width:250px}
+    .about-page-container{flex-direction: column;gap: 50px;text-align: center;padding:70px 0 50px 0}
+    .about-page-container .page-info{order:2;max-width: 492px;}
+    #static-banner-image .about-page-container .page-info p{font-size:16px;line-height: 2}
+    #goodfirms-about-us-wrapper h1{font-size:34px;margin-bottom:20px}
+    #goodfirms-about-us-wrapper{padding-bottom:100px}
+    .trust-wrapper{padding-top:100px;gap: 50px}
+    .goodfirms-about-us h2{font-size:28px}
+    #goodfirms-about-us-wrapper p{font-size:15px}
+    .specification-info{flex-direction: column;padding:40px 0 50px 0}
+    .principal-title{font-size:18px}
+    .principal-info{flex-wrap: wrap;gap: 50px 100px;width: 600px;margin: 0 auto;}
+    .principal-block{width:250px}
+    #specification-wrapper{padding-top:70px;text-align: center}
+    .specification-container{padding-top:70px;text-align: left;justify-content: center;gap: 70px 100px;}
+    .spec-block{width:260px}
+    #client-wrapper blockquote{font-size:15px}
+    #client-wrapper blockquote{max-width:580px;margin: 30px auto;}
+    #client-wrapper blockquote::before,#client-wrapper blockquote::after{background-size:30px}
+    #client-wrapper blockquote::after{background-position-x: 100%}
+    #client-wrapper{min-height:600px}
+    #partner-wrapper{padding:70px 0}
+    .partner-container{padding-top: 400px;background-size: auto;background-position: 50% 0;height: auto;justify-content: center;align-items: center;}
+    .specification-block h3{font-size:20px}
+}
+@media (max-width:1023px){
+    .hero{flex-flow: column; gap: 30px;}
+    .banner-section{padding-top: 30px;}
+    .banner-static-image{display: none;}
+    .headline-wrapper{max-width: 100%;}
+    .headline-wrapper p{padding-top: 20px;}
+    .pricing-wrapper{width: 100%;}
+    .pricing-bar{padding: 50px 10px;}
+    .pricing-text{width: calc(100% - 139px);}
+    .pricing-btn a{padding: 15px 30px;}
+    .goodfirms-process{padding: 50px 0px;}
+    .goodfirms-process h2{font-size: 28px; font-weight: 300;}
+    .process-text{ font-size: 15px; font-weight: 300;}
+    .single-block::before{width: 0;left: 162px;height: 58px;top: -60px;}
+    .single-block::after {left: 147px;top: -46px;transform: rotate(90deg);}
+    .marketing-block:last-child::before{display: none;}
+    .marketing-block::before{display: none;}
+    .process-block{flex-flow: column;}
+    .single-block{max-width: 350px;}
+    .marketing-page{flex-flow: column;}
+    .marketing-block{max-width: 600px; margin:  0 auto;}
+    .specification-container{flex-flow: column;}
+    .counter-block h3{text-align: left;}
+    .spec-block{width: 100%;}
+    .write-review{padding: 70px 0;}
+    #client-wrapper h2{font-size: 28px; font-weight: 300;}
+    .write-review-wrapper{flex-flow:column-reverse; gap: 50px;}
+    .write-review-wrapper h2{font-size: 28px; font-weight: 300;}
+    .write-review-description{width: 100%; padding: 0 50px;}
+    .core-image{display: none;}
+
+}
+
+@media (max-width:767px) {
+    .static-detail p{margin-bottom:20px}
+    .static-article h2{font-size:24px}
+    .static-article h3{font-size:20px}
+    .static-article h4{font-size:18px}
+    .static-article{font-size:14px;line-height:26px}
+    .staticContentHeader h1 {font-size: 24px;margin-bottom: 5px}
+    .staticContentHeader{padding: 30px 0}
+    .tablet-explore-faqs{font-size:18px}
+    h1,#research-methodology-wrapper h1{font-size:24px;line-height: 1.5;}
+    main .container {padding: 0 20px;}
+    .common_price{flex-wrap: wrap;}
+    .spo_spe_header{width:50%}
+    .spo_spe_link{margin-left: 0;width: 100%;margin-top: 20px;}
+    .spo_spe_link .link-button{width:100%;height:50px}
+    h2{font-size:20px}
+    .pricing-faqs,.research-faqs{padding:45px 0}
+    .faq-questions-title{font-size:15px;}
+    .faq-chevron{margin-top:2px}
+    .faq-expandable-details[open] .faq-chevron{margin-top:4px}
+    .faq-questions-header{padding: 15px 15px 15px 0;}
+    .tab-content{padding-top:25px}
+    .pricing-category{flex-direction: column;justify-content: flex-start;align-items: flex-start;gap: 22px;}
+    .category-selection,.category-selection .filter-selection{width: 100%;}
+    .category-selection.open ul{width: auto;right: 20px;left: 20px;}
+    #sponsor-detail-section{padding:50px 0}
+    .sponsor_info{margin-top:0px;flex-wrap: wrap;gap:20px;}
+    .offering-text{border-bottom: 0;padding-bottom:25px}
+    .sponsor_parts{width:100%}
+    .sponsor_partner, .featured_partner, .comp_prod_partner{background-position: 50% 10px;padding-top: 75px;width: fit-content;padding-left: 0;margin: 0 auto;text-align: center;align-items: center;}
+    #pricing-information-wrapper{padding-bottom:40px}
+    #research-methodology-wrapper .static-image-center,#research-methodology-wrapper .static-image-bottom-right{display: none}
+    #research-methodology-wrapper #static-banner-image,#performance-algorithm-section, #leader-matrix{padding:50px 0}
+    #research-methodology-wrapper .page-container{gap:30px}
+    .performance-graph-container{padding-top:0}
+    .section-competencies-two-wrapper{margin-top: 50px;padding-top: 30px;}
+    #research-methodology-wrapper .page-container{padding:0}
+    #static-banner-image .about-page-container .page-info p {font-size: 15px;line-height: 1.5;}
+    #goodfirms-about-us-wrapper{padding-bottom:60px}
+    .trust-wrapper {padding-top: 70px;flex-direction: column;}
+    .goodfirms-about-us h2{font-size:26px}
+    #goodfirms-about-us-wrapper p {font-size: 14px;}
+    .trust-information {text-align: center;}
+    #goodfirms-stands{padding:50px 0}
+    .browse-bg-image{display: none}
+    .principal-info{padding-top:50px;gap: 30px 50px;width: auto;}
+    #specification-wrapper{padding:50px 0 70px 0}
+    .spec-block {width: 240px;}
+    .specification-container{gap: 50px 70px;padding-top:50px}
+    #client-wrapper{padding:50px 0}
+    #client-wrapper blockquote::after{display: none}
+    #client-wrapper blockquote::before{background-size: 22px;left: calc(50% - 11px);top: -25px;}
+    #client-wrapper blockquote{margin: 50px auto 30px auto;min-height: 155px;padding:10px 0;max-width: 480px;}
+    #partner-wrapper{padding:50px 0}
+    .partner-container p{text-align: center;margin-bottom:30px}
+    .goodfirms-about-us h2{margin-bottom:20px;text-align: center}
+    .headline-wrapper h1{font-size: 30px; line-height: 1.5;}
+    .hero{padding: 0 10px;}
+    .pricing-bar{flex-flow: column; padding:40px 10px;}
+    .pricing-text{width: 100%;}
+    .pricing-btn {display: flex;align-self: auto;margin-top: 20px;}
+    .pricing-btn a{padding: 10px 30px;}
+    .single-block::before{left:50%;}
+    .single-block::after{left: calc(50% - 15px);}
+    #client-wrapper{padding:50px 0; min-height: 580px;}
+    #client-wrapper blockquote::after{display: none}
+    #client-wrapper blockquote::before{background-size: 22px;left: calc(50% - 11px);top: -25px;}
+    #client-wrapper blockquote{margin: 50px auto 30px auto;min-height: 155px;padding:10px 0;max-width: 480px; font-size: 16px; line-height: 1.5;}
+    .write-review{padding: 70px 0}
+    .write-review-image svg{display:flex; padding: 0 50px;}
+    .write-review-description{padding: 0 20px;}
+    .write-review-wrapper h2{margin-bottom: 20px;}
+    .write-review-description p{font-size: 15px;}
+}
+
+@media (max-width:599px) {
+    .gf_plan{width:100%;border-radius:5px;}
+    .plan_featured,.plan_free{border-radius:5px;}
+    .plan_featured{border-left:1px solid var(--primary)}
+
+    .pricing_plan{gap:30px}
+    .plan_premium{margin-top:0}
+    .plan_sponsored{border-left:1px solid var(--orange);margin-top:0}
+    .plan_featured .gf_plan_bg,.plan_sponsored .gf_plan_bg{border-radius:0 0 5px 5px}
+
+    .plan-features-label button.collapse{display: block;cursor: pointer}
+    .plan-features-label{display: flex;justify-content: space-between;align-items: center;border-top: 1px solid var(--border-color);padding-top: 15px;}
+    .plan-features-label button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;display: inline-block;padding: 4px; content:"";position: relative;top: 0px;transform: rotate(-45deg);-webkit-transform: rotate(-45deg);}
+    .plan_details.open button.collapse::after{transform: rotate(45deg);-webkit-transform: rotate(45deg);;top: 0px;}
+    .spo_spe_feature {display: none;padding-bottom: 10px;}
+    .plan_details.open .spo_spe_feature{display: flex}
+    .listing_priority_box{padding:20px 0}
+    .plan_details{padding-bottom: 15px;border-bottom: 1px solid var(--border-color);margin-bottom: 25px;}
+    .principal-info{flex-direction: column;gap:40px}
+    .principal-block{text-align: center}
+    .partner-container{background-size:100%;padding-top: 55%;}
+
+}
+
+@media (max-width:480px) {
+    .gf_plan_bg{padding:25px}
+    .pricing_plan {margin-top: -110px;}
+    .spo_spe_price{flex-wrap: wrap;width: fit-content;justify-content: flex-end;max-width: 100px;}
+    .spo_spe_sign{text-align: right}
+    .spo-amount{margin-right:0}
+    .common_price{line-height:1.5;padding:30px 20px}
+    .pricing_div{border:none;border-top:1px solid var(--border-color);border-radius:0}
+    .pricing_div{margin:30px -20px 0 -20px}
+    .pricing_div .common_price:last-child{border-bottom:1px solid var(--border-color)}
+    ul.plan-menu li{padding-left:15px}
+    .leaders-matrix-view-box{background: none !important;}
+    .leaders-matrix-view-box{padding: 20px 25px;}
+    .leaders-matrix-view-box h3,#core-competencies h3{font-size:16px}
+    .transparent-box-title{font-size:18px}
+    .transparent-box{padding:20px 25px}
+    .faq-questions-group .flex.flex-wrap{flex-wrap: wrap}
+    .col-half{width:100%}
+    #goodfirms-faqs-wrapper #static-banner-image{padding:30px 0;min-height: 165px;height: auto;}
+    #goodfirms-faqs-wrapper #static-banner-image p{margin-bottom:0}
+    .directories-link{flex-direction: column;gap:25px;width:100%}
+    .directories-link a{width:100%}
+    .hero{padding: 0 20px;}
+    .price-title{margin-bottom: 0px;}
+    .signup-button{margin-top: 10px;}
+    .process-block{padding:30px 0;}
+    .marketing-page{padding: 30px 0 50px;}
+    .counter-block{padding: 50px 10px 0;}
+    .plan-feature{padding:20px;}
+    .write-review-image svg{max-width: 400px; height: auto;}
+    .write-review{padding: 50px 0;}
+    .goodfirms-process{padding:50px 30px;}
+    .block-img{display: none;}
+    .block-content{padding-left: 0;}
+}
+@media (max-width:424px) {
+    #client-wrapper blockquote{min-height: 180px;}
+    #goodfirms-about-us-wrapper h1{max-width:300px;margin: 0 auto 20px auto;}
+    .specification-block{padding:30px 20px}
+}
+@media (max-width:399px) {
+    #client-wrapper blockquote{min-height: 210px;}
+    .write-review-image svg{max-width: 350px;}
+}
+@media (max-width:374px) {
+    .plan-menu button{font-size:18px}
+}
+@media (max-width:349px) {
+    #client-wrapper blockquote{min-height: 230px;}
+    .write-review-image svg{max-width: 320px;}
+}

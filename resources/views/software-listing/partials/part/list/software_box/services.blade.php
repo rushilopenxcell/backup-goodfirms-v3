@@ -1,0 +1,44 @@
+<div class="firm-services ">
+    <div class="firm-pricing custom_tooltip" data-content="<i>Hourly Rate</i>" data-tooltip-position=".icon-wrapper">
+        <div class="icon-wrapper"><i class="price-icon"></i></div>
+        @if($software->pricing_plan == "free")
+            {{ "Free version" }}
+        @else
+            @if(isset($software->package['1']['price']))
+                {{ "$" . $software->package['1']['price'] . " " . \Illuminate\Support\Facades\Lang::get( 'listing.software_pricing.' . $software->package['1']['units'])}}
+            @else
+                {{ "Contact vendor" }}
+            @endif
+        @endif
+    </div>
+    <div class="firm-founded custom_tooltip" data-content="<i>Free Trial</i>" data-tooltip-position=".icon-wrapper">
+        <div class="icon-wrapper"><i class="founded-icon"></i></div>
+        @if(isset($software->trial_period))
+            {{ ($software->trial_period == 0) ? 'Available' : $software['trial_period'] . ' Days' }}
+        @else
+            {{ 'N/A' }}
+        @endif
+    </div>
+    <div class="firm-focus custom_tooltip" data-content="<i>Category Focus</i>" data-tooltip-position=".icon-wrapper">
+        <div class="icon-wrapper"><i class="focus-icon"></i></div>
+        <div class="focus-percentage-wrapper">
+            <div class="focus-percentage">
+                @if(isset($software->category_focus))
+                    <span>{{ (int)$software->category_focus }}%</span>Focus
+                @else
+                    @if( !empty( $software->categories ) )
+                        <span>{{ (int) ( 100 / count($software->categories)) }}%</span>Focus
+                    @else
+                        <span>{{ 100 }}%</span>Focus
+                    @endif
+                @endif
+            </div>
+            <div class="category-focus">
+                {{ $softwareCategory->name }}
+            </div>
+        </div>
+    </div>
+    <div class="addToCompareContainer">
+        <label><input name="addToCompare[{{ $software->_id }}]" type="checkbox" value="true">Add to Compare</label>
+    </div>
+</div>

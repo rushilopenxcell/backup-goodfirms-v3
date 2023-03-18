@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Models;
+
+use App\Contracts\Auth\MustWelcomeEmail;
+use Illuminate\Auth\Notifications\ResetPassword as ResetPasswordNotification;
+use App\Traits\MustWelcomeEmail as WelcomeEmail;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+
+/**
+ * @method static EloquentBuilder where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
+ */
+class User extends Authenticatable implements MustWelcomeEmail
+{
+    use HasApiTokens, HasFactory, Notifiable, WelcomeEmail;
+
+    const CREATED_AT = 'created';
+    const UPDATED_AT = 'updated';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'type',
+        'social_id',
+        'industry_code',
+        'public_url',
+        'profile_pic',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+    ];
+
+    /**
+     * Get the user's profile picture.
+     *
+     * @return Attribute
+     */
+    protected function profilePic(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => ( !empty($value) && $value != 'default.jpg' ) ? asset_url(config('global.user_picture_path.medium', '') . $value) : 'https://goodfirms-dev.s3.ap-south-1.amazonaws.com/avatars1/default.jpg',
+        );
+    }
+
+    /**
+     * Send the password reset notification.
+     *
+     * @param string $token
+     * @return void
+     */
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new ResetPasswordNotification($token));
+    }
+}

@@ -1,0 +1,332 @@
+<?php
+
+namespace App\Models;
+
+use App\Support\ServiceFilters;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class UsersFocus extends App
+{
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function focus(): BelongsTo
+    {
+        return $this->belongsTo(Focus::class);
+    }
+
+    /**
+     * Get company's full profile picture url.
+     * @return Attribute
+     */
+    protected function companyPic(): Attribute
+    {
+        return Attribute::make(
+            get: fn ($value) => ( $value == 'service.png' || $value == '' ) ? asset_url('services/service.png', true) : asset_url('services/general/' . rawurlencode( $value ), true),
+        );
+    }
+
+    public function scopeFilterQuery(Builder $query): Builder
+    {
+        $selectedReview = ServiceFilters::getOptimizeSelectedFilters('reviews', true);
+
+        return $query
+            ->when($selectedReview, function ($query) use ($selectedReview) {
+                $query->where('company_profiles.total_reviews', '>=', $selectedReview);
+            })
+            ->when(request()->query('services'), function ($query) {
+
+                $filterServiceCondition = ServiceFilters::getOptimizeSelectedFilters('services', true);
+                if (!empty($filterServiceCondition)) {
+
+                    foreach ($filterServiceCondition as $index => $serviceId) {
+                        $query->rightJoin('users_foci AS UF' . $index, function ($join) use ($index, $serviceId) {
+                            $join->on('UF' . $index . '.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where([
+                                    ['UF' . $index . '.is_active', 1],
+                                    ['UF' . $index . '.category_id', $serviceId],
+                                    ['UF' . $index . '.is_parent', 1]
+                                ]);
+                        });
+                    }
+                }
+            })
+            ->when(request()->query('industry'), function ($query) {
+
+                $filterIndustryCondition = ServiceFilters::getOptimizeSelectedFilters('industry', true);
+                if (!empty($filterIndustryCondition)) {
+
+                    foreach ($filterIndustryCondition as $iKey => $indId) {
+                        $query->rightJoin('company_industries AS CI' . $iKey, function ($join) use ($iKey, $indId) {
+                            $join->on('CI' . $iKey . '.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where([
+                                    ['CI' . $iKey . '.industry_id', $indId],
+                                    ['CI' . $iKey . '.percentage', '>', 0],
+                                ]);
+                        });
+                    }
+                }
+
+                return $query;
+            })
+            ->when(request()->query('rate'), function ($query) {
+
+                $rateCondition = ServiceFilters::getOptimizeSelectedFilters('rate', true);
+                if(!empty($rateCondition))
+                    $query->whereIn('hourly_rate', $rateCondition);
+
+                return $query;
+            })
+            ->when(request()->query('employees'), function ($query) {
+
+                $employeeCondition = ServiceFilters::getOptimizeSelectedFilters('employees', true);
+                if(!empty($employeeCondition))
+                    $query->whereIn('total_employees', $employeeCondition);
+
+                return $query;
+            });
+    }
+
+    public function scopeLocationQuery(Builder $query, array $queryParameter = []): Builder
+    {
+        /**
+         * @var $categoryId
+         * @var $sectionId
+         * @var $focusId
+         * @var $joinParent
+         * @var $parentFocusId
+         * @var $locationQuery
+         * @var $countrySlug
+         * @var $stateId
+         * @var $cityId
+         */
+        extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
+        $locationId = 0;
+
+        if ((request()->query('locationId', '') != '') && !$locationQuery)
+            $locationId = request()->query('locationId');
+
+        return $query
+            ->when($locationQuery, function ($query, $locationQuery) use ($countrySlug, $stateId, $cityId) {
+                if ($locationQuery === 'country') {
+                    $query->rightJoin('locations', function ($join) use ($countrySlug) {
+                        $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                            ->where([
+                                ['is_primary', true],
+                                ['country_name', $countrySlug]
+                            ]);
+                    });
+                } elseif ($locationQuery === 'state') {
+                    $query->rightJoin('locations', function ($join) use ($stateId) {
+                        $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                            ->where([
+                                ['is_primary', true],
+                                ['state_id', $stateId]
+                            ]);
+                    });
+                } elseif ($locationQuery === "city") {
+                    $query->rightJoin('locations', function ($join) use ($cityId) {
+                        $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                            ->where([
+                                ['is_primary', true],
+                                ['city_id', $cityId]
+                            ]);
+                    });
+                }
+
+                return $query;
+            })
+            ->when($locationId, function ($query, $locationId) {
+                return $query->rightJoin('locations', function ($join) use ($locationId) {
+                    $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                        ->where([
+                            ['is_primary', true],
+                            ['city_id', $locationId],
+                        ]);
+                });
+            });
+    }
+
+    public function scopeCommonParentQuery(Builder $query, array $queryParameter): Builder
+    {
+        /**
+         * @var $categoryId
+         * @var $sectionId
+         * @var $focusId
+         * @var $joinParent
+         * @var $parentFocusId
+         * @var $locationQuery
+         * @var $slug
+         * @var $countrySlug
+         * @var $stateId
+         * @var $cityId
+         */
+        extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
+
+        return $query
+            ->leftJoin('company_sponsor_categories', function ($join) use ($categoryId, $sectionId, $focusId) {
+                $join->on('company_sponsor_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where('company_sponsor_categories.category_id', $categoryId)
+                    ->where(function ($query) use ($sectionId, $focusId) {
+                        $query->where('company_sponsor_categories.global', 1)
+                            ->orWhere([
+                                ['company_sponsor_categories.global', 0],
+                                ['company_sponsor_categories.section_id', $sectionId],
+                                ['company_sponsor_categories.focus_id', $focusId],
+                                ['company_sponsor_categories.is_child', 0]
+                            ]);
+                    });
+            })
+            ->leftJoin('company_custom_ranks', function ($join) use ($categoryId, $sectionId, $focusId) {
+                $join->on('company_custom_ranks.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where([
+                        ['company_custom_ranks.category_id', $categoryId],
+                        ['company_custom_ranks.section_id', $sectionId],
+                        ['company_custom_ranks.focus_id', $focusId],
+                        ['company_custom_ranks.is_child', 0]
+                    ]);
+            })
+            ->when((request()->query('sort_by') == '1'), function ($query) use ($categoryId, $joinParent, $parentFocusId) {
+                return $query->leftJoin('average_review_categories', function ($join) use ($categoryId, $joinParent, $parentFocusId) {
+                    $join->on('average_review_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+                        ->where([
+                            ['average_review_categories.is_parent', $joinParent],
+                            ['average_review_categories.category_id', $categoryId],
+                            ['average_review_categories.focus_id', $parentFocusId],
+                        ]);
+                });
+            })
+            ->leftJoin('company_profiles', 'company_profiles.id', '=', 'users_foci.company_profile_id')
+            ->locationQuery($queryParameter)
+            ->filterQuery();
+    }
+
+    public function scopeCommonChildQuery(Builder $query, array $queryParameter): Builder
+    {
+        /**
+         * @var $categoryId
+         * @var $sectionId
+         * @var $focusId
+         * @var $parentFocusId
+         * @var $averageReviewFocusId
+         * @var $slug
+         * @var $countrySlug
+         * @var $stateId
+         * @var $cityId
+         * @var $locationQuery
+         */
+        extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
+
+        return $query
+            ->leftJoin('company_sponsor_categories', function ($join) use ($categoryId, $sectionId, $focusId, $parentFocusId) {
+                $join->on('company_sponsor_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where('company_sponsor_categories.category_id', $categoryId)
+                    ->where(function ($query) use ($sectionId, $focusId, $parentFocusId) {
+                        $query->where('company_sponsor_categories.global', 1)
+                            ->orWhere([
+                                ['company_sponsor_categories.global', 0],
+                                ['company_sponsor_categories.section_id', $sectionId],
+                                ['company_sponsor_categories.focus_id', $focusId],
+                                ['company_sponsor_categories.parent_focus_id', $parentFocusId],
+                                ['company_sponsor_categories.is_child', 1]
+                            ]);
+                    });
+            })
+            ->leftJoin('company_custom_ranks', function ($join) use ($categoryId, $sectionId, $focusId, $parentFocusId) {
+                $join->on('company_custom_ranks.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where([
+                        ['company_custom_ranks.category_id', $categoryId],
+                        ['company_custom_ranks.section_id', $sectionId],
+                        ['company_custom_ranks.parent_focus_id', $parentFocusId],
+                        ['company_custom_ranks.focus_id', $focusId],
+                        ['company_custom_ranks.is_child', 1]
+                    ]);
+            })
+            ->when((request()->query('sort_by') == '1'), function ($query) use ($categoryId, $averageReviewFocusId) {
+                return $query->leftJoin('average_review_categories', function ($join) use ($categoryId, $averageReviewFocusId) {
+                    $join->on('average_review_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+                        ->where([
+                            ['average_review_categories.is_parent', 0],
+                            ['average_review_categories.category_id', $categoryId],
+                            ['average_review_categories.focus_id', $averageReviewFocusId],
+                        ]);
+                });
+            })
+            ->leftJoin('company_profiles', 'company_profiles.id', '=', 'users_foci.company_profile_id')
+            ->locationQuery($queryParameter)
+            ->filterQuery();
+    }
+
+    public function scopeIndustryCommonQuery(Builder $query, array $queryParameter): Builder
+    {
+        /**
+         * @var $categoryId
+         * @var $industryId
+         */
+        extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
+
+        $locationId = false;
+        if (request()->query('locationId', '') != '')
+            $locationId = request()->query('locationId');
+
+        return $query
+            ->leftJoin('company_sponsor_categories', function ($join) use ($categoryId) {
+                $join->on('company_sponsor_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where([
+                        ['company_sponsor_categories.category_id', $categoryId],
+                        ['company_sponsor_categories.parent_focus_id', 0],
+                        ['company_sponsor_categories.focus_id', 0]
+                    ]);
+            })
+            ->rightJoin('company_industries', function ($join) use ($industryId) {
+                $join->on('company_industries.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where([
+                        ['company_industries.industry_id', $industryId]
+                    ]);
+            })
+            ->when((request()->query('sort_by') != '1'), function ($query) use ($categoryId, $industryId) {
+                return $query->leftJoin('industry_custom_ranks', function ($join) use ($categoryId, $industryId) {
+                    $join->on('industry_custom_ranks.company_profile_id', '=', 'users_foci.company_profile_id')
+                        ->where([
+                            ['industry_custom_ranks.category_id', $categoryId],
+                            ['industry_custom_ranks.industry_id', $industryId]
+                        ]);
+                });
+            })
+            ->when((request()->query('sort_by') == '1'), function ($query) use ($categoryId) {
+                return $query->leftJoin('average_review_categories', function ($join) use ($categoryId) {
+                    $join->on('average_review_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+                        ->where([
+                            ['average_review_categories.is_parent', 1],
+                            ['average_review_categories.category_id', $categoryId]
+                        ]);
+                });
+            })
+            ->leftJoin('company_profiles', 'company_profiles.id', '=', 'users_foci.company_profile_id')
+            ->when($locationId, function ($query, $locationId) {
+                return $query->rightJoin('locations', function ($join) use ($locationId) {
+                    $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                        ->where([
+                            ['is_primary', true],
+                            ['country_name', $locationId]
+                        ]);
+                });
+            })
+            ->filterQuery();
+    }
+
+    public static function getParentFocusPercentage($companiesListIds, $categoryId): array
+    {
+        return UsersFocus::whereIn('company_profile_id', $companiesListIds)
+            ->where([
+                ['category_id', $categoryId],
+                ['is_parent', 1]
+            ])
+            ->pluck('percentage', 'company_profile_id')
+            ->toArray();
+    }
+}

@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+class CompanyRecommendation extends App
+{
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'first_name',
+        'last_name',
+        'company_name',
+        'job_title',
+        'email',
+        'phone_number',
+        'category_id',
+        'budget',
+        'project_description'
+    ];
+}

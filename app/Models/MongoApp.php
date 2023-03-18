@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Models;
+
+use Exception;
+use MongoDB\BSON\ObjectID;
+use Jenssegers\Mongodb\Eloquent\Model;
+use Jenssegers\Mongodb\Eloquent\Builder as JenssegersEloquentBuilder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model as EloquentModel;
+use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
+use Illuminate\Database\Query\Builder as QueryBuilder;
+
+/**
+ * @method EloquentModel|EloquentBuilder firstOrFail($columns = ['*']) Execute the query and get the first result or throw an exception.
+ *
+ * @method static EloquentBuilder find($value)
+ * @method static EloquentBuilder where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
+ * @method static QueryBuilder whereIn($column, $values)
+ * @method static JenssegersEloquentBuilder raw($expression)
+ */
+class MongoApp extends Model
+{
+    use HasFactory;
+
+    protected $connection = 'mongodb';
+
+    /**
+     * The name of the "created at" column.
+     *
+     * @var string|null
+     */
+    const CREATED_AT = 'created';
+
+    /**
+     * The name of the "updated at" column.
+     *
+     * @var string|null
+     */
+    const UPDATED_AT = 'updated';
+
+    public static function isValidObjectId($id): bool
+    {
+        if ($id instanceof ObjectID)
+            return true;
+
+        try {
+            new ObjectID($id);
+            return true;
+        } catch (Exception $e) {
+            return false;
+        }
+    }
+}

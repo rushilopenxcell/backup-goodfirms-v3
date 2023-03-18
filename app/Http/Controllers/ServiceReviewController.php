@@ -1,0 +1,347 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Admin;
+use App\Models\Review;
+use App\Models\Country;
+use App\Models\Industry;
+use App\Models\Software;
+use Illuminate\Http\Request;
+use App\Models\CompanyProfile;
+use App\Models\SoftwareReview;
+use Illuminate\Http\JsonResponse;
+use App\Http\Middleware\CheckSSO;
+use Illuminate\Routing\Redirector;
+use Illuminate\Contracts\View\View;
+use App\Models\CompanyReviewerEmail;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use Algolia\AlgoliaSearch\SearchClient;
+use Illuminate\Contracts\Foundation\Application;
+use App\Notifications\User\ReviewSubmitted as UserReviewNotification;
+use App\Notifications\Admin\ReviewSubmitted as AdminReviewNotification;
+
+class ServiceReviewController extends Controller
+{
+    public function index($id = ''): Factory|View|Redirector|RedirectResponse|Application
+    {
+        $current_userId = 0;
+        $company = $software = [];
+
+        if (CheckSSO::user())
+            $current_userId = CheckSSO::user()->id;
+
+        if ($id) {
+            if (ctype_digit($id))
+                $company = CompanyProfile::where('is_active', true)->where('id', $id)->where('user_id', '!=', $current_userId)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating']);
+            else
+                $software = Software::query()->where('is_active', true)->where('_id', $id)->where('user_id', '!=', $current_userId)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average']);
+
+            if (empty($company) && empty($software))
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company/software');
+        }
+
+        return view('service-review.index', compact('software', 'company'));
+    }
+
+    public function findFirms(Request $request): JsonResponse|Redirector|RedirectResponse|Application
+    {
+        if ($request->ajax()) {
+
+            $filters = 'NOT user_id:' . CheckSSO::user()->id;
+            $query = $request->query('search', '');
+
+            $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
+            $companyIndex = $client->initIndex('companies');
+            $softwareIndex = $client->initIndex('softwares');
+
+            $res_companies = $companyIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 3]);
+            $res_software = $softwareIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 3]);
+
+            $curlResponse['companies']['total_records'] = $res_companies['nbHits'];
+            $curlResponse['software']['total_records'] = $res_software['nbHits'];
+            $curlResponse['companies']['data'] = $res_companies['hits'];
+            $curlResponse['software']['data'] = $res_software['hits'];
+
+            return response()->json($curlResponse);
+        } else
+            return redirect(route('home'));
+    }
+
+    public function companyReview($companyId, $id = ''): Factory|View|Redirector|RedirectResponse|Application
+    {
+        $metaTitle = 'Submit review about services of company';
+        $user = CheckSSO::user();
+        $current_userId = CheckSSO::user()->id;
+        $review = NULL;
+
+        if (ctype_digit($companyId)) {
+
+            $company = Review::checkCompany($companyId, $current_userId);
+            if ($company == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+
+            if ($user->companyReview($companyId)->exists())
+                return redirect()->route('writeReview')->with('error', 'Review is already submitted for this company');
+
+            if (!Cache::get('industries')) {
+
+                $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
+                Cache::put('industries', $industries);
+            }
+
+            $industries = Cache::get('industries');
+            $changeUrl = true;
+        } else
+            return redirect(route('writeReview'))->with('error', 'Please select valid company');
+
+        if ($id) {
+
+            $review = Review::where('id', $id)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
+            if (is_null($review)) {
+
+                if (!ctype_digit($id) && CompanyReviewerEmail::where('review_id', 0)->where('token', base64_decode($id))->doesntExist())
+                    return redirect()->route('company.review.add', ['companyId' => $company->id])->with('error', 'Invalid token');
+                else if (ctype_digit($id))
+                    return redirect()->route('company.review.add', ['companyId' => $company->id])->with('error', 'Invalid ID');
+                else {
+
+                    $review = Review::where('company_profile_id', $companyId)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->orderByDesc('updated')->first() ?? null;
+                    if (isset($review->id)) {
+
+                        $token = CompanyReviewerEmail::where('review_id', 0)->where('token', base64_decode($id))->first();
+                        if ($token) {
+
+                            $token->review_id = $review->id;
+                            $token->save();
+                            return redirect()->route('company.review.add', ['companyId' => $company->id, 'id' => $review->id]);
+                        }
+                    }
+                }
+            }
+        } else {
+
+            if ($company) {
+
+                $review = Review::where('company_profile_id', $companyId)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->orderByDesc('updated')->first() ?? null;
+                if (isset($review->id))
+                    return redirect()->route('company.review.add', ['companyId' => $company->id, 'id' => $review->id]);
+            }
+        }
+
+        $isAddForm = true;
+
+        return view('service-review.company.index', compact('metaTitle', 'company', 'companyId', 'industries', 'id', 'changeUrl', 'isAddForm', 'review'));
+    }
+
+    public function companyRatingForm($reviewId): Factory|View|Redirector|RedirectResponse|Application
+    {
+        $user = CheckSSO::user();
+        $review = Review::where('id', $reviewId)->where('reviewer_id', $user->id)->where('publish_status', 0)->with('categories:id')->first();
+
+        if ($review == null)
+            return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+        $companyId = $review['company_profile_id'];
+        if (ctype_digit($companyId)) {
+
+            $company = Review::checkCompany($companyId, $user->id);
+            if ($company == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+
+            $categories = $company->categories()->where('is_hide', 0)->get(['categories.name', 'categories.id'])->toArray();
+
+        } else
+            return redirect(route('writeReview'))->with('error', 'Please select valid company');
+
+        return view('service-review.company.rating', compact('company', 'companyId', 'reviewId', 'categories', 'review'));
+    }
+
+    public function companyRating(Request $request, $reviewId): RedirectResponse
+    {
+        $review = Review::where('id', $reviewId)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
+        $review->addOrUpdate($request->all(), CheckSSO::user());
+
+        return redirect()->route('review.reviewer', ['id' => $review->id]);
+    }
+
+    public function reviewer($id): Factory|View|Redirector|RedirectResponse|Application
+    {
+        $reviewer = CheckSSO::user();
+
+        $current_userId = $reviewer->id;
+        $company = $software = [];
+        $softwareId = $companyId = '';
+
+        if (ctype_digit($id)) {
+
+            $review = Review::where('id', $id)->where('reviewer_id', $current_userId)->where('publish_status', 0)->first();
+            if ($review == null)
+                return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+            $companyId = $review['company_profile_id'];
+            $company = Review::checkCompany($companyId, $current_userId);
+
+            if ($company == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+
+        } else {
+
+            $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
+            if ($review == null)
+                return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+            if ($review['reviewer_id'] != $current_userId)
+                return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+            $softwareId = $review->software_id;
+            $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
+
+            if ($software == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+        }
+
+        if (empty($company) && empty($software))
+            return redirect(route('writeReview'))->with('error', 'You can not add review to your own company/software');
+
+        $countries = Country::all('iso2', 'short_name')->pluck('short_name', 'iso2')->toArray();
+        $country_list = [];
+
+        foreach ($countries as $key => $value) {
+            $key = strtolower($key);
+            $country_list[$key] = $value;
+        }
+
+        return view('service-review.reviewer', compact('company', 'companyId', 'software', 'softwareId', 'id', 'country_list', 'reviewer', 'review'));
+    }
+
+    public function reviewSubmit(Request $request, $id): Factory|View|Redirector|RedirectResponse|Application
+    {
+        $data = $request->all();
+        $user = CheckSSO::user();
+        $current_userId = $user->id;
+        $company = $software = [];
+        $softwareId = $companyId = '';
+        $review = null;
+
+        if (ctype_digit($id)) {
+
+            $review = Review::where('id', $id)->where('reviewer_id', $current_userId)->where('publish_status', 0)->first();
+            if ($review == null)
+                return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+            $companyId = $review['company_profile_id'];
+            $company = Review::checkCompany($companyId, $current_userId);
+
+            if ($company == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+        } else {
+
+            $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
+            if ($review == null)
+                return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+            if ($review['reviewer_id'] != $current_userId)
+                return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+            $softwareId = $review->software_id;
+            $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
+
+            if ($software == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+        }
+
+        if (empty($company) && empty($software))
+            return redirect(route('writeReview'))->with('error', 'You can not add review to your own company/software');
+
+        $review->addOrUpdate($data, $user);
+
+        if ($review->step <= 2) {
+
+            $user->notify(new UserReviewNotification($review->client_name, $company->company_name ?? $software->name));
+            $admin = Admin::where('email', 'lakhan@openxcell.com')->where('is_admin', 1)->first();
+            $admin->notify(new AdminReviewNotification($review->client_name, $company->company_name ?? $software->name));
+        }
+
+        $review->step = 3;
+        $review->save();
+
+        return view('service-review.review-submit', compact('company', 'companyId', 'software', 'softwareId', 'id'));
+    }
+
+    public function companyReviewManage(Request $request, $companyId, $id = ''): RedirectResponse
+    {
+        $companyProfile = CompanyProfile::find($companyId);
+        $token = null;
+        $data = $request->all();
+
+        if (ctype_digit($id)) {
+
+            $review = Review::where('id', $id)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
+            if (is_null($review))
+                return redirect()->route('company.review.add', ['companyId' => $companyProfile->id]);
+
+        } else if ($id) {
+
+            if (CompanyReviewerEmail::where('review_id', 0)->where('token', base64_decode($id))->doesntExist())
+                return redirect()->route('company.review.add', ['companyId' => $companyProfile->id]);
+            else {
+                $token = CompanyReviewerEmail::where('token', base64_decode($id))->where('review_id', 0)->first();
+                $review = new Review();
+            }
+
+        } else
+            $review = new Review();
+
+        $user = CheckSSO::user();
+
+        $review->addOrUpdate($data, $user, $companyProfile);
+
+        if ($token) {
+            $token->review_id = $review->id;
+            $token->save();
+        }
+
+        return redirect()->route('companyRatingForm', ['id' => $review->id]);
+    }
+
+    public function updateProjectForm($id): Factory|View|Application|RedirectResponse
+    {
+        $review = Review::query()->where('id', $id)->where('publish_status', 0)->first();
+        if (is_null($review))
+            return redirect()->back()->with('error', "Invalid Review Id");
+
+        $company = $review->company;
+        $companyId = $company->id;
+
+        if (!Cache::get('industries')) {
+            $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
+            Cache::put('industries', $industries);
+        }
+
+        $industries = Cache::get('industries');
+
+        return view('service-review.company.index', compact('company', 'companyId', 'industries', 'id', 'review'));
+    }
+
+    public function updateProject(Request $request, $id): RedirectResponse
+    {
+        $review = Review::where('id', $id)->where('publish_status', 0)->first();
+        if (is_null($review))
+            return redirect()->back()->with('error', "Invalid Review Id");
+
+        $review->addOrUpdate($request->all(), CheckSSO::user(), $review->company);
+
+        return redirect()->route('companyRatingForm', ['id' => $review->id]);
+    }
+
+    //todo
+    //update project POST request
+    //update rating form - no need
+    //update rating post request -  no need
+    //update reviewer form - no need
+    //update and submit review post request - no need
+    //add a flag variable to define update or add operation. use it in blade files to change form submit urls accordingly. only in reviewer form nd project fomr
+}

@@ -1,0 +1,459 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Support\Arr;
+use App\Support\ArrayUtility;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Symfony\Component\VarDumper\VarDumper;
+
+class Menu extends App
+{
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
+
+    public function section(): BelongsTo
+    {
+        return $this->belongsTo(Section::class);
+    }
+
+    public function focus(): BelongsTo
+    {
+        return $this->belongsTo(Focus::class);
+    }
+
+    public static function relatedCategories($relatedCategories): array
+    {
+        $relatedCategoriesMenu = [];
+        $relatedMenus = Menu::with('section:id,slug')
+            ->whereIn('id', json_decode($relatedCategories))
+            ->where('tab', 'directory')
+            ->orderByRaw('FIELD(id,' . implode(', ', json_decode($relatedCategories)) . ')')
+            ->get([
+                'focus_id',
+                'tab',
+                'id',
+                'heading_text',
+                'slug',
+                'parent_focus_id',
+                'parent_focus_slug',
+                'category_id',
+                'is_parent',
+                'is_child',
+                'category_slug',
+                'section_id'
+            ])
+            ->toArray();
+
+        foreach ($relatedMenus as $rMenu) :
+
+            if (in_array($rMenu['focus_id'], config('global.SEO_SHORT_MENU_URL_ID')) ||
+                in_array($rMenu['parent_focus_id'], config('global.SEO_SHORT_MENU_URL_ID'))
+            )
+                $url = URL::to('/');
+            else if (in_array($rMenu['category_id'], config('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
+                $url = URL::to('/') . '/' . $rMenu['tab'] . '/' . $rMenu['section']['slug'] . '/' . $rMenu['category_slug'];
+            else
+                $url = URL::to('/') . '/' . $rMenu['category_slug'];
+
+            if ($rMenu['is_child'])
+                $url .= '/' . $rMenu['parent_focus_slug'] . '/' . $rMenu['slug'];
+            else if (!$rMenu['is_parent'])
+                $url .= '/' . $rMenu['slug'];
+
+            $relatedCategoriesMenu[$rMenu['id']] = [
+                'heading_text' => $rMenu['heading_text'],
+                'url' => $url
+            ];
+        endforeach;
+
+        return $relatedCategoriesMenu;
+    }
+
+    public static function checkPlatform($sectionSlug, $categorySlug, $menuSlug, $childSlug, $tab = 'directory')
+    {
+        $parentSectionSlug = '';
+        $menuList = [];
+
+        if (!Cache::get('categoryLists'))
+            static::menuCache();
+
+        $categoryLists = Cache::get('categoryLists');
+        $allSectionIdSlugList = Cache::get('allSectionIdSlugList');
+        $categoryViseSectionLists = Cache::get('categoryViseSectionLists');
+        $level3CategoryViseSectionLists = Cache::get('level3CategoryViseSectionLists');
+        $parentCategoryViseSectionLists = Cache::get('parentCategoryViseSectionLists');
+        $parentMenuItemList = Cache::get('parentMenuItemList');
+
+        if (isset($categoryLists[$categorySlug]))
+            $categoryId = $categoryLists[$categorySlug];
+        else
+            $categoryId = '';
+
+        if ($categoryId) {
+
+            if ($childSlug)
+                $sectionId = $level3CategoryViseSectionLists[$categoryId][$sectionSlug];
+            else
+                $sectionId = $categoryViseSectionLists[$categoryId][$sectionSlug];
+
+            if ($sectionId) {
+
+                $menuList = $tabConditions = [];
+                $count = 0;
+
+                if (!$menuSlug) {
+
+                    $menuSlug = $categorySlug;
+
+                    $parentSectionSlug = $sectionSlug;
+                    $menuList = $parentMenuItemList[$tab][$categoryId];
+                } else {
+
+                    if ($childSlug) {
+
+                        $level3ChildMenuItemList = Cache::store('file')->get('level3ChildMenuItemList');
+
+                        if (isset($level3ChildMenuItemList[$tab][$categoryId][$menuSlug][$childSlug]))
+                            $menuList = $level3ChildMenuItemList[$tab][$categoryId][$menuSlug][$childSlug];
+                        else
+                            return false;
+                    } else {
+
+                        $level2ChildMenuItemList = Cache::store('file')->get('level2ChildMenuItemList');
+
+                        if (isset($level2ChildMenuItemList[$tab][$categoryId][$menuSlug]))
+                            $menuList = $level2ChildMenuItemList[$tab][$categoryId][$menuSlug];
+                        else
+                            return false;
+                    }
+
+                    $parentSectionId = $parentCategoryViseSectionLists[$categoryId][$tab];
+                    $parentSectionSlug = $allSectionIdSlugList[$parentSectionId];
+                }
+
+                if (!empty($menuList)) {
+
+                    if ($menuList['section_id'] == $sectionId && $menuList['category_id'] == $categoryId) {
+
+                        $tabViseMenuList['directory'] = $parentMenuItemList['directory'][$categoryId]['category_slug'];
+
+                        if (!$childSlug) {
+
+                            $tabConditions = [['focus_id', $menuList['focus_id']], ['is_active', 1], ['section_id', $sectionId], ['category_id', $categoryId], ['tab', 'research'],
+                                ['is_child', false]];
+                            $count = Menu::where($tabConditions)->count();
+
+                            if (isset($parentMenuItemList['research'][$categoryId]) && ($count == 1))
+                                $tabViseMenuList['research'] = $parentMenuItemList['research'][$categoryId]['category_slug'];
+                        } else {
+
+                            $tabConditions = [['focus_id', $menuList['focus_id']], ['is_active', 1], ['section_id', $sectionId], ['category_id', $categoryId], ['tab', 'research'],
+                                ['is_child', true], ['parent_focus_slug', $menuSlug], ['slug', $childSlug]];
+                            $count = Menu::where($tabConditions)->count();
+
+                            if (isset($parentMenuItemList['research'][$categoryId]) && ($count == 1))
+                                $tabViseMenuList['research'] = $parentMenuItemList['research'][$categoryId]['category_slug'];
+                        }
+
+                        $menuList['tab_links'] = $tabViseMenuList;
+                        $menuList['parent_section_slug'] = $parentSectionSlug;
+                        $menuList['second_level_parent_section'] = '';
+
+                        if ($menuList['parent_section_id'] > 0)
+                            $menuList['second_level_parent_section'] = $allSectionIdSlugList[$menuList['parent_section_id']];
+
+                        return $menuList;
+                    } else
+                        return false;
+
+                } else
+                    return false;
+
+            } else
+                return false;
+        } else
+            return false;
+    }
+
+    public static function menuCache()
+    {
+        $level2ChildMenuItemList = $level3ChildMenuItemList = $registeredCountries = [];
+        $allCategory = Category::where('is_active', 1)->get(['id', 'slug', 'slug2']);
+        $allCategorySlug = Arr::pluck($allCategory, 'id', 'slug');
+        $allCategorySlug2 = Arr::pluck($allCategory, 'id', 'slug2');
+        $categoryLists = array_merge($allCategorySlug, $allCategorySlug2);
+
+        foreach ($categoryLists as $key => $link) {
+            if ($key === '')
+                unset($categoryLists[$key]);
+        }
+
+        Cache::put('categoryLists', $categoryLists);
+
+        $allSectionIdSlugList = Section::get(['id', 'slug']);
+        $allSectionIdSlugList = Arr::pluck($allSectionIdSlugList, 'slug', 'id');
+        Cache::put('allSectionIdSlugList', $allSectionIdSlugList);
+
+        $categoryViseSectionLists = Section::where('parent_section_id', 0)->get(['id', 'slug', 'category_id']);
+        $categoryViseSectionLists = ArrayUtility::combine($categoryViseSectionLists, '{n}.slug', '{n}.id', '{n}.category_id');
+        Cache::put('categoryViseSectionLists', $categoryViseSectionLists);
+
+        $level3CategoryViseSectionLists = Section::where('parent_section_id', '>', 0)->get(['id', 'slug', 'category_id']);
+        $level3CategoryViseSectionLists = ArrayUtility::combine($level3CategoryViseSectionLists, '{n}.slug', '{n}.id', '{n}.category_id');
+        Cache::put('level3CategoryViseSectionLists', $level3CategoryViseSectionLists);
+
+        $parentCategoryViseSectionLists = Menu::where([
+            ['is_active', 1],
+            ['is_parent', 1],
+        ])->get(['tab', 'category_id', 'section_id']);
+        $parentCategoryViseSectionLists = ArrayUtility::combine($parentCategoryViseSectionLists, '{n}.tab', '{n}.section_id', '{n}.category_id');
+        Cache::put('parentCategoryViseSectionLists', $parentCategoryViseSectionLists);
+
+        $parentMenuItemList = Menu::where([
+            ['is_active', 1],
+            ['is_parent', 1],
+        ])->whereIn('tab', ['directory', 'research'])->get()->toArray();
+        $parentMenuItemList = ArrayUtility::combine($parentMenuItemList, '{n}.category_id', '{n}', '{n}.tab');
+        Cache::put('parentMenuItemList', $parentMenuItemList);
+
+        $directoryMenu = Menu::where([
+            ['is_active', 1],
+            ['is_parent', false],
+            ['is_child', false],
+            ['tab', 'directory'],
+        ])->get()->toArray();
+        $level2ChildMenuItemList['directory'] = ArrayUtility::combine($directoryMenu, '{n}.slug', '{n}', '{n}.category_id');
+        $researchMenu = Menu::where([
+            ['is_active', 1],
+            ['is_parent', false],
+            ['is_child', false],
+            ['tab', 'research'],
+        ])->get()->toArray();
+        $level2ChildMenuItemList['research'] = ArrayUtility::combine($researchMenu, '{n}.slug', '{n}', '{n}.category_id');
+        Cache::store('file')->put('level2ChildMenuItemList', $level2ChildMenuItemList);
+
+        $directoryMenu = Menu::where([
+            ['is_active', 1],
+            ['is_parent', false],
+            ['is_child', true],
+            ['tab', 'directory'],
+        ])->get()->toArray();
+
+        foreach ($directoryMenu as $dvalue) {
+            $level3ChildMenuItemList['directory'][$dvalue['category_id']][$dvalue['parent_focus_slug']][$dvalue['slug']] = $dvalue;
+        }
+
+        $researchMenu = Menu::where([
+            ['is_active', 1],
+            ['is_parent', false],
+            ['is_child', true],
+            ['tab', 'research'],
+        ])->get()->toArray();
+
+        foreach ($researchMenu as $drvalue) {
+            $level3ChildMenuItemList['research'][$drvalue['category_id']][$drvalue['parent_focus_slug']][$drvalue['slug']] = $drvalue;
+        }
+
+        Cache::store('file')->put('level3ChildMenuItemList', $level3ChildMenuItemList);
+
+        $all_countries = Location::where('country_name', '!=', '')->select('country_name')->distinct()->get()->toArray();
+        $all_countries = Arr::pluck($all_countries, 'country_name');
+
+        $countries = Country::whereIn('iso2', $all_countries)->select('iso2', 'short_name')->get()->toArray();
+        $countries = Arr::pluck($countries, 'short_name', 'iso2');
+        asort($countries);
+        $registeredCountries = array_change_key_case($countries, CASE_LOWER);
+        Cache::put('registeredCountries', $registeredCountries);
+    }
+
+    public static function getParentMenuList(string $focus = 'directory', array $categoriesId = []): array
+    {
+        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'tab', 'is_hide', 'is_active'])
+            ->where([
+                ['menus.is_active', 1],
+                ['menus.is_parent', 1],
+                ['menus.is_hide', 0],
+                ['menus.tab', $focus]
+            ])
+            ->whereIn('menus.category_id', $categoriesId)
+            ->with([
+                'category:id,name,slug,is_hide,is_active,static_title',
+                'section:id,name,slug,menu_name,category_id',
+                'focus:id,name,category_id,section_id'
+            ])
+            ->orderBy('id')
+            ->get()
+            ->toArray();
+    }
+
+    public static function getChildMenuList(string $focus = 'directory', array $categoriesId = []): array
+    {
+        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'tab', 'is_hide', 'is_active'])
+            ->where([
+                ['is_active', 1],
+                ['is_parent', 0],
+                ['is_hide', 0],
+                ['is_child', 0],
+                ['tab', $focus]
+            ])
+            ->whereIn('category_id', $categoriesId)
+            ->with([
+                'category:id,name,slug,is_hide,is_active,static_title',
+                'section:id,name,slug,menu_name,category_id',
+                'focus:id,name,category_id,section_id'
+            ])
+            ->orderBy('id')
+            ->get()
+            ->toArray();
+    }
+
+    public static function getThirdLevelMenuList(string $focus = 'directory', array $categoriesId = []): array
+    {
+        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'tab', 'is_hide', 'is_active'])
+            ->where([
+                ['is_active', 1],
+                ['is_parent', 0],
+                ['is_hide', 0],
+                ['is_child', 1],
+                ['tab', $focus]
+            ])
+            ->whereIn('category_id', $categoriesId)
+            ->with([
+                'category:id,name,slug,is_hide,is_active,static_title',
+                'section:id,name,slug,menu_name,category_id',
+                'focus:id,name,category_id,section_id'
+            ])
+            ->orderBy('id')
+            ->get()
+            ->toArray();
+    }
+
+    public static function getSEOChildMenuList(): array
+    {
+        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'tab', 'is_hide', 'is_active'])
+            ->where([
+                ['is_active', 1],
+                ['is_child', 1],
+                ['tab', 'directory'],
+                ['parent_focus_id', 99]
+            ])
+            ->with([
+                'category:id,name,slug,is_hide,is_active,static_title',
+                'section:id,name,slug,menu_name,category_id',
+                'focus:id,name,category_id,section_id'
+            ])
+            ->orderBy('id')
+            ->get()
+            ->toArray();
+    }
+
+    public static function getMenuItems($focus = 'directory'): array
+    {
+        $newChild = $secList = [];
+        $categoriesId = Category::getActiveCategoriesId();
+        $parentMenuList = self::getParentMenuList($focus, $categoriesId);
+        $childMenuList = self::getChildMenuList($focus, $categoriesId);
+        $thirdLevelMenuList = self::getThirdLevelMenuList($focus, $categoriesId);
+        $seoChildMenuList = self::getSEOChildMenuList();
+
+        foreach ($childMenuList as $index => $menu) {
+            $newChild[$menu['category_id']][] = $menu;
+        }
+
+        foreach ($newChild as $index => $child) {
+
+            $sectionsId = ArrayUtility::extract($child, '{n}.section.id');
+            $sectionsName = ArrayUtility::extract($child, '{n}.section.menu_name');
+
+            $sectionsId = array_unique($sectionsId);
+            $sectionsName = array_unique($sectionsName);
+
+            $secList[$index] = array_combine($sectionsId, $sectionsName);
+        }
+
+        $menuList = [
+            'parent' => $parentMenuList,
+            'child' => $newChild,
+            'section' => $secList
+        ];
+
+        array_push($menuList['parent'], $menuList['child'][13][0]);
+        $seoChildSectionsId = array_unique( ArrayUtility::extract($seoChildMenuList, '{n}.section_id'));
+        $seoChildResults = ArrayUtility::combine($seoChildMenuList, '{n}.focus_id', '{n}', '{n}.parent_focus_id');
+
+        $childSection = Section::whereIn('id', $seoChildSectionsId)->get()->toArray();
+        $childSection = ArrayUtility::combine($childSection, '{n}.id', '{n}.menu_name');
+
+        $menuList['child'][99] = $seoChildResults[99];
+        $menuList['section'][99] = $childSection;
+
+        Cache::put('menuItems', $menuList);
+        return $menuList;
+    }
+
+    public static function menuList()
+    {
+        if (!Cache::get('menuItems'))
+            self::getMenuItems();
+
+        $menuItems = Cache::get('menuItems');
+        $temp['parent'] = $menuItems['parent'];
+        $temp['parent'][4] = $menuItems['parent'][10];
+        $temp['parent'][5] = $menuItems['parent'][6];
+        $temp['parent'][6] = $menuItems['parent'][32];
+        $temp['parent'][7] = $menuItems['parent'][7];
+        $temp['parent'][8] = $menuItems['parent'][8];
+        $temp['parent'][9] = $menuItems['parent'][11];
+        $temp['parent'][10] = $menuItems['parent'][14];
+        $temp['parent'][11] = $menuItems['parent'][13];
+        $temp['parent'][12] = $menuItems['parent'][12];
+        $temp['parent'][13] = $menuItems['parent'][9];
+        $temp['parent'][14] = $menuItems['parent'][4];
+        $temp['parent'][15] = $menuItems['parent'][15];
+        $temp['parent'][16] = $menuItems['parent'][16];
+        $temp['parent'][17] = $menuItems['parent'][17];
+        $temp['parent'][18] = $menuItems['parent'][18];
+        $temp['parent'][19] = $menuItems['parent'][19];
+        $temp['parent'][20] = $menuItems['parent'][20];
+        $temp['parent'][21] = $menuItems['parent'][21];
+        $temp['parent'][22] = $menuItems['parent'][22];
+        $temp['parent'][23] = $menuItems['parent'][23];
+        $temp['parent'][24] = $menuItems['parent'][24];
+        $temp['parent'][25] = $menuItems['parent'][25];
+        $temp['parent'][26] = $menuItems['parent'][26];
+        $temp['parent'][27] = $menuItems['parent'][27];
+        $temp['parent'][28] = $menuItems['parent'][28];
+        $temp['parent'][29] = $menuItems['parent'][29];
+        $temp['parent'][30] = $menuItems['parent'][30];
+        $temp['parent'][31] = $menuItems['parent'][31];
+        $temp['parent'][32] = $menuItems['parent'][5];
+        $menuItems['parent'] = $temp['parent'];
+
+        foreach ($menuItems['section'] as $outerIndex => $sections) {
+
+            $temp = $lastField = $countryField = [];
+
+            foreach ($sections as $index => $section) {
+
+                if ($section == 'Countries' || $section == 'States' || $section == 'Cities') {
+
+                    if ($section == 'Countries')
+                        $countryField[$index] = $section;
+                    else
+                        $lastField[$index] = $section;
+
+                } else
+                    $temp[$index] = $section;
+            }
+
+            $menuItems['section'][$outerIndex] = $temp + $countryField + $lastField;
+        }
+
+        return $menuItems;
+    }
+}

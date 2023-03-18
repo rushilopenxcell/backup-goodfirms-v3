@@ -1,0 +1,97 @@
+
+
+.body_signin { background-color: var(--background); }
+
+.p_70 { padding:60px 0; }
+textarea, select, input:not([type="radio"]):not([type="checkbox"]):not([type="submit"]):not([type="button"]):not([type="image"]):not([type="file"])
+{ background-color: var(--white); font-family: var(--primary-font); border-radius: var(--border-radius); color: var(--secondary); border: 1px solid var(--border-color); padding:12px 20px; margin:0; font-size:15px; font-weight:400; width: 100%; }
+.btn a, .sumbit_btn { border: 1px solid var(--primary); background-color: var(--primary); color: var(--white); border-radius: var(--border-radius); padding: 12px 20px; display: inline-block; vertical-align: top; width: 100%; font-size: 15px; line-height: 18px; transition: var(--transition); cursor: pointer; }
+.btn a:hover, .sumbit_btn:hover { background-color: var(--hover-color); color: var(--white); }
+
+.btn.border_btn a { background-color: var(--white); color: var(--primary); }
+.btn.border_btn a:hover { background-color: var(--primary); color: var(--white); }
+
+/* .signin_section { height: 100vh; display: flex; align-items: center; justify-content: center; flex-flow: row wrap; overflow-y: scroll; } */
+.signin_section .signin_row { max-width: 480px; margin: 0 auto; }
+.signin_section .signin_logo { line-height: 0; margin-bottom: 50px; }
+.signin_section .signin_card { background-color: var(--white); padding:50px; box-shadow: var(--box-shadow); transition: max-height 0.25s ease-in; border-radius: var(--border-radius)}
+.signin_section .signin_title { margin-bottom: 30px; }
+.signin_section .signin_title .txt { color: var(--gray); }
+
+.google_btn{margin-top:30px}
+.signin_social a{ position: relative; padding: 13px 50px; display: inline-block; vertical-align: top; width: 100%;font-size:16px; line-height: 19px; border-radius: var(--border-radius);color: var(--white); }
+.signin_social a .icon { position: absolute; top: 50%; transform: translateY(-50%); left: 15px; }
+.signin_social a:after { position: absolute; content: "";  width: 1px; top: 7px; left: 50px; bottom: 7px; }
+.google_btn a {  background-color: #DC3F3F;   }
+.google_btn a:hover { color: var(--white); background-color: #CC2525; }
+.google_btn a:after { background-color: #c82f2f;  }
+.linkedin_btn a { background-color: #0077B7;  }
+.linkedin_btn a:hover { color: var(--white); background-color: #00659c; }
+.linkedin_btn a:after {  background-color: #02669B;  }
+
+
+.signin_section .signin_card .signin_or { position: relative; padding: 30px 0; font-size: 15px; line-height: 18px; }
+.signin_section .signin_card .signin_or span { position: relative; display: inline-block; vertical-align: top; background-color: #fff; padding: 0 20px; z-index: 99; }
+.signin_section .signin_card .signin_or:after { position: absolute; content: ""; background-color: var(--border-color); left: 0; right: 0; top: 50%; transform: translateY(-50%); height: 1px; }
+
+.signin_section .signin_bottom_txt { font-size: 13px; margin-top: 30px;color: var(--gray) }
+
+.signin_form { opacity: 0; visibility: hidden; height: 0; transition:max-height 0.25s ease-in; }
+.signin_form.signin_form_show { opacity: 1; visibility: visible; height: auto; transition:max-height 0.25s ease-in; }
+.singin_btn.singin_btn_hide { opacity: 0; visibility: hidden; height: 0; }
+
+.backto_login a { display: inline-block; vertical-align: middle; }
+.backto_login a .icon { display: inline-block; vertical-align: middle; line-height: 0; margin-right:11px; }
+.backto_login { text-align: center; margin-top: 30px; }
+
+.signin_title .check_icon { margin-bottom:20px; line-height:0; }
+
+
+
+@media (min-width: 992px) {
+
+
+
+}
+
+
+
+
+@media (max-width: 1366px) {
+
+
+
+}
+
+@media (max-width: 1199px) {
+
+
+
+
+}
+
+
+@media (max-width: 991px) {
+
+
+
+}
+
+@media (max-width: 767px) {
+    h3 { font-size: 22px; }
+    .p_70 { padding: 60px 0; }
+    .signin_section .signin_row { max-width: 100%; }
+    .signin_section .signin_logo { margin-bottom: 30px; }
+    .signin_section .signin_card { padding: 40px 30px; }
+    .signin_section .signin_bottom_txt { margin-top: 30px;}
+
+}
+
+@media (max-width: 480px) {
+
+    .linkedin_btn a ,.google_btn a { padding: 13px 10px 13px 50px; }
+    .signin_section .signin_card {
+        padding: 30px 20px;
+    }
+
+}

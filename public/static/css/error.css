@@ -1,0 +1,29 @@
+
+.error-page{background:#fff;padding:120px 0 140px;}
+.error-section{display: flex;justify-content: space-evenly;;align-items: center;}
+.error-description{width:450px}
+.error-description h1{font-size:36px;margin-bottom:25px}
+.error-description p{font-size:18px;color: var(--gray);margin-bottom:20px}
+.error-description a{width:auto; display: inline-block; height: 46px; line-height: 46px;}
+.other-pages {margin-top: 25px;}
+.pages-link{display: grid; grid-template-columns: auto auto; max-width: 500px;}
+.other-pages p{ color: #00174A; padding-bottom:0px;}
+.other-pages a { padding: 10px; border: 1px solid #e4e8f2; border-radius: 5px;text-decoration: none;color: var(--primary);display: inline-block;height: 36px;line-height: 15px; margin-right: 15px; margin-bottom: 15px; min-width: 165px; position: relative; text-align:left;}
+.other-pages a:hover{background-color: var(--background);    border-color: var(--background);}
+.other-pages a::after {background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='8' xmlns:v='https://vecta.io/nano'%3E%3Cpath d='M.692 7.023l.951.951 3.999-3.999L1.644-.024.692.927 3.74 3.975z' fill='%233A7AF3'/%3E%3C/svg%3E");background-repeat: no-repeat no-repeat;background-position: center center;background-size: cover;content: "";height: 8px;width: 6px;margin: 0px 0 0 5px;display: inline-block; position: absolute;right: 10px;top: 14px;}
+
+@media (max-width:1023px) {
+.error-page{padding: 50px 20px 80px;}
+.error-section{flex-direction: column-reverse;}
+.error-description {width: 100%; text-align: center;}
+.error-description h1{font-size:30px;}
+.error-description p{font-size:15px;}
+.other-pages{margin-top: 30px;}
+.pages-link{margin: 0 auto;}
+.error-image {text-align: center;}
+.error-image svg{width: 80%; height: auto; margin-bottom: 30px;;}
+}
+
+@media (max-width:480px) {
+.pages-link{grid-template-columns: auto ;}    
+}

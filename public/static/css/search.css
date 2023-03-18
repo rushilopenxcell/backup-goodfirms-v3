@@ -1,0 +1,129 @@
+@media (min-width:1025px) { main .container { max-width:1054px }}
+
+.search-header{height:165px}
+.search-query{height: 165px;display: flex;justify-content: center;align-items: center;font-size: 22px;gap: 5px;}
+.search-results-wrapper{background: var(--white);padding:30px 0}
+.search-container{border: 1px solid var(--border-color);border-radius: var(--border-radius)}
+.search-container h2{display: flex;margin:0;height:80px;align-items: center;font-size:24px;padding-left:25px;border-bottom:1px solid var(--border-color)}
+.search-container .firm-wrapper,.search-article-wrapper {display:flex;padding:25px;border-bottom:1px solid var(--border-color)}
+.search-article-wrapper{flex-direction: column;gap: 15px;color: var(--gray);}
+.search-container .firm-logo {display: flex;width: 86px;height: 86px;margin-right: 20px;justify-content: center;align-items: center;border-radius: 10px;border: 1px solid var(--border-color);overflow: hidden;position: relative;}
+.search-container .firm-logo img[alt] {
+    font-size: 0;
+}
+.search-container .firm-logo img {
+    max-height: 84px;
+    max-width: 84px;
+}
+.search-container .firm-information{display: flex;flex-direction: column;justify-content: space-between;width: calc( 100% - 106px);}
+.search-container .firm-information h3{font-size:22px;font-weight:400;margin-bottom:0;color: var(--secondary);line-height: normal;}
+.search-results-wrapper a{color: var(--secondary)}
+.search-results-wrapper em{font-style: normal;font-weight: 600;}
+.search-container .tagline{color: var(--gray)}
+.search-results-wrapper a:hover,.search-results-wrapper a:focus{color: var(--primary)}
+.review-link-wrapper {
+    display: flex;
+}
+.review-link-wrapper a {
+    display: flex;
+    gap: 15px;
+}.star-container {
+     width: 107px;
+     height: 18px;
+     position: relative;
+ }
+.profile-star {
+    background: url(https://assets.goodfirms.co/images/firm-empty-star.svg) repeat-x;
+    width: 107px;
+    position: absolute;
+    z-index: 2;
+    height: 18px;
+}
+.fstar {
+    background: #ff7042;
+    z-index: 1;
+}
+.estar, .fstar {
+    position: absolute;
+    height: 18px;
+    left: 0;
+}
+.review-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--secondary);
+    font-weight: 600;
+}
+.review-count {
+    font-weight: 400;
+    color: var(--primary);
+    background: url(https://assets.goodfirms.co/images/firm-arrow-right.svg) no-repeat 100% 7px;
+    padding-right: 15px;
+}
+.search-container .firm-wrapper:last-child{border-bottom:0}
+
+.review-link-wrapper a:hover{color: var(--hover-color)}
+a.show-all-results{height: 35px;border: 1px solid var(--border-color);border-radius: var(--border-radius);align-items: center;justify-content: center;font-size: 14px;font-weight: 600;color: var(--primary);cursor: pointer;display: flex;gap: 8px;width: max-content;padding: 0 20px;margin: 0 auto;}
+a.show-all-results::after {
+    background: url(https://assets.goodfirms.co/images/firm-arrow-down.svg) no-repeat 0 0;
+    content: "";
+    height: 5px;
+    width: 8px;
+    margin: 2px 0 0 5px;
+}
+.show-all-results:hover{background: #EEF5FC;border-color: #EEF5FC;}
+.search-section{margin-bottom:50px}
+.view-all-results{margin-top:30px}
+.search-category-wrapper{padding:5px 25px}
+.categories-search h2{margin-bottom:20px}
+.search-category-wrapper:last-child{padding-bottom:25px}
+.search-category-wrapper a{font-size:18px;color: var(--primary)}
+.search-category-wrapper a:hover{color: var(--hover-color)}
+a.read_more_article{color: var(--primary)}
+a.read_more_article:hover{color: var(--hover-color)}
+
+.search-article-wrapper h3{font-size: 22px;font-weight: 400;margin-bottom: 0;color: var(--secondary);}
+.search-article-wrapper:last-child{border-bottom:0}
+.no-search-result-text-detail{padding:70px 0;text-align: center;background: var(--white)}
+.no-search-result-text-detail h1{font-size:28px;max-width:390px;padding: 50px 0 20px 0;margin:0 auto}
+.no-search-result-text-detail p{color: var(--gray)}
+
+
+@media (max-width:1024px) {
+    .search-container h2{font-size:22px}
+    .firm-information h3,.search-article-wrapper h3{font-size:20px}
+    .no-search-result-text-detail h1{font-size:24px;}
+}
+
+
+@media (max-width:767px) {
+    .search-query{height:96px;font-size:16px}
+    .search-header{height:96px}
+.tagline{display: none}
+    .search-container .firm-logo{width:50px;height: 50px;margin-right: 15px;}
+    .search-container .firm-logo img {max-height: 48px;max-width: 48px;}
+    .search-container h2{font-size:18px;height:60px}
+    .search-container .firm-information h3, .search-article-wrapper h3{font-size:16px;line-height: 1.5;}
+    .search-container .firm-wrapper, .search-article-wrapper{padding:15px}
+    .search-category-wrapper a{font-size:16px}
+    .search-category-wrapper {
+        padding: 2px 15px;
+    }
+    .search-category-wrapper:last-child {
+        padding-bottom: 15px;
+    }
+    .categories-search h2 {
+        margin-bottom: 10px;
+    }
+    .search-container .firm-information{width: calc( 100% - 50px);}
+    .no-search-result-text-detail{padding:50px 0}
+    .no-search-result-text-detail h1{font-size:20px;padding:30px 10px 10px 10px}
+}
+
+
+@media (max-width:480px) {
+    .search-container .review-count{display: none}
+    .search-container .firm-information{justify-content: space-around;gap: 5px;}
+
+}

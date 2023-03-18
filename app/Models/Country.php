@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Casts\Attribute;
+
+class Country extends App
+{
+    /**
+     * Get the user's profile picture.
+     *
+     * @return Attribute
+     */
+    protected function fullName(): Attribute
+    {
+        return Attribute::make(
+            get: fn($value) => @(config('country', []))[$value],
+        );
+    }
+
+    public static function getCountryNameByISO2($iso2)
+    {
+        return self::query()->where('iso2', $iso2)->first()->short_name;
+
+    }
+}

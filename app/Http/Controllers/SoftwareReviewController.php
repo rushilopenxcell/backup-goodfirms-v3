@@ -1,0 +1,258 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Software;
+use MongoDB\BSON\ObjectId;
+use Illuminate\Http\Request;
+use App\Models\SoftwareReview;
+use App\Models\SoftwareCategory;
+use Illuminate\Http\JsonResponse;
+use App\Http\Middleware\CheckSSO;
+use Illuminate\Routing\Redirector;
+use Illuminate\Contracts\View\View;
+use App\Models\SoftwareReviewRequest;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\Foundation\Application;
+
+class SoftwareReviewController extends Controller
+{
+    public function softwareReviewForm($softwareId, $id = ''): Factory|View|Redirector|RedirectResponse|Application
+    {
+        $current_userId = 0;
+        $categories = $integrate_software_lists = $used_software_lists = [];
+        $review = null;
+
+        if (CheckSSO::user())
+            $current_userId = CheckSSO::user()->id;
+
+        if ($softwareId) {
+
+            $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
+            if ($software == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own software');
+
+            $changeUrl = true;
+
+            foreach ($software['categories'] as $value) {
+                $categories[] = $value['type'];
+            }
+
+            $softwareCategory = SoftwareCategory::whereIn('slug', $categories)->pluck('name', '_id')->toArray();
+            $categories = [];
+
+            foreach ($softwareCategory as $key => $element) {
+                $element = str_replace('Software', '', $element);
+                $categories[$key] = $element;
+            }
+
+        } else
+            return redirect('writeReview')->with('error', 'Please select valid software');
+
+        if ($id) {
+
+            if (SoftwareReview::isValidObjectId($id)) {
+
+                $review = SoftwareReview::where('_id', $id)->where('reviewer_id', (string)CheckSSO::user()->id)->where('is_active', 0)->first();
+                if (is_null($review))
+                    return redirect()->route('software.reviewForm', ['softwareId' => $softwareId])->with('error', 'Invalid ID');
+                else {
+
+                    if (isset($review['integrate_software']) && !empty($review['integrate_software']))
+                        $integrate_software_lists = Software::whereIn('_id', $review['integrate_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+
+                    if (isset($review['used_software']) && !empty($review['used_software']))
+                        $used_software_lists = Software::whereIn('_id', $review['used_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+                }
+            } else {
+
+                if ($token = SoftwareReviewRequest::where('software_review_id', '0')->where('token', (string)base64_decode($id))->first()) {
+
+                    $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('reviewer_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
+                    if (isset($review->id)) {
+
+                        $token = SoftwareReviewRequest::where('software_review_id', '0')->where('token', base64_decode($id))->first();
+                        if ($token) {
+
+                            $token->review_id = $review->id;
+                            $token->save();
+                            return redirect()->route('software.reviewForm', ['softwareId' => $softwareId, 'id' => $review->id]);
+                        }
+                    }
+                }
+            }
+        } else {
+
+            if ($software) {
+
+                $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('reviewer_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
+                if (isset($review->_id))
+                    return redirect()->route('software.review.add', ['softwareId' => $softwareId, 'id' => $review->_id]);
+            }
+        }
+
+        $isAddForm = true;
+        return view('software-review.usage', compact('software', 'softwareId', 'id', 'changeUrl', 'isAddForm', 'categories', 'review', 'integrate_software_lists', 'used_software_lists'));
+    }
+
+    public function softwareUsage(Request $request, $softwareId, $id = null): Redirector|RedirectResponse|Application
+    {
+        $current_userId = 0;
+        $data = $request->all();
+        $token = null;
+
+        if (CheckSSO::user())
+            $current_userId = CheckSSO::user()->id;
+
+        if ($softwareId) {
+
+            $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
+            if ($software == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own software');
+        } else
+            return redirect(route('writeReview'))->with('error', 'Could not find software');
+
+        if ($id) {
+
+            if (SoftwareReview::isValidObjectId($id)) {
+
+                $review = SoftwareReview::where('_id', $id)->where('is_active', 0)->where('reviewer_id', (string)$current_userId)->first();
+                if (is_null($review))
+                    return redirect()->route('software.reviewForm', ['softwareId', $softwareId])->with('error', 'Invalid Id');
+            } else {
+
+                if (SoftwareReviewRequest::where('software_review_id', '0')->where('token', (string)base64_decode($id))->exists()) {
+                    $token = SoftwareReviewRequest::where('software_review_id', '0')->where('token', (string)base64_decode($id))->first();
+                    $review = new SoftwareReview();
+                } else
+                    return redirect()->route('software.reviewForm', ['softwareId', $softwareId])->with('error', 'Invalid Token');
+            }
+        } else
+            $review = new SoftwareReview();
+
+        $review->addOrUpdate($data, CheckSSO::user(), $software);
+
+        if ($token) {
+
+            $token->software_review_id = $review->id;
+            $token->save();
+        }
+
+        return redirect()->route('software.review.ratingForm', ['id' => $review->_id]);
+    }
+
+    public function softwareRatingForm($id): Factory|View|Redirector|RedirectResponse|Application
+    {
+        $current_userId = 0;
+
+        if (CheckSSO::user())
+            $current_userId = CheckSSO::user()->id;
+
+        $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
+        if ($review == null)
+            return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+        if ($review['reviewer_id'] != $current_userId)
+            return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+        $softwareId = $review['software_id'];
+        if ($softwareId) {
+
+            $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
+            if ($software == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+
+        } else
+            return redirect(route('writeReview'))->with('error', 'Please select valid company');
+
+        return view('software-review.rating', compact('software', 'softwareId', 'id', 'review'));
+    }
+
+    public function softwareRating(Request $request, $id): Redirector|RedirectResponse|Application
+    {
+        $current_userId = 0;
+
+        if (CheckSSO::user())
+            $current_userId = CheckSSO::user()->id;
+
+        $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
+        if ($review == null)
+            return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+        if ($review['reviewer_id'] != $current_userId)
+            return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+        if ($review['software_id']) {
+
+            $software = SoftwareReview::checkSoftware($review['software_id'], $current_userId);
+            if ($software == null)
+                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+        } else
+            return redirect(route('writeReview'))->with('error', 'Please select valid company');
+
+        $data = $request->all();
+        $review->addOrUpdate($data, CheckSSO::user());
+
+        return redirect()->route('review.reviewer', ['id' => $review->_id]);
+    }
+
+    public function updateUsageForm($id): Factory|View|Redirector|RedirectResponse|Application
+    {
+        $user = CheckSSO::user();
+        $categories = $integrate_software_lists = $used_software_lists = [];
+        $review = SoftwareReview::where('_id', new ObjectId($id))->first();
+
+        if (is_null($review))
+            return redirect()->back()->with('error', 'Invalid Review');
+
+        if (isset($review['integrate_software']) && !empty($review['integrate_software']))
+            $integrate_software_lists = Software::whereIn('_id', $review['integrate_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+
+        if (isset($review['used_software']) && !empty($review['used_software']))
+            $used_software_lists = Software::whereIn('_id', $review['used_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+
+        $software = SoftwareReview::checkSoftware($review->str_software_id, $user->id);
+        if ($software == null)
+            return redirect(route('writeReview'))->with('error', 'You can not add review to your own software');
+
+        foreach ($software['categories'] as $value) {
+            $categories[] = $value['type'];
+        }
+
+        $softwareCategory = SoftwareCategory::whereIn('slug', $categories)->pluck('name', '_id')->toArray();
+        $categories = [];
+
+        foreach ($softwareCategory as $key => $element) {
+            $element = str_replace('Software', '', $element);
+            $categories[$key] = $element;
+        }
+
+        $softwareId = $software['_id'];
+        return view('review.software.usage', compact('software', 'softwareId', 'id', 'categories', 'review', 'integrate_software_lists', 'used_software_lists'));
+    }
+
+    public function updateUsage(Request $request, $id): RedirectResponse
+    {
+        $review = SoftwareReview::where('_id', new ObjectId($id))->first();
+        $review->addOrUpdate($request->all(), CheckSSO::user());
+
+        return redirect()->route('software.review.ratingForm', ['id' => $review->_id]);
+    }
+
+    public function findSoftwareFirms(Request $request): JsonResponse
+    {
+        if ($request->ajax()) {
+            $search = $request->query('query', '');
+            $search = strip_tags($search);
+
+            $software_lists['items'] = Software::where('name', 'LIKE', $search . '%')->where('is_active', true)->orderBy('name', 'asc')->take(5)->get(['name', 'slug', 'logo'])->toArray();
+
+            foreach ($software_lists['items'] as $key => $item) {
+                $software_lists['items'][$key]['id'] = $software_lists['items'][$key]['_id'];
+            }
+            return response()->json($software_lists);
+        } else
+            return response()->json([]);
+    }
+}

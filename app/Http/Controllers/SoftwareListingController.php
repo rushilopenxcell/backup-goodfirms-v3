@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Software;
+use App\Models\SoftwareCategory;
+use Illuminate\Routing\Redirector;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\Foundation\Application;
+
+class SoftwareListingController extends Controller
+{
+    public function index(string $categorySlug = '', string $extra = ''): View|Factory|Redirector|RedirectResponse|Application
+    {
+        if( $extra )
+            return redirect('/software/' . $extra);
+
+        $softwareCategory = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
+        $software = Software::where([
+                'categories.type' => $categorySlug,
+                'is_active' => true
+            ])
+            ->filterQuery($categorySlug)
+            ->listingOrderBy($categorySlug)
+            ->with('softwareUrl')
+            ->paginate(31);
+
+        $this->set('softwareCategory', $softwareCategory);
+        $this->set('softwares', $software);
+        $this->set('metaTitle', $softwareCategory['meta_title']);
+        $this->set('metaDescription', $softwareCategory['meta_description']);
+        $this->set('metaKeywords', $softwareCategory['meta_keywords']);
+
+        return view('software-listing.index');
+    }
+}
