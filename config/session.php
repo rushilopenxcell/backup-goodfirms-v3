@@ -59,7 +59,7 @@ return [
     |
     */
 
-    'files' => 'D:\xampp\tmp', //storage_path('framework/sessions'),
+    'files' => env('SESSION_FILE_LOCATION', storage_path('framework/sessions')), //storage_path('framework/sessions'),
 
     /*
     |--------------------------------------------------------------------------
