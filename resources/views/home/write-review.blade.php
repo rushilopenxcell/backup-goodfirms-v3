@@ -3,8 +3,10 @@
         <div class="container">
             <div class="write-review-wrapper">
                 <div class="write-review-description">
-                    <h2>Help other companies find a an ideal business partner to work with.</h2>
-                    <p>Manually filtered 40000+ unbiased reviews from real customers to help you make quick, smart business decisions.</p>
+                    <h2>Share your experience to help others</h2>
+                    <p>Reviews help businesses make smarter decisions. <br>
+                        Join 60,000+ unbiased reviewers by sharing your experience.
+                    </p>
                     <a href="{{ route('writeReview') }}" class="link-button review-link">Write a Review</a>
                 </div>
                 <div class="write-review-image">

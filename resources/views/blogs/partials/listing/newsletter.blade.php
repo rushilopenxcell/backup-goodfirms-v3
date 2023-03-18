@@ -1,8 +1,8 @@
 @section('newsletter')
     <div class="blog-subscribe-wrapper" id="blog-subscribe-form">
         <div class="blog-subscribe-info">
-            <h3>Subscribe and never miss</h3>
-            <p>Don't miss the latest content published by GoodFirms</p>
+            <h3>Get exclusive access to latest trends & insights</h3>
+            <p>Subscribe to never miss a post</p>
         </div>
         <form id="subscribe-form" method="post" action="{{ route('blog.subscribe') }}">
             @csrf

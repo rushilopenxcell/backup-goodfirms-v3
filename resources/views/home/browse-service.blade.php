@@ -112,8 +112,8 @@
             </section>
             <section class="browse-software-segment">
                 <div class="software-segment-description">
-                    <h3>We also have a software's segment for you.</h3>
-                    <p>You can select the best software for your business.</p>
+                    <h3>Compare and choose the best software you need</h3>
+                    <p>With over 10,000+ trusted and verified reviews, choosing the perfect software for your needs has never been easier.</p>
                     <a href="{{url('directories/software/')}}" clsss="view-all-software">Browse all Software
                         <svg width="17px" height="17px" viewBox="0 0 17 17" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                             <path d="M8.5 0a8.5 8.5 0 1 1 0 17 8.5 8.5 0 1 1 0-17zm.429 5.172c-.229-.229-.6-.229-.828 0s-.229.6 0 .828l1.857 1.857H4.586c-.324 0-.586.262-.586.586s.262.586.586.586h5.455l-1.941 1.942c-.229.229-.229.6 0 .828s.6.229.828 0l2.899-2.899c.229-.229.229-.6 0-.828z" fill="#3a7af3" fill-rule="evenodd"/>
