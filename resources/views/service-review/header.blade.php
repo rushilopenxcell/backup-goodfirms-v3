@@ -3,8 +3,8 @@
         <div class="container">
             @if(\App\Http\Middleware\CheckSSO::activeGuard() == null)
                 <div class="leave-review-heading">
-                    <h2>Leave your review on GoodFirms</h2>
-                    <p>Leave your feedback for the company or product on GoodFirms.</p>
+                    <h2>Join 60,000+ unbiased reviewers by sharing your experience</h2>
+                    <p>Your reviews help buyers in making informed decisions.</p>
                 </div>
             @else
                 @if(!empty($software) || !empty($company))

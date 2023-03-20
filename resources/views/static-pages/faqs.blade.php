@@ -6,7 +6,6 @@
             <div id="static-banner-image">
                 <div class="container">
                     <h1>Frequently Asked Questions</h1>
-                    <p>Find the right service for your business. Browse our service categories</p>
                 </div>
                 <div class="static-image-top-left static-image">
                     <svg width="486px" height="222px" viewBox="0 0 486 222" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
