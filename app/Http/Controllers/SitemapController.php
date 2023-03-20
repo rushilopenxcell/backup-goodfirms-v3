@@ -77,7 +77,7 @@ class SitemapController extends Controller
             'priority' => '1.0'
         );
 
-        $categoryIds = Category::getActive()->pluck('id')->toArray();
+        $categoryIds = Category::getActive()->where('id', '!=', 4)->pluck('id')->toArray();
         $fields = array('is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'tab', 'category_slug', 'updated');
         $menus = Menu::getActive()->whereIn('category_id', $categoryIds)->whereNotIn('tab', array('review', 'questions'))->with('category:id,slug')->with('section:id,slug')->get($fields);
 

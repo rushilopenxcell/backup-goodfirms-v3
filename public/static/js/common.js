@@ -55,7 +55,7 @@ function c_Result(content, query) {
             let visit_website = 'detail_page';
             let highlightResult = hit['_highlightResult'];
             let image = STATIC_ASSET_URL + '/services/small/' + hit.company_pic;
-            if (hit.company_pic == 'service.png')
+            if (hit.company_pic == 'service.png' || hit.company_pic == '')
                 image = STATIC_ASSET_URL + '/services/service.png';
 
             html += "<div class='result-entity'>";

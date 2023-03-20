@@ -183,10 +183,12 @@ class Menu extends App
     public static function menuCache()
     {
         $level2ChildMenuItemList = $level3ChildMenuItemList = $registeredCountries = [];
-        $allCategory = Category::where('is_active', 1)->get(['id', 'slug', 'slug2']);
+        $allCategory = Category::where('is_active', 1)->get(['id', 'slug', 'slug2', 'slug3', 'slug4']);
         $allCategorySlug = Arr::pluck($allCategory, 'id', 'slug');
         $allCategorySlug2 = Arr::pluck($allCategory, 'id', 'slug2');
-        $categoryLists = array_merge($allCategorySlug, $allCategorySlug2);
+        $allCategorySlug3 = Arr::pluck($allCategory, 'id', 'slug3');
+        $allCategorySlug4 = Arr::pluck($allCategory, 'id', 'slug4');
+        $categoryLists = array_merge($allCategorySlug, $allCategorySlug2, $allCategorySlug3, $allCategorySlug4);
 
         foreach ($categoryLists as $key => $link) {
             if ($key === '')
