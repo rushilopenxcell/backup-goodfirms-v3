@@ -62,13 +62,13 @@
                             <ul class="focus-area-legend"><li>Large Business(&gt; $1B)</li><li>Medium Business($10M - $1B)</li><li>Small Business(&lt; $10M)</li></ul>
                             <div class="entity-chart-container entity-focus-area-section-chart">
                                 @if($clientFocus->enterprise > 0)
-                                <div class="entity-chart-bar custom_tooltip" data-content="<i>Large Business(> $1B)</i>" style="width: {{ $clientFocus->enterprise }}%">{{ $clientFocus->enterprise }}%</div>
+                                    <div class="entity-chart-bar custom_tooltip" data-content="<i>Large Business(> $1B)</i>" style="width: {{ $clientFocus->enterprise }}%">{{ $clientFocus->enterprise }}%</div>
                                 @endif
                                 @if($clientFocus->midmarket > 0)
-                                <div class="entity-chart-bar custom_tooltip" data-content="<i>Medium Business($10M - $1B)</i>" style="width: {{ $clientFocus->midmarket }}%">{{ $clientFocus->midmarket }}%</div>
+                                    <div class="entity-chart-bar custom_tooltip" data-content="<i>Medium Business($10M - $1B)</i>" style="width: {{ $clientFocus->midmarket }}%">{{ $clientFocus->midmarket }}%</div>
                                 @endif
                                 @if($clientFocus->small > 0)
-                                <div class="entity-chart-bar custom_tooltip" data-content="<i>Small Business(< $10M)</i>" style="width: {{ $clientFocus->small }}%">{{ $clientFocus->small }}%</div>
+                                    <div class="entity-chart-bar custom_tooltip" data-content="<i>Small Business(< $10M)</i>" style="width: {{ $clientFocus->small }}%">{{ $clientFocus->small }}%</div>
                                 @endif
                             </div>
                             <div class="entity-slider-legend-container">
@@ -81,13 +81,13 @@
                                         </div>
                                         @endif
                                         @if($clientFocus->midmarket > 0)
-                                        <div class="item carousel-item ">
+                                        <div class="item carousel-item">
                                             <div class="entity-focus-slider-legend">Medium Business($10M - $1B)</div>
                                             <div class="entity-focus-slider-percentage">{{ $clientFocus->midmarket }}%</div>
                                         </div>
                                         @endif
                                         @if($clientFocus->small > 0)
-                                        <div class="item carousel-item ">
+                                        <div class="item carousel-item">
                                             <div class="entity-focus-slider-legend">Small Business(&lt; $10M)</div>
                                             <div class="entity-focus-slider-percentage">{{ $clientFocus->small }}%</div>
                                         </div>
@@ -131,7 +131,7 @@
                                         @php $otherIndustryFocus = 0; @endphp
                                         @foreach($industryFoci as $industryFocus)
                                             @if($industryFocus->percentage > 6)
-                                                <div class="item carousel-item active">
+                                                <div class="item carousel-item {{ ($loop->first) ? 'active' : '' }}">
                                                     <div class="entity-focus-slider-legend">{{ $industryFocus->industry->name }}</div>
                                                     <div class="entity-focus-slider-percentage">{{ $industryFocus->percentage }}%</div>
                                                 </div>

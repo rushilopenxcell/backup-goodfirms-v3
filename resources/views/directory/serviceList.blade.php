@@ -119,7 +119,7 @@
                                                                         else if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
                                                                             $childMenuLink = url($menu['tab'] . '/' . $childMenu['section']['slug'] . '/' . $childMenu['category_slug'] . '/' . $childMenu['slug']);
                                                                         else
-                                                                            $childMenuLink = url($menu['category_slug'] . '/' . $childMenu['slug']);
+                                                                            $childMenuLink = url($childMenu['category_slug'] . '/' . $childMenu['slug']);
 
                                                                         $l3MenuFlag = isset($child_results[$childMenu['focus_id']]);
                                                                         //$l3Menus = $level3ChildMenu->where('parent_section_id', $childMenu['section_id'])->where('parent_focus_id', $childMenu['focus_id']);
