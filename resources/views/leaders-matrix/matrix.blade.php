@@ -7,8 +7,8 @@
         <div class="container">
             <div class="leaders-matrix-graph-container">
                 <div class="lm-header-wrapper">
-                    <h2>GoodFirms Research</h2>
-                    <p>See the Company list below and click on the Companies for further insights : Research</p>
+                    <h2>GoodFirms Leaders Matrix</h2>
+                    <p>Explore our Leaders Matrix below or click a company for more details.</p>
                 </div>
                 <div class="lm-graph-wrapper">
                     <div class="lm-graph-container" id="lm-graph-container">
@@ -32,8 +32,8 @@
             <div class="container">
                 <div class="top-industry-leaders-container">
                     <div class="top-industry-header-wrapper">
-                        <h2>Top 20 Industry Leaders</h2>
-                        <p>These are the top industry leaders that provide exemplified services, have extensive experience in their field, and can gauge the ins and outs of the current market needs and trends with their expertise.</p>
+                        <h2>Leaders Matrix Companies</h2>
+                        <p>Companies shortlisted in our Leaders Matrix have extensive experience in providing exceptional services.</p>
                     </div>
                     <div class="top-industry-leaders-list">
 
@@ -123,8 +123,7 @@
             <div class="container">
                 <div class="industry-contenders-container">
                     <div class="industry-contenders-wrapper">
-                        <h2>Leading Industry Contenders</h2>
-                        <p>These are the top industry leaders that provide exemplified services, have extensive experience in their field, and can gauge the ins and outs of the current market needs and trends with their expertise.</p>
+                        <h2>More Noteworthy Companies</h2>
                     </div>
                     <div class="top-industry-leaders-list">
 

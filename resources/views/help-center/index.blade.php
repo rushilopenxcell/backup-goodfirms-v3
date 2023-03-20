@@ -16,7 +16,7 @@
                             </div>
                             <div class="plan-info">
                                 <h2>Sponsorship</h2>
-                                <p>Select an option for the best solution to your Sponsorship queries.</p>
+                                <p>Choose an appropriate sponsorship related query.</p>
                             </div>
                         </div>
                         <div class="plan-type">
@@ -42,7 +42,7 @@
                             </div>
                             <div class="plan-info">
                                 <h2>Featured Partners</h2>
-                                <p>Get assistance related to any of your Featured Partnership queries.</p>
+                                <p>Choose an appropriate featured partnership related query.</p>
                             </div>
                         </div>
                         <div class="plan-type">
@@ -65,7 +65,7 @@
                             </div>
                             <div class="plan-info">
                                 <h2>Reviews</h2>
-                                <p>Make a relevant choice and fill in the form to resolve any Review queries.</p>
+                                <p>Choose an appropriate review related query.</p>
                             </div>
                         </div>
                         <div class="plan-type">
@@ -91,7 +91,7 @@
                             </div>
                             <div class="plan-info">
                                 <h2>Company</h2>
-                                <p>Choose from the below options to resolve any Listing related queries.</p>
+                                <p>Choose an appropriate company listing related query.</p>
                             </div>
                         </div>
                         <div class="plan-type">
@@ -109,7 +109,7 @@
                                     <a href="{{ route('help-center.view', ['contactSlug' => 'listing-activation-status']) }}">I want to know activation status of company I that have registered</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('help-center.view', ['contactSlug' => 'listing-change-username']) }}">I want to change my username</a>
+                                    <a href="{{ route('help-center.view', ['contactSlug' => 'listing-change-username']) }}">I want to change my login email</a>
                                 </li>
                             </ul>
                         </div>
@@ -123,7 +123,7 @@
                             </div>
                             <div class="plan-info">
                                 <h2>Software</h2>
-                                <p>Choose from the below options to resolve any Listing related queries.</p>
+                                <p>Choose an appropriate software listing related query.</p>
                             </div>
                         </div>
                         <div class="plan-type">
@@ -138,7 +138,7 @@
                                     <a href="{{ route('help-center.view', ['contactSlug' => 'software-listing-activation-status']) }}">I want to know activation status of software I that have registered</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('help-center.view', ['contactSlug' => 'software-listing-change-username']) }}">I want to change my username</a>
+                                    <a href="{{ route('help-center.view', ['contactSlug' => 'software-listing-change-username']) }}">I want to change my login email</a>
                                 </li>
                             </ul>
                         </div>

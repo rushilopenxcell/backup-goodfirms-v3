@@ -22,7 +22,7 @@
                                 @method('POST')
                                 <div class="review-heading-text">
                                     <h2>Software Usage</h2>
-                                    <p class="form-info">Please provide a few more details to give context to your review.</p>
+                                    <p class="form-info">Please provide a few details to give context to your review.</p>
                                 </div>
                                 <div class="form-group category_id_block">
                                     <label for="category_id" class="required relative">Which features have you used in {{ $software->name }}?</label>
@@ -37,7 +37,7 @@
                                 </div>
 
                                 <div class="form-group-2-parent">
-                                    <label class="required">How long have you used this software?</label>
+                                    <label class="required">How long have you been using {{ $software->name }}?</label>
                                     <div class="form-group-2 use_time_format_block">
                                         <div class="form-group">
                                             <input type="text" class="form-control" id="use_in_time" name="use_in_time" maxlength="3" placeholder="Enter duration" value="{{ old('use_in_time', $review->use_in_time ?? "") }}">

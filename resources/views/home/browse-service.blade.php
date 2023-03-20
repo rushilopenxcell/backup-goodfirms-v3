@@ -3,8 +3,8 @@
         <div class="container">
             <section class="browse-service-segment">
                 <div class="service-segment-description">
-                    <h2>Browse services by category</h2>
-                    <p>GoodFirms makes it easier to identify companies that fulfil your project specifications.</p>
+                    <h2>Find services for all your business needs</h2>
+                    <p>Pick the right partner for your business from 100000+ companies across top service categories.</p>
                     <a href="{{route('serviceDirectory')}}" class="view-all-services">Browse all services
                         <svg width="17px" height="17px" viewBox="0 0 17 17" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                             <path d="M8.5 0a8.5 8.5 0 1 1 0 17 8.5 8.5 0 1 1 0-17zm.429 5.172c-.229-.229-.6-.229-.828 0s-.229.6 0 .828l1.857 1.857H4.586c-.324 0-.586.262-.586.586s.262.586.586.586h5.455l-1.941 1.942c-.229.229-.229.6 0 .828s.6.229.828 0l2.899-2.899c.229-.229.229-.6 0-.828z" fill="#ff7042" fill-rule="evenodd"/>

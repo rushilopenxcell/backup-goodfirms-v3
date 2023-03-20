@@ -8,9 +8,8 @@
                     <div class="telephonic-review-wrapper">
                         <h3>Telephonic Review</h3>
                         <div class="telephonic-review-information">
-                            <p>You can share your experience of working with any companies over the call with our executive.</p>
+                            <p>Share your review over a quick phone call, and we'll write it up for you.</p>
                             <a class="schedule-call-link link-button" rel="nofollow" href="https://calendly.com/nandeta">Schedule a Call</a>
-                            <span class="telephonic-review-extra-information">Schedule as per your convenience</span>
                         </div>
                     </div>
                     <div class="social-review-wrapper">
@@ -32,7 +31,7 @@
                                 </div>
                             @else
                                 <div class="write-review-link-box">
-                                    <p>By writing a review, you can share your experience of working with any organisation.</p>
+                                    <p>Share your experience of working with any company/software.</p>
                                     <button type="button" class="go-to-review">
                                         Write a Review
                                     </button>

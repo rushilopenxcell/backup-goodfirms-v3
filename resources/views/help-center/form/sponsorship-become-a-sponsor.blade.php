@@ -125,9 +125,9 @@
                         </div>
 
                         <div class="form-group">
-                            <label for="message" class="required">Describe your request in details</label>
+                            <label for="message" class="required">Describe your request in detail</label>
                             <div class="textarea-count-number-wrapper">
-                                <textarea class="form-control" id="message" maxlength="1000" rows="4" name="message" placeholder="Enter request in details">{{ old('message') }}</textarea>
+                                <textarea class="form-control" id="message" maxlength="1000" rows="4" name="message" placeholder="Enter request details">{{ old('message') }}</textarea>
                             </div>
                             @error('message')
                                 <label for="message" class="error">{{ $message }}</label>

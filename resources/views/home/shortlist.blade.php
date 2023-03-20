@@ -1,7 +1,7 @@
 @section('shortlist')
     <section class="shortlist-company-process">
-        <h2>What we can do for you</h2>
-        <p class="shortlist-text">Our primary goal is to assist you find the best companies to work with for your business.</p>
+        <h2>We simplify every step of your research process</h2>
+        <p class="shortlist-text">Browse, Compare, Shortlist, and Hire your ideal business partner with ease.</p>
 
         <div class="process-section">
             <div class="process-step category-step">

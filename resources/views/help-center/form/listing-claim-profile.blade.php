@@ -63,7 +63,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="linkedin" class="required">Business email address do you wish to receive the credential of your profile?</label>
+                        <label for="linkedin" class="required">Business email address to receive your profile credentials</label>
                         <input type="email" class="form-control" id="business_email" maxlength="60" name="business_email" placeholder="Enter email address" value="{{ old('linkedin') }}">
                         @error('business_email')
                             <label for="linkedin" class="error">{{ $message }}</label>
@@ -71,8 +71,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="message" class="required">Describe your request in details</label>
-                        <textarea class="form-control" id="details" maxlength="1000" rows="4" name="message" placeholder="Enter request in details">{{ old('fullName') }}</textarea>
+                        <label for="message" class="required">Describe your request in detail</label>
+                        <textarea class="form-control" id="details" maxlength="1000" rows="4" name="message" placeholder="Enter request details">{{ old('fullName') }}</textarea>
                         @error('message')
                             <label for="message" class="error">{{ $message }}</label>
                         @enderror
