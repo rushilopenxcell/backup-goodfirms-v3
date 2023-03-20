@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RequestClaimsController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SoftwareController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -208,3 +209,14 @@ Route::get('/contact-us/firms/software', [HelpCenterController::class, 'findSoft
 Route::get('/glossary', [GlossariesController::class, 'index'])->name('glossary');
 Route::get('/glossary/{slug}', [GlossariesController::class, 'view'])->name('glossary.view');
 Route::get('/glossary/category/{categoryName}', [GlossariesController::class, 'category'])->name('glossary.category');
+
+/*
+ * Sitemap
+ */
+Route::get('/sitemap.html', [SitemapController::class, 'index']);
+Route::get('/sitemap.xml', [SitemapController::class, 'sitemap']);
+Route::get('/sitemap-1.xml', [SitemapController::class, 'general']);
+Route::get('/sitemap-2.xml', [SitemapController::class, 'service']);
+Route::get('/sitemap-2.1.xml', [SitemapController::class, 'serviceSitemap2']);
+Route::get('/sitemap-3.xml', [SitemapController::class, 'softwareCategory']);
+Route::get('/sitemap-4.xml', [SitemapController::class, 'software']);
