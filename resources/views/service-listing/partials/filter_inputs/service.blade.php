@@ -21,7 +21,8 @@
                        class="cate-filter"
                        placeholder="Search"
                        autocomplete="off"
-                       value="rrr"
+                       value=""
+                       onkeyup="inlineFilter(this)"
                        spellcheck="false">
             </li>
             <?php
