@@ -16,7 +16,7 @@
                                 @method('POST')
                                 <div class="review-heading-text">
                                     <h2>Review</h2>
-                                    <p class="form-info">Give us an insight about your overall review</p>
+                                    <p class="form-info">Share with us your overall experiences </p>
                                 </div>
                                 <div class="form-group">
                                     <label for="category_id" class="required relative">What service was provided as part of the project?<span class="category-limit">Upto 3 categories</span></label>
@@ -50,7 +50,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="strength" class="required">What is it about the company that you appreciate the most?</label>
+                                    <label for="strength" class="required">What did you like the most about {{ $company->company_name}}?</label>
                                     <div class="textarea-count-number-wrapper">
                                         <textarea class="form-control" maxlength="500" id="strength" rows="4" name="strength" onkeyup="countChar(this,'#strength_count',500)" placeholder="Enter pros about this company">{{ old('strength', $review->strength ?? "") }}</textarea><span id="strength_count" class="count-number">0</span>
                                     </div>
@@ -60,7 +60,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="weakness" class="required">What was it about the company that you didn't like which they should do better?</label>
+                                    <label for="weakness" class="required">What did you like the least about {{ $company->company_name}}?</label>
                                     <div class="textarea-count-number-wrapper">
                                         <textarea class="form-control" maxlength="500" id="weakness" rows="4" name="weakness" onkeyup="countChar(this,'#weakness_count',500)" placeholder="Enter cons about this company">{{ old('weakness', $review->weakness ?? "") }}</textarea><span id="weakness_count" class="count-number">0</span>
                                     </div>
@@ -79,14 +79,14 @@
                                         <input type="hidden" name="quality" id="quality" class="rating-input" value="{{ old('quality', $review->quality ?? "0") }}">
                                     </div>
                                     <div class="rating-scheduling rating-wrapper">
-                                        <label class="required">How was the Scheduling and Timing with {{$company['company_name']}}?</label>
+                                        <label class="required">How was {{$company['company_name']}} in terms of scheduling and timing?</label>
                                         <div class="rate-zero rating-star-wrapper">
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="ability" id="scheduling_timeline" class="rating-input" value="{{ old('ability', $review->ability ?? "0") }}">
                                     </div>
                                     <div class="rating-communication rating-wrapper">
-                                        <label class="required">How was the Communication with {{$company['company_name']}}?</label>
+                                        <label class="required">How was {{$company['company_name']}} in terms of communication?</label>
                                         <div class="rate-zero rating-star-wrapper">
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>

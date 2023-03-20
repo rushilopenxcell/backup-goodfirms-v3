@@ -16,7 +16,7 @@
                                 @method('POST')
                                 <div class="review-heading-text">
                                     <h2>Review</h2>
-                                    <p class="form-info">Give us an insight about your overall review</p>
+                                    <p class="form-info">Share with us your overall experiences.</p>
                                 </div>
 
                                 <div class="form-group">
@@ -30,7 +30,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="summary" class="required">Describe your overall experience in details.</label>
+                                    <label for="summary" class="required">Describe your overall experience using {{ $software->name }}.</label>
                                     <div class="textarea-count-number-wrapper">
                                         <textarea class="form-control" maxlength="1000" id="summary" rows="4" name="summary" onkeyup="countChar(this,'#summary_count',1000)" placeholder="Write your detailed review">{{ old('summary', $review->summary ?? "") }}</textarea><span id="summary_count" class="count-number">0</span>
                                     </div>

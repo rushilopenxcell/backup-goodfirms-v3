@@ -113,9 +113,9 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="message" class="required">Describe your request in details</label>
+                        <label for="message" class="required">Describe your request in detail</label>
                         <div class="textarea-count-number-wrapper">
-                            <textarea class="form-control" id="message" maxlength="1000" rows="4" name="message"  placeholder="Enter request in message">{{ old('message') }}</textarea>
+                            <textarea class="form-control" id="message" maxlength="1000" rows="4" name="message"  placeholder="Enter request details">{{ old('message') }}</textarea>
                         </div>
                         @error('message')
                             <label for="message" class="error">{{ $message }}</label>
@@ -130,7 +130,7 @@
                 </form>
                     <div class="schedule-connect-wrapper">
                         <h3>Connect with us</h3>
-                        <p>Let's speak on the phone so that we can briefly explain the advantages of our sponsorship plan to you.</p>
+                        <p>Our expert will help you choose the right sponsorship plan for your company.</p>
                         <a class="link-button" rel="nofollow" href="https://calendly.com/nandeta">Schedule a Call</a>
                     </div>
                 </div>

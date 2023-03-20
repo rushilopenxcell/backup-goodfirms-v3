@@ -23,8 +23,7 @@
                                 @method('POST')
                                 <div class="review-heading-text">
                                     <h2>Project Details</h2>
-                                    <p class="form-info">Basic information on the project to give buyers a sense of
-                                        topic and scale.</p>
+                                    <p class="form-info">Provide a brief summary of your project.</p>
                                 </div>
                                 <div class="form-group">
                                     <label for="project_name" class="required">Project title</label>
@@ -66,8 +65,7 @@
                                     @enderror
                                 </div>
                                 <div class="form-group">
-                                    <label for="industry" class="required">Select Industry in which the project is
-                                        completed</label>
+                                    <label for="industry" class="required">Select project industry</label>
                                     <select class="form-select" name="industry_id" id="industry">
                                         <option></option>
                                         @foreach($industries as $ind_id => $industry)
@@ -98,7 +96,7 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="project_summary">Please provide a brief description of project.</label>
+                                    <label for="project_summary">Describe your project</label>
                                     <div class="textarea-count-number-wrapper">
                                 <textarea class="form-control" id="project_summary" maxlength="1000" rows="4"
                                           name="project_summary" onkeyup="countChar(this,'#project_summary_count',1000)"

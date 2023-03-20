@@ -34,7 +34,7 @@
             </div>
             <div class="page-introduction">
                 <h1 itemprop="name">{{ (isset($category) && !empty($category)) ? $category->name : 'GoodFirms Insights' }}</h1>
-                <p>Get insights into our original in-depth research to make better business decisions and drive growth for your business.</p>
+                <p>Gain valuable insights with our expert surveys and market research.</p>
             </div>
         </div>
     </section>

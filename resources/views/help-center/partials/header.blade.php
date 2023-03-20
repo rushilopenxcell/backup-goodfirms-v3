@@ -1,8 +1,8 @@
 @section('helpCenterHeader')
     <section class="listHeader">
         <div class="container">
-            <h1>Need Help?</h1>
-            <p>We’re here to help you! Simply browse through the below options and post your queries by filling up the relevant form. Next just sit back and relax, GoodFirms team will soon get back to you!</p>
+            <h1>How Can We Help?</h1>
+            <p>Share a few details about your queries and we’ll get back to you soon.</p>
         </div>
         <div class="contact-image-top-left contact-static-image">
             <svg xmlns="http://www.w3.org/2000/svg" width="486" height="222">

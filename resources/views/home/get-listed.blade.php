@@ -141,9 +141,8 @@
                     </svg>
                 </div>
                 <div class="getListed-description">
-                    <h2>Increase your company's visibility and hence its growth.</h2>
-                    <p>Your future customers are always looking for the best companies on GoodFirms to work with so make
-                        sure they can find you here.</p>
+                    <h2>Bring your business where your customers are</h2>
+                    <p>Millions of people are finding their next business partner on Goodfirms, make sure they can find you.</p>
                     <a class="link-button get-listed-link" href="{{ get_user_signup_url() }}">Get Listed</a>
                 </div>
             </div>

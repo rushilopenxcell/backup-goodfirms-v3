@@ -66,8 +66,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="message" class="required">Describe your request in details</label>
-                        <textarea class="form-control" id="details" maxlength="1000" rows="4" name="message" placeholder="Enter request in details">{{ old('message') }}</textarea>
+                        <label for="message" class="required">Describe your request in detail</label>
+                        <textarea class="form-control" id="details" maxlength="1000" rows="4" name="message" placeholder="Enter request details">{{ old('message') }}</textarea>
                         @error('message')
                             <label for="message" class="error">{{ $message }}</label>
                         @enderror
