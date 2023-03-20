@@ -24,7 +24,12 @@
         <div class="focus-percentage-wrapper">
             <div class="focus-percentage">
                 @if(isset($software->category_focus))
-                    <span>{{ (int)$software->category_focus }}%</span>Focus
+                    @foreach($software->category_focus as $software_id_key => $category_focus)
+                        @if($softwareCategory->_id == $software_id_key)
+                            <span>{{ (int)$category_focus }}%</span>Focus
+                            @break;
+                        @endif
+                    @endforeach
                 @else
                     @if( !empty( $software->categories ) )
                         <span>{{ (int) ( 100 / count($software->categories)) }}%</span>Focus
