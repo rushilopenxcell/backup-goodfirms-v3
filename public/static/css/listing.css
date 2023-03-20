@@ -2,7 +2,9 @@
 #header,#software-list-header{border-bottom:1px solid var(--border-color)}
 
 .breadcrumb ul li.last_update{margin-left: auto}
-.page-introduction{display: flex;padding-bottom:20px;}
+.page-introduction{display: flex;}
+.listing-tabs{display:flex;padding-bottom:20px}
+.listing-tabs a{display: flex;justify-content: center;align-items: center;font-weight: 600;gap: 10px;}
 .page-intro-image{flex: 0 0 auto;padding:0 0 0 30px}
 h1{margin-bottom:20px;}
 .introduction-text{color:var(--gray);}
@@ -231,7 +233,7 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .faq-expandable-details[open] .faq-chevron-line-right{transform:rotate(42deg)}
 .faq-questions-description ul{padding-bottom: 15px;padding-left: 22px;margin: 0 !important;list-style: disc;line-height: 28px;padding-top:15px}
 .faq-questions-description{color: var(--gray);padding-bottom: 30px;}
-.listing-tabs{display:flex}
+
 .call-to-action-slide{width:540px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:300px;flex-direction: column;color: var(--white);}
 .call-to-action-slide h4{margin:0 0 15px 0;font-size:22px;line-height:normal;}
 .cta-spe-p{padding:25px 0}
