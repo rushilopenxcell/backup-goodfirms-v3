@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\CompanyRecommendation;
 use App\Models\User;
+use App\Observers\CompanyRecommendationObserver;
 use App\Observers\UserObserver;
 use App\Models\BlogSubscription;
 use App\Models\ResearchSubscription;
@@ -37,6 +39,7 @@ class EventServiceProvider extends ServiceProvider
         User::observe(UserObserver::class);
         ResearchSubscription::observe(ResearchSubscriptionObserver::class);
         BlogSubscription::observe(BlogSubscriptionObserver::class);
+        CompanyRecommendation::observe(CompanyRecommendationObserver::class);
     }
 
     /**
