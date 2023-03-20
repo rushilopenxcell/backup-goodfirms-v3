@@ -1,3 +1,22 @@
+function  inlineFilter(input) {
+    var filter, ul, li, a, i, txtValue;
+    //input = document.getElementById("location-filter");
+    filter = input.value.toUpperCase();
+    ul = $(input).parents('ul');
+    li = ul.find('li');
+    for (i = 0; i < li.length; i++) {
+        if( li[i].getElementsByTagName("label").length ) {
+            a = li[i].getElementsByTagName("label")[0];
+            txtValue = a.textContent || a.innerText;
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                li[i].style.display = "";
+            } else {
+                li[i].style.display = "none";
+            }
+        }
+    }
+}
+
 function generateFilterUrl() {
 
     let url = window.location.href.split('?')[0];

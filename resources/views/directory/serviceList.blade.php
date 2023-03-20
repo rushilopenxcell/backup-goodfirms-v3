@@ -225,7 +225,7 @@
                                     <div id="{{ $menu['slug'] }}" class="explore-page-container {{ $key == 0? "" : "hide" }}">
                                             <div class="explore-page-in">
                                                 <button type="button" class="tablet-explore-menu">Categories</button>
-                                                <a href="{{ url($menu['slug'])}}">{{ "seo" . $menu['name'] }}</a>
+                                                <a href="{{ url($menu['slug'])}}">{{ $menu['name'] }}</a>
                                                 <a href="{{ url($menu['slug'])}}" class="view-all-menu">View all<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10"><path d="M.347 8.694L1.5 9.847 6.347 5 1.5.153.347 1.306 4.041 5z" fill="#3a7af3"/></svg></a>
                                             </div>
 
