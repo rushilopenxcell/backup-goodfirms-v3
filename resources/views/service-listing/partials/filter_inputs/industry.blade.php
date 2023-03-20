@@ -21,7 +21,8 @@
                        class="industry-filter"
                        placeholder="Search industry"
                        autocomplete="off"
-                       value="asd"
+                       value=""
+                       onkeyup="inlineFilter(this)"
                        spellcheck="false">
             </li>
             <?php

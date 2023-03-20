@@ -26,16 +26,5 @@
                 @endif
             @endif
         </div>
-
-        @if(isset($menu['directory_img']) && !empty($menu['directory_img']))
-            <div class="page-intro-image">
-                <img alt="{{ trim($menu["directory_img_slug"]) }}" height="146" width="183"
-                     src="{{ asset_url('img/goodfirms-loader-logo.svg', true) }}"
-                     data-src="{{ asset_url( 'directory/' . rawurlencode($menu['directory_img']), true )  }}"
-                     loading="lazy"
-                     class="lazy"
-                     itemprop="image"/>
-            </div>
-        @endif
     </div>
 @endsection
