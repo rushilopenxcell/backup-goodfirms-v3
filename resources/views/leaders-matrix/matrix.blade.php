@@ -46,7 +46,7 @@
                                     <h3><a class="visit-website list-visit-website" rel="nofollow" href="{{ $company['company_profile']['website'] }}" target="_blank">{{ $company['company_profile']['company_name'] }}</a></h3>
                                     <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
                                     <div class="review-link-wrapper">
-                                        <a target="_blank" href="{{ $company['company_profile']['slug'] }}" title="{{ $company['company_profile']['company_name'] }}" class="visit-profile"><span class="review-count">Visit Profile</span></a>
+                                        <a target="_blank" href="{{ route('company.profile', ['slug' => $company['company_profile']['slug']]) }}" title="{{ $company['company_profile']['company_name'] }}" class="visit-profile"><span class="review-count">Visit Profile</span></a>
                                     </div>
                                     <a target="_blank" class="visit-website list-visit-website list-blue-link" rel="nofollow" href="{{ $company['company_profile']['website'] }}">Visit website</a>
                                     <button type="button" class="lm-item-close-container">
@@ -137,7 +137,7 @@
                                 <h3><a class="visit-website list-visit-website" rel="nofollow" href="{{ $company['company_profile']['website'] }}" target="_blank">{{ $company['company_profile']['company_name'] }}</a></h3>
                                 <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
                                 <div class="review-link-wrapper">
-                                    <a target="_blank" href="{{ $company['company_profile']['slug'] }}" title="{{ $company['company_profile']['company_name'] }}" class="visit-profile"><span class="review-count">Visit Profile</span></a>
+                                    <a target="_blank" href="{{ route('company.profile', ['slug' => $company['company_profile']['slug']]) }}" title="{{ $company['company_profile']['company_name'] }}" class="visit-profile"><span class="review-count">Visit Profile</span></a>
                                 </div>
                                 <a target="_blank" class="visit-website list-visit-website list-blue-link" rel="nofollow" href="{{ $company['company_profile']['website'] }}">Visit website</a>
                                 <button type="button" class="lm-item-close-container">
