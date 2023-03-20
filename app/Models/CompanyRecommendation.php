@@ -24,4 +24,9 @@ class CompanyRecommendation extends App
         'budget',
         'project_description'
     ];
+
+    function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
 }
