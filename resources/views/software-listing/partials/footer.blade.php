@@ -56,7 +56,7 @@
     @if($isBuyresGuide == true)
         <section class="buyers-guide-wrapper {{$buyersBG}}">
             <div class="container">
-                <div class="buyers-guide-container">
+                <div class="nofollow buyers-guide-container">
                     <h2>Buyer’s Guide</h2>
                     <div class="buyers-guide">
                         @php
@@ -80,7 +80,7 @@
     @if($isFaqs == true)
         <section class="faqs-wrapper {{$faqsBG}}">
             <div class="container">
-                <div class="faqs-container">
+                <div class="nofollow faqs-container">
                     <h2>Frequently Asked Questions</h2>
                     <div class="faq-questions-group" itemscope="" itemtype="http://schema.org/FAQPage">
                         @php
@@ -105,7 +105,7 @@
                                                 </div>
                                             </div>
                                         </summary>
-                                        <div class="faq-questions-description nofollow" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
+                                        <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">{!! $answers[$key] !!}</div>
                                         </div>
                                     </details>
