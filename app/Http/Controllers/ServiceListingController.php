@@ -8,6 +8,7 @@ use App\Models\Menu;
 use App\Models\Review;
 use App\Models\Listing;
 use App\Models\Location;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use Illuminate\Support\Arr;
 use App\Models\IndustryMenu;
@@ -86,7 +87,6 @@ class ServiceListingController extends Controller
             }
 
         }
-
         return view('service-listing.index');
     }
 
@@ -211,7 +211,7 @@ class ServiceListingController extends Controller
      */
     public function industryListing(string $categorySlug, $industrySlug = ''): Application|Factory|\Illuminate\Contracts\View\View|RedirectResponse|Redirector|null
     {
-        $companiesList = $relatedCategories = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
+        $registeredCountries = $companiesList = $relatedCategories = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
         $latestRecordDate = today();
 
         $industryMenu = IndustryMenu::where([
@@ -260,10 +260,14 @@ class ServiceListingController extends Controller
                 }));
                 $relatedCategories = IndustryMenu::relatedCategories($relatedCategories);
             }
+            if(!Cache::get('registeredCountries'))
+                Menu::menuCache();
+            $registeredCountries = Cache::get('registeredCountries');
 
             $menuItems = Menu::menuList();
 
             $this->set('menu', $industryMenu);
+            $this->set('registeredCountries', $registeredCountries);
             $this->set('companiesList', $companiesList);
             $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
             $this->set('directoryContent', $directoryContent);
@@ -286,7 +290,7 @@ class ServiceListingController extends Controller
 
     protected function _childDirectoryList($menu, $sectionSlug, $slug, $childSlug): Redirector|RedirectResponse|Application|null
     {
-        $cities = [];
+        $cities = $registeredCountries = [];
         $focusId = $menu['focus_id'];
         $categoryId = $menu['category_id'];
         $parentFocusId = $menu['parent_focus_id'];
@@ -321,6 +325,12 @@ class ServiceListingController extends Controller
                         ->pluck('city', 'id')
                         ->toArray();
                 }
+                else
+                {
+                    if(!Cache::get('registeredCountries'))
+                        Menu::menuCache();
+                    $registeredCountries = Cache::get('registeredCountries');
+                }
 
             } else {
 
@@ -331,6 +341,7 @@ class ServiceListingController extends Controller
         }
 
         $this->set('companiesList', $companiesList);
+        $this->set('registeredCountries', $registeredCountries);
         $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
         $this->set('directoryContent', $directoryContent);
         $this->set('companyReviews', $companyReviews);
@@ -343,7 +354,7 @@ class ServiceListingController extends Controller
 
     protected function _directoryList($menu, $sectionSlug, $slug): Redirector|RedirectResponse|Application|null
     {
-        $cities = [];
+        $cities = $registeredCountries = [];
         $focusId = $menu['focus_id'];
         $categoryId = $menu['category_id'];
         $companiesList = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
@@ -370,6 +381,13 @@ class ServiceListingController extends Controller
                     $citiesIds = array_unique(ArrayUtility::extract($companiesLocations, '{n}.city_id'));
                     $cities = City::whereIn('id', $citiesIds)->pluck('city', 'id')->toArray();
                 }
+                else
+                {
+                    if(!Cache::get('registeredCountries'))
+                        Menu::menuCache();
+                    $registeredCountries = Cache::get('registeredCountries');
+                    dd($registeredCountries);
+                }
 
             } else {
 
@@ -380,6 +398,7 @@ class ServiceListingController extends Controller
         }
 
         $this->set('serviceJsonList', $serviceJsonList);
+        $this->set('registeredCountries', $registeredCountries);
         $this->set('companiesList', $companiesList);
         $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
         $this->set('directoryContent', $directoryContent);
