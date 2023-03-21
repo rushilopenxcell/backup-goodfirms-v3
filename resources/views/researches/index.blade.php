@@ -35,6 +35,11 @@
 @endsection
 
 @section('js')
+    @if (config('app.debug'))
+        <script type="text/javascript" src="{{ url('static/js/jquery.validate.js') }}"></script>
+    @else
+        <script type="text/javascript" src="{{ asset('static/js/jquery.validate.js') }}"></script>
+    @endif
 
     <script type="text/javascript">
 
@@ -74,6 +79,65 @@
                             $(window).off("scroll.detectScrollToRequiredPosition"))
                     }
             ));
+
+            $('#participate-form').validate({
+                rules: {
+                    "participate-email": {
+                        required: true,
+                        minlength: 2,
+                        maxlength: 100,
+                        email:true,
+                        remote: "{{ url('/become-a-partner/check-email') }}"
+                    },
+                },
+                messages: {
+                    "participate-email": {
+                        required: "Please enter your email address",
+                        minlength: "Email is too short",
+                        maxlength: "Email is too long",
+                        email: "Please enter valid email address",
+                        remote: "You have already signed up for Research Partner Program"
+                    }
+                }
+            });
+
+            $("form#participate-form").submit(function (e) {
+                    let clickedForm = $(this); // Select Form
+                    if (clickedForm.valid()) {
+                        $.ajaxSetup({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            }
+                        });
+                        e.preventDefault();
+                        let formData = {
+                            email: $('.participate-input').val(),
+                        };
+                        let type = "POST";
+                        let ajaxurl = '{{ route('research.becomeAPartner') }}';
+                        $.ajax({
+                            type: type,
+                            url: ajaxurl,
+                            data: formData,
+                            dataType: 'json',
+                            success: function (data) {
+                                if (data.status == 'success')
+                                {
+                                    sessionStorage.setItem(rt, "true");
+                                    $(".call-to-action-slide").removeClass("show");
+                                    notificationMessage(data.message,'alert-success');
+                                }
+                                else
+                                {
+                                    notificationMessage(data.message,'alert-danger');
+                                }
+                            },
+                            error: function (data) {
+
+                            }
+                        });
+                    }
+                });
         });
     </script>
 @endsection

@@ -8,7 +8,7 @@
 <body
     style="background-color: #F1F4FA; font-family: sans-serif; font-size: 15px; line-height: 1.7; border-top: 1px solid #E4E8F2; border-bottom: 1px solid #E4E8F2;">
 <table align="center" cellspacing="0" border="0"
-       style="max-width:500px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
+       style="max-width:550px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
     <tr>
         <td colspan="3">
             <a href="{{ route('home') }}" target="_blank">
@@ -21,7 +21,7 @@
     <tr>
         <td colspan="3">
             <img src="{{ asset_url('static/img/tick.png', true) }}">
-            <h1 style="font-size: 20px; font-weight: 500; margin:0; margin-top: 10px;">Thank you for subscribing to our newsletter!</h1>
+            <h1 style="font-size: 20px; font-weight: 600; margin:0; margin-top: 10px;">Thank you for subscribing to our newsletter!</h1>
             <p style="margin-bottom: 25px;">We are thrilled to have you onboard! With our newsletter, you'll receive our
                 best-performing, hand-crafted content delivered straight into your inbox.</p>
             <p style="margin-top: 25px;">In the meantime, feel free to read more from our blog or in-depth market insights.</p>
@@ -41,7 +41,7 @@
         </td>
     </tr>
 </table>
-<table cellspacing="0" align="center" style="width:500px; background-color:#F8FAFF; padding: 30px 50px; color:#00174A;">
+<table cellspacing="0" align="center" style="width:550px; background-color:#F8FAFF; padding: 30px 50px; color:#00174A;">
     <tr>
         <td colspan="3">
             <p style="color: #7F8BA5; font-size:14px; margin:0 0 20px 0 ;">205 E Harmon Ave, apt 904, Las Vegas, NV - 89169</p>

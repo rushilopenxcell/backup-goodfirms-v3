@@ -7,8 +7,9 @@
         <h4>Your opinion matters to us</h4>
         <p>Participate and share your expert opinion in our future survey and help us make our research more accurate.</p>
         <form id="participate-form" method="post" action="">
+            @csrf
             <div class="form-group">
-                <input type="text" name="participate-email" class="participate-input" placeholder="Enter your email"/>
+                <input type="text" name="participate-email" id="participate-email" class="participate-input" placeholder="Enter your email" />
             </div>
             <button type="button" class="participate-action">Take a Part</button>
         </form>

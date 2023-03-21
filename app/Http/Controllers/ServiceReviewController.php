@@ -259,8 +259,13 @@ class ServiceReviewController extends Controller
         $review->addOrUpdate($data, $user);
 
         if ($review->step <= 2) {
-
-            $user->notify(new UserReviewNotification($review->client_name, $company->company_name ?? $software->name));
+            $slug = '';
+            if (isset($company->slug)){
+                $slug = url('/company/'.$company->slug);
+            }elseif ($software->slug){
+                $slug = url('/software/'.$software->slug);
+            }
+            $user->notify(new UserReviewNotification($review->client_name, $company->company_name ?? $software->name, $slug));
             $admin = Admin::where('email', 'lakhan@openxcell.com')->where('is_admin', 1)->first();
             $admin->notify(new AdminReviewNotification($review->client_name, $company->company_name ?? $software->name));
         }
