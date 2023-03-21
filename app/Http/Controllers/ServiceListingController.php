@@ -60,11 +60,6 @@ class ServiceListingController extends Controller
         if ($childSlug)
             $this->set('child_slug', $childSlug);
 
-        if (!empty($slug)) {
-            if ($sectionSlug == 'country')
-                $this->set('country_slug', strtolower($slug));
-        }
-
         if (isset($menu['related_categories']) && !empty($menu['related_categories'])) {
 
             $relatedCategories = json_encode(Arr::where(json_decode($menu['related_categories']), function ($value) use ($menu) {
@@ -78,6 +73,19 @@ class ServiceListingController extends Controller
             $this->_childDirectoryList($menu, $sectionSlug, $slug, $childSlug);
         else
             $this->_directoryList($menu, $sectionSlug, $slug);
+
+        if (!empty($slug)) {
+            if ($sectionSlug == 'country')
+            {
+                $specialCountries = array('ae' => 'uae', 'gb' => 'uk', 'us' => 'usa','in'=>'india');
+                $slug = strtolower($slug);
+                if (in_array($slug, $specialCountries))
+                    $slug = array_search($slug, $specialCountries);
+
+                $this->set('country_slug', strtolower($slug));
+            }
+
+        }
 
         return view('service-listing.index');
     }
