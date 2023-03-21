@@ -23,7 +23,7 @@
                     </div>
                 <?php
             } else {
-                ?><a href="" target="_blank">"Be the first one to review {{ $company['company_name'] }}"</a><?php
+                ?><a href="{{ route('company.review.add', ['companyId' => $company['id']]) }}" target="_blank">"Be the first one to review {{ $company['company_name'] }}"</a><?php
             }
         ?>
     </div>
