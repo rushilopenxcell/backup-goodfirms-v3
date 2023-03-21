@@ -79,7 +79,7 @@ class Menu extends App
         $parentSectionSlug = '';
         $menuList = [];
 
-        if (!Cache::get('categoryLists'))
+        if (!Cache::get('categoryLists') || !Cache::get('registeredCountries'))
             static::menuCache();
 
         $categoryLists = Cache::get('categoryLists');
