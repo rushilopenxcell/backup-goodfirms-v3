@@ -33,7 +33,7 @@ class BlogSubscribeAdd extends Mailable
     public function build()
     {
         $this->subject('New subscriber is added in GoodFirms')
-            ->view('emails.blog.blog-subscribe-add')
+            ->view('emails.user.blog.subscribe-add')
             ->with('subscriptionEmail');
         $this->withSymfonyMessage( function (Email $message) {
             $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');

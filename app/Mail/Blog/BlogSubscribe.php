@@ -31,7 +31,7 @@ class BlogSubscribe extends Mailable
     public function build()
     {
         $this->subject('Welcome to GoodFirms: Thanks For Subscribing Us')
-            ->view('emails.blog.blog-subscribe');
+            ->view('emails.user.blog.subscribe');
         $this->withSymfonyMessage( function (Email $message) {
             $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');
         });

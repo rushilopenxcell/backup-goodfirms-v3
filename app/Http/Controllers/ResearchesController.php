@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use App\Models\BlogType;
 use App\Models\Category;
+use App\Models\ResearchPartner;
 use App\Support\Mailgun;
 use Illuminate\Http\Request;
 use App\Models\SoftwareCategory;
@@ -15,6 +16,7 @@ use Illuminate\Contracts\View\View;
 use App\Models\ResearchSubscription;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Contracts\Foundation\Application;
@@ -260,5 +262,35 @@ class ResearchesController extends Controller
             else
                 return redirect()->back()->with(['error' => trans('validation.mailgun_email')]);
         }
+    }
+
+    public function checkEmailExists(Request $request): \Illuminate\Http\JsonResponse
+    {
+        $email = request()->query()['participate-email'];
+        if(ResearchPartner::where('email', $email)->exists())
+            return response()->json(false);
+
+        return response()->json(true);
+    }
+
+    public function becomeAPartner(Request $request)
+    {
+
+        if(ResearchPartner::query()->where('email', $request->email)->exists())
+        {
+            return \response()->json(['status' => 'error', 'message' => 'You have already signed up for Research Partner Program']);
+        }
+
+        $researchPartner = new ResearchPartner();
+        $researchPartner->email = $request->email ?? "";
+
+        if($researchPartner->save()){
+            // send mail to User
+            Mail::to($researchPartner->email)->send(new \App\Mail\Research\Participation());
+            return \response()->json(['status' => 'success', 'message' => "Data submitted successfully!"]);
+        } else {
+            throw new \Exception('Could not complete operation. Please try again.');
+        }
+
     }
 }
