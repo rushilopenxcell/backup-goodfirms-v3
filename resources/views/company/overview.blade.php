@@ -7,10 +7,11 @@
             @if( isset( $company->key_clients ) && !empty( $company->key_clients ) )
                 <div class="profile-key-client-wrapper hide">
                     <h4 class="sub-option-title">Key Clients</h4>
-                    <div class="profile-key-client">{{ $company->key_clients }}</div>
+                    <div class="profile-key-client">{!!  $company->key_clients !!}</div>
                 </div>
             @endif
         @endif
+        @if(isset($certificates) && !empty($certificates))
         <div class="certifications-wrapper hide">
             <h4 class="sub-option-title">Certifications</h4>
             <div class="certifications-section">
@@ -21,6 +22,7 @@
                 @endforeach
             </div>
         </div>
+        @endif
     </div>
     <button type="button" class="read-more-summary">Read more</button>
 @endsection
