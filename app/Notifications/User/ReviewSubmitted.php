@@ -11,16 +11,17 @@ class ReviewSubmitted extends Notification
 {
     use Queueable;
 
-    public $name, $organization;
+    public $name, $organization, $slug;
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct($name, $organization)
+    public function __construct($name, $organization, $slug)
     {
         $this->name = $name;
         $this->organization = $organization;
+        $this->slug = $slug;
     }
 
     /**
@@ -49,7 +50,7 @@ class ReviewSubmitted extends Notification
 
         return (new MailMessage())
             ->subject('Thank you, ' . $this->name . ' for submitting your review')
-            ->view('emails.user.review-submitted', ['name' => $this->name, 'organization' => $this->organization]);
+            ->view('emails.user.review-submitted', ['name' => $this->name, 'organization' => $this->organization, 'slug' => $this->slug]);
     }
 
     /**

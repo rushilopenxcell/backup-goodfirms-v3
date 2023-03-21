@@ -17,7 +17,7 @@
         <td>
             <p style="font-size: 15px; font-weight: 500; margin-bottom:30px; margin-top: 0;">Hi {{ $firstName }},</p>
             <img src="{{ asset_url('static/img/tick.png', true) }}">
-            <h1 style="font-size: 20px; font-weight: 500; margin:0; margin-top: 10px;">Profile Claim Request Received!</h1>
+            <h1 style="font-size: 20px; font-weight: 600; margin:0; margin-top: 10px;">Profile Claim Request Received!</h1>
             <p style="margin-bottom: 15px;">Thank you for submitting your company/software profile claim request for:</p>
         </td>
     </tr>

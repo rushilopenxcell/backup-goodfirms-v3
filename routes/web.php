@@ -49,6 +49,7 @@ Route::get('/search/{type?}', [SearchController::class, 'index'])->name('search'
  * 3). Software Category Listing
  * 4). View
  * 5). Subscribe
+ * 6). Research Partner
  */
 Route::get('/research', [ResearchesController::class, 'index'])->name('research');
 Route::get('/research/category/{categorySlug}', [ResearchesController::class, 'resourceByCategory'])->name('research.service.category');
@@ -57,6 +58,8 @@ Route::get('/resources/{slug}', [ResearchesController::class, 'view'])->name('re
 Route::post('/resources/download', [ResearchesController::class, 'download'])->name('research.download');
 Route::post('/research/subscribe', [ResearchesController::class, 'subscribe'])->name('research.subscribe');
 Route::match(['GET','POST'],'/research/unsubscribe', [ResearchesController::class, 'unsubscribe'])->name('research.unsubscribe');
+Route::get('/become-a-partner/check-email', [ResearchesController::class, 'checkEmailExists']);
+Route::post('/research/become-a-partner', [ResearchesController::class, 'becomeAPartner'])->name('research.becomeAPartner');
 
 /*
  * Blog

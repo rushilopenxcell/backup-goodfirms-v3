@@ -16,7 +16,7 @@
     <tr>
         <td>
             <img src="https://assets.goodfirms.co/static/img/tick.png">
-            <h1 style="font-size: 20px; font-weight: 500; margin:0; margin-top: 10px;">Thank you for reaching out to us.</h1>
+            <h1 style="font-size: 20px; font-weight: 600; margin:0; margin-top: 10px;">Thank you for reaching out to us.</h1>
             <p style="margin-bottom: 25px;">We have received your request, and our team is working to address your concern as soon as possible.</p>
             <p style="margin-top: 25px;">We will reach out to you shortly with an update on your query.</p>
             <p style="margin-bottom: 0;">Thanks,<br>Team GoodFirms</p>
