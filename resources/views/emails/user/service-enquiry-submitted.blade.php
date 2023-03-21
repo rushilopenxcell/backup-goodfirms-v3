@@ -25,7 +25,7 @@
             <p style="margin: 0;font-size: 13px;">{{ $position }}</p>
 
             <p style="font-size: 13px; color:#7F8BA5;margin: 0; padding-top: 10px;">Email Address</p>
-            <p style="margin: 0;font-size: 13px;">{{ $email }}"</p>
+            <p style="margin: 0;font-size: 13px;">{{ $email }}</p>
 
             <p style="font-size: 13px; color:#7F8BA5;margin: 0; padding-top: 10px;">Phone No.</p>
             <p style="margin: 0; font-size: 13px;">{{ $phone }}</p>
