@@ -4,12 +4,12 @@
 @section('meta_title', @$metaTitle)
 @section('meta_description', @$metaDescription)
 
-@include('resource.detailHeader')
-@include('resource.author')
-@include('resource.similarResource')
+@include('researches.partials.detail-header')
+@include('researches.partials.author')
+@include('researches.partials.similar-researches')
 {{--//@extends('layouts.amp-source')--}}
 @section('content')
-    @yield('detailHeader')
+    @yield('researchHeader')
     <main class="article-content-wrapper">
         <div class="container">
             <div class="article-content">
