@@ -1,3 +1,4 @@
+
 h1{font-size:46px;margin-bottom:15px;line-height: normal;}
 #static-banner-image{position: relative;padding-top:65px; height: 410px;background: var(--background);}
 #static-banner-image p{margin-bottom:20px;color:var(--gray);font-weight:600;}
@@ -197,17 +198,29 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .faq-questions-description h4{color: var(--secondary);margin-bottom:10px}
 .bold{font-weight:600;color: var(--secondary)}
 .italic{font-style: italic}
-#goodfirms-about-us-wrapper{position: relative;position: relative;background-image: linear-gradient(180deg, #EEF5FC 0%, #FFFFFF 100%);padding: 0px 0 120px 0;}
-.about-page-container{padding:100px 0 70px 0;display: flex;align-items: center;justify-content: space-around;border-bottom: 1px solid var(--border-color);}
+#goodfirms-about-us-wrapper{position: relative;position: relative;text-align: center}
+.about-page-container{padding:30px 0 0px 0;display: flex;align-items: center;justify-content:space-between;;text-align: left;gap:70px}
+.about-page-container .page-info{max-width:none;width:calc(100% - 391px)}
+.about-page-container .static-price-image{width:321px}
 .static-image-top-right {position: absolute;right: 0;top: 0;display: flex;}
-#goodfirms-about-us-wrapper #static-banner-image{padding-top:0;height: auto;background: transparent}
+.about-page-container h4{font-size:24px;margin: 0 0 20px 0;}
+#goodfirms-about-us-wrapper .about-sub-description{margin: 0 auto 20px auto;}
+
+#trust-section{background: var(--white);padding:100px 0}
+#goodfirms-about-us-wrapper #static-banner-image{padding: 100px 0;;height: auto;background: transparent}
 #goodfirms-stands{position: relative;padding:70px 0}
+#goodfirms-stands .container{position: relative;z-index: 1}
+#goodfirms-stands h2{text-align: center}
+.globe-companies{display: flex;flex-wrap: wrap;justify-content: space-evenly;gap: 60px 80px;align-items: center;padding: 65px 0 20px 0;}
+.globe-title{text-align: center;font-size:20px}
 #client-wrapper{position: relative;padding:70px 0;text-align: center;min-height: 645px;}
 #specification-wrapper,#partner-wrapper{position: relative;background: var(--white)}
 #goodfirms-about-us-wrapper p{font-size:20px;font-weight:400;color: var(--gray)}
-#goodfirms-about-us-wrapper h1{margin-bottom:30px}
-.trust-wrapper{padding-top: 130px;display: flex;justify-content: center;align-items: center;gap: 130px;}
-.trust-information{max-width:600px}
+#goodfirms-about-us-wrapper h1{margin-bottom:20px}
+.trust-wrapper{padding-top:0px;display: flex;justify-content: center;align-items: center;gap:94px;}
+.trust-image{width:278px}
+.trust-information{max-width:none;font-size: 20px;color: var(--gray);width:calc(100% - 375px)}
+.trust-information-list{padding-top:30px;color: var(--secondary);padding-bottom: 15px;}
 .goodfirms-about-us h2{font-size:36px;margin-bottom:20px}
 .goodfirms-about-us h3{font-size:22px}
 #goodfirms-about-us-wrapper .static-image-center{top: 27%;bottom: auto;}
@@ -218,7 +231,7 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .specification-block h3{padding:20px 0;margin:0}
 .specification-block p{text-align: center;color: var(--gray)}
 .principal-title{text-align: center;font-size:20px}
-.principal-info{display: flex;justify-content: center;align-items: center;gap: 50px;padding: 70px 0 30px 0;}
+.principal-info{display: flex;justify-content: center;align-items: center;gap: 50px;padding: 50px 0 100px 0;}
 .principal-info p{color: var(--gray)}
 .principal-info h3{padding-top:15px;margin-bottom:10px}
 .browse-bottom-left-bg{display: flex;position: absolute;left: 0;bottom: 0}
@@ -248,7 +261,7 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 #partner-wrapper{padding:90px 0 100px 0}
 .partner-container{background: url("https://assets.goodfirms.co/images/about-ic-world-map.svg") 100% 0 no-repeat;height: 338px;display: flex;flex-direction: column;justify-content: center;}
 .partner-container h2{margin-bottom:35px}
-.partner-container p{color: var(--gray);max-width:560px;margin-bottom:40px}
+.partner-container p{color: var(--gray);max-width:455px;margin-bottom:40px;font-size: 16px}
 .directories-link a{width:174px;background: var(--orange);border-color: var(--orange)}
 .directories-link a:hover{background: var(--orange-hover)}
 .directories-link a.software-browse{border:1px solid var(--primary);color: var(--primary);background: var(--white)}
@@ -298,13 +311,13 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .static-detail p{margin-bottom:30px}
 .static-detail{padding-top:20px}
 .static-detail ol,.static-detail ul{margin-top: 0;margin-bottom: 22px;}
-.static-detail ol li,.static-detail ul li {
+.static-detail ol li,.static-detail ul li,.trust-information ul li {
     position: relative;
     padding-left: 20px;
     margin-bottom: 10px;
 }
-
-.static-detail ul li::before {
+.trust-information ul li{margin-bottom:15px}
+.static-detail ul li::before,.trust-information ul li::before {
     background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg) 0 4px no-repeat;
     height: 14px;
     width: 10px;
@@ -399,8 +412,19 @@ main .singIn-link svg{display: none}
 .write-review-description h2{font-size:36px;margin-bottom:30px}
 .write-review-description p{font-size:18px;color: var(--gray);margin-bottom:30px}
 .write-review-description a{width:auto; display: inline-block; height: 46px; line-height: 46px;}
-
-
+.subheader{background-color: #fff; border-bottom: 1px solid #E4E8F2;}
+.page-tab{ display: flex;position: relative;  gap: 30px;}
+.submenu a{display: flex;align-items: center; min-width: 300px; gap: 10px;font-weight: 300; border-bottom: 3px solid #fff;justify-content: center;}
+.submenu a:hover{border-bottom: 3px solid var(--orange); color: var(--orange);}
+.submenu a:hover svg path{fill: var(--orange);}
+.submenu-disable {display: flex;align-items: center; min-width: 250px; gap: 10px; color: #BFC5D2; font-weight: 300; justify-content: left;}
+.submenu-disable::before{content: ""; border-bottom: 3px dotted #E4E8F2; display: inline-block; width: 100px; position: absolute; left: 130px;}
+.submenu-disable::after{content: ""; border-bottom: 3px dotted #E4E8F2; display: inline-block; width: 100px; position: absolute; right: 200px;}
+.submenu-disable:last-child{justify-content: right;}
+.submenu-act{display: flex;align-items: center; min-width: 300px;border-bottom: 3px solid var(--orange); color: var(--orange); gap: 10px;font-weight: 300; justify-content: center;}
+.submenu h4, .submenu-disable h4, .submenu-act h4{font-size: 15px; font-weight: 300; margin: 15px 0;}
+.submenu a{color: #00174A;}
+.build-steps .form-group{margin-bottom: 0px;}
 @media (max-width:1700px) {
     .static-image-center {position: absolute;left: 5%;bottom: 34%;}
     .core-image,.browse-center-bg{display: none}
@@ -430,6 +454,7 @@ main .singIn-link svg{display: none}
     .process-block{gap: 60px;}
     .single-block::before{width: 58px;left: -60px;}
     .single-block::after{left: -45px;}
+    #goodfirms-about-us-wrapper .about-sub-description{max-width:800px;}
 }
 
 @media (max-width:1024px) {
@@ -483,13 +508,15 @@ main .singIn-link svg{display: none}
     .explore-overlay {position: fixed;top: 0;right: 0;bottom: 0;left: 0;z-index: 15;background-color: rgba(0,0,0,.10);display: none;}
     #goodfirms-faqs-wrapper #static-banner-image{height:185px}
     .faq-page-right{width:100%}
-    .about-page-container .static-image{display: flex;order: 1;width:250px}
-    .about-page-container{flex-direction: column;gap: 50px;text-align: center;padding:70px 0 50px 0}
-    .about-page-container .page-info{order:2;max-width: 492px;}
+    .about-page-container .static-image{display: flex;order: 1;width:321px}
+    .about-page-container{flex-direction: column;gap: 50px;text-align: center;padding:70px 0 00px 0}
+    #goodfirms-about-us-wrapper #static-banner-image{padding:70px 0}
+    #trust-section{padding:0}
+    .about-page-container .page-info{order:2;max-width: 100%;width: auto;}
     #static-banner-image .about-page-container .page-info p{font-size:16px;line-height: 2}
     #goodfirms-about-us-wrapper h1{font-size:34px;margin-bottom:20px}
-    #goodfirms-about-us-wrapper{padding-bottom:100px}
-    .trust-wrapper{padding-top:100px;gap: 50px}
+    .trust-wrapper{padding:70px 0;gap: 50px;flex-direction: column;}
+    .trust-information{width:100%;font-size: 16px;}
     .goodfirms-about-us h2{font-size:28px}
     #goodfirms-about-us-wrapper p{font-size:15px}
     .specification-info{flex-direction: column;padding:40px 0 50px 0}
@@ -579,11 +606,10 @@ main .singIn-link svg{display: none}
     .section-competencies-two-wrapper{margin-top: 50px;padding-top: 30px;}
     #research-methodology-wrapper .page-container{padding:0}
     #static-banner-image .about-page-container .page-info p {font-size: 15px;line-height: 1.5;}
-    #goodfirms-about-us-wrapper{padding-bottom:60px}
     .trust-wrapper {padding-top: 70px;flex-direction: column;}
+    .trust-information{font-size:14px}
     .goodfirms-about-us h2{font-size:26px}
     #goodfirms-about-us-wrapper p {font-size: 14px;}
-    .trust-information {text-align: center;}
     #goodfirms-stands{padding:50px 0}
     .browse-bg-image{display: none}
     .principal-info{padding-top:50px;gap: 30px 50px;width: auto;}
@@ -686,6 +712,7 @@ main .singIn-link svg{display: none}
 }
 @media (max-width:374px) {
     .plan-menu button{font-size:18px}
+    .about-page-container .static-image{width:100%;max-width:321px}
 }
 @media (max-width:349px) {
     #client-wrapper blockquote{min-height: 230px;}
