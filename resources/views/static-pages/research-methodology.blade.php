@@ -135,10 +135,7 @@
                         <p>The overall presence of any company on the web is considered for ranking the company. It even
                             takes the data that is available on GoodFirms.</p>
                         <h3>GoodFirms Score</h3>
-                        <p>To assess the credibility of any company GoodFirms Score Process is applied. It takes two
-                            factors into account, Awards & Certifications: It looks for Company Recognition and Awards.
-                            Confidential Assessment: It evaluates the professionalism of the company by conducting a
-                            secret call that functions as an authentication initiative.</p>
+                        <p>GoodFirms score tries to assess the credibility of a company. It considers the company's accolades and certifications that are readily available on various media platforms.</p>
                     </div>
                 </div>
             </div>
@@ -162,7 +159,7 @@
             <div class="container">
                 <div class="center">
                     <h2>The Leaders Matrix View</h2>
-                    <p>After the evaluation process, companies are further divided into four different quadrants</p>
+                    <p>After the evaluation process, companies are further divided into four different quadrants.</p>
                 </div>
                 <div class="leaders-matrix-view-box-wrapper">
                     <div class="leaders-matrix-view-box">
@@ -204,7 +201,7 @@
                             <li>They are moderately focussed on the desired Core Competencies but have low
                                 360-Performance View than contenders.
                             </li>
-                            <li>Market Influencers have moderate delivery potential, and they have a good market share
+                            <li>Market Influencers have moderate delivery potential, and they have a good market share.
                             </li>
                         </ul>
                     </div>

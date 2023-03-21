@@ -23,7 +23,7 @@
                                     <div class="cta-wrapper firm-wrapper">
                                         <div class="cta-information">
                                             <h4>Need help with finding the right partner?</h4>
-                                            <p>Get a personalized list of the best companies that match your requirements.</p>
+                                            <p>Get a hand-picked list of best-fit companies for your project.</p>
                                         </div>
                                         <a href="{{ route('companyRecommendation') }}" class="cta-link">Get a Personalized Shortlist</a>
                                     </div>

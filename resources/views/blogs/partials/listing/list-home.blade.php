@@ -1,7 +1,7 @@
 @section('listHome')
     <section id="list-of-blogs-wrapper" class="blog-list-home-page">
         <div class="container">
-            <h2>See more blogs</h2>
+            <h2>Read More Blogs</h2>
             <div class="list-of-blogs">
                 @foreach($blogs->skip(6) as $index => $blog)
                     @include('blogs.partials.single-half-blog')
