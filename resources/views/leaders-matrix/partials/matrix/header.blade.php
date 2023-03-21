@@ -5,7 +5,9 @@
 @section('leadersMatrixHeader')
     <section id="header">
         <div class="container">
+
             @yield('leadersMatrixBreadcrumb')
+
             @yield('leadersMatrixIntroduction')
             @yield('leadersMatrixTab')
         </div>

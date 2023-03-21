@@ -332,7 +332,6 @@ $(window).on("scroll.detectScrollToRequiredPosition", (t = .25 * $(document).hei
         }
 ));
 
-
 $(document).on('click', '.title-visit-website', function () {
     gtag('event', 'Visit Software Website - Software title', {
         'event_category': 'Software List - Visit Website',

@@ -32,7 +32,7 @@ h1{margin-bottom:20px;}
 .searched-item {color: var(--secondary);display: flex;align-items: center;height: 30px;margin: 2px 0;padding: 0 10px;cursor: pointer;border-radius: var(--border-radius);}
 .searched-item:hover, .searched-item.active, .searched-item:focus {background: #EEF5FC;}
 .filter-input input{height:32px;border:1px solid var(--border-color);border-radius: var(--border-radius);padding: 0 30px 0 12px;font-size:12px;width:100%}
-.read-more-intro,.read-less-intro{color:var(--primary);cursor: pointer;display: flex;align-items: center;gap: 5px;line-height: normal;}
+.read-more-intro,.read-less-intro{color:var(--primary);cursor: pointer;display: flex;align-items: center;gap: 5px;line-height: normal;padding-bottom: 20px;}
 .read-more-intro:hover,.read-less-intro:hover{color: var(--hover-color)}
 
 .location-searching-button { position: absolute;border: none;background: none;top: 5px;right:12px;height: 15px;width: 15px;padding: 0;}
