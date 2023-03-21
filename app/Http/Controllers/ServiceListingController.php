@@ -386,7 +386,6 @@ class ServiceListingController extends Controller
                     if(!Cache::get('registeredCountries'))
                         Menu::menuCache();
                     $registeredCountries = Cache::get('registeredCountries');
-                    dd($registeredCountries);
                 }
 
             } else {
