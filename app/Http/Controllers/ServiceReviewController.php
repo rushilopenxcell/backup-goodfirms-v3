@@ -69,6 +69,7 @@ class ServiceReviewController extends Controller
         } else
             return redirect(route('home'));
     }
+    
 
     public function companyReview($companyId, $id = ''): Factory|View|Redirector|RedirectResponse|Application
     {
