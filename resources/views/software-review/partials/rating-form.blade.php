@@ -69,7 +69,7 @@
                                         <input type="hidden" name="ease_of_use" id="ease_of_use" class="rating-input" value="{{ old('ease_of_use', $review->ease_of_use ?? "0") }}">
                                     </div>
                                     <div class="rating-scheduling rating-wrapper">
-                                        <label class="required">How was the features and functionality of {{ $software->name }}?</label>
+                                        <label class="required">How were the features and functionality of {{ $software->name }}?</label>
                                         <div class="rate-zero rating-star-wrapper">
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>

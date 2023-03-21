@@ -4,7 +4,7 @@
                  class="{{ ( isset($featuredResearches) && !$featuredResearches->isEmpty()) ? '' : 'inner-list-page' }}">
             <div class="container">
                 @if( isset($featuredResearches) && !$featuredResearches->isEmpty())
-                    <h2>Latest Research</h2>
+                    <h2>Latest Research and Surveys</h2>
                 @endif
                 <div class="latest-articles-list">
                     @foreach($researches as $index => $research)
