@@ -2,7 +2,9 @@
 #header,#software-list-header{border-bottom:1px solid var(--border-color)}
 
 .breadcrumb ul li.last_update{margin-left: auto}
-.page-introduction{display: flex;padding-bottom:20px;}
+.page-introduction{display: flex;}
+.listing-tabs{display:flex;padding-bottom:20px}
+.listing-tabs a{display: flex;justify-content: center;align-items: center;font-weight: 600;gap: 10px;}
 .page-intro-image{flex: 0 0 auto;padding:0 0 0 30px}
 h1{margin-bottom:20px;}
 .introduction-text{color:var(--gray);}
@@ -30,7 +32,7 @@ h1{margin-bottom:20px;}
 .searched-item {color: var(--secondary);display: flex;align-items: center;height: 30px;margin: 2px 0;padding: 0 10px;cursor: pointer;border-radius: var(--border-radius);}
 .searched-item:hover, .searched-item.active, .searched-item:focus {background: #EEF5FC;}
 .filter-input input{height:32px;border:1px solid var(--border-color);border-radius: var(--border-radius);padding: 0 30px 0 12px;font-size:12px;width:100%}
-.read-more-intro,.read-less-intro{color:var(--primary);cursor: pointer;display: flex;align-items: center;gap: 5px;line-height: normal;}
+.read-more-intro,.read-less-intro{color:var(--primary);cursor: pointer;display: flex;align-items: center;gap: 5px;line-height: normal;padding-bottom: 20px;}
 .read-more-intro:hover,.read-less-intro:hover{color: var(--hover-color)}
 
 .location-searching-button { position: absolute;border: none;background: none;top: 5px;right:12px;height: 15px;width: 15px;padding: 0;}
@@ -210,6 +212,7 @@ h3 a:hover,h3 a:focus,h3:hover span,h3:focus span,h3:hover a,h3:focus a,h3 span:
 .related-service{width:50%;height:auto;background: url("https://assets.goodfirms.co/images/firm-icon-bullet.svg") 0 5px no-repeat;padding-left: 15px;padding-bottom: 16px;}
 .buyers-guide h3{font-size:22px;font-weight:400;margin-bottom:15px}
 .buyers-guide-answer{color: var(--gray)}
+.buyers-guide-scope.no-border{border:none;padding-top:0}
 .buyers-guide-answer p {padding: 0 0 15px !important;margin: 0 !important;}
 .buyers-guide-scope{padding-top:20px;border-top: 2px dotted var(--border-color);}
 .buyers-guide-answer ul {line-height:28px;padding-bottom:15px;padding-left:22px;margin:0!important;list-style:disc}
@@ -230,7 +233,7 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .faq-expandable-details[open] .faq-chevron-line-right{transform:rotate(42deg)}
 .faq-questions-description ul{padding-bottom: 15px;padding-left: 22px;margin: 0 !important;list-style: disc;line-height: 28px;padding-top:15px}
 .faq-questions-description{color: var(--gray);padding-bottom: 30px;}
-.listing-tabs{display:flex}
+
 .call-to-action-slide{width:540px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:300px;flex-direction: column;color: var(--white);}
 .call-to-action-slide h4{margin:0 0 15px 0;font-size:22px;line-height:normal;}
 .cta-spe-p{padding:25px 0}

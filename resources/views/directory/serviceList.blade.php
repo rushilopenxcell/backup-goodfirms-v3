@@ -119,7 +119,7 @@
                                                                         else if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
                                                                             $childMenuLink = url($menu['tab'] . '/' . $childMenu['section']['slug'] . '/' . $childMenu['category_slug'] . '/' . $childMenu['slug']);
                                                                         else
-                                                                            $childMenuLink = url($menu['category_slug'] . '/' . $childMenu['slug']);
+                                                                            $childMenuLink = url($childMenu['category_slug'] . '/' . $childMenu['slug']);
 
                                                                         $l3MenuFlag = isset($child_results[$childMenu['focus_id']]);
                                                                         //$l3Menus = $level3ChildMenu->where('parent_section_id', $childMenu['section_id'])->where('parent_focus_id', $childMenu['focus_id']);
@@ -197,7 +197,7 @@
                                         @if(isset($industryMenu[$menu['category_id']]))
 
                                         <div class="result-section">
-                                            <div class="result-section-title">
+                                            <div class="result-section-title collapse">
                                                 <div class="tab-content-list-title">Industries<button type="button" class="collapse"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z" fill="#3a7af3"/></svg></button></div>
                                             </div>
                                             <div class="result-section-output">
@@ -225,7 +225,7 @@
                                     <div id="{{ $menu['slug'] }}" class="explore-page-container {{ $key == 0? "" : "hide" }}">
                                             <div class="explore-page-in">
                                                 <button type="button" class="tablet-explore-menu">Categories</button>
-                                                <a href="{{ url($menu['slug'])}}">{{ "seo" . $menu['name'] }}</a>
+                                                <a href="{{ url($menu['slug'])}}">{{ $menu['name'] }}</a>
                                                 <a href="{{ url($menu['slug'])}}" class="view-all-menu">View all<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10"><path d="M.347 8.694L1.5 9.847 6.347 5 1.5.153.347 1.306 4.041 5z" fill="#3a7af3"/></svg></a>
                                             </div>
 

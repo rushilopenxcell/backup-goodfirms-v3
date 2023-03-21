@@ -334,7 +334,7 @@
             <section class="popular-comparison-list-wrapper">
                 <div class="container">
                     <div class="popular-comparison-list-container">
-                        <h2>Popular Comparison</h2>
+                        <h2>Popular Comparisons</h2>
                         <div class="popular-comparison-list">
                             @foreach($popularComparisons as $comparison)
                                 @if(isset($comparison->software) && !empty($comparison->software) && $comparison->software->count() >= 2)

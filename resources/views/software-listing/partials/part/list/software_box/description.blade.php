@@ -17,7 +17,7 @@
                 </div>
             </div>
         @else
-            <a href="javascript:;" target="_blank">"Be the first one to review {{ $software->name }}"</a>
+            <a href="{{ route('software.reviewForm', ['softwareId' => $software->_id]) }}" target="_blank">"Be the first one to review {{ $software->name }}"</a>
         @endif
     </div>
 </div>

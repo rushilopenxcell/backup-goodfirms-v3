@@ -4,9 +4,9 @@
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
         </button>
-        <h4>Do you need our assistance?</h4>
-        <p>Are you looking for best service<br>providers for your next big project?</p>
-        <p class="cta-spe-p">Don’t worry, we are here for you.</p>
+        <h4>Can't find what you are looking for?</h4>
+        <p>Get a list of best fit companies <br>handpicked by our experts.</p>
+        <p class="cta-spe-p"></p>
         <a class="cta-link" href="{{ route('companyRecommendation') }}">Get a Personalized Shortlist</a>
         <div class="cta-graphics"></div>
     </div>

@@ -19,9 +19,9 @@
                         <input name="organization" id="company" type="hidden" value="company">
                     @endif
                     <div class="form-group" >
-                        <label for="company_profile_id" class="required">Select Company</label>
+                        <label for="company_profile_id" class="required">Select company</label>
                         <select name="company_profile_id" id="company_profile_id">
-                            <option value="">Select Company</option>
+                            <option value="">Select company</option>
                         </select>
                         @error('company_profile_id')
                             <label for="company_profile_id" class="error company_profile_id_error">{{ $message }}</label>
@@ -63,16 +63,16 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="business_email" class="required">To which email id you would like to grant access of your profile?</label>
-                        <input type="email" class="form-control" autofocus id="business_email" maxlength="60" name="business_email" placeholder="Enter email address" value="{{ old('business_email') }}">
+                        <label for="business_email" class="required">Enter the new email address for your company profile</label>
+                        <input type="email" class="form-control" autofocus id="business_email" maxlength="60" name="business_email" placeholder="Enter your new email address" value="{{ old('business_email') }}">
                         @error('business_email')
                             <label for="business_email" class="error">{{ $message }}</label>
                         @enderror
                     </div>
 
                     <div class="form-group">
-                        <label for="message" class="required">Describe a reason behind changing the login email</label>
-                        <textarea class="form-control" id="details" maxlength="1000" rows="4" name="message" placeholder="Enter request in details">{{ old('message') }}</textarea>
+                        <label for="message" class="required">Describe your reason for changing the login email</label>
+                        <textarea class="form-control" id="details" maxlength="1000" rows="4" name="message" placeholder="Enter request details">{{ old('message') }}</textarea>
                         @error('message')
                             <label for="message" class="error">{{ $message }}</label>
                         @enderror
@@ -150,7 +150,7 @@
                     return container.text;
                 },
                 minimumInputLength: 3,
-                placeholder: 'Select Company',
+                placeholder: 'Select company',
                 allowClear: true
             }).on('change', function () {
                 $(this).valid();

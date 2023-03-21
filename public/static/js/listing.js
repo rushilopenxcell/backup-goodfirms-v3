@@ -1,3 +1,22 @@
+function  inlineFilter(input) {
+    var filter, ul, li, a, i, txtValue;
+    //input = document.getElementById("location-filter");
+    filter = input.value.toUpperCase();
+    ul = $(input).parents('ul');
+    li = ul.find('li');
+    for (i = 0; i < li.length; i++) {
+        if( li[i].getElementsByTagName("label").length ) {
+            a = li[i].getElementsByTagName("label")[0];
+            txtValue = a.textContent || a.innerText;
+            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                li[i].style.display = "";
+            } else {
+                li[i].style.display = "none";
+            }
+        }
+    }
+}
+
 function generateFilterUrl() {
 
     let url = window.location.href.split('?')[0];
@@ -61,6 +80,28 @@ function updateCompareTray() {
 
     updateCompareUrl();
 }
+
+function validURL(str) {
+    let pattern = new RegExp('^(https?:\\/\\/)?'+ // protocol
+        '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|'+ // domain name
+        '((\\d{1,3}\\.){3}\\d{1,3}))'+ // OR ip (v4) address
+        '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*'+ // port and path
+        '(\\?[;&a-z\\d%_.~+=-]*)?'+ // query string
+        '(\\#[-a-z\\d_]*)?$','i'); // fragment locator
+    return !!pattern.test(str);
+}
+
+$(".nofollow a").each(function() {
+    if(validURL($(this).attr('href')))
+    {
+        let href = new URL( $(this).attr('href') ).hostname;
+        if(href)
+        {
+            if (href.indexOf("goodfirms.co") < 0)
+                $(this).attr("rel","nofollow");
+        }
+    }
+});
 
 $(window).resize(function () {
     if ($(window).width() < 1025) {
@@ -290,7 +331,6 @@ $(window).on("scroll.detectScrollToRequiredPosition", (t = .25 * $(document).hei
                 $(window).off("scroll.detectScrollToRequiredPosition"))
         }
 ));
-
 
 $(document).on('click', '.title-visit-website', function () {
     gtag('event', 'Visit Software Website - Software title', {

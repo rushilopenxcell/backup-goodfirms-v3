@@ -4,14 +4,14 @@
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
         </button>
-        <h4>Your opinion matters to us</h4>
-        <p>Participate and share your expert opinion in our future survey and help us make our research more accurate.</p>
+        <h4>Want to be our research partner?</h4>
+        <p>Take part in our research surveys to share your expertise and get featured as our research partner.</p>
         <form id="participate-form" method="post" action="">
             @csrf
             <div class="form-group">
                 <input type="text" name="participate-email" id="participate-email" class="participate-input" placeholder="Enter your email" />
             </div>
-            <button type="button" class="participate-action">Take a Part</button>
+            <button type="button" class="participate-action">Sign up</button>
         </form>
         <div class="participate-graphics">
             <svg xmlns="http://www.w3.org/2000/svg" width="101" height="138" fill-rule="evenodd" opacity=".129">

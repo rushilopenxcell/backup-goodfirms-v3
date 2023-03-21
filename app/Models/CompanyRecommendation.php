@@ -4,6 +4,10 @@ namespace App\Models;
 
 class CompanyRecommendation extends App
 {
+
+    const CREATED_AT = 'created_at';
+
+    const UPDATED_AT = 'updated_at';
     /**
      * The attributes that are mass assignable.
      *
@@ -20,4 +24,9 @@ class CompanyRecommendation extends App
         'budget',
         'project_description'
     ];
+
+    function category()
+    {
+        return $this->belongsTo(Category::class, 'category_id');
+    }
 }

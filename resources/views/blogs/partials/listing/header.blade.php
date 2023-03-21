@@ -56,10 +56,10 @@
                             {{ $topic->name }}
                         @endif
                     @else
-                        GoodFirms Blogs
+                        GoodFirms Blog
                     @endif
                 </h1>
-                <p>Home to the Information and resources for technology buyers</p>
+                <p>A hub for latest business trends.</p>
             </div>
             <div class="blog-tabs">
                 <button type="button" class="blog-tabs-button">
