@@ -91,6 +91,24 @@ function validURL(str) {
     return !!pattern.test(str);
 }
 
+function categoryResult(content) {
+    let html = '';
+    for (let i = 0; i < content.data.length; ++i) {
+        let hit = content.data[i];
+        let highlightResult = hit['_highlightResult'];
+        let activeClass = '';
+        if (i == 0)
+            activeClass = 'active';
+        html += "<div class='searched-item " + activeClass + " ' >";
+        html += "<span class=\"searched-item-name\">" + highlightResult.name.value + "</span>";
+        html += "<ipnut type='hidden' class='category-search' data-id='" + hit.id + "' data-url='" + $.trim(hit.link) + "' />";
+        html += "</div>";
+    }
+    $('.location-results').removeClass('hide');
+    $('.location-results').html(html);
+
+}
+
 $(".nofollow a").each(function() {
     if(validURL($(this).attr('href')))
     {
@@ -136,6 +154,90 @@ $(document).on('click', '.filter-selection', function () {
         eleSection.find('input[type="text"]').focus();
     }
 });
+
+/* location Search */
+let inputLocation = $('.live-location-search');
+let activeLocationSelection = '';
+let ajaxLiveLocationRevReq = 'ToCancelLocationReq';
+$(document).on('keyup', '.live-location-search', function (e) {
+    let term = $(this).val().trim();
+    if (e.keyCode == 40) {
+        // 38-up, 40-down
+        if (activeLocationSelection === "")
+            activeLocationSelection = 0;
+        else if ((activeLocationSelection + 1) < $('.location-results .searched-item').length)
+            activeLocationSelection++;
+
+        $('.location-results .searched-item').removeClass('active');
+        $('.location-results .searched-item:eq(' + activeLocationSelection + ')').addClass('active');
+        return false;
+    } else if (e.keyCode == 38) {
+        if (activeLocationSelection === "")
+            activeLocationSelection = 0;
+        else if (activeLocationSelection > 0)
+            activeLocationSelection--;
+
+        $('.location-results .searched-item').removeClass('active');
+        $('.location-results .searched-item:eq(' + activeLocationSelection + ')').addClass('active');
+        return false;
+    } else if (e.keyCode == 27) {
+        if ($('.location-results .searched-item.active').length) {
+            setBannerLocationSearchURL();
+        }
+        return false;
+    } else if (e.keyCode == 13) {
+        if ($('.location-results').hasClass('hide')) {
+            redirectBannerSearchPage();
+        } else {
+            setBannerLocationSearchURL();
+            return false;
+        }
+    } else {
+        activeLocationSelection = 0;
+        $('.live-location-search').removeAttr('data-url');
+        let menuId = $('.live-category-search').attr('data-id');
+        if (term != '' && menuId) {
+            $('.location-action-button').addClass('spin').removeClass('close');
+            ajaxLiveLocationRevReq = $.ajax({
+                url: DEFAULT_SEARCH_LOCATION_ACTION,
+                type: 'GET',
+                dataType: 'JSON',
+                data: {query: inputLocation.val(), id: menuId},
+                beforeSend: function () {
+                    if (ajaxLiveLocationRevReq != 'ToCancelPrevReq' && ajaxLiveLocationRevReq.readyState < 3)
+                        ajaxLiveLocationRevReq.abort();
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    if (thrownError == 'abort' || thrownError == 'undefined')
+                        return;
+
+                    ajaxLiveLocationRevReq.abort();
+                },
+                success: function (response) {
+                    if (term != $('.live-location-search').val().trim())
+                        return;
+
+                    if (response != 'null' && response != null) {
+                        let data = response;
+                        $('.location-action-button').addClass('close').removeClass('spin');
+                        if ((data.category.total_records == 0)) {
+                            $('.location-results').html('<label class="select-service">No matching results</label>');
+                        } else {
+                            $('.location-results').removeClass('hide');
+                            categoryResult(data.category, 'location');
+                        }
+                    }
+                }
+            });
+        } else {
+            $('.location-results').html('');
+            popularLocation();
+            $('.location-action-button').removeClass('close').removeClass('spin');
+        }
+    }
+});
+/* End of location Search */
+
 
 $(document).mouseup(function (e) {
     let container = $(".filter-input:not(.location-filter)");
@@ -331,7 +433,6 @@ $(window).on("scroll.detectScrollToRequiredPosition", (t = .25 * $(document).hei
                 $(window).off("scroll.detectScrollToRequiredPosition"))
         }
 ));
-
 
 $(document).on('click', '.title-visit-website', function () {
     gtag('event', 'Visit Software Website - Software title', {
