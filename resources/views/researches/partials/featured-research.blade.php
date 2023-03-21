@@ -1,7 +1,7 @@
 @section('featuredResearch')
     <section id="featured-article-wrapper">
         <div class="container">
-            <h2>Explore Featured Research</h2>
+            <h2>Explore Featured Research and Surveys</h2>
             <div class="featured-list-of-article">
                 @foreach($featuredResearches as $research)
                     @if($loop->first)

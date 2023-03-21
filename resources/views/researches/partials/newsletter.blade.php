@@ -3,7 +3,7 @@
         <div class="container">
             <div class="subscribe-wrapper" id="resource-subscribe-form">
                 <div class="subscribe-info">
-                    <h3>Join to our newsletter</h3>
+                    <h3>Get expert insights delivered to your inbox</h3>
                     <p>Subscribe to our newsletter and stay updated with latest research by GoodFirms.</p>
                 </div>
                 <form id="subscribe-form" method="post" action="{{ route('research.subscribe') }}">

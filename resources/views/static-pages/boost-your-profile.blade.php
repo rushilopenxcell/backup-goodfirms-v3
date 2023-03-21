@@ -46,8 +46,8 @@
                     <div class="container">
                         <div class="hero">
                             <div class="headline-wrapper">
-                                <h1>Boost your profile and get qualified leads</h1>
-                                <p>Build thought leadership and brand recognition with our exclusive marketing programs Build thought leadership and brand recognition with our exclusive marketing programs.</p>
+                                <h1>Accelerate your growth with our exclusive marketing tools</h1>
+                                <p>Tailor your branding efforts to fit your unique goals and strategies using our customizable marketing solutions.</p>
                             </div>
                             <div class="banner-img">
                                 <svg width="322px" height="245px" viewBox="0 0 322 245" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -139,8 +139,8 @@
 
             <section class="goodfirms-process">
                 <div class="container">
-                    <h2>GoodFirms proven Growth path for Vendors</h2>
-                    <p class="process-text">GoodFirms is a B2B reviews &amp; research platform for IT companies &amp; technology vendors. <br>Get started on GoodFirms by creating your business profile.</p>
+                    <h2>Show why your business is the best in its industry</h2>
+                    <p class="process-text">Boost your online presence and gain more visibility with our podcast, review widgets, success articles & research partnership, and more.</p>
 
                     <div class="build-steps">
                         <div class="marketing-tabs">

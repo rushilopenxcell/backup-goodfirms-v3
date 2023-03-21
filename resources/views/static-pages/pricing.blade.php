@@ -107,21 +107,19 @@
                                 </div>
                                 <div class="spo_spe_feature">
                                     <div class="spo_spe_right_icon">Company profile</div>
-                                    <div class="spo_spe_right_icon">Listing as per the research &amp;<br>review score
+                                    <div class="spo_spe_right_icon">Eligible to participate in research activities</div>
+                                    <div class="spo_spe_right_icon">Ranking based on research & review score</div>
+                                    {{--<div class="spo_spe_wrong_icon">Visibility more than Free<br>members</div>--}}
+                                    <div class="spo_spe_right_icon">Availability of analytics section
                                     </div>
-                                    <div class="spo_spe_right_icon">Review submission</div>
-                                    <div class="spo_spe_right_icon">Eligible to get ranked under research list</div>
-                                    <div class="spo_spe_wrong_icon">Visibility more than Free<br>members</div>
-                                    <div class="spo_spe_right_icon">Accessibility to only free<br>badges &amp; widgets
-                                    </div>
-                                    <div class="spo_spe_wrong_icon">Eligibility to submit a guest post</div>
-                                    <div class="spo_spe_right_icon">Support on email &amp; live chat</div>
-                                    <div class="spo_spe_right_icon">Participation in research activities</div>
+                                    {{--<div class="spo_spe_wrong_icon">Eligibility to submit a guest post</div>--}}
+                                    <div class="spo_spe_right_icon">Customization of badge & widget</div>
+                                    {{--<div class="spo_spe_right_icon">Participation in research activities</div>
                                     <div class="spo_spe_wrong_icon">Dedicated profile analyst</div>
                                     <div class="spo_spe_wrong_icon">Priority review submission</div>
                                     <div class="spo_spe_wrong_icon">Premium support</div>
                                     <div class="spo_spe_wrong_icon">Content marketing through PR &amp; social media
-                                    </div>
+                                    </div>--}}
                                 </div>
                             </div>
                             <a class="link-button" href="{{ config('USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') }}">Sign Up</a>
@@ -149,20 +147,23 @@
                                 </div>
                                 <div class="spo_spe_feature">
                                     <div class="spo_spe_right_icon">Company profile</div>
-                                    <div class="spo_spe_right_icon">Listing above free plan <br> members</div>
-                                    <div class="spo_spe_right_icon">Review submission</div>
-                                    <div class="spo_spe_right_icon">Eligible to get ranked under research list</div>
-                                    <div class="spo_spe_right_icon">Visibility more than free<br>members</div>
-                                    <div class="spo_spe_right_icon">Accessibility to customized<br>badges &amp; widgets
+                                    <div class="spo_spe_right_icon">Listing above free plan members</div>
+                                    <div class="spo_spe_right_icon">Eligible to participate in research activities
                                     </div>
-                                    <div class="spo_spe_right_icon">Eligibility to submit a guest post</div>
+                                    <div class="spo_spe_right_icon">Ranking based on research &
+                                        review score</div>
+                                    <div class="spo_spe_right_icon">Availability of analytics section
+                                    </div>
+                                    <div class="spo_spe_right_icon">Customization of badge & widget
+                                    </div>
+                                    {{--<div class="spo_spe_right_icon">Eligibility to submit a guest post</div>
                                     <div class="spo_spe_right_icon">Support on email &amp; live chat</div>
-                                    <div class="spo_spe_right_icon">Participation in research activities</div>
-                                    <div class="spo_spe_wrong_icon">Dedicated profile analyst</div>
+                                    <div class="spo_spe_right_icon">Participation in research activities</div>--}}
+                                    {{--<div class="spo_spe_wrong_icon">Dedicated profile analyst</div>
                                     <div class="spo_spe_wrong_icon">Priority review submission</div>
                                     <div class="spo_spe_wrong_icon">Premium support</div>
                                     <div class="spo_spe_wrong_icon">Content marketing through PR &amp; social media
-                                    </div>
+                                    </div>--}}
                                 </div>
                             </div>
                             <a class="link-button" href="{{ config('USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') }}">Sign Up</a>
@@ -191,19 +192,20 @@
                                 <div class="spo_spe_feature">
                                     <div class="spo_spe_right_icon">Company profile</div>
                                     <div class="spo_spe_right_icon">Listing above featured plan <br> members</div>
-                                    <div class="spo_spe_right_icon">Review submission</div>
-                                    <div class="spo_spe_right_icon">Eligible to get ranked under research list</div>
-                                    <div class="spo_spe_right_icon">Visibility more than featured<br>members</div>
-                                    <div class="spo_spe_right_icon">Accessibility to customized<br>badges &amp; widgets
+                                    <div class="spo_spe_right_icon">Eligible to participate in research activities</div>
+                                    <div class="spo_spe_right_icon">Ranking based on research & review score</div>
+                                    <div class="spo_spe_right_icon">Availability of analytics section
                                     </div>
-                                    <div class="spo_spe_right_icon">Eligibility to submit a guest post</div>
-                                    <div class="spo_spe_right_icon">Support on email &amp; live chat</div>
-                                    <div class="spo_spe_right_icon">Participation in research activities</div>
-                                    <div class="spo_spe_right_icon">Dedicated profile analyst</div>
+                                    <div class="spo_spe_right_icon">Customization of badge & widget
+                                    </div>
+                                    <div class="spo_spe_right_icon">Insertion of UTM link</div>
+                                    <div class="spo_spe_right_icon">Eligible to place separate landing
+                                        page for sponsored category</div>
+                                    <div class="spo_spe_right_icon">Dedicated profile Analyst</div>
                                     <div class="spo_spe_right_icon">Priority review submission</div>
-                                    <div class="spo_spe_wrong_icon">Premium support</div>
+                                    {{--<div class="spo_spe_wrong_icon">Premium support</div>
                                     <div class="spo_spe_wrong_icon">Content marketing through PR &amp; social media
-                                    </div>
+                                    </div>--}}
                                 </div>
                             </div>
                             <a class="link-button" target="_blank" rel="nofollow"
@@ -230,20 +232,19 @@
                                 </div>
                                 <div class="spo_spe_feature">
                                     <div class="spo_spe_right_icon">Company profile</div>
-                                    <div class="spo_spe_right_icon">Listing above start-up plan <br> members</div>
-                                    <div class="spo_spe_right_icon">Review submission</div>
-                                    <div class="spo_spe_right_icon">Eligible to get ranked under research list</div>
-                                    <div class="spo_spe_right_icon">Visibility more than start-up<br>plan holders</div>
-                                    <div class="spo_spe_right_icon">Accessibility to customized<br>badges &amp; widgets
-                                    </div>
-                                    <div class="spo_spe_right_icon">Eligibility to submit a guest post</div>
-                                    <div class="spo_spe_right_icon">Support on email &amp; live chat</div>
-                                    <div class="spo_spe_right_icon">Participation in research activities</div>
-                                    <div class="spo_spe_right_icon">Dedicated profile analyst</div>
-                                    <div class="spo_spe_right_icon">Priority review submission</div>
+                                    <div class="spo_spe_right_icon">Priority Listing as per sponsored plan selected</div>
+                                    <div class="spo_spe_right_icon">Eligible to participate in research activities</div>
+                                    <div class="spo_spe_right_icon">Ranking based on sponsorship plan chosen</div>
+                                    <div class="spo_spe_right_icon">Availability of analytics section</div>
+                                    <div class="spo_spe_right_icon">Customization of badge & widget</div>
+                                    <div class="spo_spe_right_icon">Insertion of UTM link</div>
+                                    <div class="spo_spe_right_icon">Eligible to place separate landing page for sponsored category</div>
+                                    <div class="spo_spe_right_icon">Dedicated profile Analyst</div>
+                                    <div class="spo_spe_right_icon">Priority Review Submission</div>
+                                    {{--<div class="spo_spe_right_icon">Priority review submission</div>
                                     <div class="spo_spe_right_icon">Premium support</div>
                                     <div class="spo_spe_right_icon">Content marketing through PR &amp; social media
-                                    </div>
+                                    </div>--}}
                                 </div>
                             </div>
                             <a class="link-button scroll_down" href="#pricing-sponsor">Learn More</a>
