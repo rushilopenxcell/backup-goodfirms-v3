@@ -1,5 +1,7 @@
 @extends('layouts.master')
 
+@include('flash-message')
+
 @section('head_css')
     @yield('css')
 @stop
@@ -28,7 +30,7 @@
     @if (trim($__env->yieldContent('inline_js')))
         <script type="text/javascript">
             window.onload = function () {
-                @yield('inline_js')
+                @stack('inline_js')
             }
         </script>
     @endif
