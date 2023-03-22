@@ -21,6 +21,7 @@ input.live-firm-input {border-radius: var(--border-radius);border: 1px solid var
 .firm-information{display: flex;flex-direction: column;justify-content: center;}
 .write-review-wrapper{padding:35px 0}
 .write-review-wrapper p{color: var(--gray)}
+.write-review-wrapper .signin_social p{color: var(--secondary);text-align: center}
 .write-review-by-type{display: flex;padding-top: 40px;}
 .write-review-by-type{display: flex;padding-top: 40px;gap: 50px;}
 .telephonic-review-wrapper,.social-review-wrapper{flex: 1 1 0px;border: 1px solid var(--border-color);border-radius: var(--border-radius);}
@@ -29,10 +30,10 @@ input.live-firm-input {border-radius: var(--border-radius);border: 1px solid var
 .telephonic-review-information p{color: var(--secondary)}
 .telephonic-review-extra-information{display: block;padding-top: 25px;color: var(--gray);font-size: 13px;}
 .schedule-call-link{height:52px;justify-content: center;margin:25px auto 0 auto;max-width:300px}
-.social-review-information{padding:30px 25px;height: calc(100% - 60px);display: flex;flex-direction: column;align-content: center;justify-content: center;}
+.social-review-information{padding:25px;height: calc(100% - 60px);display: flex;flex-direction: column;align-content: center;justify-content: center;}
 .signin_social{max-width:300px;margin:0 auto;width:100%}
 .google_btn{margin-top:30px}
-
+.linkedin_btn{margin-top: 25px;max-width: 300px;}
 .signin_social a{ position: relative; padding:13px 0 13px 66px; display: inline-block; vertical-align: top; width: 100%;font-size: 14px; line-height: 19px; border-radius: var(--border-radius);color: var(--white); }
 .signin_social a .icon { position: absolute; top: 50%; transform: translateY(-50%); left: 15px; }
 .signin_social a:after { position: absolute; content: "";  width: 1px; top: 7px; left: 50px; bottom: 7px; }
@@ -43,7 +44,7 @@ input.live-firm-input {border-radius: var(--border-radius);border: 1px solid var
 .linkedin_btn a:hover { color: var(--white); background-color: #00659c; }
 .linkedin_btn a:after {  background-color: #02669B;  }
 
-.signin_bottom_txt{margin-top: 30px;font-size: 13px;}
+.signin_bottom_txt{margin-top:20px;font-size: 13px;}
 .write-review-link-box{text-align: center}
 .write-review-link-box p{color: var(--secondary)}
 .write-review-link-box .go-to-review{margin: 25px auto;cursor: pointer;color: var(--primary);;height:50px;border: 1px solid var(--primary);font-size:14px;font-weight:600;width:100%;max-width:300px;display: flex;justify-content: center;align-items: center;border-radius:4px}
@@ -110,7 +111,7 @@ div.select2-container .select2-selection--multiple .select2-selection__rendered{
 }
 .select2-results__option{padding: 5px 5px 5px 10px;min-height: 34px;;display: flex;align-items: center;margin: 0 10px 2px 10px;border-radius: var(--border-radius);}
 .select2-dropdown{border-color: var(--border-color)}
-.select2-results__options{margin-top:2px}
+.select2-results__options{margin-top:2px;margin-bottom:5px}
 .select2-container--default .select2-search--dropdown .select2-search__field{border-color: var(--border-color)}
 .select2-container .select2-selection--multiple .select2-search--inline .select2-search__field{margin-top:0;font-size: 12px;}
 
@@ -201,7 +202,8 @@ input#use_in_time{padding-right:0}
     .schedule-call-link{margin: 20px 0 0 0;}
     .telephonic-review-extra-information{padding-top:20px}
     .telephonic-review-information p{font-size:15px}
-    .signin_social{margin:0}
+    .signin_social{margin:0;max-width: none;}
+    .write-review-wrapper .signin_social p{text-align: left}
     .social-review-information{padding: 30px 33px;}
     .signin_bottom_txt{margin-top: 25px;}
     .write-review-link-box{text-align:left}

@@ -61,6 +61,7 @@ ul.result-in-row .lev_3_output ul li a{height:auto;line-height:28px;font-size:14
 .explore-overlay{position: fixed;top: 0;right: 0;bottom: 0;left: 0;z-index: 15;background-color: rgba(0,0,0,.10);display:none}
 .software-explore-page .hunt-page{margin-top:0}
 .software-explore-list a{color: var(--secondary)}
+.software-explore-list a:hover{color: var(--primary)}
 .explore-alpha{color: var(--gray);font-size:20px;font-weight:600;border-bottom:1px solid var(--border-color);margin-bottom: 20px;padding-bottom: 15px;}
 .explore-row ul{display: flex;flex-wrap: wrap;}
 .explore-row ul li{width:33.33%;padding:5px 0 15px 0;}

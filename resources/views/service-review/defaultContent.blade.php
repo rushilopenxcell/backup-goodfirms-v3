@@ -17,6 +17,7 @@
                         <div class="social-review-information">
                             @if(!\App\Http\Middleware\CheckSSO::checkAnyGuardLogin())
                                 <div class="signin_social">
+                                    <p>Sign in to share your experience of working with any company/software.</p>
                                     <div class="linkedin_btn">
                                         <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'reviewers/systemauth' . '?next=' . urlencode(url()->current()) }}">
                                             <div class="icon">
