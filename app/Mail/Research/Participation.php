@@ -30,7 +30,7 @@ class Participation extends Mailable
      */
     public function build()
     {
-        $this->subject('Research Partner Program')
+        $this->subject('Thank you for joining our research partner program!')
             ->view('emails.user.research.participation');
         $this->withSymfonyMessage( function (Email $message) {
             $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');

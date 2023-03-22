@@ -38,7 +38,7 @@ class ClaimRequestSubmitted extends Mailable
      */
     public function build()
     {
-        return $this->subject("Profile Claim Request Received for ".$this->companyName)->view('emails.user.claim-request-submitted')
+        return $this->subject("Your profile claim request at GoodFirms has been received")->view('emails.user.claim-request-submitted')
             ->with('firstName', $this->firstName)
             ->with('companyLogo', $this->companyLogo)
             ->with('companyName', $this->companyName)
