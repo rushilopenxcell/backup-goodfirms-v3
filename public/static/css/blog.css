@@ -81,8 +81,8 @@ input.subscribe-input {border-radius: var(--border-radius);border: 1px solid var
 .thanks-subscribe{display: flex;gap: 25px;}
 .thanks-message h3{line-height: normal;color:#2ECC71}
 .thanks-message p{color: var(--gray);line-height: normal;}
-.subscribe-action.spin{color: transparent;font-size:0;position:relative}
-.subscribe-action.spin::before {content:"";width: 20px;height: 20px;border-radius:50%;right: calc(50% - 10px);top: calc(50% - 11px);;position:absolute;border:2px solid #fff;border-right:2px solid transparent;animation:rotate360 .5s infinite linear,exist .1s forwards ease;mask-image:none;background-color:transparent;}
+.subscribe-action.spin, .participate-action.spin{color: transparent;font-size:0;position:relative}
+.subscribe-action.spin::before, .participate-action.spin::before {content:"";width: 20px;height: 20px;border-radius:50%;right: calc(50% - 10px);top: calc(50% - 11px);;position:absolute;border:2px solid #fff;border-right:2px solid transparent;animation:rotate360 .5s infinite linear,exist .1s forwards ease;mask-image:none;background-color:transparent;}
 button:disabled,button[disabled]{opacity: 0.7;cursor: default;}
 .subscribe-action:disabled:hover, .subscribe-action:disabled:focus{background-color:var(--orange)}
 .blog-tabs-button{display:none}

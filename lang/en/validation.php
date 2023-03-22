@@ -171,7 +171,7 @@ return [
 
     'attributes' => [],
 
-    'mailgun_email' => 'Unable to verify the existence of the email.',
-    'subscription_limit' => 'You have reached the maximum limit to subscribe.'
+    'mailgun_email' => 'Unable to verify email. Please enter correct email address.',
+    'subscription_limit' => 'You have reached your maximum subscription limit.'
 
 ];

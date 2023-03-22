@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -20,7 +19,7 @@
     </tr>
     <tr>
         <td>
-            <img src="https://assets.goodfirms.co/static/img/tick.png">
+            <img src="{{ asset_url('static/img/tick.png', true) }}">
             <h1 style="font-size: 20px; font-weight: 600; margin:0; margin-top: 10px;">Thank you for signing up to be our Research Partner!</h1>
             <p style="margin-bottom: 25px;">Signing up for our research partner program allows you access to our research surveys. We are sure your valuable insights will certainly help our users make smarter business decisions.</p>
             <p style="margin-top: 25px;">We’ve added you to our mailing list and will notify you when new surveys and researches are available to participate.</p>
@@ -43,10 +42,10 @@
                 <img style="vertical-align: middle;" src="{{ asset_url('static/img/linkedin.png', true) }}" alt="linkedin" width="20px;">
             </a>
             <a href="https://www.facebook.com/goodfirms" target="_blank">
-                <img style="vertical-align: middle; margin-left: 10px;" src="{{ asset_url('static/img/facebook.png', true) }}" alt="facebook" width="20px;" style="margin-left: 15px;">
+                <img style="vertical-align: middle; margin-left: 15px;" src="{{ asset_url('static/img/facebook.png', true) }}" alt="facebook" width="20px;">
             </a>
             <a href="https://twitter.com/goodfirms" target="_blank">
-                <img style="vertical-align: middle; margin-left: 10px;" src="{{ asset_url('static/img/twitter.png', true) }}" alt="twitter" width="20px;" style="margin-left: 15px;">
+                <img style="vertical-align: middle; margin-left: 15px;" src="{{ asset_url('static/img/twitter.png', true) }}" alt="twitter" width="20px;">
             </a>
         </td>
     </tr>

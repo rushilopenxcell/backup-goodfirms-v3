@@ -49,17 +49,18 @@ Route::get('/search/{type?}', [SearchController::class, 'index'])->name('search'
  * 3). Software Category Listing
  * 4). View
  * 5). Subscribe
+ * 6). Unsubscribe
+ * 7). Download
  * 6). Research Partner
  */
 Route::get('/research', [ResearchesController::class, 'index'])->name('research');
 Route::get('/research/category/{categorySlug}', [ResearchesController::class, 'resourceByCategory'])->name('research.service.category');
 Route::get('/{categorySlug}/research', [ResearchesController::class, 'resourceBySoftwareCategory'])->name('research.software.category');
 Route::get('/resources/{slug}', [ResearchesController::class, 'view'])->name('research.view');
-Route::post('/resources/download', [ResearchesController::class, 'download'])->name('research.download');
+Route::post('/research/download', [ResearchesController::class, 'download'])->name('research.download');
 Route::post('/research/subscribe', [ResearchesController::class, 'subscribe'])->name('research.subscribe');
 Route::match(['GET','POST'],'/research/unsubscribe', [ResearchesController::class, 'unsubscribe'])->name('research.unsubscribe');
-Route::get('/become-a-partner/check-email', [ResearchesController::class, 'checkEmailExists']);
-Route::post('/research/become-a-partner', [ResearchesController::class, 'becomeAPartner'])->name('research.becomeAPartner');
+Route::post('/research/become-a-partner', [ResearchesController::class, 'partner'])->name('research.partner');
 
 /*
  * Blog
