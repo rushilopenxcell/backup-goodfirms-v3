@@ -24,20 +24,20 @@ use Carbon\Carbon;
 
             @if( !empty( $slug ) )
                 <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                    <a href="{{ url($ptype) }}">
-                        <span>{{ str_replace( '-', ' ', $ptype ) }}</span>
+                    <a href="{{ url($parent_slug) }}">
+                        <span>{{ str_replace( '-', ' ', $parent_slug ) }}</span>
                     </a>
-                    <meta itemprop="item" content="{{ url($ptype) }}" />
-                    <meta itemprop="name" content="{{ str_replace( '-', ' ', $ptype ) }}" />
+                    <meta itemprop="item" content="{{ url($parent_slug) }}" />
+                    <meta itemprop="name" content="{{ str_replace( '-', ' ', $parent_slug ) }}" />
                     <meta itemprop="position" content="2" />
                 </li>
 
                 @if( !empty( $child_slug ) )
                     <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                        <a href="{{ url($ptype.'/'.$slug) }}">
+                        <a href="{{ url($parent_slug.'/'.$slug) }}">
                             <span>{{ str_replace( '-', ' ', $slug ) }}</span>
                         </a>
-                        <meta itemprop="item" content="{{ url($ptype.'/'.$slug) }}" />
+                        <meta itemprop="item" content="{{ url($parent_slug.'/'.$slug) }}" />
                         <meta itemprop="name" content="{{ str_replace( '-', ' ', $slug ) }}" />
                         <meta itemprop="position" content="3" />
                     </li>
