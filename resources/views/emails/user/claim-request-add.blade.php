@@ -10,7 +10,7 @@
 <table align="center" style="max-width:600px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
     <tr>
         <td style="margin-bottom: 25px;">
-            <a href="{{ route('home') }}" target="_blank"><img src="{{ asset_url('static/img/goodfirm_logo.png', true) }}" alt="logo" width="150px;"></a>
+            <a href="{{ route('home') }}" target="_blank"><img src="{{ asset_url('static/img/logo.png', true) }}" alt="logo" width="150px;"></a>
         </td>
     </tr>
     <tr>

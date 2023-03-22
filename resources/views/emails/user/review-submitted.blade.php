@@ -22,7 +22,7 @@
             <img src="https://assets.goodfirms.co/static/img/tick.png">
             <h1 style="font-size: 20px; font-weight: 600; margin:0; margin-top: 10px;">Review Submitted!</h1>
             <p style="margin-bottom: 25px;">Thank you for submitting your review for <a href="{{$slug}}" target="_blank" style="text-decoration: none; color: #3A7AF3;"><strong>{{ $organization }}</strong></a>. Our team will publish your review soon once it is verified. </p>
-            <p style="margin-top: 25px;">If you wish to make any changes, you can edit your reviews by <a href="{{ config('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') }}reviewers/myreviews" target="_blank" style="text-decoration: none; color: #3A7AF3;">signing in to your GoodFirms account</a> under the My Reviews tab.</strong></a></p>
+            <p style="margin-top: 25px;">If you wish to make any changes, you can edit your reviews by <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') }}reviewers/myreviews" target="_blank" style="text-decoration: none; color: #3A7AF3;">signing in to your GoodFirms account</a> under the My Reviews tab.</strong></a></p>
             <p style="margin-bottom: 0;">Thanks,<br>Team GoodFirms</p>
         </td>
     </tr>

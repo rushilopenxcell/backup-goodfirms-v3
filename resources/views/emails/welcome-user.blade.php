@@ -17,7 +17,7 @@
                 <tbody>
                 <tr>
                     <td>
-                        <img src="https://assets.goodfirms.co/assets/img/emails/logo.png" alt="logo" width="154" align="middle">
+                        <img src="{{ asset_url('static/img/logo.png', true) }}" alt="logo" width="154" align="middle">
                     </td>
                 </tr>
                 </tbody>

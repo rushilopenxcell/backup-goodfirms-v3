@@ -17,7 +17,7 @@
                                         <table width="651" border="0" cellspacing="0" cellpadding="0">
                                             <tr>
                                                 <td align="center" valign="middle">
-                                                    <img src="https://www.goodfirms.co/img/goodfirm_logo.png" width="150" height="30" />
+                                                    <img src="{{ asset_url('static/img/logo.png', true) }}" width="150" height="30" />
                                                 </td>
                                             </tr>
                                         </table>
