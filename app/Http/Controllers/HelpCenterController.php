@@ -83,7 +83,7 @@ class HelpCenterController extends Controller
 
         if ($helpCenter = HelpCenter::create($helpCenterRequest)) {
 
-            $response = $this->sendMail($request->get('slug'), $helpCenter);
+            $response = $this->sendMail($request->get('type'), $helpCenter);
             if ($response)
                 return redirect()->route('help-center')->with('success', trans('messages.THANKS_FOR_SUBMITTING_THE_FORM'));
             else
