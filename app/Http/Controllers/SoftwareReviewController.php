@@ -255,4 +255,17 @@ class SoftwareReviewController extends Controller
         } else
             return response()->json([]);
     }
+
+    public function oldSoftwareReviewUrl($softwareSlug,$id='')
+    {
+        $softwareId = Software::where('slug',$softwareSlug)->value('_id');
+        if($softwareId)
+        {
+            if($id)
+                return redirect()->route('software.reviewForm', ['softwareId' => $softwareId, 'id' => $id],301);
+            else
+                return redirect()->route('software.reviewForm', ['softwareId' => $softwareId],301);
+        }
+        return redirect()->route('writeReview');
+    }
 }

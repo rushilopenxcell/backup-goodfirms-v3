@@ -35,7 +35,7 @@ class ResearchSubscriptionEmail extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->from(config('global.mail_addresses.ResearchSubscription', 'info@goodfirms.co'), 'Goodfirms Research')
-            ->subject('Welcome to GoodFirms: Thanks For Subscribing Us')
+            ->subject("You've been subscribed to our Newsletter!")
             ->view('emails.research-subscription')
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');

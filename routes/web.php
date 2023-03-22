@@ -223,3 +223,8 @@ Route::get('/sitemap-2.xml', [SitemapController::class, 'service']);
 Route::get('/sitemap-2.1.xml', [SitemapController::class, 'serviceSitemap2']);
 Route::get('/sitemap-3.xml', [SitemapController::class, 'softwareCategory']);
 Route::get('/sitemap-4.xml', [SitemapController::class, 'software']);
+
+/*
+ * Old cakephp software review url redirect
+ */
+Route::get('/software_reviews/add/{softwareSlug}/{id?}', [SoftwareReviewController::class, 'oldSoftwareReviewUrl'])->name('software.oldReviewUrl');
