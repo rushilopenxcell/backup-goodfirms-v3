@@ -66,6 +66,7 @@ return [
 
     'mail_addresses' => [
         'ResearchSubscription' => 'info@goodfirms.co',
+        'ResearchPartner' => 'info@goodfirms.co',
         'BlogSubscription' => 'info@goodfirms.co',
         'HelpCenters' => [
             'SPONSORSHIP-BECOME-A-SPONSOR'          => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
