@@ -56,7 +56,7 @@
                     <div class="container">
                         <div class="hero">
                             <div class="headline-wrapper">
-                                <h1>Get the best out of your GoodFirms Profile</h1>
+                                <h1>Get the most out of your GoodFirms profile</h1>
                                 <p>Enhance your GoodFirms profile by leveraging our diverse range of features designed to help you achieve better organic rankings on various listings. Let us help you grow your business and stand out from the competition.</p>
                             </div>
                             <div class="banner-img">
@@ -146,8 +146,8 @@
             <section class="goodfirms-process">
                 <div class="container">
                     <div class="section-title">
-                        <h2>Show why your business is best in its industry</h2>
-                        <p class="process-text">Attract customers by showcasing your expertise through reviews, portfolios, CEO interviews, By providing all the necessary information, you empower customers to make an informed decision and choose your business over the competition.</p>
+                        <h2>Show why your business is the best in its industry</h2>
+                        <p class="process-text">By adding reviews, portfolios, CEO interviews, and more to your GoodFirms profile, you empower customers to make informed decisions and choose your business over the competition</p>
                     </div>
 
                     <div class="build-steps">
@@ -233,7 +233,7 @@
                                         </g>
                                     </g>
                                 </svg>
-                                <h3>Leverage the power of reviews to improve your reputation on GoodFirms.</h3>
+                                <h3>Leverage the power of reviews to improve your reputation on GoodFirms</h3>
                                 <p>Reviews provide potential customers with an unbiased view of your business. When looking for a service provider, users heavily rely on reviews to determine the reliability and credibility of a business.</p>
                                 <p>Add Reviews to your GoodFirms profile to establish trust with your potential clients.</p>
                                 <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') }}manage/reviews/published" class="link-button getlisted-link">Add Reviews</a>
@@ -460,7 +460,7 @@
                                         </g>
                                     </g>
                                 </svg>
-                                <h3>Be more visible to potential customers.</h3>
+                                <h3>Be more visible to potential customers</h3>
                                 <p>Become a Featured Partner and gain access to our essential GoodFirms badge. Featured partners also get ranked above companies registered under our free plan across all directories. </p>
                                 <p>Getting featured is absolutely free and helps your profile stand out; send us a feature request below to begin. </p>
                                 <a href="mailto:jin@goodfirms.co" class="link-button getlisted-link">Get Featured</a>
@@ -557,7 +557,7 @@
                                         </g>
                                     </g>
                                 </svg>
-                                <h3>Showcase highlight your business's commitment to quality.</h3>
+                                <h3>Showcase your expertise and your business' commitment to quality</h3>
                                 <p>Nothing brings credibility to your profile more than a detailed portfolio of well-executed, successful projects.</p>
                                 <p>Add successful, quality projects to your profile and help customers better understand your work.</p>
                                 <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') }}manage/organisation/portfolios" class="link-button getlisted-link">Add Portfolio</a>
@@ -710,7 +710,7 @@
                                     </div>
                                 </div>
 
-                                <h3>Share your company's story &amp; vision.</h3>
+                                <h3>Share your company's story &amp; vision</h3>
                                 <p>A CEO interview provides a personal touch to your GoodFirms profile. Service seekers can learn more about your company's culture, values, and vision, which can help them make informed decisions about working with you.</p>
                                 <p>Learn about our guidelines and submit your email below to request a CEO interview today.</p>
                                 <div class="form-group">

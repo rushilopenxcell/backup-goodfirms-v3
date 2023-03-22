@@ -66,7 +66,7 @@
                                 </a>
                                 <div class="comparison-product-logo">
                                     <a href="{{ route('software.profile', $software->slug) }}">
-                                        <img property="image" data-src="{{ asset_url('software/general/' . $software->logo ?? "software.png", true ) }}" class="lazy" alt="{{ $software->name }}">
+                                        <img property="image" data-src="{{ $software->logo }}" class="lazy" alt="{{ $software->name }}">
                                     </a>
                                 </div>
                                 <h3 class="comparison-product-title">
@@ -89,7 +89,7 @@
                                                <a class="searched-software" href="{{ $software->url }}">
                                                    <div class="product-wrapper">
                                                        <div class="product-logo">
-                                                           <img data-src="{{ asset_url('software/general/' . $software->logo ?? "software.png", true ) }}" class="lazy" alt="{{ $software->name }}" width="100%" height="100%">
+                                                           <img data-src="{{ $software->logo }}" class="lazy" alt="{{ $software->name }}" width="100%" height="100%">
                                                        </div>
                                                        <div class="product-information">
                                                            <h3 class="product-title custom_tooltip" data-content="<i>{{ $software->name }}</i>" data-container="body">{{ $software->name }}</h3>
@@ -214,6 +214,8 @@
                                     <div class="product-price-section">
                                         @if($software->pricing_plan == "free")
                                             {{ "Free version" }}
+                                        @elseif($software->pricing_plan == 'vendor')
+                                            {{ "Contact vendor" }}
                                         @else
                                             @if(isset($software->package['1']['price']))
                                                 {{ "$" . $software->package['1']['price'] . "/" . $software->package['1']['units']}}
@@ -221,9 +223,8 @@
                                                 {{ "Contact vendor" }}
                                             @endif
                                         @endif
-                                        <Month></Month> {{-- Todo get info about this tag--}}
                                     </div>
-                                    <a href="https://www.claris.com/pricing/" target="_blank" rel="nofollow">Check Vendor Pricing</a>
+                                    <a href="{{ $software->vendor_price_link }}" target="_blank" rel="nofollow">Check Vendor Pricing</a>
                                 </div>
                             </div>
                         @endforeach

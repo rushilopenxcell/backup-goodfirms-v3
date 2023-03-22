@@ -7,15 +7,6 @@
         <section class="recommendation-page">
             <div class="container">
                 <div class="recommendation-page-container">
-                    <div class="how-recommendation-work">
-                        <h2>How it works</h2>
-                        <p>Our primary goal is to assist you find the best companies to work with for your business.</p>
-                        <ul>
-                            <li><h3>Tell us about your project</h3><p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p></li>
-                            <li><h3>We browse over 15,000 agencies</h3><p>It was popularised in the 1960s with the release of Least sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p></li>
-                            <li><h3>We introduce you to top candidates</h3><p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p></li>
-                        </ul>
-                    </div>
                     <div class="recommendation-form">
                         <form method="POST" action="{{ route('companyRecommendationEnquiry') }}" id="service_enquiry" name="service-enquiry">
                             @csrf
@@ -107,7 +98,7 @@
 
                             <div class="form-group">
                                 <label for="project-description">Could you describe your project in 3 lines?</label>
-                                <textarea class="form-control" id="project_description" rows="4" name="project_description" value="{{ old('project_description') }}"></textarea>
+                                <textarea class="form-control" id="project_description" rows="4" name="project_description" placeholder="Describe your project" value="{{ old('project_description') }}"></textarea>
                                 @error('project_description')
                                 <label id="project_description-error" class="error" for="project_description">{{ $message }}</label>
                                 @enderror
@@ -115,6 +106,19 @@
                             <button type="submit" class="submit_btn">Submit</button>
                         </form>
                     </div>
+                </div>
+            </div>
+        </section>
+        <section class="process-steps">
+            <div class="container">
+                <div class="how-recommendation-work">
+                    <h2>How it works</h2>
+                    <p>Our primary goal is to assist you find the best companies to work with for your business.</p>
+                    <ul>
+                        <li><h3>Tell us about your project</h3></li>
+                        <li><h3>We browse over 15,000+ agencies based on your requirements</h3></li>
+                        <li><h3>We send a hand-picked list of companies to choose from</h3></li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -174,6 +178,16 @@
                 return this.optional( element ) || re.test( value );
             }
 
+            $.validator.addMethod('regex', function (value, element, regexp) {
+                    if (regexp && regexp.constructor != RegExp)
+                        regexp = new RegExp(regexp);
+                    else if (regexp.global)
+                        regexp.lastIndex = 0;
+
+                    return this.optional(element) || regexp.test(value);
+                }
+            );
+
             $("#service_enquiry").validate({
                 rules: {
                     "first_name": {
@@ -185,25 +199,27 @@
                         maxlength: 255,
                     },
                     "company_name": {
+                        required: false,
                         maxlength: 255
                     },
                     "email": {
                         required: true,
                         email: true,
-                        maxlength: 255
+                        maxlength: 255,
+                        regex: /^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i
                     },
                     "phone_number": {
-                        matches: "[0-9]+",
-                        minlength:15,
-                        maxlength:15
+                        required: false,
+                        regex: /^[+1-9]{2,}[0-9-\s]+$/i,
+                        minlength: 5,
+                        maxlength: 15
                     },
                     "category_id": {
                         required: true
                     },
                     "budget": {
                         required: true
-                    },
-
+                    }
                 },
                 messages: {
                     "phone_number": "Invalid phone number"

@@ -255,5 +255,6 @@ return [
             'title' => 'Unsubscribe - GoodFirms Blog',
             'description' => 'Unsubscribe page'
         ]
-    ]
+    ],
+
 ];

@@ -32,7 +32,7 @@
                                                id="project_name" maxlength="60" name="project_name"
                                                value="{{ old('project_name', $review->project_name ?? "") }}"
                                                onkeyup="countChar(this,'#project_name_count',60)"
-                                               placeholder="Enter your project name"><span id="project_name_count"
+                                               placeholder="Enter the name of your project"><span id="project_name_count"
                                                                                            class="count-number">0</span>
                                     </div>
                                     @error('project_name')

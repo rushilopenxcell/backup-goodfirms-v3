@@ -2,7 +2,7 @@
     @if(isset($similarBlogs) && !$similarBlogs->isEmpty())
         <section id="similar-blogs-wrapper" class="similar-blogs">
             <div class="container">
-                <h2>Read more similar blogs</h2>
+                <h2>Read Similar Blogs</h2>
                 <div class="latest-blogs-list">
                     @foreach($similarBlogs as $index => $blog)
 

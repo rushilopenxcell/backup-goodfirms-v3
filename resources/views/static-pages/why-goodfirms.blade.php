@@ -15,7 +15,7 @@
                             <p>We built a much needed solution to address this problem of trust by bridging the user-business partner gap. Today we pride ourselves on being one of the most trusted B2B review and rating platforms that millions of users love and rely upon.</p>
                         </div>
                         <div class="static-price-image static-image">
-                            <img src="https://assets.goodfirms.co/images/goodfirms-startup.svg" alt="why GoodFirms" width="321px" height="285px">
+                            <img src="{{ asset_url('images/goodfirms-startup.svg', true) }}" alt="why GoodFirms" width="321px" height="285px">
                         </div>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
             <div class="container">
                 <div class="trust-wrapper">
                     <div class="trust-image">
-                        <img src="https://assets.goodfirms.co/images/why-goodfirms-trust.svg" alt="why GoodFirms Trust" width="278px" height="309px">
+                        <img src="{{ asset_url('images/why-goodfirms-trust.svg', true) }}" alt="why GoodFirms Trust" width="278px" height="309px">
                     </div>
                     <div class="trust-information">
                         <h2>Find “Good Firms” with GoodFirms</h2>
@@ -314,8 +314,8 @@
                     <h2>Our Partners Worldwide</h2>
                     <p>GoodFirms presently lists 1,00,000+ businesses from 100+ countries. We bring you the world's leading service providers at your fingertips.</p>
                     <div class="directories-link">
-                        <a href="{{url('directories')}}" class="link-button">Browse all services</a>
-                        <a href="{{url('directories/software')}}" class="link-button software-browse">Browse all software</a>
+                        <a href="{{ route('serviceDirectory') }}" class="link-button">Browse all services</a>
+                        <a href="{{ route('softwareDirectory') }}" class="link-button software-browse">Browse all software</a>
                     </div>
                 </div>
             </div>

@@ -73,7 +73,7 @@
                                 </div>
 
                                 <div class="form-group review-pricing">
-                                    <label for="software_pricing" class="required">How do you find pricing for {{ $software->name }}?</label>
+                                    <label for="software_pricing" class="required">How do you the find pricing for {{ $software->name }}?</label>
                                     <div class="radioBox">
                                         <ul>
                                             <li class="radio-group {{ old('software_pricing', $review->software_pricing ?? "") == "inexpensive" ? 'checked' : '' }}"><label for="inexpensive"><input id="inexpensive" name="software_pricing"  type="radio" value="inexpensive" {{ old('software_pricing', $review->software_pricing ?? "") == "inexpensive" ? 'checked' : '' }}/>Inexpensive</label></li>
@@ -115,7 +115,7 @@
                                 </div>
 
                                 <div class="form-group switched_from_block">
-                                    <label for="switched_from" class="required">Did you switched from any other software?</label>
+                                    <label for="switched_from" class="required">Did you switch to {{ $software->name }} from any other Software?</label>
                                     <div class="radioBox">
                                         <ul>
                                             <li class="radio-group {{ old('switched_from', $review->switched_from ?? "") == "yes" ? 'checked' : '' }}"><label for="switched_yes"><input id="switched_yes" name="switched_from" type="radio" value="yes" {{ old('switched_from', $review->switched_from ?? "") == "yes" ? 'checked' : '' }}/>Yes</label></li>

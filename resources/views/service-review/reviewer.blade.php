@@ -37,7 +37,7 @@
                                     @method('POST')
                                     <div class="review-heading-text">
                                         <h2>Reviewer Details</h2>
-                                        <p class="form-info">Verify and submit your details</p>
+                                        <p class="form-info">Verify and submit your details.</p>
                                     </div>
                                     <div class="form-group">
                                         <label for="client_name" class="required">Your full name</label>
@@ -59,7 +59,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="client_company_name" class="required">Company name</label>
-                                        <input type="text" class="form-control" id="client_company_name" maxlength="150" name="client_company_name" value="{{ ($review->client_company_name ?? $reviewer->company_name) ?? "" }}" placeholder="Enter your company name">
+                                        <input type="text" class="form-control" id="client_company_name" maxlength="150" name="client_company_name" value="{{ ($review->client_company_name ?? $reviewer->company_name) ?? "" }}" placeholder="Enter your company's name">
                                         @error('client_company_name')
                                         <label for="client_company_name" class="error">{{ $message }}</label>
                                         @enderror
@@ -91,7 +91,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="client_company_website" class="required">Company website</label>
-                                        <input type="text" class="form-control" id="client_company_website" maxlength="150" value="{{ $review->client_company_website ?? "" }}" name="client_company_website" placeholder="Enter url of your company website">
+                                        <input type="text" class="form-control" id="client_company_website" maxlength="150" value="{{ $review->client_company_website ?? "" }}" name="client_company_website" placeholder="Enter url of your company's website">
                                         @error('client_company_website')
                                         <label for="client_company_website" class="error">{{ $message }}</label>
                                         @enderror
