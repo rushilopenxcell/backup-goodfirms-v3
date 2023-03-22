@@ -11,7 +11,7 @@
             <div class="form-group">
                 <input type="text" name="participate-email" id="participate-email" class="participate-input" placeholder="Enter your email" />
             </div>
-            <button type="button" class="participate-action">Sign up</button>
+            <button type="submit" class="participate-action">Sign up</button>
         </form>
         <div class="participate-graphics">
             <svg xmlns="http://www.w3.org/2000/svg" width="101" height="138" fill-rule="evenodd" opacity=".129">
