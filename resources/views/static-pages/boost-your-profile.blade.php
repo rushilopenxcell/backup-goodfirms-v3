@@ -140,7 +140,7 @@
             <section class="goodfirms-process">
                 <div class="container">
                     <h2>Show why your business is the best in its industry</h2>
-                    <p class="process-text">Boost your online presence and gain more visibility with our podcast, review widgets, success articles & research partnership, and more.</p>
+                    <p class="process-text">Boost your online presence and gain more visibility with our podcast, review widgets, success articles, research partnership, and more.</p>
 
                     <div class="build-steps">
                         <div class="marketing-tabs">
@@ -210,7 +210,7 @@
                                     </g>
                                 </g>
                             </svg>
-                            <h3>Generate highly qualified leads.</h3>
+                            <h3>Generate highly qualified leads</h3>
                             <p>Sponsorships are by far the best way of improving your business' reach and building trust among users.</p>
                             <p>By becoming a sponsor, you get ranked at the top of our listing pages which guarantees improved visibility and lead generation.</p>
                             <p>Check out our pricing plans to learn more.</p>
@@ -290,7 +290,7 @@
                                     </g>
                                 </g>
                             </svg>
-                            <h3>Elevate your brand's visibility with GoodBoxes.</h3>
+                            <h3>Elevate your brand's visibility with GoodBoxes</h3>
                             <p>GoodBoxes are our widgets that you can use to display and collect GoodFirms reviews and ratings directly from your website.</p>
                             <p>GoodBoxes can help you gather and showcase verified social proof, boosting credibility and trust.</p>
                             <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') }}manage/goodboxes" class="link-button getlisted-link">Explore GoodBoxes</a>
@@ -362,9 +362,9 @@
                                     </g>
                                 </g>
                             </svg>
-                            <h3>Become our Research Partner.</h3>
+                            <h3>Become our Research Partner</h3>
                             <p>Sign-up below to participate in our research surveys and get a chance to be recognized as our research partner.</p>
-                            <p>Share your expertise by participating in our surveys and get featured within our Research.</p>
+                            <p>Share your expertise by participating in our surveys and get featured within our research.</p>
                             <div class="form-group">
                             <input type="text" class="form-control" id="email_address" name="email_address" value="" placeholder="Enter your email address">
                             <button type="submit" class="link-button getlisted-link">Sign up</button>
@@ -450,7 +450,7 @@
                                     </g>
                                 </g>
                             </svg>
-                            <h3>Get an article that highlights your business's achievements and expertise.</h3>
+                            <h3>Get an article that highlights your business's achievements and expertise</h3>
                             <p>Our experts will work closely with you to create an article that showcases your affiliation with GoodFirms and illustrates your company's growth and position within your industry.</p>
                             <p>Sign-up with your emails below to request your personalized success story article. </p>
                             <div class="form-group">
@@ -533,7 +533,7 @@
                                     </g>
                                 </g>
                             </svg>
-                            <h3>Be the guest on our Leaders Roundtable Podcast.</h3>
+                            <h3>Be the guest on our Leaders Roundtable Podcast</h3>
                             <p>Share your business's views and insights on the latest tech topics and industry trends as we delve deep into the most critical issues that shape the business world today. </p>
                             <p>Sign up now to be a part of the conversation.</p>
                             <div class="form-group">

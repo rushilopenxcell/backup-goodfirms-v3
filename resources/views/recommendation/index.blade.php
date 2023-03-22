@@ -13,14 +13,14 @@
                             @method('POST')
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label for="first-name" class="required">First Name</label>
+                                    <label for="first-name" class="required">First name</label>
                                     <input type="text" class="form-control" id="first_name" name="first_name" value="{{ old('first_name') }}" placeholder="Enter your First Name">
                                     @error('first_name')
                                     <label id="first_name-error" class="error" for="first_name">{{ $message }}</label>
                                     @enderror
                                 </div>
                                 <div class="form-group">
-                                    <label for="last-name" class="required">Last Name</label>
+                                    <label for="last-name" class="required">Last name</label>
                                     <input type="text" class="form-control" id="last_name" name="last_name" value="{{ old('last_name') }}" placeholder="Enter your last name">
                                     @error('last_name')
                                     <label id="last_name-error" class="error" for="last_name">{{ $message }}</label>
@@ -28,14 +28,14 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="company-name">Company Name</label>
+                                <label for="company-name">Company name</label>
                                 <input type="text" class="form-control" id="company_name" name="company_name" value="{{ old('company_name') }}" placeholder="Where do you work?">
                                 @error('company_name')
                                 <label id="company_name-error" class="error" for="company_name">{{ $message }}</label>
                                 @enderror
                             </div>
                             <div class="form-group">
-                                <label for="job-title">What is your job?</label>
+                                <label for="job-title">What is your role?</label>
                                 <select class="form-select" name="job_title" id="job_title" data-placeholder="Select your job role">
                                     <option></option>
                                     <option value="Business Owner / CEO" {{ old('job_title') == 'Business Owner / CEO' ? "selected" : "" }}>Business Owner / CEO</option>
@@ -112,12 +112,12 @@
         <section class="process-steps">
             <div class="container">
                 <div class="how-recommendation-work">
-                    <h2>How it works</h2>
+                    <h2>How this works</h2>
                     <p>Our primary goal is to assist you find the best companies to work with for your business.</p>
                     <ul>
-                        <li><h3>Tell us about your project</h3></li>
-                        <li><h3>We browse over 15,000+ agencies based on your requirements</h3></li>
-                        <li><h3>We send a hand-picked list of companies to choose from</h3></li>
+                        <li><h3>Tell us about your project.</h3></li>
+                        <li><h3>We browse leading agencies that match your requirements.</h3></li>
+                        <li><h3>We send a hand-picked list of best-fit companies for your project.</h3></li>
                     </ul>
                 </div>
             </div>
