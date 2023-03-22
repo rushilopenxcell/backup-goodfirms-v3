@@ -49,7 +49,7 @@ class ReviewSubmitted extends Notification
                     ->line('Thank you for using our application!');*/
 
         return (new MailMessage())
-            ->subject('Thank you, ' . $this->name . ' for submitting your review')
+            ->subject('Thank you for submitting your review at GoodFirms!')
             ->view('emails.user.review-submitted', ['name' => $this->name, 'organization' => $this->organization, 'slug' => $this->slug]);
     }
 
