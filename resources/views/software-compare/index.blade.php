@@ -214,6 +214,8 @@
                                     <div class="product-price-section">
                                         @if($software->pricing_plan == "free")
                                             {{ "Free version" }}
+                                        @elseif($software->pricing_plan == 'vendor')
+                                            {{ "Contact vendor" }}
                                         @else
                                             @if(isset($software->package['1']['price']))
                                                 {{ "$" . $software->package['1']['price'] . "/" . $software->package['1']['units']}}
@@ -221,9 +223,8 @@
                                                 {{ "Contact vendor" }}
                                             @endif
                                         @endif
-                                        <Month></Month> {{-- Todo get info about this tag--}}
                                     </div>
-                                    <a href="https://www.claris.com/pricing/" target="_blank" rel="nofollow">Check Vendor Pricing</a>
+                                    <a href="{{ $software->vendor_price_link }}" target="_blank" rel="nofollow">Check Vendor Pricing</a>
                                 </div>
                             </div>
                         @endforeach
