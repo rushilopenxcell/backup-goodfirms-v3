@@ -63,8 +63,8 @@ class RecommendationController extends Controller
             'last_name' => 'required|string|max:255',
             'company_name' => 'max:255',
             'job_title' => 'max:255',
-            'email' => 'required|string|email|max:255',
-            'phone_number' => 'min:15|max:15',
+            'email' => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i|max:255',
+            'phone_number' => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i|min:5|max:15',
             'category_id' => 'required',
             'budget' => 'required'
         ];

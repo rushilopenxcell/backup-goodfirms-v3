@@ -121,7 +121,7 @@ class SoftwareCompareController extends Controller
                 }
 
                 if (isset($software['logo']) && ($software['logo'] != 'software.png' || $software['logo'] != ''))
-                    $response[$index] = array_merge($response[$index], ['image' => asset_url('software/general/' . rawurlencode($software['logo']), true)]);
+                    $response[$index] = array_merge($response[$index], ['image' => $software['logo']]);
                 else
                     $response[$index] = array_merge($response[$index], ['image' => asset_url('software/software.png', true)]);
             }

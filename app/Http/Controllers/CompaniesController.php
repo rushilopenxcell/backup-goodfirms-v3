@@ -97,7 +97,7 @@ class CompaniesController extends Controller
 
         $certificates = Certificate::whereIn('id', $company->company_certificates()->pluck('certificate_id'))->pluck('image');
 
-        $dom = new DOMDocument();
+        /*$dom = new DOMDocument();
         $dom->loadHTML($company['company_summary']);
         $divs = $dom->getElementsByTagName('p');
         $leavePTag = 0;
@@ -110,7 +110,7 @@ class CompaniesController extends Controller
         foreach ($divs as $div) {
             $div->setAttribute('class', 'hide');
         }
-        $company['company_summary'] = $dom->saveHTML();
+        $company['company_summary'] = $dom->saveHTML();*/
 
         if (!Cache::get('industries')) {
             $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
