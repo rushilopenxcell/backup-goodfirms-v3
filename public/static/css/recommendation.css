@@ -1,25 +1,29 @@
-.banner{background:  #EEF5FC;min-height:408px;position:relative}
+.banner{background:  #EEF5FC;position:relative}
 .banner-static-image{position:absolute;display: flex;}
-.bg-image-top-left{top:0;left: 0}
-.bg-image-bottom-right{bottom:0%;right: 0}
-.bg-image-center{left: 10%;top: 27%;}
 h1{font-size:46px;margin-bottom:10px}
 h2{font-size:36px;margin-bottom:20px;color: var(--white)}
-.headline-wrapper {position: relative;z-index: 1;flex-direction: column;justify-content: center;align-items: center;padding:65px 0 100px 0;display:flex}
+.headline-wrapper {position: relative;z-index: 1;flex-direction: column;justify-content: center;align-items: center;padding:70px 0;display:flex}
 .headline-wrapper p{opacity: 0.5;font-weight: 600;font-size: 16px;}
 .recommendation-page{background: var(--white)}
-.recommendation-page-container{display: flex;border:1px solid var(--border-color);box-shadow: var(--box-shadow);position: relative;top: -130px;}
-.how-recommendation-work{width:534px;padding:45px 55px;background: var(--primary);color: var(--white)}
-.recommendation-form{padding:50px;width: calc(100% - 534px);background: var(--white);}
+.recommendation-page-container{display: flex;position: relative;}
+.how-recommendation-work{padding:45px 55px;background: var(--primary);color: var(--white); text-align: center;}
+.how-recommendation-work ul{display: flex;gap: 100px; margin-top: 50px; justify-content: center; position: relative;}
+.how-recommendation-work ul:before {content: "";border-bottom: 2px dotted #fff;width: 70%;display: inline-block;position: absolute;top: 20px;opacity: 0.5;}
+.how-recommendation-work ul li{width: 300px; position: relative}
+.how-recommendation-work ul li h3{font-size:16px;color: var(--white);font-weight:600}
+.how-recommendation-work ul li::before{content: "2"; background: #fff; color: var(--primary); padding: 6px 15px; border-radius: 50%; display: inline-block; margin-bottom: 20px; font-size: 18px;}
+.how-recommendation-work ul li:first-child:before{content: "1";}
+.how-recommendation-work ul li:last-child:before{content: "3";}
+.recommendation-form{padding:50px;width: calc(100% - 534px);background: var(--white); margin: 0 auto;}
 .form-group > label{font-size:16px}
 .form-group > label.error{font-size:14px}
 .form-row{display: flex;flex-direction: row;gap: 30px;}
-.recommendation-form input{width:100%;height:44px;border: 1px solid var(--border-color);border-radius: var(--border-radius);padding: 0 20px;font-size: 14px;color: var(--gray);}
+.recommendation-form input{width:100%;height:44px;border: 1px solid var(--border-color);border-radius: var(--border-radius);padding: 0 20px;font-size: 14px;color: var(--secondary);}
 .form-group{margin-bottom:30px}
 label.required::after{content:"*";color:#FF3032;margin-left: 4px;}
 select{width:100%;height:44px}
 .select2-container--default .select2-selection--single{height:44px;border-color: var(--border-color);color: var(--secondary)}
-.select2-container--default .select2-selection--single .select2-selection__rendered{line-height: normal;display: flex;height: 44px;align-items: center;color: var(--gray);font-size: 14px;padding-left:20px}
+.select2-container--default .select2-selection--single .select2-selection__rendered{line-height: normal;display: flex;height: 44px;align-items: center;color: var(--secondary);font-size: 14px;padding-left:20px}
 .select2-container--default .select2-selection--single .select2-selection__arrow b,.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b{border: solid var(--primary);border-width: 0 2px 2px 0;display: inline-block;padding: 3px;transform: rotate(45deg);-webkit-transform: rotate(45deg);margin: 3px -0 0 -15px;}
 .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
     background-color: #EEF5FC;
@@ -33,43 +37,37 @@ select{width:100%;height:44px}
 .select2-dropdown{border-color: var(--border-color)}
 .select2-results__options{margin-top:2px}
 .select2-container--default .select2-search--dropdown .select2-search__field{border-color: var(--border-color)}
-textarea{border:1px solid var(--border-color);border-radius: var(--border-radius);width:100%;height:82px;resize: none;font-size:14px;color: var(--gray);padding:5px 20px}
+textarea{border:1px solid var(--border-color);border-radius: var(--border-radius);width:100%;height:82px;resize: none;font-size:14px;color: var(--secondary);padding:10px 20px}
 button.submit_btn{background: var(--orange);width:100%;height:55px;display: flex;justify-content: center;align-items: center;color: var(--white);font-size:16px;font-weight:600;border-radius: var(--border-radius);cursor: pointer}
 button.submit_btn:hover,button.submit_btn:focus{background: var(--orange-hover)}
-.how-recommendation-work{font-size:16px}
-.how-recommendation-work ul{padding-top:80px;padding-left: 18px;}
-.how-recommendation-work ul li h3{font-size:20px;color: var(--white);font-weight:600}
-.how-recommendation-work ul li{position:relative;border-left:2px dotted var(--white);padding-left:50px;padding-bottom:90px}
-.how-recommendation-work ul li:before{background:var(--white);height:36px;width:36px;font-size:20px;font-weight:600;display:flex;align-items: center;justify-content: center;color: var(--primary);content:"2";border-radius: 36px;position: absolute;left: -18px;}
-.how-recommendation-work ul li:first-child:before{content:"1"}
-.how-recommendation-work ul li:last-child:before{content:"3"}
-.how-recommendation-work ul li:last-child{border-left:none;padding-bottom:60px}
+.process-steps {background: var(--primary);}
 .trusted-by-company-container{display: flex;flex-direction: column;justify-content: center;align-items: center;padding: 80px 0}
 .trusted-by-company-container h3{line-height: normal;margin-bottom:60px;font-weight:400}
 .trusted-by-company{display: flex;justify-content: center;align-items: center;gap: 49px;opacity: 0.2;}
 .recommendation-thanks{display: flex;flex-direction: column;justify-content: center;align-items: center;gap: 30px;text-align: center;}
 .recommendation-thanks h3{font-size: 36px;padding-top:50px}
 .recommendation-thanks p{width:100%;max-width:485px;font-size:16px;color: var(--gray)}
+.form-group .select2-container, .form-group .select2-selection {
+    width: 100% !important;
+}
+@media (max-width:1279px){
 
-@media (max-width:1024px) {
-    .bg-image-center {display: none}
-    h1{font-size: 34px;font-weight:400;max-width: 470px;text-align: center}
+    h1{font-size: 34px;max-width: 960px;text-align: center;}
     .headline-wrapper{padding:60px 0}
-    .headline-wrapper p{max-width:410px;font-weight:400;text-align: center;line-height: 28px;}
-    .recommendation-page-container{top: -121px;margin: 0 30px;flex-direction: column;}
-    .how-recommendation-work{width:100%;order:2;text-align: center;padding: 60px 0 30px 0;}
-    .how-recommendation-work p{width:420px;margin:0 auto}
+    .headline-wrapper p{max-width:960px;font-weight:400;text-align: center;line-height: 28px;}
     .recommendation-form{width:100%;order:1}
     .form-row .form-group{width:50%}
-    .how-recommendation-work ul{padding:40px 0 0 0}
-    .how-recommendation-work ul li{padding:46px 0 50px 0;border:0}
-    .how-recommendation-work ul li::before{left: calc(50% - 18px);top:0}
-    .how-recommendation-work ul li p{width:550px}
+
+}
+
+@media (max-width:1024px) {
+    .recommendation-page-container{margin: 0 30px;flex-direction: column;}
     .trusted-by-company{flex-wrap: wrap;}
     .select2-results__option{width:auto}
+    .how-recommendation-work ul{gap: 40px}
+
 }
 @media (max-width:767px) {
-    .bg-image-top-left,.bg-image-bottom-right{display:none}
     .headline-wrapper {padding: 44px 0;align-items: flex-start;}
     .headline-wrapper p {text-align: left;line-height:24px;}
     .recommendation-page-container{top:0;margin:0;border: none;box-shadow: none;}
@@ -80,11 +78,17 @@ button.submit_btn:hover,button.submit_btn:focus{background: var(--orange-hover)}
     .form-row .form-group{width:100%}
     .form-row{flex-direction:column;gap:0}
     .how-recommendation-work p{width:100% !important;padding:0 20px}
+    .how-recommendation-work ul{flex-wrap: wrap; gap: 100px;}
+    .how-recommendation-work ul:before {display: none;}
+    .how-recommendation-work ul li::after{    content: "";border-left: 2px dotted #fff;height: 60px;display: inline-block;position: absolute;top: 107px;opacity: 0.5;}
+    .how-recommendation-work ul li:nth-child(2)::after{top: 130px;}
+    .how-recommendation-work ul li:last-child:after{display: none;}
     .trusted-by-company-container{padding:65px 0}
     .recommendation-thanks h3{padding-top:20px}
     .recommendation-thanks svg{height:auto;width:100%}
 
 }
 @media (max-width:480px) {
+    .how-recommendation-work{padding: 45px 0;}
     .recommendation-thanks{gap:10px}
 }
