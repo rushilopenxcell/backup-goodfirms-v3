@@ -34,20 +34,15 @@ class ServiceReviewController extends Controller
             $current_userId = CheckSSO::user()->id;
 
         if ($id) {
-            if (ctype_digit($id))
-            {
+            if (ctype_digit($id)) {
                 $company = CompanyProfile::where('is_active', true)->where('id', $id)->where('user_id', '!=', $current_userId)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating']);
-                if ($company)
-                {
+                if ($company) {
                     if (CheckSSO::user()->companyReview($company->id)->exists())
                         return redirect()->route('writeReview')->with('error', 'Review is already submitted for this company');
                 }
-            }
-            else
-            {
-                $software = Software::query()->where('is_active', true)->where('_id', $id)->where('user_id', '!=', $current_userId)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average']);
-                if ($software)
-                {
+            } else {
+                $software = Software::where('is_active', true)->where('_id', $id)->where('user_id', '!=', $current_userId)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average']);
+                if ($software) {
                     if (SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->where('is_active', '>', 0)->exists())
                         return redirect()->route('writeReview')->with('error', 'Review is already submitted for this software');
                 }
@@ -274,10 +269,10 @@ class ServiceReviewController extends Controller
 
         if ($review->step <= 2) {
             $slug = '';
-            if (isset($company->slug)){
-                $slug = url('/company/'.$company->slug);
-            }elseif ($software->slug){
-                $slug = url('/software/'.$software->slug);
+            if (isset($company->slug)) {
+                $slug = url('/company/' . $company->slug);
+            } elseif ($software->slug) {
+                $slug = url('/software/' . $software->slug);
             }
             $user->notify(new UserReviewNotification($review->client_name, $company->company_name ?? $software->name, $slug));
             $admin = Admin::where('email', 'lakhan@openxcell.com')->where('is_admin', 1)->first();
