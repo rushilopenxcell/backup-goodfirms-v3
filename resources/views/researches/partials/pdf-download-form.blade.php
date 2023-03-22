@@ -13,7 +13,7 @@
             <div class="form-group @error('email') has-error @enderror">
                 <input type="text" name="email" class="pdf-input" id="email" placeholder="Enter your email">
                 <input type="hidden" value="{{ $research->pdf }}" name="file" id="file">
-                <input type="hidden" value="{{ $research->id }}" name="resource_id" id="resource_id">
+                <input type="hidden" value="{{ $research->id }}" name="research_id" id="research_id">
                 @error('email')
                     <label id="email-error" class="error" for="email">{{ $message }}</label>
                 @enderror
