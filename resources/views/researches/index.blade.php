@@ -109,6 +109,7 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             }
                         });
+                        $('.participate-action').attr('disabled', true);
                         e.preventDefault();
                         let formData = {
                             email: $('.participate-input').val(),
@@ -123,12 +124,13 @@
                             success: function (data) {
                                 if (data.status == 'success')
                                 {
-                                    sessionStorage.setItem(rt, "true");
+                                    sessionStorage.setItem(t, "true");
                                     $(".call-to-action-slide").removeClass("show");
                                     notificationMessage(data.message,'alert-success');
                                 }
                                 else
                                 {
+                                    $('.participate-action').attr('disabled', false);
                                     notificationMessage(data.message,'alert-danger');
                                 }
                             },
