@@ -43,6 +43,6 @@ class ServiceEnquirySubmitted extends Mailable
      */
     public function build()
     {
-        return $this->view('emails.user.service-enquiry-submitted')->subject('Thanks for submitting your request for a personalised company shortlist on GoodFirms')->with('name', $this->name)->with('position', $this->position)->with('email', $this->email)->with('phone', $this->phone)->with('category', $this->category)->with('budget', $this->budget)->with('projectDescription', $this->projectDescription);
+        return $this->view('emails.user.service-enquiry-submitted')->subject('Thanks for requesting a personalised company shortlist on GoodFirms!')->with('name', $this->name)->with('position', $this->position)->with('email', $this->email)->with('phone', $this->phone)->with('category', $this->category)->with('budget', $this->budget)->with('projectDescription', $this->projectDescription);
     }
 }

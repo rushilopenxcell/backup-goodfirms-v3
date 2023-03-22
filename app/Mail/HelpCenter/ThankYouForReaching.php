@@ -29,7 +29,7 @@ class ThankYouForReaching extends Mailable
      */
     public function build()
     {
-        $this->subject('Thank you for reaching out to Goodfirms')
+        $this->subject('Your help center request at GoodFirms has been received')
             ->view('emails.help-center.thank-you-for-reaching-out-to-us');
         $this->withSymfonyMessage( function (Email $message) {
             $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');
