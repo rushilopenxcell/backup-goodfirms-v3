@@ -28,7 +28,7 @@ class ResearchDownload extends FormRequest
             'file' => [
                 'required'
             ],
-            'resource_id' => [
+            'research_id' => [
                 'required'
             ],
             'email' => [
