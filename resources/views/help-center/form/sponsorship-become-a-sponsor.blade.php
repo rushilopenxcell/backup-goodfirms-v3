@@ -144,7 +144,7 @@
                         <h3>Connect with us</h3>
                         <p>Let's speak on the phone so that we can briefly explain the advantages of our sponsorship
                             plan to you.</p>
-                        <a class="link-button" rel="nofollow" href="https://calendly.com/nandeta">Schedule a Call</a>
+                        <a class="link-button" rel="nofollow" href="https://calendly.com/goodfirms-sponsorship">Schedule a Call</a>
                     </div>
                 </div>
             </div>
