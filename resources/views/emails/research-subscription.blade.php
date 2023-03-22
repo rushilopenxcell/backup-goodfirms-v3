@@ -1,78 +1,68 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Welcome To GoodFirms!</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Newsletter Subscription</title>
 </head>
-<body style="background-color:#e5e5e1; font-size:14px;">
-    <div bgcolor="#e5e5e1" style="margin:0;padding:0">
-        <table width="100%" bgcolor="#e5e5e1" cellspacing="0" cellpadding="0">
-            <tbody>
-                <tr>
-                    <td valign="bottom">
-                        <table style="background-color:#fff; padding:10px; border:solid 1px #cccccc;" width="672" align="center" cellspacing="0" cellpadding="0">
-                            <tbody>
-                                <tr>
-                                    <td height="78" align="left" style="background-color:#4385f4; border:1px solid #e3e3e3">
-                                        <table width="651" border="0" cellspacing="0" cellpadding="0">
-                                            <tr>
-                                                <td align="center" valign="middle">
-                                                    <img src="{{ asset_url('static/img/goodfirm_logo.png', true) }}" width="150" height="30"/>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                </tr>
-                                <tr valign="top">
-                                    <td style="padding-top:20px;" height="218" align="center">
-                                        <table width="630" border="0" align="center" cellpadding="5px" cellspacing="0">
-                                            <tr align="left">
-                                                <td width="212" style="font-family:Arial, Helvetica, sans-serif; font-size:18px; color:#000;">
-                                                    Hello,
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#000; line-height:24px; word-spacing:1px;">
-                                                    We are glad to know that you are interested in the research-based blogs and
-                                                    stories we write. Our newsletters focus on what’s new in Technology, App
-                                                    Designing, E-Commerce, Cloud Computing, Software Development, Mobile App
-                                                    Development and more…
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td style="font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#000; line-height:24px; word-spacing:1px;">
-                                                    <div style="border-bottom:1px solid #ccc;margin-bottom:1.5em">Stay Connected with what new GoodFirms is about to bring.<br/><br/><br/><br/></div>
-                                                </td>
-                                            </tr>
-                                            <tr valign="middle">
-                                                <td height="50" align="center" valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#000; line-height:24px; word-spacing:1px; padding-top:0px;">
-                                                    <div style="padding-bottom:10px"><strong>Follow GoodFirms</strong></div>
-                                                    <a href="https://www.facebook.com/goodfirms" target="_blank">
-                                                        <img src="{{ asset_url('static/img/mail-facebook.png', true) }}" width="36" height="34" />
-                                                    </a>
-                                                    <a href="https://twitter.com/goodfirms" target="_blank">
-                                                        <img src="{{ asset_url('static/img/mail-twitter.png', true) }}" width="35" height="34" />
-                                                    </a>
-                                                    <a href="https://www.linkedin.com/company/goodfirms" target="_blank">
-                                                        <img src="{{ asset_url('static/img/mail-linkedin.png', true) }}" width="34" height="34" />
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                            <tr valign="middle">
-                                                <td height="50" align="center" valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:12px; color:#000; line-height:24px; word-spacing:1px; padding-top:0px;">
-                                                    You are receiving this newsletter because you are registered on Goodfirms.<br>If
-                                                    you prefer not to receive it anymore, you may <a href="{{ route('research.unsubscribe') }}" target="_blank">unsubscribe</a>.
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+<body
+    style="background-color: #F1F4FA; font-family: sans-serif; font-size: 15px; line-height: 1.7; border-top: 1px solid #E4E8F2; border-bottom: 1px solid #E4E8F2;">
+<table align="center" cellspacing="0" border="0"
+       style="max-width:550px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
+    <tr>
+        <td colspan="3">
+            <a href="{{ route('home') }}" target="_blank">
+                <img src="{{ asset_url('static/img/logo.png', true) }}"
+                     alt="logo" width="150px;"
+                     style="margin-bottom: 25px;">
+            </a>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3">
+            <img src="{{ asset_url('static/img/tick.png', true) }}">
+            <h1 style="font-size: 20px; font-weight: 600; margin:0; margin-top: 10px;">Thank you for subscribing to our newsletter!</h1>
+            <p style="margin-bottom: 25px;">We are thrilled to have you onboard! With our newsletter, you'll receive our
+                best-performing, hand-crafted content delivered straight into your inbox.</p>
+            <p style="margin-top: 25px;">In the meantime, feel free to read more from our blog or in-depth market insights.</p>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="1" width="130px" style="padding: 10px 0;">
+            <a href="{{ route('blog') }}" target="_blank" style="text-decoration: none; background-color: #3A7AF3; color: #fff; padding: 10px 20px; border-radius: 5px;">Read Blog</a>
+        </td>
+        <td colspan="1" align="left">
+            <a href="{{ route('research') }}" target="_blank" style="text-decoration: none; background-color: #fff; border: 1px solid #3A7AF3; color: #3A7AF3; padding: 10px 20px; border-radius: 5px;">Explore Insights</a>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3">
+            <p style="margin-bottom: 0;">Thanks,<br>Team GoodFirms</p>
+        </td>
+    </tr>
+</table>
+<table cellspacing="0" align="center" style="width:550px; background-color:#F8FAFF; padding: 30px 50px; color:#00174A;">
+    <tr>
+        <td colspan="3">
+            <p style="color: #7F8BA5; font-size:14px; margin:0 0 20px 0 ;">205 E Harmon Ave, apt 904, Las Vegas, NV - 89169</p>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <p style="color: #7F8BA5; font-size:14px; margin:0px;">© {{ date("Y") }} GoodFirms</p>
+        </td>
+        <td align="right">
+            <a href="https://www.linkedin.com/company/goodfirms" target="_blank">
+                <img style="vertical-align: middle;" src="{{ asset_url('static/img/linkedin.png', true) }}" alt="linkedin" width="20px">
+            </a>
+            <a href="https://www.facebook.com/goodfirms" target="_blank">
+                <img style="vertical-align: middle; margin-left: 15px;" src="{{ asset_url('static/img/facebook.png', true) }}" alt="facebook" width="20px">
+            </a>
+            <a href="https://twitter.com/goodfirms" target="_blank">
+                <img style="vertical-align: middle; margin-left: 15px;" src="{{ asset_url('static/img/twitter.png', true) }}" alt="twitter" width="20px">
+            </a>
+        </td>
+    </tr>
+</table>
 </body>
 </html>

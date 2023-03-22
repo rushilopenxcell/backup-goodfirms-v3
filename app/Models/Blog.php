@@ -217,12 +217,13 @@ class Blog extends App
             ->orderBy('id', 'desc')
             ->take(4)
             ->get(['id', 'category_id', 'software_category_id', 'blog_topic_id', 'blog_type_id', 'title', 'description', 'image', 'banner', 'slug', 'viewed']);
-
+        $popularBlogsIds = $popularBlog->pluck('id')->toArray();
         $remainingBlog = 4 - $popularBlog->count();
 
         if ($remainingBlog > 0) {
 
             $remainingPopularBlog = Blog::where(['is_active' => 1, 'is_research' => (int)$isResearch])
+                ->whereNotIn('id', $popularBlogsIds)
                 ->when($topicId, function ($query) use ($topicId) {
                     $query->where('blog_topic_id', $topicId);
                 })

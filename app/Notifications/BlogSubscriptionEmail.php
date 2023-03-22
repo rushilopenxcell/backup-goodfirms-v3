@@ -35,7 +35,7 @@ class BlogSubscriptionEmail extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->from(config('global.mail_addresses.BlogSubscription', 'info@goodfirms.co'), 'Goodfirms Blog')
-            ->subject('Welcome to GoodFirms: Thanks For Subscribing Us')
+            ->subject("You've been subscribed to our Newsletter!")
             ->view('emails.user.blog.subscribe')
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');
