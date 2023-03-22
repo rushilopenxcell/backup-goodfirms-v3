@@ -11,17 +11,18 @@
                 </div>
             @endif
         @endif
-        @if(isset($certificates) && !empty($certificates))
-        <div class="certifications-wrapper hide">
-            <h4 class="sub-option-title">Certifications</h4>
-            <div class="certifications-section">
-                @foreach( $certificates as $certificate )
-                <div class="entity-certificate">
-                    <img class="entity-certificate-img" src="{{ asset_url('certificates/' . $certificate, true) }}">
+
+        @if(isset($certificates) && !$certificates->isEmpty())
+            <div class="certifications-wrapper hide">
+                <h4 class="sub-option-title">Certifications</h4>
+                <div class="certifications-section">
+                    @foreach( $certificates as $certificate )
+                    <div class="entity-certificate">
+                        <img class="entity-certificate-img lazy" data-src="{{ asset_url('certificates/' . $certificate, true) }}">
+                    </div>
+                    @endforeach
                 </div>
-                @endforeach
             </div>
-        </div>
         @endif
     </div>
     <button type="button" class="read-more-summary">Read more</button>

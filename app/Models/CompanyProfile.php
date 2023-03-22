@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use DOMDocument;
+use DOMXPath;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Symfony\Component\VarDumper\VarDumper;
 
 class CompanyProfile extends App
 {
@@ -20,6 +23,19 @@ class CompanyProfile extends App
         return Attribute::make(
             get: fn($value) => ($value == 'service.png' || $value == '') ? asset_url('services/service.png', true) : asset_url('services/general/' . rawurlencode($value), true),
         );
+    }
+
+    protected function getCompanySummaryAttribute($companySummary = '')
+    {
+        $html = preg_replace('/(<[^>]+)/i', '$1', $companySummary);
+        $html = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $html);
+        $html = preg_replace('/(<[^>]+) class=".*?"/i', '$1', $html);
+        $html = preg_replace('/(<[^>]+) id=".*?"/i', '$1', $html);
+        $html = preg_replace("/<body.*?>(.*)?<\/body>/im","$1", $html);
+        $html = preg_replace("/<p[^>]*>(?:\s|&nbsp;)*<\/p>/", '', $html);
+        $html = str_replace( array( '<body>', '</body>' ), '', $html );
+
+        return $html;
     }
 
     public function user(): BelongsTo
