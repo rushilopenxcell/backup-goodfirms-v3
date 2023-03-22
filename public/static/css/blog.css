@@ -106,7 +106,7 @@ button:disabled,button[disabled]{opacity: 0.7;cursor: default;}
 .blog-content h3 a,.article-content h3 a{min-height:auto;color: var(--primary)}
 .blog-content h3 a:hover,.blog-content h3 a:focus,.article-content h3 a:hover,.article-content h3 a:focus{color: var(--hover-color)}
 .blog-content ol, .blog-content ul,.article-content ol, .article-content ul {margin-top: 0;margin-bottom:22px;}
-.blog-content ul li,.blog-content ol li,.article-content ul li,.article-content ol li{position:relative;padding-left: 20px;margin-bottom: 10px;}
+.blog-content ul li,.blog-content ol li,.article-content ul li,.article-content ol li{position:relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
 .blog-content ul li::before,.article-content ul li::before {background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg)  0 4px no-repeat;height: 14px;
     width: 10px;position: absolute;left:0;content: "";top: 5px}
 .blog-content ol,.article-content ol {list-style-type: decimal;padding-left:28px;}
@@ -353,6 +353,8 @@ label.error#participate-email-error{color: #FF7B7B;}
     .latest-blogs-list, .similar-blogs-list, .latest-articles-list{gap:50px 17px}
 }
 @media (max-width:1024px) {
+     #blog-header .breadcrumb,#article-header .breadcrumb{display:none}
+     #blog-header, #article-header {padding-top: 30px;}
     .breadcrumb ul li {width: auto;}
     main .container { padding:0 34px }
     h1{font-size:28px}
@@ -468,7 +470,7 @@ label.error#participate-email-error{color: #FF7B7B;}
     .blog-subscribe-wrapper{padding:20px;gap: 20px;}
     .thanks-subscribe svg{display:none}
     .thanks-subscribe{gap:0}
-    #blog-header .breadcrumb,#article-header .breadcrumb{display:none}
+
     #blog-header,#article-header{padding-top: 20px;}
     #blog-header .container, #similar-blogs-wrapper .container,#article-header .container, #similar-articles-wrapper .container {
         max-width: none;
