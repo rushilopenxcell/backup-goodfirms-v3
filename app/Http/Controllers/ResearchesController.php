@@ -5,22 +5,22 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use App\Models\BlogType;
 use App\Models\Category;
-use App\Models\ResearchPartner;
 use App\Support\Mailgun;
 use Illuminate\Http\Request;
+use App\Models\ResearchPartner;
 use App\Models\SoftwareCategory;
-use App\Models\ResourceDownload;
+use App\Models\ResearchDownload;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Routing\Redirector;
 use Illuminate\Contracts\View\View;
 use App\Models\ResearchSubscription;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Contracts\Foundation\Application;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Http\Requests\ResearchPartner as ResearchPartnerRequest;
 use App\Http\Requests\ResearchSubscription as ResearchSubscriptionRequest;
 
 class ResearchesController extends Controller
@@ -59,10 +59,10 @@ class ResearchesController extends Controller
         $category = Category::where(['is_active' => 1, 'slug4' => $categorySlug])->firstOrFail();
 
         $researches = Blog::where([
-                'is_active' => 1,
-                'is_research' => 1,
-                'category_id' => $category->id
-            ])
+            'is_active' => 1,
+            'is_research' => 1,
+            'category_id' => $category->id
+        ])
             ->with([
                 'type' => function ($query) {
                     $query->select(['id', 'name', 'slug'])
@@ -95,10 +95,10 @@ class ResearchesController extends Controller
         $category = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
 
         $researches = Blog::where([
-                'is_active' => 1,
-                'is_research' => 1,
-                'software_category_id' => $category->id
-            ])
+            'is_active' => 1,
+            'is_research' => 1,
+            'software_category_id' => $category->id
+        ])
             ->with([
                 'type' => function ($query) {
                     $query->select(['id', 'name', 'slug'])
@@ -129,9 +129,9 @@ class ResearchesController extends Controller
 
         /* Read more recent research */
         $recentResearches = Blog::where([
-                'is_active' => 1,
-                'is_research' => 1
-            ])
+            'is_active' => 1,
+            'is_research' => 1
+        ])
             ->where('slug', '!=', $slug)
             ->with([
                 'type' => function ($query) {
@@ -180,19 +180,19 @@ class ResearchesController extends Controller
                 if ($request->ajax())
                     return Response()->json([
                         'success' => true,
-                        'message' => 'You have subscribed successfully!!'
+                        'message' => 'You have subscribed successfully!'
                     ]);
                 else
-                    return redirect(route('research'))->with(['success' => 'You have subscribed successfully!!']);
+                    return redirect(route('research'))->with(['success' => 'You have subscribed successfully!']);
             } else {
 
                 if ($request->ajax())
                     return response()->json([
                         'success' => false,
-                        'error' => 'Something went wrong! Please try again later'
+                        'error' => 'Something went wrong! Please try again later.'
                     ], 500);
                 else
-                    return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later']);
+                    return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
             }
         } else {
 
@@ -219,9 +219,9 @@ class ResearchesController extends Controller
                 return redirect()->back()->withErrors($validator)->withInput($request->input());
 
             if (ResearchSubscription::where('email', $request->get('email'))->delete())
-                return redirect()->route('home')->with('success', 'You have been successfully unsubscribed from email communications.');
+                return redirect()->route('home')->with('success', 'You have been successfully unsubscribed from our research newsletter.');
             else
-                return redirect()->route('blog.unsubscribe')->with('error', 'Error while unsubscribe user. Please try again');
+                return redirect()->route('blog.unsubscribe')->with('error', 'Error while unsubscribing. Please try again');
         }
 
         return view('researches.unsubscribe');
@@ -231,9 +231,9 @@ class ResearchesController extends Controller
     {
         if (Mailgun::validate($request->input('email', ''))) {
 
-            $downloadRequest = $request->only(['resource_id', 'file', 'email']);
+            $downloadRequest = $request->only(['research_id', 'file', 'email']);
 
-            if (ResourceDownload::create($downloadRequest)) {
+            if (ResearchDownload::create($downloadRequest)) {
                 if ($request->ajax())
                     return Response()->json([
                         'success' => true,
@@ -264,33 +264,26 @@ class ResearchesController extends Controller
         }
     }
 
-    public function checkEmailExists(Request $request): \Illuminate\Http\JsonResponse
+    public function partner(ResearchPartnerRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
-        $email = request()->query()['participate-email'];
-        if(ResearchPartner::where('email', $email)->exists())
-            return response()->json(false);
+        if (ResearchPartner::create($request->only(['email']))) {
 
-        return response()->json(true);
-    }
-
-    public function becomeAPartner(Request $request)
-    {
-
-        if(ResearchPartner::query()->where('email', $request->email)->exists())
-        {
-            return \response()->json(['status' => 'error', 'message' => 'You have already signed up for Research Partner Program']);
-        }
-
-        $researchPartner = new ResearchPartner();
-        $researchPartner->email = $request->email ?? "";
-
-        if($researchPartner->save()){
-            // send mail to User
-            Mail::to($researchPartner->email)->send(new \App\Mail\Research\Participation());
-            return \response()->json(['status' => 'success', 'message' => "Data submitted successfully!"]);
+            if ($request->ajax())
+                return Response()->json([
+                    'success' => true,
+                    'message' => 'You have been added to our research partners!'
+                ]);
+            else
+                return redirect(route('research'))->with(['success' => 'You have been added to our research partners!']);
         } else {
-            throw new \Exception('Could not complete operation. Please try again.');
-        }
 
+            if ($request->ajax())
+                return response()->json([
+                    'success' => false,
+                    'error' => 'Something went wrong! Please try again later.'
+                ], 500);
+            else
+                return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
+        }
     }
 }

@@ -2,13 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Notifications\Notifiable;
 
 class ResearchPartner extends App
 {
-    use HasFactory;
+    use Notifiable;
 
-    public const CREATED_AT = 'created';
-    public const UPDATED_AT = 'updated';
+    const UPDATED_AT = null;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'email'
+    ];
 }

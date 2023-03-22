@@ -43,7 +43,7 @@ $("<?= $validator['selector']; ?>").each(function () {
                     _method: $(form).find('input[name="_method"]').val(),
                     email: $(form).find('input[name="email"]').val(),
                     file: $(form).find('input[name="file"]').val(),
-                    resource_id: $(form).find('input[name="resource_id"]').val(),
+                    research_id: $(form).find('input[name="research_id"]').val(),
                 },
                 beforeSend: function (data) {
                     $(".download-action.pdf-download").addClass("spin");

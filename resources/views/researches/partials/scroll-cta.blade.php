@@ -6,12 +6,16 @@
         </button>
         <h4>Want to be our research partner?</h4>
         <p>Take part in our research surveys to share your expertise and get featured as our research partner.</p>
-        <form id="participate-form" method="post" action="">
+        <form id="participate-form" method="post" action="{{ route('research.partner') }}">
             @csrf
-            <div class="form-group">
-                <input type="text" name="participate-email" id="participate-email" class="participate-input" placeholder="Enter your email" />
+            @method('POST')
+            <div class="form-group @error('email') has-error @enderror">
+                <input type="text" name="email" id="email" class="participate-input" placeholder="Enter your email" />
+                @error('email')
+                    <label id="email-error" class="error" for="email">{{ $message }}</label>
+                @enderror
             </div>
-            <button type="submit" class="participate-action">Sign up</button>
+            <button type="submit" id="participate-action" class="participate-action">Sign up</button>
         </form>
         <div class="participate-graphics">
             <svg xmlns="http://www.w3.org/2000/svg" width="101" height="138" fill-rule="evenodd" opacity=".129">
