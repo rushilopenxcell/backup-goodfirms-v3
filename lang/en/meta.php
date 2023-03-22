@@ -257,4 +257,37 @@ return [
         ]
     ],
 
+    'ServiceReviewController' => [
+        'index' => [
+            'title' => 'Write a Review of the Company for Services - GoodFirms',
+            'description' => 'Share your experience with companies you’ve worked with, and Your review will help others to choose better vendors. Add a review now!'
+        ],
+        'companyRatingForm' => [
+            'title' => 'Write a Review of the Company for Services - GoodFirms',
+            'description' => 'Share your experience with companies you’ve worked with, and Your review will help others to choose better vendors. Add a review now!'
+        ],
+        'updateProjectForm' => [
+            'title' => 'Write a Review of the Company for Services - GoodFirms',
+            'description' => 'Share your experience with companies you’ve worked with, and Your review will help others to choose better vendors. Add a review now!'
+        ],
+        'reviewer' => [
+            'title' => 'Write a Review of the Company for Services - GoodFirms',
+            'description' => 'Share your experience with companies you’ve worked with, and Your review will help others to choose better vendors. Add a review now!'
+        ],
+    ],
+    'SoftwareReviewController' => [
+        'softwareReviewForm' => [
+            'title' => 'Write a Review of the Company for Services - GoodFirms',
+            'description' => 'Share your experience with companies you’ve worked with, and Your review will help others to choose better vendors. Add a review now!'
+        ],
+        'softwareRatingForm' => [
+            'title' => 'Write a Review of the Company for Services - GoodFirms',
+            'description' => 'Share your experience with companies you’ve worked with, and Your review will help others to choose better vendors. Add a review now!'
+        ],
+        'updateUsageForm' => [
+            'title' => 'Write a Review of the Company for Services - GoodFirms',
+            'description' => 'Share your experience with companies you’ve worked with, and Your review will help others to choose better vendors. Add a review now!'
+        ],
+    ],
+
 ];

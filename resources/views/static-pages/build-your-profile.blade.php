@@ -56,7 +56,7 @@
                     <div class="container">
                         <div class="hero">
                             <div class="headline-wrapper">
-                                <h1>Get the most out of your GoodFirms profile</h1>
+                                <h1>Make the most out of your GoodFirms profile</h1>
                                 <p>Enhance your GoodFirms profile by leveraging our diverse range of features designed to help you achieve better organic rankings on various listings. Let us help you grow your business and stand out from the competition.</p>
                             </div>
                             <div class="banner-img">
@@ -147,7 +147,7 @@
                 <div class="container">
                     <div class="section-title">
                         <h2>Show why your business is the best in its industry</h2>
-                        <p class="process-text">By adding reviews, portfolios, CEO interviews, and more to your GoodFirms profile, you empower customers to make informed decisions and choose your business over the competition</p>
+                        <p class="process-text">By adding reviews, portfolios, CEO interviews, and more to your GoodFirms profile, you empower customers to make informed decisions and choose your business over the competition.</p>
                     </div>
 
                     <div class="build-steps">
