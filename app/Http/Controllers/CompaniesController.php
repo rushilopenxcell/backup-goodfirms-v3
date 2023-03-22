@@ -127,10 +127,10 @@ class CompaniesController extends Controller
         else
             $metaTitle = $company->company_name . ' Reviews';
 
-        if (!$nonFeaturedReviews || !$featuredReview)
+        if (!$nonFeaturedReviews && !$featuredReview)
             $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms.';
         else
-            $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: "' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '" by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
+            $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
 
 
         if (request()->ajax())
