@@ -103,10 +103,11 @@ button:disabled,button[disabled]{opacity: 0.7;cursor: default;}
 .blog-content h2,.article-content h2{font-size:24px;margin-bottom:10px;line-height:36px}
 .blog-content img,.article-content img{border:1px solid var(--border-color);height: auto !important;}
 .blog-content h3,.article-content h3{font-size:18px;margin-bottom:10px;line-height: 24px;}
-.blog-content h3 a,.article-content h3 a{min-height:auto;color: var(--primary)}
+.blog-content h3 a,.article-content h3 a{min-height:auto;color: var(--primary);display: unset}
 .blog-content h3 a:hover,.blog-content h3 a:focus,.article-content h3 a:hover,.article-content h3 a:focus{color: var(--hover-color)}
 .blog-content ol, .blog-content ul,.article-content ol, .article-content ul {margin-top: 0;margin-bottom:22px;}
 .blog-content ul li,.blog-content ol li,.article-content ul li,.article-content ol li{position:relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
+.blog-content ol li,.article-content ol li{list-style-type:decimal !important;}
 .blog-content ul li::before,.article-content ul li::before {background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg)  0 4px no-repeat;height: 14px;
     width: 10px;position: absolute;left:0;content: "";top: 5px}
 .blog-content ol,.article-content ol {list-style-type: decimal;padding-left:28px;}
@@ -528,7 +529,7 @@ label.error#participate-email-error{color: #FF7B7B;}
         flex-wrap: wrap;
     }
     .participate-action{margin:0 auto}
-    #latest-articles-wrapper{padding-bottom:0}
+
     .col-xs-6 {
         width: 100%;float: none;
     }
