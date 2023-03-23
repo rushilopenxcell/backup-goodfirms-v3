@@ -202,7 +202,9 @@ Route::get('/{contactSlug}', [HelpCenterController::class, 'view'])
     ->name('help-center.view');
 Route::post('/{contactSlug}', [HelpCenterController::class, 'save'])->name('help-center.save');
 Route::get('/contact-us/firms/company', [HelpCenterController::class, 'findCompany'])->name('help-center.find.company');
+Route::get('/contact-us/firms/all-company', [HelpCenterController::class, 'findAllCompany'])->name('help-center.find.all.company');
 Route::get('/contact-us/firms/software', [HelpCenterController::class, 'findSoftware'])->name('help-center.find.software');
+Route::get('/contact-us/firms/all-software', [HelpCenterController::class, 'findAllSoftware'])->name('help-center.find.all.software');
 
 /*
  * Glossary

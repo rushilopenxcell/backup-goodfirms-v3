@@ -124,7 +124,7 @@
             $('#company_profile_id').select2({
                 ajax: {
                     delay: 250,
-                    url: '{{ route('help-center.find.company') }}',
+                    url: '{{ route('help-center.find.all.company') }}',
                     dataType: 'json',
                     type: 'GET',
                     data: function (params) {

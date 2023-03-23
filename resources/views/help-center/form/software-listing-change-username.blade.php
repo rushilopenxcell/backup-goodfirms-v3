@@ -124,7 +124,7 @@
             $('#software_id').select2({
                 ajax: {
                     delay: 250,
-                    url: '{{ route('help-center.find.software') }}',
+                    url: '{{ route('help-center.find.all.software') }}',
                     dataType: 'json',
                     type: 'GET',
                     data: function (params) {
