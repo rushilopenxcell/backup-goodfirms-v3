@@ -109,11 +109,41 @@ class HelpCenterController extends Controller
         return response()->json($data);
     }
 
+    public function findAllCompany(Request $request): JsonResponse
+    {
+        $search = $request->query('query', '');
+        $data['hits'] = CompanyProfile::where('company_name', 'LIKE', "{$search}%")
+            ->orderBy('company_name', 'asc')
+            ->take(5)
+            ->get([
+                'id',
+                'company_name',
+                'slug'
+            ])
+            ->toArray();
+
+        return response()->json($data);
+    }
+
     public function findSoftware(Request $request): JsonResponse
     {
         $search = $request->query('query', '');
         $data['hits'] = Software::where('is_active', true)
             ->where('name', 'LIKE', "{$search}%")
+            ->orderBy('name', 'asc')
+            ->take(5)
+            ->get([
+                'name',
+                'slug'
+            ])
+            ->toArray();
+        return response()->json($data);
+    }
+
+    public function findAllSoftware(Request $request): JsonResponse
+    {
+        $search = $request->query('query', '');
+        $data['hits'] = Software::where('name', 'LIKE', "{$search}%")
             ->orderBy('name', 'asc')
             ->take(5)
             ->get([
