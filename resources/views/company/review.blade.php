@@ -131,7 +131,7 @@
                         @if($review->youtube_video_id)
                             <div class="youtube-player" data-id="{{ $review->youtube_video_id }}"></div>
                         @elseif($review->video)
-                            <video class="video-player" src="{{ asset('/' . $review->video) }}" controls="true"
+                            <video class="video-player" src="{{ env('AWS_REVIEW_VIDEO_URL') . $review->video }}" controls="true"
                                    playsinline="playsinline"></video>
                         @endif
                         {!! $review->new == 0? nl2br($review->project_summary) : nl2br($review->feedback_summary) !!}

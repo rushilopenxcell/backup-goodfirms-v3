@@ -6,12 +6,10 @@ use App\Models\CompanyReviewerEmail;
 use App\Models\ResourceDownload;
 use App\Models\ResourceDownloadLog;
 use Aws\S3\S3Client;
-use DOMDocument;
 use App\Models\Certificate;
 use App\Models\Industry;
 use App\Models\Resource;
 use App\Models\CompanyProfile;
-use App\Models\CompanyPortfolio;
 use App\Http\Middleware\CheckSSO;
 use Exception;
 use Illuminate\Contracts\Foundation\Application;
@@ -97,21 +95,6 @@ class CompaniesController extends Controller
 
         $certificates = Certificate::whereIn('id', $company->company_certificates()->pluck('certificate_id'))->pluck('image');
 
-        /*$dom = new DOMDocument();
-        $dom->loadHTML($company['company_summary']);
-        $divs = $dom->getElementsByTagName('p');
-        $leavePTag = 0;
-        foreach ($divs as $div) {
-            if ($leavePTag != 0)
-                $div->setAttribute('class', 'hide');
-            $leavePTag++;
-        }
-        $divs = $dom->getElementsByTagName('ul');
-        foreach ($divs as $div) {
-            $div->setAttribute('class', 'hide');
-        }
-        $company['company_summary'] = $dom->saveHTML();*/
-
         if (!Cache::get('industries')) {
             $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
             Cache::put('industries', $industries);
@@ -127,15 +110,10 @@ class CompaniesController extends Controller
         else
             $metaTitle = $company->company_name . ' Reviews';
 
-
-        if ((isset($nonFeaturedReviews) && $nonFeaturedReviews->isNotEmpty()) || (isset($featuredReview) && $featuredReview->isNotEmpty()))
-        {
-            $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
-        }
-        else
-        {
+        if ($nonFeaturedReviews->isEmpty() && !$featuredReview)
             $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms.';
-        }
+        else
+            $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
 
 
         if (request()->ajax())

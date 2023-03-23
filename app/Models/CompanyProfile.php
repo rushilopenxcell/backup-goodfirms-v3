@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
+use DOMElement;
 use DOMDocument;
-use DOMXPath;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Symfony\Component\VarDumper\VarDumper;
 
 class CompanyProfile extends App
 {
@@ -25,7 +24,7 @@ class CompanyProfile extends App
         );
     }
 
-    protected function getCompanySummaryAttribute($companySummary = '')
+    protected function getCompanySummaryAttribute($companySummary = ''): array|bool|string|null
     {
         $html = preg_replace('/(<[^>]+)/i', '$1', $companySummary);
         $html = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $html);
@@ -35,7 +34,28 @@ class CompanyProfile extends App
         $html = preg_replace("/<p[^>]*>(?:\s|&nbsp;)*<\/p>/", '', $html);
         $html = str_replace( array( '<body>', '</body>' ), '', $html );
 
-        return $html;
+        if( strlen( strip_tags( $html ) ) > 480 ) {
+
+            $dom = new DOMDocument();
+            $dom->loadHTML($html);
+            $dom->preserveWhiteSpace = false;
+            $nodes = $dom->getElementsByTagName('*');
+            $firstTag = true;
+
+            foreach ($nodes as $node) {
+
+                if ($node instanceof DomElement) {
+                    if ($firstTag) {
+                        if (!in_array($node->nodeName, ['html', 'body']))
+                            $firstTag = false;
+                    } else
+                        $node->setAttribute('class', 'hide');
+                }
+            }
+
+            return extract_dom_html($dom);
+        } else
+            return $html;
     }
 
     public function user(): BelongsTo

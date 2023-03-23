@@ -112,7 +112,7 @@
 
                 thumbNode.src = loaderimg;
                 thumbNode.setAttribute( 'class', 'lazy' );
-                thumbNode.setAttribute( 'lsrc', defautimg );
+                thumbNode.setAttribute( 'data-src', defautimg );
                 div.appendChild( thumbNode );
 
                 playButton.setAttribute( 'class', 'play' );
