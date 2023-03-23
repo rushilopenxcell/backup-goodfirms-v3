@@ -12,7 +12,6 @@
         <img alt="{{ $company['company_name'] }}" class="lazy" data-src="{{ $company['company_pic'] }}"/>
     </a>
     <h3>
-        <span class="position">{{ $counterno }}. </span>
         @if($company['sponsor_type'] > 0)
             <a class="visit-website list-service-website-visit" href="{{ $companyWebsite }}" target="_blank" rel="nofollow">{{ $company['company_name'] }}</a>
         @else

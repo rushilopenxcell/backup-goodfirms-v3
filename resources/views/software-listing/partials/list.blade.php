@@ -18,7 +18,7 @@
                 @if(isset($softwares) && !$softwares->isEmpty())
                     <ul class="firm-directory-list">
                         @foreach($softwares as $software)
-                            @include('software-listing.partials.part.list.software-detail', ['software' => $software, 'index' => $indexNo])
+                            @include('software-listing.partials.part.list.software-detail', ['software' => $software])
                             @php($indexNo++)
                         @endforeach
                     </ul>

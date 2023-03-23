@@ -1120,6 +1120,7 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
         animation: desktop-out 2s forwards;
         -webkit-animation: desktop-out 2s forwards;
     }
+    .tagline{overflow: hidden;text-overflow: ellipsis;width: calc(100% - 271px);white-space: nowrap;}
 }
 @media (max-width:767px) {
 

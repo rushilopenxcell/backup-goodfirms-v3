@@ -49,7 +49,7 @@
     @if (trim($__env->yieldPushContent('inline_js')))
         <script type="text/javascript">
             window.onload = function () {
-                @yield('inline_js')
+                @stack('inline_js')
             }
         </script>
     @endif

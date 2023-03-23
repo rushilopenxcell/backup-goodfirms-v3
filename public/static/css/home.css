@@ -55,8 +55,8 @@ a.view-all-services:hover{color: var(--orange-hover)}
 .write-review-description,.getListed-description{width:450px}
 .write-review-description h2,.getListed-description h2{font-size:36px;margin-bottom:30px}
 .write-review-description p,.getListed-description p{font-size:18px;color: var(--gray);margin-bottom:30px}
-.write-review-description a{width:142px}
-.getListed-description a{width:112px}
+.write-review-description a{width:150px;justify-content: center;}
+.getListed-description a{width:120px;justify-content: center;}
 .testimonial-wrapper{position:relative;padding:100px 0}
 .testimonial-bottom-left-bg{position: absolute;left: 0;bottom: 0;display: flex;}
 .testimonial-top-right-bg{position:absolute;right:0;top:0;display: flex}
