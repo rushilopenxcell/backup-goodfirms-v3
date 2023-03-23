@@ -184,6 +184,59 @@ if (!function_exists('ReturnSoftwareImgVideoUrl')) {
     }
 }
 
+if (!function_exists('close_tags')) {
+
+    function close_tags(string $html): string
+    {
+        preg_match_all('#<([a-z]+)(?: .*)?(?<![/|/ ])>#iU', $html, $result);
+        $openedtags = $result[1];
+        preg_match_all('#</([a-z]+)>#iU', $html, $result);
+
+        $closedtags = $result[1];
+        $len_opened = count($openedtags);
+
+        if (count($closedtags) == $len_opened) {
+            return $html;
+        }
+        $openedtags = array_reverse($openedtags);
+        for ($i = 0; $i < $len_opened; $i++) {
+            if (!in_array($openedtags[$i], $closedtags)) {
+                $html .= '</' . $openedtags[$i] . '>';
+            } else {
+                unset($closedtags[array_search($openedtags[$i], $closedtags)]);
+            }
+        }
+        return $html;
+    }
+}
+
+if (!function_exists('remove_empty_tags')) {
+
+    function remove_empty_tags(string $html): string
+    {
+        $regex = '/<([^>\s]+)[^>]*>(?:\s*(?:br \/>| |&nbsp;|&thinsp;|&ensp;|&emsp;|&#8201;|&#8194;|&#8195;)\s*)*<\/\1>/m';
+        if(preg_match_all($regex, $html, $matches) > 0)
+            return remove_empty_tags(preg_replace($regex, '', $html));
+
+        return $html;
+    }
+}
+
+if (!function_exists('clean_html')) {
+
+    function clean_html(string $html): string
+    {
+
+        $html = str_replace(PHP_EOL, '', $html);
+        $html = str_replace("\t", '', $html);
+        $html = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $html);
+        $html = preg_replace('/(<[^>]+) class=".*?"/i', '$1', $html);
+        $html = preg_replace('/(<[^>]+) id=".*?"/i', '$1', $html);
+        $html = str_replace( array( '<body>', '</body>' ), '', $html );
+        return remove_empty_tags(close_tags(remove_empty_tags($html)));
+    }
+}
+
 if (!function_exists('extract_dom_html')) {
 
     function extract_dom_html(DOMDocument $DOMDocument): array|bool|string
@@ -192,5 +245,28 @@ if (!function_exists('extract_dom_html')) {
         $content = $DOMDocument->saveHTML();
         $content = str_replace('<html><body>', '', $content);
         return str_replace('</body></html>', '', $content);
+    }
+}
+
+if (!function_exists('extract_amp_dom_html')) {
+
+    function extract_amp_dom_html(DOMDocument $DOMDocument): string
+    {
+        $DOMDocument->removeChild($DOMDocument->doctype);
+        $content = $DOMDocument->saveHTML();
+        $content = str_replace('<html><body>', '', $content);
+        $content = str_replace('</body></html>', '', $content);
+        $content = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $content);
+        $content = str_ireplace(
+            ['<img', '<video', '/video>', '<audio', '/audio>', '<iframe', '/iframe>'],
+            ['<amp-img', '<amp-video', '/amp-video>', '<amp-audio', '/amp-audio>', '<amp-iframe', '/amp-iframe>'],
+            $content
+        );
+
+        $content = preg_replace('/<amp-img(.*?)>/', '<amp-img$1 layout="responsive"></amp-img>', $content);
+        $content = preg_replace('/<amp-iframe(.*?)>/', '<amp-iframe$1  sandbox="allow-scripts allow-same-origin" layout="responsive"></amp-iframe>', $content);
+        $content = preg_replace('/align=\\"[^\\"]*\\"/', '', $content);
+
+        return strip_tags($content, '<h1><h2><h3><h4><h5><h6><a><p><ul><ol><li><blockquote><q><cite><ins><del><strong><em><code><pre><svg><table><thead><tbody><tfoot><th><tr><td><dl><dt><dd><article><section><header><footer><aside><figure><time><abbr><div><span><hr><small><br><amp-img><amp-iframe><amp-audio><amp-video><amp-ad><amp-anim><amp-carousel><amp-fit-rext><amp-image-lightbox><amp-instagram><amp-lightbox><amp-twitter><amp-youtube>');
     }
 }
