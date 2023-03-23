@@ -68,6 +68,10 @@ return [
         'ResearchSubscription' => 'info@goodfirms.co',
         'ResearchPartner' => 'info@goodfirms.co',
         'BlogSubscription' => 'info@goodfirms.co',
+        'ReviewSubmission' => [
+            'service' => 'eric@goodfirms.com',
+            'software' => 'pooja@goodfirms.com'
+        ],
         'HelpCenters' => [
             'SPONSORSHIP-BECOME-A-SPONSOR'          => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
             'SPONSORSHIP-CANCELLATION-REQUEST'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
