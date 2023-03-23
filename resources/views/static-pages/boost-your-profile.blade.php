@@ -295,7 +295,9 @@
                             <p>GoodBoxes can help you gather and showcase verified social proof, boosting credibility and trust.</p>
                             @php
                             $activeGuard = \App\Http\Middleware\CheckSSO::activeGuard();
+
                                 $goodboxesUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/goodboxes' : 'javascript:;';
+
                             @endphp
                             <a href="{{ $goodboxesUrl }}" class="link-button getlisted-link {{ ($goodboxesUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Explore GoodBoxes</a>
                         </div>
