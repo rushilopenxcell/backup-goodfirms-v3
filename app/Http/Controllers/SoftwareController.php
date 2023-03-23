@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\CheckSSO;
 use App\Models\Country;
 use App\Models\Resource;
 use App\Models\Software;
@@ -29,6 +30,16 @@ class SoftwareController extends Controller
         $software = Software::where('is_active',true)->where('slug',$slug)->first();
         if(empty($software))
             abort(404,'Not Found');
+
+        if ($software['is_active'] == 0) {
+
+            if(!is_null($user = CheckSSO::user())) {
+
+                if ($user->id != $software['user_id'] && CheckSSO::activeGuard() != 'admin')
+                    abort(404);
+            } else
+                abort(404);
+        }
 
         /* Software Interview */
         $interview = [];

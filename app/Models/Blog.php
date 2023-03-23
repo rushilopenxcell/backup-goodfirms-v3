@@ -40,12 +40,8 @@ class Blog extends App
     {
         if (isset($this->description) && !empty($this->description)) {
 
-            $html = preg_replace('/(<[^>]+)/i', '$1', $this->description);
-            $html = preg_replace("/<p[^>]*>(?:\s|&nbsp;)*<\/p>/", '', $html);
-            $html = preg_replace("/<quillbot-extension-portal[^>]*>(?:\s|&nbsp;)*<\/quillbot-extension-portal>/", '', $html);
-
             $dom = new DOMDocument();
-            $dom->loadHTML($html);
+            $dom->loadHTML(clean_html($this->description));
             $dom->preserveWhiteSpace = false;
             $images = $dom->getElementsByTagName('img');
 
@@ -70,12 +66,8 @@ class Blog extends App
     {
         if (isset($this->description) && !empty($this->description)) {
 
-            $html = preg_replace('/(<[^>]+)/i', '$1', $this->description);
-            $html = preg_replace("/<p[^>]*>(?:\s|&nbsp;)*<\/p>/", '', $html);
-            $html = preg_replace("/<quillbot-extension-portal[^>]*>(?:\s|&nbsp;)*<\/quillbot-extension-portal>/", '', $html);
-
             $dom = new DOMDocument();
-            $dom->loadHTML($html);
+            $dom->loadHTML(clean_html($this->description));
             $dom->preserveWhiteSpace = false;
             $images = $dom->getElementsByTagName('img');
 
@@ -111,19 +103,7 @@ class Blog extends App
                 }
             }
 
-            $html = extract_dom_html($dom);
-            $html = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $html);
-            $html = str_ireplace(
-                ['<img', '<video', '/video>', '<audio', '/audio>', '<iframe', '/iframe>'],
-                ['<amp-img', '<amp-video', '/amp-video>', '<amp-audio', '/amp-audio>', '<amp-iframe', '/amp-iframe>'],
-                $html
-            );
-
-            $html = preg_replace('/<amp-img(.*?)>/', '<amp-img$1 layout="responsive"></amp-img>', $html);
-            $html = preg_replace('/<amp-iframe(.*?)>/', '<amp-iframe$1  sandbox="allow-scripts allow-same-origin" layout="responsive"></amp-iframe>', $html);
-            $html = preg_replace('/align=\\"[^\\"]*\\"/', '', $html);
-
-            return strip_tags($html, '<h1><h2><h3><h4><h5><h6><a><p><ul><ol><li><blockquote><q><cite><ins><del><strong><em><code><pre><svg><table><thead><tbody><tfoot><th><tr><td><dl><dt><dd><article><section><header><footer><aside><figure><time><abbr><div><span><hr><small><br><amp-img><amp-iframe><amp-audio><amp-video><amp-ad><amp-anim><amp-carousel><amp-fit-rext><amp-image-lightbox><amp-instagram><amp-lightbox><amp-twitter><amp-youtube>');
+            return extract_amp_dom_html($dom);
         } else
             return '';
     }

@@ -26,36 +26,35 @@ class CompanyProfile extends App
 
     protected function getCompanySummaryAttribute($companySummary = ''): array|bool|string|null
     {
-        $html = preg_replace('/(<[^>]+)/i', '$1', $companySummary);
-        $html = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $html);
-        $html = preg_replace('/(<[^>]+) class=".*?"/i', '$1', $html);
-        $html = preg_replace('/(<[^>]+) id=".*?"/i', '$1', $html);
-        $html = preg_replace("/<body.*?>(.*)?<\/body>/im","$1", $html);
-        $html = preg_replace("/<p[^>]*>(?:\s|&nbsp;)*<\/p>/", '', $html);
-        $html = str_replace( array( '<body>', '</body>' ), '', $html );
+        if (!empty($companySummary)) {
 
-        if( strlen( strip_tags( $html ) ) > 480 ) {
+            $html = clean_html($companySummary);
+            if (strlen(strip_tags($html)) > 480) {
 
-            $dom = new DOMDocument();
-            $dom->loadHTML($html);
-            $dom->preserveWhiteSpace = false;
-            $nodes = $dom->getElementsByTagName('*');
-            $firstTag = true;
+                $dom = new DOMDocument();
+                $dom->loadHTML($html);
+                $dom->preserveWhiteSpace = false;
+                $nodes = $dom->getElementsByTagName('*');
+                $firstTag = true;
 
-            foreach ($nodes as $node) {
+                foreach ($nodes as $node) {
 
-                if ($node instanceof DomElement) {
-                    if ($firstTag) {
-                        if (!in_array($node->nodeName, ['html', 'body']))
-                            $firstTag = false;
-                    } else
-                        $node->setAttribute('class', 'hide');
+                    if ($node instanceof DomElement) {
+                        if ($firstTag) {
+                            if (!in_array($node->nodeName, ['html', 'body']))
+                                $firstTag = false;
+                        } else {
+                            if ($node->parentNode instanceof DOMElement && $node->parentNode->nodeName == 'body')
+                                $node->setAttribute('class', 'hide');
+                        }
+                    }
                 }
-            }
 
-            return extract_dom_html($dom);
+                return extract_dom_html($dom);
+            } else
+                return $html;
         } else
-            return $html;
+            return '';
     }
 
     public function user(): BelongsTo
