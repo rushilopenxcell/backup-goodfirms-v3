@@ -11,19 +11,15 @@
                             <img alt="" src="">
                         </div>
                         <div class="ebooks-info-container">
-                            <h3>The Internet of Things : Things Matter Now</h3>
-                            <div class="ebooks-download">24 Downloads</div>
-                            <div class="ebooks-description">IoT specifies the ability of one machine to talk to another.
-                                In broader terms, the concept of IoT is to connect any device with an on-off switch to
-                                the Internet. It’s feasible to turn anything from a pill to an airplane into IoT.
-                            </div>
+                            <h3></h3>
+                            <div class="ebooks-download"></div>
+                            <div class="ebooks-description"></div>
                             <div class="ebooks-downloads-container">
                                 <form action="" method="post">
                                     @csrf
                                     @guest()
                                         <div class="form-group">
-                                            <input class="form-control" type="email" name="email" id="email"
-                                                   placeholder="Email Address" required>
+                                            <input class="form-control" type="email" name="email" id="email" placeholder="Email Address" required>
                                         </div>
                                     @endguest
                                     <button type="submit" class="download-ebooks-button">Download</button>

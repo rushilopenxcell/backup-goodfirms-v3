@@ -22,6 +22,7 @@ use Algolia\AlgoliaSearch\SearchClient;
 use Illuminate\Contracts\Foundation\Application;
 use App\Notifications\User\ReviewSubmitted as UserReviewNotification;
 use App\Notifications\Admin\ReviewSubmitted as AdminReviewNotification;
+use Illuminate\Support\Facades\Notification;
 
 class ServiceReviewController extends Controller
 {
@@ -269,14 +270,18 @@ class ServiceReviewController extends Controller
 
         if ($review->step <= 2) {
             $slug = '';
+            $adminEmail = 'info@goodfirms.co';
             if (isset($company->slug)) {
                 $slug = url('/company/' . $company->slug);
+                $adminEmail = config('global.mail_addresses.ReviewSubmission.service', 'eric@goodfirms.com');
             } elseif ($software->slug) {
                 $slug = url('/software/' . $software->slug);
+                $adminEmail = config('global.mail_addresses.ReviewSubmission.software', 'pooja@goodfirms.com');
             }
+
             $user->notify(new UserReviewNotification($review->client_name, $company->company_name ?? $software->name, $slug));
-            $admin = Admin::where('email', 'lakhan@openxcell.com')->where('is_admin', 1)->first();
-            $admin->notify(new AdminReviewNotification($review->client_name, $company->company_name ?? $software->name));
+            Notification::route('mail', $adminEmail)
+                ->notify(new AdminReviewNotification($review->client_name, $company->company_name ?? $software->name));
         }
 
         $review->step = 3;
