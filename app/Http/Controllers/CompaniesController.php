@@ -37,9 +37,7 @@ class CompaniesController extends Controller
             abort(404, 'Not Found');
 
         if ($company->is_active == 0) {
-
             if(!is_null($user = CheckSSO::user())) {
-
                 if ($user->id != $company->user_id && CheckSSO::activeGuard() != 'admin')
                     abort(404);
             } else
