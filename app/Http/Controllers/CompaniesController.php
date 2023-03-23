@@ -127,10 +127,15 @@ class CompaniesController extends Controller
         else
             $metaTitle = $company->company_name . ' Reviews';
 
-        if (!$nonFeaturedReviews && !$featuredReview)
-            $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms.';
-        else
+
+        if ((isset($nonFeaturedReviews) && $nonFeaturedReviews->isNotEmpty()) || (isset($featuredReview) && $featuredReview->isNotEmpty()))
+        {
             $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
+        }
+        else
+        {
+            $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms.';
+        }
 
 
         if (request()->ajax())
