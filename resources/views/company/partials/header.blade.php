@@ -1,4 +1,4 @@
-@section('headerTab')
+@section('companyHeader')
     <section class="profileHeader">
         <div class="container">
             <div class="profile-header-wrapper">
@@ -7,27 +7,28 @@
                         <img data-src="{{ $company->company_pic }}"
                              itemprop="image"
                              class="lazy"
-                             alt="{{$company->company_name}}">
+                             alt="{{ $company->company_name }}">
                     </div>
                     <div class="profile-name-tagline">
-                        <h1 itemprop="name">{{$company->company_name}}</h1>
-                        <p class="profile-tagline">{{$company->tagline}}</p>
+                        <h1 itemprop="name">{{ $company->company_name }}</h1>
+                        <p class="profile-tagline">{{ $company->tagline }}</p>
                     </div>
                     @php
                         $final_average_rating = !is_null($company->average_review) ? $company->final_average_rating : 0;
                         $companyAverage = number_format($final_average_rating, 1, '.', '');
                     @endphp
-                    <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope="" itemtype="https://schema.org/AggregateRating">
+                    <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope=""
+                         itemtype="https://schema.org/AggregateRating">
                         <span class="star-container">
                             <span class="profile-star"></span>
-                            <span class="fstar" style="width:{{($companyAverage*100)/5}}%"></span>
+                            <span class="fstar" style="width:{{ ($companyAverage * 100) / 5 }}%"></span>
                         </span>
-                        <span class="review-rating" itemprop="ratingValue">{{$companyAverage}}</span>
+                        <span class="review-rating" itemprop="ratingValue">{{ $companyAverage }}</span>
                         <span class="review-count">
-                            <span itemprop="reviewCount">{{$company->total_reviews}}</span> Reviews
+                            <span itemprop="reviewCount">{{ $company->total_reviews }}</span> Reviews
                         </span>
                     </div>
-                    <a href="{{$company->website}}"
+                    <a href="{{ $company->website }}"
                        class="visit-website blue-link"
                        target="_blank"
                        rel="nofollow">Visit website
@@ -62,41 +63,4 @@
             </div>
         </div>
     </section>
-    <div class="profile-tab-wrapper" id="profile-tab-wrapper">
-        <div class="container">
-            <div class="profile-tab-container">
-                <div class="profile-logo">
-                    <img data-src="{{ $company->company_pic }}" itemprop="image"
-                         class="lazy"
-                         alt="{{$company->company_name}}">
-                </div>
-                <ul class="nav nav-tabs">
-                    <li class="overview-tab active">
-                        <a href="#overview">Overview</a>
-                    </li>
-
-                    <li class="focus-tab">
-                        <a href="#focus">Focus</a>
-                    </li>
-
-                    @if($interview)
-                        <li class="interview-tab">
-                            <a href="#interview">Interview</a>
-                        </li>
-                    @endif
-
-                    @if($companyPortfolios)
-                        <li class="portfolio-tab">
-                            <a href="#portfolio">Portfolio</a>
-                        </li>
-                    @endif
-
-                    <li class="reviews-tab">
-                        <a href="#reviews">Reviews</a>
-                    </li>
-                </ul>
-                <a href="{{$company->website}}" class="visit-website blue-link" target="_blank" rel="nofollow">Visit website</a>
-            </div>
-        </div>
-    </div>
 @endsection
