@@ -3,7 +3,6 @@
         <img data-src="{{ $software->logo }}" class="lazy" alt="{{ $software->name }}">
     </div>
     <h3>
-        <span class="position">{{ $indexNo }}.</span>
         @if($software->is_featured == 2 || $software->is_sponsored == true)
             <a class="title-visit-website" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website }}" target="_blank">{{ $software->name }}</a>
         @else

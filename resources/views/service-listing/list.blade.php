@@ -16,7 +16,7 @@
                     <ul class="firm-directory-list">
                         @foreach ($companiesList['data'] as $company)
 
-                            @include('service-listing.partials.list.firm-detail', ['company' => $company, 'counterno' => $counterno])
+                            @include('service-listing.partials.list.firm-detail', ['company' => $company])
 
                             @if (!$loop->last && ($company['sponsor_type'] <= 0 && ( $pageno == 1 && $sponsoerEnd == 0 ) && request()->query('sort_by') != '1' ))
                                 <li class="call-to-action-banner">
