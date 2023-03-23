@@ -98,12 +98,12 @@
                         <div class="u-block  principal-block">
                             <svg xmlns="http://www.w3.org/2000/svg" width="61" height="82" fill-rule="evenodd"><circle fill="#dfefff" cx="35.5" cy="45" r="25"/><text stroke="#3a7af3" font-family="Roboto-Bold, Roboto" font-size="70" font-weight="bold" fill="#d3e3f2"><tspan y="65" x="0">U</tspan></text></svg>
                             <h3>Unbiased</h3>
-                            <p>Our recommendations are based on merit, and not influenced by external factors.</p>
+                            <p>Our recommendations are based on merit, unaffected by external factors.</p>
                         </div>
                         <div class="s-block  principal-block">
                             <svg xmlns="http://www.w3.org/2000/svg" width="61" height="82" fill-rule="evenodd"><circle fill="#dfefff" cx="30" cy="33" r="25"/><text stroke="#3a7af3" font-family="Roboto-Bold, Roboto" font-size="70" font-weight="bold" fill="#d3e3f2"><tspan x="7" y="65">S</tspan></text></svg>
                             <h3>Security</h3>
-                            <p>We value security and privacy of our users, and ensure the safety of their personal information.</p>
+                            <p>We value security and privacy of our users and their personal information.</p>
                         </div>
                         <div class="t-block  principal-block">
                             <svg xmlns="http://www.w3.org/2000/svg" width="61" height="82" fill-rule="evenodd"><circle fill="#dfefff" cx="28" cy="51" r="25"/><text stroke="#3a7af3" font-family="Roboto-Bold, Roboto" font-size="70" font-weight="bold" fill="#d3e3f2"><tspan x="12" y="65">T</tspan></text></svg>
