@@ -41,6 +41,9 @@ class Blog extends App
         if (isset($this->description) && !empty($this->description)) {
 
             $html = preg_replace('/(<[^>]+)/i', '$1', $this->description);
+            $html = preg_replace("/<p[^>]*>(?:\s|&nbsp;)*<\/p>/", '', $html);
+            $html = preg_replace("/<quillbot-extension-portal[^>]*>(?:\s|&nbsp;)*<\/quillbot-extension-portal>/", '', $html);
+
             $dom = new DOMDocument();
             $dom->loadHTML($html);
             $dom->preserveWhiteSpace = false;
@@ -54,7 +57,7 @@ class Blog extends App
                 $image->setAttribute('class', 'lazy');
             }
 
-            return $dom->saveHTML();
+            return extract_dom_html($dom);
         } else
             return '';
     }
@@ -68,6 +71,9 @@ class Blog extends App
         if (isset($this->description) && !empty($this->description)) {
 
             $html = preg_replace('/(<[^>]+)/i', '$1', $this->description);
+            $html = preg_replace("/<p[^>]*>(?:\s|&nbsp;)*<\/p>/", '', $html);
+            $html = preg_replace("/<quillbot-extension-portal[^>]*>(?:\s|&nbsp;)*<\/quillbot-extension-portal>/", '', $html);
+
             $dom = new DOMDocument();
             $dom->loadHTML($html);
             $dom->preserveWhiteSpace = false;
@@ -105,7 +111,7 @@ class Blog extends App
                 }
             }
 
-            $html = $dom->saveHTML();
+            $html = extract_dom_html($dom);
             $html = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $html);
             $html = str_ireplace(
                 ['<img', '<video', '/video>', '<audio', '/audio>', '<iframe', '/iframe>'],

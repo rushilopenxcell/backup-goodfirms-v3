@@ -183,3 +183,14 @@ if (!function_exists('ReturnSoftwareImgVideoUrl')) {
         }
     }
 }
+
+if (!function_exists('extract_dom_html')) {
+
+    function extract_dom_html(DOMDocument $DOMDocument): array|bool|string
+    {
+        $DOMDocument->removeChild($DOMDocument->doctype);
+        $content = $DOMDocument->saveHTML();
+        $content = str_replace('<html><body>', '', $content);
+        return str_replace('</body></html>', '', $content);
+    }
+}
