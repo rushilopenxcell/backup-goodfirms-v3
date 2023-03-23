@@ -7,6 +7,37 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
+/**
+ * Class Review
+ * @package App\Models
+ *
+ * @property string project_name
+ * @property string cost
+ * @property int industry_id
+ * @property boolean project_status
+ * @property string project_summary
+ * @property int reviewer_id
+ * @property int company_profile_id
+ * @property string client_name
+ * @property int category_id
+ * @property string conclusion
+ * @property string feedback_summary
+ * @property string strength
+ * @property string weakness
+ * @property double quality
+ * @property double reliability
+ * @property double ability
+ * @property double overall
+ * @property string hidden_identity
+ * @property string client_company_name
+ * @property string client_company_website
+ * @property string position
+ * @property string location
+ * @property string client_email
+ * @property string client_profile_link
+ * @property boolean publish_status
+ * @property int step
+ */
 class Review extends App
 {
     /**
@@ -39,11 +70,11 @@ class Review extends App
     public function addOrUpdate(array $data, $user = null, $company = null)
     {
         $this->reviewer_id = $this->reviewer_id ?? ($user->id ?? 0);
-        $this->project_name = $data['project_name'] ?? ($this->project_name ?? "");
-        $this->cost = $data['cost'] ?? ($this->cost ?? "");
-        $this->industry_id = $data['industry_id'] ?? ($this->industry_id ?? "");
-        $this->project_status = strip_tags($data['project_status'] ?? ($this->project_status ?? ""));
-        $this->project_summary = strip_tags($data['project_summary'] ?? ($this->project_summary ?? ""));
+        $this->project_name = array_key_exists('project_name', $data)? $data['project_name'] : ($this->project_name ?? "");
+        $this->cost = array_key_exists('cost', $data)? $data['cost'] : ($this->cost ?? "");
+        $this->industry_id = array_key_exists('industry_id', $data)? $data['industry_id'] : ($this->industry_id ?? "");
+        $this->project_status = strip_tags(array_key_exists('project_status', $data)? $data['project_status'] : ($this->project_status ?? ""));
+        $this->project_summary = strip_tags(array_key_exists('project_summary', $data)? $data['project_summary'] : ($this->project_summary ?? ""));
         $this->publish_status = 0;
 
         if (isset($data['category_id']) && is_array($data['category_id']))
@@ -52,24 +83,25 @@ class Review extends App
         $this->category_id = $this->category_id ?? ($data['category_id'][0] ?? 0);
 
         $this->company_profile_id = $company->id ?? ($this->company_profile_id ?? 0);
-        $this->conclusion = strip_tags($data['conclusion'] ?? ($this->conclusion ?? ""));
-        $this->feedback_summary = strip_tags($data['feedback_summary'] ?? ($this->feedback_summary ?? ""));
-        $this->strength = strip_tags($data['strength'] ?? ($this->strength ?? ""));
-        $this->weakness = strip_tags($data['weakness'] ?? ($this->weakness ?? ""));
-        $this->quality = $data['quality'] ?? ($this->quality ?? 0);
-        $this->ability = $data['ability'] ?? ($this->ability ?? 0);
-        $this->reliability = $data['reliability'] ?? ($this->reliability ?? 0);
-        $this->overall = $data['overall'] ?? ($this->overall ?? 0);
+        $this->conclusion = strip_tags(array_key_exists('conclusion', $data)? $data['conclusion'] : ($this->conclusion ?? ""));
+        $this->feedback_summary = strip_tags(array_key_exists('feedback_summary', $data)? $data['feedback_summary'] : ($this->feedback_summary ?? ""));
+        $this->strength = strip_tags(array_key_exists('strength', $data)? $data['strength'] : ($this->strength ?? ""));
+        $this->weakness = strip_tags(array_key_exists('weakness', $data)? $data['weakness'] : ($this->weakness ?? ""));
+        $this->quality = array_key_exists('quality', $data)? $data['quality'] : ($this->quality ?? 0);
+        $this->ability = array_key_exists('ability', $data)? $data['ability'] : ($this->ability ?? 0);
+        $this->reliability = array_key_exists('reliability', $data)? $data['reliability'] : ($this->reliability ?? 0);
 
-        $this->client_name = ($data['client_name'] ?? $this->client_name) ?? ($user->name ?? "");
-        $this->client_email = ($data['client_email'] ?? $this->client_email) ?? ($user->email ?? "");
-        $this->client_company_name = ($data['client_company_name'] ?? $this->client_company_name) ?? ($user->company_name ?? "");
-        $this->position = ($data['position'] ?? $this->position) ?? ($user->position ?? "");
-        $this->location = ($data['location'] ?? $this->location) ?? ($user->location ?? "");
-        $this->client_profile_link = ($data['client_profile_link'] ?? $this->client_profile_link) ?? str_contains($user->public_url, 'linkedin') ? $user->public_url : "";
-        $this->client_company_website = ($data['client_company_website'] ?? $this->client_company_website) ?? ($data['client_company_website'] ?? "");
+        $this->overall = array_key_exists('overall', $data)? $data['overall'] : ($this->overall ?? 0);
 
-        $this->hidden_identity = $data['hidden_identity'] ?? ($this->hidden_identity ?? 1);
+        $this->client_name = (array_key_exists('client_name', $data)? $data['client_name'] : $this->client_name) ?? ($user->name ?? "");
+        $this->client_email = (array_key_exists('client_email', $data)? $data['client_email'] : $this->client_email) ?? ($user->email ?? "");
+        $this->client_company_name = (array_key_exists('client_company_name', $data)? $data['client_company_name'] : $this->client_company_name) ?? ($user->company_name ?? "");
+        $this->position = (array_key_exists('position', $data)? $data['position'] : $this->position) ?? ($user->position ?? "");
+        $this->location = (array_key_exists('location', $data)? $data['location'] : $this->location) ?? ($user->location ?? "");
+        $this->client_profile_link = (array_key_exists('client_profile_link', $data)? $data['client_profile_link'] : $this->client_profile_link) ?? str_contains($user->public_url, 'linkedin') ? $user->public_url : "";
+        $this->client_company_website = (array_key_exists('client_company_website', $data)? $data['client_company_website'] : $this->client_company_website) ?? ($data['client_company_website'] ?? "");
+
+        $this->hidden_identity = array_key_exists('hidden_identity', $data)? $data['hidden_identity'] : ($this->hidden_identity ?? 1);
 
         if (is_null($this->step))
             $this->step = 1;
