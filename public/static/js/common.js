@@ -431,6 +431,11 @@ $(document).ready(function () {
         }
     });
     /* End of Default Search */
+
+    $('.reviewer-logged-in-error').on('click', function ()
+    {
+        notificationMessage("You are currently logged in as a user. Kindly log in from a vendor profile to continue.", 'alert-danger');
+    });
 });
 
 !function () {

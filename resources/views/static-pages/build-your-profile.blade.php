@@ -236,7 +236,11 @@
                                 <h3>Leverage the power of reviews to improve your reputation on GoodFirms</h3>
                                 <p>Reviews provide potential customers with an unbiased view of your business. When looking for a service provider, users heavily rely on reviews to determine the reliability and credibility of a business.</p>
                                 <p>Add Reviews to your GoodFirms profile to establish trust with your potential clients.</p>
-                                <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') }}manage/reviews/published" class="link-button getlisted-link">Add Reviews</a>
+                                @php
+                                $activeGuard = \App\Http\Middleware\CheckSSO::activeGuard();
+                                $addReviewsUrl = ($activeGuard == 'web')? 'javascript:;' : env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/reviews/published';
+                                @endphp
+                                <a href="{{ $addReviewsUrl }}" class="link-button getlisted-link {{ ($addReviewsUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Reviews</a>
                             </div>
 
                             <div id="Featured" class="tabContent hide">
@@ -560,7 +564,10 @@
                                 <h3>Showcase your expertise and your business' commitment to quality</h3>
                                 <p>Nothing brings credibility to your profile more than a detailed portfolio of well-executed, successful projects.</p>
                                 <p>Add successful, quality projects to your profile and help customers better understand your work.</p>
-                                <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') }}manage/organisation/portfolios" class="link-button getlisted-link">Add Portfolio</a>
+                                @php
+                                    $addPortfolioUrl = ($activeGuard == 'web')? 'javascript:;' : env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/portfolios';
+                                @endphp
+                                <a href="{{ $addPortfolioUrl }}" class="link-button getlisted-link {{ ($addPortfolioUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Portfolio</a>
                             </div>
                             <div id="Resources" class="tabContent hide">
                                 <h2>Resources</h2>
@@ -652,7 +659,10 @@
                                 <h3>Provide value to your visitors</h3>
                                 <p>Ebooks and whitepapers are an effective way of showcasing your expertise and sharing valuable information with your visitors. </p>
                                 <p>Share helpful resources with your visitors by clicking below.</p>
-                                <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') }}manage/organisation/resources" class="link-button getlisted-link">Add Resource</a>
+                                @php
+                                    $addResourceUrl = ($activeGuard == 'web')? 'javascript:;' : env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/resources';
+                                @endphp
+                                <a href="{{ $addResourceUrl }}" class="link-button getlisted-link {{ ($addResourceUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Resource</a>
                             </div>
 
                             <div id="Interviews" class="tabContent hide">

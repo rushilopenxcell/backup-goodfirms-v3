@@ -293,7 +293,11 @@
                             <h3>Elevate your brand's visibility with GoodBoxes</h3>
                             <p>GoodBoxes are our widgets that you can use to display and collect GoodFirms reviews and ratings directly from your website.</p>
                             <p>GoodBoxes can help you gather and showcase verified social proof, boosting credibility and trust.</p>
-                            <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') }}manage/goodboxes" class="link-button getlisted-link">Explore GoodBoxes</a>
+                            @php
+                            $activeGuard = \App\Http\Middleware\CheckSSO::activeGuard();
+                                $goodboxesUrl = ($activeGuard == 'web')? 'javascript:;' : env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/goodboxes';
+                            @endphp
+                            <a href="{{ $goodboxesUrl }}" class="link-button getlisted-link {{ ($goodboxesUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Explore GoodBoxes</a>
                         </div>
                         <div id="Research" class="tabContent hide">
                             <svg width="322px" height="256px" viewBox="0 0 322 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
