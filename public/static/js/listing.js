@@ -57,7 +57,7 @@ function updateCompareUrl() {
         }).get();
 
         if( !$.isEmptyObject( productSlug ) )
-            $('.compare-drawer-compare-button').attr('href', 'compare' + '/' + categorySlug + '/' + productSlug.join('-vs-'));
+            $('.compare-drawer-compare-button').attr('href', '/compare' + '/' + categorySlug + '/' + productSlug.join('-vs-'));
         else
             $( '.compare-drawer-compare-button' ).attr( 'href', 'javascript:;' );
     } else
