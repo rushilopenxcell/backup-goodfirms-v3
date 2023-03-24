@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin;
 use App\Models\Review;
 use App\Models\Country;
 use App\Models\Industry;
@@ -50,7 +49,7 @@ class ServiceReviewController extends Controller
             }
 
             if (empty($company) && empty($software))
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company/software');
+                return redirect(route('writeReview'))->with('error', 'Profile not found.');
         }
 
         return view('service-review.index', compact('software', 'company'));
@@ -91,7 +90,7 @@ class ServiceReviewController extends Controller
 
             $company = Review::checkCompany($companyId, $current_userId);
             if ($company == null)
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
 
             if ($user->companyReview($companyId)->exists())
                 return redirect()->route('writeReview')->with('error', 'Review is already submitted for this company');
@@ -159,7 +158,7 @@ class ServiceReviewController extends Controller
 
             $company = Review::checkCompany($companyId, $user->id);
             if ($company == null)
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
 
             $categories = $company->categories()->where('is_hide', 0)->get(['categories.name', 'categories.id'])->toArray();
 
@@ -195,7 +194,7 @@ class ServiceReviewController extends Controller
             $company = Review::checkCompany($companyId, $current_userId);
 
             if ($company == null)
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
 
         } else {
 
@@ -210,11 +209,11 @@ class ServiceReviewController extends Controller
             $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
 
             if ($software == null)
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
         }
 
         if (empty($company) && empty($software))
-            return redirect(route('writeReview'))->with('error', 'You can not add review to your own company/software');
+            return redirect(route('writeReview'))->with('error', 'Profile not found/software');
 
         $countries = Country::all('iso2', 'short_name')->pluck('short_name', 'iso2')->toArray();
         $country_list = [];
@@ -246,7 +245,7 @@ class ServiceReviewController extends Controller
             $company = Review::checkCompany($companyId, $current_userId);
 
             if ($company == null)
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
         } else {
 
             $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
@@ -260,11 +259,11 @@ class ServiceReviewController extends Controller
             $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
 
             if ($software == null)
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
         }
 
         if (empty($company) && empty($software))
-            return redirect(route('writeReview'))->with('error', 'You can not add review to your own company/software');
+            return redirect(route('writeReview'))->with('error', 'Profile not found/software');
 
         $review->addOrUpdate($data, $user);
 
@@ -356,11 +355,4 @@ class ServiceReviewController extends Controller
         return redirect()->route('companyRatingForm', ['id' => $review->id]);
     }
 
-    //todo
-    //update project POST request
-    //update rating form - no need
-    //update rating post request -  no need
-    //update reviewer form - no need
-    //update and submit review post request - no need
-    //add a flag variable to define update or add operation. use it in blade files to change form submit urls accordingly. only in reviewer form nd project fomr
 }

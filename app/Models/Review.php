@@ -60,10 +60,8 @@ class Review extends App
     public static function checkCompany($id, $current_userId): Model|Builder|null
     {
         return CompanyProfile::where([
-            'is_active' => true,
             'id' => $id
         ])
-            ->where('user_id', '!=', $current_userId)
             ->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating']);
     }
 
