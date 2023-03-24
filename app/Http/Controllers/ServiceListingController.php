@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use Exception;
 use App\Models\City;
 use App\Models\Menu;
@@ -16,6 +17,7 @@ use App\Support\ArrayUtility;
 use Illuminate\Routing\Redirector;
 use App\Models\CompanyLocationUrl;
 use App\Models\IndustryLocationUrl;
+use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use App\Models\CompanyDirectoryContent;
@@ -229,6 +231,8 @@ class ServiceListingController extends Controller
             $industryId = $industryMenu['industry_id'];
 
             $this->set('listingType', 'industryListing');
+            $this->set('category_id', $categoryId);
+            $this->set('type', 'industry');
 
             try {
 
@@ -407,5 +411,17 @@ class ServiceListingController extends Controller
         $this->set('cities', $cities);
 
         return null;
+    }
+
+    public function filterList(Request $request)
+    {
+        if ($request->ajax()) {
+            $category_id = $request->query('category_id');
+
+            $this->set('category_id', $category_id);
+            return view('service-listing.partials.filterList');
+
+        } else
+            return redirect(route('home'));
     }
 }

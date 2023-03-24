@@ -111,12 +111,6 @@ $(window).resize(function () {
     }
 }).resize();
 
-$(document).on('click', '.show-filter', function () {
-    $('.filter-section,.filter-overlay').show();
-    $(this).addClass('hide');
-    $('.close-filter').removeClass('hide');
-});
-
 $(document).on('click', '.close-filter', function () {
     $('.filter-section, .filter-overlay').hide();
     $(this).addClass('hide');
