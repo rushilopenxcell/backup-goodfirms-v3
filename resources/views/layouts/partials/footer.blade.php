@@ -43,7 +43,7 @@
                                 <li><a href="{{ route('help-center') }}">Help Center</a></li>
                                 <li><a href="{{ route('glossary') }}" target="_blank">Glossary</a></li>
                                 <li><a href="{{ route('blog') }}">Blogs</a></li>
-                                <li><a href="{{ route('static.faq') }}/">FAQs</a></li>
+                                <li><a href="{{ route('static.faq') }}">FAQs</a></li>
                             </ul>
                         </div>
                     </div>
@@ -53,7 +53,7 @@
                             <ul class="no-padding">
                                 <li><a href="{{ route('static.research-methodology') }}">Research Methodology</a></li>
                                 <li><a href="{{ route('serviceDirectory') }}">Find Services</a></li>
-                                <li><a href="{{ route('softwareDirectory') }}/">Find Software</a></li>
+                                <li><a href="{{ route('softwareDirectory') }}">Find Software</a></li>
                                 <li><a href="{{ route('research') }}">Research</a></li>
                                 <li><a href="{{ route('writeReview') }}">Write a Review</a></li>
                             </ul>
