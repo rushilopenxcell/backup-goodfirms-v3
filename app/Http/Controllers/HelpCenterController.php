@@ -161,7 +161,7 @@ class HelpCenterController extends Controller
         $organizationSlug = '';
 
         if (isset($helpCenter->company_profile_id) && $helpCenter->organization == 'company') {
-            $company = CompanyProfile::where('is_active', 1)->where('id', $helpCenter->company_profile_id)->first();
+            $company = CompanyProfile::where('id', $helpCenter->company_profile_id)->first();
             $organizationName = $company->company_name;
             $organizationSlug = $company->slug;
 
@@ -171,7 +171,7 @@ class HelpCenterController extends Controller
             }
         }
         if (isset($helpCenter->software_id) && $helpCenter->organization == 'software') {
-            $software = Software::where('is_active', true)->where('_id', $helpCenter->software_id)->first();
+            $software = Software::where('_id', $helpCenter->software_id)->first();
             $organizationName = $software->name;
             $organizationSlug = $software->slug;
 
