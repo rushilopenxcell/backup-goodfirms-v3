@@ -25,8 +25,14 @@
 
                         <div class="profile-location-address">
                             <span itemprop="streetAddress">{{ $location->street }}</span>,
-                            <span itemprop="addressLocality">{{ $location->town->city }}</span>,
-                            <span itemprop="addressLocality">{{ $location->province->state }}</span>
+                            @if(!empty($location->town->city))
+                                <span itemprop="addressLocality">{{ $location->town->city }}</span>,
+                            @endif
+
+                            @if(!empty($location->province->state))
+                                <span itemprop="addressLocality">{{ $location->province->state }}</span>
+                            @endif
+
                             @if($location->postal_code)
                                 <span itemprop="postalCode">{{ $location->postal_code }}</span>
                             @endif
