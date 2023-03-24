@@ -444,7 +444,7 @@
                 </a>
                 <span class="category-inner-arrow"></span>
                 <div class="mega-sub-menu menu500">
-                    <div class="section-entity col-md-4 ">
+                    <div class="section-entity">
                         <button type="button" class="section-title">Countries</button>
                         <ul>
                             <li><a href="{{url('seo-agencies/india')}}">India</a></li>
@@ -458,7 +458,7 @@
                             <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
                         </ul>
                     </div>
-                    <div class="section-entity col-md-4 ">
+                    <div class="section-entity">
                         <button type="button" class="section-title">States</button>
                         <ul>
                             <li><a href="{{url('seo-agencies/washington')}}">Washington</a></li>
@@ -472,7 +472,7 @@
                             <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
                         </ul>
                     </div>
-                    <div class="section-entity col-md-4 ">
+                    <div class="section-entity">
                         <button type="button" class="section-title">Cities</button>
                         <ul>
                             <li><a href="{{url('seo-agencies/los-angeles')}}">Los Angeles</a></li>
