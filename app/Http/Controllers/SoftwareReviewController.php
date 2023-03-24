@@ -31,7 +31,7 @@ class SoftwareReviewController extends Controller
 
             $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
             if ($software == null)
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own software');
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
 
             $changeUrl = true;
 
@@ -109,7 +109,7 @@ class SoftwareReviewController extends Controller
 
             $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
             if ($software == null)
-                return redirect(route('writeReview'))->with('error', 'You can not add review to your own software');
+                return redirect(route('writeReview'))->with('error', 'Profile not found.');
         } else
             return redirect(route('writeReview'))->with('error', 'Could not find software');
 
@@ -214,7 +214,7 @@ class SoftwareReviewController extends Controller
 
         $software = SoftwareReview::checkSoftware($review->str_software_id, $user->id);
         if ($software == null)
-            return redirect(route('writeReview'))->with('error', 'You can not add review to your own software');
+            return redirect(route('writeReview'))->with('error', 'Profile not found');
 
         foreach ($software['categories'] as $value) {
             $categories[] = $value['type'];
