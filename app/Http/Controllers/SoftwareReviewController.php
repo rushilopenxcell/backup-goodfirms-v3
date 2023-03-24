@@ -229,7 +229,7 @@ class SoftwareReviewController extends Controller
         }
 
         $softwareId = $software['_id'];
-        return view('review.software.usage', compact('software', 'softwareId', 'id', 'categories', 'review', 'integrate_software_lists', 'used_software_lists'));
+        return view('software-review.usage', compact('software', 'softwareId', 'id', 'categories', 'review', 'integrate_software_lists', 'used_software_lists'));
     }
 
     public function updateUsage(Request $request, $id): RedirectResponse

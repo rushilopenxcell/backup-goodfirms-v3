@@ -65,6 +65,7 @@ return [
     'REVIEWER_LOGIN_URL' => env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'reviewers/signin',
 
     'mail_addresses' => [
+        'CEOInterview' => 'jvency@goodfirms.com',
         'ResearchSubscription' => 'info@goodfirms.co',
         'ResearchPartner' => 'info@goodfirms.co',
         'BlogSubscription' => 'info@goodfirms.co',
