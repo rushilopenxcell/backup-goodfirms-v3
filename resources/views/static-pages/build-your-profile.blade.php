@@ -735,13 +735,22 @@
                                 <h3>Share your company's story &amp; vision</h3>
                                 <p>A CEO interview provides a personal touch to your GoodFirms profile. Service seekers can learn more about your company's culture, values, and vision, which can help them make informed decisions about working with you.</p>
                                 <p>Learn about our guidelines and submit your email below to request a CEO interview today.</p>
-                                <div class="form-group">
-                                    <div class="email-signup"><input type="text" class="form-control" id="email_address" name="email_address" value="" placeholder="Enter your email address"></div>
-                                    <div class="block-cta">
-                                        <button type="submit" class="link-button getlisted-link">Request Interview</button>
-                                        <a href="{{ route('static.faq') }}" class="faq-link">Read FAQs</a>
+                                <form id="ceo-interview-form" action="{{ route('ceo-interview') }}" method="post">
+                                    @csrf
+                                    @method('POST')
+                                    <div class="form-group">
+                                        <div class="email-signup">
+                                            <input type="text" class="form-control" id="email" name="email" value="{{ old('email') }}" placeholder="Enter your email address">
+                                            @error('email')
+                                                <label id="email-error" class="error" for="email">{{ $message }}</label>
+                                            @enderror
+                                        </div>
+                                        <div class="block-cta">
+                                            <button type="submit" id="ceo-interview-action" class="ceo-interview-action link-button getlisted-link">Request Interview</button>
+                                            <a href="{{ route('static.faq') }}" class="faq-link">Read FAQs</a>
+                                        </div>
                                     </div>
-                                </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -759,6 +768,15 @@
 @section('js')
     <script type="text/javascript" src="{{ asset_url('static/js/carousel.js') }}"></script>
     <script type="text/javascript">
+        $.when(
+            $.getScript( "{{ asset_url('static/js/jsvalidation/jsvalidation.min.js', true) }}" ),
+            $.Deferred(function( deferred ){
+                $( deferred.resolve );
+            })
+        ).done(function() {
+            {!! JsValidator::formRequest('App\Http\Requests\CEOInterview', 'form#ceo-interview-form')->view('vendor.jsvalidation.ceo-interview-request') !!}
+        });
+
         function openSection(evt, sectionName) {
             let i, tabContent, tabLinks;
             tabContent = document.getElementsByClassName("tabContent");

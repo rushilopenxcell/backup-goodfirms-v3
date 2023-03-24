@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommonController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RequestClaimsController;
 use App\Http\Controllers\SitemapController;
@@ -189,6 +190,7 @@ Route::get('privacy', [StaticPagesController::class, 'privacy'])->name('static.p
 Route::get('vendors', [StaticPagesController::class, 'vendors'])->name('static.vendors');
 Route::get('vendors', [StaticPagesController::class, 'vendors'])->name('static.vendors');
 Route::get('build-your-profile', [StaticPagesController::class, 'buildYourProfile'])->name('static.build-your-profile');
+Route::post('build-your-profile/ceo-interview', [CommonController::class, 'ceoInterviews'])->name('ceo-interview');
 Route::get('boost-your-profile', [StaticPagesController::class, 'boostYourProfile'])->name('static.boost-your-profile');
 
 /*
