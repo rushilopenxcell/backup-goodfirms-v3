@@ -14,8 +14,6 @@ class CommonController extends Controller
 {
     public function ceoInterviews()
     {
-        public function partner(ResearchPartnerRequest $request): JsonResponse|Redirector|RedirectResponse|Application
-    {
         if (ResearchPartner::create($request->only(['email']))) {
 
             if ($request->ajax())
@@ -35,6 +33,6 @@ class CommonController extends Controller
             else
                 return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
         }
-    }
+
     }
 }
