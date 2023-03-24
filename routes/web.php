@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\CommonController;
 use App\Http\Controllers\CompaniesController;
 use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\ResearchesController;
@@ -61,6 +62,8 @@ Route::post('/research/download', [ResearchesController::class, 'download'])->na
 Route::post('/research/subscribe', [ResearchesController::class, 'subscribe'])->name('research.subscribe');
 Route::match(['GET','POST'],'/research/unsubscribe', [ResearchesController::class, 'unsubscribe'])->name('research.unsubscribe');
 Route::post('/research/become-a-partner', [ResearchesController::class, 'partner'])->name('research.partner');
+Route::post('/research/success-story-subscribe', [CommonController::class, 'successStorySubscribe'])->name('success.story.subscribe');
+Route::post('/research/podcast-subscribe', [CommonController::class, 'podcastSubscribe'])->name('podcast.subscribe');
 
 /*
  * Blog
