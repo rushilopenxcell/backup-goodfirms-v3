@@ -57,7 +57,7 @@ function updateCompareUrl() {
         }).get();
 
         if( !$.isEmptyObject( productSlug ) )
-            $('.compare-drawer-compare-button').attr('href', 'compare' + '/' + categorySlug + '/' + productSlug.join('-vs-'));
+            $('.compare-drawer-compare-button').attr('href', '/compare' + '/' + categorySlug + '/' + productSlug.join('-vs-'));
         else
             $( '.compare-drawer-compare-button' ).attr( 'href', 'javascript:;' );
     } else
@@ -110,12 +110,6 @@ $(window).resize(function () {
         $('.filter-overlay').hide();
     }
 }).resize();
-
-$(document).on('click', '.show-filter', function () {
-    $('.filter-section,.filter-overlay').show();
-    $(this).addClass('hide');
-    $('.close-filter').removeClass('hide');
-});
 
 $(document).on('click', '.close-filter', function () {
     $('.filter-section, .filter-overlay').hide();

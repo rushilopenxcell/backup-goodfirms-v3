@@ -1,13 +1,12 @@
 @php
+    use App\Support\SoftwareFilters;
+    /**
+     * @var SoftwareCategory $softwareCategory
+     */
     $sortBy = ['relevance' => 'Sponsored', 'reviews' => 'Most Reviews', 'rate' => 'Highest Rated'];
+    $selectedFilters = SoftwareFilters::getSelectedFilters(null, $softwareCategory->slug);
+    $totalSelectedFilters = SoftwareFilters::getTotalSelectedFilters($selectedFilters);
 @endphp
-
-@include('software-listing.partials.part.filter_inputs.feature')
-@include('software-listing.partials.part.filter_inputs.pricing')
-@include('software-listing.partials.part.filter_inputs.devices-supported')
-@include('software-listing.partials.part.filter_inputs.deployment')
-@include('software-listing.partials.part.filter_inputs.company-size')
-@include('software-listing.partials.part.filter_inputs.filter-selection')
 
 @section('softwareFilter')
     <section id="filter" class="software-filter">
@@ -35,30 +34,82 @@
                         </ul>
                     </div>
                 </div>
-                <button type="button" class="show-filter hide">Filter</button>
-                <button type="button" class="close-filter">Close Filter</button>
+                <button type="button" class="show-filter {{($totalSelectedFilters > 0)?"hide":"";}} ">Filter</button>
+                <button type="button" class="close-filter {{($totalSelectedFilters > 0)?"":"hide";}}">Close Filter</button>
             </div>
-            <div class="filter-section">
-                <div class="filter-inputs">
-                    <div class="filter-header">
-                        <a class="clear-link" href="{{url()->current()}}">Clear All</a>
-                        <label>Filter</label>
-                        <button type="button" class="back-filter"></button>
+            @if($totalSelectedFilters > 0)
+                @include('software-listing.partials.part.filter_inputs.feature')
+                @include('software-listing.partials.part.filter_inputs.pricing')
+                @include('software-listing.partials.part.filter_inputs.devices-supported')
+                @include('software-listing.partials.part.filter_inputs.deployment')
+                @include('software-listing.partials.part.filter_inputs.company-size')
+                @include('software-listing.partials.part.filter_inputs.filter-selection')
+                <div class="filter-section">
+                    <div class="filter-inputs">
+                        <div class="filter-header">
+                            <a class="clear-link" href="{{url()->current()}}">Clear All</a>
+                            <label>Filter</label>
+                            <button type="button" class="back-filter"></button>
+                        </div>
+                        <div class="filter-input-elements">
+                            @yield('featureFilterInput')
+                            @yield('pricingFilterInput')
+                            @yield('devicesSupportedFilterInput')
+                            @yield('deploymentFilterInput')
+                            @yield('companySizeFilterInput')
+                        </div>
+                        <div class="filter-input-action">
+                            <button type="submit" class="apply-filter-action">Apply</button>
+                        </div>
                     </div>
-                    <div class="filter-input-elements">
-                        @yield('featureFilterInput')
-                        @yield('pricingFilterInput')
-                        @yield('devicesSupportedFilterInput')
-                        @yield('deploymentFilterInput')
-                        @yield('companySizeFilterInput')
-                    </div>
-                    <div class="filter-input-action">
-                        <button type="submit" class="apply-filter-action">Apply</button>
-                    </div>
+                    @yield('selectedFilters')
                 </div>
-                @yield('selectedFilters')
-            </div>
+                <div class="filter-overlay"></div>
+            @endif
         </div>
-        <div class="filter-overlay"></div>
     </section>
+    @if($totalSelectedFilters > 0)
+        @push('inline_js')
+            $(document).on('click', '.show-filter', function () {
+                 $('.filter-section,.filter-overlay').show();
+                 $(this).addClass('hide');
+                 $('.close-filter').removeClass('hide');
+            });
+        @endpush
+    @else
+        @push('inline_js')
+{{--            <script type="javascript">--}}
+            $('.show-filter').on('click', function () {
+                if ($(".filter-section")[0])
+                {
+                     $('.filter-section,.filter-overlay').show();
+                     $(this).addClass('hide');
+                     $('.close-filter').removeClass('hide');
+                }
+                else
+                {
+                    var id = "";
+                    $.ajax({
+                        url : '{{route('software.filter',['categorySlug'=>$softwareCategory->slug])}}',
+                        data: { },
+                        type: 'GET',
+                        error: function () {
+                            return true;
+                        },
+                        success: function (data) {
+                            $(".software-filter .container").append(data);
+                            $('.filter-section').show();
+                            if ($(window).width() < 1025) {
+                                $('.filter-overlay').show();
+                                $('.filter-section').show();
+                            }
+                            $('.show-filter').addClass('hide');
+                            $('.close-filter').removeClass('hide');
+                        }
+                    });
+                }
+            });
+{{--             </script>--}}
+        @endpush
+    @endif
 @endsection
