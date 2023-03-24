@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\CEOInterview;
 use App\Http\Requests\CEOInterview as CEOInterviewRequest;
-use App\Models\ResearchPartner;
 use App\Models\podcastSubscriptions;
 use App\Http\Requests\PodcastSubscriptions as PodcastSubscriptionsRequest;
 use App\Models\successStorySubscriptions;
@@ -17,6 +16,11 @@ use Illuminate\Routing\Redirector;
 
 class CommonController extends Controller
 {
+    /**
+     * Insert CEO Interview and send mail
+     * @param CEOInterviewRequest $request
+     * @return JsonResponse|Redirector|RedirectResponse|Application
+     */
     public function ceoInterviews(CEOInterviewRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
         if (CEOInterview::create($request->only(['email']))) {

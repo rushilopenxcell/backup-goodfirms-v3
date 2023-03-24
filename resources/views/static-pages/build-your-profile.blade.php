@@ -745,10 +745,10 @@
                                                 <label id="email-error" class="error" for="email">{{ $message }}</label>
                                             @enderror
                                         </div>
-                                        <div class="block-cta">
-                                            <button type="submit" id="ceo-interview-action" class="ceo-interview-action link-button getlisted-link">Request Interview</button>
-                                            <a href="{{ route('static.faq') }}" class="faq-link">Read FAQs</a>
-                                        </div>
+                                    </div>
+                                    <div class="block-cta">
+                                        <button type="submit" id="ceo-interview-action" class="ceo-interview-action link-button getlisted-link">Request Interview</button>
+                                        <a href="{{ route('static.faq') }}" class="faq-link">Read FAQs</a>
                                     </div>
                                 </form>
                             </div>

@@ -2,11 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Notifications\Notifiable;
 
 class CEOInterview extends App
 {
-    use HasFactory;
+    use Notifiable;
+
     protected $table = 'ceo_interviews';
 
     const UPDATED_AT = null;

@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\SearchController;
-use App\Http\Controllers\CommonController;
 use App\Http\Controllers\CompaniesController;
 use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\ResearchesController;
