@@ -238,8 +238,10 @@
                                 <p>Add Reviews to your GoodFirms profile to establish trust with your potential clients.</p>
                                 @php
                                 $activeGuard = \App\Http\Middleware\CheckSSO::activeGuard();
-
-                                $addReviewsUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/reviews/published' : 'javascript:;' ;
+                                if (is_null($activeGuard))
+                                    $addReviewsUrl = config('global.USER_LOGIN_URL', env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'users/login') . '?next=' . urlencode(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/reviews/published');
+                                else
+                                    $addReviewsUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/reviews/published' : 'javascript:;' ;
 
                                 @endphp
                                 <a href="{{ $addReviewsUrl }}" class="link-button getlisted-link {{ ($addReviewsUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Reviews</a>
@@ -567,8 +569,10 @@
                                 <p>Nothing brings credibility to your profile more than a detailed portfolio of well-executed, successful projects.</p>
                                 <p>Add successful, quality projects to your profile and help customers better understand your work.</p>
                                 @php
-
-                                    $addPortfolioUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/portfolios' : 'javascript:;';
+                                    if (is_null($activeGuard))
+                                        $addPortfolioUrl = config('global.USER_LOGIN_URL', env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'users/login') . '?next=' . urlencode(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/portfolios');
+                                    else
+                                        $addPortfolioUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/portfolios' : 'javascript:;';
 
                                 @endphp
                                 <a href="{{ $addPortfolioUrl }}" class="link-button getlisted-link {{ ($addPortfolioUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Portfolio</a>
@@ -664,8 +668,10 @@
                                 <p>Ebooks and whitepapers are an effective way of showcasing your expertise and sharing valuable information with your visitors. </p>
                                 <p>Share helpful resources with your visitors by clicking below.</p>
                                 @php
-
-                                    $addResourceUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/resources' : 'javascript:;' ;
+                                    if (is_null($activeGuard))
+                                        $addResourceUrl = config('global.USER_LOGIN_URL', env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'users/login') . '?next=' . urlencode(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/resources');
+                                    else
+                                        $addResourceUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/resources' : 'javascript:;' ;
 
                                 @endphp
                                 <a href="{{ $addResourceUrl }}" class="link-button getlisted-link {{ ($addResourceUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Resource</a>

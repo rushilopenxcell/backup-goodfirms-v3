@@ -3,7 +3,7 @@
         <div class="container">
             <div class="software-explore-page">
                 <div class="hunt-page">
-                    <input type="text" placeholder="Search by country, state, city, platform etc." class="hunt">
+                    <input type="text" placeholder="Search for software category" class="hunt">
                 </div>
                 <div class="software-explore-list">
                     @php

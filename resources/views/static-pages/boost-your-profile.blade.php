@@ -296,7 +296,10 @@
                             @php
                             $activeGuard = \App\Http\Middleware\CheckSSO::activeGuard();
 
-                                $goodboxesUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/goodboxes' : 'javascript:;';
+                                if (is_null($activeGuard))
+                                    $goodboxesUrl = config('global.USER_LOGIN_URL', env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'users/login') . '?next=' . urlencode(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/goodboxes');
+                                else
+                                    $goodboxesUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/goodboxes' : 'javascript:;';
 
                             @endphp
                             <a href="{{ $goodboxesUrl }}" class="link-button getlisted-link {{ ($goodboxesUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Explore GoodBoxes</a>
