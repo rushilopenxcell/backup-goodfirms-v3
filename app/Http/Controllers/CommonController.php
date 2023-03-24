@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\ResearchPartner as ResearchPartnerRequest;
+use App\Models\ResearchPartner;
+use App\Models\podcastSubscriptions;
+use App\Http\Requests\PodcastSubscriptions as PodcastSubscriptionsRequest;
+use App\Models\successStorySubscriptions;
+use App\Http\Requests\SuccessStorySubscriptions as SuccessStorySubscriptionsRequest;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Redirector;
+
+class CommonController extends Controller
+{
+    public function ceoInterviews(Request $request)
+    {
+        if (ResearchPartner::create($request->only(['email']))) {
+
+            if ($request->ajax())
+                return Response()->json([
+                    'success' => true,
+                    'message' => 'You have been added to our research partners!'
+                ]);
+            else
+                return redirect(route('research'))->with(['success' => 'You have been added to our research partners!']);
+        } else {
+
+            if ($request->ajax())
+                return response()->json([
+                    'success' => false,
+                    'error' => 'Something went wrong! Please try again later.'
+                ], 500);
+            else
+                return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
+        }
+
+    }
+
+
+    public function successStorySubscribe(SuccessStorySubscriptionsRequest $request)
+    {
+        if (successStorySubscriptions::create($request->only(['email']))) {
+
+            if ($request->ajax())
+                return Response()->json([
+                    'success' => true,
+                    'message' => 'You have been added to our Success Story partners!'
+                ]);
+            else
+                return redirect(route('research'))->with(['success' => 'You have been added to our Success Story partners!']);
+        } else {
+
+            if ($request->ajax())
+                return response()->json([
+                    'success' => false,
+                    'error' => 'Something went wrong! Please try again later.'
+                ], 500);
+            else
+                return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
+        }
+
+    }
+
+    public function podcastSubscribe(PodcastSubscriptionsRequest $request)
+    {
+        if (podcastSubscriptions::create($request->only(['email']))) {
+
+            if ($request->ajax())
+                return Response()->json([
+                    'success' => true,
+                    'message' => 'You have been added to our Podcast partners!'
+                ]);
+            else
+                return redirect(route('research'))->with(['success' => 'You have been added to our Podcast partners!']);
+        } else {
+
+            if ($request->ajax())
+                return response()->json([
+                    'success' => false,
+                    'error' => 'Something went wrong! Please try again later.'
+                ], 500);
+            else
+                return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
+        }
+    }
+}
