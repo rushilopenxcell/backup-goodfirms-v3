@@ -1,9 +1,11 @@
 @extends('layouts.default')
 
-@include('company.headerTab')
-@include('company.details')
-@include('company.featuredReview')
-@include('company.focus')
+@include('company.partials.header')
+@include('company.partials.tab')
+@include('company.partials.tab.overview')
+@include('company.partials.tab.focus-area')
+
+
 @include('company.interview')
 @include('company.portfolios')
 @include('company.reviews')
@@ -12,15 +14,10 @@
 @include('company.notClaimedProfile')
 @section('content')
     <main class="firm-profile" itemscope itemtype="https://schema.org/Organization">
-        @yield('headerTab')
-
-        @yield('details')
-
-        @if($featuredReview)
-            @yield('featuredReview')
-        @endif
-
-        @yield('focus')
+        @yield('companyHeader')
+        @yield('companyTab')
+        @yield('companyTabOverview')
+        @yield('companyTabFocus')
 
         @if($interview)
             @yield('interview')

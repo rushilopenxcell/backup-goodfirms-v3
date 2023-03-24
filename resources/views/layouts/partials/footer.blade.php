@@ -64,7 +64,10 @@
                                 <li><a href="{{ route('static.vendors') }}">Why Get Listed?</a></li>
                                 <li><a href="{{ route('static.build-your-profile') }}">Build Your Profile</a></li>
                                 <li><a href="{{ route('static.boost-your-profile') }}">Boost Your Profile</a></li>
-                                <li><a href="{{ get_user_login_url() }}">Vendor Login</a></li>
+                                @php
+                                    $userLoginUrl = get_user_login_url();
+                                @endphp
+                                <li><a href="{{ $userLoginUrl }}" {{ ($userLoginUrl == 'javascript:;')? 'class = reviewer-logged-in-error' : '' }}>Vendor Login</a></li>
                             </ul>
                         </div>
                     </div>
