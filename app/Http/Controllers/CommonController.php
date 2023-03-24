@@ -12,7 +12,7 @@ use Illuminate\Routing\Redirector;
 
 class CommonController extends Controller
 {
-    public function ceoInterviews()
+    public function ceoInterviews(Request $request)
     {
         if (ResearchPartner::create($request->only(['email']))) {
 
