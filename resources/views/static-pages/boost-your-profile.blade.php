@@ -374,10 +374,14 @@
                             <h3>Become our Research Partner</h3>
                             <p>Sign-up below to participate in our research surveys and get a chance to be recognized as our research partner.</p>
                             <p>Share your expertise by participating in our surveys and get featured within our research.</p>
+                            <form id="participate-form" method="post" action="{{ route('research.partner') }}">
+                                @csrf
+                                @method('POST')
                             <div class="form-group">
-                            <input type="text" class="form-control" id="email_address" name="email_address" value="" placeholder="Enter your email address">
+                            <input type="text" class="form-control participate-input" id="email" name="email" value="" placeholder="Enter your email address">
                             <button type="submit" class="link-button getlisted-link">Sign up</button>
                             </div>
+                            </form>
                         </div>
                         <div id="Success" class="tabContent hide">
                             <svg width="322px" height="256px" viewBox="0 0 322 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -546,7 +550,7 @@
                             <p>Share your business's views and insights on the latest tech topics and industry trends as we delve deep into the most critical issues that shape the business world today. </p>
                             <p>Sign up now to be a part of the conversation.</p>
                             <div class="form-group">
-                                <input type="text" class="form-control" id="email_address" name="email_address" value="" placeholder="Enter your email address">
+                                <input type="text" class="form-control participate-input" id="email_address" name="email_address" value="" placeholder="Enter your email address">
                                 <button type="submit" class="link-button getlisted-link">Sign up</button>
                             </div>
                         </div>
@@ -564,6 +568,15 @@
 
 @section('js')
     <script type="text/javascript">
+        $.when(
+            $.getScript( "{{ asset_url('static/js/jsvalidation/jsvalidation.min.js', true) }}" ),
+            $.Deferred(function( deferred ){
+                $( deferred.resolve );
+            })
+        ).done(function() {
+            {!! JsValidator::formRequest('App\Http\Requests\ResearchPartner', 'form#participate-form')->view('vendor.jsvalidation.research-partner') !!}
+        });
+
         function openSection(evt, sectionName) {
             let i, tabContent, tabLinks;
             tabContent = document.getElementsByClassName("tabContent");
