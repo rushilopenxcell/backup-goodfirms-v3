@@ -18,6 +18,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redirect;
+use Symfony\Component\VarDumper\VarDumper;
 
 class CompaniesController extends Controller
 {
@@ -30,7 +31,6 @@ class CompaniesController extends Controller
             abort(404, 'Not Found');
 
         $company = CompanyProfile::where('slug', $slug)
-            ->with('locations')
             ->first(['id', 'user_id', 'company_name', 'tagline', 'company_pic', 'final_average_rating', 'total_reviews', 'website', 'twitter', 'linkedin', 'facebook', 'is_claimed', 'hourly_rate', 'total_employees', 'founded_year', 'key_clients', 'new_key_clients', 'certifications', 'company_summary', 'slug', 'is_active']);
 
         if (empty($company))
@@ -74,50 +74,25 @@ class CompaniesController extends Controller
         }
 
         $nonFeaturedReviews = $nonFeaturedReviews->paginate();
-        $interview = $company->interview ?? null;
-        $userFoci = $company->user_foci()->where('is_parent', 1)->with('category:id,name');
-        $serviceFoci = $userFoci->orderByDesc('percentage')->get();
-        $clientFocus = $company->company_clients()->first();
-        $industryFoci = $company->company_industries()->orderByDesc('percentage')->groupBy('industry_id')->with('industry:id,name')->get();
-        $userFoci = $userFoci->groupBy('category_id')->get();
-        $keyClients = [];
 
-        if (isset($company->new_key_clients) && !empty($company->new_key_clients)) {
+        list('locations' => $locations,
+            'interview' => $interview,
+            'userFoci' => $userFoci,
+            'serviceFoci' => $serviceFoci,
+            'clientFocus' => $clientFocus,
+            'industryFoci' => $industryFoci,
+            'keyClients' => $keyClients,
+            'certificates' => $certificates,
+            'industries' => $industries,
+            'resources' => $resources,
+            'companyPortfolios' => $companyPortfolios) = CompanyProfile::getCompanyDetailInformation($company);
 
-            $keyClients = array_map(function ($item) {
-                return $item['value'];
-            }, array_filter(json_decode($company->new_key_clients, true), function ($item) {
-                return (!empty(array_filter($item)) && isset($item['value'])) ? $item['value'] : '';
-            }));
-        }
-
-        $certificates = Certificate::whereIn('id', $company->company_certificates()->pluck('certificate_id'))->pluck('image');
-
-        if (!Cache::get('industries')) {
-            $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
-            Cache::put('industries', $industries);
-        }
-
-        $industries = Cache::get('industries');
-
-        $resources = Resource::where('company_id', $company['id'])->where('platform', 1)->where('is_published', true)->get()->toArray();
-        $companyPortfolios = $company->company_portfolios()->where('is_active', true)->orderBy('position', 'asc')->orderBy('id', 'desc')->with('portfolio_images')->get()->toArray();
-
-        if (strlen($company->company_name . ' Reviews & Company Profile') <= 55)
-            $metaTitle = $company->company_name . ' Reviews & Company Profile | GoodFirms';
-        else
-            $metaTitle = $company->company_name . ' Reviews';
-
-        if ($nonFeaturedReviews->isEmpty() && !$featuredReview)
-            $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms.';
-        else
-            $metaDescription = 'Discover more about the ' . $company->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
-
+        list('metaTitle' => $metaTitle, 'metaDescription' => $metaDescription) = CompanyProfile::getCompanyMetaDetails($company, $featuredReview, $nonFeaturedReviews);
 
         if (request()->ajax())
             return view('company.reviews', compact('company', 'userFoci', 'nonFeaturedReviews'));
         else
-            return view('company.profile', compact('company', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'keyClients', 'certificates', 'companyPortfolios', 'industries', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
+            return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'keyClients', 'certificates', 'companyPortfolios', 'industries', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
     }
 
     public function resourceDownload($slug = ""): Response|Application|RedirectResponse|ResponseFactory

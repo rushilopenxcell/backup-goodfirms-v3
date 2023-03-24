@@ -6,7 +6,7 @@ use Carbon\Carbon;
 @section('softwareBreadcrumb')
     <div class="breadcrumb">
         <ul>
-            <li><a href="{{ url('/') }}">Home</a></li>
+            <li><a href="{{ url('home') }}">Home</a></li>
             <li>{{ $softwareCategory->h1 }}</li>
             <li class="last_update">
                 {!! trans_choice('listing.total_software', $softwares->total(), ['total' => $softwares->total()]) !!}

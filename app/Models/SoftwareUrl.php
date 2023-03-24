@@ -9,6 +9,6 @@ class SoftwareUrl extends MongoApp
     public function getUrlForCategory($categorySlug)
     {
         $softwareId = $this->software_id;
-        return $this->$softwareId[$categorySlug];
+        return isset($this->$softwareId[$categorySlug]) ? $this->$softwareId[$categorySlug] : '';
     }
 }
