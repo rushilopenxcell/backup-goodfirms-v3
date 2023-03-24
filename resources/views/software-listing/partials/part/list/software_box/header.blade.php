@@ -4,7 +4,7 @@
     </div>
     <h3>
         @if($software->is_featured == 2 || $software->is_sponsored == true)
-            <a class="title-visit-website" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website }}" target="_blank">{{ $software->name }}</a>
+            <a class="title-visit-website" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}" target="_blank">{{ $software->name }}</a>
         @else
             <a class="title-visit-profile" href="{{ route('software.profile', $software->slug) }}" target="_blank">{{ $software->name }}</a>
         @endif

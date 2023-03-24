@@ -1,5 +1,5 @@
 @section('companyOverviewLocation')
-    @if($company->locations)
+    @if(!$locations->isEmpty())
         <div class="profile-locations short">
             <div class="location-header">
                 <div class="location-title">
@@ -10,41 +10,32 @@
                     </svg>
                     Locations
                 </div>
-                @if($company->locations()->count() > 1)
+                @if($locations->count() > 1)
                     <button type="button" class="show-all-location">Show All</button>
                     <button type="button" class="show-less-location">Show Less</button>
                 @endif
             </div>
             <div class="location-section">
-                @foreach($company->locations as $location)
-                    @if($location->country_name && $location->street)
-                        <div class="profile-location" itemprop="address" itemscope=""
-                             itemtype="https://schema.org/PostalAddress">
-                            @if($location->country_name)
-                                <div class="profile-location-country"
-                                     itemprop="addressCountry">{{ country_code_to_country($location->country_name) }}</div>
-                            @endif
+                @foreach($locations as $location)
+                    <div class="profile-location" itemprop="address" itemscope=""
+                         itemtype="https://schema.org/PostalAddress">
+                        <div class="profile-location-country" itemprop="addressCountry">
+                            {{ country_code_to_country($location->country_name) }}
+                        </div>
 
-                            @if($location->street)
-                                <div class="profile-location-address">
-                                    <span itemprop="streetAddress">{{ $location->street }}</span>,
-                                    @if( $location->city || $location->city_id || $location->state || $location->state_id)
-                                        @php
-                                            $city = $location->getCityAndState();
-                                        @endphp
-                                        <span itemprop="addressLocality">{{ $city['city'] }}</span>,
-                                        <span itemprop="addressRegion">{{ $city['state'] }}</span>
-                                    @endif
-                                    @if($location->postal_code)
-                                        <span itemprop="postalCode">{{ $location->postal_code }}</span>
-                                    @endif
-                                </div>
-                            @endif
-                            @if($location->phone)
-                                <div class="entity-telephone" itemprop="telephone">{{ $location->phone }}</div>
+                        <div class="profile-location-address">
+                            <span itemprop="streetAddress">{{ $location->street }}</span>,
+                            <span itemprop="addressLocality">{{ $location->town->city }}</span>,
+                            <span itemprop="addressLocality">{{ $location->province->state }}</span>
+                            @if($location->postal_code)
+                                <span itemprop="postalCode">{{ $location->postal_code }}</span>
                             @endif
                         </div>
-                    @endif
+
+                        @if($location->phone)
+                            <div class="entity-telephone" itemprop="telephone">{{ $location->phone }}</div>
+                        @endif
+                    </div>
                 @endforeach
             </div>
         </div>

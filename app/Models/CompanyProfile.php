@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Support\ServiceFilters;
 use DOMElement;
 use DOMDocument;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -174,5 +176,77 @@ class CompanyProfile extends App
             return array_merge($temp, $slice);
         } else
             return array_slice($countries, 0, 2);
+    }
+
+    private static function getCompanyKeyClients(CompanyProfile $companyProfile): array
+    {
+        $keyClients = [];
+        if (isset($companyProfile->new_key_clients) && !empty($companyProfile->new_key_clients)) {
+
+            $keyClients = array_map(function ($item) {
+                return $item['value'];
+            }, array_filter(json_decode($companyProfile->new_key_clients, true), function ($item) {
+                return (!empty(array_filter($item)) && isset($item['value'])) ? $item['value'] : '';
+            }));
+        }
+
+        return $keyClients;
+    }
+
+    public static function getCompanyDetailInformation(CompanyProfile $companyProfile): array
+    {
+        $locations = self::getCompanyLocations($companyProfile);
+        $interview = $companyProfile->interview ?? null;
+        $userFoci = $companyProfile->user_foci()->where('is_parent', 1)->with('category:id,name');
+        $serviceFoci = $userFoci->orderByDesc('percentage')->get();
+        $clientFocus = $companyProfile->company_clients()->first();
+        $industryFoci = $companyProfile->company_industries()->orderByDesc('percentage')->groupBy('industry_id')->with('industry:id,name')->get();
+        $userFoci = $userFoci->groupBy('category_id')->get();
+        $certificates = Certificate::whereIn('id', $companyProfile->company_certificates()->pluck('certificate_id'))->pluck('image');
+        $industries = ServiceFilters::getServiceIndustries();
+        $resources = Resource::where('company_id', $companyProfile->id)->where('platform', 1)->where('is_published', true)->get()->toArray();
+        $companyPortfolios = $companyProfile->company_portfolios()->where('is_active', true)->orderBy('position', 'asc')->orderBy('id', 'desc')->with('portfolio_images')->get()->toArray();
+        $keyClients = self::getCompanyKeyClients($companyProfile);
+
+        return [
+            'locations' => $locations,
+            'interview' => $interview,
+            'userFoci' => $userFoci,
+            'serviceFoci' => $serviceFoci,
+            'clientFocus' => $clientFocus,
+            'industryFoci' => $industryFoci,
+            'keyClients' => $keyClients,
+            'certificates' => $certificates,
+            'industries' => $industries,
+            'resources' => $resources,
+            'companyPortfolios' => $companyPortfolios
+        ];
+    }
+
+    private static function getCompanyLocations(CompanyProfile $companyProfile): Collection
+    {
+        return $companyProfile->locations()
+            ->where('country_name', '!=', '')
+            ->where('street', '!=', '')
+            ->with(['province', 'town'])
+            ->get();
+    }
+
+    public static function getCompanyMetaDetails(CompanyProfile $companyProfile, $featuredReview, $nonFeaturedReviews): array
+    {
+        if (strlen($companyProfile->company_name . ' Reviews & Company Profile') <= 55)
+            $metaTitle = $companyProfile->company_name . ' Reviews & Company Profile | GoodFirms';
+        else
+            $metaTitle = $companyProfile->company_name . ' Reviews';
+
+        if ($nonFeaturedReviews->isEmpty() && !$featuredReview)
+            $metaDescription = 'Discover more about the ' . $companyProfile->company_name . ' company details with trusted reviews on GoodFirms.';
+        else
+            $metaDescription = 'Discover more about the ' . $companyProfile->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
+
+        return [
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription
+        ];
     }
 }

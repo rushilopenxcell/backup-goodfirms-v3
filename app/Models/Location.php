@@ -5,9 +5,26 @@ namespace App\Models;
 use App\Support\ArrayUtility;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Location extends App
 {
+    public function province(): BelongsTo
+    {
+        return $this->belongsTo(State::class, 'state_id')
+            ->withDefault(function (State $state, Location $location) {
+                $state->state = $location->state;
+            });
+    }
+
+    public function town(): BelongsTo
+    {
+        return $this->belongsTo(City::class, 'city_id')
+            ->withDefault(function (City $city, Location $location) {
+                $city->city = $location->city;
+            });
+    }
+
     public static function getCityId($slug): array
     {
         if ($slug != 'portland-maine' && $slug != 'st-louis' && $slug != 'cluj-napoca' && $slug != 'winston-salem' && $slug != 'columbia-south-carolina' && $slug != 'birmingham-usa')
