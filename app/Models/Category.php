@@ -37,4 +37,16 @@ class Category extends App
             ->pluck('id')
             ->toArray();
     }
+
+    public static function getActiveCategoriesList(): array
+    {
+        return Category::select('id','name')
+            ->where([
+                'is_active' => 1,
+                'is_hide' => 0
+            ])
+            ->whereNotIn('id',[15,38])
+            ->pluck('name','id')
+            ->toArray();
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Software;
 use App\Models\SoftwareCategory;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Redirector;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -35,4 +36,17 @@ class SoftwareListingController extends Controller
 
         return view('software-listing.index');
     }
+
+    public function filterList(Request $request,$categorySlug)
+    {
+        if ($request->ajax()) {
+
+            $softwareCategory = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
+            $this->set('softwareCategory', $softwareCategory);
+            return view('software-listing.partials.filterList');
+
+        } else
+            return redirect(route('home'));
+    }
+
 }
