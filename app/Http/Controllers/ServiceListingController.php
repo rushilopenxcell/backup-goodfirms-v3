@@ -213,7 +213,7 @@ class ServiceListingController extends Controller
      */
     public function industryListing(string $categorySlug, $industrySlug = ''): Application|Factory|\Illuminate\Contracts\View\View|RedirectResponse|Redirector|null
     {
-        $registeredCountries = $companiesList = $relatedCategories = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
+        $companiesList = $relatedCategories = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
         $latestRecordDate = today();
 
         $industryMenu = IndustryMenu::where([
@@ -264,14 +264,10 @@ class ServiceListingController extends Controller
                 }));
                 $relatedCategories = IndustryMenu::relatedCategories($relatedCategories);
             }
-            if(!Cache::get('registeredCountries'))
-                Menu::menuCache();
-            $registeredCountries = Cache::get('registeredCountries');
 
             $menuItems = Menu::menuList();
 
             $this->set('menu', $industryMenu);
-            $this->set('registeredCountries', $registeredCountries);
             $this->set('companiesList', $companiesList);
             $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
             $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
@@ -295,7 +291,7 @@ class ServiceListingController extends Controller
 
     protected function _childDirectoryList($menu, $sectionSlug, $slug, $childSlug): Redirector|RedirectResponse|Application|null
     {
-        $cities = $registeredCountries = [];
+        $cities = [];
         $focusId = $menu['focus_id'];
         $categoryId = $menu['category_id'];
         $parentFocusId = $menu['parent_focus_id'];
@@ -330,12 +326,6 @@ class ServiceListingController extends Controller
                         ->pluck('city', 'id')
                         ->toArray();
                 }
-                else
-                {
-                    if(!Cache::get('registeredCountries'))
-                        Menu::menuCache();
-                    $registeredCountries = Cache::get('registeredCountries');
-                }
 
             } else {
 
@@ -346,7 +336,6 @@ class ServiceListingController extends Controller
         }
 
         $this->set('companiesList', $companiesList);
-        $this->set('registeredCountries', $registeredCountries);
         $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
         $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
         $this->set('directoryContent', $directoryContent);
@@ -360,7 +349,7 @@ class ServiceListingController extends Controller
 
     protected function _directoryList($menu, $sectionSlug, $slug): Redirector|RedirectResponse|Application|null
     {
-        $cities = $registeredCountries = [];
+        $cities = [];
         $focusId = $menu['focus_id'];
         $categoryId = $menu['category_id'];
         $companiesList = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
@@ -387,12 +376,6 @@ class ServiceListingController extends Controller
                     $citiesIds = array_unique(ArrayUtility::extract($companiesLocations, '{n}.city_id'));
                     $cities = City::whereIn('id', $citiesIds)->pluck('city', 'id')->toArray();
                 }
-                else
-                {
-                    if(!Cache::get('registeredCountries'))
-                        Menu::menuCache();
-                    $registeredCountries = Cache::get('registeredCountries');
-                }
 
             } else {
 
@@ -403,7 +386,6 @@ class ServiceListingController extends Controller
         }
 
         $this->set('serviceJsonList', $serviceJsonList);
-        $this->set('registeredCountries', $registeredCountries);
         $this->set('companiesList', $companiesList);
         $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
         $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
