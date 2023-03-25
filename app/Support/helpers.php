@@ -28,6 +28,7 @@ if (!function_exists('country_code_to_country')) {
 
     function country_code_to_country(string $code)
     {
+        $contries = \App\Support\ServiceFilters::getServiceCategories();
         return @(config('country', []))[$code];
     }
 }

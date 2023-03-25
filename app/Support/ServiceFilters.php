@@ -3,12 +3,46 @@
 namespace App\Support;
 
 use App\Models\Category;
+use App\Models\Country;
 use App\Models\Industry;
+use App\Models\Location;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
+use Symfony\Component\VarDumper\VarDumper;
 
 class ServiceFilters
 {
+    public static function getServiceLocations(): array
+    {
+        if (!Cache::get('service_locations')) {
+
+            $locations = Location::where('country_name', '!=', '')
+                ->distinct()
+                ->get(['country_name'])
+                ->pluck('country_name')
+                ->toArray();
+
+            if (!empty($locations)) {
+
+                $countries = Country::select(['iso2', 'short_name'])
+                    ->whereIn('iso2', $locations)
+                    ->orderBy('short_name')
+                    ->get()
+                    ->pluck('short_name', 'iso2')
+                    ->toArray();
+
+                $countries = array_change_key_case($countries, CASE_LOWER);
+            } else
+                $countries = [];
+
+            Cache::put('service_locations', $countries);
+        } else
+            $countries = Cache::get('service_locations');
+
+        return $countries;
+    }
+
     public static function getServiceCategories()
     {
         if (!Cache::get('service_categories')) {
@@ -44,13 +78,17 @@ class ServiceFilters
     {
         $allowedFilters = config('global.allowed_service_filters', []);
 
-        if ($specificFilter == null || ($specificFilter == 'industry' || $specificFilter == 'services')) {
+        if ($specificFilter == null || ($specificFilter == 'industry' || $specificFilter == 'services' || $specificFilter == 'locations')) {
 
             foreach ($allowedFilters as $index => $filter) {
 
                 if (!is_array($filter)) {
 
-                    if ($filter == 'industry') {
+                    if ($filter == 'locations') {
+
+                        $allowedFilters['locations'] = self::getServiceLocations();
+                        unset($allowedFilters[$index]);
+                    } else if ($filter == 'industry') {
 
                         $allowedFilters['industry'] = self::getServiceIndustries();
                         unset($allowedFilters[$index]);
@@ -69,7 +107,7 @@ class ServiceFilters
             return $allowedFilters;
     }
 
-    public static function getSelectedFilters($specificFilter = null)
+    public static function getSelectedFilters($specificFilter = null, $excludeFilters = [])
     {
         $selectedFilters = [];
         $allowedFilters = self::getAllowedServiceFilters();
@@ -77,6 +115,9 @@ class ServiceFilters
 
         if ($specificFilter != null)
             $allowedSelectedFilters = Arr::only($allowedSelectedFilters, $specificFilter);
+
+        if(!empty($excludeFilters))
+            $allowedSelectedFilters = Arr::except($allowedSelectedFilters, $excludeFilters);
 
         foreach ($allowedSelectedFilters as $index => $filters) {
 

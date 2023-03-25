@@ -273,6 +273,7 @@ class ServiceListingController extends Controller
             $this->set('menu', $industryMenu);
             $this->set('registeredCountries', $registeredCountries);
             $this->set('companiesList', $companiesList);
+            $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
             $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
             $this->set('directoryContent', $directoryContent);
             $this->set('companiesLocations', $companiesLocations);
@@ -346,6 +347,7 @@ class ServiceListingController extends Controller
 
         $this->set('companiesList', $companiesList);
         $this->set('registeredCountries', $registeredCountries);
+        $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
         $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
         $this->set('directoryContent', $directoryContent);
         $this->set('companyReviews', $companyReviews);
@@ -403,6 +405,7 @@ class ServiceListingController extends Controller
         $this->set('serviceJsonList', $serviceJsonList);
         $this->set('registeredCountries', $registeredCountries);
         $this->set('companiesList', $companiesList);
+        $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
         $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
         $this->set('directoryContent', $directoryContent);
         $this->set('companyReviews', $companyReviews);
@@ -413,12 +416,12 @@ class ServiceListingController extends Controller
         return null;
     }
 
-    public function filterList(Request $request)
+    public function filterList(Request $request): \Illuminate\Contracts\View\View|Factory|Redirector|RedirectResponse|Application
     {
         if ($request->ajax()) {
-            $category_id = $request->query('category_id');
 
-            $this->set('category_id', $category_id);
+            $this->set('category_id', $request->query('category_id', ''));
+            $this->set('type', $request->query('type', ''));
             return view('service-listing.partials.filterList');
 
         } else

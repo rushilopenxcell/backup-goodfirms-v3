@@ -325,7 +325,8 @@ class Listing extends App
         $companiesList = UsersFocus::select($fields)
             ->industryCommonQuery([
                 'categoryId' => $categoryId,
-                'industryId' => $industryId
+                'industryId' => $industryId,
+                'locationQuery' => false
             ])
             ->where($condition)
             ->orderByRaw($orderBy)
@@ -338,7 +339,8 @@ class Listing extends App
             $count = UsersFocus::selectRaw('count(*)')
                 ->industryCommonQuery([
                     'categoryId' => $categoryId,
-                    'industryId' => $industryId
+                    'industryId' => $industryId,
+                    'locationQuery' => false
                 ])
                 ->where($condition)
                 ->groupBy('users_foci.company_profile_id')
