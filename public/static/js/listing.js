@@ -125,17 +125,17 @@ $(document).on('click', '.filter-selection', function () {
     let eleSection = $(this).parents(".filter-input");
     eleSection.toggleClass('open');
     $(".filter-input").not(eleSection).removeClass('open');
-    if ($('.categories-filter.open').length === 1 || $('.industries-filter.open').length === 1) {
+    if ($('.location-filter.open').length === 1 || $('.categories-filter.open').length === 1 || $('.industries-filter.open').length === 1) {
         eleSection.find('input[type="text"]').val('');
         eleSection.find('input[type="text"]').focus();
     }
 });
 
 $(document).mouseup(function (e) {
-    let container = $(".filter-input:not(.location-filter)");
+    let container = $('.filter-input');
     // if the target of the click isn't the container nor a descendant of the container
     if (!container.is(e.target) && container.has(e.target).length === 0)
-        $(".filter-input").removeClass('open');
+        $('.filter-input').removeClass('open');
 });
 
 $(document).on('change', '.filter-input input[type=checkbox]', function () {

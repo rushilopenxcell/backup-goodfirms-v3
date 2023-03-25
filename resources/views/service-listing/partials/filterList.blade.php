@@ -9,7 +9,7 @@
 <div class="filter-section">
     <div class="filter-inputs">
         <div class="filter-header">
-            <a class="clear-link" href="{{url()->current()}}">Clear All</a>
+            <a class="clear-link" href="{{ url()->current() }}">Clear All</a>
             <label>Filter</label>
             <button type="button" class="back-filter"></button>
         </div>
