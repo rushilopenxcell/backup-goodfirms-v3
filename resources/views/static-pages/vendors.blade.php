@@ -21,9 +21,9 @@
                                             <p class="spo_spe_right_icon">Availability of analytics section</p>
                                             <p class="spo_spe_right_icon">Customization of badge &amp; widget</p>
                                             @php
-                                            $userSignupUrl = get_user_signup_url();
+                                              $userSignupUrl = get_user_signup_url();
                                             @endphp
-                                            <a href="{{ $userSignupUrl }}" class="signup-button link-button {{ ($userSignupUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Get Listed</a>
+                                            <a href="{{ $userSignupUrl }}" class="signup-button link-button {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Get Listed</a>
                                         </div>
                                     </div>
                                 </div>
@@ -228,7 +228,7 @@
                             <div class="write-review-description">
                                 <h2>Let's Get you started today</h2>
                                 <p>Gain exposure to thousands of service seekers and software buyers by showcasing your work through verified reviews and portfolios. Stand out from the competition and grow your business with GoodFirms.</p>
-                                <a href="{{ $userSignupUrl }}" class="link-button review-link {{ ($userSignupUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Get Listed</a>
+                                <a href="{{ $userSignupUrl }}" class="link-button review-link {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Get Listed</a>
                             </div>
                             <div class="write-review-image">
                                 <svg width="464px" height="346px" viewBox="0 0 464 346" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">

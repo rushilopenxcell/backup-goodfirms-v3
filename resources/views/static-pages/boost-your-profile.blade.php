@@ -302,7 +302,7 @@
                                     $goodboxesUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/goodboxes' : 'javascript:;';
 
                             @endphp
-                            <a href="{{ $goodboxesUrl }}" class="link-button getlisted-link {{ ($goodboxesUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Explore GoodBoxes</a>
+                            <a href="{{ $goodboxesUrl }}" class="link-button getlisted-link {{ ($goodboxesUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Explore GoodBoxes</a>
                         </div>
                         <div id="Research" class="tabContent hide">
                             <svg width="322px" height="256px" viewBox="0 0 322 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">

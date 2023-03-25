@@ -177,8 +177,7 @@ if (!function_exists('ReturnSoftwareImgVideoUrl')) {
             if (isset($matches[1]))
                 return '<div class="demo-yt-player" data-id="' . $matches[1] . '"></div>';
             else {
-                //$src = config('global.S3_ASSETS_BASE_URL') . "sw_screenshots/" . $id . "/" . $url;
-                $src = asset_url('sw_screenshots/' . $id . '/' . $url);
+                $src = asset_url('sw_screenshots/' . $id . '/' . $url, true);
                 return '<img alt="' . $name . '" class="lazy img-responsive" data-src="' . $src . '"/>';
             }
         }

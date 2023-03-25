@@ -244,7 +244,7 @@
                                     $addReviewsUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/reviews/published' : 'javascript:;' ;
 
                                 @endphp
-                                <a href="{{ $addReviewsUrl }}" class="link-button getlisted-link {{ ($addReviewsUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Reviews</a>
+                                <a href="{{ $addReviewsUrl }}" class="link-button getlisted-link {{ ($addReviewsUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Add Reviews</a>
                             </div>
 
                             <div id="Featured" class="tabContent hide">
@@ -575,7 +575,7 @@
                                         $addPortfolioUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/portfolios' : 'javascript:;';
 
                                 @endphp
-                                <a href="{{ $addPortfolioUrl }}" class="link-button getlisted-link {{ ($addPortfolioUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Portfolio</a>
+                                <a href="{{ $addPortfolioUrl }}" class="link-button getlisted-link {{ ($addPortfolioUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Add Portfolio</a>
                             </div>
                             <div id="Resources" class="tabContent hide">
                                 <h2>Resources</h2>
@@ -674,7 +674,7 @@
                                         $addResourceUrl = ($activeGuard == 'web')? env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/resources' : 'javascript:;' ;
 
                                 @endphp
-                                <a href="{{ $addResourceUrl }}" class="link-button getlisted-link {{ ($addResourceUrl == 'javascript:;')? 'reviewer-logged-in-error' : '' }}">Add Resource</a>
+                                <a href="{{ $addResourceUrl }}" class="link-button getlisted-link {{ ($addResourceUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Add Resource</a>
                             </div>
 
                             <div id="Interviews" class="tabContent hide">

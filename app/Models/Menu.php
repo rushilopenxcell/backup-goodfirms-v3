@@ -76,10 +76,7 @@ class Menu extends App
 
     public static function checkPlatform($sectionSlug, $categorySlug, $menuSlug, $childSlug, $tab = 'directory')
     {
-        $parentSectionSlug = '';
-        $menuList = [];
-
-        if (!Cache::get('categoryLists') || !Cache::get('registeredCountries'))
+        if (!Cache::get('categoryLists'))
             static::menuCache();
 
         $categoryLists = Cache::get('categoryLists');
@@ -102,9 +99,6 @@ class Menu extends App
                 $sectionId = $categoryViseSectionLists[$categoryId][$sectionSlug];
 
             if ($sectionId) {
-
-                $menuList = $tabConditions = [];
-                $count = 0;
 
                 if (!$menuSlug) {
 
@@ -182,7 +176,7 @@ class Menu extends App
 
     public static function menuCache()
     {
-        $level2ChildMenuItemList = $level3ChildMenuItemList = $registeredCountries = [];
+        $level2ChildMenuItemList = $level3ChildMenuItemList = [];
         $allCategory = Category::where('is_active', 1)->get(['id', 'slug', 'slug2', 'slug3', 'slug4']);
         $allCategorySlug = Arr::pluck($allCategory, 'id', 'slug');
         $allCategorySlug2 = Arr::pluck($allCategory, 'id', 'slug2');
@@ -246,8 +240,8 @@ class Menu extends App
             ['tab', 'directory'],
         ])->get()->toArray();
 
-        foreach ($directoryMenu as $dvalue) {
-            $level3ChildMenuItemList['directory'][$dvalue['category_id']][$dvalue['parent_focus_slug']][$dvalue['slug']] = $dvalue;
+        foreach ($directoryMenu as $menu) {
+            $level3ChildMenuItemList['directory'][$menu['category_id']][$menu['parent_focus_slug']][$menu['slug']] = $menu;
         }
 
         $researchMenu = Menu::where([
@@ -257,20 +251,11 @@ class Menu extends App
             ['tab', 'research'],
         ])->get()->toArray();
 
-        foreach ($researchMenu as $drvalue) {
-            $level3ChildMenuItemList['research'][$drvalue['category_id']][$drvalue['parent_focus_slug']][$drvalue['slug']] = $drvalue;
+        foreach ($researchMenu as $menu) {
+            $level3ChildMenuItemList['research'][$menu['category_id']][$menu['parent_focus_slug']][$menu['slug']] = $menu;
         }
 
         Cache::store('file')->put('level3ChildMenuItemList', $level3ChildMenuItemList);
-
-        $all_countries = Location::where('country_name', '!=', '')->select('country_name')->distinct()->get()->toArray();
-        $all_countries = Arr::pluck($all_countries, 'country_name');
-
-        $countries = Country::whereIn('iso2', $all_countries)->select('iso2', 'short_name')->get()->toArray();
-        $countries = Arr::pluck($countries, 'short_name', 'iso2');
-        asort($countries);
-        $registeredCountries = array_change_key_case($countries, CASE_LOWER);
-        Cache::put('registeredCountries', $registeredCountries);
     }
 
     public static function getParentMenuList(string $focus = 'directory', array $categoriesId = []): array
