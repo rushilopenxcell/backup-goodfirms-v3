@@ -361,6 +361,7 @@ $(document).on("click", ".banner-search-action", function () {
     if ($('.banner-search-form').attr('data-action') && $('.live-category-search').attr('data-url') && $('.live-category-search').attr('data-id')) {
         redirectBannerSearchPage();
     } else {
+        $('.service-search-wrapper').find('label.error').remove();
         $("<label for=\"service\" class=\"error\">Please select a service</label>").insertAfter("input.live-category-search");
     }
 });
