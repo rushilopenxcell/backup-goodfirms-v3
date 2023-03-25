@@ -379,6 +379,9 @@
                                 @method('POST')
                                 <div class="form-group">
                                     <input type="text" class="form-control participate-input" id="email" name="email" value="" placeholder="Enter your email address">
+                                    @error('email')
+                                        <label id="email-error" class="error" for="email">{{ $message }}</label>
+                                    @enderror
                                 </div>
                                 <button type="submit" class="link-button getlisted-link">Sign up</button>
                             </form>
