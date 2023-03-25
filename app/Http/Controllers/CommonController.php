@@ -4,9 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\CEOInterview;
 use App\Http\Requests\CEOInterview as CEOInterviewRequest;
-use App\Models\podcastSubscriptions;
+use App\Models\PodcastSubscriptions;
 use App\Http\Requests\PodcastSubscriptions as PodcastSubscriptionsRequest;
-use App\Models\successStorySubscriptions;
+use App\Models\SuccessStorySubscriptions;
 use App\Http\Requests\SuccessStorySubscriptions as SuccessStorySubscriptionsRequest;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\JsonResponse;
@@ -45,8 +45,12 @@ class CommonController extends Controller
 
     }
 
-
-    public function successStorySubscribe(SuccessStorySubscriptionsRequest $request)
+    /**
+     * Insert Success Story Subscribe and send mail
+     * @param SuccessStorySubscriptionsRequest $request
+     * @return JsonResponse|Redirector|RedirectResponse|Application
+     */
+    public function successStorySubscribe(SuccessStorySubscriptionsRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
         if (successStorySubscriptions::create($request->only(['email']))) {
 
@@ -70,7 +74,12 @@ class CommonController extends Controller
 
     }
 
-    public function podcastSubscribe(PodcastSubscriptionsRequest $request)
+    /**
+     * Insert Podcast Subscribe and send mail
+     * @param PodcastSubscriptionsRequest $request
+     * @return JsonResponse|Redirector|RedirectResponse|Application
+     */
+    public function podcastSubscribe(PodcastSubscriptionsRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
         if (podcastSubscriptions::create($request->only(['email']))) {
 
