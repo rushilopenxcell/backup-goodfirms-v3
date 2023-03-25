@@ -114,6 +114,7 @@ return [
 
     'listing_company_description_length' => 320,
     'allowed_service_filters' => [
+        'locations',
         'rate' => [
             'NA' => 'NA',
             '< $25' => '< $25',
@@ -146,10 +147,11 @@ return [
         'services'
     ],
     'allowed_service_filters_labels' => [
+        'locations' => 'Location :',
         'rate' => 'Hourly Rate :',
-        'employees' => 'Employees :',
+        'employees' => 'Employee :',
         'reviews' => 'Reviews :',
-        'industry' => 'Industries :',
+        'industry' => 'Industry :',
         'services' => 'Service :'
     ],
     'allowed_software_filters' => [

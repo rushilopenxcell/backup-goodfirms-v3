@@ -1,8 +1,14 @@
-@php
-    $selectedFilters = \App\Support\ServiceFilters::getSelectedFilters();
-    $totalSelectedFilters = \App\Support\ServiceFilters::getTotalSelectedFilters($selectedFilters);
-    $counter = 0;
-@endphp
+@if ($type != 'country' && $type != 'state' && $type != 'city')
+    @php
+        $selectedFilters = \App\Support\ServiceFilters::getSelectedFilters();
+        $totalSelectedFilters = \App\Support\ServiceFilters::getTotalSelectedFilters($selectedFilters);
+    @endphp
+@else
+    @php
+        $selectedFilters = \App\Support\ServiceFilters::getSelectedFilters(null, ['locations']);
+        $totalSelectedFilters = \App\Support\ServiceFilters::getTotalSelectedFilters($selectedFilters);
+    @endphp
+@endif
 
 @section('serviceFilter')
     <section id="filter" class="service-filter">
@@ -19,46 +25,51 @@
                         </div>
                         <ul>
                             <li>
-                                <a data-sort="any" href="javascript:;" class="{{ (request()->query('sort_by') != '1') ? 'active' : '' }} mob_sort"><span>Sponsored</span></a>
+                                <a data-sort="any" href="javascript:;" class="{{ (request()->query('sort_by') != '1') ? 'active' : '' }} mob_sort">
+                                    <span>Sponsored</span>
+                                </a>
                             </li>
                             <li>
-                                <a data-sort="1" href="javascript:;" class="{{ (request()->query('sort_by') == '1') ? 'active' : '' }} mob_sort"><span>Most Reviews</span></a>
+                                <a data-sort="1" href="javascript:;" class="{{ (request()->query('sort_by') == '1') ? 'active' : '' }} mob_sort">
+                                    <span>Most Reviews</span>
+                                </a>
                             </li>
                         </ul>
                     </div>
                 </div>
-                <button type="button" class="show-filter {{($totalSelectedFilters > 0)?"hide":"";}} ">Filter</button>
-                <button type="button" class="close-filter {{($totalSelectedFilters > 0)?"":"hide";}}">Close Filter</button>
+                <button type="button" class="show-filter {{ ($totalSelectedFilters > 0) ? 'hide' : '' }}">Filter</button>
+                <button type="button" class="close-filter {{ ($totalSelectedFilters > 0) ? '' : 'hide' }}">Close Filter</button>
             </div>
             @if($totalSelectedFilters > 0)
-                @include('service-listing.partials.filter_inputs.location')
-                @include('service-listing.partials.filter_inputs.service')
-                @include('service-listing.partials.filter_inputs.rate')
-                @include('service-listing.partials.filter_inputs.employee')
-                @include('service-listing.partials.filter_inputs.review')
-                @include('service-listing.partials.filter_inputs.industry')
-                @include('service-listing.partials.filter_inputs.filter-selection')
                 <div class="filter-section">
-                <div class="filter-inputs">
-                    <div class="filter-header">
-                        <a class="clear-link" href="{{url()->current()}}">Clear All</a>
-                        <label>Filter</label>
-                        <button type="button" class="back-filter"></button>
+                    <div class="filter-inputs">
+                        <div class="filter-header">
+                            <a class="clear-link" href="{{ url()->current() }}">Clear All</a>
+                            <label>Filter</label>
+                            <button type="button" class="back-filter"></button>
+                        </div>
+                        <div class="filter-input-elements">
+                            @include('service-listing.partials.filter_inputs.location')
+                            @include('service-listing.partials.filter_inputs.service')
+                            @include('service-listing.partials.filter_inputs.rate')
+                            @include('service-listing.partials.filter_inputs.employee')
+                            @include('service-listing.partials.filter_inputs.review')
+                            @include('service-listing.partials.filter_inputs.industry')
+
+                            @yield('locationFilterInput')
+                            @yield('serviceFilterInput')
+                            @yield('rateFilterInput')
+                            @yield('employeeFilterInput')
+                            @yield('reviewFilterInput')
+                            @yield('industryFilterInput')
+                        </div>
+                        <div class="filter-input-action">
+                            <button type="button" class="apply-filter-action">Apply</button>
+                        </div>
                     </div>
-                    <div class="filter-input-elements">
-                        @yield('locationFilterInput')
-                        @yield('serviceFilterInput')
-                        @yield('rateFilterInput')
-                        @yield('employeeFilterInput')
-                        @yield('reviewFilterInput')
-                        @yield('industryFilterInput')
-                    </div>
-                    <div class="filter-input-action">
-                        <button type="button" class="apply-filter-action">Apply</button>
-                    </div>
+                    @include('service-listing.partials.filter_inputs.filter-selection')
+                    @yield('selectedFilters')
                 </div>
-                @yield('selectedFilters')
-            </div>
                 <div class="filter-overlay"></div>
             @endif
         </div>
@@ -66,45 +77,43 @@
     @if($totalSelectedFilters > 0)
         @push('inline_js')
             $(document).on('click', '.show-filter', function () {
-            $('.filter-section,.filter-overlay').show();
-            $(this).addClass('hide');
-            $('.close-filter').removeClass('hide');
+                $('.filter-section,.filter-overlay').show();
+                $(this).addClass('hide');
+                $('.close-filter').removeClass('hide');
             });
         @endpush
     @else
         @push('inline_js')
-{{--            <script type="javascript">--}}
-                $('.show-filter').on('click', function () {
-                    if ($(".filter-section")[0])
-                    {
-                        $('.filter-section,.filter-overlay').show();
-                        $(this).addClass('hide');
-                        $('.close-filter').removeClass('hide');
-                    }
-                    else
-                    {
-                        var id = "";
-                        $.ajax({
-                            url : '{{route('service.filter')}}',
-                            data: { category_id:'{{$category_id}}',type:'{{ $type }}'},
-                            type: 'GET',
-                            error: function () {
-                                return true;
-                            },
-                            success: function (data) {
-                                $(".service-filter .container").append(data);
+            $('.show-filter').on('click', function () {
+                if ($(".filter-section")[0]) {
+                    $('.filter-section,.filter-overlay').show();
+                    $(this).addClass('hide');
+                    $('.close-filter').removeClass('hide');
+                } else {
+
+                    $.ajax({
+                        url : '{{route('service.filter')}}',
+                        data: {
+                            category_id: '{{ $category_id }}',
+                            type: '{{ $type }}'
+                        },
+                        type: 'GET',
+                        error: function () {
+                            return true;
+                        },
+                        success: function (data) {
+                            $('.service-filter .container').append(data);
+                            $('.filter-section').show();
+                            if ($(window).width() < 1025) {
+                                $('.filter-overlay').show();
                                 $('.filter-section').show();
-                                if ($(window).width() < 1025) {
-                                    $('.filter-overlay').show();
-                                    $('.filter-section').show();
-                                }
-                                $('.show-filter').addClass('hide');
-                                $('.close-filter').removeClass('hide');
                             }
-                        });
-                    }
-                });
-{{--            </script>--}}
+                            $('.show-filter').addClass('hide');
+                            $('.close-filter').removeClass('hide');
+                        }
+                    });
+                }
+            });
         @endpush
     @endif
 @endsection
