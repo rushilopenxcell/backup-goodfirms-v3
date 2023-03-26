@@ -25,7 +25,9 @@
                     </ul>
                 </nav>
                 <div class="insights-blog-wrapper flex space-between align-center">
-                    <a class="write-review-link hyperlink" href="{{ route('writeReview') }}">Write a Review</a>
+                    @if(isGuestOrReviewerLoggedIn())
+                        <a class="write-review-link hyperlink" href="{{ route('writeReview') }}">Write a Review</a>
+                    @endif
                     <a class="insights-link" href="{{ route('research') }}">Insights</a>
                     <a class="blogs-link" href="{{ route('blog') }}">Blogs</a>
                 </div>

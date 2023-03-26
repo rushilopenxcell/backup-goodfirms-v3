@@ -1,6 +1,7 @@
 @extends('layouts.master')
 
 @include('flash-message')
+@include('google-event')
 @include('layouts.partials.header')
 @include('layouts.partials.footer')
 
