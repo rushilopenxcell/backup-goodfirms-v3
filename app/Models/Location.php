@@ -9,6 +9,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Location extends App
 {
+    public function country(): BelongsTo
+    {
+        return $this->belongsTo(Country::class, 'country_name', 'iso2')
+            ->withDefault(function (Country $country) {
+                $country->iso2 = '';
+                $country->short_name = '';
+            });
+    }
+
     public function province(): BelongsTo
     {
         return $this->belongsTo(State::class, 'state_id')

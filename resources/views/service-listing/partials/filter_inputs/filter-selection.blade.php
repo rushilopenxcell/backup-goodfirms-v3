@@ -1,40 +1,49 @@
 @section('selectedFilters')
 
-@php
-    $selectedFilters = \App\Support\ServiceFilters::getSelectedFilters();
-    $totalSelectedFilters = \App\Support\ServiceFilters::getTotalSelectedFilters($selectedFilters);
-    $counter = 0;
-@endphp
-<div class="filter-selection-results-clear {{ ($totalSelectedFilters <= 0) ? 'hide' : '' }}">
-    <div class="filter-selection-results">
-        @foreach( $selectedFilters as $index => $filters )
+    @if ($type != 'country' && $type != 'state' && $type != 'city')
+        @php
+            $selectedFilters = \App\Support\ServiceFilters::getSelectedFilters();
+            $totalSelectedFilters = \App\Support\ServiceFilters::getTotalSelectedFilters($selectedFilters);
+            $counter = 0;
+        @endphp
+    @else
+        @php
+            $selectedFilters = \App\Support\ServiceFilters::getSelectedFilters(null, ['locations']);
+            $totalSelectedFilters = \App\Support\ServiceFilters::getTotalSelectedFilters($selectedFilters);
+            $counter = 0;
+        @endphp
+    @endif
 
-            @if(is_array($filters))
+    <div class="filter-selection-results-clear {{ ($totalSelectedFilters <= 0) ? 'hide' : '' }}">
+        <div class="filter-selection-results">
+            @foreach( $selectedFilters as $index => $filters )
 
-                @foreach( $filters as $key => $filter )
+                @if(is_array($filters))
 
-                    @foreach( $filter as $filterValue )
+                    @foreach( $filters as $key => $filter )
 
-                        <div class="selected-input {{ ($counter >= 4) ? 'hide' : '' }}" data-url="{{ \App\Support\ServiceFilters::generateFilterUrl($index, $key) }}">
-                            <lable>{!! config('global.allowed_service_filters_labels.' . $index, '') !!}</lable>
-                            <span>{!! $filterValue !!}</span>
-                            <button type="button" class="remove-input"></button>
-                        </div>
+                        @foreach( $filter as $filterValue )
 
-                        @php($counter = $counter + 1)
+                            <div class="selected-input {{ ($counter >= 4) ? 'hide' : '' }}" data-url="{{ \App\Support\ServiceFilters::generateFilterUrl($index, $key) }}">
+                                <lable>{!! config('global.allowed_service_filters_labels.' . $index, '') !!}</lable>
+                                <span>{!! $filterValue !!}</span>
+                                <button type="button" class="remove-input"></button>
+                            </div>
+
+                            @php($counter = $counter + 1)
+
+                        @endforeach
 
                     @endforeach
 
-                @endforeach
+                @endif
 
+            @endforeach
+
+            @if($totalSelectedFilters > 4)
+                <div class="more-inputs show-less"><span>+{{ $totalSelectedFilters - 4 }}</span> more</div>
             @endif
-
-        @endforeach
-
-        @if($totalSelectedFilters > 4)
-            <div class="more-inputs show-less"><span>+{{ $totalSelectedFilters - 4 }}</span> more</div>
-        @endif
+        </div>
+        <a class="web-reset-filter" href="{{url()->current()}}">Clear filter</a>
     </div>
-    <a class="web-reset-filter" href="{{url()->current()}}">Clear filter</a>
-</div>
 @endsection

@@ -17,18 +17,19 @@
                         @foreach ($companiesList['data'] as $company)
 
                             @include('service-listing.partials.list.firm-detail', ['company' => $company])
-
-                            @if (!$loop->last && ($company['sponsor_type'] <= 0 && ( $pageno == 1 && $sponsoerEnd == 0 ) && request()->query('sort_by') != '1' ))
-                                <li class="call-to-action-banner">
-                                    <div class="cta-wrapper firm-wrapper">
-                                        <div class="cta-information">
-                                            <h4>Need help with finding the right partner?</h4>
-                                            <p>Get a hand-picked list of best-fit companies for your project.</p>
+                            @if($isSponsorCompanyExists)
+                                @if (!$loop->last && ($company['sponsor_type'] <= 0 && ( $pageno == 1 && $sponsoerEnd == 0 ) && request()->query('sort_by') != '1' ))
+                                    <li class="call-to-action-banner">
+                                        <div class="cta-wrapper firm-wrapper">
+                                            <div class="cta-information">
+                                                <h4>Need help with finding the right partner?</h4>
+                                                <p>Get a hand-picked list of best-fit companies for your project.</p>
+                                            </div>
+                                            <a href="{{ route('companyRecommendation') }}" class="cta-link">Get a Personalized Shortlist</a>
                                         </div>
-                                        <a href="{{ route('companyRecommendation') }}" class="cta-link">Get a Personalized Shortlist</a>
-                                    </div>
-                                </li>
-                                @php($sponsoerEnd++)
+                                    </li>
+                                    @php($sponsoerEnd++)
+                                @endif
                             @endif
 
                             @php($counterno++)

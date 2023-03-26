@@ -143,7 +143,10 @@
                 <div class="getListed-description">
                     <h2>Bring your business where your customers are</h2>
                     <p>Millions of people are finding their next business partner on Goodfirms, make sure they can find you.</p>
-                    <a class="link-button get-listed-link" href="{{ get_user_signup_url() }}">Get Listed</a>
+                    @php
+                        $userSignupUrl = get_user_signup_url();
+                    @endphp
+                    <a class="link-button get-listed-link {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}" href="{{ $userSignupUrl }}">Get Listed</a>
                 </div>
             </div>
         </div>

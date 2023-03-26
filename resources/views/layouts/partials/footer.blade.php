@@ -69,7 +69,7 @@
                                 @php
                                     $userLoginUrl = get_user_login_url();
                                 @endphp
-                                <li><a href="{{ $userLoginUrl }}" {{ ($userLoginUrl == 'javascript:;')? 'class = reviewer-logged-in-error' : '' }}>Vendor Login</a></li>
+                                <li><a href="{{ $userLoginUrl }}" class="{{ ($userLoginUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Vendor Login</a></li>
                             </ul>
                         </div>
                     </div>

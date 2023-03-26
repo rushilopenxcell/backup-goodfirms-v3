@@ -65,8 +65,9 @@ return [
     'REVIEWER_LOGIN_URL' => env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'reviewers/signin',
 
     'mail_addresses' => [
-        'CEOInterview' => 'jvency@goodfirms.com',
-        'ResearchSubscription' => 'info@goodfirms.co',
+        'CEOInterview' => 'darshan+1@goodfirms.com',
+        'PodcastSubscription' => 'darshan+1@goodfirms.com',
+        'SuccessStorySubscriptions' => 'darshan+1@goodfirms.com',
         'ResearchPartner' => 'info@goodfirms.co',
         'BlogSubscription' => 'info@goodfirms.co',
         'ReviewSubmission' => [
@@ -113,6 +114,7 @@ return [
 
     'listing_company_description_length' => 320,
     'allowed_service_filters' => [
+        'locations',
         'rate' => [
             'NA' => 'NA',
             '< $25' => '< $25',
@@ -145,10 +147,11 @@ return [
         'services'
     ],
     'allowed_service_filters_labels' => [
+        'locations' => 'Location :',
         'rate' => 'Hourly Rate :',
-        'employees' => 'Employees :',
+        'employees' => 'Employee :',
         'reviews' => 'Reviews :',
-        'industry' => 'Industries :',
+        'industry' => 'Industry :',
         'services' => 'Service :'
     ],
     'allowed_software_filters' => [

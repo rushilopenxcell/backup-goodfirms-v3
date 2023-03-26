@@ -6,6 +6,7 @@ use App\Support\ServiceFilters;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Symfony\Component\VarDumper\VarDumper;
 
 class UsersFocus extends App
 {
@@ -30,13 +31,44 @@ class UsersFocus extends App
         );
     }
 
-    public function scopeFilterQuery(Builder $query): Builder
+    public function scopeFilterQuery(Builder $query, array $queryParameter = []): Builder
     {
+        /**
+         * @var $categoryId
+         * @var $sectionId
+         * @var $focusId
+         * @var $joinParent
+         * @var $parentFocusId
+         * @var $locationQuery
+         * @var $countrySlug
+         * @var $stateId
+         * @var $cityId
+         */
+        extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
         $selectedReview = ServiceFilters::getOptimizeSelectedFilters('reviews', true);
 
         return $query
             ->when($selectedReview, function ($query) use ($selectedReview) {
                 $query->where('company_profiles.total_reviews', '>=', $selectedReview);
+            })
+            ->when(((request()->query('locations', '') != '') && !$locationQuery), function ($query) {
+
+                $filterLocationsCondition = ServiceFilters::getOptimizeSelectedFilters('locations', true);
+                if (!empty($filterLocationsCondition)) {
+
+                    $query->rightJoin('locations', function ($join) use ($filterLocationsCondition) {
+                        if(is_array($filterLocationsCondition))
+                            $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where('is_primary', true)
+                                ->whereIn('country_name', $filterLocationsCondition);
+                        else
+                            $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where([
+                                    'is_primary' => true,
+                                    'country_name' => $filterLocationsCondition
+                                ]);
+                    });
+                }
             })
             ->when(request()->query('services'), function ($query) {
 
@@ -105,10 +137,6 @@ class UsersFocus extends App
          * @var $cityId
          */
         extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
-        $locationId = 0;
-
-        if ((request()->query('locationId', '') != '') && !$locationQuery)
-            $locationId = request()->query('locationId');
 
         return $query
             ->when($locationQuery, function ($query, $locationQuery) use ($countrySlug, $stateId, $cityId) {
@@ -139,19 +167,10 @@ class UsersFocus extends App
                 }
 
                 return $query;
-            })
-            ->when($locationId, function ($query, $locationId) {
-                return $query->rightJoin('locations', function ($join) use ($locationId) {
-                    $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
-                        ->where([
-                            ['is_primary', true],
-                            ['city_id', $locationId],
-                        ]);
-                });
             });
     }
 
-    public function scopeCommonParentQuery(Builder $query, array $queryParameter): Builder
+    public function scopeCommonParentQuery(Builder $query, array $queryParameter = []): Builder
     {
         /**
          * @var $categoryId
@@ -202,7 +221,7 @@ class UsersFocus extends App
             })
             ->leftJoin('company_profiles', 'company_profiles.id', '=', 'users_foci.company_profile_id')
             ->locationQuery($queryParameter)
-            ->filterQuery();
+            ->filterQuery($queryParameter);
     }
 
     public function scopeCommonChildQuery(Builder $query, array $queryParameter): Builder
@@ -258,7 +277,7 @@ class UsersFocus extends App
             })
             ->leftJoin('company_profiles', 'company_profiles.id', '=', 'users_foci.company_profile_id')
             ->locationQuery($queryParameter)
-            ->filterQuery();
+            ->filterQuery($queryParameter);
     }
 
     public function scopeIndustryCommonQuery(Builder $query, array $queryParameter): Builder
@@ -266,12 +285,9 @@ class UsersFocus extends App
         /**
          * @var $categoryId
          * @var $industryId
+         * @var $locationQuery
          */
         extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
-
-        $locationId = false;
-        if (request()->query('locationId', '') != '')
-            $locationId = request()->query('locationId');
 
         return $query
             ->leftJoin('company_sponsor_categories', function ($join) use ($categoryId) {
@@ -307,16 +323,7 @@ class UsersFocus extends App
                 });
             })
             ->leftJoin('company_profiles', 'company_profiles.id', '=', 'users_foci.company_profile_id')
-            ->when($locationId, function ($query, $locationId) {
-                return $query->rightJoin('locations', function ($join) use ($locationId) {
-                    $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
-                        ->where([
-                            ['is_primary', true],
-                            ['country_name', $locationId]
-                        ]);
-                });
-            })
-            ->filterQuery();
+            ->filterQuery($queryParameter);
     }
 
     public static function getParentFocusPercentage($companiesListIds, $categoryId): array
