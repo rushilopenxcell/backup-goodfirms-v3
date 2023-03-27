@@ -178,28 +178,13 @@ class CompanyProfile extends App
             return array_slice($countries, 0, 2);
     }
 
-    private static function getCompanyKeyClients(CompanyProfile $companyProfile): array
-    {
-        $keyClients = [];
-        if (isset($companyProfile->new_key_clients) && !empty($companyProfile->new_key_clients)) {
-
-            $keyClients = array_map(function ($item) {
-                return $item['value'];
-            }, array_filter(json_decode($companyProfile->new_key_clients, true), function ($item) {
-                return (!empty(array_filter($item)) && isset($item['value'])) ? $item['value'] : '';
-            }));
-        }
-
-        return $keyClients;
-    }
-
     public static function getCompanyDetailInformation(CompanyProfile $companyProfile): array
     {
         $locations = self::getCompanyLocations($companyProfile);
         $interview = $companyProfile->interview ?? null;
         $userFoci = $companyProfile->user_foci()->where('is_parent', 1)->with('category:id,name');
         $serviceFoci = $userFoci->orderByDesc('percentage')->get();
-        $clientFocus = $companyProfile->company_clients()->first();
+        $clientFocus = self::getCompanyClients($companyProfile);
         $industryFoci = $companyProfile->company_industries()->orderByDesc('percentage')->groupBy('industry_id')->with('industry:id,name')->get();
         $userFoci = $userFoci->groupBy('category_id')->get();
         $certificates = Certificate::whereIn('id', $companyProfile->company_certificates()->pluck('certificate_id'))->pluck('image');
@@ -230,6 +215,49 @@ class CompanyProfile extends App
             ->where('street', '!=', '')
             ->with(['province', 'town'])
             ->get();
+    }
+
+    private static function getCompanyClients(CompanyProfile $companyProfile): \Illuminate\Support\Collection
+    {
+        $focus = collect();
+        $clientFocus = $companyProfile->company_clients()->first();
+        if((!is_null($clientFocus) && !empty($clientFocus)) && (($clientFocus->small + $clientFocus->midmarket + $clientFocus->enterprise) > 0)) {
+
+            if ($clientFocus->small > 0)
+                $focus->push(collect([
+                    'name' => 'Small Business(&lt; $10M)',
+                    'percentage' => $clientFocus->small
+                ]));
+
+            if ($clientFocus->midmarket > 0)
+                $focus->push(collect([
+                    'name' => 'Medium Business($10M - $1B)',
+                    'percentage' => $clientFocus->midmarket
+                ]));
+
+            if ($clientFocus->enterprise > 0)
+                $focus->push(collect([
+                    'name' => 'Large Business(&gt; $1B)',
+                    'percentage' => $clientFocus->enterprise
+                ]));
+        }
+
+        return $focus->sortByDesc('percentage');
+    }
+
+    private static function getCompanyKeyClients(CompanyProfile $companyProfile): array
+    {
+        $keyClients = [];
+        if (isset($companyProfile->new_key_clients) && !empty($companyProfile->new_key_clients)) {
+
+            $keyClients = array_map(function ($item) {
+                return $item['value'];
+            }, array_filter(json_decode($companyProfile->new_key_clients, true), function ($item) {
+                return (!empty(array_filter($item)) && isset($item['value'])) ? $item['value'] : '';
+            }));
+        }
+
+        return $keyClients;
     }
 
     public static function getCompanyMetaDetails(CompanyProfile $companyProfile, $featuredReview, $nonFeaturedReviews): array
