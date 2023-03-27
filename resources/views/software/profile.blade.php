@@ -35,21 +35,14 @@
         @endif
     </main>
 @endsection
+
 @section('css')
-    @if (config('app.debug'))
-        <link rel="stylesheet" href="{{ url('/static/css/profile.css') }}">
-    @else
-        <link rel="stylesheet" href="{{ asset('static/css/profile.css') }}">
-    @endif
+    <link rel="stylesheet" href="{{ asset_url('static/css/profile.css') }}">
 @endsection
+
 @section('js')
-    @if (config('app.debug'))
-        <script type="text/javascript" src="{{ url('/static/js/carousel.js') }}"></script>
-        <script type="text/javascript" src="{{ url('static/js/jquery.validate.js') }}"></script>
-    @else
-        <script type="text/javascript" src="{{ asset('static/js/carousel.js') }}"></script>
-        <script type="text/javascript" src="{{ asset('static/js/jquery.validate.js') }}"></script>
-    @endif
+    <script type="text/javascript" src="{{ asset_url('/static/js/carousel.js') }}"></script>
+    <script type="text/javascript" src="{{ asset_url('static/js/jquery.validate.min.js', true) }}"></script>
     <script type="text/javascript" async src="https://platform.twitter.com/widgets.js"></script>
     <script data-cfasync="false" type="text/javascript">
         window.fbAsyncInit = function () {FB.init({appId: '{{ env('FB_APP_ID') }}',xfbml: true,version: 'v2.10'});FB.AppEvents.logPageView();};
@@ -560,7 +553,7 @@
         $.validator.addMethod("email", function(value, element) {
             return this.optional(element) || /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,13}$/.test(value);}, 'Invalid email');
 
-        $( "#RequestClaimForm" ).validate({
+        $( '#RequestClaimForm' ).validate({
             rules: {
                 "firstname": {
                     required: true,
@@ -641,11 +634,14 @@
         $( '.visit-website' ).on( 'click', function() {
 
             $.ajax({
-                url: "{{ route('reports.visitWebsite') }}",
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{ route('report.visitWebsite') }}',
                 data:{
-                    _token: '{{ csrf_token() }}',
+                    _token: $('meta[name="csrf-token"]').attr('content'),
                     website: $( this ).attr( 'href' ),
-                    id: "{{ $software['_id'] }}",
+                    id: '{{ $software->id }}',
                     type: 'software-profile'
                 },
                 type: 'POST',
@@ -655,22 +651,6 @@
                 success: function() {
                     return true
                 }
-            });
-        });
-
-        $( document ).on( 'click', '.profile-header-info .visit-website', function() {
-
-            gtag( 'event', 'Visit Website - Profile Header', {
-                'event_category': 'Detail',
-                'event_label': $('.profile-name-tagline h1').text()
-            });
-        });
-
-        $( document ).on( 'click', '.profile-tab-container .visit-website', function() {
-
-            gtag( 'event', 'Visit Website - Sticky Profile Header', {
-                'event_category': 'Detail',
-                'event_label':  $('.profile-name-tagline h1').text()
             });
         });
 

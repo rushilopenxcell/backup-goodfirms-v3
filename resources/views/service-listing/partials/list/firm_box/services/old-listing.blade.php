@@ -7,10 +7,12 @@
         <div class="icon-wrapper"><i class="employee-icon"></i></div>
         <span>{{ $company['total_employees'] }}</span>
     </div>
-    <div class="firm-founded custom_tooltip" data-content="<i>Founded</i>" data-tooltip-position=".icon-wrapper">
-        <div class="icon-wrapper"><i class="founded-icon"></i></div>
-        <span>{{ $company['founded_year'] }}</span>
-    </div>
+    @if(!empty($company['founded_year']))
+        <div class="firm-founded custom_tooltip" data-content="<i>Founded</i>" data-tooltip-position=".icon-wrapper">
+            <div class="icon-wrapper"><i class="founded-icon"></i></div>
+            <span>{{ $company['founded_year'] }}</span>
+        </div>
+    @endif
     <div class="firm-location custom_tooltip" data-content="<i>Location</i>" data-tooltip-position=".icon-wrapper">
         <div class="icon-wrapper"><i class="location-icon"></i></div>
         <span>

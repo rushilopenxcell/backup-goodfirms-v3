@@ -89,14 +89,20 @@ Route::get('/{seoSlug}/{childSlug?}', [ServiceListingController::class, 'seoList
 Route::get('/{serviceSlug}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'listing'])->where('serviceSlug', 'ecommerce-development-companies|game-development-companies|implementation-services|devops-companies|bot-development|robotic-process-automation|supply-chain-logistics-companies|web-hosting-companies|progressive-web-app|hosting|cloud-computing-companies|software-testing-companies|business-services|translation-services-companies|it-services|bpo|rpo|admin|writing|law-firms|engineering|animation-multimedia|advertising-companies|big-data-analytics|artificial-intelligence|augmented-virtual-reality|internet-of-things|hosting');
 Route::get('/{categorySlug}/{industrySlug?}', [ServiceListingController::class, 'industryListing'])->where('categorySlug', 'app-development|top-software-development-companies|top-website-development-companies|top-web-design-companies|blockchain-technology-companies|digital-marketing-companies');
 Route::post('/company/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('company.claimProfile');
+Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
 Route::get('/company/{slug}', [CompaniesController::class, 'view'])->name('company.profile');
 Route::get('/directories/', [DirectoryController::class, 'serviceDirectory'])->name('serviceDirectory');
 Route::get('/companies/unsubscribe/{email}',[CompaniesController::class, 'unsubscribe'])->name('company.unsubscribe');
-Route::post('reports/visitWebsite', [ReportController::class, 'visitWebsite'])->name('reports.visitWebsite');
 Route::post('/company_resources/download/{resourceSlug}', [CompaniesController::class, 'resourceDownload']);
 Route::get('/service-filter/filterList', [ServiceListingController::class, 'filterList'])->name('service.filter');
-Route::post('/companies/visit_profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
-Route::post('/reports/session', [ReportController::class, 'session'])->name('profile.session');
+
+/*
+ * Report
+ * 1). Session
+ * 2). Visit Website
+ */
+Route::post('/report/session', [ReportController::class, 'session'])->name('profile.session');
+Route::post('/report/visit-website', [ReportController::class, 'visitWebsite'])->name('report.visitWebsite');
 
 /*
  * LeaderMatrix
@@ -125,11 +131,11 @@ Route::get('/{slug}/', [SoftwareListingController::class, 'index'])
     ->name('software.listing');
 Route::get('/directories/software', [DirectoryController::class, 'softwareDirectory'])->name('softwareDirectory');
 Route::post('/software/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('software.claim.profile');
+Route::post('/software/visit-profile', [SoftwareController::class, 'visitProfile'])->name('software.visit.profile');
 Route::get('/software/{slug}/{details?}',[SoftwareController::class, 'view'])->name('software.profile');
 Route::get('/compare/{categorySlug}/{slug}', [SoftwareCompareController::class, 'index'])->name('software.compare');
 Route::post('/compare-search/{categorySlug}/{slug}', [SoftwareCompareController::class, 'search'])->name('software.compare.search');
 Route::get('/software-filter/filterList/{categorySlug}', [SoftwareListingController::class, 'filterList'])->name('software.filter');
-Route::post('/softwares/visit_profile', [SoftwareController::class, 'visitProfile'])->name('software.visit.profile');
 
 /*
  * Review
