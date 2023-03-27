@@ -220,6 +220,44 @@
             $('#sortSelectBox .filter-selected').html($('#sortSelectBox > ul > li.checked').html());
             $("#claimed-message").hide();
             $('.review-summary p > a').attr('rel','nofollow')
+            // visit profile update
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: 'POST',
+                url: '{{ route('company.visit.profile') }}',
+                data: {
+                    company_id: <?= $company->id ?>
+                },
+                dataType: 'json',
+                success: function() {
+                    return true
+                },
+                error: function() {
+                    return true
+                }
+            });
+
+            // session add
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: 'POST',
+                url: '{{ route('profile.session') }}',
+                data: {
+                    type: 'company-profile',
+                    id: <?= $company->id ?>
+                },
+                dataType: 'json',
+                success: function() {
+                    return true
+                },
+                error: function() {
+                    return true
+                }
+            });
         });
 
         $('.carousel').carousel();

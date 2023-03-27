@@ -15,6 +15,7 @@ use Exception;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redirect;
@@ -166,5 +167,18 @@ class CompaniesController extends Controller
                 return redirect()->route('home')->with('error', 'Issue in unsubscribe reviewer. Please try again');
         } else
             return redirect()->route('home')->with('error', 'You are already unsubscribed.');
+    }
+
+    public function visitProfile(Request $request): bool
+    {
+        if (!empty($request->get('company_id', 0))) {
+
+            $company = CompanyProfile::find($request->get('company_id', 0));
+            if (!empty($company))
+                return (bool) $company->increment('visit_profile');
+            else
+                return false;
+        } else
+            return false;
     }
 }
