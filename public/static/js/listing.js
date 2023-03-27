@@ -305,58 +305,23 @@ $(document).on( 'click', '.compare-drawer-compare-button', function() {
 });
 
 $(window).on("scroll.detectScrollToRequiredPosition", (t = .25 * $(document).height(),
-        function () {
-            $(this).scrollTop() >= t && (function () {
-                let t = "slideInListingCtaSeen";
-                if (!sessionStorage.getItem(t)) {
-                    let i = $("#listingCta");
-                    i.addClass("show"),
-                        sessionStorage.setItem(t, "true");
-                    i.on("click", ".close-slide", (function () {
-                            i.addClass("out"),
-                                setTimeout((function () {
-                                        i.hide()
-                                    }
-                                ), 2000)
-                        }
-                    ))
-                }
-            }(),
-                $(window).off("scroll.detectScrollToRequiredPosition"))
-        }
+    function () {
+        $(this).scrollTop() >= t && (function () {
+            let t = "slideInListingCtaSeen";
+            if (!sessionStorage.getItem(t)) {
+                let i = $("#listingCta");
+                i.addClass("show"),
+                    sessionStorage.setItem(t, "true");
+                i.on("click", ".close-slide", (function () {
+                        i.addClass("out"),
+                            setTimeout((function () {
+                                    i.hide()
+                                }
+                            ), 2000)
+                    }
+                ))
+            }
+        }(),
+            $(window).off("scroll.detectScrollToRequiredPosition"))
+    }
 ));
-
-$(document).on('click', '.title-visit-website', function () {
-    gtag('event', 'Visit Software Website - Software title', {
-        'event_category': 'Software List - Visit Website',
-        'event_label': $(this).parents('.software-firm').attr('entity-name')
-    });
-});
-
-$(document).on('click', '.title-visit-profile', function () {
-    gtag('event', 'Software Detail View - Software title', {
-        'event_category': 'Software List - Detail',
-        'event_label': $(this).parents('.software-firm').attr('entity-name')
-    });
-});
-
-$(document).on('click', '.software-firm .visit-website', function () {
-    gtag('event', 'Visit Software Website - Go To Website', {
-        'event_category': 'Software List - Visit Website',
-        'event_label': $(this).parents('.software-firm').attr('entity-name')
-    });
-});
-
-$(document).on('click', '.review-visit-profile', function () {
-    gtag('event', 'Software Detail View - Total Review', {
-        'event_category': 'Software List - Detail',
-        'event_label': $(this).parents('.software-firm').attr('entity-name')
-    });
-});
-
-$(document).on('click', '.profile-link', function () {
-    gtag('event', 'Software Detail View - Read More', {
-        'event_category': 'Software List - Detail',
-        'event_label': $(this).parents('.software-firm').attr('entity-name')
-    });
-});
