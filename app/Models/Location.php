@@ -240,8 +240,14 @@ class Location extends App
 
             if ($sectionSlug == 'country') {
 
-                $countryName = $slug;
+                $specialCountries = array('ae' => 'uae', 'gb' => 'uk', 'us' => 'usa');
+                $slug = strtolower($slug);
+                if (in_array($slug, $specialCountries))
+                    $slug = array_search($slug, $specialCountries);
+                else if (strlen($slug) > 2)
+                    $slug = Country::select(['iso2'])->where('short_name', trim(str_replace('-', ' ', $slug)))->pluck('iso2')->first();
 
+                $countryName = $slug;
                 if ($countrySlug)
                     $countryName = $countrySlug;
 
@@ -334,8 +340,7 @@ class Location extends App
             ->get()
             ->toArray();
 
-        foreach ($locations as $location)
-        {
+        foreach ($locations as $location) {
             $finalLocations[$location['company_profile_id']][] = $location;
         }
 

@@ -2,22 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use Exception;
 use App\Models\City;
 use App\Models\Menu;
 use App\Models\Review;
 use App\Models\Listing;
 use App\Models\Location;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use Illuminate\Support\Arr;
+use Illuminate\Http\Request;
 use App\Models\IndustryMenu;
 use App\Support\ArrayUtility;
 use Illuminate\Routing\Redirector;
 use App\Models\CompanyLocationUrl;
 use App\Models\IndustryLocationUrl;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use App\Models\CompanyDirectoryContent;
@@ -398,7 +396,7 @@ class ServiceListingController extends Controller
         return null;
     }
 
-    public function filterList(Request $request): \Illuminate\Contracts\View\View|Factory|Redirector|RedirectResponse|Application
+    public function filterList(Request $request): Factory|\Illuminate\Contracts\View\View|Application
     {
         if ($request->ajax()) {
 
@@ -407,6 +405,6 @@ class ServiceListingController extends Controller
             return view('service-listing.partials.filterList');
 
         } else
-            return redirect(route('home'));
+            abort(404);
     }
 }

@@ -9,7 +9,7 @@
                         <h3>Telephonic Review</h3>
                         <div class="telephonic-review-information">
                             <p>Share your review over a quick phone call, and we'll write it up for you.</p>
-                            <a class="schedule-call-link link-button" rel="nofollow" href="https://calendly.com/nandeta">Schedule a Call</a>
+                            <a class="schedule-call-link link-button" rel="nofollow" href="https://calendly.com/shirley-goodfirms">Schedule a Call</a>
                         </div>
                     </div>
                     <div class="social-review-wrapper">
