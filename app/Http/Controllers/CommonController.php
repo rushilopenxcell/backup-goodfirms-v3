@@ -52,7 +52,7 @@ class CommonController extends Controller
      */
     public function successStorySubscribe(SuccessStorySubscriptionsRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
-        if (successStorySubscriptions::create($request->only(['email']))) {
+        if (SuccessStorySubscriptions::create($request->only(['email']))) {
 
             if ($request->ajax())
                 return Response()->json([

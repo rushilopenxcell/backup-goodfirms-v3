@@ -54,7 +54,7 @@
                                 <li><a href="{{ route('static.research-methodology') }}">Research Methodology</a></li>
                                 <li><a href="{{ route('serviceDirectory') }}">Find Services</a></li>
                                 <li><a href="{{ route('softwareDirectory') }}">Find Software</a></li>
-                                <li><a href="{{ route('research') }}">Research</a></li>
+                                <li><a href="{{ route('research') }}">Insights</a></li>
                                 @if(isGuestOrReviewerLoggedIn())
                                     <li><a class="footer-write-review" href="{{ route('writeReview') }}">Write a Review</a></li>
                                 @endif

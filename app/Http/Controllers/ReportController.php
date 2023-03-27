@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class ReportController extends Controller
 {
-    function getIdAddress()
+    function getIdAddress(): ?string
     {
         foreach (array('HTTP_CLIENT_IP',
                      'HTTP_X_FORWARDED_FOR',
@@ -18,18 +18,19 @@ class ReportController extends Controller
                      'HTTP_FORWARDED_FOR',
                      'HTTP_FORWARDED',
                      'REMOTE_ADDR') as $key) {
-            if (array_key_exists($key, \request()->server()) === true) {
-                foreach (explode(',', \request()->server($key)) as $ip) {
-                    $ip = trim($ip); // just to be safe
-                    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {
+            if (array_key_exists($key, request()->server()) === true) {
+                foreach (explode(',', request()->server($key)) as $ip) {
+                    $ip = trim($ip);
+                    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false)
                         return $ip;
-                    }
                 }
             }
         }
+
+        return null;
     }
 
-    public function visitWebsite(Request $request)
+    public function visitWebsite(Request $request): bool
     {
         if ($request->all()) {
 
@@ -38,7 +39,7 @@ class ReportController extends Controller
 
                 $ip = $this->getIdAddress();
                 if (in_array($ip, config('global.LOCAL_IP_ADDRESSES')))
-                    die();
+                    return false;
 
                 if ($ip) {
 
@@ -64,18 +65,20 @@ class ReportController extends Controller
                         Software::find($data['id'])->increment('visit_website_counter');
                     else
                         CompanyProfile::find($data['id'])->increment('visit_website_counter');
+
+                    return true;
                 }
             }
-            echo "true";
         }
-        die;
+
+        return false;
     }
 
-    public function session(Request $request)
+    public function session(Request $request): bool
     {
         $ip = $this->getIdAddress();
         if (in_array($ip, config('global.LOCAL_IP_ADDRESSES')))
-            die();
+            return false;
 
         if ($ip) {
 
@@ -83,7 +86,7 @@ class ReportController extends Controller
 
                 $data = $request->all();
                 if (empty($request->server('HTTP_REFERER')) || !isset($data['type']))
-                    die();
+                    return false;
 
                 $page = $request->server('HTTP_REFERER');
                 $type = $data['type'];
@@ -92,7 +95,6 @@ class ReportController extends Controller
 
                 if ($data['type'] == 'company-profile' || $data['type'] == 'software-profile') {
 
-                    // return response()->json(['here']);
                     $insertData = array('ip' => $ip, 'company_profile_id' => $data['id'], 'page' => $page, 'type' => $type, 'request_time' => $reqTime);
                     if ($data['type'] == 'software-profile')
                         $insertData = array('ip' => $ip, 'software_id' => $data['id'], 'page' => $page, 'type' => $type, 'request_time' => $reqTime);
@@ -101,10 +103,10 @@ class ReportController extends Controller
                     $insertData = array('ip' => $ip, 'page' => $page, 'type' => $type, 'request_time' => $reqTime);
 
                 DB::connection('mongodb')->collection('session')->insert($insertData);
-                die();
+                return true;
             }
-
-            die();
         }
+
+        return false;
     }
 }

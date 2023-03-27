@@ -25,6 +25,18 @@
     <meta name="keywords" content="{{ $metaKeywords  }}"/>
 @endif
 
+@if ( isset($canonicalUrl) && !empty( $canonicalUrl ) )
+    <link rel="canonical" href="{{ $canonicalUrl }}"/>
+@endif
+
+@if ( isset($ampUrl) && !empty( $ampUrl ) )
+    <link rel="amphtml" href="{{ $ampUrl }}"/>
+@endif
+
+@if ( isset($isNoFollow) && !empty( $isNoFollow ) )
+    <meta name="robots" content="noindex, follow" />
+@endif
+
 <meta property="og:url" content="{{ url()->current() }}"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:type" content="website"/>
@@ -50,7 +62,6 @@
 <link rel="preconnect" href="https://www.google-analytics.com"/>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
 <link rel="preconnect" href="https://static.cloudflareinsights.com"/>
-<link rel="canonical" href="{{ trim( url()->current(), '/' ) . '/' }}"/>
 
 <link rel="stylesheet" href="{{ asset_url('static/css/common.css') }}"/>
 
