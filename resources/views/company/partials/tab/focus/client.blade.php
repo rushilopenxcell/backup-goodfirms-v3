@@ -1,52 +1,32 @@
 @section('companyFocusClient')
-    @if(isset($clientFocus) && !empty($clientFocus))
+    @if(isset($clientFocus) && $clientFocus->isNotEmpty())
         <div class="client-focus-container">
             <h3>Client Focus</h3>
             <ul class="focus-area-legend">
-                <li>Large Business(&gt; $1B)</li>
-                <li>Medium Business($10M - $1B)</li>
-                <li>Small Business(&lt; $10M)</li>
+                @foreach($clientFocus as $focus)
+                    <li>{!! $focus->get('name') !!}</li>
+                @endforeach
             </ul>
             <div class="entity-chart-container entity-focus-area-section-chart">
-                <div class="entity-chart-bar custom_tooltip {{ ($clientFocus->enterprise > 0) ? '' : 'hide' }}"
-                     data-content="<i>Large Business(> $1B)</i>"
-                     style="width: {{ ($clientFocus->enterprise > 0) ? $clientFocus->enterprise . '%' : '0px' }}">
-                    {{ ($clientFocus->enterprise > 0) ? $clientFocus->enterprise . '%' : '' }}
-                </div>
-                <div class="entity-chart-bar custom_tooltip {{ ($clientFocus->midmarket > 0) ? '' : 'hide' }}"
-                     data-content="<i>Medium Business($10M - $1B)</i>"
-                     style="width: {{ ($clientFocus->midmarket > 0) ? $clientFocus->midmarket . '%' : '0px' }}">
-                    {{ ($clientFocus->midmarket > 0) ? $clientFocus->midmarket . '%' : '' }}
-                </div>
-                <div class="entity-chart-bar custom_tooltip {{ ($clientFocus->small > 0) ? '' : 'hide' }}"
-                     data-content="<i>Small Business(< $10M)</i>"
-                     style="width: {{ ($clientFocus->small > 0) ? $clientFocus->small . '%' : '0px' }}">
-                    {{ ($clientFocus->small > 0) ? $clientFocus->small . '%' : '' }}
-                </div>
+                @foreach($clientFocus as $focus)
+                    <div class="entity-chart-bar custom_tooltip {{ ($focus->get('percentage') > 0) ? '' : 'hide' }}"
+                         data-content="<i>{!! $focus->get('name') !!}</i>"
+                         style="width: {{ ($focus->get('percentage') > 0) ? $focus->get('percentage') . '%' : '0px' }}">
+                        {{ ($focus->get('percentage') > 0) ? $focus->get('percentage') . '%' : '' }}
+                    </div>
+                @endforeach
             </div>
             <div class="entity-slider-legend-container">
                 <div id="carouselClientFocus_{{$company->id}}"
                      class="carousel slide entity-client-focus-slider" data-ride="carousel"
                      data-interval="false">
                     <div class="carousel-inner" role="listbox">
-                        @if($clientFocus->enterprise > 0)
-                            <div class="item carousel-item active">
-                                <div class="entity-focus-slider-legend">Large Business(&gt; $1B)</div>
-                                <div class="entity-focus-slider-percentage">{{ $clientFocus->enterprise }}%</div>
+                        @foreach($clientFocus as $focus)
+                            <div class="item carousel-item {{ ($loop->first) ? 'active' : '' }}">
+                                <div class="entity-focus-slider-legend">{!! $focus->get('name') !!}</div>
+                                <div class="entity-focus-slider-percentage">{{ $focus->get('percentage') }}%</div>
                             </div>
-                        @endif
-                        @if($clientFocus->midmarket > 0)
-                            <div class="item carousel-item">
-                                <div class="entity-focus-slider-legend">Medium Business($10M - $1B)</div>
-                                <div class="entity-focus-slider-percentage">{{ $clientFocus->midmarket }}%</div>
-                            </div>
-                        @endif
-                        @if($clientFocus->small > 0)
-                            <div class="item carousel-item">
-                                <div class="entity-focus-slider-legend">Small Business(&lt; $10M)</div>
-                                <div class="entity-focus-slider-percentage">{{ $clientFocus->small }}%</div>
-                            </div>
-                        @endif
+                        @endforeach
                     </div>
                     <a class="carousel-control-prev left carousel-control"
                        href="#carouselClientFocus_{{$company->id}}" role="button"

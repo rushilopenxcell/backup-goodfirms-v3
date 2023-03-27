@@ -51,7 +51,7 @@ class Handler extends ExceptionHandler
 
     protected function getHttpExceptionView(HttpExceptionInterface $e): ?string
     {
-        if(config('app.debug'))
+        if (config('app.debug') && !app()->isDownForMaintenance())
             return null;
         else
             return parent::getHttpExceptionView($e);
