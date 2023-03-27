@@ -95,6 +95,8 @@ Route::get('/companies/unsubscribe/{email}',[CompaniesController::class, 'unsubs
 Route::post('reports/visitWebsite', [ReportController::class, 'visitWebsite'])->name('reports.visitWebsite');
 Route::post('/company_resources/download/{resourceSlug}', [CompaniesController::class, 'resourceDownload']);
 Route::get('/service-filter/filterList', [ServiceListingController::class, 'filterList'])->name('service.filter');
+Route::post('/companies/visit_profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
+Route::post('/reports/session', [ReportController::class, 'session'])->name('profile.session');
 
 /*
  * LeaderMatrix
@@ -127,6 +129,7 @@ Route::get('/software/{slug}/{details?}',[SoftwareController::class, 'view'])->n
 Route::get('/compare/{categorySlug}/{slug}', [SoftwareCompareController::class, 'index'])->name('software.compare');
 Route::post('/compare-search/{categorySlug}/{slug}', [SoftwareCompareController::class, 'search'])->name('software.compare.search');
 Route::get('/software-filter/filterList/{categorySlug}', [SoftwareListingController::class, 'filterList'])->name('software.filter');
+Route::post('/softwares/visit_profile', [SoftwareController::class, 'visitProfile'])->name('software.visit.profile');
 
 /*
  * Review

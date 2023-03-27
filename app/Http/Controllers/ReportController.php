@@ -92,7 +92,7 @@ class ReportController extends Controller
 
                 if ($data['type'] == 'company-profile' || $data['type'] == 'software-profile') {
 
-                    return response()->json(['here']);
+                    // return response()->json(['here']);
                     $insertData = array('ip' => $ip, 'company_profile_id' => $data['id'], 'page' => $page, 'type' => $type, 'request_time' => $reqTime);
                     if ($data['type'] == 'software-profile')
                         $insertData = array('ip' => $ip, 'software_id' => $data['id'], 'page' => $page, 'type' => $type, 'request_time' => $reqTime);
