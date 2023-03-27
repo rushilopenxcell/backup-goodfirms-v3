@@ -327,7 +327,7 @@ class ServiceReviewController extends Controller
 
     public function updateProjectForm($id): Factory|View|Application|RedirectResponse
     {
-        $review = Review::query()->where('id', $id)->where('publish_status', 0)->first();
+        $review = Review::where('id', $id)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
         if (is_null($review))
             return redirect()->back()->with('error', "Invalid Review Id");
 

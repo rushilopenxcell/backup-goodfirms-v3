@@ -111,7 +111,7 @@ function m_Result(content, query) {
             let url = 'href="' + $.trim(hit.url) + '"';
             let highlightResult = hit['_highlightResult'];
             html += "<div class='result-entity'>";
-            html += "<a " + url + " title='" + hit.full_name + "'>";
+            html += "<a " + url + " data-type='"+hit.type+"' title='" + hit.full_name + "'>";
             html += "<span class='enity-tilte'>" + highlightResult.full_name.value + "</span>";
             html += "</a>";
             html += "</div>";

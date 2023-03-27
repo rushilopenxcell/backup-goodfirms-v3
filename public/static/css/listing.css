@@ -27,6 +27,7 @@ h1{margin-bottom:20px;}
 #filter{background: var(--white);padding: 24px 0;}
 .filter-inputs{display: flex;position: relative;justify-content: space-between;}
 .filter-input-elements{display: flex;width: calc(100% - 84px);justify-content: space-between;}
+
 .filter-item{position:relative}
 .location-results{background: #FFFFFF;border: 1px solid var(--border-color);box-shadow: var(--box-shadow);border-radius:var(--border-radius);position: absolute;left: 0;right: 0;padding:15px;top:31px;z-index: 1;width:240px}
 .searched-item {color: var(--secondary);display: flex;align-items: center;height: 30px;margin: 2px 0;padding: 0 10px;cursor: pointer;border-radius: var(--border-radius);}
@@ -973,6 +974,12 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
 @media (max-width:1079px) {
     .lm-companies-detail-wrapper .lm-item-core-type {
         gap:12px
+    }
+}
+@media (min-width:1025px) {
+    .no-country-filter.filter-input-elements {
+        justify-content: normal;
+        gap: 30px;
     }
 }
 @media (max-width:1024px) {

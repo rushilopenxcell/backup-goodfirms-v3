@@ -8,14 +8,14 @@
         } else
             $companyWebsite = route('company.profile', ['slug' => $company['slug']]);
     ?>
-    <a class="firm-logo" href="{{ $companyWebsite }}" target="_blank" {!! ($company['sponsor_type'] > 0) ? 'rel="nofollow"' : '' !!}>
+    <a class="firm-logo {!! ($company['sponsor_type'] > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $companyWebsite }}" target="_blank" {!! ($company['sponsor_type'] > 0) ? 'rel="nofollow"' : '' !!}>
         <img alt="{{ $company['company_name'] }}" class="lazy" data-src="{{ $company['company_pic'] }}"/>
     </a>
     <h3>
         @if($company['sponsor_type'] > 0)
-            <a class="visit-website list-service-website-visit" href="{{ $companyWebsite }}" target="_blank" rel="nofollow">{{ $company['company_name'] }}</a>
+            <a class="visit-website" href="{{ $companyWebsite }}" target="_blank" rel="nofollow">{{ $company['company_name'] }}</a>
         @else
-            <a class="detail_page list-service-profile-visit" href="{{ $companyWebsite }}" target="_blank">{{ $company['company_name'] }}</a>
+            <a class="visit-profile" href="{{ $companyWebsite }}" target="_blank">{{ $company['company_name'] }}</a>
         @endif
     </h3>
     <div class="tagline">{{ $company['tagline'] }}</div>
@@ -33,5 +33,5 @@
             <span class="review-rating">{{ $average_rating }}<span class="review-count">{{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }}</span></span>
         </a>
     </div>
-    <a class="visit-website list-service-website-visit list-blue-link" href="{{ ($company['sponsor_type'] > 0) ? $companyWebsite : $company['website'] }}" target="_blank" rel="nofollow">Visit website</a>
+    <a class="visit-website web-url list-blue-link" href="{{ ($company['sponsor_type'] > 0) ? $companyWebsite : $company['website'] }}" target="_blank" rel="nofollow">Visit website</a>
 </div>

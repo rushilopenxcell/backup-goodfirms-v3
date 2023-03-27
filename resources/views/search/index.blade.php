@@ -162,7 +162,7 @@
                                         $title = $highlightResult['full_name']['value'];
                                     @endphp
                                     <div class="search-category-wrapper">
-                                        <a target="_blank" href="{{ $menu['url'] }}">
+                                        <a target="_blank" data-title="{{$menu['full_name']}}" data-type="{{$menu['type']}}" href="{{ $menu['url'] }}">
                                             {!! $title !!}
                                         </a>
                                     </div>
@@ -185,7 +185,7 @@
                     @endif
 
                     @if($blogCount > 0  && !empty($blogResult['hits']))
-                        <section class="article-search search-section">
+                        <section class="article-search search-section blog-article-search">
                             <div class="search-container">
                                 <h2>Blog ({{ $blogCount }})</h2>
                                 @foreach ($blogResult['hits'] as $key => $blog)
@@ -211,6 +211,7 @@
                                             {{ (strlen(nl2br(strip_tags($description))) > 250) ? substr($description, 0, 250) . "..." : $description }}
                                             <a target="_blank"
                                                class="read_more_article"
+                                               title="{{ $blog['title'] }}"
                                                href="{{ url($weburl) }}">Read more
                                             </a>
                                         </p>
@@ -235,7 +236,7 @@
                     @endif
 
                     @if($researchCount > 0  && !empty($researchResult['hits']))
-                        <section class="article-search search-section">
+                        <section class="article-search search-section research-article-search">
                             <div class="search-container">
                                 <h2>Research ({{ $researchCount }})</h2>
                                 @foreach ($researchResult['hits'] as $key => $research)
@@ -256,7 +257,7 @@
                                         <p>
                                             {{ (strlen(nl2br(strip_tags($description))) > 250) ? substr($description, 0, 250) . "..." : $description }}
                                             <a target="_blank"
-                                               class="read_more_article"
+                                               class="read_more_article" title="{{ $research['title'] }}"
                                                href="{{ url($weburl) }}">Read more
                                             </a>
                                         </p>
