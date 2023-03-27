@@ -12,6 +12,7 @@ use App\Models\SoftwareScreenshot;
 use App\Models\SoftwareCategory;
 use App\Models\SoftwareReviewRequest;
 use App\Support\ArrayUtility;
+use Illuminate\Http\Request;
 use MongoDB\BSON\ObjectId;
 
 class SoftwareController extends Controller
@@ -177,5 +178,18 @@ class SoftwareController extends Controller
         } else {
             return redirect()->route('home')->with('error', 'You are already unsubscribed.');
         }
+    }
+
+    public function visitProfile(Request $request): bool
+    {
+        if (!empty($request->get('software_id', 0))) {
+
+            $software = Software::where('_id',$request->get('software_id', 0));
+            if (!empty($software))
+                return (bool) $software->increment('visit_profile');
+            else
+                return false;
+        } else
+            return false;
     }
 }

@@ -258,6 +258,43 @@
             $('#sortSelectBox .filter-selected').html($('#sortSelectBox > ul > li.checked').html());
             $("#claimed-message").hide();
             $('.review-summary p > a').attr('rel','nofollow')
+
+            // visit profile update
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: 'POST',
+                url: '{{ route('software.visit.profile') }}',
+                data: { software_id: '{{ $software['_id'] }}'},
+                dataType: 'json',
+                success: function() {
+                    return true
+                },
+                error: function() {
+                    return true
+                }
+            });
+
+            // session add
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: 'POST',
+                url: '{{ route('profile.session') }}',
+                data: {
+                    type: 'software-profile',
+                    id: '{{ $software['_id'] }}'
+                },
+                dataType: 'json',
+                success: function() {
+                    return true
+                },
+                error: function() {
+                    return true
+                }
+            });
         });
 
         $(document).on('click', '#sortSelectBox > ul > li', function ()
