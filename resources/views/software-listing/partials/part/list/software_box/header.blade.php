@@ -1,12 +1,18 @@
 <div class="firm-header">
-    <div class="firm-logo">
-        <img data-src="{{ $software->logo }}" class="lazy" alt="{{ $software->name }}">
-    </div>
+    @if($software->is_featured == 2 || $software->is_sponsored == true)
+        <a class="visit-website firm-logo" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}" target="_blank">
+            <img data-src="{{ $software->logo }}" class="lazy" alt="{{ $software->name }}">
+        </a>
+    @else
+        <a class="visit-profile firm-logo" href="{{ route('software.profile', $software->slug) }}" target="_blank">
+            <img data-src="{{ $software->logo }}" class="lazy" alt="{{ $software->name }}">
+        </a>
+    @endif
     <h3>
         @if($software->is_featured == 2 || $software->is_sponsored == true)
-            <a class="title-visit-website" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}" target="_blank">{{ $software->name }}</a>
+            <a class="visit-website" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}" target="_blank">{{ $software->name }}</a>
         @else
-            <a class="title-visit-profile" href="{{ route('software.profile', $software->slug) }}" target="_blank">{{ $software->name }}</a>
+            <a class="visit-profile" href="{{ route('software.profile', $software->slug) }}" target="_blank">{{ $software->name }}</a>
         @endif
     </h3>
     <div class="tagline">{{ $software->tagline }}</div>
@@ -24,5 +30,5 @@
             <span class="review-rating">{{ $average_rating }}<span class="review-count">{{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }}</span></span>
         </a>
     </div>
-    <a target="_blank" class="visit-website list-blue-link" rel="nofollow" href="{{ $software->website }}">Visit website</a>
+    <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $software->website }}">Visit website</a>
 </div>

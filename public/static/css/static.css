@@ -424,7 +424,7 @@ main .singIn-link svg{display: none}
 .submenu-act{display: flex;align-items: center; min-width: 300px;border-bottom: 3px solid var(--orange); color: var(--orange); gap: 10px;font-weight: 300; justify-content: center;}
 .submenu h4, .submenu-disable h4, .submenu-act h4{font-size: 15px; font-weight: 300; margin: 15px 0;}
 .submenu a{color: #00174A;}
-.build-steps .form-group{margin-bottom: 0px;}
+.build-steps .form-group{margin-bottom:20px;}
 .plan-to-choose{padding:80px 0 70px 0}
 .plan-container{display: flex;justify-content: space-between;margin: 0 auto;color: var(--gray)}
 .plan-container h2{font-size:36px}

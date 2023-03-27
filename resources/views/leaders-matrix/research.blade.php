@@ -32,7 +32,7 @@
                                         </div>
                                         <h3>
                                             <span class="position">{{ $key+1 }}.</span>
-                                            <a class="visit-website list-visit-website" href="{{ route('company.profile', $company->slug) }}" target="_blank">{{ $company->company_name }}</a>
+                                            <a class="visit-profile" href="{{ route('company.profile', $company->slug) }}" target="_blank">{{ $company->company_name }}</a>
                                         </h3>
                                         <div class="tagline">{{ $company->tagline }}</div>
                                         <div class="review-link-wrapper">
@@ -47,7 +47,7 @@
                                                 </span>
                                             </a>
                                         </div>
-                                        <a class="visit-website list-visit-website list-blue-link" rel="nofollow" target="_blank" href="{{ $company->website }}">Visit website</a>
+                                        <a class="visit-website web-url list-blue-link" rel="nofollow" target="_blank" href="{{ $company->website }}">Visit website</a>
                                     </div>
                                     <div class="firm-services-container">
                                         <div class="firm-pricing">

@@ -74,10 +74,89 @@ class EventComposer
             if ($controller == 'BlogsController' && $action == 'view') {
 
 
-            } else if ($controller == 'ResearchesController' && $action == 'view') {
+            }
+            else if ($controller == 'ResearchesController' && $action == 'view') {
 
+            }
+            else if ($controller == 'LeaderMatrixController') {
+                $pageViseEvent = "
+                                    $(document).on('click', '.listing-tabs a', function () {
+                                        gtag('event', 'Leader Matrix to Service Listing', {
+                                            'event_category': 'Leader Matrix',
+                                            'event_label': 'Leader Matrix to Service Listing'
+                                        });
+                                    });
+                                    $(document).on('click', '.lm-graph-wrapper h3 a', function () {
+                                        gtag('event', 'Leader Matrix Chart - Company To Website ', {
+                                            'event_category': 'Leader Matrix Chart - Company Name',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.lm-graph-wrapper .review-link-wrapper a', function () {
+                                        gtag('event', 'Leader Matrix Chart - Visit Profile', {
+                                            'event_category': 'Leader Matrix Chart - Visit Profile',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.leaders-matrix-companies-list H3 a', function () {
+                                        gtag('event', 'Leader Matrix - Company To Website', {
+                                            'event_category': 'Leader Matrix - Company Name',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.leaders-matrix-companies-list a.visit-profile', function () {
+                                        gtag('event', 'Leader Matrix - Visit Profile', {
+                                            'event_category': 'Leader Matrix - Visit Profile',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.leaders-matrix-companies-list a.web-url', function () {
+                                        gtag('event', 'Leader Matrix - Visit Website', {
+                                            'event_category': 'Leader Matrix - Visit Website',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.noteworthy-companies H3 a', function () {
+                                        gtag('event', 'Leader Matrix Noteworthy List - Company To Website', {
+                                            'event_category': 'Leader Matrix Noteworthy List - Company Name',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.noteworthy-companies a.visit-profile', function () {
+                                        gtag('event', 'Leader Matrix Noteworthy List - Visit Profile', {
+                                            'event_category': 'Leader Matrix Noteworthy List - Visit Profile',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.noteworthy-companies a.web-url', function () {
+                                        gtag('event', 'Leader Matrix Noteworthy List - Visit Website', {
+                                            'event_category': 'Leader Matrix Noteworthy List - Visit Website',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
 
-            } else if ($controller == 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing'])) {
+                                    $(document).on('click', '.firm-research-list H3 a', function () {
+                                        gtag('event', 'Leader Matrix - Company To Profile', {
+                                            'event_category': 'Leader Matrix - Company Name',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-research-list .review-link-wrapper a', function () {
+                                        gtag('event', 'Leader Matrix - Company Reviews', {
+                                            'event_category': 'Leader Matrix - Company Reviews',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-research-list a.web-url', function () {
+                                        gtag('event', 'Leader Matrix - Visit Website', {
+                                            'event_category': 'Leader Matrix - Visit Website',
+                                            'event_label': $(this).parents('.firm-header').find('h3 a').text()
+                                        });
+                                    });
+
+                                ";
+            }
+            else if ($controller == 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing'])) {
 
                 $pageViseEvent = "
                                     $(document).on('click', '.listing-tabs a', function () {
@@ -187,8 +266,8 @@ class EventComposer
 
 
                                 ";
-            } else if ($controller == 'ServiceListingController' && $action == 'industryListing') {
-
+            }
+            else if ($controller == 'ServiceListingController' && $action == 'industryListing') {
                 $pageViseEvent = "
                                     $(document).on('click', '.show-filter', function () {
                                         gtag('event', 'Industries Listing - Filter', {
@@ -268,12 +347,7 @@ class EventComposer
                                             'event_label': 'Industries Listing - Pagination'
                                         });
                                     });
-                                    $(document).on('click', '.related-services-list a', function () {
-                                        gtag('event', 'Industries Listing - Related Pages', {
-                                            'event_category': 'Industries Listing - Related Pages',
-                                            'event_label': $(this).text()
-                                        });
-                                    });
+
                                     let scrollCount = 0;
                                     $(window).scroll(function() {
                                        var hT = $('.pagination-wrapper').offset().top,
@@ -291,9 +365,91 @@ class EventComposer
 
 
                                 ";
-            } else if ($controller == 'SoftwareListingController' && $action == 'index') {
-
-
+            }
+            else if ($controller == 'SoftwareListingController' && $action == 'index') {
+                $pageViseEvent = "
+                                    $(document).on('click', '.show-filter', function () {
+                                        gtag('event', 'Software Listing - Filter', {
+                                            'event_category': 'Software Listing',
+                                            'event_label': 'Software Listing - Filter'
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper a.firm-logo.visit-profile', function () {
+                                        gtag('event', 'Software Listing - Logo To Profile', {
+                                            'event_category': 'Software Listing - Software Logo',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper a.firm-logo.visit-website', function () {
+                                         gtag('event', 'Software Listing - Logo To Website', {
+                                            'event_category': 'Software Listing - Software Logo',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper h3 a.visit-website', function () {
+                                        gtag('event', 'Software Listing - Software Name To Website', {
+                                            'event_category': 'Software Listing - Software Name',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper H3 a.visit-profile', function () {
+                                        gtag('event', 'Software Listing - Software Name To Profile', {
+                                            'event_category': 'Software Listing - Software Name',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper a.profile-link', function () {
+                                        gtag('event', 'Software Listing - Software Read More', {
+                                            'event_category': 'Software Listing - Software Read More',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper a.web-url', function () {
+                                        gtag('event', 'Software Listing - Visit Website', {
+                                            'event_category': 'Software Listing - Visit Website',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .review-link-wrapper a', function () {
+                                        gtag('event', 'Software Listing - Software Reviews', {
+                                            'event_category': 'Software Listing - Software Reviews',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-top-review a', function () {
+                                        gtag('event', 'Software Listing - Add First Review', {
+                                            'event_category': 'Software Listing - Add First Review',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.pagination a', function () {
+                                        gtag('event', 'Software Listing - Pagination', {
+                                            'event_category': 'Software Listing - Pagination',
+                                            'event_label': 'Software Listing - Pagination'
+                                        });
+                                    });
+                                    $(document).on('click', '.related-services-list a', function () {
+                                        gtag('event', 'Software Listing - Related Pages', {
+                                            'event_category': 'Software Listing - Related Pages',
+                                            'event_label': $(this).text()
+                                        });
+                                    });
+                                    let scrollCount = 0;
+                                    $(window).scroll(function() {
+                                       var hT = $('.pagination-wrapper').offset().top,
+                                           hH = $('.pagination-wrapper').outerHeight(),
+                                           wH = $(window).height(),
+                                           wS = $(this).scrollTop();
+                                       if (wS > (hT+hH-wH) && scrollCount == 0){
+                                            console.log('Software Listing - Scroll Upto BG');
+                                            gtag('event', 'Software Listing - Scroll Upto BG', {
+                                                'event_category': 'Software Listing - Scroll Upto BG',
+                                                'event_label': 'Software Listing - Scroll Upto BG'
+                                            });;
+                                           scrollCount = 1;
+                                       }
+                                    });
+                                ";
             }
             else if ($controller == 'SearchController'  && in_array($action, ['live', 'category', 'location', 'index'])) {
                 $pageViseEvent = "
