@@ -51,7 +51,7 @@ h1{font-size:24px;}
 .profile-tab-wrapper .blue-link{width:110px;height:36px}
 
 .read-more-summary,.show-all-location,.show-less-location{cursor:pointer;color: var(--primary);font-size: 15px;}
-.icon-wrapper{width:30px;display: flex;align-items: center;line-height: normal}
+.icon-wrapper{width:30px;display: flex;align-items: center;line-height: normal;height: 30px}
 .profile-services .custom_tooltip{padding-bottom:10px}
 .social-profile{display: flex;gap: 8px;}
 .location-header{display: flex;justify-content: space-between;align-items: center;}
