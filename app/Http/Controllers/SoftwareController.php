@@ -28,7 +28,7 @@ class SoftwareController extends Controller
                 return redirect($redirectOld,301);
         }
 
-        $software = Software::where('is_active',true)->where('slug',$slug)->first();
+        $software = Software::where('slug', $slug)->first();
         if(empty($software))
             abort(404,'Not Found');
 
