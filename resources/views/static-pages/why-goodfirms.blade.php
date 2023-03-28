@@ -83,7 +83,7 @@
         <section id="goodfirms-stands">
             <div class="container">
                 <div class="principal-container">
-                    <h2>Our Commitment</h2>
+                    <h2>What We Believe In</h2>
                     <div class="principal-info">
                         <div class="t-block  principal-block">
                             <svg xmlns="http://www.w3.org/2000/svg" width="61" height="82" fill-rule="evenodd"><circle fill="#dfefff" cx="28" cy="51" r="25"/><text stroke="#3a7af3" font-family="Roboto-Bold, Roboto" font-size="70" font-weight="bold" fill="#d3e3f2"><tspan x="12" y="65">T</tspan></text></svg>
@@ -198,7 +198,7 @@
         </section>
         <section id="specification-wrapper">
             <div class="container">
-                <h2>Proudly Featuring</h2>
+                <h2>Counting our way to success</h2>
                 <div class="specification-container">
                     <div class="companies-spec spec-block">
                         <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="none" fill-rule="evenodd"><circle stroke="#ff7042" cx="40" cy="40" r="39.5"/><path d="M47.159 21v12.476h11.312v20.993H60v1.325H20v-1.325h1.337V41.828h7.224V21h18.599zm-1.376 1.376H29.937v32.093h15.847V22.376zm11.312 12.475h-9.936v19.618h9.936V34.851zM28.56 43.204h-5.848v11.265h5.848V43.204zm21.503 6.042v2.459h-1.376v-2.459h1.376zm4.306 0v2.459h-1.376v-2.459h1.376zm-15.847-.025v2.459h-1.376v-2.459h1.376zm-4.331 0v2.459h-1.376v-2.459h1.376zm8.637 0v2.459h-1.376v-2.459h1.376zm7.236-5.529v2.459h-1.376v-2.459h1.376zm4.306 0v2.459h-1.376v-2.459h1.376zm-15.847-.204v2.459h-1.376v-2.459h1.376zm-4.331 0v2.459h-1.376v-2.459h1.376zm8.637 0v2.459h-1.376v-2.459h1.376zm7.236-5.694v2.458h-1.376v-2.458h1.376zm4.306 0v2.458h-1.376v-2.458h1.376zm-15.847-.089v2.459h-1.376v-2.459h1.376zm-4.331 0v2.459h-1.376v-2.459h1.376zm8.637 0v2.459h-1.376v-2.459h1.376zm-4.306-5.554v2.459h-1.376V32.15h1.376zm-4.331 0v2.459h-1.376V32.15h1.376zm8.637 0v2.459h-1.376V32.15h1.376zm-4.306-5.898v2.459h-1.376v-2.459h1.376zm4.306 0v2.459h-1.376v-2.459h1.376zm-8.637 0v2.459h-1.376v-2.459h1.376z" fill="#ff7042"/></svg>
