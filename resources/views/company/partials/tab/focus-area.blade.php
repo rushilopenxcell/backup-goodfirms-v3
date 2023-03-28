@@ -6,7 +6,7 @@
                 @include('company.partials.tab.focus.service')
                 @yield('companyFocusService')
 
-                @if((!empty($clientFocus) && ( $clientFocus->enterprise > 0 || $clientFocus->midmarket > 0 || $clientFocus->small > 0 ) ) || !$industryFoci->isEmpty())
+                @if((isset($clientFocus) && $clientFocus->isNotEmpty()) || (isset($industryFoci) && $industryFoci->isNotEmpty()))
                     <div class="client-industry-focus-container">
 
                         @include('company.partials.tab.focus.client')

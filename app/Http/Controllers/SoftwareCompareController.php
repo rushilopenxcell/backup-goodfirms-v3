@@ -77,13 +77,14 @@ class SoftwareCompareController extends Controller
         $coreFeatures = SoftwareCoreFeature::where('name', '!=', 'Users')->get();
         $softwareCategory = SoftwareCategory::where('slug', $categorySlug)->first();
         $recommendedSoftwares = self::getRecommendedSoftwares($categorySlug, $softwareSlugs);
+        $isPopularComparisons = self::isPopularComparisons($softwareCategory->_id, ArrayUtility::extract($softwares, '{n}._id'));
         $popularComparisons = self::getPopularComparisons($softwareCategory->_id, ArrayUtility::extract($softwares, '{n}._id'));
 
         $metaTitle = implode( ' vs ', array_slice( ArrayUtility::extract( $softwares, '{n}.name' ), 0, 3 ) ) . ' - Comparison';
         $metaDescription = 'Compare ' . $metaTitle . ' software. Read more details about software with features, pricing and user reviews.';
         $metaTitle .= ' | ' . config('name', 'GoodFirms');
 
-        return view('software-compare.index', compact('softwares', 'softwareCategory', 'coreFeatures', 'recommendedSoftwares', 'popularComparisons', 'metaTitle', 'metaDescription'));
+        return view('software-compare.index', compact('softwares', 'softwareCategory', 'coreFeatures', 'recommendedSoftwares', 'isPopularComparisons', 'popularComparisons', 'metaTitle', 'metaDescription'));
     }
 
     public function search($categorySlug = '', $slug = ''): JsonResponse
@@ -281,5 +282,33 @@ class SoftwareCompareController extends Controller
         return PopularComparison::raw(function ($collection) use ($pipeline) {
             return $collection->aggregate($pipeline);
         });
+    }
+
+    protected static function isPopularComparisons($categoryId = null, $softwareIds = []): bool
+    {
+        $softwareIds = array_map( function( $softwareId ) {
+            return ( string ) $softwareId;
+        }, $softwareIds );
+
+
+        $total = PopularComparison::raw(function ($collection) use ($categoryId, $softwareIds) {
+            return $collection->aggregate([
+                [
+                    '$match' => [
+                        '$and' => [
+                            ['category' => ( string ) $categoryId],
+                            [
+                                '$or' => [
+                                    ['software' => $softwareIds],
+                                    ['software' => array_reverse( $softwareIds )]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ]);
+        });
+
+        return (bool) $total->count();
     }
 }

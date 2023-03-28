@@ -7,15 +7,6 @@
         <section class="recommendation-page">
             <div class="container">
                 <div class="recommendation-page-container">
-                    <div class="how-recommendation-work">
-                        <h2>How it works</h2>
-                        <p>Our primary goal is to assist you find the best companies to work with for your business.</p>
-                        <ul>
-                            <li><h3>Tell us about your project</h3><p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p></li>
-                            <li><h3>We browse over 15,000 agencies</h3><p>It was popularised in the 1960s with the release of Least sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p></li>
-                            <li><h3>We introduce you to top candidates</h3><p>There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable.</p></li>
-                        </ul>
-                    </div>
                     <div class="recommendation-form recommendation-thanks">
                         <svg width="432px" height="199px" viewBox="0 0 432 199" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                             <style>

@@ -4,7 +4,7 @@ namespace App\Models;
 
 use Illuminate\Notifications\Notifiable;
 
-class successStorySubscriptions extends App
+class SuccessStorySubscriptions extends App
 {
     use Notifiable;
 

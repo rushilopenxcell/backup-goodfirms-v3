@@ -19,7 +19,7 @@ function countChar(val, ele, count) {
 }
 
 $('select').select2();
-$('select#industry').select2({
+$('select#industry_id').select2({
     width: 'element',
     placeholder: "Select industry"
 });
@@ -52,7 +52,7 @@ $("#review-product").validate({
         "cost": {
             required: true,
         },
-        "industry": {
+        "industry_id": {
             required: true,
         },
         "project_status": {
@@ -79,7 +79,7 @@ $("#review-product").validate({
         "cost": {
             required: "Please select cost of project",
         },
-        "industry": {
+        "industry_id": {
             required: "Please select industry",
         },
         "project_status": {

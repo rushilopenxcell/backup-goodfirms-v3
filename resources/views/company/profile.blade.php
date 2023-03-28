@@ -219,7 +219,8 @@
             $('#servicesSelectBox .filter-selected').html($('#servicesSelectBox > ul > li.checked').html());
             $('#sortSelectBox .filter-selected').html($('#sortSelectBox > ul > li.checked').html());
             $("#claimed-message").hide();
-            $('.review-summary p > a').attr('rel','nofollow')
+            $('.review-summary p > a').attr('rel','nofollow');
+
             // visit profile update
             $.ajax({
                 headers: {
@@ -570,7 +571,7 @@
         $.validator.addMethod("email", function(value, element) {
             return this.optional(element) || /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,13}$/.test(value);}, 'Invalid email');
 
-        $( "#RequestClaimForm" ).validate({
+        $( '#RequestClaimForm' ).validate({
             rules: {
                 "firstname": {
                     required: true,
@@ -610,7 +611,7 @@
                 }
             },
             submitHandler: function( form ) {
-                console.log("here");
+
                 $.ajax({
                     url: '{{ route('company.claimProfile') }}',
                     headers: {
@@ -652,9 +653,12 @@
         $( '.visit-website' ).on( 'click', function() {
 
             $.ajax({
-                url: "{{ route('reports.visitWebsite') }}",
-                data:{
-                    _token: '{{ csrf_token() }}',
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{ route('report.visitWebsite') }}',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
                     website: $( this ).attr( 'href' ),
                     id: {{ $company->id }},
                     type: 'company-profile'
@@ -666,22 +670,6 @@
                 success: function() {
                     return true
                 }
-            });
-        });
-
-        $( document ).on( 'click', '.profile-header-info .visit-website', function() {
-
-            gtag( 'event', 'Visit Website - Profile Header', {
-                'event_category': 'Detail',
-                'event_label': $('.profile-name-tagline h1').text()
-            });
-        });
-
-        $( document ).on( 'click', '.profile-tab-container .visit-website', function() {
-
-            gtag( 'event', 'Visit Website - Sticky Profile Header', {
-                'event_category': 'Detail',
-                'event_label':  $('.profile-name-tagline h1').text()
             });
         });
 

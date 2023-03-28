@@ -29,7 +29,6 @@
                             <meta itemprop="item" content="{{ url()->current() }}">
                             <meta itemprop="position" content="3">
                         </li>
-                        <li class="last_update">Last updated {{ \Carbon\Carbon::parse(max(array_column($softwares->toArray(), 'updated')))->format('M d, Y') }}</li>
                     </ul>
                 </div>
                 <h1 itemprop="headline">Comparing {{ count($softwares) }} {{ $softwareCategory->name }} Products</h1>

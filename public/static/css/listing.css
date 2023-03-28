@@ -177,7 +177,7 @@ h3 a:hover,h3 a:focus,h3:hover span,h3:focus span,h3:hover a,h3:focus a,h3 span:
 .firm-description{display: flex;width: calc(100% - 230px);flex-direction: column;padding: 25px;}
 .firm-services{width:230px;border-left:1px solid var(--border-color);padding:25px 0 0 25px}
 .firm-short-description{min-height:110px;}
-.firm-services .firm-pricing,.firm-services .firm-employees,.firm-services .firm-founded,.firm-services .firm-location ,.firm-services .firm-focus {clear: both;position: relative;padding: 0;min-height: 24px;margin-bottom: 15px;line-height: 24px;display: flex;align-items: flex-start;gap: 10px;}
+.firm-services .firm-pricing,.firm-services .firm-employees,.firm-services .firm-founded,.firm-services .firm-location ,.firm-services .firm-focus {clear: both;position: relative;padding: 0;min-height: 24px;margin-bottom: 15px;line-height: 24px;display: flex;align-items: flex-start;gap: 10px;word-break: break-word;}
 .firm-services div i {display: inline-block;width: 24px;height: 24px;color: #757982;font-size: 12px;}
 .firm-services .custom_tooltip__container i{width: auto;height: auto}
 .firm-services .firm-pricing i.price-icon {content: url(https://assets.goodfirms.co/images/list-ic-rate.svg);}

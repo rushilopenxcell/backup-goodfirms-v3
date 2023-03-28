@@ -1,6 +1,6 @@
 <?php
-    $metaTitle = '404 - Not Found';
-    $metaDescription = 'Error page';
+$metaTitle = __('Not Found');
+$metaDescription = 'Error page';
 ?>
 @extends('layouts.default')
 
