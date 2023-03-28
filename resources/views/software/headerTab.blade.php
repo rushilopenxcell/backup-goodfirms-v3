@@ -66,7 +66,11 @@
                     <li class="features-tab">
                         <a href="#features">Features</a>
                     </li>
-
+                    @if($interview)
+                        <li class="interview-tab">
+                            <a href="#interview">Interview</a>
+                        </li>
+                    @endif
                     <li class="pricing-tab">
                         <a href="#pricing">Pricing</a>
                     </li>

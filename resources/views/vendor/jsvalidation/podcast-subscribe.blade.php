@@ -53,6 +53,7 @@ $("<?= $validator['selector']; ?>").each(function () {
                         $('.call-to-action-slide .close-slide').click();
                         notificationMessage(result.message,'alert-success');
                         $("#podcast-subscribe-form #email-error").hide();
+                        $(form).find('input[name="email"]').val('');
                     } else
                         notificationMessage(result.message,'alert-danger');
                 },

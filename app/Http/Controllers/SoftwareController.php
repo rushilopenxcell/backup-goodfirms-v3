@@ -47,7 +47,7 @@ class SoftwareController extends Controller
         $resources = Resource::where('software_id',$software['_id'])->where('platform',2)->where('is_published',true)->get()->toArray();
         $softwareInterview = SoftwareInterview::where('software_id',$software['_id'])->where('is_active',1)->first();
 
-        if (isset($interview) && !empty($interview))
+        if (isset($softwareInterview) && !empty($softwareInterview))
             $interview = $softwareInterview;
 
         /* Show screenshot of category wise by last url visited */
@@ -157,7 +157,7 @@ class SoftwareController extends Controller
         $metaDescription = substr(strip_tags($software['summary']), 0, 160);;
 
         if(request()->ajax())
-            return view('software.reviews', compact('software', 'reviews','softwareLists','softwareCategories'));
+            return view('software.reviews', compact('software', 'reviews','softwareLists','softwareCategories','interview'));
         else
             return view('software.profile', compact('software','resources','interview','reviews', 'featuredReview','softwareVideo', 'softwareSummary','softwareScreenshots', 'countries','softwareLists', 'softwareCategories','metaTitle', 'metaDescription'));
     }
