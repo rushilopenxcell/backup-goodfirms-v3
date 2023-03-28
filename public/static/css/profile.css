@@ -51,8 +51,9 @@ h1{font-size:24px;}
 .profile-tab-wrapper .blue-link{width:110px;height:36px}
 
 .read-more-summary,.show-all-location,.show-less-location{cursor:pointer;color: var(--primary);font-size: 15px;}
-.icon-wrapper{width:30px;display: flex;align-items: center;line-height: normal;height: 30px}
+.icon-wrapper{width:30px;display: flex;align-items: center;line-height: normal;}
 .profile-services .custom_tooltip{padding-bottom:10px}
+.profile-services .custom_tooltip__container{left:8px}
 .social-profile{display: flex;gap: 8px;}
 .location-header{display: flex;justify-content: space-between;align-items: center;}
 .location-title{display: flex;align-items: center;gap: 8px;}
@@ -160,7 +161,7 @@ h1{font-size:24px;}
 .featured-review-wrapper,.focus-wrapper,.interview-wrapper,.portfolio-wrapper,.ebooks-wrapper,.notClaimed-wrapper,.coreFeaturesWrapper,.pricing-wrapper,.all-reviews-wrapper{padding:20px 0 30px 0}
 h2{padding-bottom:20px;border-bottom: 1px solid var(--border-color);font-size:24px;margin-bottom: 30px;}
 .focus-wrapper h3{font-size:22px;line-height:26px;font-weight:400;margin-bottom: 25px;}
-.focus-area-legend{display: flex;gap: 11px 30px;flex-wrap: wrap;;padding-bottom: 20px;}
+.focus-area-legend{display: flex;gap: 11px 30px;flex-wrap: wrap;;padding-top: 20px;}
 .focus-area-legend li {}
 .carousel-inner .carousel-item .entity-focus-slider-legend::before, .focus-area-legend li::before {content: "";display: inline-block;width: 12px;height: 12px;background-color: #3142C0;margin-right: 10px;position: relative;top: 1px;}
 
@@ -452,6 +453,10 @@ ul.plan-package-feature-lists li::before {background: url(https://assets.goodfir
 .errorMsg{color: #E75454;background: #ffeaea;display: flex;width: 500px;margin-top: 15px;height: 52px;align-items: center;
 background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgeG1sbnM6dj0iaHR0cHM6Ly92ZWN0YS5pby9uYW5vIj48cGF0aCBkPSJNMTIgMGM2LjYyNyAwIDEyIDUuMzczIDEyIDEycy01LjM3MyAxMi0xMiAxMlMwIDE4LjYyNyAwIDEyIDUuMzczIDAgMTIgMHptNC43ODkgNy40MDRhLjgzLjgzIDAgMCAwLTEuMTcgMGwtMy40MjYgMy40MjUtMy40MjYtMy40MjVhLjgzLjgzIDAgMCAwLTEuMTcgMCAuODMuODMgMCAwIDAgMCAxLjE3TDExLjAyMSAxMmwtMy40MjUgMy40MjZhLjgzLjgzIDAgMCAwIDAgMS4xNy44My44MyAwIDAgMCAxLjE3IDBsMy40MjYtMy40MjUgMy40MjYgMy40MjVhLjgzLjgzIDAgMCAwIDEuMTcgMCAuODMuODMgMCAwIDAgMC0xLjE3TDEzLjM2MyAxMmwzLjQyNS0zLjQyNmEuODMuODMgMCAwIDAgMC0xLjE3eiIgZmlsbD0iI2U3NTQ1NCIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+);
 background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;border: 1px solid #FBD0D0;border-radius: var(--border-radius);}
+
+.profile-key-client ul li,.profile-key-client ol li,.profile-summary ul li,.profile-summary ol li{position:relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
+.profile-key-client ul li::before,.profile-key-client ol li::before,.profile-summary ul li::before,.profile-summary ol li::before{background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg)  0 1px no-repeat;height: 14px;
+    width: 10px;position: absolute;left:0;content: "";top: 5px}
 
 @media (min-width: 1025px) and (max-width: 1054px) {
     .portfolio-image-wrapper{height:155.05px}
