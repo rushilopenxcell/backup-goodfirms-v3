@@ -34,7 +34,7 @@ class CompanyProfile extends App
             if (strlen(strip_tags($html)) > 480) {
 
                 $dom = new DOMDocument();
-                $dom->loadHTML($html);
+                $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html);
                 $dom->preserveWhiteSpace = false;
                 $nodes = $dom->getElementsByTagName('*');
                 $firstTag = true;
@@ -223,22 +223,25 @@ class CompanyProfile extends App
         $clientFocus = $companyProfile->company_clients()->first();
         if((!is_null($clientFocus) && !empty($clientFocus)) && (($clientFocus->small + $clientFocus->midmarket + $clientFocus->enterprise) > 0)) {
 
-            if ($clientFocus->small > 0)
+            if ($clientFocus->enterprise > 0)
                 $focus->push(collect([
-                    'name' => 'Small Business(&lt; $10M)',
-                    'percentage' => $clientFocus->small
+                    'name' => 'Large Business(&gt; $1B)',
+                    'short_name' => 'Large Business',
+                    'percentage' => $clientFocus->enterprise
                 ]));
 
             if ($clientFocus->midmarket > 0)
                 $focus->push(collect([
                     'name' => 'Medium Business($10M - $1B)',
+                    'short_name' => 'Medium Business',
                     'percentage' => $clientFocus->midmarket
                 ]));
 
-            if ($clientFocus->enterprise > 0)
+            if ($clientFocus->small > 0)
                 $focus->push(collect([
-                    'name' => 'Large Business(&gt; $1B)',
-                    'percentage' => $clientFocus->enterprise
+                    'name' => 'Small Business(&lt; $10M)',
+                    'short_name' => 'Small Business',
+                    'percentage' => $clientFocus->small
                 ]));
         }
 
