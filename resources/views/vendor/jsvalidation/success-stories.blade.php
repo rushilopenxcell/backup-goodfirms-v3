@@ -54,6 +54,7 @@ $("<?= $validator['selector']; ?>").each(function () {
                         $('.call-to-action-slide .close-slide').click();
                         notificationMessage(result.message,'alert-success');
                         $("#success-stories-form #email-error").hide();
+                        $(form).find('input[name="email"]').val('');
                     } else
                         notificationMessage(result.message,'alert-danger');
                 },
