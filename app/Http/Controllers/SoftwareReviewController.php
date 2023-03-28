@@ -34,7 +34,7 @@ class SoftwareReviewController extends Controller
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
 
             if ($software) {
-                if (SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->where('is_active', '>', 0)->exists())
+                if (SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->exists())
                     return redirect()->route('writeReview')->with('error', 'Review is already submitted for this software');
             }
             $changeUrl = true;
@@ -54,22 +54,25 @@ class SoftwareReviewController extends Controller
         } else
             return redirect('writeReview')->with('error', 'Please select valid software');
 
-        if ($id) {
+        if ($id){
 
             if (SoftwareReview::isValidObjectId($id)) {
 
                 $review = SoftwareReview::where('_id', $id)->where('reviewer_id', (string)CheckSSO::user()->id)->where('is_active', 0)->first();
                 if (is_null($review))
                     return redirect()->route('software.reviewForm', ['softwareId' => $softwareId])->with('error', 'Invalid ID');
-                else {
+                else    {
 
                     if (isset($review['integrate_software']) && !empty($review['integrate_software']))
                         $integrate_software_lists = Software::whereIn('_id', $review['integrate_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
 
                     if (isset($review['used_software']) && !empty($review['used_software']))
                         $used_software_lists = Software::whereIn('_id', $review['used_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+
+                    return redirect()->route('software.review.updateForm', ['id' => $id]);
                 }
-            } else {
+            }
+            else    {
 
                 if ($token = SoftwareReviewRequest::where('software_review_id', '0')->where('token', (string)base64_decode($id))->first()) {
 
@@ -86,13 +89,14 @@ class SoftwareReviewController extends Controller
                     }
                 }
             }
-        } else {
+        }
+        else    {
 
             if ($software) {
 
                 $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('reviewer_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
                 if (isset($review->_id))
-                    return redirect()->route('software.review.add', ['softwareId' => $softwareId, 'id' => $review->_id]);
+                    return redirect()->route('software.review.updateForm', ['id' => $review->_id]);
             }
         }
 
@@ -205,10 +209,10 @@ class SoftwareReviewController extends Controller
     {
         $user = CheckSSO::user();
         $categories = $integrate_software_lists = $used_software_lists = [];
-        $review = SoftwareReview::where('_id', new ObjectId($id))->first();
+        $review = SoftwareReview::where('is_active', 0)->where('_id', new ObjectId($id))->first();
 
         if (is_null($review))
-            return redirect()->back()->with('error', 'Invalid Review');
+            return redirect(route('writeReview'))->with('error', 'Invalid review');
 
         if ($review['reviewer_id'] != $user->id)
             return redirect(route('writeReview'))->with('error', 'Invalid review');

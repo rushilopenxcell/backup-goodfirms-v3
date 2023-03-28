@@ -103,7 +103,11 @@
                                 </div>
 
                                 <div class="rating-button-area">
-                                    <a href="{{url('/review/company/add')}}/{{ $company->id }}/{{ $reviewId }}" class="back-link">Back</a>
+                                    @if(isset($isAddForm) && $isAddForm == true)
+                                        <a href="{{route('company.review.add',['companyId'=>$company->id,'id'=>$reviewId])}}" class="back-link">Back</a>
+                                    @else
+                                        <a href="{{route('company.review.updateForm',['id'=>$reviewId])}}" class="back-link">Back</a>
+                                    @endif
                                     <button type="submit" class="submit-button link-button">Next</button>
                                 </div>
                             </form>
