@@ -206,6 +206,9 @@ class SoftwareReviewController extends Controller
         if (is_null($review))
             return redirect()->back()->with('error', 'Invalid Review');
 
+        if ($review['reviewer_id'] != $user->id)
+            return redirect(route('writeReview'))->with('error', 'Invalid review');
+
         if (isset($review['integrate_software']) && !empty($review['integrate_software']))
             $integrate_software_lists = Software::whereIn('_id', $review['integrate_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
 
