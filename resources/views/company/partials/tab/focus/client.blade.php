@@ -13,7 +13,7 @@
             </div>
             <ul class="focus-area-legend">
                 @foreach($clientFocus as $focus)
-                    <li>{!! $focus->get('name') !!}</li>
+                    <li>{!! $focus->get('short_name') !!}</li>
                 @endforeach
             </ul>
             <div class="entity-slider-legend-container">

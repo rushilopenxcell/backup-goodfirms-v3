@@ -26,10 +26,10 @@ class SoftwareListingController extends Controller
             ->filterQuery($categorySlug)
             ->listingOrderBy($categorySlug)
             ->with('softwareUrl')
-            ->paginate(31);
+            ->paginate(34);
 
         if ($softwareCategory->related_categories)
-            $relatedCategories = SoftwareCategory::query()->whereIn('slug', $softwareCategory->related_categories)->get();
+            $relatedCategories = SoftwareCategory::whereIn('slug', $softwareCategory->related_categories)->get();
         else
             $relatedCategories = null;
 
