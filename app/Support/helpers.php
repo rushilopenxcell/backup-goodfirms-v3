@@ -264,6 +264,7 @@ if (!function_exists('extract_dom_html')) {
         $DOMDocument->removeChild($DOMDocument->doctype);
         $content = $DOMDocument->saveHTML();
         $content = str_replace('<html><body>', '', $content);
+        $content = str_replace('<?xml encoding="utf-8" ?>', '', $content);
         return str_replace('</body></html>', '', $content);
     }
 }
