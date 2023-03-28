@@ -183,6 +183,7 @@
                 $('.overview-tab').addClass('active');
 
                 $('.features-tab').removeClass('active');
+                $('.interview-tab').removeClass('active');
                 $('.pricing-tab').removeClass('active');
                 $('.reviews-tab').removeClass('active');
             }
@@ -190,6 +191,16 @@
                 $('.features-tab').addClass('active');
 
                 $('.overview-tab').removeClass('active');
+                $('.interview-tab').removeClass('active');
+                $('.pricing-tab').removeClass('active');
+                $('.reviews-tab').removeClass('active');
+            }
+
+            if (nav_tabs == '#interview'){
+                $('.interview-tab').addClass('active');
+
+                $('.overview-tab').removeClass('active');
+                $('.features-tab').removeClass('active');
                 $('.pricing-tab').removeClass('active');
                 $('.reviews-tab').removeClass('active');
             }
@@ -199,6 +210,7 @@
 
                 $('.overview-tab').removeClass('active');
                 $('.features-tab').removeClass('active');
+                $('.interview-tab').removeClass('active');
                 $('.reviews-tab').removeClass('active');
             }
 
@@ -207,6 +219,7 @@
 
                 $('.overview-tab').removeClass('active');
                 $('.features-tab').removeClass('active');
+                $('.interview-tab').removeClass('active');
                 $('.pricing-tab').removeClass('active');
             }
 
