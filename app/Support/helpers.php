@@ -188,7 +188,7 @@ if (!function_exists('close_tags')) {
 
     function close_tags(string $html): string
     {
-        $selfClosingTags = ['area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'];
+        $selfClosingTags = ['area','base','br','col','command','embed','hr','img','input','keygen','link','meta','param','source','track','wbr'];
         preg_match_all('#<([a-z]+)(?: .*)?(?<![/|/ ])>#iU', $html, $result);
         $openedtags = array_diff($result[1], $selfClosingTags);
 
@@ -208,6 +208,23 @@ if (!function_exists('close_tags')) {
             else
                 unset($closedtags[array_search($openedtags[$i], $closedtags)]);
         }
+
+        return $html;
+    }
+}
+
+if (!function_exists('remove_empty_tags_regex_patch')) {
+
+    function remove_empty_tags_regex_patch(string $html): string
+    {
+        $html = str_replace('         ', ' ', $html);
+        $html = str_replace('&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;', '&nbsp;', $html);
+        $html = str_replace('&thinsp; &thinsp; &thinsp; &thinsp; &thinsp; &thinsp; &thinsp; &thinsp;', '&thinsp;', $html);
+        $html = str_replace('&ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp; &ensp;', '&ensp;', $html);
+        $html = str_replace('&emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp; &emsp;', '&ensp;', $html);
+        $html = str_replace('&#8201; &#8201; &#8201; &#8201; &#8201; &#8201; &#8201; &#8201;', '&#8201;', $html);
+        $html = str_replace('&#8194; &#8194; &#8194; &#8194; &#8194; &#8194; &#8194; &#8194;', '&#8194;', $html);
+        $html = str_replace('&#8195; &#8195; &#8195; &#8195; &#8195; &#8195; &#8195; &#8195;', '&#8195;', $html);
 
         return $html;
     }
@@ -235,6 +252,7 @@ if (!function_exists('clean_html')) {
         $html = preg_replace('/(<[^>]+) class=".*?"/i', '$1', $html);
         $html = preg_replace('/(<[^>]+) id=".*?"/i', '$1', $html);
         $html = str_replace( array( '<body>', '</body>' ), '', $html );
+        $html = remove_empty_tags_regex_patch($html);
         return remove_empty_tags(close_tags(remove_empty_tags($html)));
     }
 }

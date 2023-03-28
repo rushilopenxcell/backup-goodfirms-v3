@@ -4,7 +4,7 @@
             <h3>Client Focus</h3>
             <ul class="focus-area-legend">
                 @foreach($clientFocus as $focus)
-                    <li>{!! $focus->get('name') !!}</li>
+                    <li>{!! $focus->get('short_name') !!}</li>
                 @endforeach
             </ul>
             <div class="entity-chart-container entity-focus-area-section-chart">
