@@ -157,6 +157,7 @@ return [
     'allowed_software_filters' => [
         'features',
         'pricing' => [
+            'Free' => 'Free',
             'Monthly Payment' => 'Monthly Payment',
             'Annual Subscription' => 'Annual Subscription',
             'Quote Based' => 'Quote Based',
