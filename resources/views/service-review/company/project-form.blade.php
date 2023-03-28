@@ -65,16 +65,16 @@
                                     @enderror
                                 </div>
                                 <div class="form-group">
-                                    <label for="industry" class="required">Select project industry</label>
-                                    <select class="form-select" name="industry_id" id="industry">
+                                    <label for="industry_id" class="required">Select project industry</label>
+                                    <select class="form-select" name="industry_id" id="industry_id">
                                         <option></option>
                                         @foreach($industries as $ind_id => $industry)
                                             <option
                                                 value="{{$ind_id}}" {{ old('industry_id', $review->industry_id ?? "") == $ind_id ? 'selected' : '' }}>{{ $industry }}</option>
                                         @endforeach
                                     </select>
-                                    @error('industry')
-                                    <label for="industry" class="error">{{ $message }}</label>
+                                    @error('industry_id')
+                                    <label for="industry_id" class="error">{{ $message }}</label>
                                     @enderror
                                 </div>
                                 <div class="form-group">
