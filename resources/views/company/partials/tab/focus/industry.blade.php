@@ -2,11 +2,6 @@
     @if(!$industryFoci->isEmpty())
         <div class="industry-focus-container">
             <h3>Industry Focus</h3>
-            <ul class="focus-area-legend">
-                @foreach($industryFoci->slice(0, 5) as $industryFocus)
-                    <li>{{ $industryFocus->industry->name }}</li>
-                @endforeach
-            </ul>
             <div class="entity-chart-container entity-focus-area-section-chart">
                 @php $otherIndustryFocus = 0; @endphp
 
@@ -27,8 +22,12 @@
                          style="width: {{$otherIndustryFocus}}%">{{$otherIndustryFocus}}%
                     </div>
                 @endif
-
             </div>
+            <ul class="focus-area-legend">
+                @foreach($industryFoci->slice(0, 5) as $industryFocus)
+                    <li>{{ $industryFocus->industry->name }}</li>
+                @endforeach
+            </ul>
             <div class="entity-slider-legend-container">
                 <div id="carouselIndustriesFocus{{$company->id}}"
                      class="carousel slide entity-industries-focus-slider" data-ride="carousel"
