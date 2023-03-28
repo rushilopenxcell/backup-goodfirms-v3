@@ -95,15 +95,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms is a B2B reviews and research platform
-                                                    that helps service seekers and buyers choose one of the best
-                                                    companies or software. The platform aims to help businesses make
-                                                    informed decisions when selecting a service provider or software by
-                                                    providing in-depth information and reviews from real clients.
-                                                    Simultaneously, it assists IT companies and software vendors boost
-                                                    user acquisition, market share, and brand visibility. GoodFirms, as
-                                                    the name recommends, is a devoted network of "performing" IT
-                                                    companies and software solutions.
+                                                <p>GoodFirms is a B2B Reviews & Ratings platform that helps buyers make informed decisions by providing detailed insights of IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility.
                                                 </p>
                                             </div>
                                         </div>
@@ -126,14 +118,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms is free for users to browse the top
-                                                    companies/software in various domains such as mobile app, software,
-                                                    web, eCommerce, blockchain etc. and select the one that fits their
-                                                    requirements and budget. Similarly, the companies/software can
-                                                    become free members at GoodFirms owning their profile. Moreover,
-                                                    they can get the rating and reviews listed by their clients for
-                                                    multiple projects to increase their rapport and showcase their
-                                                    portfolio for users to peruse.
+                                                <p>Yes, GoodFirms is a free platform where users can browse and choose top companies or software in various domains. With GoodFirms, businesses can create a free profile to showcase their portfolio, reviews and ratings.
                                                 </p>
                                             </div>
                                         </div>
@@ -191,14 +176,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms lists the top performing companies and
-                                                    software of various IT domains according to their ranks obtained in
-                                                    the research process. Seekers can browse GoodFirms’ categories for
-                                                    outsourcing various services/software solutions with verified
-                                                    reviews. The seekers can even compare the prices of different
-                                                    companies for similar services and products. Hence, it becomes a
-                                                    huge reduction of tasks for the service/software seekers to find an
-                                                    authenticated company/product online for their businesses.
+                                                <p>GoodFirms simplifies the task of finding the best IT company and software solutions for your business by ranking them based on an unbiased and accurate research methodology. Buyers can browse categories, compare prices and read verified reviews to make informed decisions.
                                                 </p>
                                             </div>
                                         </div>
@@ -221,15 +199,8 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms serves as an all-in-one search platform
-                                                    for online service/software solution seekers, thereby cumulating
-                                                    potential web traffic for the vendors. Basically, GoodFirms
-                                                    functions as the bridge between the clients and the software
-                                                    companies & products. Thus, IT companies and products can take the
-                                                    opportunity to showcase their work to the right audience by <a
-                                                        href="https://www.goodfirms.co/users/signup" target="_blank">getting
-                                                        registered with GoodFirms</a> and leverage this massive exposure
-                                                    to convert leads.
+                                                <p>GoodFirms offers various features such as authentic client reviews, trusted ratings, and verified insights that service providers can use to boost their credibility, visibility, and reach the right audience for lead conversion. By <a href="https://www.goodfirms.co/users/signup" target="_blank">registering on GoodFirms</a>, companies can increase their market share, user acquisition, and brand visibility, resulting in increased sales and revenue.
+
                                                 </p>
                                             </div>
                                         </div>
@@ -253,17 +224,15 @@
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
                                                 <ul>
-                                                    <li>Our prices are low compared to our competitors. We charge per
-                                                        category selection and not per web page.
+                                                    <li>Holistic Listing: We list software products & Companies from multiple industries allowing businesses to find all the services they need in one place, rather than having to search for multiple platforms.
                                                     </li>
-                                                    <li>Our review process is short as compared to our competitors.</li>
-                                                    <li>Our one of the ways of collecting reviews is: we directly
-                                                        contact a company’s client and take note of his/her experience.
+                                                    <li>Global presence: We have service providers listed from all over the world, allowing buyers to find the best service providers regardless of their location.</li>
+                                                    <li>Verified Reviews and Ratings: We ensure authenticity by verifying each review and rating with a strict process before publishing it on the platform.
                                                     </li>
-                                                    <li>We accept Video Testimonials, Corporate Videos, and Portfolio
-                                                        related Videos.
+                                                    <li>In-depth Research: We research each listed company and analyse their expertise, experience, and market presence. This ensures that businesses get a thorough understanding of each service provider's capabilities.
                                                     </li>
-                                                    <li>We have an extra section – Company Certifications.</li>
+                                                    <li>Free and Transparent: GoodFirms is a completely free platform, and all information is transparently available to users. We don't have any hidden fees or biases.
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>

@@ -77,7 +77,7 @@
 
                 <section class="goodfirms-process">
                     <div class="container">
-                        <h2>GoodFirms proven Growth path for Vendors</h2>
+                        <h2>GoodFirms proven growth path for vendors</h2>
                         <div class="process-flow">
                             <div class="process-block">
                                 <div class="single-block">
@@ -109,7 +109,7 @@
                                 </div>
                                 <div class="block-content">
                                     <h4>Build Your Profile</h4>
-                                    <p>Add reviews, portfolios, CEO interviews to build a compelling profile.</p>
+                                    <p>Add reviews, portfolios, CEO interviews and more to build a compelling profile.</p>
                                     <a href="{{ route('static.build-your-profile') }}">Learn more</a>
                                 </div>
                             </div>
@@ -226,7 +226,7 @@
                     <div class="container">
                         <div class="write-review-wrapper">
                             <div class="write-review-description">
-                                <h2>Let's Get you started today</h2>
+                                <h2>Let's get you started today</h2>
                                 <p>Gain exposure to thousands of service seekers and software buyers by showcasing your work through verified reviews and portfolios. Stand out from the competition and grow your business with GoodFirms.</p>
                                 <a href="{{ $userSignupUrl }}" class="link-button review-link {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Get Listed</a>
                             </div>
