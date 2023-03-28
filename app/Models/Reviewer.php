@@ -93,6 +93,6 @@ class Reviewer extends Authenticatable implements MustWelcomeEmail
 
     public function companyReview($companyId): HasMany
     {
-        return $this->companyReviews()->where('company_profile_id', $companyId)->where('publish_status', '>', 0);
+        return $this->companyReviews()->where('company_profile_id', $companyId);
     }
 }
