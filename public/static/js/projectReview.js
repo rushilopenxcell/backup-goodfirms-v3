@@ -52,7 +52,7 @@ $("#review-product").validate({
         "cost": {
             required: true,
         },
-        "industry": {
+        "industry_id": {
             required: true,
         },
         "project_status": {
@@ -79,7 +79,7 @@ $("#review-product").validate({
         "cost": {
             required: "Please select cost of project",
         },
-        "industry": {
+        "industry_id": {
             required: "Please select industry",
         },
         "project_status": {
