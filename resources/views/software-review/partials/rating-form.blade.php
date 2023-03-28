@@ -93,7 +93,11 @@
                                 </div>
 
                                 <div class="rating-button-area">
-                                    <a href="{{ route('software.reviewForm', ['softwareId' => $software->id, 'id' => $id]) }}" class="back-link">Back</a>
+                                    @if(isset($isAddForm) && $isAddForm == true)
+                                        <a href="{{ route('software.reviewForm', ['softwareId' => $software->id, 'id' => $id]) }}" class="back-link">Back</a>
+                                    @else
+                                        <a href="{{route('software.review.updateForm',['id'=>$id])}}" class="back-link">Back</a>
+                                    @endif
                                     <button type="submit" class="submit-button link-button">Next</button>
                                 </div>
                             </form>
