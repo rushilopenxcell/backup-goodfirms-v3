@@ -55,6 +55,7 @@ $("<?= $validator['selector']; ?>").each(function () {
                         notificationMessage(result.message,'alert-success');
                         $("#participate-action").removeClass("spin");
                         $("#participate-form #email-error").hide();
+                        $(form).find('input[name="email"]').val('');
                     } else
                         notificationMessage(result.message,'alert-danger');
                 },
