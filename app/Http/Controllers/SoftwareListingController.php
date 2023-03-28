@@ -28,7 +28,13 @@ class SoftwareListingController extends Controller
             ->with('softwareUrl')
             ->paginate(31);
 
+        if ($softwareCategory->related_categories)
+            $relatedCategories = SoftwareCategory::query()->whereIn('slug', $softwareCategory->related_categories)->get();
+        else
+            $relatedCategories = null;
+
         $this->set('softwareCategory', $softwareCategory);
+        $this->set('relatedCategories', $relatedCategories);
         $this->set('softwares', $software);
         $this->set('metaTitle', $softwareCategory['meta_title']);
         $this->set('metaDescription', $softwareCategory['meta_description']);
