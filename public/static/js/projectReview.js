@@ -19,7 +19,7 @@ function countChar(val, ele, count) {
 }
 
 $('select').select2();
-$('select#industry').select2({
+$('select#industry_id').select2({
     width: 'element',
     placeholder: "Select industry"
 });
