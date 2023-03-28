@@ -33,6 +33,10 @@ class SoftwareReviewController extends Controller
             if ($software == null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
 
+            if ($software) {
+                if (SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->where('is_active', '>', 0)->exists())
+                    return redirect()->route('writeReview')->with('error', 'Review is already submitted for this software');
+            }
             $changeUrl = true;
 
             foreach ($software['categories'] as $value) {
