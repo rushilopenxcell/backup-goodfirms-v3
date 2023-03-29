@@ -4,7 +4,7 @@
         @foreach ($softwareMenus as $softwareMenu)
 
             <url>
-                <loc>{{ url('/' . $softwareMenu->slug . '/') }}</loc>
+                <loc>{{ route('software.listing', ['slug' => $softwareMenu->slug]) . '/' }}</loc>
                 <lastmod>{{ \Carbon\Carbon::now()->format('Y-m-d') }}</lastmod>
                 <changefreq>daily</changefreq>
                 <priority>0.8</priority>
