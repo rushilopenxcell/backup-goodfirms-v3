@@ -3,11 +3,9 @@
 @include('company.partials.header')
 @include('company.partials.tab')
 @include('company.partials.tab.overview')
-@include('company.partials.tab.focus-area')
 
 
-@include('company.interview')
-@include('company.portfolios')
+
 @include('company.reviews')
 @include('company.noreviews')
 @include('company.ebooks')
@@ -17,14 +15,20 @@
         @yield('companyHeader')
         @yield('companyTab')
         @yield('companyTabOverview')
-        @yield('companyTabFocus')
 
-        @if($interview)
-            @yield('interview')
+        @if((isset($serviceFoci) && $serviceFoci->isNotEmpty()) || (isset($clientFocus) && $clientFocus->isNotEmpty()) || (isset($industryFoci) && $industryFoci->isNotEmpty()))
+            @include('company.partials.tab.focus-area')
+            @yield('companyTabFocus')
         @endif
 
-        @if($companyPortfolios)
-            @yield('portfolios')
+        @isset($interview)
+            @include('company.partials.tab.interview')
+            @yield('companyTabInterview')
+        @endisset
+
+        @if((isset($keyClients) && $keyClients->isNotEmpty()) || (isset($companyPortfolio) && $companyPortfolio->isNotEmpty()))
+            @include('company.partials.tab.portfolios')
+            @yield('companyTabPortfolio')
         @endif
 
         @if($nonFeaturedReviews->count())
@@ -287,10 +291,6 @@
             $( '.portfolio-preview' ).find( '.portfolio-meta-container' ).html( container.find( '.portfolio-meta-card' ).html() );
             $( '.portfolio-preview' ).addClass('show');
 
-            $('.portfolio-images-container img').each(function () {
-                $(this).attr('src', $(this).attr('imgSrc'));
-                $(this).attr('alt', $(this).attr('alt'));
-            });
             container = $( '.portfolio-preview' );
             let scrollAmount = container.offset().top - 25;
             $( 'html, body' ).animate({

@@ -12,14 +12,15 @@
             @endif
         @endif
 
-        @if(isset($certificates) && !$certificates->isEmpty())
+        @if(isset($certificates) && $certificates->isNotEmpty())
             <div class="certifications-wrapper hide">
                 <h4 class="sub-option-title">Certifications</h4>
                 <div class="certifications-section">
                     @foreach( $certificates as $certificate )
                         <div class="entity-certificate">
-                            <img class="entity-certificate-img lazy"
-                                 data-src="{{ asset_url('certificates/' . $certificate, true) }}">
+                            <img alt="{{ $certificate->name }}"
+                                 class="entity-certificate-img lazy"
+                                 data-src="{{ $certificate->image }}">
                         </div>
                     @endforeach
                 </div>

@@ -84,16 +84,15 @@ class CompaniesController extends Controller
             'industryFoci' => $industryFoci,
             'keyClients' => $keyClients,
             'certificates' => $certificates,
-            'industries' => $industries,
             'resources' => $resources,
-            'companyPortfolios' => $companyPortfolios) = CompanyProfile::getCompanyDetailInformation($company);
+            'companyPortfolio' => $companyPortfolio) = CompanyProfile::getCompanyDetailInformation($company);
 
         list('metaTitle' => $metaTitle, 'metaDescription' => $metaDescription) = CompanyProfile::getCompanyMetaDetails($company, $featuredReview, $nonFeaturedReviews);
 
         if (request()->ajax())
             return view('company.reviews', compact('company', 'userFoci', 'nonFeaturedReviews'));
         else
-            return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'keyClients', 'certificates', 'companyPortfolios', 'industries', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
+            return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'keyClients', 'certificates', 'companyPortfolio', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
     }
 
     public function resourceDownload($slug = ""): Response|Application|RedirectResponse|ResponseFactory

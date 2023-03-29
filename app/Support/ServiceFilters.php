@@ -59,9 +59,9 @@ class ServiceFilters
         return $categories;
     }
 
-    public static function getServiceIndustries()
+    public static function getServiceIndustries(): array
     {
-        if (!Cache::get('industries')) {
+        if (empty(Cache::get('industries', []))) {
 
             $industriesList = Industry::all('id', 'name')
                 ->pluck('name', 'id')
@@ -69,7 +69,7 @@ class ServiceFilters
 
             Cache::put('industries', $industriesList);
         } else
-            $industriesList = Cache::get('industries');
+            $industriesList = Cache::get('industries', []);
 
         return $industriesList;
     }

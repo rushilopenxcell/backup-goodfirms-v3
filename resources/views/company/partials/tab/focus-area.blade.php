@@ -1,22 +1,25 @@
 @section('companyTabFocus')
-    @if((!$serviceFoci->isEmpty()) || ((!empty($clientFocus) && ( $clientFocus->enterprise > 0 || $clientFocus->midmarket > 0 || $clientFocus->small > 0 ) ) || !$industryFoci->isEmpty()))
-        <section id="focus" class="focus-wrapper">
-            <div class="container">
-                <h2>Focus Areas<button type="button" class="collapse"></button></h2>
+    <section id="focus" class="focus-wrapper">
+        <div class="container">
+            <h2>Focus Areas<button type="button" class="collapse"></button></h2>
+            @if(isset($serviceFoci) && $serviceFoci->isNotEmpty())
                 @include('company.partials.tab.focus.service')
                 @yield('companyFocusService')
+            @endif
 
-                @if((isset($clientFocus) && $clientFocus->isNotEmpty()) || (isset($industryFoci) && $industryFoci->isNotEmpty()))
-                    <div class="client-industry-focus-container">
-
+            @if((isset($clientFocus) && $clientFocus->isNotEmpty()) || (isset($industryFoci) && $industryFoci->isNotEmpty()))
+                <div class="client-industry-focus-container">
+                    @if(isset($clientFocus) && $clientFocus->isNotEmpty())
                         @include('company.partials.tab.focus.client')
-                        @include('company.partials.tab.focus.industry')
-
                         @yield('companyFocusClient')
+                    @endif
+
+                    @if(isset($industryFoci) && $industryFoci->isNotEmpty())
+                        @include('company.partials.tab.focus.industry')
                         @yield('companyFocusIndustry')
-                    </div>
-                @endif
-            </div>
-        </section>
-    @endif
+                    @endif
+                </div>
+            @endif
+        </div>
+    </section>
 @endsection
