@@ -33,9 +33,12 @@ class SoftwareListingController extends Controller
         else
             $relatedCategories = null;
 
+        $last_update = Software::getLatestUpdatedRecord($softwareCategory);
+
         $this->set('softwareCategory', $softwareCategory);
         $this->set('relatedCategories', $relatedCategories);
         $this->set('softwares', $software);
+        $this->set('last_update', $last_update);
         $this->set('metaTitle', $softwareCategory['meta_title']);
         $this->set('metaDescription', $softwareCategory['meta_description']);
         $this->set('metaKeywords', $softwareCategory['meta_keywords']);

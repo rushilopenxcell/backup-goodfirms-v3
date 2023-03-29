@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\SoftwareFilters;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Jenssegers\Mongodb\Relations\HasOne;
 use Illuminate\Database\Eloquent\Builder;
@@ -44,6 +45,40 @@ class Software extends MongoApp
             return '/software/' . $newSlugs[$key];
         } else
             return '';
+    }
+
+    public static function getLatestUpdatedRecord(SoftwareCategory $category)
+    {
+        $updated_date = Software::where([
+            'categories.type' => $category->slug,
+            'is_active' => true
+        ])->orderByDesc('updated')->first(['updated']);
+
+        if (isset($updated_date->updated) && $updated_date->updated instanceof Carbon)
+        {
+            if($updated_date->timestamp < 1675845000)
+                $updated_date =  '1675845000';
+        }
+        else
+        {
+            if($updated_date < 1675845000)
+                $updated_date =  '1675845000';
+        }
+
+        if (isset($category->updated) && $category->updated instanceof Carbon)
+        {
+            if ($category->updated > $updated_date)
+                $updated_date = $category->updated;
+        }
+        else
+        {
+            if ($category->updated > $updated_date)
+                $updated_date = $category->updated;
+        }
+
+
+        return $updated_date;
+
     }
 
     public function softwareUrl(): HasOne
