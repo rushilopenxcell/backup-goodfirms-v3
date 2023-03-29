@@ -180,7 +180,10 @@
     </main>
     @yield('author')
     </div>
-    @yield('similarResource')
+    @if(isset($recentResearches) && !$recentResearches->isEmpty())
+        @include('researches.partials.similar-researches')
+        @yield('similarResearches')
+    @endif
 @endsection
 
 @section('css')
