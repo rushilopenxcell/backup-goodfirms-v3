@@ -37,14 +37,31 @@ class ServiceReviewController extends Controller
             if (ctype_digit($id)) {
                 $company = CompanyProfile::where('is_active', true)->where('id', $id)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating']);
                 if ($company) {
-                    if (CheckSSO::user()->companyReview($company->id)->exists())
-                        return redirect()->route('writeReview')->with('error', 'Review is already submitted for this company');
+                    $reviewRecord = CheckSSO::user()->companyReview($company->id)->first(['id','publish_status']);
+                    if(!is_null($reviewRecord))
+                    {
+                        if($reviewRecord->publish_status == 0)
+                            return redirect()->route('company.review.updateForm', ['id' => $reviewRecord->id]);
+                        else if($reviewRecord->publish_status == 1)
+                            return redirect()->route('writeReview')->with('error', 'Review is already published for this company');
+                        else
+                            return redirect()->route('writeReview')->with('error', 'Your review has been rejected');
+                    }
                 }
             } else {
                 $software = Software::where('is_active', true)->where('_id', $id)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average']);
                 if ($software) {
-                    if (SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->exists())
-                        return redirect()->route('writeReview')->with('error', 'Review is already submitted for this software');
+
+                    $reviewRecord =  SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
+                    if(!is_null($reviewRecord))
+                    {
+                        if($reviewRecord->is_active == 0)
+                            return redirect()->route('software.review.updateForm', ['id' => $reviewRecord->_id]);
+                        else if($reviewRecord->is_active == 1)
+                            return redirect()->route('writeReview')->with('error', 'Review is already published for this software');
+                        else
+                            return redirect()->route('writeReview')->with('error', 'Your review has been rejected');
+                    }
                 }
             }
 
@@ -92,8 +109,16 @@ class ServiceReviewController extends Controller
             if ($company == null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
 
-            if ($user->companyReview($companyId)->exists())
-                return redirect()->route('writeReview')->with('error', 'Review is already submitted for this company');
+            $reviewRecord = $user->companyReview($companyId)->first(['id','publish_status']);
+            if(!is_null($reviewRecord))
+            {
+                if($reviewRecord->publish_status == 0)
+                    return redirect()->route('company.review.updateForm', ['id' => $reviewRecord->id]);
+                else if($reviewRecord->publish_status == 1)
+                    return redirect()->route('writeReview')->with('error', 'Review is already published for this company');
+                else
+                    return redirect()->route('writeReview')->with('error', 'Your review has been rejected');
+            }
 
             if (!Cache::get('industries')) {
 
