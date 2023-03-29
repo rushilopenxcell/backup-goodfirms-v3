@@ -2,11 +2,6 @@
     @if(!$serviceFoci->isEmpty())
         <div class="focus-container service-focus-container">
             <h3>Service Focus</h3>
-            <ul class="focus-area-legend">
-                @foreach($serviceFoci->slice(0, 5) as $serviceFocus)
-                    <li>{{ $serviceFocus->category->name }}</li>
-                @endforeach
-            </ul>
             <div class="entity-chart-container entity-focus-area-section-chart">
                 @foreach($serviceFoci->slice(0, 5) as $serviceFocus)
                     <div class="entity-chart-bar custom_tooltip"
@@ -23,6 +18,11 @@
                     </div>
                 @endif
             </div>
+            <ul class="focus-area-legend">
+                @foreach($serviceFoci->slice(0, 5) as $serviceFocus)
+                    <li>{{ $serviceFocus->category->name }}</li>
+                @endforeach
+            </ul>
             <div class="entity-slider-legend-container">
                 <div id="carouselServiceFocus_{{$company->id}}"
                      class="carousel slide entity-service-focus-slider" data-ride="carousel"
