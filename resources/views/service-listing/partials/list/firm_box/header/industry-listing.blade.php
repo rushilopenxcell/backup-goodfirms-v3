@@ -1,4 +1,6 @@
 <div class="firm-header">
+    <meta itemprop="name" content="{{ $company['company_name'] }}" />
+    <meta itemprop="url" content="{{ route('company.profile', ['slug' => $company['slug']]) }}" />
     <?php
         if ($company['sponsor_type'] > 0) {
 

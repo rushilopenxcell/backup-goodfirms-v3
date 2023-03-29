@@ -1,4 +1,6 @@
 <div class="firm-header">
+    <meta itemprop="name" content="{{ $software->name }}" />
+    <meta itemprop="url" content="{{ route('software.profile', $software->slug) }}" />
     @if($software->is_featured == 2 || $software->is_sponsored == true)
         <a class="visit-website firm-logo" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}" target="_blank">
             <img data-src="{{ $software->logo }}" class="lazy" alt="{{ $software->name }}">

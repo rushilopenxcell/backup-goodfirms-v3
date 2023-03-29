@@ -99,7 +99,7 @@ use Carbon\Carbon;
 
             @if( $last_update )
                 <li class="last_update">
-                    <div>{!! $total_firms !!}&nbsp;&nbsp;|&nbsp;&nbsp;Last updated: {{ Carbon::now()->format('M j, Y') }}</div>
+                    <div>{!! $total_firms !!}&nbsp;&nbsp;|&nbsp;&nbsp;Last updated: {{ Carbon::parse($last_update)->format('M j, Y') }}</div>
                 </li>
             @endif
         </ul>
