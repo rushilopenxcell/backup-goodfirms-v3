@@ -1,7 +1,7 @@
 
 h1{font-size:46px;margin-bottom:15px;line-height: normal;}
 #static-banner-image{position: relative;padding-top:65px; height: 410px;background: var(--background);}
-#static-banner-image p{margin-bottom:20px;color:var(--gray);font-weight:600;}
+#static-banner-image p{margin-bottom:20px;color:var(--gray);}
 .page-container{display: flex; justify-content: space-between;position: relative;z-index: 1}
 .page-info{max-width:580px}
 .static-image-top-left {position: absolute;left: 0;top: 0;display: flex;}

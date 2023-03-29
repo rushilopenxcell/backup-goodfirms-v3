@@ -43,9 +43,9 @@ class ServiceReviewController extends Controller
                         if($reviewRecord->publish_status == 0)
                             return redirect()->route('company.review.updateForm', ['id' => $reviewRecord->id]);
                         else if($reviewRecord->publish_status == 1)
-                            return redirect()->route('writeReview')->with('error', 'Review is already published for this company');
+                            return redirect()->route('writeReview')->with('error', trans('messages.company_review_publish'));
                         else
-                            return redirect()->route('writeReview')->with('error', 'Your review has been rejected');
+                            return redirect()->route('writeReview')->with('error', trans('messages.company_review_reject'));
                     }
                 }
             } else {
@@ -58,9 +58,9 @@ class ServiceReviewController extends Controller
                         if($reviewRecord->is_active == 0)
                             return redirect()->route('software.review.updateForm', ['id' => $reviewRecord->_id]);
                         else if($reviewRecord->is_active == 1)
-                            return redirect()->route('writeReview')->with('error', 'Review is already published for this software');
+                            return redirect()->route('writeReview')->with('error', trans('messages.software_review_publish'));
                         else
-                            return redirect()->route('writeReview')->with('error', 'Your review has been rejected');
+                            return redirect()->route('writeReview')->with('error', trans('messages.software_review_reject'));
                     }
                 }
             }
@@ -115,9 +115,9 @@ class ServiceReviewController extends Controller
                 if($reviewRecord->publish_status == 0)
                     return redirect()->route('company.review.updateForm', ['id' => $reviewRecord->id]);
                 else if($reviewRecord->publish_status == 1)
-                    return redirect()->route('writeReview')->with('error', 'Review is already published for this company');
+                    return redirect()->route('writeReview')->with('error', trans('messages.company_review_publish'));
                 else
-                    return redirect()->route('writeReview')->with('error', 'Your review has been rejected');
+                    return redirect()->route('writeReview')->with('error', trans('messages.company_review_reject'));
             }
 
             if (!Cache::get('industries')) {
