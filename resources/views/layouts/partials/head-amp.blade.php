@@ -60,7 +60,7 @@
              "name":"GoodFirms",
              "logo": {
                 "@type": "ImageObject",
-                "url": "https://www.goodfirms.co/img/goodfirm-n-logo.png"
+                "url": "https://assets.goodfirms.co/images/goodfirms.png"
              }
          }
      }
