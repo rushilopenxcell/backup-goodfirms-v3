@@ -4,6 +4,7 @@
 @include('researches.partials.author')
 
 @section('content')
+    <div itemscope itemtype="https://schema.org/Article">
     @yield('researchHeader')
     <main class="article-content-wrapper">
         <div class="container">
@@ -26,7 +27,7 @@
         </div>
     </main>
     @yield('author')
-
+    </div>
     @if(isset($recentResearches) && !$recentResearches->isEmpty())
         @include('researches.partials.similar-researches')
         @yield('similarResearches')
