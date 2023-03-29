@@ -1,3 +1,6 @@
+@php
+    use Carbon\Carbon;
+@endphp
 @extends('layouts.default')
 
 @include('blogs.partials.listing.header')
@@ -27,6 +30,19 @@
 @endsection
 
 @section('js')
+    <script type="application/ld+json">
+        {
+            "@context":"https://schema.org/",
+            "@type":["WebPage","CollectionPage"],
+            "@id":"https://www.goodfirms.co/blog/#webpage",
+            "url":"https://www.goodfirms.co/blog",
+            "name":"Mobile App, Web Development & Software Blogs | GoodFirms",
+            "keywords": "News Web Design, Website design blogs, web development blogs, software blogs, mobile app development blogs, software development blogs, app development blog",
+            "datePublished":"2016-07-09",
+            "dateModified":"{{ Carbon::now()->format('Y-m-d') }}",
+            "description":"As we research and review firms, we present updated lists of software and services in 2021. We also focus on the latest technologies in mobile app development, web design & development, software trends, and industry news & blogs."
+        }
+    </script>
     <script type="text/javascript">
         $.when(
             $.getScript( "{{ asset_url('static/js/jsvalidation/jsvalidation.min.js', true) }}" ),
