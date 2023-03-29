@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\ArrayUtility;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -326,6 +327,16 @@ class Location extends App
         }
 
         return $companiesLocations;
+    }
+
+    public static function getCompanyDetailLocations(CompanyProfile $companyProfile): Collection
+    {
+        return $companyProfile
+            ->locations()
+            ->where('country_name', '!=', '')
+            ->where('street', '!=', '')
+            ->with(['province', 'town'])
+            ->get();
     }
 
     public static function getIndustryCompanyLocation($companiesId = []): array
