@@ -9,10 +9,11 @@
 @include('researches.partials.similar-researches')
 {{--//@extends('layouts.amp-source')--}}
 @section('content')
+    <div itemscope itemtype="https://schema.org/Article">
     @yield('researchHeader')
     <main class="article-content-wrapper">
         <div class="container">
-            <div class="article-content">
+            <div class="article-content nofollow" itemprop="description">
                 <div class="col-md-12 no-padding researchwidth">
                     <p>
                         Outsourcing to India? GoodFirms conducted in-depth research to find key outsourcing challenges faced by businesses. To successfully implement your outsourcing project & to address these below listed pressing challenges, pick a GoodFirms recommended outsourcing company.
@@ -119,6 +120,7 @@
 
     </main>
     @yield('author')
+    </div>
     @yield('similarResource')
 @endsection
 

@@ -9,10 +9,11 @@
 @include('researches.partials.similar-researches')
 {{--//@extends('layouts.amp-source')--}}
 @section('content')
+    <div itemscope itemtype="https://schema.org/Article">
     @yield('researchHeader')
     <main class="article-content-wrapper">
         <div class="container">
-            <div class="article-content">
+            <div class="article-content nofollow" itemprop="description">
                 <div class="sections-main-title">
                     <h2>Factors to Consider Before Selecting the Right Mobile Application Development Platform</h2>
                 </div>
@@ -116,6 +117,7 @@
         </div>
     </main>
     @yield('author')
+    </div>
     @yield('similarResource')
 @endsection
 
