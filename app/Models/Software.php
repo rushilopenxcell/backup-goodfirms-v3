@@ -102,4 +102,9 @@ class Software extends MongoApp
                     $query->whereIn('Users', $filterUsersCondition);
             });
     }
+
+    public function featuredReview()
+    {
+        return $this->hasOne(SoftwareReview::class, 'str_software_id')->where('is_featured', 1);
+    }
 }

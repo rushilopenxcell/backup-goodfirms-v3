@@ -2,11 +2,6 @@
     @if(isset($clientFocus) && $clientFocus->isNotEmpty())
         <div class="client-focus-container">
             <h3>Client Focus</h3>
-            <ul class="focus-area-legend">
-                @foreach($clientFocus as $focus)
-                    <li>{!! $focus->get('name') !!}</li>
-                @endforeach
-            </ul>
             <div class="entity-chart-container entity-focus-area-section-chart">
                 @foreach($clientFocus as $focus)
                     <div class="entity-chart-bar custom_tooltip {{ ($focus->get('percentage') > 0) ? '' : 'hide' }}"
@@ -16,6 +11,11 @@
                     </div>
                 @endforeach
             </div>
+            <ul class="focus-area-legend">
+                @foreach($clientFocus as $focus)
+                    <li>{!! $focus->get('short_name') !!}</li>
+                @endforeach
+            </ul>
             <div class="entity-slider-legend-container">
                 <div id="carouselClientFocus_{{$company->id}}"
                      class="carousel slide entity-client-focus-slider" data-ride="carousel"

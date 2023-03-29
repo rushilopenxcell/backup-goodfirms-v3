@@ -156,7 +156,7 @@
                             <button class="tabLinks" onclick="openSection(event, 'Featured')">Featured Partner</button>
                             <button class="tabLinks" onclick="openSection(event, 'Portfolios')">Portfolios</button>
                             <button class="tabLinks" onclick="openSection(event, 'Resources')">Resources</button>
-                            <button class="tabLinks" onclick="openSection(event, 'Interviews')">CEO Interviews</button>
+                            <button class="tabLinks" onclick="openSection(event, 'Interviews')">Interviews</button>
                         </div>
                         <div class="tab-content">
                             <div id="Review" class="tabContent">
@@ -678,7 +678,7 @@
                             </div>
 
                             <div id="Interviews" class="tabContent hide">
-                                <h2>CEO Interviews</h2>
+                                <h2>Interviews</h2>
                                 <div id="myCarousel" class="carousel slide" data-ride="carousel">
                                     <ol class="carousel-indicators">
                                         <li data-target="#myCarousel" data-slide-to="0" class=""></li>
@@ -733,8 +733,8 @@
                                 </div>
 
                                 <h3>Share your company's story &amp; vision</h3>
-                                <p>A CEO interview provides a personal touch to your GoodFirms profile. Service seekers can learn more about your company's culture, values, and vision, which can help them make informed decisions about working with you.</p>
-                                <p>Learn about our guidelines and submit your email below to request a CEO interview today.</p>
+                                <p>You can apply for a C-level executive interview which can be featured on your company’s GoodFirms profile as well as your website. Executive interviews give a personal touch to your profile, helping service seekers learn more about your company’s culture, values, and vision.                                </p>
+                                <p> Submit your email below to request an executive interview and learn about our guidelines.</p>
                                 <form id="ceo-interview-form" action="{{ route('ceo-interview') }}" method="post">
                                     @csrf
                                     @method('POST')
