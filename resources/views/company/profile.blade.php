@@ -222,7 +222,7 @@
             $('.review-summary p > a').attr('rel','nofollow');
 
             // visit profile update
-            $.ajax({
+            /*$.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
@@ -258,7 +258,7 @@
                 error: function() {
                     return true
                 }
-            });
+            });*/
         });
 
         $('.carousel').carousel();

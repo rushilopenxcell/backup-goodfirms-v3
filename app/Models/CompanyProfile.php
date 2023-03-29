@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Symfony\Component\VarDumper\VarDumper;
 
 class CompanyProfile extends App
 {
@@ -180,12 +181,12 @@ class CompanyProfile extends App
 
     public static function getCompanyDetailInformation(CompanyProfile $companyProfile): array
     {
-        $locations = self::getCompanyLocations($companyProfile);
+        $locations = Location::getCompanyDetailLocations($companyProfile);
         $interview = $companyProfile->interview ?? null;
         $userFoci = $companyProfile->user_foci()->where('is_parent', 1)->with('category:id,name');
         $serviceFoci = $userFoci->orderByDesc('percentage')->get();
-        $clientFocus = self::getCompanyClients($companyProfile);
-        $industryFoci = $companyProfile->company_industries()->orderByDesc('percentage')->groupBy('industry_id')->with('industry:id,name')->get();
+        $clientFocus = CompanyClient::getCompanyClients($companyProfile);
+        $industryFoci = CompanyIndustry::getCompanyIndustryFocus($companyProfile);
         $userFoci = $userFoci->groupBy('category_id')->get();
         $certificates = Certificate::whereIn('id', $companyProfile->company_certificates()->pluck('certificate_id'))->pluck('image');
         $industries = ServiceFilters::getServiceIndustries();
@@ -206,46 +207,6 @@ class CompanyProfile extends App
             'resources' => $resources,
             'companyPortfolios' => $companyPortfolios
         ];
-    }
-
-    private static function getCompanyLocations(CompanyProfile $companyProfile): Collection
-    {
-        return $companyProfile->locations()
-            ->where('country_name', '!=', '')
-            ->where('street', '!=', '')
-            ->with(['province', 'town'])
-            ->get();
-    }
-
-    private static function getCompanyClients(CompanyProfile $companyProfile): \Illuminate\Support\Collection
-    {
-        $focus = collect();
-        $clientFocus = $companyProfile->company_clients()->first();
-        if((!is_null($clientFocus) && !empty($clientFocus)) && (($clientFocus->small + $clientFocus->midmarket + $clientFocus->enterprise) > 0)) {
-
-            if ($clientFocus->enterprise > 0)
-                $focus->push(collect([
-                    'name' => 'Large Business(&gt; $1B)',
-                    'short_name' => 'Large Business',
-                    'percentage' => $clientFocus->enterprise
-                ]));
-
-            if ($clientFocus->midmarket > 0)
-                $focus->push(collect([
-                    'name' => 'Medium Business($10M - $1B)',
-                    'short_name' => 'Medium Business',
-                    'percentage' => $clientFocus->midmarket
-                ]));
-
-            if ($clientFocus->small > 0)
-                $focus->push(collect([
-                    'name' => 'Small Business(&lt; $10M)',
-                    'short_name' => 'Small Business',
-                    'percentage' => $clientFocus->small
-                ]));
-        }
-
-        return $focus->sortByDesc('percentage');
     }
 
     private static function getCompanyKeyClients(CompanyProfile $companyProfile): array
