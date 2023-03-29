@@ -25,7 +25,7 @@
             </div>
             <div class="article-header">
                 <div class="article-banner">
-                    <img alt="{{ $research->title }}"
+                    <img itemprop="image" alt="{{ $research->title }}"
                          data-src="{{ asset_url('blog/'. $research->banner, true) }}"
                          class="lazy"
                          width="100%"
@@ -42,6 +42,8 @@
                         </div>
                     </div>
                 </div>
+                <meta itemprop="publisher" content="{{ $research->author }}">
+                <meta content="{{ date('F d, Y', strtotime($research->created)) }}" itemprop="datePublished" >
             </div>
         </div>
     </section>

@@ -9,10 +9,11 @@
 @include('researches.partials.similar-researches')
 {{--//@extends('layouts.amp-source')--}}
 @section('content')
+    <div itemscope itemtype="https://schema.org/Article">
     @yield('researchHeader')
     <main class="article-content-wrapper">
         <div class="container">
-            <div class="article-content">
+            <div class="article-content nofollow" itemprop="description">
                 <div class="sections-main-title">
                     <h2>Survey: Key Factors of Mobile App Development Cost</h2>
                 </div>
@@ -213,6 +214,7 @@
 
     </main>
     @yield('author')
+    </div>
     @yield('similarResource')
 @endsection
 
