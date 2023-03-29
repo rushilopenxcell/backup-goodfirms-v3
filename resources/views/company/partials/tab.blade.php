@@ -12,19 +12,19 @@
                         <a href="#overview">Overview</a>
                     </li>
 
-                    @if((!$serviceFoci->isEmpty()) || ((!empty($clientFocus) && ( $clientFocus->enterprise > 0 || $clientFocus->midmarket > 0 || $clientFocus->small > 0 ) ) || !$industryFoci->isEmpty()))
+                    @if((isset($serviceFoci) && $serviceFoci->isNotEmpty()) || (isset($clientFocus) && $clientFocus->isNotEmpty()) || (isset($industryFoci) && $industryFoci->isNotEmpty()))
                         <li class="focus-tab">
                             <a href="#focus">Focus</a>
                         </li>
                     @endif
 
-                    @if($interview)
+                    @isset($interview)
                         <li class="interview-tab">
                             <a href="#interview">Interview</a>
                         </li>
-                    @endif
+                    @endisset
 
-                    @if($companyPortfolios)
+                    @if((isset($keyClients) && $keyClients->isNotEmpty()) || (isset($companyPortfolio) && $companyPortfolio->isNotEmpty()))
                         <li class="portfolio-tab">
                             <a href="#portfolio">Portfolio</a>
                         </li>

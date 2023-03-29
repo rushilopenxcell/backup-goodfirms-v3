@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Arr;
 use Symfony\Component\VarDumper\VarDumper;
 
 class CompanyProfile extends App
@@ -181,35 +182,33 @@ class CompanyProfile extends App
 
     public static function getCompanyDetailInformation(CompanyProfile $companyProfile): array
     {
+        $certificates = CompanyCertificate::getCompanyCertificates($companyProfile);
         $locations = Location::getCompanyDetailLocations($companyProfile);
-        $interview = $companyProfile->interview ?? null;
         $userFoci = $companyProfile->user_foci()->where('is_parent', 1)->with('category:id,name');
         $serviceFoci = $userFoci->orderByDesc('percentage')->get();
         $clientFocus = CompanyClient::getCompanyClients($companyProfile);
         $industryFoci = CompanyIndustry::getCompanyIndustryFocus($companyProfile);
-        $userFoci = $userFoci->groupBy('category_id')->get();
-        $certificates = Certificate::whereIn('id', $companyProfile->company_certificates()->pluck('certificate_id'))->pluck('image');
-        $industries = ServiceFilters::getServiceIndustries();
-        $resources = Resource::where('company_id', $companyProfile->id)->where('platform', 1)->where('is_published', true)->get()->toArray();
-        $companyPortfolios = $companyProfile->company_portfolios()->where('is_active', true)->orderBy('position', 'asc')->orderBy('id', 'desc')->with('portfolio_images')->get()->toArray();
+        $interview = $companyProfile->interview ?? null;
         $keyClients = self::getCompanyKeyClients($companyProfile);
+        $companyPortfolio = CompanyPortfolio::getCompanyPortfolio($companyProfile);
+        $userFoci = $userFoci->groupBy('category_id')->get();
+        $resources = Resource::where('company_id', $companyProfile->id)->where('platform', 1)->where('is_published', true)->get()->toArray();
 
         return [
+            'certificates' => $certificates,
             'locations' => $locations,
-            'interview' => $interview,
-            'userFoci' => $userFoci,
             'serviceFoci' => $serviceFoci,
             'clientFocus' => $clientFocus,
             'industryFoci' => $industryFoci,
+            'interview' => $interview,
             'keyClients' => $keyClients,
-            'certificates' => $certificates,
-            'industries' => $industries,
-            'resources' => $resources,
-            'companyPortfolios' => $companyPortfolios
+            'companyPortfolio' => $companyPortfolio,
+            'userFoci' => $userFoci,
+            'resources' => $resources
         ];
     }
 
-    private static function getCompanyKeyClients(CompanyProfile $companyProfile): array
+    private static function getCompanyKeyClients(CompanyProfile $companyProfile): \Illuminate\Support\Collection
     {
         $keyClients = [];
         if (isset($companyProfile->new_key_clients) && !empty($companyProfile->new_key_clients)) {
@@ -221,7 +220,7 @@ class CompanyProfile extends App
             }));
         }
 
-        return $keyClients;
+        return collect($keyClients);
     }
 
     public static function getCompanyMetaDetails(CompanyProfile $companyProfile, $featuredReview, $nonFeaturedReviews): array
