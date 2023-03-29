@@ -64,7 +64,7 @@
                         <div class="container">
                             <div class="pricing-bar">
                                 <div class="pricing-text">
-                                    <h3>Interested in paid options?</h3>
+                                    <h3>Interested in premium plans?</h3>
                                     <p>Get in touch with a GoodFirms expert to learn more and select the best plan for you.</p>
                                 </div>
                                 <div class="pricing-btn">

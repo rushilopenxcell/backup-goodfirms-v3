@@ -139,7 +139,7 @@
 
             <section class="goodfirms-process">
                 <div class="container">
-                    <h2>Show why your business is the best in its industry</h2>
+                    <h2>Show why your business is the best in the industry</h2>
                     <p class="process-text">Boost your online presence and gain more visibility with our podcast, review widgets, success articles, research partnership, and more.</p>
 
                     <div class="build-steps">
@@ -212,9 +212,9 @@
                             </svg>
                             <h3>Generate highly qualified leads</h3>
                             <p>Sponsorships are by far the best way of improving your business' reach and building trust among users.</p>
-                            <p>By becoming a sponsor, you get ranked at the top of our listing pages which guarantees improved visibility and lead generation.</p>
+                            <p>As a sponsor, you get ranked at the top of our listing pages which guarantees improved visibility and lead generation.</p>
                             <p>Check out our pricing plans to learn more.</p>
-                            <a href="{{ route('static.pricing') }}" class="link-button getlisted-link">Get Sponsored</a>
+                            <a href="{{ route('static.pricing') }}" class="link-button getlisted-link">Become a Sponsor</a>
                         </div>
 
                         <div id="GoodBoxes" class="tabContent hide">
@@ -291,8 +291,8 @@
                                 </g>
                             </svg>
                             <h3>Elevate your brand's visibility with GoodBoxes</h3>
-                            <p>GoodBoxes are our widgets that you can use to display and collect GoodFirms reviews and ratings directly from your website.</p>
-                            <p>GoodBoxes can help you gather and showcase verified social proof, boosting credibility and trust.</p>
+                            <p>GoodBoxes are our widgets that you can use to display your GoodFirms reviews and ratings directly from your website.</p>
+                            <p>GoodBoxes can help you showcase verified social proof, boosting credibility and trust.</p>
                             @php
                             $activeGuard = \App\Http\Middleware\CheckSSO::activeGuard();
 
@@ -373,7 +373,7 @@
                             </svg>
                             <h3>Become our Research Partner</h3>
                             <p>Sign-up below to participate in our research surveys and get a chance to be recognized as our research partner.</p>
-                            <p>Share your expertise by participating in our surveys and get featured within our research.</p>
+                            <p>Share your expertise by participating in our surveys and get featured within our research articles.</p>
                             <form id="participate-form" method="post" action="{{ route('research.partner') }}">
                                 @csrf
                                 @method('POST')
@@ -466,7 +466,7 @@
                                     </g>
                                 </g>
                             </svg>
-                            <h3>Get an article that highlights your business's achievements and expertise</h3>
+                            <h3>Get an article that highlights your business' achievements and expertise</h3>
                             <p>Our experts will work closely with you to create an article that showcases your affiliation with GoodFirms and illustrates your company's growth and position within your industry.</p>
                             <p>Sign-up with your emails below to request your personalized success story article. </p>
                             <form id="success-stories-form" method="post" action="{{ route('success.story.subscribe') }}">
@@ -557,7 +557,7 @@
                                 </g>
                             </svg>
                             <h3>Be the guest on our Leaders Roundtable Podcast</h3>
-                            <p>Share your business's views and insights on the latest tech topics and industry trends as we delve deep into the most critical issues that shape the business world today. </p>
+                            <p>Share your business' views and insights on the latest tech topics and industry trends.</p>
                             <p>Sign up now to be a part of the conversation.</p>
                             <form id="podcast-subscribe-form" method="post" action="{{ route('podcast.subscribe') }}">
                                 @csrf

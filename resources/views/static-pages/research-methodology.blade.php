@@ -231,7 +231,7 @@
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
                                         <p>The ability to deliver the desired service depends a lot on
-                                            whether the service is a core focus area of the company or not? As a result,
+                                            whether the service is a core focus area of the company or not. As a result,
                                             it is an important factor to consider when ranking any company. The
                                             portfolio section makes sure that focus areas submitted by companies are
                                             legitimate, and it prevents any company from feigning core competency just

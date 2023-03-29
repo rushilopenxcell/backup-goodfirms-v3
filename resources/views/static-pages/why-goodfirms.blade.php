@@ -67,7 +67,7 @@
                         <img src="{{ asset_url('images/why-goodfirms-trust.svg', true) }}" alt="why GoodFirms Trust" width="278px" height="309px">
                     </div>
                     <div class="trust-information">
-                        <h2>Find “Good Firms” with GoodFirms</h2>
+                        <h2>Find the right company with GoodFirms</h2>
                         <p>GoodFirms wants to empower you to make an informed business decision when it comes to finding the next partner for your project.</p>
 
                         <div class="trust-information-list">As a leading B2B Review and Rating platform we offer you:</div>
