@@ -117,13 +117,13 @@
                         if( $review->reviewer_id > 0 ) {
 
                             $image = !empty( $img ) ? $img : 'default.jpg';
-                            $src = config('global.S3_ASSETS_BASE_URL') . 'reviewers/' . rawurlencode( $image );
+                            $src = asset_url('reviewers/' . rawurlencode( $image ), true);
                         } else {
 
                             if( isset( $img ) && ( $img != 'default.jpg' ) )
-                                $src = config('global.S3_ASSETS_BASE_URL') . 'software/reviews/' . rawurlencode( $img );
+                                $src = asset_url('software/reviews/' . rawurlencode( $img ), true);
                             else
-                                $src = config('global.S3_ASSETS_BASE_URL') . 'reviewers/' . rawurlencode( 'default.jpg' );
+                                $src = asset_url('reviewers/' . rawurlencode( 'default.jpg' ), true);
                         }
 
                         if( $review->summary )
@@ -152,7 +152,7 @@
                         @if( isset($review['youtube_video_id']) && !empty($review['youtube_video_id']) )
                             <div class="youtube-player" data-id="{{ $review['youtube_video_id'] }}"></div>
                         @elseif( isset($review['video'] ) && !empty($review['video']) )
-                            <video class="video-player" src="{{config('global.S3_REVIEW_VIDEO')}}{{ $review['video'] }}" controls="true" playsinline="playsinline"></video>
+                            <video class="video-player" src="{{ env('AWS_REVIEW_VIDEO_URL') . $review['video'] }}" controls="true" playsinline="playsinline"></video>
                         @else
                             <h3>Review Summary</h3>
                             <div class="summary">
@@ -242,7 +242,7 @@
                     <div class="response-label">Software Response</div>
                     <div class="response-company-wrapper">
                         <div class="response-company-image">
-                            <img src="{{config('global.S3_ASSETS_BASE_URL')}}software/general/{{$software->logo}}"
+                            <img src="{{ asset_url('software/general/' . $software->logo, true) }}"
                                  itemprop="image" alt="{{$software->name}}">
                         </div>
                         <div class="response-company-info-wrapper">
