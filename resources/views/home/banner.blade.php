@@ -39,8 +39,8 @@
         </div>
         <div class="container">
             <div class="headline-searchbar-wrapper">
-                <h1>We help you take the right decision</h1>
-                <p>Rely on our database of 60,000+ verified client reviews and real user insights to find the right service provider for your business.</p>
+                <h1>Where you find the right company</h1>
+                <p>Rely on our database of 60,000+ verified client reviews and real user insights to choose the right company for your business.</p>
                 <form class="banner-search-form" method="GET">
                     <div class="service-search-wrapper">
                         <input type="search" autocomplete="off" placeholder="What are you looking for?" name="query" value="" class="live-category-search">

@@ -146,8 +146,8 @@
             <section class="goodfirms-process">
                 <div class="container">
                     <div class="section-title">
-                        <h2>Show why your business is the best in its industry</h2>
-                        <p class="process-text">By adding reviews, portfolios, CEO interviews, and more to your GoodFirms profile, you empower customers to make informed decisions and choose your business over the competition.</p>
+                        <h2>Show why your business is the best in the industry</h2>
+                        <p class="process-text">By adding reviews, portfolios, CEO interviews, and more to your GoodFirms profile, you empower customers to make informed decisions and choose your business over your competitors.</p>
                     </div>
 
                     <div class="build-steps">
@@ -234,8 +234,8 @@
                                     </g>
                                 </svg>
                                 <h3>Leverage the power of reviews to improve your reputation on GoodFirms</h3>
-                                <p>Reviews provide potential customers with an unbiased view of your business. When looking for a service provider, users heavily rely on reviews to determine the reliability and credibility of a business.</p>
-                                <p>Add Reviews to your GoodFirms profile to establish trust with your potential clients.</p>
+                                <p>Reviews provide potential customers with an unbiased view of your business. When looking for a service provider, users heavily rely on verified client reviews to determine the credibility of a business.</p>
+                                <p>Add reviews to your GoodFirms profile to establish trust with your potential clients.</p>
                                 @php
                                 $activeGuard = \App\Http\Middleware\CheckSSO::activeGuard();
                                 if (is_null($activeGuard))
@@ -468,9 +468,9 @@
                                         </g>
                                     </g>
                                 </svg>
-                                <h3>Be more visible to potential customers</h3>
-                                <p>Become a Featured Partner and gain access to our essential GoodFirms badge. Featured partners also get ranked above companies registered under our free plan across all directories. </p>
-                                <p>Getting featured is absolutely free and helps your profile stand out; send us a feature request below to begin. </p>
+                                <h3>Be more visible to your potential customers</h3>
+                                <p>Become a Featured Partner and gain access to our essential GoodFirms badge. Featured Partners also get ranked above companies registered under our free plan across all directories. </p>
+                                <p>Getting featured is absolutely free and helps your profile stand out; Click below, and drop us a request to get started. </p>
                                 <a href="mailto:jin@goodfirms.co" class="link-button getlisted-link">Get Featured</a>
                             </div>
 
@@ -566,8 +566,8 @@
                                     </g>
                                 </svg>
                                 <h3>Showcase your expertise and your business' commitment to quality</h3>
-                                <p>Nothing brings credibility to your profile more than a detailed portfolio of well-executed, successful projects.</p>
-                                <p>Add successful, quality projects to your profile and help customers better understand your work.</p>
+                                <p>Nothing brings credibility to your profile more than a detailed portfolio of well-executed, and successful projects.</p>
+                                <p>Add accomplished projects to your profile and help customers better understand your work.</p>
                                 @php
                                     if (is_null($activeGuard))
                                         $addPortfolioUrl = config('global.USER_LOGIN_URL', env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'users/login') . '?next=' . urlencode(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.co.uk/') . 'manage/organisation/portfolios');
@@ -665,7 +665,7 @@
                                     </g>
                                 </svg>
                                 <h3>Provide value to your visitors</h3>
-                                <p>Ebooks and whitepapers are an effective way of showcasing your expertise and sharing valuable information with your visitors. </p>
+                                <p>Ebooks and white papers are an effective way of showcasing your expertise and sharing valuable information with your visitors. </p>
                                 <p>Share helpful resources with your visitors by clicking below.</p>
                                 @php
                                     if (is_null($activeGuard))
