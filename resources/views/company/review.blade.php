@@ -1,5 +1,5 @@
 @if(isset($review))
-    <div class="review-container">
+    <div class="review-container" itemprop="review" itemscope="" itemtype="https://schema.org/Review">
         <div class="review-header">
             <div class="reviewer-image">
                 @if( $review->hidden_identity <= 2 && $review->client_img && $review->client_img !== 'default.jpg' )
@@ -10,31 +10,32 @@
                     </svg>
                 @endif
             </div>
-            <div class="reviewer-info">
+            <div class="reviewer-info" itemprop="author" itemscope itemtype="https://schema.org/Person">
                 {{-- @if($review->position && $review->client_company_name && $review->client_company_name != 'Anonymous' && $review->position != 'Anonymous') --}}
                 @switch($review->hidden_identity)
                     @case(0)
                     @case(1)
-                        <div class="reviewer-name">{{ $review->client_name }}{{ !empty($review->position) ? ', ' . $review->position : '' }}{{ !empty($review->client_company_name) ? ' at ' . $review->client_company_name : '' }}</div>
+                        <div class="reviewer-name" itemprop="name">{{ $review->client_name }}{{ !empty($review->position) ? ', ' . $review->position : '' }}{{ !empty($review->client_company_name) ? ' at ' . $review->client_company_name : '' }}</div>
                         @break
                     @case(2)
-                        <div class="reviewer-name">{{ $review->client_name }}</div>
+                        <div class="reviewer-name" itemprop="name">{{ $review->client_name }}</div>
                         @break
                     @case(3)
-                        <div class="reviewer-name">{{ !empty($review->position) ? $review->position : '' }}{{ !empty($review->client_company_name) ? ' at ' . $review->client_company_name : '' }}</div>
+                        <div class="reviewer-name" itemprop="name">{{ !empty($review->position) ? $review->position : '' }}{{ !empty($review->client_company_name) ? ' at ' . $review->client_company_name : '' }}</div>
                         @break
                     @case(4)
-                        <div class="reviewer-name">Anonymous</div>
+                        <div class="reviewer-name" itemprop="name">Anonymous</div>
                         @break
                     @default
-                        <div class="reviewer-name">Anonymous</div>
+                        <div class="reviewer-name" itemprop="name">Anonymous</div>
                         @break
                 @endswitch
 
                 <div class="review-date">{{ \Carbon\Carbon::parse($review->publish_date)->diffInYears() < 1 ? 'Posted ' . \Carbon\Carbon::parse($review->publish_date)->diffForHumans() : 'Posted on ' . \Carbon\Carbon::parse($review->publish_date)->format('M d, Y') }}</div>
             </div>
+            <meta itemprop="datePublished" content="{{ \Carbon\Carbon::parse($review->publish_date)->format('d-m-Y') }}">
         </div>
-        <h2>{!! $review->conclusion !!}</h2>
+        <h2 itemprop="name">{!! $review->conclusion !!}</h2>
         <div class="review-details short">
             <div class="review-project-rating">
                 <div class="rating-breakdown">
@@ -127,7 +128,7 @@
             <div class="review-info-wrapper">
                 <div class="review-summary">
                     <h3>Review Summary</h3>
-                    <div class="summary">
+                    <div class="summary" itemprop="description">
                         @if($review->youtube_video_id)
                             <div class="youtube-player" data-id="{{ $review->youtube_video_id }}"></div>
                         @elseif($review->video)
@@ -189,7 +190,7 @@
                     <div class="response-label">Company Response</div>
                     <div class="response-company-wrapper">
                         <div class="response-company-image">
-                            <img data-src="{{ $company->company_pic }}" class="lazy" itemprop="image"
+                            <img data-src="{{ $company->company_pic }}" class="lazy"
                                  alt="{{$company->company_name}}">
                         </div>
                         <div class="response-company-info-wrapper">

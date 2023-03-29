@@ -244,7 +244,7 @@
                     <div class="response-company-wrapper">
                         <div class="response-company-image">
                             <img src="{{ asset_url('software/general/' . $software->logo, true) }}"
-                                 itemprop="image" alt="{{$software->name}}">
+                                  alt="{{$software->name}}">
                         </div>
                         <div class="response-company-info-wrapper">
                             <div class="company-name">{{$software->name}}</div>
