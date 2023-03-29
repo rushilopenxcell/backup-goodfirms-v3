@@ -44,9 +44,9 @@ return [
             'description' => 'At GoodFirms your privacy is important. It is committed to respecting your privacy and protecting your personally-identifiable information.'
         ],
         'vendors' => [
-            'title' => 'Participate in GoodFirms Research',
+            'title' => 'Get listed on GoodFirms',
             'keywords' => '',
-            'description' => 'GoodFirms is a treasury of the globe’s most prominent, efficient, and well-performing mobile app development, software development and marketing companies.'
+            'description' => 'Get listed on GoodFirms to power your growth with qualified leads, improved visibility and detailed customer-insights.'
         ],
         'buildYourProfile' => [
             'title' => 'Build Your Business  Profile with GoodFirms',

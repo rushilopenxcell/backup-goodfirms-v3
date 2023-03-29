@@ -258,13 +258,8 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>The term ‘Get Listed’ is the pathway for vendors to
-                                                    get their services/software solutions listed at GoodFirms. In other
-                                                    words, this term means ‘getting registered’ with GoodFirms by
-                                                    creating an account. You will find this button on the <a
-                                                        href="https://www.goodfirms.co/" target="_blank">homepage</a>,
-                                                    that will redirect you to the registration page.
-                                                </p>
+                                                <p>The term get listed refers to getting your company/software registered on GoodFirms. By registering your vendor profile on GoodFirms, your company/software will be added to our lists of relevant companies/software of the same category (internally referred to as ‘directories’).</p>
+                                                <p>You can learn more about getting listed on GoodFirms on our <a href="{{ route('static.vendors') }}"> Why Get Listed </a> page. Getting listed allows service providers to create a company/software profile on GoodFirms, which  involves providing basic information about your business (Name, services offered, location, and other details). Once the profile is verified and approved by our team, it becomes visible on our website across relevant directories.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -273,7 +268,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Who can get listed at GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">Who can get listed on GoodFirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -286,53 +281,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>The companies providing services in any of the following categories:</p>
-                                                <div class="flex flex-wrap">
-                                                    <div class="col-half">
-                                                        <ul>
-                                                            <li>Web Development</li>
-                                                            <li>ECommerce Development</li>
-                                                            <li>Blockchain Technology</li>
-                                                            <li>Digital Marketing</li>
-                                                            <li>SEO services</li>
-                                                            <li>Artificial Intelligence</li>
-                                                            <li>App Designing</li>
-                                                        </ul>
-                                                    </div>
-                                                    <div class="col-half">
-                                                        <ul>
-                                                            <li>Web Designing</li>
-                                                            <li>Big Data & BI</li>
-                                                            <li>IoT Development</li>
-                                                            <li>AR & VR Development</li>
-                                                            <li>Testing Services</li>
-                                                            <li>Cloud Computing Services</li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
-                                                <p>The software solutions belonging to the following categories:</p>
-                                                <div class="flex flex-wrap">
-                                                    <div class="col-half">
-                                                        <ul>
-                                                            <li>App Development</li>
-                                                            <li>Inventory Management</li>
-                                                            <li>ERP</li>
-                                                            <li>CRM</li>
-                                                            <li>SEO</li>
-                                                            <li>Accounting Software</li>
-                                                        </ul>
-                                                    </div>
-                                                    <div class="col-half">
-                                                        <ul>
-                                                            <li>Data Visualization</li>
-                                                            <li>ECommerce</li>
-                                                            <li>Order Management</li>
-                                                            <li>Warehouse Management</li>
-                                                            <li>Shipping</li>
-                                                            <li>Marketing Automation</li>
-                                                        </ul>
-                                                    </div>
-                                                </div>
+                                                <p>Since GoodFirms is a B2B review and rating platform, any business offering B2B services in a variety of sectors, including IT, marketing, design, development and business services is eligible to get listed on GoodFirms.  This includes small, mid-size, and large enterprises, startups, and agencies. Businesses undergo a rigorous verification process before getting listed on our platform and only the ones that meet our high review standards get onboard.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -341,7 +290,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">What’s the difference between the listing terms ‘Directory’ and ‘Research’?</span>
+                                                <span class="faq-questions-title" itemprop="name">What is the difference between Directory listings and Leader’s Matrix?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -354,16 +303,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>Getting listed in ‘Directory’ simply means getting a specific place in
-                                                    the database of GoodFirms for a particular category of service/software.
-                                                    The series in which the companies/software are positioned is such: </p>
-                                                <p class="bold-secondary">Sponsors -> Featured Partners -> Free Members.</p>
-                                                <p>Whereas, getting listed in ‘Research’ involuntarily increases the
-                                                    reputation of a company/software. As this list offers a limited number
-                                                    of 30 positions, that can be earned only after successfully passing
-                                                    through the rigorous research process of GoodFirms. Thus, getting listed
-                                                    in ‘Research’ automatically gains the trust of clients and thereby the
-                                                    chances of converting leads rise too. </p>
+                                                <p>The directory is a comprehensive list of all companies in a category and the Leaders Matrix is a curated list of 20 companies in a particular category based on our Leaders Matrix research methodology that evaluates companies based on their core competencies and 360° Performance view. Both sections have their own unique value and serve different purposes for businesses looking for service providers.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -372,7 +312,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How can my company gain potential web traffic from getting listed in the ‘Directory’?</span>
+                                                <span class="faq-questions-title" itemprop="name">What are the advantages of being listed at the top of directory pages?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -385,20 +325,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>The higher positions in the ‘Directory’ list are kept reserved for
-                                                    the sponsors as well as featured partners. We offer a completely
-                                                    unbiased and equal chance to all the companies/software, to become
-                                                    either of them and reach higher ranks in this listing. In order to
-                                                    get preference for getting listed at top positions, try to get more
-                                                    reviews posted at GoodFirms’ profile by your clients as it
-                                                    undoubtedly enhances the value of your company/software.</p>
-                                                <p>The prospects visit GoodFirms looking for companies/software products
-                                                    with little patience, and expect to find the perfect one in a short
-                                                    period of time. Apparently, the companies/software placed in the
-                                                    upper spots grab the attention of prospects quickly and thereby
-                                                    possess a better chance for visibility. In simple words, if you have
-                                                    seized the top positions, you are bound to gain potential web
-                                                    traffic.</p>
+                                                <p>You must become a sponsor to appear at the top of a directory page. As a sponsor, your company will be prominently displayed at the top of the page, increasing your visibility to potential clients looking for services in your industry. In addition to being listed first on the page, your company will gain more exposure across our platform as a sponsor.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -407,7 +334,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How can my company reach higher ranks organically in the lists of ‘Directory’?</span>
+                                                <span class="faq-questions-title" itemprop="name">How can my company rank higher within a directory list without a sponsorship plan?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -420,24 +347,8 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>The quicker way to improve your rank in the ‘Directory’ is to
-                                                    complete your profile at GoodFirms. The factors considered by
-                                                    GoodFirms to evaluate the merit of your company/software profile are
-                                                    categorized into three major aspects - Quality, Reliability and
-                                                    Ability.</p>
-                                                <p>Factors considered for: </p>
-                                                <ol>
-                                                    <li>Quality - Portfolio and Client Reviews</li>
-                                                    <li>Reliability - Market Penetration and Experience</li>
-                                                    <li>Ability - Design/Development/Marketing Services</li>
-                                                </ol>
-                                                <p>Your progress in the above factors will in-turn boost your organic
-                                                    ranks in the ‘Directory’ as well as ‘Research’ listing of GoodFirms.
-                                                    In simple words, keep adding your best works in the portfolio
-                                                    section; request your clients to post genuine reviews for your
-                                                    service/software; keep thriving with a richer experience in the
-                                                    market through impressive services and you will see your profile
-                                                    rising rapidly at GoodFirms.</p>
+                                                <p>To move up the directory lists without a sponsorship plan, we recommend that you focus on building your presence on GoodFirms by adding more reviews and portfolios to your GoodFirms profile. By doing so, you can showcase your expertise and capabilities to potential clients and demonstrate your track record of delivering successful projects.</p>
+                                                <p>It is also important to regularly update your profile with relevant information and highlight your key differentiators to stand out from your competitors.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -446,7 +357,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How to become a ‘Featured Partner’ with GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">How to become a ‘Featured Partner’ on GoodFirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -459,26 +370,17 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>It is quite simple and absolutely free. All you have to do is:</p>
+                                                <p>To become a Featured Partner on GoodFirms, you can follow these simple steps:</p>
                                                 <ul>
-                                                    <li>Go to the <a href="https://www.goodfirms.co/sponsors/seticon"
-                                                                     target="_blank">Media kit</a> page at GoodFirms.
+                                                    <li>Visit the <a href="{{ route('static.build-your-profile') }}"
+                                                                     target="_blank">Build Your Profile</a> page on GoodFirms.
                                                     </li>
-                                                    <li>Select suitable badge type from the list.</li>
-                                                    <li>Select size of the badge you want to embed on your website.</li>
-                                                    <li>A link will be generated, use that code along with your badge on
-                                                        website.
+                                                    <li>Choose the ‘Featured Partner’ tab.</li>
+                                                    <li>Click on the ‘Get Featured’ button and you’ll be prompted to open your e-mail client.</li>
+                                                    <li>Drop us a request to become a featured partner and our team will get back to you with further details.
                                                     </li>
-                                                    <li>Paste the badge into the footer of your website.</li>
                                                 </ul>
-                                                <p class="padding-top-10">Just make sure that the badge is clickable and
-                                                    integrated with its associated URL. It must redirect to the
-                                                    correspondent page on getting clicked. Once that is done, notify our
-                                                    Marketing Strategist of GooodFirms on <a
-                                                        href="mailto:jin@goodfirms.co?Subject=Featured%20Partner">jin@goodfirms.co</a>
-                                                    so that your company's profile gets upgraded & your company logo
-                                                    gets highlighted in our ‘Featured Partners’ web page as well. And
-                                                    that’s it, you have now become a ‘Featured Partner’ on GoodFirms.
+                                                <p class="padding-top-10">That's it! becoming a Featured Partner is a free and an easy way to increase your company's visibility on GoodFirms.
                                                 </p>
                                             </div>
                                         </div>
@@ -502,22 +404,13 @@
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
                                                 <ul>
-                                                    <li>Your company gets access to higher positions in the ‘Directory’
-                                                        listing.
+                                                    <li>Get access to higher positions in the directory listing, which can help increase your visibility and attract more potential clients.
                                                     </li>
-                                                    <li>Acquiring higher positions leads to more web traffic towards and
-                                                        elevates your chances of converting leads.
+                                                    <li>Get a GoodFirms badge that provides your company with special recognition in the market, helping you build your trust and reputation.
                                                     </li>
-                                                    <li>The GoodFirms badge gives your company a special recognition in
-                                                        the market and thus helps to gain the trust of your clients.
+                                                    <li>Get access to our latest research and market insights.
                                                     </li>
-                                                    <li>The GoodFirms badge/logo on your website can also be leveraged
-                                                        to redirect users to your GoodFirms’ profile filled with
-                                                        verified reviews and authentic portfolio - all at one place.
-                                                    </li>
-                                                    <li>Your company earns a privileged space at GoodFirms - ‘<a
-                                                            href="https://www.goodfirms.co/sponsors" target="_blank">Featured
-                                                            Partners</a>’ web page as well.
+                                                    <li>You will also have the opportunity to participate in GoodFirms' research, which can help increase your visibility and establish your expertise in the industry.
                                                     </li>
                                                 </ul>
                                             </div>
@@ -542,19 +435,13 @@
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
                                                 <h4>Free Member</h4>
-                                                <p>A free member gets to have a full-fledged company/software profile
-                                                    with ratings and reviews on GoodFirms. And if the company/software
-                                                    surpasses all the research criteria of GoodFirms, it gets a mention
-                                                    in the ‘Research Listing’ as well.</p>
+                                                <p>This membership gives you access to a full company or software profile on GoodFirms, along with your ratings and reviews. You might also receive a mention in our Leaders Matrix if your company meets the necessary requirements.</p>
 
                                                 <h4>Featured Partner</h4>
-                                                <p>All the rights of free member + all the benefits of becoming a
-                                                    featured partner.</p>
+                                                <p>As a Featured Partner, you get all the advantages of a Free Member as well as extra benefits like improved listing positions in directories, a GoodFirms badge for your website, and to be on various GoodFirms initiatives.</p>
 
                                                 <h4>Sponsor</h4>
-                                                <p>All the privileges of free member + all the benefits of featured
-                                                    partner + topmost positions in ‘Directory’ listing above the
-                                                    featured partners.</p>
+                                                <p> As a Sponsor, you have all the privileges of a Free Member and a Featured Partner, plus top positions across relevant directory listing above the Featured Partners and many more benefits.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -582,20 +469,14 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p><strong>For Company Profile</strong> - To take full
-                                                    control of your profile; just ask for the credentials of the same by
-                                                    emailing us on the email id: <a
-                                                        href="mailto:info@goodfirms.co?Subject=Claim%20Goodfirms%20Profile">info@goodfirms.co</a>
-                                                    and our client relationship manager will assist you further. Please
-                                                    note that the request received should be from a company domain
-                                                    registered email id only.</p>
-                                                <p><strong>For Software Profile</strong> - To take full control of your
-                                                    profile; just ask for the credentials of the same by emailing us on
-                                                    the email id: <a
-                                                        href="mailto:jack@goodfirms.co?Subject=Claim%Software%20Profile">jack@goodfirms.co</a>
-                                                    and our client relationship manager will assist you further. Please
-                                                    note that the request received should be from a company domain
-                                                    registered email id only.</p></div>
+                                            <div itemprop="text">
+                                                <ul>
+                                                    <li>Head over to your business’ profile on GoodFirms and fill out the ‘Request claim’ form at the bottom of the page.</li>
+                                                    <li>Our representative will get in touch with you, verify your details and grant you access to your profile.</li>
+                                                </ul>
+                                                <p>By claiming access to your profile, you will be able to manage your profile, update your information, respond to reviews, and make other changes as needed. By owning your profile, you can ensure that your company or software is accurately represented on GoodFirms and make the most out of the platform's features.
+                                                </p>
+                                            </div>
                                         </div>
                                     </details>
                                 </div>
@@ -619,16 +500,19 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>A situation occurs quite often when a new member of
-                                                    your organization takes control of your GoodFirms profile and then
-                                                    there is a need to change the username and password to take things
-                                                    forward with the new personnel. In such cases, you can again simply
-                                                    mail us on <a
-                                                        href="mailto:info@goodfirms.co?Subject=Transfer%20Goodfirms%20Profile">info@goodfirms.co</a>
-                                                    and our client relationship manager will assist you further to
-                                                    change the username and password as per your choice. Please note
-                                                    that the request received should be from a company domain registered
-                                                    email id only.</p></div>
+                                            <div itemprop="text"><p>If you want to give a new team member ownership of your business or software profile on GoodFirms</p>
+                                                <ul>
+                                                    <li>
+                                                        Send an email to <a
+                                                            href="mailto:info@goodfirms.co?Subject=Transfer%20Goodfirms%20Profile">info@goodfirms.co</a> from your registered business email address.
+                                                    </li>
+                                                    <li>
+                                                        Our representative will help you through the required changes.
+                                                    </li>
+                                                </ul>
+
+                                                   <p>For the security of your profile, only requests from an email address registered under your company domain will be entertained.
+                                                   </p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -652,15 +536,9 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Well, it depends. If there has already been client
-                                                    engagement with your profile like receiving verified reviews about
-                                                    your work, then we are dutifully bound to keep the profile in the
-                                                    display being a research and review firm. But if there has been zero
-                                                    activity with your profile, you can contact us at <a
-                                                        href="mailto:info@goodfirms.co?Subject=Remove%20Goodfirms%20Profile">info@goodfirms.co</a>
-                                                    and write about your wish to remove it from GoodFirms with a sound
-                                                    reason. And we promise to give the best of our services for the
-                                                    same.</p></div>
+                                            <div itemprop="text"><p>Yes, you can remove your company or software profile from GoodFirms if there has been no activity on your profile. However, if there has been any client engagement, such as receiving verified reviews and ratings, we are obligated to keep the profile on display as a B2B reviews and ratings platform. </p>
+                                                <p>For profile deletion related queries you can drop us a mail at <a
+                                                        href="mailto:info@goodfirms.co?Subject=Remove%20Goodfirms%20Profile">info@goodfirms.co</a>. Our representative will assist you with the process.</p></div>
                                         </div>
                                     </details>
                                 </div>

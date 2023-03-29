@@ -9,8 +9,7 @@
                         <div class="page-info">
                             <h1>Sponsorship Pricing</h1>
                             <p>GoodFirms offers unmatched opportunity for your company to connect with thousands of
-                                potential clients from all across the globe. Join us as a Sponsor to power your brand
-                                and earn qualified leads.</p>
+                                potential clients from all across the globe. Choose a premium plan and join us as a sponsor.</p>
                         </div>
                         <div class="static-price-image static-image">
                             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="464" height="206">
@@ -255,9 +254,7 @@
         </section>
         <section id="sponsor-detail-section">
             <div class="container">
-                <div class="offering-text"><p>GoodFirms is offering a solid platform for companies and software vendors
-                        that want to sow seeds of reputation management just so to mark their hard-earned stature in the
-                        industry across the globe.</p></div>
+                <div class="offering-text"><p>GoodFirms is one of the largest and most trusted B2B reviews and ratings platform allowing service and software vendors gain visibility, build trust and attract quality leads.</p></div>
                 <div class="sponsor_info">
                     <div class="sponsor_parts">
                         <div class="sponsor_partner">
