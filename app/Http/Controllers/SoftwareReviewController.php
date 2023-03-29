@@ -34,8 +34,17 @@ class SoftwareReviewController extends Controller
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
 
             if ($software) {
-                if (SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->exists())
-                    return redirect()->route('writeReview')->with('error', 'Review is already submitted for this software');
+
+                $reviewRecord =  SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
+                if(!is_null($reviewRecord))
+                {
+                    if($reviewRecord->is_active == 0)
+                        return redirect()->route('software.review.updateForm', ['id' => $reviewRecord->_id]);
+                    else if($reviewRecord->is_active == 1)
+                        return redirect()->route('writeReview')->with('error', 'Review is already published for this software');
+                    else
+                        return redirect()->route('writeReview')->with('error', 'Your review has been rejected');
+                }
             }
             $changeUrl = true;
 
