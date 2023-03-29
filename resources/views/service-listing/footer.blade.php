@@ -120,8 +120,9 @@
                     <h2>Related Services</h2>
                     <div class="related-services-list">
                         @foreach($relatedCategories as $relatedCategory)
+                            <meta content="{{ $relatedCategory['url'] }}" itemprop="relatedLink">
                             <div class="related-service">
-                                <a href="{{ $relatedCategory['url'] }}" class="">{{ $relatedCategory['heading_text'] }}</a>
+                                <a href="{{ $relatedCategory['url'] }}">{{ $relatedCategory['heading_text'] }}</a>
                             </div>
                         @endforeach
                     </div>

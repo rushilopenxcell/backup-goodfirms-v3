@@ -127,13 +127,10 @@
                         @php $collectionPages=array() @endphp
                         @foreach($relatedCategories as $relatedCategory )
                             @php $collectionPages[] =  url($relatedCategory->slug) @endphp
-                            <div class="related-service"><a href="{{ url($relatedCategory->slug) }}" >{{ $relatedCategory->name }}</a></div>
+                            <div class="related-service"><meta content="{{ url($relatedCategory->slug) }}/" itemprop="relatedLink"><a href="{{ url($relatedCategory->slug) }}/" >{{ $relatedCategory->name }}</a></div>
                         @endforeach
                     </div>
-
-                    @php $jsonld = json_encode(array("@context"=>"https://schema.org","@type"=>"CollectionPage","url"=>url(),"name"=>$softwareCategory->h1,"description"=>strip_tags($softwareCategory->description),"relatedLink"=>$collectionPages)) @endphp
                 </div>
-                <script type="application/ld+json">{{ json_encode($jsonld) }}</script>
             </div>
         </section>
     @endif
