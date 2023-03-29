@@ -37,9 +37,8 @@ class ServiceReviewController extends Controller
             if (ctype_digit($id)) {
                 $company = CompanyProfile::where('is_active', true)->where('id', $id)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating']);
                 if ($company) {
-                    if (CheckSSO::user()->companyReview($company->id)) {
+                    if (CheckSSO::user()->companyReview($company->id)->exists())
                         return redirect()->route('writeReview')->with('error', 'Review is already submitted for this company');
-                    }
                 }
             } else {
                 $software = Software::where('is_active', true)->where('_id', $id)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average']);
