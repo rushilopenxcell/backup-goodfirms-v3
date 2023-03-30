@@ -1,7 +1,7 @@
 @section('companyTabInterview')
     <section id="interview" class="interview-wrapper">
         <div class="container">
-            <h2>Executive Interview <button type="button" class="collapse"></button></h2>
+            <h2>{{ $company->company_name }} Executive Interview <button type="button" class="collapse"></button></h2>
             <div class="interview-section">
                 <div class="interview-header-wrapper">
                     <div class="interviewer-info-wrapper">
@@ -15,9 +15,11 @@
                             <div class="interviewer-position">{{ $interview->position }}</div>
                         </div>
                     </div>
-                    <a target="_blank" href="{{ $interview->linkedin }}" rel="nofollow" class="interviewer-linkedin-profile">
-                        <span class="linkedin-share-btn"></span>Visit Profile
-                    </a>
+                    @if(isset($interview->linkedin) && !empty($interview->linkedin))
+                        <a target="_blank" href="{{ $interview->linkedin }}" rel="nofollow" class="interviewer-linkedin-profile">
+                            <span class="linkedin-share-btn"></span>Visit Profile
+                        </a>
+                    @endif
                 </div>
                 <div class="interview-qna-wrapper short">
                     @foreach(json_decode($interview->interview_question) as $question)
