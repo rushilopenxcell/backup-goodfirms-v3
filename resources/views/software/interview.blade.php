@@ -2,7 +2,7 @@
     @if(isset($interview) && !empty($interview))
         <section id="interview" class="interview-wrapper">
         <div class="container">
-            <h2>Executive Interview <button type="button" class="collapse"></button></h2>
+            <h2>{{ $software->name }} Executive Interview <button type="button" class="collapse"></button></h2>
             <div class="interview-section">
                 <div class="interview-header-wrapper">
                     <div class="interviewer-info-wrapper">
@@ -10,7 +10,7 @@
                             @php
                                 $image = !empty($interview->profile_pic)  ? $interview->profile_pic :  "default.png"
                             @endphp
-                            <img src="<?= asset_url('interview/software/' . $interview->software_id . '/' . $image, true) ?>" alt="{{ $interview->name }}" /> 
+                            <img src="<?= asset_url('interview/software/' . $interview->software_id . '/' . $image, true) ?>" alt="{{ $interview->name }}" />
                         </div>
                         <div class="interviewer-info-section">
                             <div class="interviewer-name">{{ $interview->name }}</div>

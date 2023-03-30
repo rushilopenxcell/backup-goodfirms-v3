@@ -132,6 +132,7 @@ Route::get('/{slug}/', [SoftwareListingController::class, 'index'])
 Route::get('/directories/software', [DirectoryController::class, 'softwareDirectory'])->name('softwareDirectory');
 Route::post('/software/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('software.claim.profile');
 Route::post('/software/visit-profile', [SoftwareController::class, 'visitProfile'])->name('software.visit.profile');
+Route::get('/softwares/unsubscribe/{email}',[SoftwareController::class, 'unsubscribe'])->name('software.unsubscribe');
 Route::get('/software/{slug}/{details?}',[SoftwareController::class, 'view'])->name('software.profile');
 Route::get('/compare/{categorySlug}/{slug}', [SoftwareCompareController::class, 'index'])->name('software.compare');
 Route::post('/compare-search/{categorySlug}/{slug}', [SoftwareCompareController::class, 'search'])->name('software.compare.search');

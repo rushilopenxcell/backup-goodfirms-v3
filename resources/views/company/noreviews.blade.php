@@ -1,7 +1,7 @@
 @section('noreviews')
     <section id="reviews" class="all-reviews-wrapper">
         <div class="container">
-            <h2>Reviews<button type="button" class="collapse"></button></h2>
+            <h2>{{ $company->company_name }} Reviews<button type="button" class="collapse"></button></h2>
             <div class="reviews-filter-section">
                 <div class="reviews-star-wrapper">
                     <span class="star-container"><span class="rating-star"></span><span class="filled-star" style="width:{{ (number_format((!is_null($company->average_review) ? $company->final_average_rating : 0),  1, '.', '')*100)/5 }}%"></span></span>

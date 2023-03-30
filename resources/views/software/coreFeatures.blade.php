@@ -2,7 +2,7 @@
     @if (isset($software['categories']))
         <section id="features" class="coreFeaturesWrapper">
             <div class="container">
-                <h2>Core Features<button type="button" class="collapse"></button></h2>
+                <h2>{{ $software->name }} Core Features<button type="button" class="collapse"></button></h2>
                 <div class="coreFeaturesWrapperContainer">
                     <?php
                         $countRow = 0;

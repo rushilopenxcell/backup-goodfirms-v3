@@ -4,9 +4,7 @@
 @section('reviews')
     <section id="reviews" class="all-reviews-wrapper">
         <div class="container">
-            <h2>Reviews
-                <button type="button" class="collapse"></button>
-            </h2>
+            <h2>{{ $software->name }} Reviews <button type="button" class="collapse"></button></h2>
             <div class="reviews-filter-section">
                 @php $softwareAverage = number_format($software->average, 1, '.', ''); @endphp
                 <div class="reviews-star-wrapper">
@@ -52,9 +50,6 @@
             </div>
             <div class="all-reviews-container">
                 @foreach($reviews as $review)
-                    @if(isset($review->is_featured) && $review->is_featured == 1)
-                        @continue
-                    @endif
                     @include('software.review', ['review' => $review])
                 @endforeach
                 {{ $reviews->withQueryString()->links('software.pagination', ['onEachSide' => 2]) }}
