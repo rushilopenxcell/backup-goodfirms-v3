@@ -5,7 +5,7 @@
         <section id="goodfirms-about-us-wrapper">
             <div id="static-banner-image">
                 <div class="container">
-                    <h1>Our Startup Story</h1>
+                    <h1>Our startup story</h1>
                     <p class="about-sub-description">GoodFirms started out with an ambitious mission: <strong>To help you choose the right business partner for your next project.</strong></p>
                     <div class="about-page-container">
                         <div class="page-info">
@@ -83,7 +83,7 @@
         <section id="goodfirms-stands">
             <div class="container">
                 <div class="principal-container">
-                    <h2>What We Believe In</h2>
+                    <h2>What we believe in</h2>
                     <div class="principal-info">
                         <div class="t-block  principal-block">
                             <svg xmlns="http://www.w3.org/2000/svg" width="61" height="82" fill-rule="evenodd"><circle fill="#dfefff" cx="28" cy="51" r="25"/><text stroke="#3a7af3" font-family="Roboto-Bold, Roboto" font-size="70" font-weight="bold" fill="#d3e3f2"><tspan x="12" y="65">T</tspan></text></svg>
