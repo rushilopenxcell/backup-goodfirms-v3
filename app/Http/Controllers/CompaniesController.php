@@ -47,9 +47,6 @@ class CompaniesController extends Controller
 
         $featuredReview = $company->featured_review() ?? null;
         $nonFeaturedReviews = $company->reviews()
-                ->when($featuredReview, function ($query) use ($featuredReview) {
-                    $query->where('reviews.id', '!=', $featuredReview->id);
-                })
                 ->orderBy('video')
                 ->orderBy('youtube_video_id') ?? null;
 
