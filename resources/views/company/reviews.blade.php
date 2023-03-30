@@ -3,10 +3,7 @@
 @section('reviews')
     <section id="reviews" class="all-reviews-wrapper">
         <div class="container">
-
-            <h2>Reviews
-                <button type="button" class="collapse"></button>
-            </h2>
+            <h2>{{ $company->company_name }} Reviews <button type="button" class="collapse"></button></h2>
             <div class="reviews-filter-section">
                 @php
                     $final_average_rating = !is_null($company->average_review) ? $company->final_average_rating : 0;

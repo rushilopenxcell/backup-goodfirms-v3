@@ -285,15 +285,22 @@
             $( '.portfolio-preview' ).find( '.portfolio-meta-container' ).html( container.find( '.portfolio-meta-card' ).html() );
             $( '.portfolio-preview' ).addClass('show');
 
-            container = $( '.portfolio-preview' );
-            let scrollAmount = container.offset().top - 25;
+            container = $( '.portfolio-list' );
+            let scrollAmount = container.offset().top - 75;
             $( 'html, body' ).animate({
                 scrollTop: scrollAmount
             }, 1e3);
             return false;
         });
+
         $(document).on('click', '.closePortfolio', function () {
             $(this).parents('.portfolio-preview').removeClass('show');
+            let container = $( '.portfolio-list' ),
+                scrollAmount = container.offset().top - 75;
+            $( 'html, body' ).animate({
+                scrollTop: scrollAmount
+            }, 1e3);
+            return false;
         });
 
         $(document).on('click','.filter-selection',function(){
