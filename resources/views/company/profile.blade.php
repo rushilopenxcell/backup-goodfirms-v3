@@ -59,6 +59,18 @@
     </script>
     <script data-cfasync="false" type="text/javascript">!function (d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (!d.getElementById(id)) {js = d.createElement(s);js.id = id;js.src = "//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js, fjs);}}(document, "script", "twitter-wjs");</script>
     <script type="text/javascript">
+
+        let lastId,
+            topMenu = $("#profile-tab-wrapper"),
+            topMenuHeight = topMenu.outerHeight()+15,
+            // All list items
+            menuItems = topMenu.find("ul li a"),
+            // Anchors corresponding to menu items
+            scrollItems = menuItems.map(function(){
+                let item = $($(this).attr("href"));
+                if (item.length) { return item; }
+            });
+
         let header = document.getElementById("profile-tab-wrapper");
         function stickHead() {
             let sticky = 330;
@@ -219,50 +231,32 @@
         });
 
         $(document).ready(function () {
-
             $('#servicesSelectBox .filter-selected').html($('#servicesSelectBox > ul > li.checked').html());
             $('#sortSelectBox .filter-selected').html($('#sortSelectBox > ul > li.checked').html());
             $("#claimed-message").hide();
             $('.review-summary p > a').attr('rel','nofollow');
+        });
 
-            // visit profile update
-            /*$.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                type: 'POST',
-                url: '{{ route('company.visit.profile') }}',
-                data: {
-                    company_id: <?= $company->id ?>
-                },
-                dataType: 'json',
-                success: function() {
-                    return true
-                },
-                error: function() {
-                    return true
-                }
+        $(window).scroll(function(){
+            let fromTop = $(this).scrollTop()+topMenuHeight;
+
+            let cur = scrollItems.map(function(){
+                if ($(this).offset().top < fromTop)
+                    return this;
             });
 
-            // session add
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                type: 'POST',
-                url: '{{ route('profile.session') }}',
-                data: {
-                    type: 'company-profile',
-                    id: <?= $company->id ?>
-                },
-                dataType: 'json',
-                success: function() {
-                    return true
-                },
-                error: function() {
-                    return true
-                }
-            });*/
+            cur = cur[cur.length-1];
+
+            let id = cur && cur.length ? cur[0].id : "";
+            if(!id)
+                id = 'overview';
+            if (lastId !== id) {
+                lastId = id;
+                // Set/remove active class
+                menuItems
+                    .parent().removeClass("active")
+                    .end().filter("[href='#"+id+"']").parent().addClass("active");
+            }
         });
 
         $('.carousel').carousel();
@@ -480,8 +474,7 @@
         //pagination
         $( '#reviews' ).delegate( '.all-reviews-container .pagination li a', 'click', function( e ) {
 
-            console.log("j");
-            var that, currentUrl, prevUrl;
+            let that, currentUrl, prevUrl;
             e.preventDefault(),
                 that = $( this ),
                 currentUrl = '' . concat( that.attr( 'data-href' ), '#reviews' ),
@@ -556,8 +549,8 @@
         });
 
         $( document ).on( 'click', '.linkedin-share-btn', function() {
-            console.log($( this ).parents( '.social-share-wrapper' ).attr('data-title'));
-            var title = $( this ).parents( '.social-share-wrapper' ).attr( 'data-title' ),
+
+            let title = $( this ).parents( '.social-share-wrapper' ).attr( 'data-title' ),
                 url = $( this ).parents( '.social-share-wrapper' ).attr( 'data-url' ),
                 furl = url + '&title=' + title;
 

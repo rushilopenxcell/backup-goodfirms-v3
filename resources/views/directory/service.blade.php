@@ -17,6 +17,20 @@
 @section('js')
     <script type="text/javascript">
         $(document).ready(function() {
+
+            let hash = document.location.hash;
+            if (hash) {
+                setTimeout(function(){
+                    $('.explore-menus li'+hash+'-parent a').trigger('click');
+                }, 0);
+            }
+
+            $(document).on('click', '.browse-all-menu-link a[href*=\\#]', function (event) {
+                hash = $(this).prop("hash");
+                $('.explore-menus li'+hash+'-parent a').trigger('click')
+                $(this).parents('.navbar-nav-li').find('.navbar-nav-button').trigger('click')
+            });
+
             $(document).on("click", ".result-section .collapse", function (k) {
                 k.preventDefault();
                 if($(this).parents(".result-section").hasClass('open'))
@@ -56,7 +70,6 @@
                 $(this).parents('.lev_3_output').find('li').removeClass('hide');
                 $(this).remove();
             });
-
 
             $(document).on("click", ".explore-title", function (k) {
                 let targetDiv = $(this).attr('data-id');
@@ -101,9 +114,8 @@
 
 
             $(document).on("keyup",'.hunt',function(){
-                var val = $(this).val().toLowerCase();
-                var find_from = $(this).parents('.explore-page-container').attr('id');
-                console.log(find_from);
+                let val = $(this).val().toLowerCase();
+                let find_from = $(this).parents('.explore-page-container').attr('id');
                 $("#"+find_from+" .result-section").each(function(r, ele) {
                     return $(ele).find("li").each(function(r, ele) {
                         $(ele).text().search(new RegExp(val, "i")) < 0 ? ($(ele).addClass("hide"), $(ele).removeClass("show")) : ($(ele).addClass("show"), $(ele).removeClass("hide"))
