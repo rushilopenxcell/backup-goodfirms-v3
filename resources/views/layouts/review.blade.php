@@ -1,16 +1,8 @@
 @extends('layouts.master')
 
-@include('flash-message')
-
 @section('head_css')
     @yield('css')
 @stop
-
-@guest()
-    @section('body_class', '')
-@else
-    @section('body_class', 'logged-in')
-@endguest
 
 @section('body')
     <header id="website-header">
@@ -45,6 +37,18 @@
     </script>
     <script type="text/javascript" src="{{ asset_url('static/js/common.js') }}"></script>
     @yield('js')
+
+    @if ($message = Session::get('success'))
+        <script type="text/javascript">
+            notificationMessage("{{ $message }}", 'alert-success');
+        </script>
+    @endif
+
+    @if ($message = Session::get('error'))
+        <script type="text/javascript">
+            notificationMessage("{{ $message }}", 'alert-danger');
+        </script>
+    @endif
 
     @if (trim($__env->yieldPushContent('inline_js')))
         <script type="text/javascript">

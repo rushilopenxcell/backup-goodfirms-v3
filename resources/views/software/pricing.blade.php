@@ -1,7 +1,7 @@
 @section('pricing')
     <section id="pricing" class="pricing-wrapper">
         <div class="container">
-            <h2>Pricing <button type="button" class="collapse"></button></h2>
+            <h2>{{ $software->name }} Pricing <button type="button" class="collapse"></button></h2>
             <?php
             $showLessPricing = '';
             $free_version_available  =  0;
