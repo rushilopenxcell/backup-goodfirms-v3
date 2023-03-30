@@ -51,6 +51,18 @@
     <script data-cfasync="false" type="text/javascript">!function (d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (!d.getElementById(id)) {js = d.createElement(s);js.id = id;js.src = "//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js, fjs);}}(document, "script", "twitter-wjs");</script>
 
     <script type="text/javascript">
+
+        let lastId,
+            topMenu = $("#profile-tab-wrapper"),
+            topMenuHeight = topMenu.outerHeight()+15,
+            // All list items
+            menuItems = topMenu.find("ul li a"),
+            // Anchors corresponding to menu items
+            scrollItems = menuItems.map(function(){
+                let item = $($(this).attr("href"));
+                if (item.length) { return item; }
+            });
+
         let header = document.getElementById("profile-tab-wrapper");
         function stickHead() {
             let sticky = 330;
@@ -227,6 +239,28 @@
 
         $(".popoverContainer").hover(function () {
             $(this).toggleClass("show");
+        });
+
+        $(window).scroll(function(){
+            let fromTop = $(this).scrollTop()+topMenuHeight;
+
+            let cur = scrollItems.map(function(){
+                if ($(this).offset().top < fromTop)
+                    return this;
+            });
+
+            cur = cur[cur.length-1];
+
+            let id = cur && cur.length ? cur[0].id : "";
+            if(!id)
+                id = 'overview';
+            if (lastId !== id) {
+                lastId = id;
+                // Set/remove active class
+                menuItems
+                    .parent().removeClass("active")
+                    .end().filter("[href='#"+id+"']").parent().addClass("active");
+            }
         });
 
         $(document).on('click', '.read-more-summary', function () {
