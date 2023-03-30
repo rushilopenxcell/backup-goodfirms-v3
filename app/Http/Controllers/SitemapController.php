@@ -47,7 +47,7 @@ class SitemapController extends Controller
         $fields = array('is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'tab', 'category_slug', 'updated');
         $menus = Menu::getActive()->whereIn('category_id', $categoryIds)->whereNotIn('tab', array('review', 'questions'))->with('category:id,slug')->with('section:id,slug')->get($fields);
 
-        $blogs = Blog::getActive()->orderByDesc('id')->get(array('id', 'slug', 'updated', 'software_category_id'));
+        $blogs = Blog::getActive()->where('is_research', '=', 0)->orderByDesc('id')->get(array('id', 'slug', 'updated', 'software_category_id'));
 
         $industryMenus = IndustryMenu::getActive()->get(array('name', 'slug', 'category_slug', 'updated'));
 
@@ -56,9 +56,9 @@ class SitemapController extends Controller
         $softwareCategories = SoftwareCategory::all(array('name', 'slug', 'number_of_blogs'));
         $softwareCategorySlug = $softwareCategories->pluck('slug', '_id')->toArray();
 
-        $softwares = Software::query()->where('is_active', true)->orderBy('name')->get(array('_id', 'name', 'slug', 'updated'));
+        $softwares = Software::where('is_active', true)->orderBy('name')->get(array('_id', 'name', 'slug', 'updated'));
 
-        $softwareMenus = SoftwareMenu::query()->where('is_active', true)->orderByDesc('rank')->orderBy('name')->get(array('name', 'slug', 'updated'));
+        $softwareMenus = SoftwareMenu::where('is_active', true)->orderByDesc('rank')->orderBy('name')->get(array('name', 'slug', 'updated'));
 
         $staticUrls = $this->getStaticUrls();
 
@@ -81,7 +81,7 @@ class SitemapController extends Controller
         $fields = array('is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'tab', 'category_slug', 'updated');
         $menus = Menu::getActive()->whereIn('category_id', $categoryIds)->whereNotIn('tab', array('review', 'questions'))->with('category:id,slug')->with('section:id,slug')->get($fields);
 
-        $blogs = Blog::getActive()->orderByDesc('id')->get(array('id', 'slug', 'updated', 'software_category_id'));
+        $blogs = Blog::getActive()->where('is_research', '=', 0)->orderByDesc('id')->get(array('id', 'slug', 'updated', 'software_category_id'));
 
         $industryMenus = IndustryMenu::getActive()->get(array('name', 'slug', 'category_slug', 'updated'));
 
