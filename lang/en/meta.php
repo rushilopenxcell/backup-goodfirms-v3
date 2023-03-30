@@ -2,8 +2,8 @@
 return [
     'HomeController' => [
         'index' => [
-            'title' => 'GoodFirms - B2B Reviews of IT Companies & Research',
-            'description' => 'The most trusted B2B reviews & research platform that holds a collection of client reviews & ratings, company profiles & CEO interviews of IT service. Find the world\'s best IT companies.'
+            'title' => ' GoodFirms - B2B Reviews & Ratings you can trust',
+            'description' => 'GoodFirms is your trusted B2B Reviews & Rating platform, helping you choose the right partner from hand-picked lists of vetted companies using credible, verified reviews from real users.'
         ]
     ],
 

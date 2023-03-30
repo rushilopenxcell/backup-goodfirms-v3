@@ -141,11 +141,9 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms is growing with each day in terms of
-                                                    listing categories of 110000+ companies & software, 40000+ verified
-                                                    reviews, 2000+ validated surveys and research led to the most recent
-                                                    business patterns. We have our own <a
-                                                        href="https://www.goodfirms.co/research-process"
+                                                <p>GoodFirms is a trusted B2B reviews and ratings platform featuring 130,000+ companies & software, 60,000+ verified
+                                                    reviews, 2500+ validated surveys and resources. We have our own <a
+                                                        href="{{ route('static.research-methodology') }}"
                                                         target="_blank">research process</a> to calculate the merit of a
                                                     company or software on the basis of quality, reliability, and
                                                     ability. This makes us a treasury of the globe’s most prominent,
@@ -199,7 +197,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms offers various features such as authentic client reviews, trusted ratings, and verified insights that service providers can use to boost their credibility, visibility, and reach the right audience for lead conversion. By <a href="https://www.goodfirms.co/users/signup" target="_blank">registering on GoodFirms</a>, companies can increase their market share, user acquisition, and brand visibility, resulting in increased sales and revenue.
+                                                <p>GoodFirms offers various features such as authentic client reviews, trusted ratings, and verified insights that service providers can use to boost their credibility, visibility, and reach the right audience for lead conversion. By <a href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login') . '?next=' . urlencode(url()->current())  }}" target="_blank">registering on GoodFirms</a>, companies can increase their market share, user acquisition, and brand visibility, resulting in increased sales and revenue.
 
                                                 </p>
                                             </div>
@@ -410,7 +408,7 @@
                                                     </li>
                                                     <li>Get access to our latest research and market insights.
                                                     </li>
-                                                    <li>You will also have the opportunity to participate in GoodFirms' research, which can help increase your visibility and establish your expertise in the industry.
+                                                    <li>You will also have the opportunity to participate in GoodFirms' research, which can help increase your visibility and establish you as an expert in the industry.
                                                     </li>
                                                 </ul>
                                             </div>
@@ -441,7 +439,7 @@
                                                 <p>As a Featured Partner, you get all the advantages of a Free Member as well as extra benefits like improved listing positions in directories, a GoodFirms badge for your website, and to be on various GoodFirms initiatives.</p>
 
                                                 <h4>Sponsor</h4>
-                                                <p> As a Sponsor, you have all the privileges of a Free Member and a Featured Partner, plus top positions across relevant directory listing above the Featured Partners and many more benefits.</p>
+                                                <p> As a Sponsor, you have all the privileges of a Free Member and a Featured Partner, plus top positions across relevant directory listings above the Featured Partners and many more benefits.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -471,7 +469,7 @@
                                              itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
                                                 <ul>
-                                                    <li>Head over to your business’ profile on GoodFirms and fill out the ‘Request claim’ form at the bottom of the page.</li>
+                                                    <li>Head over to your business’ profile on GoodFirms and fill out the ‘Request Claim’ form at the bottom of the page.</li>
                                                     <li>Our representative will get in touch with you, verify your details and grant you access to your profile.</li>
                                                 </ul>
                                                 <p>By claiming access to your profile, you will be able to manage your profile, update your information, respond to reviews, and make other changes as needed. By owning your profile, you can ensure that your company or software is accurately represented on GoodFirms and make the most out of the platform's features.
@@ -550,7 +548,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How can my client leave a review on my GoodFirms profile?</span>
+                                                <span class="faq-questions-title" itemprop="name">How can my clients leave reviews on my GoodFirms profile?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -565,24 +563,12 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Well, there are two ways:</p>
+                                            <div itemprop="text">
                                                 <ul>
-                                                    <li>You can just send the link of your GoodFirms’ profile to your
-                                                        client, which contains the ‘Write a Review’ section. Therein,
-                                                        your client can fill in the details about his/her experience in
-                                                        the form of rating and review. On submission, an autonomous
-                                                        account will be created (via LinkedIn authentication) of the
-                                                        client on GoodFirms, where he/she can keep track of his/her
-                                                        reviews for respective companies or software.
+                                                    <li>Give your client the link to your profile and ask them to leave a review in your profile's "Write a Review" section. The client will have to sign in using a registered business email or LinkedIn authentication.
+
                                                     </li>
-                                                    <li>Just in case you want to make a better approach asking for a
-                                                        review from a client, log in to your company’s GoodFirms
-                                                        account. You will directly come across your ‘Dashboard’ and the
-                                                        main menu will be clearly visible on the left-hand side. Click
-                                                        on ‘Reviews’ to see the related functions on the right-hand side
-                                                        of the screen. On the top right corner will be a button of ‘Send
-                                                        Review Request’. Click the button to send a formal request via
-                                                        email to your client and your work is done!
+                                                    <li>Review Request - To send a formal request via email to your client, log into your vendor account, navigate to the "Reviews" section, and click the "Send Review Request" button.
                                                     </li>
                                                 </ul>
                                             </div>
@@ -594,7 +580,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Do the number of reviews that have been added to my profile affect its organic ranking in the listings?</span>
+                                                <span class="faq-questions-title" itemprop="name">How do reviews influence my organic rankings on listing pages?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -609,15 +595,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Yes, it does and be assured in a positive way -
-                                                    given the reviews are affirmative from the client’s viewpoint. It
-                                                    leads to a step further towards completion of your profile.
-                                                    Moreover, more authentic reviews about your work help your prospects
-                                                    gain knowledge about the intake and execution of project types.
-                                                    Also, your strong points through genuine verdicts get highlighted in
-                                                    the market. All of these facts are important aspects of the
-                                                    GoodFirms algorithm to calculate your profile ranking in the
-                                                    listings.</p></div>
+                                            <div itemprop="text"><p>Businesses with more reviews and good ratings are more likely to be ranked higher in search results on GoodFirms, we place significant emphasis on the quantity and quality of reviews.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -641,11 +619,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>The team of GoodFirms doesn’t let the reviews
-                                                    publish as it is. The identification of reviewers is verified
-                                                    through their LinkedIn profiles. Once, we are satisfied with the
-                                                    reviewers’ social and professional presence online; we publish the
-                                                    reviews on the profile of the company/software.</p></div>
+                                            <div itemprop="text"><p>All reviews on GoodFirms are verified for their authenticity and quality. We require all reviewers to submit their linkedin profiles or company email addresses, which are verified by us before publishing reviews.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -654,7 +628,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">My client doesn’t have a LinkedIn account. How should I direct him/her for getting his/her review published on GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">My client doesn’t have a LinkedIn account. How can they review my company/software on GoodFirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -669,15 +643,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>If that’s the true case, you can ask your client to
-                                                    send the rating & review information via mail on the email id: <a
-                                                        href="mailto:info@goodfirms.co?Subject=Review%20Publish">info@goodfirms.co</a>
-                                                    (The mail received should be from company domain email only). Also,
-                                                    if not LinkedIn, it is recommended to request your client to send
-                                                    his/her other social profiles. Our client relationship manager will
-                                                    then forward the content to the research team of GoodFirms. When
-                                                    they give a thumbs-up for the same, the review will be published on
-                                                    the profile of your company/software.</p></div>
+                                            <div itemprop="text"><p>If your client doesn't have a LinkedIn account, there are two additional ways for them to submit a review. You can either send them a request via email from your vendor profile (found under the ‘Reviews’ tab). Or request them to submit a review over a quick phone call.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -701,13 +667,10 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Yes, if the review is not published on the
-                                                    company/software profile and the status of your review shows to be
-                                                    ‘pending’ in your client account. Just follow this navigation: <span
+                                            <div itemprop="text"><p>Yes,  you can edit your review on GoodFirms if it has not been published on the company or software profile and the status of your review shows as ‘pending’ in your user account. <br>Just follow this navigation: <span
                                                         class="bold italic">My Account → My Reviews → Edit</span></p>
-                                                <p>But, if the review status shows ‘published’, then you can send your
-                                                    edit request via mail on email id: <a
-                                                        href="mailto:info@goodfirms.co?Subject=Edit%20Review">info@goodfirms.co</a>
+                                                <p>However, if your review has already been published, you will need to contact us directly via email at <a
+                                                        href="mailto:info@goodfirms.co?Subject=Edit%20Review">info@goodfirms.co</a> to request an edit.
                                                 </p>
                                                 <p><b><u>Note:</u></b> Only clients can edit the reviews, accessing
                                                     their account on GoodFirms.</p></div>
@@ -734,10 +697,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Yes, definitely. All the published reviews will be
-                                                    listed in the ‘Published Review’ section of your company/software
-                                                    account on GoodFirms. Just click on the ‘Add Response’ button, and
-                                                    reply with your thankful words.</p></div>
+                                            <div itemprop="text"><p>Yes! log in to your vendor account and go to the ‘Published Review’ section. From there, you can select the review you want to reply to and click on the ‘Add Response’ button. This will allow you to submit a response for a published review.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -761,14 +721,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>It depends. A reviewer cannot post a review for a
-                                                    company about the same project more than once. But, if the company
-                                                    has catered to the reviewer with more than one project, then reviews
-                                                    for each can be submitted by the reviewer and they will be accepted
-                                                    for further consideration by GoodFirms. But then again, once
-                                                    verified, both the reviews will not be posted individually. Rather,
-                                                    a combined review for both projects will get reflected in the
-                                                    company/software profile.</p></div>
+                                            <div itemprop="text"><p>Yes, if a reviewer has worked with a company or software on multiple projects, they are allowed to submit a separate review for each project. However, if you have already submitted a review for a particular company/software, you can only submit additional reviews for the same company/software via e-mail (<a href="mailto:info@goodfirms.co">info@goodfirms.co</a>) or over a phone call.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -792,18 +745,13 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Firstly, being the service/product provider, you can
-                                                    address the negative concerns of your clients by providing a
-                                                    thorough explanation of the issues faced in the project in the
-                                                    response to their review.</p>
-                                                <p>Secondly, if you are confident that you have poured in your 100%
-                                                    efforts towards the project then you can mail us your explanation
-                                                    with the logical attestation that proves the review incorrect. We
-                                                    assure you of full cooperation from our research team in such
-                                                    matters. We will investigate the details and ask for the reviewers’
-                                                    take on the attestation as well. If he/she doesn’t reply within 48
-                                                    hours with a suitable answer, the negative review will be removed
-                                                    from your profile.</p></div>
+                                            <div itemprop="text">
+                                                <p>If your company or software receives a negative review, there are a few steps you can take to address the issue.</p>
+                                                    <ul>
+                                                        <li>You can respond to the review and provide a thorough explanation of any concerns or issues that the client may have had during the project. </li>
+                                                        <li>You can contact us directly if you believe that a negative review is unfair or inaccurate. Our research team will investigate the claim and remove any inappropriate or unfair reviews if necessary.</li>
+                                                    </ul>
+                                            </div>
                                         </div>
                                     </details>
                                 </div>
@@ -815,7 +763,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How does the research process happen?</span>
+                                                <span class="faq-questions-title" itemprop="name">How does GoodFirms conduct company research?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -830,19 +778,20 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>GoodFirms' spearheading research process includes
-                                                    three fundamental assessment criteria: Quality, Reliability, and
-                                                    Ability of the service or software product offered by the
-                                                    organizations. Every supplier is scored from 1 to 10 on an aggregate
-                                                    of 6 measurements - Reviews, Portfolio, Market Penetration,
-                                                    Experience, Design and Development/Marketing Service. A definitive
-                                                    value is calculated out of 30 which fall into our effectively
-                                                    divided measures - Excellent, Very great, Good, Average and Poor.
-                                                    The underlying research depends on essential and auxiliary research
-                                                    work, conducted in-house, and through information accessible from
-                                                    different sources, consistent with our knowledge. From therein, the
-                                                    ranks of the service providers depends mostly on the reviews
-                                                    received for their work.</p></div>
+                                            <div itemprop="text"><p>Our company research process involves evaluating service and software providers based on three primary criteria: Quality, Reliability, and expertise.</p>
+                                            <p>Each provider is scored based on six different metrics: </p>
+                                                <ol>
+                                                    <li>Reviews</li>
+                                                    <li>Portfolio</li>
+                                                    <li>Market Penetration</li>
+                                                    <li>Experience</li>
+                                                    <li>Design</li>
+                                                    <li>Development </li>
+                                                </ol>
+                                                <p>These scores are then combined and analyzed to rank all software and service providers. </p>
+                                                <p>Our research process uses in-house and through data available from various sources. </p>
+                                                <p>However, the organic rankings of service providers are mostly determined by the quality and quantity of reviews.</p>
+                                            </div>
                                         </div>
                                     </details>
                                 </div>
@@ -851,7 +800,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How many types of research are conducted at GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">Does GoodFirms conduct multiple research?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -867,19 +816,16 @@
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
+                                                <p>Yes, we conduct multiple types of research to ensure that our platform provides reliable and accurate information to clients looking for service and software providers.</p>
                                                 <ul>
-                                                    <li>In-house research for listing the companies.</li>
-                                                    <li>Algorithm-based research in the backend for evaluating a
-                                                        company’s position in the market.
+                                                    <li>Our in-house research is used to create company listings.</li>
+                                                    <li>Algorithm-based research is used to evaluate a company's market position.
                                                     </li>
-                                                    <li>One-to-one research for the authentication of the reviews
-                                                        received by all companies and software solutions.
+                                                    <li>One-to-one research helps verify the authenticity of reviews received by all companies and software solutions listed on our platform.
                                                     </li>
-                                                    <li>Research blogs on current trends and tactics of various IT
-                                                        domains to help businesses take an informed decision.
+                                                    <li>Research blogs that cover current trends and insights in various industries.
                                                     </li>
-                                                    <li>Survey-based research articles to provide the exact statistics
-                                                        of the market to the service providers and seekers.
+                                                    <li>Survey-based research articles that provide statistics on the market for both service providers and seekers.
                                                     </li>
                                                 </ul>
                                             </div>
@@ -891,7 +837,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Are there surveys conducted to collect data for the research?</span>
+                                                <span class="faq-questions-title" itemprop="name">How are the surveys conducted to collect data for the research?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -906,17 +852,10 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Yes, at regular intervals. We have a treasure of the
-                                                    best companies in the world that have partnered with us and we make
-                                                    the most of it to serve our users. We conduct surveys on various
-                                                    topics like eCommerce app, web design, SEO trends, mobile app
-                                                    development etc. that help us dig insights on the best tools,
-                                                    current priceline, latest techniques and what not! We then publish a
-                                                    detailed article showcasing the survey answers that we have received
-                                                    from the market experts globally in a graphical manner and explain
-                                                    in simple words about what’s going on in the market. You can find
-                                                    the list of these articles listed under ‘Research’ in the footer of
-                                                    our website.</p></div>
+                                            <div itemprop="text"><p>We send surveys to our research partners, who are some of the best companies and professionals in the world.</p>
+                                                <p>We also consider feedback from our users and audience members, post surveys on various social media platforms and leverage popular online journalism services to gather accurate data for our research.</p>
+                                                <p>You can register to be one of our research partners from the ‘Research Partner’ tab in our <a href="{{ route('static.boost-your-profile') }}"> Boost Your Profile </a> page. </p>
+                                            </div>
                                         </div>
                                     </details>
                                 </div>
@@ -928,7 +867,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">What is the advantage of browsing IT companies or software products at GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">What is the advantage of browsing IT companies or software products on GoodFirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -943,17 +882,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>The prime focus of GoodFirms being a research and
-                                                    review platform for IT companies is to bring you the best of
-                                                    services and software solutions; no matter which part of the world
-                                                    you are located. The team of GoodFirms works on bridging the gap
-                                                    between the top developers, designers, and software products of the
-                                                    world and the seekers. Thus, the tedious and time-taking work for
-                                                    the seekers of shortlisting the best companies is pre-done by
-                                                    GoodFirms with verified ratings and reviews. This gives the
-                                                    users/clients/businesses a sure-shot advantage of finding the one
-                                                    company that will suit their requirements and budget hassle-free at
-                                                    zero cost!</p></div>
+                                            <div itemprop="text"><p>GoodFirms is a trusted reviews & ratings platform for IT companies, providing users with access to the best services and software solutions worldwide. With verified reviews and ratings, GoodFirms helps users easily shortlist, compare, and find the best company/software that suits their requirements and budget, without the hassle and time-consuming process of searching for the right fit themselves.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -962,7 +891,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Does GoodFirms contact the service/software providers on behalf of the clients?</span>
+                                                <span class="faq-questions-title" itemprop="name">Does GoodFirms contact the service/software providers on behalf of visitors?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -977,14 +906,8 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>No. GoodFirms only works towards connecting the
-                                                    right companies with businesses or individuals in need of their
-                                                    services or software. There is no further interference of GoodFirms
-                                                    between the two parties; nor does GoodFirms track or follow-up the
-                                                    clients for their further needs. The team of GoodFirms is solely
-                                                    dedicated to enhancing the research process in the IT market and
-                                                    sharing it with the ones who are browsing the web for it. As simple
-                                                    as that.</p></div>
+                                            <div itemprop="text"><p>No, GoodFirms does not contact service or software providers on behalf of its visitors or users. GoodFirms simply provides a platform where businesses or individuals can browse and select the right companies or software solutions according to their needs. GoodFirms is dedicated to providing unbiased reviews and ratings and other research tools to assist visitors in making informed decisions.
+                                                </p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -1011,17 +934,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>GoodFirms provides equal opportunities for all sorts
-                                                    of IT companies and software to get showcased in the upper positions
-                                                    of the ‘Directory’ list, where thousands of prospects visit every
-                                                    single day, looking for outsourcing IT services/product. GoodFirms
-                                                    understands that every company has a specific budget for marketing
-                                                    itself in the market. Thus, GoodFirms offers a pretty reasonable
-                                                    pricing chart for companies to become sponsors and boost their way
-                                                    past their competitors towards the top. And well, acquiring top
-                                                    positions reciprocates with the attention of a higher number of
-                                                    prospects with a much better chance to grab the challenging projects
-                                                    at a faster pace.</p></div>
+                                            <div itemprop="text"><p>GoodFirms provides IT Companies and Software vendors the opportunity to market their business to thousands of potential leads. Sponsored companies are ranked higher than featured and free partners on every directory page by default. As a result, our sponsored partners get maximum visibility and significantly higher conversion. The best part about being a sponsor at GoodFirms as compared to other listing platforms, apart from our highly attractive pricing, is the quality of our traffic. While most of our competitors focus on maximising their traffic, we are equally focused on targeting high-quality traffic that easily converts. Beyond generating quality leads for your business, buying a sponsorship also gets you a host of marketing services and features to further boost your branding. </p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -1030,7 +943,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">What is the pricing chart for sponsors?</span>
+                                                <span class="faq-questions-title" itemprop="name">What are the different pricing plans for sponsorship?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -1045,14 +958,9 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>You can always look for the GoodFirms’ price chart
-                                                    of activating sponsorship at the ‘<a
-                                                        href="https://www.goodfirms.co/sponsors/pricing"
-                                                        target="_blank">Pricing</a>’ page. The pricing varies according
-                                                    to the category of service page you select to showcase your company.
-                                                    You can also be assured that the pricing chart of GoodFirms is
-                                                    absolutely affordable with reference to the leads you fetch from the
-                                                    web-traffic generated at GoodFirms.</p></div>
+                                            <div itemprop="text"><p>You can refer to our <a
+                                                        href="{{ route('static.pricing') }}"
+                                                        target="_blank">Pricing Page</a> to get a detailed view of our sponsorship plans and tiers. Sponsorship pricing may vary depending upon the category and pages you want your company to be featured in. Regardless of the plan and price you opt for, you can rest assured that Goodfirms’ sponsorship plans offer the best ROI your business can buy.</p></div>
                                         </div>
                                     </details>
                                 </div>
