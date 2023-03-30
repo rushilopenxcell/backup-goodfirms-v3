@@ -34,7 +34,7 @@
                             <li><a href="{{url('directory/country/app-development/ua')}}">Ukraine</a></li>
                             <li><a href="{{url('directory/country/app-development/by')}}">Belarus</a></li>
                             <li><a href="{{url('directory/country/app-development/ru')}}">Russia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#app-development">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -48,7 +48,7 @@
                             <li><a href="{{url('directory/state/app-development/georgia')}}">Georgia</a></li>
                             <li><a href="{{url('directory/state/app-development/florida')}}">Florida</a></li>
                             <li><a href="{{url('directory/state/app-development/california')}}">California</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#app-development">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -62,7 +62,7 @@
                             <li><a href="{{url('directory/city/app-development/seattle')}}">Seattle</a></li>
                             <li><a href="{{url('directory/city/app-development/austin')}}">Austin</a></li>
                             <li><a href="{{url('directory/city/app-development/houston')}}">Houston</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#app-development">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -76,7 +76,7 @@
                             <li><a href="{{url('app-development/ecommerce')}}">E-commerce</a></li>
                             <li><a href="{{url('app-development/business-intelligence')}}">Business Intelligence</a></li>
                             <li><a href="{{url('app-development/real-estate')}}">Real Estate</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#app-development">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -102,7 +102,7 @@
                             <li><a href="{{url('directory/languages/top-software-development-companies/python')}}">Python</a></li>
                             <li><a href="{{url('directory/languages/top-software-development-companies/reactjs')}}">ReactJS</a></li>
                             <li><a href="{{url('directory/languages/top-software-development-companies/node-js')}}">Node.js</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-software-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -116,7 +116,7 @@
                             <li><a href="{{url('directory/frameworks/top-software-development-companies/zend')}}">Zend</a></li>
                             <li><a href="{{url('directory/frameworks/top-software-development-companies/symfony')}}">Symfony</a></li>
                             <li><a href="{{url('directory/frameworks/top-software-development-companies/django')}}">Django</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-software-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -130,7 +130,7 @@
                             <li><a href="{{url('directory/country/top-software-development-companies/by')}}">Belarus</a></li>
                             <li><a href="{{url('directory/country/top-software-development-companies/ca')}}">Canada</a></li>
                             <li><a href="{{url('directory/country/top-software-development-companies/au')}}">Australia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-software-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -144,7 +144,7 @@
                             <li><a href="{{url('directory/state/top-software-development-companies/georgia')}}">Georgia</a></li>
                             <li><a href="{{url('directory/state/top-software-development-companies/california')}}">California</a></li>
                             <li><a href="{{url('directory/state/top-software-development-companies/new-jersey')}}">New Jersey</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-software-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -158,7 +158,7 @@
                             <li><a href="{{url('directory/city/top-software-development-companies/chicago')}}">Chicago</a></li>
                             <li><a href="{{url('directory/city/top-software-development-companies/toronto')}}">Toronto</a></li>
                             <li><a href="{{url('directory/city/top-software-development-companies/sydney')}}">Sydney</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-software-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -193,7 +193,7 @@
                             <li><a href="{{url('directory/country/top-website-development-companies/by')}}">Belarus</a></li>
                             <li><a href="{{url('directory/country/top-website-development-companies/ca')}}">Canada</a></li>
                             <li><a href="{{url('directory/country/top-website-development-companies/au')}}">Australia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-website-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -207,7 +207,7 @@
                             <li><a href="{{url('directory/state/top-website-development-companies/georgia')}}">Georgia</a></li>
                             <li><a href="{{url('directory/state/top-website-development-companies/california')}}">California</a></li>
                             <li><a href="{{url('directory/state/top-website-development-companies/new-jersey')}}">New Jersey</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-website-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -221,7 +221,7 @@
                             <li><a href="{{url('directory/city/top-website-development-companies/melbourne')}}">Melbourne</a></li>
                             <li><a href="{{url('directory/city/top-website-development-companies/toronto')}}">Toronto</a></li>
                             <li><a href="{{url('directory/city/top-website-development-companies/sydney')}}">Sydney</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-website-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -247,7 +247,7 @@
                             <li><a href="{{url('ecommerce-development-companies/volusion')}}">Volusion</a></li>
                             <li><a href="{{url('ecommerce-development-companies/3dcart')}}">3dCart</a></li>
                             <li><a href="{{url('ecommerce-development-companies/opencart')}}">OpenCart</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#ecommerce-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -261,7 +261,7 @@
                             <li><a href="{{url('ecommerce-development-companies/by')}}">Belarus</a></li>
                             <li><a href="{{url('ecommerce-development-companies/ca')}}">Canada</a></li>
                             <li><a href="{{url('ecommerce-development-companies/au')}}">Australia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#ecommerce-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -275,7 +275,7 @@
                             <li><a href="{{url('ecommerce-development-companies/georgia')}}">Georgia</a></li>
                             <li><a href="{{url('ecommerce-development-companies/california')}}">California</a></li>
                             <li><a href="{{url('ecommerce-development-companies/new-jersey')}}">New Jersey</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#ecommerce-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -289,7 +289,7 @@
                             <li><a href="{{url('ecommerce-development-companies/melbourne')}}">Melbourne</a></li>
                             <li><a href="{{url('ecommerce-development-companies/toronto')}}">Toronto</a></li>
                             <li><a href="{{url('ecommerce-development-companies/sydney')}}">Sydney</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#ecommerce-development-companies">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -332,7 +332,7 @@
                             <li><a href="{{url('directory/country/list-blockchain-technology-companies/ukraine')}}">Ukraine</a></li>
                             <li><a href="{{url('directory/country/list-blockchain-technology-companies/belarus')}}">Belarus</a></li>
                             <li><a href="{{url('directory/country/list-blockchain-technology-companies/russia')}}">Russia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#list-blockchain-technology-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -346,7 +346,7 @@
                             <li><a href="{{url('directory/state/list-blockchain-technology-companies/georgia')}}">Georgia</a></li>
                             <li><a href="{{url('directory/state/list-blockchain-technology-companies/california')}}">California</a></li>
                             <li><a href="{{url('directory/state/list-blockchain-technology-companies/new-jersey')}}">New Jersey</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#list-blockchain-technology-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -360,7 +360,7 @@
                             <li><a href="{{url('directory/city/list-blockchain-technology-companies/melbourne')}}">Melbourne</a></li>
                             <li><a href="{{url('directory/city/list-blockchain-technology-companies/sydney')}}">Sydney</a></li>
                             <li><a href="{{url('directory/city/list-blockchain-technology-companies/toronto')}}">Toronto</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#list-blockchain-technology-companies">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -387,7 +387,7 @@
                             <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/local-seo')}}">Local SEO</a></li>
                             <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/branding')}}">Branding</a></li>
                             <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/market-research')}}">Market Research</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-digital-marketing-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -401,7 +401,7 @@
                             <li><a href="{{url('directory/country/top-digital-marketing-companies/by')}}">Belarus</a></li>
                             <li><a href="{{url('directory/country/top-digital-marketing-companies/ca')}}">Canada</a></li>
                             <li><a href="{{url('directory/country/top-digital-marketing-companies/au')}}">Australia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-digital-marketing-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -415,7 +415,7 @@
                             <li><a href="{{url('directory/state/top-digital-marketing-companies/georgia')}}">Georgia</a></li>
                             <li><a href="{{url('directory/state/top-digital-marketing-companies/california')}}">California</a></li>
                             <li><a href="{{url('directory/state/top-digital-marketing-companies/new-jersey')}}">New Jersey</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-digital-marketing-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -429,7 +429,7 @@
                             <li><a href="{{url('directory/city/top-digital-marketing-companies/melbourne')}}">Melbourne</a></li>
                             <li><a href="{{url('directory/city/top-digital-marketing-companies/sydney')}}">Sydney</a></li>
                             <li><a href="{{url('directory/city/top-digital-marketing-companies/toronto')}}">Toronto</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-digital-marketing-companies">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -455,7 +455,7 @@
                             <li><a href="{{url('seo-agencies/ukraine')}}">Ukraine</a></li>
                             <li><a href="{{url('seo-agencies/belarus')}}">Belarus</a></li>
                             <li><a href="{{url('seo-agencies/russia')}}">Russia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#seo-agencies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -469,7 +469,7 @@
                             <li><a href="{{url('seo-agencies/georgia')}}">Georgia</a></li>
                             <li><a href="{{url('seo-agencies/california')}}">California</a></li>
                             <li><a href="{{url('seo-agencies/new-jersey')}}">New Jersey</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#seo-agencies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -483,7 +483,7 @@
                             <li><a href="{{url('seo-agencies/melbourne')}}">Melbourne</a></li>
                             <li><a href="{{url('seo-agencies/sydney')}}">Sydney</a></li>
                             <li><a href="{{url('seo-agencies/toronto')}}">Toronto</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#seo-agencies">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -509,7 +509,7 @@
                             <li><a href="{{url('directory/services/top-web-design-companies/packaging')}}">Packaging Design</a></li>
                             <li><a href="{{url('directory/services/top-web-design-companies/print')}}">Print Design</a></li>
                             <li><a href="{{url('directory/services/top-web-design-companies/illustration')}}">Illustration</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-web-design-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -523,7 +523,7 @@
                             <li><a href="{{url('directory/country/top-web-design-companies/ua')}}">Ukraine</a></li>
                             <li><a href="{{url('directory/country/top-web-design-companies/by')}}">Belarus</a></li>
                             <li><a href="{{url('directory/country/top-web-design-companies/ru')}}">Russia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-web-design-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -537,7 +537,7 @@
                             <li><a href="{{url('directory/state/top-web-design-companies/georgia')}}">Georgia</a></li>
                             <li><a href="{{url('directory/state/top-web-design-companies/california')}}">California</a></li>
                             <li><a href="{{url('directory/state/top-web-design-companies/new-jersey')}}">New Jersey</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-web-design-companies">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -551,7 +551,7 @@
                             <li><a href="{{url('directory/city/top-web-design-companies/melbourne')}}">Melbourne</a></li>
                             <li><a href="{{url('directory/city/top-web-design-companies/sydney')}}">Sydney</a></li>
                             <li><a href="{{url('directory/city/top-web-design-companies/toronto')}}">Toronto</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#top-web-design-companies">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -577,7 +577,7 @@
                             <li><a href="{{url('big-data-analytics/data-mining')}}">Data Mining</a></li>
                             <li><a href="{{url('big-data-analytics/video-analytics')}}">Video Analytics</a></li>
                             <li><a href="{{url('big-data-analytics/marketing-analytics')}}">Marketing Analytics</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#big-data-analytics">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -591,7 +591,7 @@
                             <li><a href="{{url('big-data-analytics/poland')}}">Poland</a></li>
                             <li><a href="{{url('big-data-analytics/france')}}">France</a></li>
                             <li><a href="{{url('big-data-analytics/usa')}}">United States</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#big-data-analytics">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -605,7 +605,7 @@
                             <li><a href="{{url('big-data-analytics/new-york')}}">New York</a></li>
                             <li><a href="{{url('big-data-analytics/illinois')}}">Illinois</a></li>
                             <li><a href="{{url('big-data-analytics/georgia')}}">Georgia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#big-data-analytics">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -619,7 +619,7 @@
                             <li><a href="{{url('big-data-analytics/boulder')}}">Boulder</a></li>
                             <li><a href="{{url('big-data-analytics/charleston')}}">Charleston</a></li>
                             <li><a href="{{url('big-data-analytics/chicago')}}">Chicago</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#big-data-analytics">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
@@ -652,7 +652,7 @@
                             <li><a href="{{url('artificial-intelligence/poland')}}">Poland</a></li>
                             <li><a href="{{url('artificial-intelligence/usa')}}">United States</a></li>
                             <li><a href="{{url('artificial-intelligence/russia')}}">Russia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#artificial-intelligence">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -666,7 +666,7 @@
                             <li><a href="{{url('artificial-intelligence/new-york')}}">New York</a></li>
                             <li><a href="{{url('artificial-intelligence/illinois')}}">Illinois</a></li>
                             <li><a href="{{url('artificial-intelligence/georgia')}}">Georgia</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#artificial-intelligence">Browse all</a></li>
                         </ul>
                     </div>
                     <div class="section-entity">
@@ -680,7 +680,7 @@
                             <li><a href="{{url('artificial-intelligence/san-francisco')}}">San Francisco</a></li>
                             <li><a href="{{url('artificial-intelligence/seattle')}}">Seattle</a></li>
                             <li><a href="{{url('artificial-intelligence/melbourne')}}">Melbourne</a></li>
-                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}">Browse all</a></li>
+                            <li class="browse-all-menu-link"><a href="{{route('serviceDirectory')}}#artificial-intelligence">Browse all</a></li>
                         </ul>
                     </div>
                 </div>
