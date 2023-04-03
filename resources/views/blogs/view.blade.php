@@ -46,14 +46,55 @@
 @section('js')
     <script type="text/javascript" data-cfasync="false" {{ $mobileAgent }} src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-5c4adc186f587f78"></script>
     <script type="text/javascript">
+        function validURL(str) {
+            let pattern = new RegExp('^(https?:\\/\\/)?'+ // protocol
+                '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)+[a-z]{2,}|'+ // domain name
+                '((\\d{1,3}\\.){3}\\d{1,3}))'+ // OR ip (v4) address
+                '(\\:\\d+)?(\\/[-a-z\\d%_.~+]*)*'+ // port and path
+                '(\\?[;&a-z\\d%_.~+=-]*)?'+ // query string
+                '(\\#[-a-z\\d_]*)?$','i'); // fragment locator
+            return !!pattern.test(str);
+        }
         $(document).ready(function () {
 
-            $('.nofollow a').each(function() {
-                let href = new URL( $(this).attr('href') ).hostname;
-                if (href) {
-                    if (href.indexOf('goodfirms.co') < 0)
-                        $(this).attr('rel', 'nofollow');
+            $(".nofollow a,#researchModal a").each(function() {
+                if(validURL($(this).attr('href')))
+                {
+                    var href = new URL( $(this).attr('href') ).hostname;
+                    if(href)
+                    {
+                        if (href.indexOf("goodfirms.co") < 0)
+                            $(this).attr("rel","nofollow");
+                    }
                 }
+            });
+
+            $('.access-data a[href^="#"]').on('click', function (e) {
+                e.preventDefault();
+                $(document).off("scroll");
+                let target = this.hash.substring(1);
+                let $target = $('.'+target);
+                let scrollUpTo = $target.offset().top-100;
+
+                $('html, body').stop().animate({
+                    'scrollTop': scrollUpTo,
+                }, 1000, 'swing', function () {
+                    $('html,body').scrollTop(scrollUpTo);
+                });
+            });
+
+            $('.scrollmove a[href^="#"]').on('click', function (e) {
+                e.preventDefault();
+                $(document).off("scroll");
+                let target = $(this).attr('id');
+                let $target = $('.'+target);
+                let scrollUpTo = $target.offset().top-100;
+
+                $('html, body').stop().animate({
+                    'scrollTop': scrollUpTo,
+                }, 1000, 'swing', function () {
+                    $('html,body').scrollTop(scrollUpTo);
+                });
             });
 
             $.post('{{ route('blog.view.log', ['slug' => $blog->slug]) }}', {

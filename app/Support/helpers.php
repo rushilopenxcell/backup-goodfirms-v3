@@ -244,13 +244,17 @@ if (!function_exists('remove_empty_tags')) {
 
 if (!function_exists('clean_html')) {
 
-    function clean_html(string $html): string
+    function clean_html(string $html, bool $isExcludeClasses = true): string
     {
         $html = str_replace(PHP_EOL, '', $html);
         $html = str_replace("\t", '', $html);
         $html = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $html);
-        $html = preg_replace('/(<[^>]+) class=".*?"/i', '$1', $html);
-        $html = preg_replace('/(<[^>]+) id=".*?"/i', '$1', $html);
+
+        if ($isExcludeClasses) {
+            $html = preg_replace('/(<[^>]+) class=".*?"/i', '$1', $html);
+            $html = preg_replace('/(<[^>]+) id=".*?"/i', '$1', $html);
+        }
+
         $html = str_replace( array( '<body>', '</body>' ), '', $html );
         $html = remove_empty_tags_regex_patch($html);
         return remove_empty_tags(close_tags(remove_empty_tags($html)));
