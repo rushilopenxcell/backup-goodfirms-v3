@@ -20,7 +20,7 @@ class CheckSSO
      */
     public function handle(Request $request, Closure $next): mixed
     {
-        $sessionName = $request->cookie('CAKEPHP', '');
+        $sessionName = $request->cookie('accountsso', '');
         if (!empty($sessionName)) {
 
             $sessionName = env('SESSION_CACHE_PREFIX', '') . $sessionName;
