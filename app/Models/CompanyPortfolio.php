@@ -15,7 +15,9 @@ class CompanyPortfolio extends App
         if (isset($this->description) && !empty($this->description)) {
 
             $dom = new DOMDocument();
+            $internalErrors = libxml_use_internal_errors(true);
             $dom->loadHTML('<?xml encoding="utf-8" ?>' . clean_html($this->description));
+            libxml_use_internal_errors($internalErrors);
             $dom->preserveWhiteSpace = false;
             return extract_dom_html($dom);
         } else
