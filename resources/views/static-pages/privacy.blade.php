@@ -24,9 +24,9 @@
                         <h4>Information Submitted by You</h4>
                         <p>We gather information when you participate in our research process or use our services per your needs. </p>
                         <ul>
-                            <li>We gather data like your name and email address when you create an account on our website. You will also have to provide banking details or a credit card if you subscribe to our paid services. To further build up your profile, you can add additional information like your location, industry, bio, picture, and phone number. If someone has created a duplicate account in your name, immediately contact us to request its removal.</li>
+                            <li>By creating an account, you provide us with information such as your name and email address either directly or via your LinkedIn account. You will also have to provide banking details or a credit card if you subscribe to our paid services. To further build up your profile, you can add additional information like your location, industry, bio, picture, and phone number. If someone has created a duplicate account in your name, immediately contact us to request its removal.</li>
 
-                            <li>We collect your information, like name, business name, email address, and phone number, as a part of our review submission process. GoodFirms stores this information as records, and it is not publicly available.</li>
+                            <li>We automatically collect information like your first and last name, and email address from your Linkedin profile when you sign up using Linkedin. This information is stored as part of our records, and it is not made publicly available.</li>
 
                             <li>When posting reviews, you can post them anonymously or with your profile visible. If you choose the latter, then information like your name, business name, project details, and photo will be visible to other people with your review.</li>
 

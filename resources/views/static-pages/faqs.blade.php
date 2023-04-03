@@ -148,10 +148,7 @@
                                                     company or software on the basis of quality, reliability, and
                                                     ability. This makes us a treasury of the globe’s most prominent,
                                                     efficient, and well-performing IT companies and software solutions.
-                                                    On the other hand, with GoodFirms sited as a reliable source for
-                                                    vendors, we have now become a solid platform for companies and
-                                                    software products to showcase their work & results among the global
-                                                    prospects.
+                                                    On the other hand, we have also become a solid platform for companies and software products to showcase their work & results to a global audience.
                                                 </p>
                                             </div>
                                         </div>
