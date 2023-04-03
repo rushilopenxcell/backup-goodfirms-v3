@@ -142,9 +142,9 @@
                     <div class="review-share">
                         <h3>Share it on</h3>
                         <div class="social-share-wrapper" data-title="{{ addslashes($review['title']) .  " - Reviewed by " . addslashes($review['client_name']) . " for " . $software['name'] }}" data-url="{{ 'https://www.goodfirms.co/software/' . $software['slug'] }}" data-img="{{ $src }}" data-desc="{{ $temp }}">
-                            <button type="button" id="fbShareBtn" class="facebook-share-btn"></button>
-                            <button type="button" id="lnShareBtn" class="linkedin-share-btn"></button>
-                            <a rel="nofollow reference external" class="twitter-share-btn" href="https://twitter.com/intent/tweet?url={{ route('software.profile', ['slug' => $software['slug']]) }}&text={{ urlencode( addslashes( $review['title'] ) ) }} - Reviewed by {{ $review['client_name'] }}"></a>
+                            <button type="button" id="fbShareBtn" class="facebook-share-btn custom_tooltip" data-content="<i>Facebook</i>"></button>
+                            <button type="button" id="lnShareBtn" class="linkedin-share-btn custom_tooltip" data-content="<i>Linkedin</i>"></button>
+                            <a rel="nofollow reference external" class="twitter-share-btn custom_tooltip" data-content="<i>Twitter</i>" href="https://twitter.com/intent/tweet?url={{ route('software.profile', ['slug' => $software['slug']]) }}&text={{ urlencode( addslashes( $review['title'] ) ) }} - Reviewed by {{ $review['client_name'] }}"></a>
                         </div>
                     </div>
                 </div>
