@@ -94,7 +94,7 @@
                                         @foreach($tmpSection as $secKey => $section)
                                             <div class="result-section {{$secKey == array_key_first($tmpSection) ? "open": ""}}">
                                                 <div class="result-section-title collapse">
-                                                    <div class="tab-content-list-title">{{ $section }}<button type="button" class="collapse"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z" fill="#3a7af3"/></svg></button></div>
+                                                    <div class="tab-content-list-title" data-tab="{{ strtolower($section) }}">{{ $section }}<button type="button" class="collapse"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z" fill="#3a7af3"/></svg></button></div>
                                                 </div>
                                                 <div class="result-section-output">
                                                     <ul class="result-in-row">
@@ -198,7 +198,7 @@
 
                                         <div class="result-section">
                                             <div class="result-section-title collapse">
-                                                <div class="tab-content-list-title">Industries<button type="button" class="collapse"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z" fill="#3a7af3"/></svg></button></div>
+                                                <div class="tab-content-list-title" data-tab="industries">Industries<button type="button" class="collapse"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z" fill="#3a7af3"/></svg></button></div>
                                             </div>
                                             <div class="result-section-output">
                                                 <ul>
@@ -233,7 +233,7 @@
                                             @foreach($tmpSection as $secKey => $section)
                                                 <div class="result-section {{$secKey == array_key_first($tmpSection) ? "open": ""}}">
                                                     <div class="result-section-title">
-                                                        <div class="tab-content-list-title">{{ $section }}<button type="button" class="collapse"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z" fill="#3a7af3"/></svg></button></div>
+                                                        <div class="tab-content-list-title" data-tab="{{ strtolower($section) }}">{{ $section }}<button type="button" class="collapse"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z" fill="#3a7af3"/></svg></button></div>
                                                     </div>
                                                     <div class="result-section-output">
                                                         <ul class="result-in-row">

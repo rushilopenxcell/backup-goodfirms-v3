@@ -19,15 +19,47 @@
         $(document).ready(function() {
 
             let hash = document.location.hash;
+
             if (hash) {
+                let tab = '';
+                let dirMenu = hash;
+                if(hash.includes("&"))
+                {
+                    dirMenu = hash.substring(0,hash.indexOf('&'));
+                    tab = hash.split('&').pop();
+                }
+
                 setTimeout(function(){
-                    $('.explore-menus li'+hash+'-parent a').trigger('click');
+                    if(tab) {
+                        if($('.explore-menus li' + dirMenu + '-parent a').trigger('click')) {
+                            if(!$(dirMenu).find('.tab-content-list-title[data-tab="' + tab + '"]').parents('.result-section').hasClass('open'))
+                                $(dirMenu).find('.tab-content-list-title[data-tab="' + tab + '"]').find('button').trigger('click');
+                        }
+                    }
+                    else
+                        $('.explore-menus li'+dirMenu+'-parent a').trigger('click');
                 }, 0);
             }
 
             $(document).on('click', '.browse-all-menu-link a[href*=\\#]', function (event) {
                 hash = $(this).prop("hash");
-                $('.explore-menus li'+hash+'-parent a').trigger('click')
+                if(hash) {
+                    let tab = '';
+                    let dirMenu = hash;
+                    if(hash.includes("&"))
+                    {
+                        dirMenu = hash.substring(0,hash.indexOf('&'));
+                        tab = hash.split('&').pop();
+                    }
+                    if(tab) {
+                        if($('.explore-menus li' + dirMenu + '-parent a').trigger('click')) {
+                            if(!$(dirMenu).find('.tab-content-list-title[data-tab="' + tab + '"]').parents('.result-section').hasClass('open'))
+                                $(dirMenu).find('.tab-content-list-title[data-tab="' + tab + '"]').find('button').trigger('click');
+                        }
+                    }
+                    else
+                        $('.explore-menus li'+dirMenu+'-parent a').trigger('click');
+                }
                 $(this).parents('.navbar-nav-li').find('.navbar-nav-button').trigger('click')
             });
 

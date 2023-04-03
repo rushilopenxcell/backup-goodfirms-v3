@@ -30,9 +30,9 @@ class Menu extends App
     {
         $relatedCategoriesMenu = [];
         $relatedMenus = Menu::with('section:id,slug')
-            ->whereIn('id', json_decode($relatedCategories))
+            ->whereIn('id', json_decode($relatedCategories,true))
             ->where('tab', 'directory')
-            ->orderByRaw('FIELD(id,' . implode(', ', json_decode($relatedCategories)) . ')')
+            ->orderByRaw('FIELD(id,' . implode(', ', json_decode($relatedCategories,true)) . ')')
             ->get([
                 'focus_id',
                 'tab',
