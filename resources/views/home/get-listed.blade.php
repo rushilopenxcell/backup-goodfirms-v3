@@ -142,7 +142,7 @@
                 </div>
                 <div class="getListed-description">
                     <h2>Bring your business where your customers are</h2>
-                    <p>Millions of people are finding their next business partner on Goodfirms, make sure they can find you.</p>
+                    <p>Millions of people are finding their next business partner on GoodFirms, make sure they can find you.</p>
                     @php
                         $userSignupUrl = get_user_signup_url();
                     @endphp
