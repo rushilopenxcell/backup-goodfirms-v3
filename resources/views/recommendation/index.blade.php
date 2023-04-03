@@ -188,19 +188,26 @@
                 }
             );
 
+            $.validator.addMethod("lettersonly", function(value, element) {
+                return this.optional(element) || /^[A-Za-z\s]+$/i.test(value);
+            }, "Only letters are allowed");
+
             $("#service_enquiry").validate({
                 rules: {
                     "first_name": {
                         required: true,
                         maxlength: 255,
+                        lettersonly: true,
                     },
                     "last_name": {
                         required: true,
                         maxlength: 255,
+                        lettersonly: true,
                     },
                     "company_name": {
                         required: false,
-                        maxlength: 255
+                        maxlength: 255,
+                        lettersonly: true,
                     },
                     "email": {
                         required: true,
