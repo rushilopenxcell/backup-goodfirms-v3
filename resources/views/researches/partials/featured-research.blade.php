@@ -9,7 +9,7 @@
                             <a class="article-banner"
                                href="{{ route('research.view', ['slug' => $research->slug]) }}">
                                 <img
-                                    data-src="{{ asset_url('blog/' . $research->banner, true) }}"
+                                    data-src="{{ asset_url('blog/' . rawurlencode($research->banner), true) }}"
                                     alt="{{ $research->title }}"
                                     class="lazy"
                                     width="100%"
@@ -50,7 +50,7 @@
                                 <div class="featured-article">
                                     <a class="article-banner" href="{{ route('research.view', ['slug' => $research->slug]) }}">
                                         <img
-                                            data-src="{{ asset_url('blog/' . $research->banner, true) }}"
+                                            data-src="{{ asset_url('blog/' . rawurlencode($research->banner), true) }}"
                                             alt="{{ $research->title }}"
                                             class="lazy"
                                             width="100%"

@@ -4,7 +4,7 @@
             <div class="breadcrumb">
                 <ul itemscope itemtype="https://schema.org/BreadcrumbList">
                     <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                        <a href="{{ url('/') }}" itemprop="item">
+                        <a href="{{ route('home') }}" itemprop="item">
                             <span itemprop="name">Home</span>
                         </a>
                         <meta itemprop="position" content="1"/>
@@ -26,7 +26,7 @@
             <div class="article-header">
                 <div class="article-banner">
                     <img itemprop="image" alt="{{ $research->title }}"
-                         data-src="{{ asset_url('blog/'. $research->banner, true) }}"
+                         data-src="{{ asset_url('blog/'. rawurlencode($research->banner), true) }}"
                          class="lazy"
                          width="100%"
                          height="100%">
