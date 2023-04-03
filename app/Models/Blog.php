@@ -41,7 +41,7 @@ class Blog extends App
         if (isset($this->description) && !empty($this->description)) {
 
             $dom = new DOMDocument();
-            $dom->loadHTML('<?xml encoding="utf-8" ?>' . clean_html($this->description));
+            $dom->loadHTML('<?xml encoding="utf-8" ?>' . clean_html($this->description,false));
             $dom->preserveWhiteSpace = false;
             $images = $dom->getElementsByTagName('img');
 
