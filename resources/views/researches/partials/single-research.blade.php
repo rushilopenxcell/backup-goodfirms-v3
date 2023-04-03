@@ -1,7 +1,7 @@
 <div class="latest-article-wrapper">
     <a class="article-banner" href="{{ route('research.view', ['slug' => $research->slug]) }}">
         <img alt="{{ $research->title }}"
-             data-src="{{ asset_url('blog/' . $research->banner, true) }}"
+             data-src="{{ asset_url('blog/' . rawurlencode($research->banner), true) }}"
              class="lazy"
              width="100%" height="100%">
     </a>
