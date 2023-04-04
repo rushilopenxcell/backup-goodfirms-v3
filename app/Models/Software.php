@@ -56,35 +56,29 @@ class Software extends MongoApp
 
     public static function getLatestUpdatedRecord(SoftwareCategory $category)
     {
+        $updatedDate = $categoryUpdatedDate = '';
         $updated_date = Software::where([
             'categories.type' => $category->slug,
             'is_active' => true
         ])->orderByDesc('updated')->first(['updated']);
 
         if (isset($updated_date->updated) && $updated_date->updated instanceof Carbon)
-        {
-            if($updated_date->timestamp < 1675845000)
-                $updated_date =  '1675845000';
-        }
+            $updatedDate = $updated_date->updated->timestamp;
         else
-        {
-            if($updated_date < 1675845000)
-                $updated_date =  '1675845000';
-        }
+            $updatedDate = $updated_date->updated;
 
         if (isset($category->updated) && $category->updated instanceof Carbon)
-        {
-            if ($category->updated > $updated_date)
-                $updated_date = $category->updated;
-        }
+            $categoryUpdatedDate = $category->updated->timestamp;
         else
-        {
-            if ($category->updated > $updated_date)
-                $updated_date = $category->updated;
-        }
+            $categoryUpdatedDate = $category->updated;
 
+            if($updatedDate < $categoryUpdatedDate)
+                $updatedDate = $categoryUpdatedDate;
 
-        return $updated_date;
+            if($updatedDate < 1680498000)
+                $updatedDate = 1680498000;
+
+        return $updatedDate;
 
     }
 
