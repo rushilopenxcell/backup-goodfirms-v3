@@ -63,7 +63,10 @@ use Carbon\Carbon;
 
                 @elseif($type == 'country')
                     @php
-                      $lastTitle = country_code_to_country( $country_slug );
+                        if(country_code_to_country( $country_slug ))
+                            $lastTitle = country_code_to_country( $country_slug );
+                        else
+                            $lastTitle = str_replace( '-', ' ', $country_slug );
                     @endphp
                 @else
                     @if($slug  == 'kiev')
