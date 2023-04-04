@@ -237,11 +237,63 @@ Route::get('/glossary/category/{categoryName}', [GlossariesController::class, 'c
  */
 Route::get('/sitemap.html', [SitemapController::class, 'index']);
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap']);
-Route::get('/sitemap-1.xml', [SitemapController::class, 'general']);
-Route::get('/sitemap-2.xml', [SitemapController::class, 'service']);
-Route::get('/sitemap-2.1.xml', [SitemapController::class, 'serviceSitemap2']);
-Route::get('/sitemap-3.xml', [SitemapController::class, 'softwareCategory']);
-Route::get('/sitemap-4.xml', [SitemapController::class, 'software']);
+Route::get('/sitemap-standalone.xml', [SitemapController::class, 'standalone']);
+Route::get('/sitemap-blog-1.xml', [SitemapController::class, 'blog1']);
+Route::get('/sitemap-research-1.xml', [SitemapController::class, 'research1']);
+
+/*
+ * Sitemap Service Directory
+ */
+Route::get('/sitemap-service-directory-1.xml', [SitemapController::class, 'serviceDirectory1']);
+Route::get('/sitemap-service-directory-2.xml', [SitemapController::class, 'serviceDirectory2']);
+Route::get('/sitemap-service-directory-3.xml', [SitemapController::class, 'serviceDirectory3']);
+Route::get('/sitemap-service-directory-4.xml', [SitemapController::class, 'serviceDirectory4']);
+
+/*
+ * Sitemap Service Profile
+ */
+Route::get('/sitemap-service-profile-1.xml', [SitemapController::class, 'serviceProfile1']);
+Route::get('/sitemap-service-profile-2.xml', [SitemapController::class, 'serviceProfile2']);
+Route::get('/sitemap-service-profile-3.xml', [SitemapController::class, 'serviceProfile3']);
+Route::get('/sitemap-service-profile-4.xml', [SitemapController::class, 'serviceProfile4']);
+Route::get('/sitemap-service-profile-5.xml', [SitemapController::class, 'serviceProfile5']);
+Route::get('/sitemap-service-profile-6.xml', [SitemapController::class, 'serviceProfile6']);
+Route::get('/sitemap-service-profile-7.xml', [SitemapController::class, 'serviceProfile7']);
+Route::get('/sitemap-service-profile-8.xml', [SitemapController::class, 'serviceProfile8']);
+Route::get('/sitemap-service-profile-9.xml', [SitemapController::class, 'serviceProfile9']);
+Route::get('/sitemap-service-profile-10.xml', [SitemapController::class, 'serviceProfile10']);
+Route::get('/sitemap-service-profile-11.xml', [SitemapController::class, 'serviceProfile11']);
+Route::get('/sitemap-service-profile-12.xml', [SitemapController::class, 'serviceProfile12']);
+Route::get('/sitemap-service-profile-13.xml', [SitemapController::class, 'serviceProfile13']);
+Route::get('/sitemap-service-profile-14.xml', [SitemapController::class, 'serviceProfile14']);
+Route::get('/sitemap-service-profile-15.xml', [SitemapController::class, 'serviceProfile15']);
+Route::get('/sitemap-service-profile-16.xml', [SitemapController::class, 'serviceProfile16']);
+Route::get('/sitemap-service-profile-17.xml', [SitemapController::class, 'serviceProfile17']);
+Route::get('/sitemap-service-profile-18.xml', [SitemapController::class, 'serviceProfile18']);
+Route::get('/sitemap-service-profile-19.xml', [SitemapController::class, 'serviceProfile19']);
+Route::get('/sitemap-service-profile-20.xml', [SitemapController::class, 'serviceProfile20']);
+Route::get('/sitemap-service-profile-21.xml', [SitemapController::class, 'serviceProfile21']);
+Route::get('/sitemap-service-profile-22.xml', [SitemapController::class, 'serviceProfile22']);
+Route::get('/sitemap-service-profile-23.xml', [SitemapController::class, 'serviceProfile23']);
+Route::get('/sitemap-service-profile-24.xml', [SitemapController::class, 'serviceProfile24']);
+Route::get('/sitemap-service-profile-25.xml', [SitemapController::class, 'serviceProfile25']);
+Route::get('/sitemap-service-profile-26.xml', [SitemapController::class, 'serviceProfile26']);
+Route::get('/sitemap-service-profile-27.xml', [SitemapController::class, 'serviceProfile27']);
+Route::get('/sitemap-service-profile-28.xml', [SitemapController::class, 'serviceProfile28']);
+
+/*
+ * Sitemap Software Directory
+ */
+Route::get('/sitemap-software-directory-1.xml', [SitemapController::class, 'softwareDirectory1']);
+
+/*
+ * Sitemap Software Profile
+ */
+Route::get('/sitemap-software-profile-1.xml', [SitemapController::class, 'softwareProfile1']);
+Route::get('/sitemap-software-profile-2.xml', [SitemapController::class, 'softwareProfile2']);
+Route::get('/sitemap-software-profile-3.xml', [SitemapController::class, 'softwareProfile3']);
+Route::get('/sitemap-software-profile-4.xml', [SitemapController::class, 'softwareProfile4']);
+Route::get('/sitemap-software-profile-5.xml', [SitemapController::class, 'softwareProfile5']);
 
 /*
  * Old cakephp software review url redirect
