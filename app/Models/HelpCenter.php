@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Arr;
 
 class HelpCenter extends MongoApp
 {
@@ -34,5 +35,10 @@ class HelpCenter extends MongoApp
         return Attribute::make(
             set: fn ($message) => (!empty($message)) ? preg_replace('#<script(.*?)>(.*?)</script>#is', '', strip_tags($message)) : '',
         );
+    }
+
+    protected function getMailMessageAttribute(): ?string
+    {
+        return Arr::get($this->toArray(), 'message', '');
     }
 }
