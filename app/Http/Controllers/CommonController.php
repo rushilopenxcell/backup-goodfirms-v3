@@ -28,10 +28,10 @@ class CommonController extends Controller
             if ($request->ajax())
                 return Response()->json([
                     'success' => true,
-                    'message' => 'Your interview request has been successfully submitted!'
+                    'message' => 'We’ve added you to our list and will reach out to you soon for an interview article.'
                 ]);
             else
-                return redirect(route('static.build-your-profile'))->with(['success' => 'Your interview request has been successfully submitted!']);
+                return redirect(route('static.build-your-profile'))->with(['success' => 'We’ve added you to our list and will reach out to you soon for an interview article.']);
         } else {
 
             if ($request->ajax())
@@ -57,10 +57,10 @@ class CommonController extends Controller
             if ($request->ajax())
                 return Response()->json([
                     'success' => true,
-                    'message' => 'You\'ve been added as our Success Story Partner!'
+                    'message' => 'We’ve added you to our list and will reach out to you for a success story article.'
                 ]);
             else
-                return redirect(route('research'))->with(['success' => 'You\'ve been added as our Success Story Partner!']);
+                return redirect(route('research'))->with(['success' => 'We’ve added you to our list and will reach out to you for a success story article.']);
         } else {
 
             if ($request->ajax())
@@ -86,10 +86,10 @@ class CommonController extends Controller
             if ($request->ajax())
                 return Response()->json([
                     'success' => true,
-                    'message' => 'You have been added to our Podcast partners!'
+                    'message' => 'We’ve added you to our list and will reach out to you for future podcast opportunities.'
                 ]);
             else
-                return redirect(route('research'))->with(['success' => 'You have been added to our Podcast partners!']);
+                return redirect(route('research'))->with(['success' => 'We’ve added you to our list and will reach out to you for future podcast opportunities.']);
         } else {
 
             if ($request->ajax())
