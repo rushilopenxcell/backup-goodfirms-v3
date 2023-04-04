@@ -264,13 +264,13 @@
                     </div>
                     <div class="sponsor_parts">
                         <div class="featured_partner">
-                            <div class="verified-count">2500+</div>
+                            <div class="verified-count">5000+</div>
                             <div class="blackc">Featured Partners</div>
                         </div>
                     </div>
                     <div class="sponsor_parts">
                         <div class="comp_prod_partner">
-                            <div class="verified-count">90000+</div>
+                            <div class="verified-count">130000+</div>
                             <div class="blackc">Companies &amp; Software</div>
                         </div>
                     </div>

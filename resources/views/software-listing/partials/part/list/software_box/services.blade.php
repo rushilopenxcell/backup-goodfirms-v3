@@ -1,5 +1,5 @@
 <div class="firm-services ">
-    <div class="firm-pricing custom_tooltip" data-content="<i>Hourly Rate</i>" data-tooltip-position=".icon-wrapper">
+    <div class="firm-pricing custom_tooltip" data-content="<i>{{ isset($software->pricing_plan) && $software->pricing_plan == 'price' && $software->priceby? \Illuminate\Support\Facades\Lang::get('listing.price_by.' . $software->priceby) : 'Rate'}}</i>" data-tooltip-position=".icon-wrapper">
         <div class="icon-wrapper"><i class="price-icon"></i></div>
         @if($software->pricing_plan == "free")
             {{ "Free version" }}

@@ -11,5 +11,11 @@ return [
         'hour' => 'Per Hour',
         'user' => 'Per User',
         'feautre' => 'Per Feature'
+    ],
+    'price_by' => [
+        'year' => 'Yearly Rate',
+        'month' => 'Monthly Rate',
+        'day' => 'Daily Rate',
+        'hour' => 'Hourly Rate',
     ]
 ];

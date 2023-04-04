@@ -271,10 +271,10 @@ class ResearchesController extends Controller
             if ($request->ajax())
                 return Response()->json([
                     'success' => true,
-                    'message' => 'You have been added to our research partners!'
+                    'message' => 'You\'ve been added as our Research Partner!'
                 ]);
             else
-                return redirect(route('research'))->with(['success' => 'You have been added to our research partners!']);
+                return redirect(route('research'))->with(['success' => 'You\'ve been added as our Research Partner!']);
         } else {
 
             if ($request->ajax())
