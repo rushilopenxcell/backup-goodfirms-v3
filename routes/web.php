@@ -72,7 +72,7 @@ Route::get('/blog', [BlogsController::class, 'index'])->name('blog');
 Route::get('/{slug}/blogs', [BlogsController::class, 'blogTopic'])->name('blog.topic');
 Route::get('/blog/category/{categorySlug}', [BlogsController::class, 'blogCategory'])->name('blog.service.category');
 Route::get('/{categorySlug}/blog', [BlogsController::class, 'blogSoftwareCategory'])->name('blog.software.category');
-Route::match(['GET','POST'],'/blog/unsubscribe', [BlogsController::class, 'unsubscribe'])->name('blog.unsubscribe');
+Route::match(['GET','POST'],'/blogs/unsubscribe', [BlogsController::class, 'unsubscribe'])->name('blog.unsubscribe');
 Route::get('/blog/{slug}/{amp?}', [BlogsController::class, 'view'])->name('blog.view');
 Route::get('/{categorySlug}/blog/{slug}/{amp?}', [BlogsController::class, 'view'])->name('blog.view.software');
 Route::post('/blog/view/log/{slug}', [BlogsController::class, 'viewLog'])->name('blog.view.log');
