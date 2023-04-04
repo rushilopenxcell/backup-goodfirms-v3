@@ -23,6 +23,13 @@ class Software extends MongoApp
         );
     }
 
+    protected function website(): Attribute
+    {
+        return Attribute::make(
+            get: fn($value) => (!preg_match("~^(?:f|http|https)?://~i", $value)) ? '//' . $value : $value,
+        );
+    }
+
     public function getReviewAttribute($review): array|null
     {
         if (!empty($review)) {
