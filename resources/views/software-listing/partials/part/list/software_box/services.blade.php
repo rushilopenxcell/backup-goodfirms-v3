@@ -13,10 +13,24 @@
     </div>
     <div class="firm-founded custom_tooltip" data-content="<i>Free Trial</i>" data-tooltip-position=".icon-wrapper">
         <div class="icon-wrapper"><i class="founded-icon"></i></div>
-        @if(isset($software->trial_period))
-            {{ ($software->trial_period == 0) ? 'Available' : $software['trial_period'] . ' Days' }}
+        @if($software->pricing_plan == 'free')
+            Available
         @else
-            {{ 'N/A' }}
+            @if($software->trial == 'yes')
+                @php
+                  $software_trial_period = $software->trial_period;
+                @endphp
+                @if(!isset(config('global.trial_period_duration', [])[$software->trial_period]))
+                    @if($software->trial_period > 30)
+                        @php $software_trial_period = '30plus'; @endphp
+                    @else
+                        @php $software_trial_period = 'available'; @endphp
+                    @endif
+                @endif
+                {{ config('global.trial_period_duration.' . $software_trial_period, '') }}
+            @else
+                N/A
+            @endif
         @endif
     </div>
     <div class="firm-focus custom_tooltip" data-content="<i>Category Focus</i>" data-tooltip-position=".icon-wrapper">
