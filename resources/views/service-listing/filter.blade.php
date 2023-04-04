@@ -90,7 +90,7 @@
                     $(this).addClass('hide');
                     $('.close-filter').removeClass('hide');
                 } else {
-
+                    $(this).prop('disabled', true);
                     $.ajax({
                         url : '{{route('service.filter')}}',
                         data: {
@@ -104,6 +104,7 @@
                         success: function (data) {
                             $('.service-filter .container').append(data);
                             $('.filter-section').show();
+                            $('.show-filter').prop('disabled', false);
                             if ($(window).width() < 1025) {
                                 $('.filter-overlay').show();
                                 $('.filter-section').show();
