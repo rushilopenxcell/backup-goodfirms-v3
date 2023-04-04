@@ -42,7 +42,7 @@ class ResearchPartner extends FormRequest
         return [
             'email.required' => 'Please enter your email address',
             'email.email' => 'Please enter valid email address',
-            'email.unique' => 'You are already part of our Research Partner Program'
+            'email.unique' => 'You are already a part of our Research Partner Program'
         ];
     }
 }

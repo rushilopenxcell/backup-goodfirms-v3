@@ -118,9 +118,9 @@
                          data-url="{{ 'https://www.goodfirms.co/company/' . $company->slug }}"
                          data-img="{{ $review->client_img }}"
                          data-desc="{{ $temp }}">
-                        <button type="button" id="fbShareBtn" class="facebook-share-btn"></button>
-                        <button type="button" id="lnShareBtn" class="linkedin-share-btn"></button>
-                        <a rel="nofollow reference external" class="twitter-share-btn"
+                        <button type="button" id="fbShareBtn" class="facebook-share-btn custom_tooltip" data-content="<i>Facebook</i>"></button>
+                        <button type="button" id="lnShareBtn" class="linkedin-share-btn custom_tooltip" data-content="<i>Linkedin</i>"></button>
+                        <a rel="nofollow reference external" class="twitter-share-btn custom_tooltip" data-content="<i>Twitter</i>"
                            href="https://twitter.com/intent/tweet?url={{ route('company.profile', ['slug' => $company->slug]) }}&text={{ urlencode( addslashes( $review->conclusion ) ) }} - Reviewed by {{ $review->client_name }}"></a>
                     </div>
                 </div>

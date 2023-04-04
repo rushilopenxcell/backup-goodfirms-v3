@@ -57,10 +57,10 @@ class CommonController extends Controller
             if ($request->ajax())
                 return Response()->json([
                     'success' => true,
-                    'message' => 'You have been added to our Success Story partners!'
+                    'message' => 'You\'ve been added as our Success Story Partner!'
                 ]);
             else
-                return redirect(route('research'))->with(['success' => 'You have been added to our Success Story partners!']);
+                return redirect(route('research'))->with(['success' => 'You\'ve been added as our Success Story Partner!']);
         } else {
 
             if ($request->ajax())
