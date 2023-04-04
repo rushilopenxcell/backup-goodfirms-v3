@@ -89,13 +89,13 @@
                     @endforeach
                 @endif
 
-                @if( isset($helpCenterFormData->message) && !empty($helpCenterFormData->message))
+                @if( isset($helpCenterFormData->mail_message) && !empty($helpCenterFormData->mail_message))
                     <tr>
                         <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
                             <p style="margin: 0;">Message</p>
                         </td>
                         <td>
-                            <p style="margin: 0;"><?=$helpCenterFormData->message?></p>
+                            <p style="margin: 0;"><?=$helpCenterFormData->mail_message?></p>
                         </td>
                     </tr>
                 @endif
