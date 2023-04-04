@@ -208,7 +208,7 @@
                                             </a>
                                         </h3>
                                         <p>
-                                            {{ (strlen(nl2br(strip_tags($description))) > 250) ? substr($description, 0, 250) . "..." : $description }}
+                                            {!! (strlen(nl2br(strip_tags($description))) > 250) ? substr($description, 0, 250) . "..." : $description !!}
                                             <a target="_blank"
                                                class="read_more_article"
                                                title="{{ $blog['title'] }}"
@@ -255,7 +255,7 @@
                                             </a>
                                         </h3>
                                         <p>
-                                            {{ (strlen(nl2br(strip_tags($description))) > 250) ? substr($description, 0, 250) . "..." : $description }}
+                                            {!! (strlen(nl2br(strip_tags($description))) > 250) ? substr($description, 0, 250) . "..." : $description !!}
                                             <a target="_blank"
                                                class="read_more_article" title="{{ $research['title'] }}"
                                                href="{{ url($weburl) }}">Read more
