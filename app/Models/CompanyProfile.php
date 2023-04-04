@@ -134,7 +134,7 @@ class CompanyProfile extends App
 
     public function interview(): HasOne
     {
-        return $this->hasOne(Interview::class, 'company_profile_id');
+        return $this->hasOne(Interview::class, 'company_profile_id')->where('is_active', 1);
     }
 
     function reviews(): HasMany
