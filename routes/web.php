@@ -34,7 +34,6 @@ use App\Http\Controllers\SoftwareCompareController;
 |
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/remote-ip', [HomeController::class, 'remoteIp']);
 
 /*
  * Search Page
