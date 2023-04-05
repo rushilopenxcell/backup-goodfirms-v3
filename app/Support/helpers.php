@@ -234,7 +234,7 @@ if (!function_exists('remove_empty_tags')) {
 
     function remove_empty_tags(string $html): string
     {
-        $regex = '/<([^>\s]+)[^>]*>(?:\s*(?:br \/>| |&nbsp;|&thinsp;|&ensp;|&emsp;|&#8201;|&#8194;|&#8195;)\s*)*<\/\1>/m';
+        $regex = '/<(?!iframe)([^>\s]+)[^>]*>(?:\s*(?:br \/>| |&nbsp;|&thinsp;|&ensp;|&emsp;|&#8201;|&#8194;|&#8195;)\s*)*<\/\1>/m';
         if(preg_match_all($regex, $html, $matches) > 0)
             return remove_empty_tags(preg_replace($regex, '', $html));
 
