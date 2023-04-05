@@ -38,7 +38,7 @@ class BlogSubscriptionInformEmail extends Notification implements ShouldQueue
     public function toMail(): MailMessage
     {
         return (new MailMessage)
-            ->from(config('global.mail_addresses.BlogSubscription', 'info@goodfirms.co'), 'Goodfirms Blog')
+            ->from($this->blogSubscription->email, 'Goodfirms Blog')
             ->subject('New subscriber is added in GoodFirms')
             ->view('emails.admin.blog.subscribe', ['blogSubscription' => $this->blogSubscription])
             ->withSymfonyMessage(function (Email $message) {

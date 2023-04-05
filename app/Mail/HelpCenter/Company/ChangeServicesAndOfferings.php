@@ -36,7 +36,8 @@ class ChangeServicesAndOfferings extends Mailable
      */
     public function build()
     {
-        $this->subject('Edit Profile - Change Services & Offerings')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Edit Profile - Change Services & Offerings')
             ->view('emails.help-center.company.change-services-and-offerings')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
         $this->withSymfonyMessage(function (Email $message) {

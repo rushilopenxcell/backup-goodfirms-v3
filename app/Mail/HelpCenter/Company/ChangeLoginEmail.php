@@ -19,7 +19,9 @@ class ChangeLoginEmail extends Mailable
     /**
      * Create a new message instance.
      *
-     * @return void
+     * @param $helpCenterFormData
+     * @param $organizationName
+     * @param $organizationSlug
      */
 
     public function __construct($helpCenterFormData, $organizationName, $organizationSlug)
@@ -36,7 +38,8 @@ class ChangeLoginEmail extends Mailable
      */
     public function build()
     {
-        $this->subject('Change username - Request to change the username of our profile.')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Change username - Request to change the username of our profile.')
             ->view('emails.help-center.company.change-login-email')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
         $this->withSymfonyMessage(function (Email $message) {

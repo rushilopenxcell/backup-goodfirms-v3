@@ -17,5 +17,6 @@ return [
         'month' => 'Monthly Rate',
         'day' => 'Daily Rate',
         'hour' => 'Hourly Rate',
+        'one-time' => 'One-time Rate'
     ]
 ];

@@ -2,6 +2,8 @@
 
 namespace App\Notifications\User;
 
+use App\Models\Review;
+use App\Models\SoftwareReview;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -11,17 +13,16 @@ class ReviewSubmitted extends Notification
 {
     use Queueable;
 
-    public $name, $organization, $slug;
+    public Review|SoftwareReview $review;
+
     /**
      * Create a new notification instance.
      *
-     * @return void
+     * @param Review|SoftwareReview $review
      */
-    public function __construct($name, $organization, $slug)
+    public function __construct(Review|SoftwareReview $review)
     {
-        $this->name = $name;
-        $this->organization = $organization;
-        $this->slug = $slug;
+        $this->review = $review;
     }
 
     /**
@@ -43,8 +44,23 @@ class ReviewSubmitted extends Notification
      */
     public function toMail($notifiable)
     {
+        if ($this->review instanceof SoftwareReview)
+        {
+            $slug = url('/software/' . $this->review->software_slug);
+            $adminEmail = config('global.mail_addresses.ReviewSubmission.software', 'pooja@goodfirms.com');
+            $organization = $this->review->software_name ?? '';
+        }
+        else
+        {
+            $slug = $this->review->company? url('/company/' . $this->review->company->slug) : "";
+            $adminEmail = config('global.mail_addresses.ReviewSubmission.service', 'eric@goodfirms.com');
+            $organization = $this->review->company? $this->review->company->company_name : '';
+        }
+
+
         return (new MailMessage())
+            ->from($adminEmail, 'GoodFirms Reviews')
             ->subject('Thank you for submitting your review at GoodFirms!')
-            ->view('emails.user.review-submitted', ['name' => $this->name, 'organization' => $this->organization, 'slug' => $this->slug]);
+            ->view('emails.user.review-submitted', ['name' => $this->review->client_name, 'organization' => $organization, 'slug' => $slug]);
     }
 }

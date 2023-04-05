@@ -42,7 +42,7 @@ class CEOInterview extends FormRequest
         return [
             'email.required' => 'Please enter your email address',
             'email.email' => 'Please enter valid email address',
-            'email.unique' => 'We’ve already received your request once. If you haven\'t heard back from us, or for changes or updates in the interview you can write to us at: swadha@goodfirms.com'
+            'email.unique' => 'You’ve already applied for an interview article with GoodFirms.'
         ];
     }
 }

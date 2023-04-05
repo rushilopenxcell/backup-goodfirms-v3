@@ -38,7 +38,8 @@ class SponsorshipCancellationRequest extends Mailable
      */
     public function build()
     {
-        $this->subject('Cancellation Request - Please cancel my sponsorship on GoodFirms.')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Cancellation Request - Please cancel my sponsorship on GoodFirms.')
             ->view('emails.help-center.sponsorship.sponsorship-cancellation-request')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')->with('sponsorshipCategory');
         $this->withSymfonyMessage(function (Email $message) {
