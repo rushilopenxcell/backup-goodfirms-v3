@@ -1,8 +1,8 @@
 @section('directoryHeader')
     <section id="softwareDirectoryHeader" class="directoryHeader">
         <div class="container">
-            <h1>Browse Software Categories</h1>
-            <p>Find the right Software for your business from 450+ categories.</p>
+            <h1>Browse software categories</h1>
+            <p>Find the right software for your business from 450+ categories.</p>
         </div>
         <div class="directories-image-top-left directories-static-image">
             <svg xmlns="http://www.w3.org/2000/svg" width="486" height="222"><defs><linearGradient x1="-2.27449642e-16%" y1="41.7930223%" x2="86.735924%" y2="47.4340062%" id="A"><stop stop-color="#003b85" offset="0%"/><stop stop-color="#fff" stop-opacity="0" offset="100%"/></linearGradient></defs><g fill-rule="evenodd" opacity=".064"><g fill="url(#A)"><path d="M.136 0v218.961c30.262 4.325 61.576 2.672 91.539-3.704h0c50.478-10.742 97.501-34.194 140.789-62.296h0c60.27-39.126 116.038-88.415 184.872-109.033h0c33.678-10.088 69.583-12.95 101.771-27.087h0C528.79 12.588 538.188 6.866 546.54 0h0H.136z"/></g></g></svg>

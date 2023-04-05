@@ -122,7 +122,7 @@
         <section class="related-services-wrapper {{$relatedBG}}">
             <div class="container">
                 <div class="related-services-list-container">
-                    <h2>Related Services</h2>
+                    <h2>Related Categories</h2>
                     <div class="related-services-list">
                         @php $collectionPages=array() @endphp
                         @foreach($relatedCategories as $relatedCategory )
