@@ -82,7 +82,7 @@ class EventComposer
                 $pageViseEvent = "
                                     $(document).on('click', '.listing-tabs a', function () {
                                         gtag('event', 'Leader Matrix to Service Listing', {
-                                            'event_category': 'Leader Matrix',
+                                            'event_category': 'Leader Matrix to Service Listing',
                                             'event_label': 'Leader Matrix to Service Listing'
                                         });
                                     });
@@ -161,13 +161,13 @@ class EventComposer
                 $pageViseEvent = "
                                     $(document).on('click', '.listing-tabs a', function () {
                                         gtag('event', 'Service Listing to Leaders Matrix', {
-                                            'event_category': 'Service Listing',
+                                            'event_category': 'Service Listing to Leaders Matrix',
                                             'event_label': 'Service Listing to Leaders Matrix'
                                         });
                                     });
                                     $(document).on('click', '.show-filter', function () {
                                         gtag('event', 'Service Listing - Filter', {
-                                            'event_category': 'Service Listing',
+                                            'event_category': 'Service Listing - Filter',
                                             'event_label': 'Service Listing - Filter'
                                         });
                                     });
@@ -271,7 +271,7 @@ class EventComposer
                 $pageViseEvent = "
                                     $(document).on('click', '.show-filter', function () {
                                         gtag('event', 'Industries Listing - Filter', {
-                                            'event_category': 'Industries Listing',
+                                            'event_category': 'Industries Listing - Filter',
                                             'event_label': 'Industries Listing - Filter'
                                         });
                                     });
@@ -370,7 +370,7 @@ class EventComposer
                 $pageViseEvent = "
                                     $(document).on('click', '.show-filter', function () {
                                         gtag('event', 'Software Listing - Filter', {
-                                            'event_category': 'Software Listing',
+                                            'event_category': 'Software Listing - Filter',
                                             'event_label': 'Software Listing - Filter'
                                         });
                                     });
