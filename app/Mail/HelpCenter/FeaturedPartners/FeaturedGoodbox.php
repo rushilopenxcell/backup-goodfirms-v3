@@ -36,7 +36,8 @@ class FeaturedGoodbox extends Mailable
      */
     public function build()
     {
-        $this->subject('Goodbox related queries - Interested in embedding GoodBox on our website!')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Goodbox related queries - Interested in embedding GoodBox on our website!')
             ->view('emails.help-center.featuredPartners.featured-goodbox')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
         $this->withSymfonyMessage(function (Email $message) {

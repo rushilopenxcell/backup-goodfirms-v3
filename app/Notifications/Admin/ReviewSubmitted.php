@@ -2,6 +2,8 @@
 
 namespace App\Notifications\Admin;
 
+use App\Models\Review;
+use App\Models\SoftwareReview;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -11,16 +13,16 @@ class ReviewSubmitted extends Notification
 {
     use Queueable;
 
-    public $name, $organization;
+    public Review|SoftwareReview $review;
+
     /**
      * Create a new notification instance.
      *
-     * @return void
+     * @param Review|SoftwareReview $review
      */
-    public function __construct($name, $organization)
+    public function __construct(Review|SoftwareReview $review)
     {
-        $this->name = $name;
-        $this->organization = $organization;
+        $this->review = $review;
     }
 
     /**
@@ -46,9 +48,19 @@ class ReviewSubmitted extends Notification
                     ->line('The introduction to the notification.')
                     ->action('Notification Action', url('/'))
                     ->line('Thank you for using our application!');*/
+        if ($this->review instanceof SoftwareReview)
+        {
+            $organization = $this->review->software_name ?? '';
+        }
+        else
+        {
+            $organization = $this->review->company? $this->review->company->company_name : '';
+        }
+
         return (new MailMessage())
-            ->subject('New guest review submitted by ' . $this->name)
-            ->view('emails.admin.review-submitted', ['name' => $this->name, 'organization' => $this->organization]);
+            ->from($this->review->client_email, 'GoodFirms Reviews')
+            ->subject('New guest review submitted by ' . $this->review->client_name)
+            ->view('emails.admin.review-submitted', ['name' => $this->review->client_name, 'organization' => $organization]);
     }
 
     /**

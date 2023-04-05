@@ -36,7 +36,8 @@ class ChangeLoginEmail extends Mailable
      */
     public function build()
     {
-        $this->subject('Change username - Request to change the username of our profile.')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Change username - Request to change the username of our profile.')
             ->view('emails.help-center.software.change-login-email')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
         $this->withSymfonyMessage(function (Email $message) {

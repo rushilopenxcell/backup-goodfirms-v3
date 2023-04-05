@@ -42,7 +42,7 @@ class SuccessStorySubscriptions extends FormRequest
         return [
             'email.required' => 'Please enter your email address',
             'email.email' => 'Please enter valid email address',
-            'email.unique' => 'You are already a part of our Success Story Program'
+            'email.unique' => 'You’ve already applied for a success story with GoodFirms.'
         ];
     }
 }
