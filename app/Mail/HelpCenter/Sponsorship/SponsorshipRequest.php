@@ -38,7 +38,8 @@ class SponsorshipRequest extends Mailable
      */
     public function build()
     {
-        $this->subject('Become a Sponsor - Interested in becoming a Sponsor on GoodFirms!')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Become a Sponsor - Interested in becoming a Sponsor on GoodFirms!')
             ->view('emails.help-center.sponsorship.sponsorship-request')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')->with('sponsorshipCategory');
         $this->withSymfonyMessage(function (Email $message) {

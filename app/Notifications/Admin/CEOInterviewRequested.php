@@ -45,7 +45,7 @@ class CEOInterviewRequested extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->from(config('global.mail_addresses.CEOInterview', 'info@goodfirms.co'), 'Goodfirms CEO Interviews')
+            ->from($this->CEOInterview->email, 'Goodfirms CEO Interviews')
             ->subject('New CEO Interview Request Submitted')
             ->view('emails.admin.ceo-interview-requested', ['CEOInterview' => $this->CEOInterview])
             ->withSymfonyMessage(function (Email $message) {

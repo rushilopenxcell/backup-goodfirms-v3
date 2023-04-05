@@ -38,7 +38,7 @@ class ResearchSubscriptionInformEmail extends Notification implements ShouldQueu
     public function toMail(): MailMessage
     {
         return (new MailMessage)
-            ->from(config('global.mail_addresses.ResearchSubscription', 'info@goodfirms.co'), 'Goodfirms Research')
+            ->from($this->researchSubscription->email   , 'GoodFirms Research')
             ->subject('New subscriber is added in GoodFirms')
             ->view('emails.research-subscription-inform', ['researchSubscription' => $this->researchSubscription])
             ->withSymfonyMessage(function (Email $message) {

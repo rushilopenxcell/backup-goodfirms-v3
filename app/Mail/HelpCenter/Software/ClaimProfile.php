@@ -36,7 +36,8 @@ class ClaimProfile extends Mailable
      */
     public function build()
     {
-        $this->subject('Claim Profile - Interested in claiming a GoodFirms profile!')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Claim Profile - Interested in claiming a GoodFirms profile!')
             ->view('emails.help-center.software.claim-profile')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
         $this->withSymfonyMessage(function (Email $message) {

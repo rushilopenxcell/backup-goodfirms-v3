@@ -36,7 +36,8 @@ class ReviewEditRequest extends Mailable
      */
     public function build()
     {
-        $this->subject('Edit Request - Request to edit a review on my profile')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Edit Request - Request to edit a review on my profile')
             ->view('emails.help-center.reviews.review-edit-request')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
         $this->withSymfonyMessage(function (Email $message) {

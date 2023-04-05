@@ -302,13 +302,12 @@ class ServiceReviewController extends Controller
                 $slug = url('/company/' . $company->slug);
                 $adminEmail = config('global.mail_addresses.ReviewSubmission.service', 'eric@goodfirms.com');
             } elseif ($software->slug) {
-                $slug = url('/software/' . $software->slug);
                 $adminEmail = config('global.mail_addresses.ReviewSubmission.software', 'pooja@goodfirms.com');
             }
 
-            $user->notify(new UserReviewNotification($review->client_name, $company->company_name ?? $software->name, $slug));
+            $user->notify(new UserReviewNotification($review));
             Notification::route('mail', $adminEmail)
-                ->notify(new AdminReviewNotification($review->client_name, $company->company_name ?? $software->name));
+                ->notify(new AdminReviewNotification($review));
         }
 
         $review->step = 3;
