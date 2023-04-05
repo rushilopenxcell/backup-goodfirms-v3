@@ -26,7 +26,7 @@
                               @if( isset($softwareVideo) && !empty($softwareVideo) )
                                   <div class="item carousel-item active">
                                       <div class="entity-media">
-                                          {!! ReturnSoftwareImgVideoUrl($softwareVideo, $software['_id'],$software['name']) !!}
+                                          {!! ReturnSoftwareImgVideoUrl($softwareVideo, $software['_id'], $software['name']) !!}
                                       </div>
                                   </div>
                               @endif

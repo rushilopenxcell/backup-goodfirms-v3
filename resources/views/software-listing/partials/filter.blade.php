@@ -88,6 +88,7 @@
                 }
                 else
                 {
+                    $(this).prop('disabled', true);
                     var id = "";
                     $.ajax({
                         url : '{{route('software.filter',['categorySlug'=>$softwareCategory->slug])}}',
@@ -99,6 +100,7 @@
                         success: function (data) {
                             $(".software-filter .container").append(data);
                             $('.filter-section').show();
+                            $('.show-filter').prop('disabled', false);
                             if ($(window).width() < 1025) {
                                 $('.filter-overlay').show();
                                 $('.filter-section').show();

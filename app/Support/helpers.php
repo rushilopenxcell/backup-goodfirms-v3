@@ -1,6 +1,8 @@
 <?php
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
+use App\Support\ServiceFilters;
 use App\Http\Middleware\CheckSSO;
 
 if (!function_exists('asset_url')) {
@@ -28,8 +30,7 @@ if (!function_exists('country_code_to_country')) {
 
     function country_code_to_country(string $code)
     {
-        $contries = \App\Support\ServiceFilters::getServiceCategories();
-        return @(config('country', []))[$code];
+        return Arr::get(ServiceFilters::getServiceLocations(), $code, @(config('country', []))[$code]);
     }
 }
 
@@ -180,7 +181,8 @@ if (!function_exists('ReturnSoftwareImgVideoUrl')) {
                 $src = asset_url('sw_screenshots/' . $id . '/' . $url, true);
                 return '<img alt="' . $name . '" class="lazy img-responsive" data-src="' . $src . '"/>';
             }
-        }
+        } else
+            return '';
     }
 }
 
@@ -190,23 +192,23 @@ if (!function_exists('close_tags')) {
     {
         $selfClosingTags = ['area','base','br','col','command','embed','hr','img','input','keygen','link','meta','param','source','track','wbr'];
         preg_match_all('#<([a-z]+)(?: .*)?(?<![/|/ ])>#iU', $html, $result);
-        $openedtags = array_diff($result[1], $selfClosingTags);
+        $openedTags = array_diff($result[1], $selfClosingTags);
 
         preg_match_all('#</([a-z]+)>#iU', $html, $result);
-        $closedtags = $result[1];
+        $closedTags = $result[1];
 
-        $len_opened = count($openedtags);
-        if (count($closedtags) == $len_opened)
+        $len_opened = count($openedTags);
+        if (count($closedTags) == $len_opened)
             return $html;
 
-        $openedtags = array_reverse($openedtags);
+        $openedTags = array_reverse($openedTags);
 
         for ($i = 0; $i < $len_opened; $i++) {
 
-            if (!in_array($openedtags[$i], $closedtags))
-                $html .= '</' . $openedtags[$i] . '>';
+            if (!in_array($openedTags[$i], $closedTags))
+                $html .= '</' . $openedTags[$i] . '>';
             else
-                unset($closedtags[array_search($openedtags[$i], $closedtags)]);
+                unset($closedTags[array_search($openedTags[$i], $closedTags)]);
         }
 
         return $html;
@@ -234,7 +236,7 @@ if (!function_exists('remove_empty_tags')) {
 
     function remove_empty_tags(string $html): string
     {
-        $regex = '/<([^>\s]+)[^>]*>(?:\s*(?:br \/>| |&nbsp;|&thinsp;|&ensp;|&emsp;|&#8201;|&#8194;|&#8195;)\s*)*<\/\1>/m';
+        $regex = '/<(?!iframe)([^>\s]+)[^>]*>(?:\s*(?:br \/>| |&nbsp;|&thinsp;|&ensp;|&emsp;|&#8201;|&#8194;|&#8195;)\s*)*<\/\1>/m';
         if(preg_match_all($regex, $html, $matches) > 0)
             return remove_empty_tags(preg_replace($regex, '', $html));
 
