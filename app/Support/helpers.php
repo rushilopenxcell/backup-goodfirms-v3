@@ -154,6 +154,15 @@ if (!function_exists('isGuestOrReviewerLoggedIn')) {
     }
 }
 
+if (!function_exists('isReviewerOrUserLoggedIn')) {
+
+    function isReviewerOrUserLoggedIn(): bool
+    {
+        $guard = CheckSSO::activeGuard();
+        return $guard === 'web' || $guard === 'reviewer';
+    }
+}
+
 if (!function_exists('GetLocationByIp')) {
 
     function GetLocationByIp($ip_address): string

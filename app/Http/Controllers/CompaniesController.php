@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Algolia\AlgoliaSearch\SearchClient;
 use App\Models\CompanyReviewerEmail;
 use App\Models\ResourceDownload;
 use App\Models\ResourceDownloadLog;
@@ -20,6 +21,8 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redirect;
 use Symfony\Component\VarDumper\VarDumper;
+use Illuminate\Support\Facades\Storage;
+
 
 class CompaniesController extends Controller
 {
@@ -102,11 +105,12 @@ class CompaniesController extends Controller
             return redirect()->back()->with('error', 'Invalid URL');
 
         if (!empty($resource->document)) {
+            $reviewerDetails = CheckSSO::user();
 
             //mysql ResourceDownloads logs
             $resourceDownload = new ResourceDownload();
             $resourceDownload->resource_id = $resource->_id;
-            $resourceDownload->email = request()->has('email') ? request('email') : (auth()->hasUser() ? auth()->user()->email : "");
+            $resourceDownload->email = request()->has('email') ? request('email') : ($reviewerDetails['ln_email'] ? $reviewerDetails['ln_email'] : "");
             $resourceDownload->save();
 
             try
@@ -123,22 +127,13 @@ class CompaniesController extends Controller
                 $this->syncResourceInAlgolia($resource);
 
                 //Get object from S3
-                $s3 = new S3Client([
-                    'profile' => 'staging_default',
-                    'region' => 'us-east-1',
-                    'version' => 'latest',
-                    'credentials' => [
-                        'key' => env('AWS_ACCESS_KEY_ID'),
-                        'secret' => env('AWS_SECRET_ACCESS_KEY')
-                    ]]);
-
-                $result = $s3->getObject([
-                    'Bucket' => 'goodfirms-resource-dev',
-                    'Key' => $resource->document
-                ]);
-
-
-                return response($result['Body'])->header('Content-Description', 'File Transfer')->header('Content-Type', $result['ContentType'])->header('Content-Disposition', 'attachment; filename="' . $resource->document . '"')->header('Cache-Control', 'must-revalidate')->header('Pragma', 'public');
+                $assetPath = Storage::disk('s3_private_resource')->url($resource->document);
+                return response('ok')
+                    ->header('Content-Description', 'File Transfer')
+                    ->header('Content-Type', 'pdf')
+                    ->header('Content-Disposition', 'attachment; filename="' . basename($assetPath) . '"')
+                    ->header('Cache-Control', 'must-revalidate')
+                    ->header('Pragma', 'public');
             }
             catch (Exception $e)
             {
@@ -146,6 +141,22 @@ class CompaniesController extends Controller
             }
         } else
             return redirect()->back()->with('error', 'Resource has not been found. Please try again');
+    }
+
+    public function syncResourceInAlgolia(Resource $resource)
+    {
+        $resource = $resource->toArray();
+        $resource['objectID'] = (string) $resource['_id'];
+        unset( $resource['_id'] );
+
+        $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
+        $resources = $client->initIndex('resources');
+
+        if ($resource['is_published'])
+            return $resources->partialUpdateObject($resource);
+        else
+            return $resources->deleteObject($resource['_id']);
+
     }
 
     public function unsubscribe($email): RedirectResponse
