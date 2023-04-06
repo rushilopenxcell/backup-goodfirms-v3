@@ -36,7 +36,7 @@ class ReviewEditRequest extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email)
+        $this->from($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS'))
             ->subject('Edit Request - Request to edit a review on my profile')
             ->view('emails.help-center.reviews.review-edit-request')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
