@@ -95,7 +95,7 @@ class CompaniesController extends Controller
             return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'keyClients', 'certificates', 'companyPortfolio', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
     }
 
-    public function resourceDownload($slug = ""): Response|Application|RedirectResponse|ResponseFactory
+    public function resourceDownload(string $slug = ''): Response|Application|RedirectResponse|ResponseFactory
     {
         if (is_null($slug))
             return redirect()->back()->with('error', 'Invalid URL');
@@ -105,28 +105,29 @@ class CompaniesController extends Controller
             return redirect()->back()->with('error', 'Invalid URL');
 
         if (!empty($resource->document)) {
-            $reviewerDetails = CheckSSO::user();
 
-            //mysql ResourceDownloads logs
+            $user = CheckSSO::user();
             $resourceDownload = new ResourceDownload();
             $resourceDownload->resource_id = $resource->_id;
-            $resourceDownload->email = request()->has('email') ? request('email') : ($reviewerDetails['ln_email'] ? $reviewerDetails['ln_email'] : "");
+            $resourceDownload->email = request()->has('email') ? request('email') : ($user->email ? $user->email : '');
             $resourceDownload->save();
 
-            try
-            {
-                //resource download log
+            try {
                 $downloadLog = new ResourceDownloadLog();
                 $downloadLog->resource_id = $resource->_id;
-                $downloadLog->user_id = auth()->hasUser() ? auth()->user()->id : "";
+
+                if (CheckSSO::checkAnyGuardLogin()) {
+                    if (CheckSSO::activeGuard() == 'reviewer')
+                        $downloadLog->reviewer_id = $user->id;
+                    else
+                        $downloadLog->user_id = $user->id;
+                }
+
                 $downloadLog->save();
 
                 $resource->increment('total_downloads');
-
-                //Sync resource to Algolia
                 $this->syncResourceInAlgolia($resource);
 
-                //Get object from S3
                 $assetPath = Storage::disk('s3_private_resource')->url($resource->document);
                 return response('ok')
                     ->header('Content-Description', 'File Transfer')
@@ -134,9 +135,8 @@ class CompaniesController extends Controller
                     ->header('Content-Disposition', 'attachment; filename="' . basename($assetPath) . '"')
                     ->header('Cache-Control', 'must-revalidate')
                     ->header('Pragma', 'public');
-            }
-            catch (Exception $e)
-            {
+            } catch (Exception $e) {
+
                 return redirect()->back()->with('error', 'Resource has not been found. Please try again');
             }
         } else
@@ -161,14 +161,12 @@ class CompaniesController extends Controller
 
     public function unsubscribe($email): RedirectResponse
     {
-
         if (empty($email))
             return redirect()->route('home')->with('error', 'Reviewer email not exists. Please try again');
 
-        $count = CompanyReviewerEmail::where('email', $email)->count();
-        if ($count > 0) {
-            $isDeleted = CompanyReviewerEmail::where('email', $email)->delete();
-            if ( $isDeleted )
+        if (CompanyReviewerEmail::where('email', $email)->count() > 0) {
+
+            if (CompanyReviewerEmail::where('email', $email)->delete())
                 return redirect()->route('home')->with('success', 'You have been unsubscribed successfully');
             else
                 return redirect()->route('home')->with('error', 'Issue in unsubscribe reviewer. Please try again');
@@ -180,8 +178,7 @@ class CompaniesController extends Controller
     {
         if (!empty($request->get('company_id', 0))) {
 
-            $company = CompanyProfile::find($request->get('company_id', 0));
-            if (!empty($company))
+            if (!empty($company = CompanyProfile::find($request->get('company_id', 0))))
                 return (bool) $company->increment('visit_profile');
             else
                 return false;
