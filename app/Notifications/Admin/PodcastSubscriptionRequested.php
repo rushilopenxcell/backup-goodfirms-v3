@@ -45,7 +45,7 @@ class PodcastSubscriptionRequested extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->from(config('global.mail_addresses.PodcastSubscription', 'info@goodfirms.co'), 'Goodfirms Podcast Subscription')
+            ->from($this->PodcastSubscriptions->email, 'GoodFirms Podcast Subscription')
             ->subject('New Podcast Subscription Request Submitted')
             ->view('emails.admin.podcast-subscription-requested', ['podcastSubscription' => $this->PodcastSubscriptions])
             ->withSymfonyMessage(function (Email $message) {

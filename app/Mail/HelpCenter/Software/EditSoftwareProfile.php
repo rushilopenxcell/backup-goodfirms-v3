@@ -36,7 +36,8 @@ class EditSoftwareProfile extends Mailable
      */
     public function build()
     {
-        $this->subject('Edit Profile - Request to update GoodFirms profile!')
+        $this->from($this->helpCenterFormData->email)
+            ->subject('Edit Profile - Request to update GoodFirms profile!')
             ->view('emails.help-center.software.edit-software-profile')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
         $this->withSymfonyMessage(function (Email $message) {

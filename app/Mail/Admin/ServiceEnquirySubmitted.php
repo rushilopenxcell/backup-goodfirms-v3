@@ -31,6 +31,9 @@ class ServiceEnquirySubmitted extends Mailable
      */
     public function build()
     {
-        return $this->view('emails.admin.service-enquiry-submitted')->subject('New Personalized Shortlist Requested!')->with('enquiry', $this->enquiry);
+        return $this->view('emails.admin.service-enquiry-submitted')
+            ->from($this->enquiry->email, 'GoodFirms Shortlist')
+            ->subject('New Personalized Shortlist Requested!')
+            ->with('enquiry', $this->enquiry);
     }
 }
