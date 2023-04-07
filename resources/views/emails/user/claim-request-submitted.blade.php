@@ -37,8 +37,8 @@
     <tr>
         <td>
             <p style="margin-top: 15px;">Our concerned team will review the same and get back to you soon.</p>
-            <p style="margin-top: 15px;">If you have any queries meanwhile, please feel free to reach out to us at <a href="mailto:info@goodfirms.co" style="color:#3A7AF3; text-decoration: none
-					;">info@goodfirms.co</a></p>
+            <p style="margin-top: 15px;">If you have any queries meanwhile, please feel free to reach out to us at <a href="mailto:{{$contactEmail}}" style="color:#3A7AF3; text-decoration: none
+					;">{{ $contactEmail }}</a></p>
             <p style="margin-bottom: 0;">Thanks,<br>Team GoodFirms</p>
         </td>
     </tr>
