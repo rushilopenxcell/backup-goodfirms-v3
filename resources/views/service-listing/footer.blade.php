@@ -61,7 +61,7 @@
                             @foreach($answers as $key => $answer)
                                 <div class="buyers-guide-scope">
                                     <h3 class="buyers-guide-question">{!! $questions[$key] !!}</h3>
-                                    <div class="buyers-guide-answer">{!! $answer !!}</div>
+                                    <div class="buyers-guide-answer">{!! clean_html($answer) !!}</div>
                                 </div>
                             @endforeach
                         </div>
@@ -99,7 +99,7 @@
                                             </div>
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
-                                            <div itemprop="text">{!! $faqAnswers[ $key ] !!}</div>
+                                            <div itemprop="text">{!! clean_html($faqAnswers[ $key ]) !!}</div>
                                         </div>
                                     </details>
                                 </div>
