@@ -102,7 +102,7 @@ class SoftwareController extends Controller
         if (request()->has('sort_by')) {
             // 1 ASC -1 DESC
             if( request('sort_by') == 'relevance' )
-                $reviews = $reviews->orderBy('show_on_front', 'DESC')->orderBy('publish_date', 'DESC');
+                $reviews = $reviews->orderBy('show_on_front', 'DESC')->orderBy('youtube_video_id', 'ASC')->orderBy('video', 'ASC')->orderBy('publish_date', 'DESC');
             elseif( request('sort_by') == 'most_recent' )
                 $reviews = $reviews->orderBy('publish_date', 'DESC');
             elseif( request('sort_by') == 'rating_desc' )
