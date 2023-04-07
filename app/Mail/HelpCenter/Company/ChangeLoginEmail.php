@@ -38,7 +38,7 @@ class ChangeLoginEmail extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email)
+        $this->from($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS'))
             ->subject('Change username - Request to change the username of our profile.')
             ->view('emails.help-center.company.change-login-email')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
