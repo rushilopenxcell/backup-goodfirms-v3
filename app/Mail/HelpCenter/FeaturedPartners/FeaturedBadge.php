@@ -36,7 +36,7 @@ class FeaturedBadge extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email)
+        $this->from($this->helpCenterFormData->email  ?? env('MAIL_FROM_ADDRESS'))
             ->subject('Badge related queries - Interested in getting GoodFirms profile upgraded!')
             ->view('emails.help-center.featuredPartners.featured-badge')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');

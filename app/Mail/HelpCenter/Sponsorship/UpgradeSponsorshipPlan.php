@@ -38,7 +38,7 @@ class UpgradeSponsorshipPlan extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email)
+        $this->from($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS'))
             ->subject('Upgrade Request - Interested in upgrading my sponsorship plan!')
             ->view('emails.help-center.sponsorship.upgrade-sponsorship-plan')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')->with('sponsorshipCategory');

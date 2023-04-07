@@ -36,7 +36,7 @@ class ReviewActivationStatus extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email)
+        $this->from($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS'))
             ->subject('Activation Status - Activate my review on GoodFirms!')
             ->view('emails.help-center.reviews.review-activation-status')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');

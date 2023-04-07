@@ -36,7 +36,7 @@ class EditCompanyProfile extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email)
+        $this->from($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS'))
             ->subject('Edit Profile - Request to update GoodFirms profile!')
             ->view('emails.help-center.company.edit-company-profile')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
