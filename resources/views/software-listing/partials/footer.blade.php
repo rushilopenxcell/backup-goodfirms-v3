@@ -67,7 +67,7 @@
                             @foreach($questions as $key => $question)
                                 <div class="buyers-guide-scope">
                                     <h3 class="buyers-guide-question">{{ $question }}</h3>
-                                    <div class="buyers-guide-answer nofollow">{!! $answers[$key] !!}</div>
+                                    <div class="buyers-guide-answer nofollow">{!! clean_html($answers[$key]) !!}</div>
                                 </div>
                             @endforeach
                         @endif
@@ -106,7 +106,7 @@
                                             </div>
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
-                                            <div itemprop="text">{!! $answers[$key] !!}</div>
+                                            <div itemprop="text">{!! clean_html($answers[$key]) !!}</div>
                                         </div>
                                     </details>
                                 </div>
