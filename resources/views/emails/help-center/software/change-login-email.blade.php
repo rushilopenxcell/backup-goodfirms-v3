@@ -57,6 +57,17 @@
                     </tr>
                 @endif
 
+                @if( isset($helpCenterFormData->business_email) && !empty($helpCenterFormData->business_email))
+                    <tr>
+                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                            <p style="margin-top: 0;">New Email Address</p>
+                        </td>
+                        <td>
+                            <p style="margin-top: 0; color: #00174A;">{{ $helpCenterFormData->business_email }}</p>
+                        </td>
+                    </tr>
+                @endif
+
                 @if( isset($helpCenterFormData->phone) && !empty($helpCenterFormData->phone))
                     <tr>
                         <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
