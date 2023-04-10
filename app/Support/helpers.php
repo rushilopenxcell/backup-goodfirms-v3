@@ -177,7 +177,7 @@ if (!function_exists('GetLocationByIp')) {
 
 if (!function_exists('ReturnSoftwareImgVideoUrl')) {
 
-    function ReturnSoftwareImgVideoUrl($url, $id, $name): string
+    function ReturnSoftwareImgVideoUrl($url, $id, $name): ?string
     {
         if (str_contains($url, 'youtu')) {
 

@@ -1,14 +1,13 @@
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-    @if(isset($softwares))
-        @foreach ($softwares as $software)
+@if(isset($softwares) && $softwares->isNotEmpty())
+    <?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        @foreach($softwares as $software)
             <url>
-                <loc>{{ url('/software/' . $software->slug . '/') }}</loc>
-                <lastmod>{{ \Carbon\Carbon::now()->format('Y-m-d') }}</lastmod>
+                <loc>{{ route('software.profile', ['slug' => $software->slug]) }}</loc>
+                <lastmod>{{ $software->updated->format('Y-m-d\TH:i:s\Z') }}</lastmod>
                 <changefreq>weekly</changefreq>
-                <priority>0.5</priority>
+                <priority>0.6</priority>
             </url>
         @endforeach
-    @endif
-
-</urlset>
+    </urlset>
+@endif

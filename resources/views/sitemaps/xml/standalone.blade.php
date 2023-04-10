@@ -1,27 +1,16 @@
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-        <loc>{{ url('/') }}</loc>
-        <changefreq>{{ $siteSettings['changefreq'] }}</changefreq>
-        <priority>{{ $siteSettings['priority'] }}</priority>
+        <loc>{{ route('home') }}</loc>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
     </url>
-
-    @if (isset($staticUrls))
-        {{ "static urls" }}
+    @if (isset($staticUrls) && !empty($staticUrls))
         @foreach ($staticUrls as $staticUrl)
-            @php
-                /**
-                 * @var $staticUrl
-                 */
-                    $url = url('/' . $staticUrl['url']);
-                    $date = $staticUrl['updated'];
-            @endphp
             <url>
-                <loc>{{ $url }}</loc>
-                <lastmod>{{ \Carbon\Carbon::now()->format('Y-m-d') }}</lastmod>
-                <changefreq>weekly</changefreq>
-                <priority>0.8</priority>
+                <loc>{{ (isset($staticUrl['slug']) && !empty($staticUrl['slug'])) ? route($staticUrl['name'], ['slug' => $staticUrl['slug']]) : route($staticUrl['name']) }}</loc>
+                <lastmod>{{ \Carbon\Carbon::now()->format('Y-m-d\TH:i:s\Z') }}</lastmod>
             </url>
         @endforeach
     @endif
-
 </urlset>

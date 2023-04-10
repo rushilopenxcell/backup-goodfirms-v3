@@ -60,7 +60,6 @@
                         @endif
 
                         @if (isset($blogs))
-                            {{ "blogs" }}
                             @foreach ($blogs as $blog)
                                 @php
                                     /**
@@ -80,15 +79,13 @@
                             @endforeach
                         @endif
 
-                        @if (isset($static_urls))
-                            {{ "static urls" }}
+                        @if (isset($staticUrls))
                             @foreach ($staticUrls as $staticUrl)
                                 @php
                                     /**
                                      * @var $staticUrl
                                      */
-                                        $url = url('/' . $staticUrl->url);
-                                        $date = $staticUrl->updated;
+                                        $url = (isset($staticUrl['slug']) && !empty($staticUrl['slug'])) ? route($staticUrl['name'], ['slug' => $staticUrl['slug']]) : route($staticUrl['name']);
                                 @endphp
                                 <li>
                                     <a href="{{ $url }}">
@@ -99,14 +96,12 @@
                         @endif
 
                         @if (isset($softwares))
-                            {{ "softwares" }}
                             @foreach ($softwares as $software)
                                 @php
                                     /**
                                      * @var $software
                                      */
-                                        $url = url('/software/' . $software->slug);
-                                        $date = $software->updated;
+                                        $url = route('software.profile', ['slug' => $software->slug]);
                                 @endphp
                                 <li>
                                     <a href="{{ $url }}">
@@ -117,7 +112,6 @@
                         @endif
 
                         @if (isset($resources))
-                            {{ "resources" }}
                             @foreach ($resources as $resource)
                                 @php
                                     /**
@@ -135,7 +129,6 @@
                         @endif
 
                         @if (isset($industryMenus))
-                            {{ "industry menus" }}
                             @foreach ($industryMenus as $industryMenu)
                                 @php
                                     /**
@@ -153,7 +146,6 @@
                         @endif
 
                         @if (isset($softwareMenus))
-                            {{ "softwareMenu" }}
                             @foreach ($softwareMenus as $softwareMenu)
                                 @php
                                     /**
