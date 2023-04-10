@@ -1,9 +1,13 @@
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    @foreach($companyProfiles as $companyProfile)
-        <url>
-            <loc>{{ url('/company/' . $companyProfile->slug) }}</loc>
-            <lastmod>{{ $companyProfile->updated->format('Y-m-d') }}</lastmod>
-            <changefreq>weekly</changefreq>
-        </url>
-    @endforeach
-</urlset>
+@if(isset($companies) && $companies->isNotEmpty())
+    <?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+        @foreach($companies as $company)
+            <url>
+                <loc>{{ route('company.profile', ['slug' => $company->slug]) }}</loc>
+                <lastmod>{{ $company->updated->format('Y-m-d\TH:i:s\Z') }}</lastmod>
+                <changefreq>weekly</changefreq>
+                <priority>0.7</priority>
+            </url>
+        @endforeach
+    </urlset>
+@endif

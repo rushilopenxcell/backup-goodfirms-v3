@@ -87,8 +87,11 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
  */
 Route::get('/directory/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListing']);
 Route::get('/{seoSlug}/{childSlug?}', [ServiceListingController::class, 'seoListing'])->where('seoSlug', 'seo-agencies');
-Route::get('/{serviceSlug}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'listing'])->where('serviceSlug', 'ecommerce-development-companies|game-development-companies|implementation-services|devops-companies|bot-development|robotic-process-automation|supply-chain-logistics-companies|web-hosting-companies|progressive-web-app|hosting|cloud-computing-companies|software-testing-companies|business-services|translation-services-companies|it-services|bpo|rpo|admin|writing|law-firms|engineering|animation-multimedia|advertising-companies|big-data-analytics|artificial-intelligence|augmented-virtual-reality|internet-of-things|hosting');
-Route::get('/{categorySlug}/{industrySlug?}', [ServiceListingController::class, 'industryListing'])->where('categorySlug', 'app-development|top-software-development-companies|top-website-development-companies|top-web-design-companies|blockchain-technology-companies|digital-marketing-companies');
+Route::get('/{serviceSlug}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'listing'])
+    ->where('serviceSlug', 'ecommerce-development-companies|game-development-companies|implementation-services|devops-companies|bot-development|robotic-process-automation|supply-chain-logistics-companies|web-hosting-companies|progressive-web-app|hosting|cloud-computing-companies|software-testing-companies|business-services|translation-services-companies|it-services|bpo|rpo|admin|writing|law-firms|engineering|animation-multimedia|advertising-companies|big-data-analytics|artificial-intelligence|augmented-virtual-reality|internet-of-things|hosting');
+Route::get('/{categorySlug}/{industrySlug?}', [ServiceListingController::class, 'industryListing'])
+    ->where('categorySlug', 'app-development|top-software-development-companies|top-website-development-companies|top-web-design-companies|blockchain-technology-companies|digital-marketing-companies')
+    ->name('service.listing.industry');
 Route::post('/company/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('company.claimProfile');
 Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
 Route::get('/company/{slug}', [CompaniesController::class, 'view'])->name('company.profile');
@@ -201,7 +204,6 @@ Route::get('sponsors/pricing', [StaticPagesController::class, 'pricing'])->name(
 Route::get('terms-of-use', [StaticPagesController::class, 'terms'])->name('static.terms');
 Route::get('privacy', [StaticPagesController::class, 'privacy'])->name('static.privacy');
 Route::get('vendors', [StaticPagesController::class, 'vendors'])->name('static.vendors');
-Route::get('vendors', [StaticPagesController::class, 'vendors'])->name('static.vendors');
 Route::get('build-your-profile', [StaticPagesController::class, 'buildYourProfile'])->name('static.build-your-profile');
 Route::post('build-your-profile/ceo-interview', [CommonController::class, 'ceoInterviews'])->name('ceo-interview');
 Route::get('boost-your-profile', [StaticPagesController::class, 'boostYourProfile'])->name('static.boost-your-profile');
@@ -238,11 +240,14 @@ Route::get('/glossary/category/{categoryName}', [GlossariesController::class, 'c
  */
 Route::get('/sitemap.html', [SitemapController::class, 'index']);
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap']);
-Route::get('/sitemap-1.xml', [SitemapController::class, 'general']);
-Route::get('/sitemap-2.xml', [SitemapController::class, 'service']);
-Route::get('/sitemap-2.1.xml', [SitemapController::class, 'serviceSitemap2']);
-Route::get('/sitemap-3.xml', [SitemapController::class, 'softwareCategory']);
-Route::get('/sitemap-4.xml', [SitemapController::class, 'software']);
+Route::get('/sitemap-service-directory-{page}.xml', [SitemapController::class, 'serviceDirectory'])->name('serviceDirectorySitemap');
+Route::get('/sitemap-service-industry-{page}.xml', [SitemapController::class, 'serviceIndustry'])->name('serviceIndustrySitemap');
+Route::get('/sitemap-software-directory-{page}.xml', [SitemapController::class, 'softwareDirectory'])->name('softwareDirectorySitemap');
+Route::get('/sitemap-service-profile-{page}.xml', [SitemapController::class, 'serviceProfile'])->name('serviceProfileSitemap');
+Route::get('/sitemap-software-profile-{page}.xml', [SitemapController::class, 'softwareProfile'])->name('softwareProfileSitemap');
+Route::get('/sitemap-blog-{page}.xml', [SitemapController::class, 'blog'])->name('blogSitemap');
+Route::get('/sitemap-research-{page}.xml', [SitemapController::class, 'research'])->name('researchSitemap');
+Route::get('/sitemap-standalone.xml', [SitemapController::class, 'standalone'])->name('standaloneSitemap');
 
 /*
  * Old cakephp software review url redirect

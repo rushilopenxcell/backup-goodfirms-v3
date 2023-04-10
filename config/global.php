@@ -249,5 +249,7 @@ return [
         'weekly'    =>  'Weekly',
         'monthly'   =>  'Monthly',
         'yearly'    =>  'Yearly'
-    ]
+    ],
+
+    'sitemap_limit' => 5000,
 ];
