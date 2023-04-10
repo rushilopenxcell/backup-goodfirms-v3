@@ -134,8 +134,9 @@ class SitemapController extends Controller
         $softwareMenus = SoftwareMenu::select(['id', 'slug', 'updated'])
             ->where('is_active', true)
             ->where('slug', '!=', '')
-            ->orderByDesc('rank')
-            ->orderBy('name')
+            //->orderByDesc('rank')
+            //->orderBy('name')
+            //->options(['allowDiskUse' => true])
             ->paginate(config('global.sitemap_limit', 5000));
 
         if($softwareMenus->isEmpty())
@@ -171,7 +172,7 @@ class SitemapController extends Controller
         $softwares = Software::select(['id', 'slug', 'updated', 'video'])
             ->where('is_active', true)
             ->where('slug', '!=', '')
-            ->orderByDesc('updated')
+            //->orderByDesc('updated')
             ->paginate(config('global.sitemap_limit', 5000));
 
         if($softwares->isEmpty())
