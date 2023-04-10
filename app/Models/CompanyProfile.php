@@ -2,18 +2,14 @@
 
 namespace App\Models;
 
-use App\Support\ServiceFilters;
 use DOMElement;
-use DOMDocument;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Support\Arr;
-use Symfony\Component\VarDumper\VarDumper;
 
 class CompanyProfile extends App
 {
@@ -35,9 +31,7 @@ class CompanyProfile extends App
             $html = clean_html($companySummary);
             if (strlen(strip_tags($html)) > 480) {
 
-                $dom = new DOMDocument();
-                $dom->loadHTML('<?xml encoding="utf-8" ?>' . $html);
-                $dom->preserveWhiteSpace = false;
+                $dom = get_dom_document($html);
                 $nodes = $dom->getElementsByTagName('*');
                 $firstTag = true;
 
@@ -213,7 +207,7 @@ class CompanyProfile extends App
         ];
     }
 
-    private static function getCompanyKeyClients(CompanyProfile $companyProfile): \Illuminate\Support\Collection
+    private static function getCompanyKeyClients(CompanyProfile $companyProfile): Collection
     {
         $keyClients = [];
         if (isset($companyProfile->new_key_clients) && !empty($companyProfile->new_key_clients)) {

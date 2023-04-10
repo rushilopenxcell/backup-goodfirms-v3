@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use DOMDocument;
 use App\Support\ArrayUtility;
 use Illuminate\Database\Eloquent\Collection;
 use Jenssegers\Mongodb\Eloquent\HybridRelations;
@@ -40,9 +39,7 @@ class Blog extends App
     {
         if (isset($this->description) && !empty($this->description)) {
 
-            $dom = new DOMDocument();
-            $dom->loadHTML('<?xml encoding="utf-8" ?>' . clean_html($this->description,false));
-            $dom->preserveWhiteSpace = false;
+            $dom = get_dom_document(clean_html($this->description,false));
             $images = $dom->getElementsByTagName('img');
 
             foreach ($images as $image) {
@@ -66,9 +63,7 @@ class Blog extends App
     {
         if (isset($this->description) && !empty($this->description)) {
 
-            $dom = new DOMDocument();
-            $dom->loadHTML('<?xml encoding="utf-8" ?>' . clean_html($this->description));
-            $dom->preserveWhiteSpace = false;
+            $dom = get_dom_document(clean_html($this->description));
             $images = $dom->getElementsByTagName('img');
 
             foreach ($images as $image) {
