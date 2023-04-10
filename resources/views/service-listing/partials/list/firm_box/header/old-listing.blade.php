@@ -17,7 +17,7 @@
             <a class="visit-profile" href="{{ $companyWebsite }}" target="_blank">{{ $company['company_name'] }}</a>
         @endif
     </h3>
-    <div class="tagline">{{ $company['tagline'] }}{{$company['research_score']}}</div>
+    <div class="tagline">{{ $company['tagline'] }}</div>
     <div class="review-link-wrapper">
         <?php
             $review_counter = (isset($company['total_reviews']) && !empty($company['total_reviews'])) ? $company['total_reviews'] : 0;
