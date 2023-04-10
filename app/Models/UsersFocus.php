@@ -209,6 +209,15 @@ class UsersFocus extends App
                         ['company_custom_ranks.is_child', 0]
                     ]);
             })
+            ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId, $sectionId, $focusId) {
+                $join->on('company_custom_research_scores.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where([
+                        ['company_custom_research_scores.category_id', $categoryId],
+                        ['company_custom_research_scores.section_id', $sectionId],
+                        ['company_custom_research_scores.focus_id', $focusId],
+                        ['company_custom_research_scores.is_child', 0]
+                    ]);
+            })
             ->when((request()->query('sort_by') == '1'), function ($query) use ($categoryId, $joinParent, $parentFocusId) {
                 return $query->leftJoin('average_review_categories', function ($join) use ($categoryId, $joinParent, $parentFocusId) {
                     $join->on('average_review_categories.company_profile_id', '=', 'users_foci.company_profile_id')
@@ -263,6 +272,16 @@ class UsersFocus extends App
                         ['company_custom_ranks.parent_focus_id', $parentFocusId],
                         ['company_custom_ranks.focus_id', $focusId],
                         ['company_custom_ranks.is_child', 1]
+                    ]);
+            })
+            ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId, $sectionId, $focusId, $parentFocusId) {
+                $join->on('company_custom_research_scores.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where([
+                        ['company_custom_research_scores.category_id', $categoryId],
+                        ['company_custom_research_scores.section_id', $sectionId],
+                        ['company_custom_research_scores.parent_focus_id', $parentFocusId],
+                        ['company_custom_research_scores.focus_id', $focusId],
+                        ['company_custom_research_scores.is_child', 1]
                     ]);
             })
             ->when((request()->query('sort_by') == '1'), function ($query) use ($categoryId, $averageReviewFocusId) {
