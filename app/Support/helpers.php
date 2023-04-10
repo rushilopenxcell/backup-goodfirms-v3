@@ -272,6 +272,19 @@ if (!function_exists('clean_html')) {
     }
 }
 
+if (!function_exists('get_dom_document')) {
+
+    function get_dom_document(string $content = ''): DOMDocument
+    {
+        $dom = new DOMDocument();
+        $internalErrors = libxml_use_internal_errors(true);
+        $dom->loadHTML('<?xml encoding="utf-8" ?>' . $content);
+        libxml_use_internal_errors($internalErrors);
+        $dom->preserveWhiteSpace = false;
+        return $dom;
+    }
+}
+
 if (!function_exists('extract_dom_html')) {
 
     function extract_dom_html(DOMDocument $DOMDocument): array|bool|string
