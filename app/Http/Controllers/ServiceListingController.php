@@ -70,7 +70,7 @@ class ServiceListingController extends Controller
             $this->set('relatedCategories', $relatedCategories);
         }
 
-        if ($childSlug)
+        if (!empty($childSlug))
             $this->_childDirectoryList($menu, $sectionSlug, $slug, $childSlug);
         else
             $this->_directoryList($menu, $sectionSlug, $slug);

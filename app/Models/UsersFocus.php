@@ -75,6 +75,7 @@ class UsersFocus extends App
                 $filterServiceCondition = ServiceFilters::getOptimizeSelectedFilters('services', true);
                 if (!empty($filterServiceCondition)) {
 
+                    $filterServiceCondition = array_slice($filterServiceCondition, 0, 3, true);
                     foreach ($filterServiceCondition as $index => $serviceId) {
                         $query->rightJoin('users_foci AS UF' . $index, function ($join) use ($index, $serviceId) {
                             $join->on('UF' . $index . '.company_profile_id', '=', 'users_foci.company_profile_id')
@@ -92,6 +93,7 @@ class UsersFocus extends App
                 $filterIndustryCondition = ServiceFilters::getOptimizeSelectedFilters('industry', true);
                 if (!empty($filterIndustryCondition)) {
 
+                    $filterIndustryCondition = array_slice($filterIndustryCondition, 0, 3, true);
                     foreach ($filterIndustryCondition as $iKey => $indId) {
                         $query->rightJoin('company_industries AS CI' . $iKey, function ($join) use ($iKey, $indId) {
                             $join->on('CI' . $iKey . '.company_profile_id', '=', 'users_foci.company_profile_id')
