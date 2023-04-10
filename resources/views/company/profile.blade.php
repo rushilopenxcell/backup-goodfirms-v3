@@ -389,7 +389,9 @@
             url = url.split('#')[0];
             var arr = [];
             for(let x in params){
-                arr.push(x + "=" + params[x]);
+                if (x + "=" + params[x] !== "page=" + params.page){
+                    arr.push(x + "=" + params[x]);
+                }
             }
             if ( (type == 'servicesSelectBox' && params.filter_by_service) || (type == 'sortSelectBox') ){
                 url += '?' + arr.join('&');
