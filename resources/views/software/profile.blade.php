@@ -351,7 +351,9 @@
             url = url.split('#')[0];
             var arr = [];
             for(let x in params){
-                arr.push(x + "=" + params[x]);
+                if (x + "=" + params[x] !== "page=" + params.page){
+                    arr.push(x + "=" + params[x]);
+                }
             }
 
             url += '?' + arr.join('&');

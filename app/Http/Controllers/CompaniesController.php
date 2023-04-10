@@ -43,9 +43,7 @@ class CompaniesController extends Controller
         }
 
         $featuredReview = $company->featured_review() ?? null;
-        $nonFeaturedReviews = $company->reviews()
-                ->orderBy('video')
-                ->orderBy('youtube_video_id') ?? null;
+        $nonFeaturedReviews = $company->reviews() ?? null;
 
         if ((request()->has('sort_by') && !empty(request('sort_by')) || (request()->has('filter_by_service') && !empty(request('filter_by_service'))))) {
 
@@ -55,7 +53,7 @@ class CompaniesController extends Controller
 
             if (request()->has('sort_by')) {
                 if (request('sort_by') == 'relevance')
-                    $nonFeaturedReviews = $nonFeaturedReviews->orderByDesc('score')->orderBy('id');
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('score')->orderBy('id');
                 elseif (request('sort_by') == 'most_recent')
                     $nonFeaturedReviews = $nonFeaturedReviews->orderByDesc('id');
                 elseif (request('sort_by') == 'rating_desc')
@@ -63,10 +61,11 @@ class CompaniesController extends Controller
                 elseif (request('sort_by') == 'rating_asc')
                     $nonFeaturedReviews = $nonFeaturedReviews->orderBy('overall');
                 else
-                    $nonFeaturedReviews = $nonFeaturedReviews->orderBydesc('score');
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('score')->orderBy('id');
             } else
-                $nonFeaturedReviews = $nonFeaturedReviews->orderByDesc('score')->orderBy('id');
-        }
+                $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('score')->orderBy('id');
+        } else
+            $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('score')->orderBy('id');
 
         $nonFeaturedReviews = $nonFeaturedReviews->paginate();
 
