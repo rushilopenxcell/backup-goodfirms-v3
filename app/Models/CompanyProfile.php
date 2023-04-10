@@ -117,6 +117,11 @@ class CompanyProfile extends App
         return $this->hasMany(CompanySponsorCategory::class);
     }
 
+    public function company_custom_research_scores(): HasMany
+    {
+        return $this->hasMany(CompanyCustomResearchScore::class);
+    }
+
     public function company_custom_ranks(): HasMany
     {
         return $this->hasMany(CompanyCustomRank::class);
