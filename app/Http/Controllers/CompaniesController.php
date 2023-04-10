@@ -2,24 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\CompanyReviewerEmail;
-use App\Models\ResourceDownload;
-use App\Models\ResourceDownloadLog;
-use Aws\S3\S3Client;
-use App\Models\Certificate;
-use App\Models\Industry;
-use App\Models\Resource;
-use App\Models\CompanyProfile;
-use App\Http\Middleware\CheckSSO;
 use Exception;
-use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Cache;
+use App\Models\CompanyProfile;
+use App\Models\ResourceDownload;
+use App\Http\Middleware\CheckSSO;
+use App\Models\ResourceDownloadLog;
+use App\Models\CompanyReviewerEmail;
+use Illuminate\Http\RedirectResponse;
+use Algolia\AlgoliaSearch\SearchClient;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Redirect;
-use Symfony\Component\VarDumper\VarDumper;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Routing\ResponseFactory;
 
 class CompaniesController extends Controller
 {
@@ -92,7 +89,7 @@ class CompaniesController extends Controller
             return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'keyClients', 'certificates', 'companyPortfolio', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
     }
 
-    public function resourceDownload($slug = ""): Response|Application|RedirectResponse|ResponseFactory
+    public function resourceDownload(string $slug = ''): Response|Application|RedirectResponse|ResponseFactory
     {
         if (is_null($slug))
             return redirect()->back()->with('error', 'Invalid URL');
@@ -103,61 +100,67 @@ class CompaniesController extends Controller
 
         if (!empty($resource->document)) {
 
-            //mysql ResourceDownloads logs
+            $user = CheckSSO::user();
             $resourceDownload = new ResourceDownload();
             $resourceDownload->resource_id = $resource->_id;
-            $resourceDownload->email = request()->has('email') ? request('email') : (auth()->hasUser() ? auth()->user()->email : "");
+            $resourceDownload->email = request()->has('email') ? request('email') : ($user->email ? $user->email : '');
             $resourceDownload->save();
 
-            try
-            {
-                //resource download log
+            try {
                 $downloadLog = new ResourceDownloadLog();
                 $downloadLog->resource_id = $resource->_id;
-                $downloadLog->user_id = auth()->hasUser() ? auth()->user()->id : "";
+
+                if (CheckSSO::checkAnyGuardLogin()) {
+                    if (CheckSSO::activeGuard() == 'reviewer')
+                        $downloadLog->reviewer_id = $user->id;
+                    else
+                        $downloadLog->user_id = $user->id;
+                }
+
                 $downloadLog->save();
 
                 $resource->increment('total_downloads');
-
-                //Sync resource to Algolia
                 $this->syncResourceInAlgolia($resource);
 
-                //Get object from S3
-                $s3 = new S3Client([
-                    'profile' => 'staging_default',
-                    'region' => 'us-east-1',
-                    'version' => 'latest',
-                    'credentials' => [
-                        'key' => env('AWS_ACCESS_KEY_ID'),
-                        'secret' => env('AWS_SECRET_ACCESS_KEY')
-                    ]]);
+                $assetPath = Storage::disk('s3_private_resource')->url($resource->document);
+                return response('ok')
+                    ->header('Content-Description', 'File Transfer')
+                    ->header('Content-Type', 'pdf')
+                    ->header('Content-Disposition', 'attachment; filename="' . basename($assetPath) . '"')
+                    ->header('Cache-Control', 'must-revalidate')
+                    ->header('Pragma', 'public');
+            } catch (Exception $e) {
 
-                $result = $s3->getObject([
-                    'Bucket' => 'goodfirms-resource-dev',
-                    'Key' => $resource->document
-                ]);
-
-
-                return response($result['Body'])->header('Content-Description', 'File Transfer')->header('Content-Type', $result['ContentType'])->header('Content-Disposition', 'attachment; filename="' . $resource->document . '"')->header('Cache-Control', 'must-revalidate')->header('Pragma', 'public');
-            }
-            catch (Exception $e)
-            {
                 return redirect()->back()->with('error', 'Resource has not been found. Please try again');
             }
         } else
             return redirect()->back()->with('error', 'Resource has not been found. Please try again');
     }
 
+    public function syncResourceInAlgolia(Resource $resource)
+    {
+        $resource = $resource->toArray();
+        $resource['objectID'] = (string) $resource['_id'];
+        unset( $resource['_id'] );
+
+        $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
+        $resources = $client->initIndex('resources');
+
+        if ($resource['is_published'])
+            return $resources->partialUpdateObject($resource);
+        else
+            return $resources->deleteObject($resource['_id']);
+
+    }
+
     public function unsubscribe($email): RedirectResponse
     {
-
         if (empty($email))
             return redirect()->route('home')->with('error', 'Reviewer email not exists. Please try again');
 
-        $count = CompanyReviewerEmail::where('email', $email)->count();
-        if ($count > 0) {
-            $isDeleted = CompanyReviewerEmail::where('email', $email)->delete();
-            if ( $isDeleted )
+        if (CompanyReviewerEmail::where('email', $email)->count() > 0) {
+
+            if (CompanyReviewerEmail::where('email', $email)->delete())
                 return redirect()->route('home')->with('success', 'You have been unsubscribed successfully');
             else
                 return redirect()->route('home')->with('error', 'Issue in unsubscribe reviewer. Please try again');
@@ -169,8 +172,7 @@ class CompaniesController extends Controller
     {
         if (!empty($request->get('company_id', 0))) {
 
-            $company = CompanyProfile::find($request->get('company_id', 0));
-            if (!empty($company))
+            if (!empty($company = CompanyProfile::find($request->get('company_id', 0))))
                 return (bool) $company->increment('visit_profile');
             else
                 return false;

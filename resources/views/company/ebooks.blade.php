@@ -17,11 +17,11 @@
                             <div class="ebooks-downloads-container">
                                 <form action="" method="post">
                                     @csrf
-                                    @guest()
+                                    @if(!isReviewerOrUserLoggedIn())
                                         <div class="form-group">
                                             <input class="form-control" type="email" name="email" id="email" placeholder="Email Address" required>
                                         </div>
-                                    @endguest
+                                    @endif
                                     <button type="submit" class="download-ebooks-button">Download</button>
                                 </form>
                             </div>

@@ -154,6 +154,15 @@ if (!function_exists('isGuestOrReviewerLoggedIn')) {
     }
 }
 
+if (!function_exists('isReviewerOrUserLoggedIn')) {
+
+    function isReviewerOrUserLoggedIn(): bool
+    {
+        $guard = CheckSSO::activeGuard();
+        return $guard === 'web' || $guard === 'reviewer';
+    }
+}
+
 if (!function_exists('GetLocationByIp')) {
 
     function GetLocationByIp($ip_address): string
@@ -168,7 +177,7 @@ if (!function_exists('GetLocationByIp')) {
 
 if (!function_exists('ReturnSoftwareImgVideoUrl')) {
 
-    function ReturnSoftwareImgVideoUrl($url, $id, $name): string
+    function ReturnSoftwareImgVideoUrl($url, $id, $name): ?string
     {
         if (str_contains($url, 'youtu')) {
 

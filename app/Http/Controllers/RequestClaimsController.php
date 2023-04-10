@@ -37,15 +37,19 @@ class RequestClaimsController extends Controller
                         $companyName = $company->company_name;
                         $slug = $company->slug;
 
+                        // send mail to Admin
+                        Mail::to(config('global.mail_addresses.HelpCenters.LISTING-CLAIM-PROFILE'))->send(new ClaimRequestAdd($claim->firstname, $claim->lastname, $companyName, $claim->type, $slug, $claim->email));
+
                     } elseif ($claim->type == 'software') {
                         $software = Software::where('is_active', true)->where('_id', $claim->request_id)->first();
                         $companyPic = $software->logo;
                         $companyName = $software->name;
                         $slug = $software->slug;
+
+                        // send mail to Admin
+                        Mail::to(config('global.mail_addresses.HelpCenters.SOFTWARE-LISTING-CLAIM-PROFILE'))->send(new ClaimRequestAdd($claim->firstname, $claim->lastname, $companyName, $claim->type, $slug, $claim->email));
                     }
 
-                    // send mail to Admin
-                    Mail::to(config('global.ADMIN_EMAIL'))->send(new ClaimRequestAdd($claim->firstname, $claim->lastname, $companyName, $claim->type, $slug, $claim->email));
                     // send mail to User
                     Mail::to($claim->email)->send(new ClaimRequestSubmitted($claim->firstname, $companyPic, $companyName, $claim->type, $slug));
 

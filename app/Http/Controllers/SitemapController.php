@@ -15,28 +15,35 @@ use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Response;
+use Illuminate\Pagination\Paginator;
 
 class SitemapController extends Controller
 {
-
     public function getStaticUrls(): array
     {
-        $date = Carbon::now();
-        return array(
-            array('url' => 'eresource', 'updated' => $date),
-            array('url' => 'research-process', 'updated' => $date),
-            array('url' => 'why-goodfirms', 'updated' => $date),
-            array('url' => 'privacy', 'updated' => $date),
-            array('url' => 'write-for-us', 'updated' => $date),
-            array('url' => 'directories', 'updated' => $date),
-            array('url' => 'directories/software/', 'updated' => $date),
-            array('url' => 'faqs/', 'updated' => $date),
-            array('url' => 'companies/goodboxes', 'updated' => $date),
-            array('url' => 'companies/goodbox-widget', 'updated' => $date),
-            array('url' => 'blog', 'updated' => $date),
-            array('url' => 'research/', 'updated' => $date),
-            array('url' => 'partners/', 'updated' => $date),
-        );
+        return [
+            ['url' => 'review', 'name' => 'writeReview'],
+            ['url' => 'research', 'name' => 'research'],
+            ['url' => 'blog', 'name' => 'blog'],
+            ['url' => 'tech/blogs', 'name' => 'blog.topic', 'slug' => 'tech'],
+            ['url' => 'design/blogs', 'name' => 'blog.topic', 'slug' => 'design'],
+            ['url' => 'marketing/blogs', 'name' => 'blog.topic', 'slug' => 'marketing'],
+            ['url' => 'business-trends/blogs', 'name' => 'blog.topic', 'slug' => 'business-trends'],
+            ['url' => 'products/blogs', 'name' => 'blog.topic', 'slug' => 'products'],
+            ['url' => 'privacy', 'name' => 'static.privacy'],
+            ['url' => 'terms-of-use', 'name' => 'static.terms'],
+            ['url' => 'why-goodfirms', 'name' => 'static.why-goodfirms'],
+            ['url' => 'contact-us', 'name' => 'help-center'],
+            ['url' => 'glossary', 'name' => 'glossary'],
+            ['url' => 'faqs', 'name' => 'static.faq'],
+            ['url' => 'research-methodology', 'name' => 'static.research-methodology'],
+            ['url' => 'directories', 'name' => 'serviceDirectory'],
+            ['url' => 'directories/software', 'name' => 'softwareDirectory'],
+            ['url' => 'vendors', 'name' => 'static.vendors'],
+            ['url' => 'build-your-profile', 'name' => 'static.build-your-profile'],
+            ['url' => 'boost-your-profile', 'name' => 'static.boost-your-profile'],
+            ['url' => 'company-recommendation', 'name' => 'companyRecommendation']
+        ];
     }
 
     public function index(): Factory|View|Application
@@ -67,59 +74,159 @@ class SitemapController extends Controller
 
     public function sitemap(): Response
     {
-        return response()->view('sitemaps.xml.index')->header('Content-Type', 'text/xml');
+        $categoryIds = Category::getActive()->where('id', '!=', 4)->pluck('id')->toArray();
+        $serviceDirectorySitemaps = (int) ceil(Menu::getActive()->whereIn('category_id', $categoryIds)->whereNotIn('tab', array('review', 'questions'))->count() / config('global.sitemap_limit', 5000));
+        $serviceIndustrySitemaps = (int) ceil(IndustryMenu::getActive()->count() / config('global.sitemap_limit', 5000));
+        $softwareDirectorySitemaps = (int) ceil(SoftwareMenu::where('is_active', true)->where('slug', '!=', '')->count() / config('global.sitemap_limit', 5000));
+        $serviceProfileSitemaps = (int) ceil(CompanyProfile::getActive()->where('slug', '!=', '')->count() / config('global.sitemap_limit', 5000));
+        $softwareProfileSitemaps = (int) ceil(Software::where('is_active', true)->where('slug', '!=', '')->count() / config('global.sitemap_limit', 5000));
+        $blogSitemaps = (int) ceil(Blog::getActive()->where('is_research', '=', 0)->where('slug', '!=', '')->count() / config('global.sitemap_limit', 5000));
+        $resourceSitemaps = (int) ceil(Blog::getActive()->where('is_research', '=', 1)->where('slug', '!=', '')->count() / config('global.sitemap_limit', 5000));
+
+        return response()->view('sitemaps.xml.index', compact('serviceDirectorySitemaps', 'serviceIndustrySitemaps', 'softwareDirectorySitemaps', 'serviceProfileSitemaps', 'softwareProfileSitemaps', 'blogSitemaps', 'resourceSitemaps'))->header('Content-Type', 'text/xml');
     }
 
-    public function general(): Response
+    public function serviceDirectory(int $page = 1): Response
     {
-        $siteSettings = array(
-            'changefreq' => 'daily',
-            'priority' => '1.0'
-        );
+        Paginator::currentPageResolver(function () use ($page) {
+            return $page;
+        });
 
         $categoryIds = Category::getActive()->where('id', '!=', 4)->pluck('id')->toArray();
-        $fields = array('is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'tab', 'category_slug', 'updated');
-        $menus = Menu::getActive()->whereIn('category_id', $categoryIds)->whereNotIn('tab', array('review', 'questions'))->with('category:id,slug')->with('section:id,slug')->get($fields);
+        $serviceMenus = Menu::getActive()
+            ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'tab', 'category_slug', 'updated'])
+            ->whereIn('category_id', $categoryIds)
+            ->whereNotIn('tab', array('review', 'questions'))
+            ->orderBy('category_id')
+            ->orderByDesc('is_parent')
+            ->with('category:id,slug')
+            ->with('section:id,slug')
+            ->paginate(config('global.sitemap_limit', 5000));
 
-        $blogs = Blog::getActive()->where('is_research', '=', 0)->orderByDesc('id')->get(array('id', 'slug', 'updated', 'software_category_id'));
+        if($serviceMenus->isEmpty())
+            return response()->noContent();
 
-        $industryMenus = IndustryMenu::getActive()->get(array('name', 'slug', 'category_slug', 'updated'));
-
-        $resources = Blog::getActive()->where('is_research', '=', 1)->orderBy('id')->get(array('title', 'slug', 'updated'));
-
-        $softwareCategories = SoftwareCategory::all(array('name', 'slug', 'number_of_blogs'));
-        $softwareCategorySlug = $softwareCategories->pluck('slug', '_id')->toArray();
-
-        $staticUrls = $this->getStaticUrls();
-
-        return response()->view('sitemaps.xml.general', compact('menus', 'blogs', 'industryMenus', 'resources', 'softwareCategorySlug', 'staticUrls', 'siteSettings'))->header('Content-Type', 'text/xml');
+        return response()->view('sitemaps.xml.service-directory', compact('serviceMenus'))->header('Content-Type', 'text/xml');
     }
 
-    public function service(): Response
+    public function serviceIndustry(int $page = 1): Response
     {
-        $companyProfiles = CompanyProfile::getActive()->where('id', '<=', 66500)->get(array('id', 'slug', 'updated'));
+        Paginator::currentPageResolver(function () use ($page) {
+            return $page;
+        });
 
-        return response()->view('sitemaps.xml.service', compact('companyProfiles'))->header('Content-Type', 'text/xml');
+        $industryMenus = IndustryMenu::getActive()
+            ->select(['name', 'slug', 'category_slug', 'updated'])
+            ->paginate(config('global.sitemap_limit', 5000));
+
+        if($industryMenus->isEmpty())
+            return response()->noContent();
+
+        return response()->view('sitemaps.xml.service-industry', compact('industryMenus'))->header('Content-Type', 'text/xml');
     }
 
-    public function serviceSitemap2(): Response
+    public function softwareDirectory(int $page = 1): Response
     {
-        $companyProfiles = CompanyProfile::getActive()->where('id', '>', 66500)->get(array('id', 'slug'));
+        Paginator::currentPageResolver(function () use ($page) {
+            return $page;
+        });
 
-        return response()->view('sitemaps.xml.service-2', compact('companyProfiles'))->header('Content-Type', 'text/xml');
+        $softwareMenus = SoftwareMenu::select(['id', 'slug', 'updated'])
+            ->where('is_active', true)
+            ->where('slug', '!=', '')
+            ->orderByDesc('rank')
+            ->orderBy('name')
+            ->paginate(config('global.sitemap_limit', 5000));
+
+        if($softwareMenus->isEmpty())
+            return response()->noContent();
+
+        return response()->view('sitemaps.xml.software-directory', compact('softwareMenus'))->header('Content-Type', 'text/xml');
     }
 
-    public function softwareCategory(): Response
+    public function serviceProfile(int $page = 1): Response
     {
-        $softwareMenus = SoftwareMenu::query()->where('is_active', true)->orderByDesc('rank')->orderBy('name')->get(array('name', 'slug', 'updated'));
+        Paginator::currentPageResolver(function () use ($page) {
+            return $page;
+        });
 
-        return response()->view('sitemaps.xml.software-categories', compact('softwareMenus'))->header('Content-Type', 'text/xml');
+        $companies = CompanyProfile::getActive()
+            ->select(['id', 'slug', 'updated'])
+            ->where('slug', '!=', '')
+            ->orderByDesc('updated')
+            ->paginate(config('global.sitemap_limit', 5000));
+
+        if($companies->isEmpty())
+            return response()->noContent();
+
+        return response()->view('sitemaps.xml.service', compact('companies'))->header('Content-Type', 'text/xml');
     }
 
-    public function software(): Response
+    public function softwareProfile(int $page = 1): Response
     {
-        $softwares = Software::query()->where('is_active', true)->orderBy('name')->get(array('_id', 'name', 'slug', 'updated'));
+        Paginator::currentPageResolver(function () use ($page) {
+            return $page;
+        });
+
+        $softwares = Software::select(['id', 'slug', 'updated', 'video'])
+            ->where('is_active', true)
+            ->where('slug', '!=', '')
+            ->orderByDesc('updated')
+            ->paginate(config('global.sitemap_limit', 5000));
+
+        if($softwares->isEmpty())
+            return response()->noContent();
 
         return response()->view('sitemaps.xml.software', compact('softwares'))->header('Content-Type', 'text/xml');
+    }
+
+    public function blog(int $page = 1): Response
+    {
+        Paginator::currentPageResolver(function () use ($page) {
+            return $page;
+        });
+
+        $blogs = Blog::getActive()
+            ->select(['id', 'slug', 'updated', 'software_category_id'])
+            ->where('is_research', '=', 0)
+            ->where('slug', '!=', '')
+            ->orderByDesc('updated')
+            ->with([
+                'softwareCategory' => function ($query) {
+                    $query->select(['slug'])
+                        ->where('slug', '!=', '');
+                }
+            ])
+            ->paginate(config('global.sitemap_limit', 5000));
+
+        if($blogs->isEmpty())
+            return response()->noContent();
+
+        return response()->view('sitemaps.xml.blog', compact('blogs'))->header('Content-Type', 'text/xml');
+    }
+
+    public function research(int $page = 1): Response
+    {
+        Paginator::currentPageResolver(function () use ($page) {
+            return $page;
+        });
+
+        $resources = Blog::getActive()
+            ->select(['slug', 'updated'])
+            ->where('is_research', '=', 1)
+            ->where('slug', '!=', '')
+            ->orderByDesc('updated')
+            ->paginate(config('global.sitemap_limit', 5000));
+
+        if($resources->isEmpty())
+            return response()->noContent();
+
+        return response()->view('sitemaps.xml.research', compact('resources'))->header('Content-Type', 'text/xml');
+    }
+
+    public function standalone(): Response
+    {
+        $staticUrls = $this->getStaticUrls();
+        return response()->view('sitemaps.xml.standalone', compact('staticUrls'))->header('Content-Type', 'text/xml');
     }
 }
