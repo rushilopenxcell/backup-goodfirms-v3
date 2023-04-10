@@ -206,7 +206,7 @@ $(document).ready(function () {
         $('.allMenu .category-menu').removeClass('active-menu');
     });
 
-    $(document).on("click", ".logged-in-button", function () {
+    /*$(document).on("click", ".logged-in-button", function () {
         $('.profile-menu').toggleClass('active');
         if ($('#website-header.slide-active').length)
             $(".nav-toggle.open").trigger("click");
@@ -216,7 +216,7 @@ $(document).ready(function () {
             $('.backdrop-transparent').toggleClass('hide');
             $("#website-header").toggleClass("r-slide-active");
         }
-    });
+    });*/
 
     $("ul.left-submenu li.category-menu").hover(function () {
         $("ul.left-submenu li.category-menu").removeClass("active-menu");

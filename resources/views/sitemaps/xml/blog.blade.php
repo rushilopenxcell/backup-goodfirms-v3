@@ -1,30 +1,13 @@
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>{{ url('/') }}</loc>
-        <changefreq>{{ $siteSettings['changefreq'] }}</changefreq>
-        <priority>{{ $siteSettings['priority'] }}</priority>
-    </url>
-
-    @if (isset($blogs))
-        {{ "blogs" }}
+@if(isset($blogs) && $blogs->isNotEmpty())
+    <?xml version="1.0" encoding="UTF-8"?>
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
         @foreach ($blogs as $blog)
-            @php
-                /**
-                 * @var $blog
-                 * @var $softwareCategorySlug
-                 */
-                    $url = url('/blog/' . $blog->slug);
-                    if($blog->software_category_id)
-                        $url = url('/' . $softwareCategorySlug[$blog->software_category_id] . '/blog/' . $blog->slug);
-
-                    $date = $blog->updated
-            @endphp
             <url>
-                <loc>{{ $url }}</loc>
-                <lastmod>{{ \Carbon\Carbon::make($date)->format('Y-m-d') }}</lastmod>
+                <loc>{{ (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}</loc>
+                <lastmod>{{ \Carbon\Carbon::now()->format('Y-m-d\TH:i:s\Z') }}</lastmod>
                 <changefreq>weekly</changefreq>
+                <priority>0.7</priority>
             </url>
         @endforeach
-    @endif
-
-</urlset>
+    </urlset>
+@endif

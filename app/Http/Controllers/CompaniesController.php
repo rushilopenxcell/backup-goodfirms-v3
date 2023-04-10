@@ -2,27 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use Algolia\AlgoliaSearch\SearchClient;
-use App\Models\CompanyReviewerEmail;
-use App\Models\ResourceDownload;
-use App\Models\ResourceDownloadLog;
-use Aws\S3\S3Client;
-use App\Models\Certificate;
-use App\Models\Industry;
-use App\Models\Resource;
-use App\Models\CompanyProfile;
-use App\Http\Middleware\CheckSSO;
 use Exception;
-use Illuminate\Contracts\Foundation\Application;
-use Illuminate\Contracts\Routing\ResponseFactory;
-use Illuminate\Http\RedirectResponse;
+use App\Models\Resource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Redirect;
-use Symfony\Component\VarDumper\VarDumper;
+use App\Models\CompanyProfile;
+use App\Models\ResourceDownload;
+use App\Http\Middleware\CheckSSO;
+use App\Models\ResourceDownloadLog;
+use App\Models\CompanyReviewerEmail;
+use Illuminate\Http\RedirectResponse;
+use Algolia\AlgoliaSearch\SearchClient;
 use Illuminate\Support\Facades\Storage;
-
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Contracts\Routing\ResponseFactory;
 
 class CompaniesController extends Controller
 {
