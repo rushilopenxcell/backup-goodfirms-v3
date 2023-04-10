@@ -59,7 +59,7 @@
                                 @endif
                             @endif
                         </div>
-                        <div class="portfolio-summary">{!! $portfolio->detail_description !!}</div>
+                        <div class="portfolio-summary nofollow">{!! $portfolio->detail_description !!}</div>
                         @if($portfolio->links->isNotEmpty())
                             <div class="portfolio-project-link">
                                 @foreach($portfolio->links as $index => $link)
