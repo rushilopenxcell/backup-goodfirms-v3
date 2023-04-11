@@ -87,11 +87,13 @@
                             <div class="integrated-box">
                             @foreach($review['integrate_software'] as $key => $int_soft_id)
                                 @if( empty($int_soft_id['future']) )
-                                    <div class="integration-software custom_tooltip" data-content="<i>{{ $softwareLists[$int_soft_id]['name'] }}</i>" data-tooltip-position=".icon-wrapper">
-                                        <a class="icon-wrapper" href="{{url( 'software/' . $softwareLists[$int_soft_id]['slug'])}}">
-                                            <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}">
-                                        </a>
-                                    </div>
+                                    @if(isset($softwareLists[$int_soft_id]) && !empty($softwareLists[$int_soft_id]))
+                                        <div class="integration-software custom_tooltip" data-content="<i>{{ $softwareLists[$int_soft_id]['name'] }}</i>" data-tooltip-position=".icon-wrapper">
+                                            <a class="icon-wrapper" href="{{url( 'software/' . $softwareLists[$int_soft_id]['slug'])}}">
+                                                <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}">
+                                            </a>
+                                        </div>
+                                    @endif
                                 @endif
                             @endforeach
                         </div>
@@ -102,10 +104,12 @@
                             <div class="integrated-box">
                                 @foreach($review['used_software'] as $key => $int_soft_id)
                                     @if( empty($int_soft_id['future']) )
-                                        <div class="integration-software custom_tooltip" data-content="<i>{{ $softwareLists[$int_soft_id]['name'] }}</i>" data-tooltip-position=".icon-wrapper">
-                                            <a class="icon-wrapper" href="{{url( 'software/' . $softwareLists[$int_soft_id]['slug'])}}">
-                                                <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}"></a>
-                                        </div>
+                                        @if(isset($softwareLists[$int_soft_id]) && !empty($softwareLists[$int_soft_id]))
+                                            <div class="integration-software custom_tooltip" data-content="<i>{{ $softwareLists[$int_soft_id]['name'] }}</i>" data-tooltip-position=".icon-wrapper">
+                                                <a class="icon-wrapper" href="{{url( 'software/' . $softwareLists[$int_soft_id]['slug'])}}">
+                                                    <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}"></a>
+                                            </div>
+                                        @endif
                                     @endif
                                 @endforeach
                             </div>
@@ -185,7 +189,7 @@
                             </div>
                         @endif
 
-                        @if( isset($review['use_in_time']) &&  !empty($review['use_in_time']) && isset($review['use_time_format']) &&  !empty($review['use_time_format']) )
+                        @if( isset($review['use_in_time']) &&  !empty($review['use_in_time']) )
                             @php $useTimeFormat = config('global.use_time_format') @endphp
                             <div class="project-info">
                                 <h3>How long have you used {{ $software->name }}?</h3>
