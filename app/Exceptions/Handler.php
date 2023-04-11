@@ -2,6 +2,7 @@
 
 namespace App\Exceptions;
 
+use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
@@ -45,7 +46,23 @@ class Handler extends ExceptionHandler
     public function register()
     {
         $this->reportable(function (Throwable $e) {
-            //
+
+            Log::channel('slack')->debug( $this->isHttpException($e) ? $e->getMessage() : 'Server Error', [
+                'error' => [
+                    'message' => $e->getMessage(),
+                    'exception' => get_class($e),
+                    'file' => $e->getFile(),
+                    'line' => $e->getLine()
+                ],
+                'request' => [
+                    'url' => url()->full(),
+                    'method' => request()->getMethod(),
+                    'query' => request()->query(),
+                    'body' => request()->input(),
+                    'user-agent' => request()->header('user-agent'),
+                    'ip-address' => request()->ip()
+                ]
+            ]);
         });
     }
 
