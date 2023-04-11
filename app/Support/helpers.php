@@ -319,3 +319,29 @@ if (!function_exists('extract_amp_dom_html')) {
         return strip_tags($content, '<h1><h2><h3><h4><h5><h6><a><p><ul><ol><li><blockquote><q><cite><ins><del><strong><em><code><pre><svg><table><thead><tbody><tfoot><th><tr><td><dl><dt><dd><article><section><header><footer><aside><figure><time><abbr><div><span><hr><small><br><amp-img><amp-iframe><amp-audio><amp-video><amp-ad><amp-anim><amp-carousel><amp-fit-rext><amp-image-lightbox><amp-instagram><amp-lightbox><amp-twitter><amp-youtube>');
     }
 }
+
+if (!function_exists('is_cacheable_url')) {
+
+    function is_cacheable_url(): bool
+    {
+        if (empty( request()->getQueryString()))
+            return true;
+        else {
+            if(!empty(request()->query('page', []))) {
+                if( ( count( request()->query() ) == count( array_intersect_key( request()->query(), [ 'page' => 0 ] ) ) ) && request()->query('page', 0) == 1 )
+                    return true;
+                else
+                    return false;
+            } else
+                return false;
+        }
+    }
+}
+
+if (!function_exists('get_cache_key')) {
+
+    function get_cache_key($prefix = ''): string
+    {
+        return hash('sha256', $prefix . request()->getPathInfo());
+    }
+}
