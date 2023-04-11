@@ -8,6 +8,7 @@ use App\Models\Menu;
 use App\Models\Review;
 use App\Models\Listing;
 use App\Models\Location;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
@@ -234,7 +235,13 @@ class ServiceListingController extends Controller
 
             try {
 
-                $companiesList = Listing::industryListSearch($industryMenu);
+                if( is_cacheable_url() ) {
+                    $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($industryMenu) {
+                        return Listing::industryListSearch($industryMenu);
+                    });
+                } else
+                    $companiesList = Listing::industryListSearch($industryMenu);
+
                 if (!empty($companiesList['data'])) {
 
                     $sponsorCompaniesIds = ArrayUtility::extract($companiesList['data'], '{n}[sponsor_type>0].id');
@@ -297,7 +304,12 @@ class ServiceListingController extends Controller
         $latestRecordDate = today();
 
         try {
-            $companiesList = Listing::childListSearch($menu, $sectionSlug, $slug, $childSlug);
+            if( is_cacheable_url() ) {
+                $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($menu, $sectionSlug, $slug, $childSlug) {
+                    return Listing::childListSearch($menu, $sectionSlug, $slug, $childSlug);
+                });
+            } else
+                $companiesList = Listing::childListSearch($menu, $sectionSlug, $slug, $childSlug);
 
             if (!empty($companiesList['data'])) {
 
@@ -354,7 +366,13 @@ class ServiceListingController extends Controller
         $latestRecordDate = today();
 
         try {
-            $companiesList = Listing::regularListSearch($menu, $sectionSlug, $slug);
+
+            if( is_cacheable_url() ) {
+                $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($menu, $sectionSlug, $slug) {
+                    return Listing::regularListSearch($menu, $sectionSlug, $slug);
+                });
+            } else
+                $companiesList = Listing::regularListSearch($menu, $sectionSlug, $slug);
 
             if (!empty($companiesList['data'])) {
 
