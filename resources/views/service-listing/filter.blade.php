@@ -48,7 +48,7 @@
                             <label>Filter</label>
                             <button type="button" class="back-filter"></button>
                         </div>
-                        <div class="filter-input-elements">
+                        <div class="filter-input-elements {{ ($type == 'country' || $type == 'state' || $type == 'city') ? 'no-country-filter' : '' }}">
                             @include('service-listing.partials.filter_inputs.location')
                             @include('service-listing.partials.filter_inputs.service')
                             @include('service-listing.partials.filter_inputs.rate')

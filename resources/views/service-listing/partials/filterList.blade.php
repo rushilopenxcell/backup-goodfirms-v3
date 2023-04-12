@@ -13,12 +13,7 @@
             <label>Filter</label>
             <button type="button" class="back-filter"></button>
         </div>
-        @php
-            $noCountry = '';
-            if ($type == 'country' || $type == 'state' || $type == 'city')
-                $noCountry = 'no-country-filter';
-        @endphp
-        <div class="filter-input-elements {{$noCountry}}">
+        <div class="filter-input-elements {{ ($type == 'country' || $type == 'state' || $type == 'city') ? 'no-country-filter' : '' }}">
             @yield('locationFilterInput')
             @yield('serviceFilterInput')
             @yield('rateFilterInput')
