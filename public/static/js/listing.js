@@ -304,7 +304,7 @@ $(document).on( 'click', '.compare-drawer-compare-button', function() {
     });
 });
 
-$(window).on("scroll.detectScrollToRequiredPosition", (t = .25 * $(document).height(),
+$(window).on("scroll.detectScrollToRequiredPosition", (t = .60 * $(document).height(),
     function () {
         $(this).scrollTop() >= t && (function () {
             let t = "slideInListingCtaSeen";

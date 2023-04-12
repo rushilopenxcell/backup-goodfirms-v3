@@ -51,6 +51,9 @@ class HelpCenterController extends Controller
 
     public function save(Request $request): RedirectResponse
     {
+        if (empty($request->get('type', '')))
+            return redirect()->back()->withInput($request->input());
+
         $validator = Validator::make(
             $request->all(),
             config('validation.' . $request->get('type') . '.rules'),

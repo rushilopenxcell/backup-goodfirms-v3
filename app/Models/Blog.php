@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Jenssegers\Mongodb\Eloquent\HybridRelations;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Symfony\Component\VarDumper\VarDumper;
 
 class Blog extends App
 {
@@ -45,7 +46,7 @@ class Blog extends App
             foreach ($images as $image) {
 
                 $src = $image->getAttribute('src');
-                $image->setAttribute('src', 'https://www.goodfirms.co/img/Loader.gif');
+                $image->setAttribute('src', '');
                 $image->setAttribute('data-src', $src);
                 $image->setAttribute('class', 'lazy');
             }
@@ -63,20 +64,25 @@ class Blog extends App
     {
         if (isset($this->description) && !empty($this->description)) {
 
-            $dom = get_dom_document(clean_html($this->description));
+            $dom = get_dom_document(clean_html($this->description, true, false));
             $images = $dom->getElementsByTagName('img');
+            $exceptImages = [];
 
             foreach ($images as $image) {
+
                 $style = [];
                 if (!$image->getAttribute('style')) {
 
-                    $size = getimagesize($image->getAttribute('src'));
-                    $image->setAttribute('width', $size[0]);
-                    $image->setAttribute('height', $size[1]);
-                    $width = intval($size[0]) . 'px';
+                    $size = @getimagesize($image->getAttribute('src'));
+                    if ($size) {
+                        $image->setAttribute('width', $size[0]);
+                        $image->setAttribute('height', $size[1]);
+                        $width = intval($size[0]) . 'px';
 
-                    if (intval($size[0]) < 651)
-                        $image->setAttribute('sizes', '(min-width: ' . $width . ') ' . $width . ', 100vw');
+                        if (intval($size[0]) < 651)
+                            $image->setAttribute('sizes', '(min-width: ' . $width . ') ' . $width . ', 100vw');
+                    } else
+                        array_push($exceptImages, $image);
                 } else {
 
                     $pattern = '~([a-z-]+)\s*:\s*([^;$]+)~si';
@@ -89,12 +95,20 @@ class Blog extends App
                         );
                     }
 
-                    $image->setAttribute('alt', 'abc');
+                    if (!$image->hasAttribute('alt'))
+                        $image->setAttribute('alt', 'abc');
+
                     $image->setAttribute('width', $style[0]['width']);
                     $image->setAttribute('height', $style[0]['height']);
                     $width = intval($style[0]['width']) . 'px';
                     if (intval($style[0]['width']) < 651)
                         $image->setAttribute('sizes', '(min-width: ' . $width . ') ' . $width . ', 100vw');
+                }
+            }
+
+            if(!empty($exceptImages)) {
+                foreach ($exceptImages as $exceptImage) {
+                    remove_dom_node($exceptImage);
                 }
             }
 
