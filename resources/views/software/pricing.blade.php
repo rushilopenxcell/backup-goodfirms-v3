@@ -185,7 +185,9 @@
                                                         if(isset($package['include_parent_feature']) && $package['include_parent_feature'] == 'yes')
                                                         {
                                                             $last_pkg = $pkg_k - 1;
-                                                            echo '<li>This plan includes all the features from '.$software['package'][$last_pkg]['name'].' plan</li>';
+                                                            if(isset($software['package'][$last_pkg]) && !empty($software['package'][$last_pkg]['name'])){
+                                                                echo '<li>This plan includes all the features from '.$software['package'][$last_pkg]['name'].' plan</li>';
+                                                            }
                                                         }
                                                         if(isset($package['features']) && !empty($package['features']))
                                                         {
