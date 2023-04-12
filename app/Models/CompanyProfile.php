@@ -214,7 +214,7 @@ class CompanyProfile extends App
 
             $keyClients = array_map(function ($item) {
                 return $item['value'];
-            }, array_filter(json_decode($companyProfile->new_key_clients, true), function ($item) {
+            }, array_filter(!empty(json_decode($companyProfile->new_key_clients, true)) ? json_decode($companyProfile->new_key_clients, true) : [], function ($item) {
                 return (!empty(array_filter($item)) && isset($item['value'])) ? $item['value'] : '';
             }));
         }
