@@ -49,9 +49,10 @@ class Handler extends ExceptionHandler
 
             if (config('app.debug') === false) {
 
-                $fullUrl = parse_url(url()->full());
-                $fullUrl['host'] = 'goodfirms.local';
-                $developmentUrl = http_build_url($fullUrl);
+                $parsedUrl = parse_url(url()->full());
+                $parsedUrl['scheme'] = 'http';
+                $parsedUrl['host'] = 'goodfirms.local';
+                $developmentUrl = http_build_url($parsedUrl);
 
                 Log::channel('slack')->debug($this->isHttpException($e) ? $e->getMessage() : 'Server Error', [
                     'error' => [
