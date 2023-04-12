@@ -247,7 +247,7 @@
                     <div class="response-label">Software Response</div>
                     <div class="response-company-wrapper">
                         <div class="response-company-image">
-                            <img src="{{ asset_url('software/general/' . $software->logo, true) }}"
+                            <img src="{{ $software->logo }}"
                                   alt="{{$software->name}}">
                         </div>
                         <div class="response-company-info-wrapper">
