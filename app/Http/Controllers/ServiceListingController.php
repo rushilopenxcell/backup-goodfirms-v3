@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Support\ServiceFilters;
 use Exception;
 use App\Models\City;
 use App\Models\Menu;
 use App\Models\Review;
 use App\Models\Listing;
 use App\Models\Location;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
@@ -17,10 +17,12 @@ use App\Support\ArrayUtility;
 use Illuminate\Routing\Redirector;
 use App\Models\CompanyLocationUrl;
 use App\Models\IndustryLocationUrl;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use App\Models\CompanyDirectoryContent;
 use Illuminate\Contracts\Foundation\Application;
+use Symfony\Component\VarDumper\VarDumper;
 
 class ServiceListingController extends Controller
 {
@@ -33,9 +35,9 @@ class ServiceListingController extends Controller
      * @param string $categorySlug
      * @param string $slug
      * @param string $childSlug
-     * @return Application|Factory|\Illuminate\Contracts\View\View|View
+     * @return Application|Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
      */
-    public function oldListing($sectionSlug = '', $categorySlug = '', $slug = '', $childSlug = ''): Factory|View|Application|\Illuminate\Contracts\View\View
+    public function oldListing($sectionSlug = '', $categorySlug = '', $slug = '', $childSlug = ''): \Illuminate\Contracts\View\View|Factory|Application|Redirector|RedirectResponse
     {
         $menu = Menu::checkPlatform($sectionSlug, $categorySlug, $slug, $childSlug);
 
@@ -72,15 +74,19 @@ class ServiceListingController extends Controller
         }
 
         if (!empty($childSlug))
-            $this->_childDirectoryList($menu, $sectionSlug, $slug, $childSlug);
+            $result = $this->_childDirectoryList($menu, $sectionSlug, $slug, $childSlug);
         else
-            $this->_directoryList($menu, $sectionSlug, $slug);
+            $result = $this->_directoryList($menu, $sectionSlug, $slug);
+
+        if ($result instanceof RedirectResponse)
+            return $result;
 
         if (!empty($slug)) {
-            if ($sectionSlug == 'country')
-            {
+            if ($sectionSlug == 'country') {
+
                 $specialCountries = array('ae' => 'uae', 'gb' => 'uk', 'us' => 'usa','in'=>'india');
                 $slug = strtolower($slug);
+
                 if (in_array($slug, $specialCountries))
                     $slug = array_search($slug, $specialCountries);
 
@@ -88,6 +94,7 @@ class ServiceListingController extends Controller
             }
 
         }
+
         return view('service-listing.index');
     }
 
@@ -98,9 +105,9 @@ class ServiceListingController extends Controller
      *
      * @param string $slug
      * @param string $childSlug
-     * @return \Illuminate\Contracts\View\View|Factory|View|Application|null
+     * @return Application|Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse|null
      */
-    public function seoListing(string $slug, $childSlug = ''): \Illuminate\Contracts\View\View|Factory|View|Application|null
+    public function seoListing(string $slug, $childSlug = ''): Factory|\Illuminate\Contracts\View\View|Application|Redirector|RedirectResponse|null
     {
         $condition = [
             ['slug', $slug],
@@ -151,9 +158,9 @@ class ServiceListingController extends Controller
      * @param string $categorySlug
      * @param string $slug
      * @param string $childSlug
-     * @return Factory|\Illuminate\Contracts\View\View|View|Application|RedirectResponse|null
+     * @return Factory|\Illuminate\Contracts\View\View|View|Application|Redirector|RedirectResponse|null
      */
-    public function listing(string $categorySlug, $slug = '', $childSlug = ''): Factory|\Illuminate\Contracts\View\View|View|Application|RedirectResponse|null
+    public function listing(string $categorySlug, $slug = '', $childSlug = ''): Factory|\Illuminate\Contracts\View\View|View|Application|Redirector|RedirectResponse|null
     {
         $condition = [['slug', $categorySlug], ['tab', 'directory'], ['is_active', true], ['is_hide', false]];
 
@@ -256,8 +263,9 @@ class ServiceListingController extends Controller
 
                 } else {
 
-                    if (request()->query('page'))
-                        return redirect(url()->current());
+                    $isRedirect = $this->_emptyPageRedirect(true);
+                    if ($isRedirect instanceof RedirectResponse)
+                        return $isRedirect;
                 }
             } catch (Exception) {
             }
@@ -339,8 +347,9 @@ class ServiceListingController extends Controller
 
             } else {
 
-                if (request()->query('page'))
-                    return redirect(url()->current());
+                $isRedirect = $this->_emptyPageRedirect(!($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city'));
+                if ($isRedirect instanceof RedirectResponse)
+                    return $isRedirect;
             }
         } catch (Exception) {
         }
@@ -395,8 +404,9 @@ class ServiceListingController extends Controller
 
             } else {
 
-                if (request()->query('page'))
-                    return redirect(url()->current());
+                $isRedirect = $this->_emptyPageRedirect(!($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city'));
+                if ($isRedirect instanceof RedirectResponse)
+                    return $isRedirect;
             }
         } catch (Exception) {
         }
@@ -410,6 +420,32 @@ class ServiceListingController extends Controller
         $this->set('companiesLocations', $companiesLocations);
         $this->set('last_update', $latestRecordDate);
         $this->set('cities', $cities);
+
+        return null;
+    }
+
+    protected function _emptyPageRedirect($isLocationPage = false): Redirector|Application|RedirectResponse|null
+    {
+        if($isLocationPage)
+            $selectedFilters = ServiceFilters::getSelectedFilters();
+        else
+            $selectedFilters = ServiceFilters::getSelectedFilters(null, ['locations']);
+
+        $totalSelectedFilters = ServiceFilters::getTotalSelectedFilters($selectedFilters);
+
+        if ( !$totalSelectedFilters && request()->query('page'))
+            return redirect(url()->current());
+        elseif ($totalSelectedFilters && ((int) request()->query('page')  > 1)) {
+
+            if((int) request()->query('sort_by') == 1)
+                $selectedFilters['sort_by'] = 1;
+
+            $queryStrings = http_build_query(Arr::only(request()->query(), array_keys($selectedFilters)));
+            if (!empty($queryStrings))
+                return redirect(url()->current() . '?' . $queryStrings);
+            else
+                return redirect(url()->current());
+        }
 
         return null;
     }

@@ -32,9 +32,19 @@
 
                     if ($loc == '') {
 
-                        echo $cities[$companiesLocations[$company['id']]['city_id']] . ",&nbsp;" . country_code_to_country($companiesLocations[$company['id']]['country_name']);
-                    } else
-                        echo $cities[$companiesLocations[$company['id']]['city_id']] . ",&nbsp;" . $loc;
+                        if ((isset($companiesLocations[$company['id']]) && isset($companiesLocations[$company['id']]['city_id'])) && !empty($companiesLocations[$company['id']]['city_id']) && isset($cities[$companiesLocations[$company['id']]['city_id']])) {
+                            if (isset($companiesLocations[$company['id']]['country_name']) && !empty($companiesLocations[$company['id']]['country_name']))
+                                echo $cities[$companiesLocations[$company['id']]['city_id']] . ",&nbsp;" . country_code_to_country($companiesLocations[$company['id']]['country_name']);
+                            else
+                                echo $cities[$companiesLocations[$company['id']]['city_id']];
+                        } elseif (isset($companiesLocations[$company['id']]) && !empty($companiesLocations[$company['id']]['country_name']))
+                            echo country_code_to_country($companiesLocations[$company['id']]['country_name']);
+                    } else {
+                        if (isset($companiesLocations[$company['id']]) && !empty($companiesLocations[$company['id']]['city_id']) && isset($cities[$companiesLocations[$company['id']]['city_id']]))
+                            echo $cities[$companiesLocations[$company['id']]['city_id']] . ",&nbsp;" . $loc;
+                        else
+                            echo $loc;
+                    }
 
                 } else {
 
