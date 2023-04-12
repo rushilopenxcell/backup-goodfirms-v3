@@ -251,16 +251,18 @@ class EventComposer
                                     });
                                     let scrollCount = 0;
                                     $(window).scroll(function() {
-                                       var hT = $('.pagination-wrapper').offset().top,
-                                           hH = $('.pagination-wrapper').outerHeight(),
-                                           wH = $(window).height(),
-                                           wS = $(this).scrollTop();
-                                       if (wS > (hT+hH-wH) && scrollCount == 0){
-                                            gtag('event', 'Service Listing - Scroll Upto BG', {
-                                                'event_category': 'Service Listing - Scroll Upto BG',
-                                                'event_label': 'Service Listing - Scroll Upto BG'
-                                            });;
-                                           scrollCount = 1;
+                                       if($('.pagination-wrapper').length) {
+                                           var hT = $('.pagination-wrapper').offset().top,
+                                               hH = $('.pagination-wrapper').outerHeight(),
+                                               wH = $(window).height(),
+                                               wS = $(this).scrollTop();
+                                           if (wS > (hT+hH-wH) && scrollCount == 0){
+                                                gtag('event', 'Service Listing - Scroll Upto BG', {
+                                                    'event_category': 'Service Listing - Scroll Upto BG',
+                                                    'event_label': 'Service Listing - Scroll Upto BG'
+                                                });;
+                                               scrollCount = 1;
+                                           }
                                        }
                                     });
 
@@ -350,16 +352,18 @@ class EventComposer
 
                                     let scrollCount = 0;
                                     $(window).scroll(function() {
-                                       var hT = $('.pagination-wrapper').offset().top,
-                                           hH = $('.pagination-wrapper').outerHeight(),
-                                           wH = $(window).height(),
-                                           wS = $(this).scrollTop();
-                                       if (wS > (hT+hH-wH) && scrollCount == 0){
-                                            gtag('event', 'Industries Listing - Scroll Upto BG', {
-                                                'event_category': 'Industries Listing - Scroll Upto BG',
-                                                'event_label': 'Industries Listing - Scroll Upto BG'
-                                            });;
-                                           scrollCount = 1;
+                                       if($('.pagination-wrapper').length) {
+                                           var hT = $('.pagination-wrapper').offset().top,
+                                               hH = $('.pagination-wrapper').outerHeight(),
+                                               wH = $(window).height(),
+                                               wS = $(this).scrollTop();
+                                           if (wS > (hT+hH-wH) && scrollCount == 0){
+                                                gtag('event', 'Industries Listing - Scroll Upto BG', {
+                                                    'event_category': 'Industries Listing - Scroll Upto BG',
+                                                    'event_label': 'Industries Listing - Scroll Upto BG'
+                                                });;
+                                               scrollCount = 1;
+                                           }
                                        }
                                     });
 
@@ -436,17 +440,19 @@ class EventComposer
                                     });
                                     let scrollCount = 0;
                                     $(window).scroll(function() {
-                                       var hT = $('.pagination-wrapper').offset().top,
-                                           hH = $('.pagination-wrapper').outerHeight(),
-                                           wH = $(window).height(),
-                                           wS = $(this).scrollTop();
-                                       if (wS > (hT+hH-wH) && scrollCount == 0){
-                                            console.log('Software Listing - Scroll Upto BG');
-                                            gtag('event', 'Software Listing - Scroll Upto BG', {
-                                                'event_category': 'Software Listing - Scroll Upto BG',
-                                                'event_label': 'Software Listing - Scroll Upto BG'
-                                            });;
-                                           scrollCount = 1;
+                                       if($('.pagination-wrapper').length) {
+                                           var hT = $('.pagination-wrapper').offset().top,
+                                               hH = $('.pagination-wrapper').outerHeight(),
+                                               wH = $(window).height(),
+                                               wS = $(this).scrollTop();
+                                           if (wS > (hT+hH-wH) && scrollCount == 0){
+                                                console.log('Software Listing - Scroll Upto BG');
+                                                gtag('event', 'Software Listing - Scroll Upto BG', {
+                                                    'event_category': 'Software Listing - Scroll Upto BG',
+                                                    'event_label': 'Software Listing - Scroll Upto BG'
+                                                });;
+                                               scrollCount = 1;
+                                           }
                                        }
                                     });
                                 ";
