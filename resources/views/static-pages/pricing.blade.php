@@ -121,7 +121,7 @@
                                     </div>--}}
                                 </div>
                             </div>
-                            <a class="link-button" href="{{ config('USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') }}">Sign Up</a>
+                            <a class="link-button" href="{{ config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') }}">Sign Up</a>
                         </div>
                     </div>
                     <div class="plan_featured gf_plan">
@@ -165,7 +165,7 @@
                                     </div>--}}
                                 </div>
                             </div>
-                            <a class="link-button" href="{{ config('USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') }}">Sign Up</a>
+                            <a class="link-button" href="{{ config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') }}">Sign Up</a>
                         </div>
                     </div>
                     <div class="plan_premium gf_plan">

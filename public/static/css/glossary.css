@@ -24,10 +24,14 @@ h1{font-size:46px;margin-bottom:30px;line-height: normal;}
 .alphabet-list ul li a.disable{opacity: 0.5;pointer-events: none;color: var(--gray)}
 .search-by-alpha{display:none}
 .glossaryDetailWrapper{background: var(--white);padding:20px 0 40px 0}
+.no-search-result-text-detail{padding:70px 0;text-align: center;background: var(--white)}
+.no-search-result-text-detail h1{font-size:28px;max-width:390px;padding: 50px 0 20px 0;margin:0 auto}
+.no-search-result-text-detail p{color: var(--gray)}
 @media (max-width:1080px) {
     .glossary-image-center {
         left: 4%
     }
+    .no-search-result-text-detail h1{font-size:24px;}
 }
 .glossaryDetailWrapper .container { max-width:730px }
 .glossary-article h2{font-size:28px;margin:0}
@@ -88,6 +92,8 @@ h1{font-size:46px;margin-bottom:30px;line-height: normal;}
     .glossary-article h3{font-size:20px}
     .glossary-article{font-size:14px;line-height:26px}
     .glossary-detail p{margin-bottom:20px}
+    .no-search-result-text-detail{padding:50px 0}
+    .no-search-result-text-detail h1{font-size:20px;padding:30px 10px 10px 10px}
 }
 
 @media (max-width:480px) {

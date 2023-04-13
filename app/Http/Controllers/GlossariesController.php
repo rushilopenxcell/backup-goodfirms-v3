@@ -28,7 +28,7 @@ class GlossariesController extends Controller
             $categorySlug = 'a';
         }
 
-        return view('glossary.index', compact('glossaries', 'categorySlug'));
+        return view('glossary.index', compact('glossaries', 'categorySlug', 'search'));
     }
 
     public function view($slug): Factory|View|Redirector|RedirectResponse|Application

@@ -4,10 +4,10 @@
             <div class="profile-header-wrapper">
                 <div class="profile-header-info">
                     <div class="profile-logo">
+                        <meta itemprop="image" content="{{ $company->company_pic }}" />
                         <img data-src="{{ $company->company_pic }}"
-                             itemprop="image"
                              class="lazy"
-                             alt="{{ $company->company_name }}">
+                             alt="{{ $company->company_name }}" />
                     </div>
                     <div class="profile-name-tagline">
                         <h1 itemprop="name">{{ $company->company_name }}</h1>
@@ -17,17 +17,31 @@
                         $final_average_rating = !is_null($company->average_review) ? $company->final_average_rating : 0;
                         $companyAverage = number_format($final_average_rating, 1, '.', '');
                     @endphp
-                    <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope=""
-                         itemtype="https://schema.org/AggregateRating">
+                    @if($company->total_reviews == 0)
+                        <div class="entity-review-wrapper">
                         <span class="star-container">
                             <span class="profile-star"></span>
                             <span class="fstar" style="width:{{ ($companyAverage * 100) / 5 }}%"></span>
                         </span>
-                        <span class="review-rating" itemprop="ratingValue">{{ $companyAverage }}</span>
-                        <span class="review-count">
+                            <span class="review-rating">{{ $companyAverage }}</span>
+                            <span class="review-count">
+                            <span>{{ $company->total_reviews }}</span> Reviews
+                        </span>
+                        </div>
+                    @else
+                        <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope=""
+                             itemtype="https://schema.org/AggregateRating">
+                        <span class="star-container">
+                            <span class="profile-star"></span>
+                            <span class="fstar" style="width:{{ ($companyAverage * 100) / 5 }}%"></span>
+                        </span>
+                            <span class="review-rating" itemprop="ratingValue">{{ $companyAverage }}</span>
+                            <span class="review-count">
                             <span itemprop="reviewCount">{{ $company->total_reviews }}</span> Reviews
                         </span>
-                    </div>
+                        </div>
+                    @endif
+
                     <a href="{{ $company->website }}"
                        class="visit-website blue-link"
                        target="_blank"
