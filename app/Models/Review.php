@@ -102,13 +102,18 @@ class Review extends App
         $this->client_img = $user->client_img ?? '';
         $this->hidden_identity = array_key_exists('hidden_identity', $data)? $data['hidden_identity'] : ($this->hidden_identity ?? 1);
 
-        if (is_null($this->step))
+        if (!isset($this->step))
             $this->step = 1;
-        if ($this->step < 2)
+        else if ($this->step < 2)
             $this->step = 2;
 
         $this->save();
 
+    }
+
+    function reviewReminderLog(): Model|ReviewReminderLog|null
+    {
+        return ReviewReminderLog::where('review_id', $this->id)->where('reviewer_id', $this->reviewer_id)->first();
     }
 
     function company(): BelongsTo
