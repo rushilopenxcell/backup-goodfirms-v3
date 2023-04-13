@@ -74,14 +74,18 @@ return [
             'service' => 'eric@goodfirms.com',
             'software' => 'pooja@goodfirms.com'
         ],
+        'ReviewAbandoned' => [
+            'service' => 'shirley@goodfirms.com',
+            'software' => 'janice@goodfirms.com'
+        ],
         'HelpCenters' => [
             'SPONSORSHIP-BECOME-A-SPONSOR'          => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
             'SPONSORSHIP-CANCELLATION-REQUEST'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
             'SPONSORSHIP-UPGRADE-REQUEST'           => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
             'FEATURED-BADGE'                        => config('app.debug') ? 'dhaval@goodfirms.com' : 'jin@goodfirms.co',
             'FEATURED-GOODBOX'                      => config('app.debug') ? 'dhaval@goodfirms.com' : 'jin@goodfirms.co',
-            'REVIEWS-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co',
-            'SOFTWARE-REVIEWS-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'shirley@goodfirms.co',
+            'REVIEWS-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'shirley@goodfirms.co',
+            'SOFTWARE-REVIEWS-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co',
             'REVIEWS-EDIT-REQUEST'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'shirley@goodfirms.co',
             'SOFTWARE-REVIEWS-EDIT-REQUEST'         => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co',
             'CHANGE-COMPANY-SERVICES'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
@@ -253,4 +257,6 @@ return [
     ],
 
     'sitemap_limit' => 5000,
+
+    'REVIEW_REMINDER_COUNT' => 3,
 ];
