@@ -4,21 +4,31 @@
             <div class="profile-header-wrapper">
                 <div class="profile-header-info">
                     <div class="profile-logo">
+                        <meta itemprop="image" content="{{ $software->logo }}" />
                         <img data-src="{{ $software->logo }}"
                              class="lazy"
-                             itemprop="image"
-                             alt="{{$software->name}}">
+                             alt="{{$software->name}}" />
                     </div>
                     <div class="profile-name-tagline">
                         <h1 itemprop="name">{{$software->name}}</h1>
                         <p class="profile-tagline">{{$software->tagline}}</p>
                     </div>
                     @php $softwareAverage = number_format($software->average, 1, '.', ''); @endphp
-                    <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope="" itemtype="https://schema.org/AggregateRating">
-                        <span class="star-container"><span class="profile-star"></span><span class="fstar" style="width:{{($softwareAverage*100)/5}}%"></span></span><span
-                            class="review-rating" itemprop="ratingValue">{{$softwareAverage}}</span><span
-                            class="review-count"><span itemprop="reviewCount">{{$software->total_reviews}}</span> Reviews</span>
-                    </div>
+                    @if($software->total_reviews == 0)
+                        <div class="entity-review-wrapper">
+                            <span class="star-container"><span class="profile-star"></span><span class="fstar" style="width:{{($softwareAverage*100)/5}}%"></span></span><span
+                                class="review-rating">{{$softwareAverage}}</span><span
+                                class="review-count"><span>{{$software->total_reviews}}</span> Reviews</span>
+                        </div>
+                    @else
+                        <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope=""
+                             itemtype="https://schema.org/AggregateRating">
+                            <span class="star-container"><span class="profile-star"></span><span class="fstar" style="width:{{($softwareAverage*100)/5}}%"></span></span><span
+                                class="review-rating" itemprop="ratingValue">{{$softwareAverage}}</span><span
+                                class="review-count"><span itemprop="reviewCount">{{$software->total_reviews}}</span> Reviews</span>
+                        </div>
+                    @endif
+
                     <a href="{{$software->website}}" class="visit-website blue-link" target="_blank" rel="nofollow">Visit
                         website</a>
                 </div>
