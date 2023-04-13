@@ -75,8 +75,8 @@ return [
             'software' => 'pooja@goodfirms.com'
         ],
         'ReviewAbandoned' => [
-            'service' => 'shirley@goodfirms.com',
-            'software' => 'janice@goodfirms.com'
+            'service' => 'shirley@goodfirms.co',
+            'software' => 'janice@goodfirms.co'
         ],
         'HelpCenters' => [
             'SPONSORSHIP-BECOME-A-SPONSOR'          => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
