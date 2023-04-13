@@ -1,4 +1,4 @@
-@section('companyFocusClient')
+ @section('companyFocusClient')
     <div class="client-focus-container">
         <h3>Client Focus</h3>
         <div class="entity-chart-container entity-focus-area-section-chart">
