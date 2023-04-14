@@ -246,6 +246,41 @@
             $('#sortSelectBox .filter-selected').html($('#sortSelectBox > ul > li.checked').html());
             $("#claimed-message").hide();
             $('.review-summary p > a').attr('rel','nofollow');
+
+            const url = window.location.href;
+            const urlElements = url.split('#');
+            if (urlElements[1]){
+
+                if (urlElements[1] == 'overview'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#overview").offset().top
+                    }, 1e3);
+                }
+
+                if (urlElements[1] == 'focus'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#focus").offset().top
+                    }, 1e3);
+                }
+
+                if (urlElements[1] == 'interview'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#interview").offset().top
+                    }, 1e3);
+                }
+
+                if (urlElements[1] == 'portfolio'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#portfolio").offset().top
+                    }, 1e3);
+                }
+
+                if (urlElements[1] == 'reviews'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#reviews").offset().top
+                    }, 1e3);
+                }
+            }
         });
 
         $(window).scroll(function(){
