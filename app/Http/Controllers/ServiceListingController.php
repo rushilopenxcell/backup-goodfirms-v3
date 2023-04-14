@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\ServiceFilters;
 use Exception;
 use App\Models\City;
 use App\Models\Menu;
@@ -14,6 +13,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
 use App\Models\IndustryMenu;
 use App\Support\ArrayUtility;
+use App\Support\ServiceFilters;
 use Illuminate\Routing\Redirector;
 use App\Models\CompanyLocationUrl;
 use App\Models\IndustryLocationUrl;
@@ -22,7 +22,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use App\Models\CompanyDirectoryContent;
 use Illuminate\Contracts\Foundation\Application;
-use Symfony\Component\VarDumper\VarDumper;
 
 class ServiceListingController extends Controller
 {
@@ -39,6 +38,14 @@ class ServiceListingController extends Controller
      */
     public function oldListing($sectionSlug = '', $categorySlug = '', $slug = '', $childSlug = ''): \Illuminate\Contracts\View\View|Factory|Application|Redirector|RedirectResponse
     {
+        if (str_starts_with($childSlug, 'page:')) {
+
+            if(($page = (int) str_replace('page:', '', $childSlug)) > 1)
+                return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')) . '?page=' . $page);
+
+            return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')));
+        }
+
         $menu = Menu::checkPlatform($sectionSlug, $categorySlug, $slug, $childSlug);
 
         if (!$menu)

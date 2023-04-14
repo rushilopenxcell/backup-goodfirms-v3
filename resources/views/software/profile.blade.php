@@ -242,7 +242,7 @@
         });
 
         $(window).scroll(function(){
-            let fromTop = $(this).scrollTop()+topMenuHeight;
+            let fromTop = $(this).scrollTop()+(topMenuHeight + 10);
 
             let cur = scrollItems.map(function(){
                 if ($(this).offset().top < fromTop)
@@ -299,39 +299,13 @@
             $("#claimed-message").hide();
             $('.review-summary p > a').attr('rel','nofollow')
 
-            const url = window.location.href;
-            const urlElements = url.split('#');
-            if (urlElements[1]){
+            let url = window.location.href,
+                urlElements = url.split('#');
 
-                if (urlElements[1] == 'overview'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#overview").offset().top
-                    }, 1e3);
-                }
-
-                if (urlElements[1] == 'features'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#features").offset().top
-                    }, 1e3);
-                }
-
-                if (urlElements[1] == 'interview'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#interview").offset().top
-                    }, 1e3);
-                }
-
-                if (urlElements[1] == 'pricing'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#pricing").offset().top
-                    }, 1e3);
-                }
-
-                if (urlElements[1] == 'reviews'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#reviews").offset().top
-                    }, 1e3);
-                }
+            if (urlElements[1] && $("#" + urlElements[1]).length) {
+                $([document.documentElement, document.body]).animate({
+                    scrollTop: $("#" + urlElements[1]).offset().top - topMenuHeight
+                }, 1e3);
             }
 
             // visit profile update
@@ -405,11 +379,10 @@
                 url: url,
                 datatype: 'html',
                 beforeSend: function() {
-                    var container = $( '#reviews' );
+                    let container = $( '#reviews' );
                     if( container.length ) {
-                        scrollAmount = container.offset().top - ( ( ( ( $('#profile-tab-wrapper').length ) ? $('#profile-tab-wrapper').outerHeight() : 0 ) + ( ( $('.entity-detail-sticky-header-wrapper.sticky').length ) ? $('.entity-detail-sticky-header-wrapper.sticky').outerHeight() : 89.08 ) ) - 1);
                         $( 'html, body' ).animate({
-                            scrollTop: scrollAmount
+                            scrollTop: container.offset().top - topMenuHeight
                         }, 1e3);
                     }
                 },
@@ -457,22 +430,18 @@
                 beforeSend: function() {
 
                     that.addClass( 'loading' );
-                    var container = $( '#reviews' );
-
+                    let container = $( '#reviews' );
                     if( container.length ) {
-
-                        scrollAmount = container.offset().top - ( ( ( ( $('#profile-tab-wrapper').length ) ? $('#profile-tab-wrapper').outerHeight() : 0 ) + ( ( $('.entity-detail-sticky-header-wrapper.sticky').length ) ? $('.entity-detail-sticky-header-wrapper.sticky').outerHeight() : 89.08 ) ) - 1);
-
                         $( 'html, body' ).animate({
-                            scrollTop: scrollAmount
+                            scrollTop: container.offset().top - topMenuHeight
                         }, 1e3);
                     }
                 }
             }).done( function( e ) {
 
                 window.history.pushState( '', '', currentUrl ),
-                    sessionStorage.setItem( prevUrl, prevUrl ),
-                    sessionStorage.setItem( currentUrl, currentUrl );
+                sessionStorage.setItem( prevUrl, prevUrl ),
+                sessionStorage.setItem( currentUrl, currentUrl );
 
 
                 if( $( '#reviews' ).length ) {
