@@ -299,6 +299,41 @@
             $("#claimed-message").hide();
             $('.review-summary p > a').attr('rel','nofollow')
 
+            const url = window.location.href;
+            const urlElements = url.split('#');
+            if (urlElements[1]){
+
+                if (urlElements[1] == 'overview'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#overview").offset().top
+                    }, 1e3);
+                }
+
+                if (urlElements[1] == 'features'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#features").offset().top
+                    }, 1e3);
+                }
+
+                if (urlElements[1] == 'interview'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#interview").offset().top
+                    }, 1e3);
+                }
+
+                if (urlElements[1] == 'pricing'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#pricing").offset().top
+                    }, 1e3);
+                }
+
+                if (urlElements[1] == 'reviews'){
+                    $([document.documentElement, document.body]).animate({
+                        scrollTop: $("#reviews").offset().top
+                    }, 1e3);
+                }
+            }
+
             // visit profile update
             $.ajax({
                 headers: {
