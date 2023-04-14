@@ -129,7 +129,8 @@
                     type: 'GET',
                     data: function (params) {
                         return {
-                            'query': params.term
+                            'query' : params.term,
+                            'type' : 'platform'
                         };
                     },
                     processResults: function (data) {

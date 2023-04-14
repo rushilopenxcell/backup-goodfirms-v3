@@ -98,15 +98,20 @@ class HelpCenterController extends Controller
     public function findCompany(Request $request): JsonResponse
     {
         $search = $request->query('query', '');
-        $data['hits'] = CompanyProfile::where('is_active', 1)
-            ->where('company_name', 'LIKE', "{$search}%")
-            ->orderBy('company_name', 'asc')
-            ->take(5)
-            ->get([
-                'id',
-                'company_name',
-                'slug'
-            ])
+        $type = $request->query('type', '');
+
+        $companyProfiles = CompanyProfile::select(['id', 'company_name', 'slug'])
+            ->where('is_active', 1)
+            ->where('company_name', 'LIKE', "{$search}%");
+
+        if(!empty($type) && $type == 'platform')
+            $companyProfiles = $companyProfiles->whereHas('user', function($query) {
+                $query->whereIn('user_address', config('global.LOCAL_IP_ADDRESSES', []));
+            });
+
+        $data['hits'] = $companyProfiles->orderBy('company_name', 'asc')
+            ->limit(5)
+            ->get()
             ->toArray();
 
         return response()->json($data);
