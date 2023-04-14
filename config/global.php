@@ -68,15 +68,16 @@ return [
         'CEOInterview' => 'research@goodfirms.co',
         'PodcastSubscription' => 'oliver@goodfirms.co',
         'SuccessStorySubscriptions' => 'jin@goodfirms.co',
-        'ResearchPartner' => 'info@goodfirms.co',
+        'ResearchPartner' => 'survey@goodfirms.co',
+        'ResearchSubscription' => 'survey@goodfirms.co',
         'BlogSubscription' => 'info@goodfirms.co',
         'ReviewSubmission' => [
-            'service' => 'eric@goodfirms.com',
+            'service' => 'shirley@goodfirms.co',
             'software' => 'pooja@goodfirms.com'
         ],
         'ReviewAbandoned' => [
-            'service' => 'shirley@goodfirms.com',
-            'software' => 'janice@goodfirms.com'
+            'service' => 'shirley@goodfirms.co',
+            'software' => 'janice@goodfirms.co'
         ],
         'HelpCenters' => [
             'SPONSORSHIP-BECOME-A-SPONSOR'          => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
@@ -95,8 +96,8 @@ return [
             'SOFTWARE-EDIT-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com',
             'LISTING-CLAIM-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
             'SOFTWARE-LISTING-CLAIM-PROFILE'        => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com',
-            'LISTING-CHANGE-USERNAME'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co',
-            'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co'
+            'LISTING-CHANGE-USERNAME'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
+            'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com'
         ]
     ],
 
