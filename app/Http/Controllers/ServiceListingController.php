@@ -8,7 +8,6 @@ use App\Models\Menu;
 use App\Models\Review;
 use App\Models\Listing;
 use App\Models\Location;
-use Illuminate\Pagination\Paginator;
 use Illuminate\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
@@ -23,7 +22,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use App\Models\CompanyDirectoryContent;
 use Illuminate\Contracts\Foundation\Application;
-use Symfony\Component\VarDumper\VarDumper;
 
 class ServiceListingController extends Controller
 {
