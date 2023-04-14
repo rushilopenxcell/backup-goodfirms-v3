@@ -198,7 +198,18 @@ class ServiceReviewController extends Controller
 
     public function companyRating(Request $request, $reviewId): RedirectResponse
     {
-        $review = Review::where('id', $reviewId)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
+        $review = Review::where('id', $reviewId)->where('reviewer_id', CheckSSO::user()->id)->first();
+
+        if(empty($review))
+            return redirect()->route('writeReview')->with('error', 'Invalid review');
+        else {
+
+            if ($review->publish_status == 1)
+                return redirect()->route('writeReview')->with('error', trans('messages.company_review_publish'));
+            elseif ($review->publish_status == 2)
+                return redirect()->route('writeReview')->with('error', trans('messages.company_review_reject'));
+        }
+
         $review->addOrUpdate($request->all(), CheckSSO::user());
 
         return redirect()->route('review.reviewer', ['id' => $review->id]);

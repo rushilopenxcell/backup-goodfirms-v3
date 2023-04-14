@@ -79,7 +79,7 @@ class Review extends App
         if (isset($data['category_id']) && is_array($data['category_id']))
             $this->categories()->sync($data['category_id']);
 
-        $this->category_id = $this->category_id ?? ($data['category_id'][0] ?? 0);
+        $this->category_id = $data['category_id'][0] ?? ($this->category_id ?? 1);
 
         $this->company_profile_id = $company->id ?? ($this->company_profile_id ?? 0);
         $this->conclusion = strip_tags(array_key_exists('conclusion', $data)? $data['conclusion'] : ($this->conclusion ?? ""));

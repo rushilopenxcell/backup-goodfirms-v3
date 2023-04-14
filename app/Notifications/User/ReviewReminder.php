@@ -49,7 +49,7 @@ class ReviewReminder extends Notification
     {
         $organization = $this->review instanceof Review? ($this->review->company? $this->review->company->company_name : '') : $this->review->software_name;
         $url = $this->review instanceof Review ? route('companyRatingForm', ['id' => $this->review->id]) : route('software.review.ratingForm', ['id' => $this->review->_id]);
-        return (new MailMessage())->from($this->fromEmail)->subject('Forgot to finish your review for ' . $organization . ' ?')
+        return (new MailMessage())->from($this->fromEmail, 'GoodFirms - Reviews')->subject('Forgot to finish your review for ' . $organization . ' ?')
             ->view('emails.user.review-reminder', ['review' => $this->review, 'url' => $url, 'organization' => $organization]);
     }
 
