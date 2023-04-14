@@ -172,7 +172,7 @@
                     @if($review->weakness)
                         <div class="project-info">
                             <h3>What was it about the company that you didn't like which they should do better?</h3>
-                            @if(json_decode($review->weakness))
+                            @if(json_decode($review->weakness) && is_array(json_decode($review->strength)))
                                 @foreach(json_decode($review->weakness) as $weakness)
                                     <p>{{ $weakness }}</p>
                                 @endforeach
