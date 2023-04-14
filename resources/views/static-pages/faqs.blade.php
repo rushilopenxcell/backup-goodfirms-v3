@@ -95,7 +95,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms is a B2B Reviews & Ratings platform that helps buyers make informed decisions by providing detailed insights of IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility.
+                                                <p>GoodFirms is your trusted B2B review and rating platform, featuring hand picked lists of top companies backed by verified reviews from real users. We believe in empowering users to find the right partner based on client reviews and unbiased research. Millions of users trust GoodFirms to help them make the best partnership decisions.
                                                 </p>
                                             </div>
                                         </div>
