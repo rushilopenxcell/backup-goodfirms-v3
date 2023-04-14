@@ -41,7 +41,7 @@ class ServiceListingController extends Controller
         if (str_starts_with($childSlug, 'page:')) {
 
             if(($page = (int) str_replace('page:', '', $childSlug)) > 1)
-                return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')) . '?page=' . $page);
+                return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page);
 
             return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')));
         }
