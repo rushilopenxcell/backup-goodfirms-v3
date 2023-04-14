@@ -30,9 +30,11 @@
 
                             <li>When posting reviews, you can post them anonymously or with your profile visible. If you choose the latter, then information like your name, business name, project details, and photo will be visible to other people with your review.</li>
 
-                            <li>If you participate in our surveys, your submitted responses will remain anonymous. We will only display results with generic job titles, industries, company sizes, departments, and locations.</li>
+                            <li>Reviews and other information submitted by you may slightly be rephrased or edited if required for clarity and better readability.</li>
 
-                            <li>Please be as accurate as possible when submitting our project request form or consultation form. Ensure that all the information is relevant. Giving accurate data will allow us to match you with the recommended Vendor for your project. The email address, phone number, and other miscellaneous information you provided will be shared with the service vendors who may best fit your project requirements.</li>
+                            <li>If you participate in our surveys, your submitted responses will remain anonymous. We will only display results with generic job titles, industries, company sizes, departments, and locations. </li>
+
+                            <li>Please be as accurate as possible when submitting our ‘personalized shortlist’ form. Ensure that all the information you provide is relevant. Giving accurate data will allow us to match you with the recommended vendor for your project. The email address, phone number, and other miscellaneous information you provided will not be shared with the service vendors.</li>
                         </ul>
 
                         <h4>Information From Third Parties</h4>
