@@ -122,12 +122,17 @@ class SoftwareReview extends MongoApp
         $this->is_featured = 0;
         if (is_null($this->step))
             $this->step = 1;
-        if ($this->step < 2)
+        else if ($this->step < 2)
             $this->step = 2;
 
         $this->save();
 
         return $this;
+    }
+
+    function reviewReminderLog()
+    {
+        return ReviewReminderLog::where('review_id', $this->_id)->where('reviewer_id', (int)$this->reviewer_id)->first();
     }
 
     public static function checkSoftware($id, $current_userId): Model|Builder|null

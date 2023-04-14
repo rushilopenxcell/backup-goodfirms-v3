@@ -65,7 +65,7 @@
                             <div class="pricing-bar">
                                 <div class="pricing-text">
                                     <h3>Interested in premium plans?</h3>
-                                    <p>Get in touch with a GoodFirms expert to learn more and select the best plan for you.</p>
+                                    <p>Get in touch with one of our experts to learn more about our premium plans. Select a plan that suits you the best.</p>
                                 </div>
                                 <div class="pricing-btn">
                                     <a href="{{ route('static.pricing') }}">View Pricing</a>

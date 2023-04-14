@@ -79,7 +79,7 @@ class Review extends App
         if (isset($data['category_id']) && is_array($data['category_id']))
             $this->categories()->sync($data['category_id']);
 
-        $this->category_id = $this->category_id ?? ($data['category_id'][0] ?? 0);
+        $this->category_id = $data['category_id'][0] ?? ($this->category_id ?? 1);
 
         $this->company_profile_id = $company->id ?? ($this->company_profile_id ?? 0);
         $this->conclusion = strip_tags(array_key_exists('conclusion', $data)? $data['conclusion'] : ($this->conclusion ?? ""));
@@ -102,13 +102,18 @@ class Review extends App
         $this->client_img = $user->client_img ?? '';
         $this->hidden_identity = array_key_exists('hidden_identity', $data)? $data['hidden_identity'] : ($this->hidden_identity ?? 1);
 
-        if (is_null($this->step))
+        if (!isset($this->step))
             $this->step = 1;
-        if ($this->step < 2)
+        else if ($this->step < 2)
             $this->step = 2;
 
         $this->save();
 
+    }
+
+    function reviewReminderLog(): Model|ReviewReminderLog|null
+    {
+        return ReviewReminderLog::where('review_id', $this->id)->where('reviewer_id', $this->reviewer_id)->first();
     }
 
     function company(): BelongsTo
