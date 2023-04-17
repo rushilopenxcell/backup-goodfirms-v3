@@ -627,8 +627,8 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .software-filter .popular-features.filter-input ul{width:270px}
 .software-filter .filter-input ul{width:210px}
 
-#software-providers .firm-container{flex-direction: column;}
-#software-providers .firm-description{width:100%}
+#software-providers .firm-container{flex-direction: column;border-top: 0;}
+#software-providers .firm-description{width:100%;padding-top: 0;}
 #software-providers .firm-short-description{min-height: unset}
 #software-providers .firm-services{width:100%;padding: 0;border: none;border-top: 1px solid var(--border-color);display: flex;flex-wrap: nowrap;height: 84px;
     justify-content: center;align-items: center;}
