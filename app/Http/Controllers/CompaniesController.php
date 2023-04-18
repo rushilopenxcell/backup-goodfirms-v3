@@ -20,16 +20,19 @@ use Illuminate\Contracts\Routing\ResponseFactory;
 
 class CompaniesController extends Controller
 {
-    public function view($slug)
+    public function view($slug, $section = '')
     {
+        if(!empty($section))
+            return Redirect::to('/company/' . strtolower($slug), 301);
+
         if ($slug !== strtolower($slug))
-            return Redirect::to('/company/' . strtolower($slug));
+            return Redirect::to('/company/' . strtolower($slug), 301);
 
         if (!$slug)
             abort(404, 'Not Found');
 
         $company = CompanyProfile::where('slug', $slug)
-            ->first(['id', 'user_id', 'company_name', 'tagline', 'company_pic', 'final_average_rating', 'total_reviews', 'website', 'twitter', 'linkedin', 'facebook', 'is_claimed', 'hourly_rate', 'total_employees', 'founded_year', 'key_clients', 'new_key_clients', 'certifications', 'company_summary', 'slug', 'is_active']);
+            ->first(['id', 'user_id', 'sponsor_type', 'company_name', 'tagline', 'company_pic', 'final_average_rating', 'total_reviews', 'website', 'twitter', 'linkedin', 'facebook', 'is_claimed', 'hourly_rate', 'total_employees', 'founded_year', 'key_clients', 'new_key_clients', 'certifications', 'company_summary', 'slug', 'is_active']);
 
         if (empty($company))
             abort(404, 'Not Found');

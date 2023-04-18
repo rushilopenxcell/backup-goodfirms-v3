@@ -72,7 +72,8 @@ class CompanyProfile extends App
 
     public function company_industries(): HasMany
     {
-        return $this->hasMany(CompanyIndustry::class, 'company_profile_id');
+        return $this->hasMany(CompanyIndustry::class, 'company_profile_id')
+            ->where('industry_id', '>', 0);
     }
 
     public function categories(): BelongsToMany

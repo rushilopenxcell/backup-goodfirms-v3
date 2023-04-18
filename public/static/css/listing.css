@@ -243,66 +243,7 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .faq-questions-description p{margin-bottom: 10px;}
 .faq-questions-description ol,.buyers-guide-answer ol{padding-bottom: 10px;padding-top:10px;padding-left:20px}
 .faq-questions-description ol li,.buyers-guide-answer ol li{list-style: decimal;padding-left: 10px;margin-bottom: 10px;}
-.call-to-action-slide{width:540px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:300px;flex-direction: column;color: var(--white);}
-.call-to-action-slide h4{margin:0 0 15px 0;font-size:22px;line-height:normal;}
-.cta-spe-p{padding:25px 0}
-.cta-graphics{background: url(https://assets.goodfirms.co/images/cta-computer.svg);position: absolute;right: 25px;bottom: 55px;width: 208px;height: 178px;z-index: 0;}
-@keyframes desktop-show {
-    to {
-        transform:translateX(0)
-    }
-}
-@-webkit-keyframes desktop-show {
-    to {
-        -webkit-transform:translateX(0)
-    }
-}
-@keyframes mobile-show {
-    to {
-        transform:translateY(0)
-    }
-}
-@-webkit-keyframes mobile-show {
-    to {
-        -webkit-transform:translateY(0)
-    }
-}
-@keyframes desktop-out {
-    0% {
-        transform:translateX(0)
-    }
-    to {
-        transform:translateX(540px)
-    }
-}
-@-webkit-keyframes desktop-out {
-    0% {
-        -webkit-transform:translateX(0)
-    }
-    to {
-        -webkit-transform:translateX(540px)
-    }
-}
 
-@keyframes mobile-out {
-    0% {
-        transform:translateY(0)
-    }
-    to {
-        transform:translateY(100%)
-    }
-}
-@-webkit-keyframes mobile-out {
-    0% {
-        -webkit-transform:translateY(0)
-    }
-    to {
-        -webkit-transform:translateY(100%)
-    }
-}
-.call-to-action-slide .close-slide{position: absolute;right: 20px;top: 20px;height: 15px;width: 15px;cursor: pointer;}
-.call-to-action-slide .close-slide .icon-bar{margin: auto;background-color: var(--white);border-radius: 1px;display: block;height: 2px;position: relative;width: 16px;top: 1px;transform: rotate(45deg);}
-.call-to-action-slide .close-slide .icon-bar:nth-child(2){margin: auto;background-color: var(--white);border-radius: 1px;display: block;height: 2px;position: relative;width: 16px;top: -1px;transform: rotate(-45deg);}
 .leaders-matrix-graph-wrapper{background:var(--white);padding:50px 0}
 .service-leaders-matrix h2{font-size: 24px;font-weight: 600;line-height: normal;margin-bottom: 15px;}
 .service-leaders-matrix P{color: var(--gray)}
@@ -1144,16 +1085,6 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     .custom_tooltip__container{min-width: max-content}
 }
 @media (min-width:768px) {
-    .call-to-action-slide{transform:translateX(540px);-webkit-transform: translateX(540px)}
-    .call-to-action-slide.show {
-        animation: desktop-show 2s forwards;
-        -webkit-animation: desktop-show 2s forwards;
-    }
-
-    .call-to-action-slide.out {
-        animation: desktop-out 2s forwards;
-        -webkit-animation: desktop-out 2s forwards;
-    }
     .tagline{overflow: hidden;text-overflow: ellipsis;width: calc(100% - 271px);white-space: nowrap;}
 }
 @media (max-width:767px) {
@@ -1183,10 +1114,6 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     .faq-expandable-details[open] .faq-chevron{margin-top:4px}
     .faq-questions-header{padding: 15px 15px 15px 0;}
 
-    .call-to-action-slide{transform:translateY(100%);-webkit-transform:translateY(100%);width: 100%;}
-    .cta-graphics{right: 15%;}
-    .call-to-action-slide.show{ animation:mobile-show 2s forwards;-webkit-animation:mobile-show 2s forwards;}
-    .call-to-action-slide.out{ animation:mobile-out 2s forwards;-webkit-animation:mobile-out 2s forwards;}
     .lm-graph-wrapper{padding-top:20px}
     .lm-companies-list-container{padding:30px 0 0 0;}
 
@@ -1226,8 +1153,6 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     h3 .firm-name a{display: -webkit-box;-webkit-line-clamp: 3;-webkit-box-orient: vertical;overflow: hidden;}
 }
 @media (max-width:580px) {
-    .call-to-action-slide{padding: 30px 0 0 25px;}
-    .cta-graphics{right: 5%;}
     .lm-companies-list{column-count: 1;}
     .lm-companies-list .item:last-child{margin-bottom:0}
     .leaders-matrix-graph-wrapper {padding: 30px 0;}
@@ -1250,9 +1175,6 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     .nav-tabs > li a{padding:0px 0 20px 0;justify-content: center}
     .filter-head-sort-by .filter-selection{width:130px}
     .cta-information p, .provider-helper p{font-size:12px}
-    .cta-graphics{position: static;margin-top: 20px;}
-    .call-to-action-slide{justify-content: center;align-items: center;padding: 30px 0;height: auto;}
-    .call-to-action-slide .close-slide{right: 15px;top: 15px;}
     .review-link-wrapper a{gap: 10px;}
     .product-name-container .comparison-product-column{padding: 25px 25px 10px 25px;}
     .product-name-container .comparison-product-logo{margin-bottom: 15px;}

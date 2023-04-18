@@ -15,7 +15,7 @@ class MetaImageComposer
      */
     public function compose(View $view): View
     {
-        $ogImage = 'http://www.goodfirms.co/img/social-share/goodfirms.jpg';
+        $ogImage = asset_url('static/img/goodfirms-social-share.jpg', true);
         $ogImageWidth = '650';
         $ogImageHeight = '350';
 
