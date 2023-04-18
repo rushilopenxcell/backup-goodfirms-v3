@@ -2,7 +2,7 @@
     <div class="review-container" itemprop="review" itemscope="" itemtype="https://schema.org/Review">
         <div class="review-header">
             <div class="reviewer-image">
-                @if( $review->hidden_identity <= 2 && $review->client_img && $review->client_img !== 'default.jpg' )
+                @if( $review->hidden_identity <= 2 )
                     <img alt="{{ $review->client_name ?? "" }}" data-src="{{ $review->client_img }}" class="lazy">
                 @else
                     <svg width="40px" height="40px" viewBox="0 0 40 40" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -172,7 +172,7 @@
                     @if($review->weakness)
                         <div class="project-info">
                             <h3>What was it about the company that you didn't like which they should do better?</h3>
-                            @if(json_decode($review->weakness))
+                            @if(json_decode($review->weakness) && is_array(json_decode($review->strength)))
                                 @foreach(json_decode($review->weakness) as $weakness)
                                     <p>{{ $weakness }}</p>
                                 @endforeach

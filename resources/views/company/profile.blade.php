@@ -247,44 +247,18 @@
             $("#claimed-message").hide();
             $('.review-summary p > a').attr('rel','nofollow');
 
-            const url = window.location.href;
-            const urlElements = url.split('#');
-            if (urlElements[1]){
+            const url = window.location.href,
+                urlElements = url.split('#');
 
-                if (urlElements[1] == 'overview'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#overview").offset().top
-                    }, 1e3);
-                }
-
-                if (urlElements[1] == 'focus'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#focus").offset().top
-                    }, 1e3);
-                }
-
-                if (urlElements[1] == 'interview'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#interview").offset().top
-                    }, 1e3);
-                }
-
-                if (urlElements[1] == 'portfolio'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#portfolio").offset().top
-                    }, 1e3);
-                }
-
-                if (urlElements[1] == 'reviews'){
-                    $([document.documentElement, document.body]).animate({
-                        scrollTop: $("#reviews").offset().top
-                    }, 1e3);
-                }
+            if (urlElements[1] && $("#" + urlElements[1]).length) {
+                $([document.documentElement, document.body]).animate({
+                    scrollTop: $("#" + urlElements[1]).offset().top - topMenuHeight
+                }, 1e3);
             }
         });
 
         $(window).scroll(function(){
-            let fromTop = $(this).scrollTop()+topMenuHeight;
+            let fromTop = $(this).scrollTop()+(topMenuHeight + 10);
 
             let cur = scrollItems.map(function(){
                 if ($(this).offset().top < fromTop)
@@ -453,9 +427,8 @@
                 beforeSend: function() {
                     var container = $( '#reviews' );
                     if( container.length ) {
-                        scrollAmount = container.offset().top - ( ( ( ( $('#profile-tab-wrapper').length ) ? $('#profile-tab-wrapper').outerHeight() : 0 ) + ( ( $('.entity-detail-sticky-header-wrapper.sticky').length ) ? $('.entity-detail-sticky-header-wrapper.sticky').outerHeight() : 89.08 ) ) - 1);
                         $( 'html, body' ).animate({
-                            scrollTop: scrollAmount
+                            scrollTop: container.offset().top - topMenuHeight
                         }, 1e3);
                     }
                 },
@@ -489,11 +462,10 @@
                 url: url,
                 datatype: 'html',
                 beforeSend: function() {
-                    var container = $( '#reviews' );
+                    let container = $( '#reviews' );
                     if( container.length ) {
-                        scrollAmount = container.offset().top - ( ( ( ( $('#profile-tab-wrapper').length ) ? $('#profile-tab-wrapper').outerHeight() : 0 ) + ( ( $('.entity-detail-sticky-header-wrapper.sticky').length ) ? $('.entity-detail-sticky-header-wrapper.sticky').outerHeight() : 89.08 ) ) - 1);
                         $( 'html, body' ).animate({
-                            scrollTop: scrollAmount
+                            scrollTop: container.offset().top - topMenuHeight
                         }, 1e3);
                     }
                 },
