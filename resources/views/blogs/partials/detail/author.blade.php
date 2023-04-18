@@ -1,4 +1,5 @@
 @section('author')
+    @if(!empty($blog->author))
     <section id="blog-author-wrapper" >
         <div class="container">
             <div class="blog-author">
@@ -18,4 +19,5 @@
             </div>
         </div>
     </section>
+    @endif
 @endsection
