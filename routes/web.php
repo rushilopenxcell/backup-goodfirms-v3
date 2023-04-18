@@ -95,6 +95,7 @@ Route::get('/{categorySlug}/{industrySlug?}', [ServiceListingController::class, 
 Route::post('/company/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('company.claimProfile');
 Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
 Route::get('/company/{slug}', [CompaniesController::class, 'view'])->name('company.profile');
+Route::get('/company/{slug}/{section?}', [CompaniesController::class, 'view'])->name('company.profile.full')->where('section', 'reviews|rank|services|focus|portfolio|questions|team|resources');
 Route::get('/directories/', [DirectoryController::class, 'serviceDirectory'])->name('serviceDirectory');
 Route::get('/companies/unsubscribe/{email}',[CompaniesController::class, 'unsubscribe'])->name('company.unsubscribe');
 Route::post('/company_resources/download/{resourceSlug}', [CompaniesController::class, 'resourceDownload']);

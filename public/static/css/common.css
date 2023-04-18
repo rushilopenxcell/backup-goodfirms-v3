@@ -353,6 +353,84 @@ select{width:100%;height:44px}
 textarea{border:1px solid var(--border-color);border-radius: var(--border-radius);width:100%;height:82px;resize: none;font-size:14px;color: var(--gray);padding:15px 20px 5px 20px}
 .form-group-2{display: flex;flex-direction: row;gap: 30px;}
 
+/* Call to action slide */
+@keyframes desktop-show {
+    to {
+        transform:translateX(0)
+    }
+}
+@-webkit-keyframes desktop-show {
+    to {
+        -webkit-transform:translateX(0)
+    }
+}
+@keyframes mobile-show {
+    to {
+        transform:translateY(0)
+    }
+}
+@-webkit-keyframes mobile-show {
+    to {
+        -webkit-transform:translateY(0)
+    }
+}
+
+@keyframes desktop-out {
+    0% {
+        transform:translateX(0)
+    }
+    to {
+        transform:translateX(540px)
+    }
+}
+@-webkit-keyframes desktop-out {
+    0% {
+        -webkit-transform:translateX(0)
+    }
+    to {
+        -webkit-transform:translateX(540px)
+    }
+}
+@keyframes mobile-out {
+    0% {
+        transform:translateY(0)
+    }
+    to {
+        transform:translateY(100%)
+    }
+}
+@-webkit-keyframes mobile-out {
+    0% {
+        -webkit-transform:translateY(0)
+    }
+    to {
+        -webkit-transform:translateY(100%)
+    }
+}
+
+.call-to-action-slide{width:540px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:300px;flex-direction: column;color: var(--white);}
+.call-to-action-slide .close-slide{position: absolute;right: 20px;top: 20px;height: 15px;width: 15px;cursor: pointer;}
+.call-to-action-slide .close-slide .icon-bar{margin: auto;background-color: var(--white);border-radius: 1px;display: block;height: 2px;position: relative;width: 16px;top: 1px;transform: rotate(45deg);}
+.call-to-action-slide .close-slide .icon-bar:nth-child(2){margin: auto;background-color: var(--white);border-radius: 1px;display: block;height: 2px;position: relative;width: 16px;top: -1px;transform: rotate(-45deg);}
+.call-to-action-slide h4{margin:0 0 15px 0;font-size:22px;line-height:normal;}
+.cta-spe-p{padding:25px 0}
+.call-to-action-slide .cta-link {
+    background: var(--orange);
+    border-radius: var(--border-radius);
+    height: 40px;
+    width: 205px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--white);
+}
+.call-to-action-slide .cta-link:hover, .call-to-action-slide .cta-link:focus {
+    background: var(--orange-hover);
+}
+.cta-graphics{background: url(https://assets.goodfirms.co/images/cta-computer.svg);position: absolute;right: 25px;bottom: 55px;width: 208px;height: 178px;z-index: 0;}
+/* End call to action slide */
+
 /* width */
 ::-webkit-scrollbar {
     height: 10px;
@@ -381,9 +459,9 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
 @media (min-width:1430px) { .container { max-width:1230px; } }
 
 @media (min-width:768px) {
-
-
-
+    .call-to-action-slide{transform:translateX(540px);-webkit-transform: translateX(540px)}
+    .call-to-action-slide.show {animation: desktop-show 2s forwards;-webkit-animation: desktop-show 2s forwards;}
+    .call-to-action-slide.out {animation: desktop-out 2s forwards;-webkit-animation: desktop-out 2s forwards;}
 }
 
 @media (max-width:1429px){
@@ -501,8 +579,6 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
     .select2-results__option{width: calc(100% - 20px);margin-right:0 !important;}
 }
 
-
-
 @media (max-width:767px){
     .container{padding:0 20px}
     h1{font-size:24px;line-height: 1.5;}
@@ -516,9 +592,25 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
     .list-title {padding-bottom: 15px;}
     .form-group-2 .form-group{width:100%}
     .form-group-2{flex-direction:column;gap:0}
+
+    .call-to-action-slide{transform:translateY(100%);-webkit-transform:translateY(100%);width: 100%;}
+    .call-to-action-slide.show{ animation:mobile-show 2s forwards;-webkit-animation:mobile-show 2s forwards;}
+    .call-to-action-slide.out{ animation:mobile-out 2s forwards;-webkit-animation:mobile-out 2s forwards;}
+    .cta-graphics{right: 15%;}
 }
 
 @media (max-width:530px) {
     .alert{left: 20px;width: calc(100% - 40px);transform: none}
 
+}
+
+@media (max-width:580px) {
+    .call-to-action-slide{padding: 30px 0 0 25px;}
+    .cta-graphics{right: 5%;}
+}
+
+@media (max-width:480px) {
+    .call-to-action-slide{justify-content: center;align-items: center;padding: 30px 0;height: auto;}
+    .call-to-action-slide .close-slide{right: 15px;top: 15px;}
+    .cta-graphics{position: static;margin-top: 20px;}
 }
