@@ -49,7 +49,7 @@ class BlogsController extends Controller
     public function blogCategory($categorySlug): View|Factory|RedirectResponse|Application
     {
         if (empty($categorySlug))
-            return redirect()->route('blog');
+            return redirect()->route('blog', [], 301);
 
         $category = Category::where(['is_active' => 1, 'slug4' => $categorySlug])->firstOrFail();
 
@@ -86,7 +86,7 @@ class BlogsController extends Controller
     public function blogSoftwareCategory($categorySlug): View|Factory|RedirectResponse|Application
     {
         if (empty($categorySlug))
-            return redirect()->route('blog');
+            return redirect()->route('blog', [], 301);
 
         $category = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
 
@@ -122,7 +122,7 @@ class BlogsController extends Controller
         $topic = Topic::where('slug', $slug)->first();
 
         if (empty($topic))
-            return redirect()->route('blog');
+            return redirect()->route('blog', [], 301);
 
         $popularBlogs = Blog::popularBlogs(false, $topic->id);
         $popularBlogsIds = $popularBlogs->pluck('id')->toArray();
@@ -162,21 +162,26 @@ class BlogsController extends Controller
         if ($blog->is_active == 0 && CheckSSO::activeGuard() != 'admin')
             abort(404);
 
+        if (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) {
+
+            if($request->route()->parameter('categorySlug', '') == '') {
+
+                if($request->route()->parameter('amp', '') == 'amp')
+                    return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug, 'amp' => 'amp'], 301);
+                else
+                    return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug], 301);
+            }
+
+            $similarBlogs = Blog::similarSoftwareBlog($blog);
+        } else
+            $similarBlogs = Blog::similarBlog($blog);
+
         $metaTitle = $blog->meta_title;
         $metaDescription = $blog->meta_description;
         $metaKeywords = $blog->meta_keywords;
 
         if($request->route()->parameter('amp', '') == 'amp')
             return view('blogs.view-amp', compact('blog', 'metaTitle', 'metaDescription', 'metaKeywords'));
-
-        if (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) {
-
-            if($request->route()->parameter('categorySlug', '') == '')
-                return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]);
-
-            $similarBlogs = Blog::similarSoftwareBlog($blog);
-        } else
-            $similarBlogs = Blog::similarBlog($blog);
 
         return view('blogs.view', compact('blog', 'similarBlogs', 'metaTitle', 'metaDescription', 'metaKeywords'));
     }

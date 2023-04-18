@@ -37,7 +37,7 @@
     <meta name="robots" content="noindex, follow" />
 @endif
 
-<meta property="og:url" content="{{ url()->current() }}"/>
+<meta property="og:url" content="{{ ( isset($canonicalUrl) && !empty( $canonicalUrl ) ) ? $canonicalUrl : url()->current() }}"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:type" content="website"/>
 
