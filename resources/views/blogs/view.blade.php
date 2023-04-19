@@ -44,7 +44,6 @@
 @endsection
 
 @section('js')
-    <script type="text/javascript" data-cfasync="false" {{ $mobileAgent }} src="//s7.addthis.com/js/300/addthis_widget.js#pubid=ra-5c4adc186f587f78"></script>
     <script type="text/javascript">
         function validURL(str) {
             let pattern = new RegExp('^(https?:\\/\\/)?'+ // protocol
