@@ -61,7 +61,7 @@ h1{font-size:24px;}
 .profile-location-country{color: var(--secondary);padding-bottom:5px;font-weight:600}
 .entity-telephone{padding-top:10px}
 .sub-option-title{font-size:15px;font-weight:600;margin: 0 0 10px 0;line-height: normal;}
-.profile-summary{padding-bottom:15px}
+.profile-summary{padding-bottom:15px;word-break:break-word}
 .certifications-section{display: flex;gap: 20px;}
 .profile-key-client-wrapper{padding-bottom:15px}
 .entity-certificate{border:1px solid var(--border-color);border-radius: var(--border-radius);height:75px;width:75px;display: flex;align-items: center;justify-content: center;overflow: hidden;}
@@ -154,6 +154,8 @@ h1{font-size:24px;}
 
 .short .summary{display: -webkit-box;-webkit-line-clamp: 5;-webkit-box-orient: vertical;overflow: hidden;}
 
+.review-details .summary{word-break:break-word}
+
 .short .project-all-information,.short .hide-full-review,.short .review-project-details,.short .review-share, .short .more-interview-qna,.short .read-less-interview,.read-full-interview,.show-all-portfolios,.short .show-less-portfolios,.short .show-less-ebooks{display:none}
 
 .short .show-full-review,.hide-full-review,.read-less-interview,.short .read-full-interview,.show-less-portfolios,.short .show-all-portfolios,.short .show-all-ebooks,.show-less-ebooks{display:flex}
@@ -236,6 +238,7 @@ h2{padding-bottom:20px;border-bottom: 1px solid var(--border-color);font-size:24
 .interviewer-info-section{display: flex;flex-direction: column;gap: 8px;}
 .interviewer-linkedin-profile{border: 1px solid #0A66C2;height: 40px;display: flex;justify-content: center;align-items: center;gap: 10px;font-weight: 600;border-radius: var(--border-radius);padding: 0 15px;color: #0A66C2;font-size: 16px;}
 .interviewer-linkedin-profile:hover{background: #EEF5FC;}
+.interview-qna-wrapper{word-break:break-word}
 .interview-question{color: var(--secondary);font-weight:600;padding-bottom: 10PX;}
 .interview-answer{padding-bottom:20px}
 .short .profile-location,.short .show-less-location,.show-all-location{display:none}
