@@ -1,6 +1,6 @@
 @section('scrollCTA')
     <div class="call-to-action-slide" id="listingCta">
-        <button type="button" class="close-slide">
+        <button type="button" class="close-slide" aria-label="listing cta close button">
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
         </button>
