@@ -94,9 +94,9 @@ class Menu extends App
         if ($categoryId) {
 
             if ($childSlug)
-                $sectionId = $level3CategoryViseSectionLists[$categoryId][$sectionSlug];
+                $sectionId = (isset($level3CategoryViseSectionLists[$categoryId]) && isset($level3CategoryViseSectionLists[$categoryId][$sectionSlug])) ? $level3CategoryViseSectionLists[$categoryId][$sectionSlug] : 0;
             else
-                $sectionId = $categoryViseSectionLists[$categoryId][$sectionSlug];
+                $sectionId = (isset($categoryViseSectionLists[$categoryId]) && isset($categoryViseSectionLists[$categoryId][$sectionSlug])) ? $categoryViseSectionLists[$categoryId][$sectionSlug] : 0;
 
             if ($sectionId) {
 

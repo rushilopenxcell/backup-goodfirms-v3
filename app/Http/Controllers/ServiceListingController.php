@@ -41,9 +41,9 @@ class ServiceListingController extends Controller
         if (str_starts_with($childSlug, 'page:')) {
 
             if(($page = (int) str_replace('page:', '', $childSlug)) > 1)
-                return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page);
+                return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page, 301);
 
-            return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')));
+            return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')), 301);
         }
 
         $menu = Menu::checkPlatform($sectionSlug, $categorySlug, $slug, $childSlug);
@@ -206,7 +206,7 @@ class ServiceListingController extends Controller
             ])->first();
 
             if (!$menu)
-                return redirect()->intended();
+                return redirect()->intended('/', 301);
             else {
 
                 $menu = $menu->toArray();

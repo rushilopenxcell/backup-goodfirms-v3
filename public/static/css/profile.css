@@ -61,7 +61,7 @@ h1{font-size:24px;}
 .profile-location-country{color: var(--secondary);padding-bottom:5px;font-weight:600}
 .entity-telephone{padding-top:10px}
 .sub-option-title{font-size:15px;font-weight:600;margin: 0 0 10px 0;line-height: normal;}
-.profile-summary{padding-bottom:15px}
+.profile-summary{padding-bottom:15px;word-break:break-word}
 .certifications-section{display: flex;gap: 20px;}
 .profile-key-client-wrapper{padding-bottom:15px}
 .entity-certificate{border:1px solid var(--border-color);border-radius: var(--border-radius);height:75px;width:75px;display: flex;align-items: center;justify-content: center;overflow: hidden;}
@@ -138,21 +138,25 @@ h1{font-size:24px;}
 .social-share-wrapper{display: flex;gap:10px;margin-top:15px}
 .review-summary h3{margin-bottom:10px}
 .project-info{padding-bottom:20px}
-.show-full-review,.hide-full-review,.read-less-interview,.read-full-interview,.show-all-portfolios,.show-less-portfolios,.empty-review-link,.show-all-ebooks,.show-less-ebooks,.visit-demo-website,.inverted-link,.show-full-price,.show-less-price{width: 148px;height: 35px;border: 1px solid var(--border-color);border-radius: var(--border-radius);align-items: center;justify-content: center;font-size: 14px;font-weight: 600;color: var(--primary);cursor:pointer;display:none;margin-top: auto;gap: 8px;}
-.read-less-interview,.read-full-interview,.show-all-portfolios,.show-less-portfolios,.empty-review-link,.show-all-ebooks,.show-less-ebooks,.visit-demo-website,.inverted-link,.show-full-price,.show-less-price{width: auto;padding:0 12px;position: static;gap: 6px;}
+.show-full-review,.hide-full-review,.read-less-interview,.read-full-interview,.show-all-portfolios,.show-less-portfolios,.show-all-ebooks,.show-less-ebooks,.visit-demo-website,.inverted-link,.show-full-price,.show-less-price{width: 148px;height: 35px;border: 1px solid var(--border-color);border-radius: var(--border-radius);align-items: center;justify-content: center;font-size: 14px;font-weight: 600;color: var(--primary);cursor:pointer;display:none;margin-top: auto;gap: 8px;}
+.read-less-interview,.read-full-interview,.show-all-portfolios,.show-less-portfolios,.show-all-ebooks,.show-less-ebooks,.visit-demo-website,.inverted-link,.show-full-price,.show-less-price{width: auto;padding:0 12px;position: static;gap: 6px;}
 .inverted-link{margin-top:0}
-.empty-review-link,.show-less-price{display: flex}
+.show-less-price{display: flex}
+.empty-review-link{width: auto;height: 35px;border: 1px solid var(--primary);background-color: var(--primary);border-radius: var(--border-radius);align-items: center;justify-content: center;font-size: 14px;font-weight: 600;color: var(--white);cursor:pointer;padding: 0 12px;display:flex;position: static;margin-top: auto;gap: 6px;}
+.empty-review-link:hover,.empty-review-link:focus{background-color: var(--hover-color);color: var(--white);}
 .visit-demo-website,.inverted-link{display: flex;width: fit-content}
 
 .visit-demo-website::after,.inverted-link::after{background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='8' xmlns:v='https://vecta.io/nano'%3E%3Cpath d='M.692 7.023l.951.951 3.999-3.999L1.644-.024.692.927 3.74 3.975z' fill='%233A7AF3'/%3E%3C/svg%3E"); background-repeat: no-repeat no-repeat;background-position: center center;background-size: cover;;content:"";height: 8px;width: 6px;margin: 0px 0 0 5px;}
 
-.show-full-review:hover,.hide-full-review:hover,.read-less-interview:hover,.read-full-interview:hover,.show-all-portfolios:hover,.show-less-portfolios:hover,.empty-review-link:hover,.show-all-ebooks:hover,.show-less-ebooks:hover,.visit-demo-website:hover,.inverted-link:hover,.show-full-price:hover,.show-less-price:hover{background: #EEF5FC;border-color: #EEF5FC;}
+.show-full-review:hover,.hide-full-review:hover,.read-less-interview:hover,.read-full-interview:hover,.show-all-portfolios:hover,.show-less-portfolios:hover,.show-all-ebooks:hover,.show-less-ebooks:hover,.visit-demo-website:hover,.inverted-link:hover,.show-full-price:hover,.show-less-price:hover{background: #EEF5FC;border-color: #EEF5FC;}
 
 .show-full-review::after,.read-full-interview::after,.show-all-portfolios::after,.show-all-ebooks::after,.show-full-price:after{background: url(https://assets.goodfirms.co/images/firm-arrow-down.svg) no-repeat 0 0;content:"";height: 5px;width: 8px;margin: 2px 0 0 5px;}
 
 .hide-full-review::after,.read-less-interview::after,.show-less-portfolios::after,.show-less-ebooks::after, .show-less-price:after {background: url(https://assets.goodfirms.co/images/firm-arrow-up.svg) no-repeat 0 0;content:"";height: 5px;width: 8px;margin: 2px 0 0 5px;}
 
 .short .summary{display: -webkit-box;-webkit-line-clamp: 5;-webkit-box-orient: vertical;overflow: hidden;}
+
+.review-details .summary{word-break:break-word}
 
 .short .project-all-information,.short .hide-full-review,.short .review-project-details,.short .review-share, .short .more-interview-qna,.short .read-less-interview,.read-full-interview,.show-all-portfolios,.short .show-less-portfolios,.short .show-less-ebooks{display:none}
 
@@ -236,6 +240,7 @@ h2{padding-bottom:20px;border-bottom: 1px solid var(--border-color);font-size:24
 .interviewer-info-section{display: flex;flex-direction: column;gap: 8px;}
 .interviewer-linkedin-profile{border: 1px solid #0A66C2;height: 40px;display: flex;justify-content: center;align-items: center;gap: 10px;font-weight: 600;border-radius: var(--border-radius);padding: 0 15px;color: #0A66C2;font-size: 16px;}
 .interviewer-linkedin-profile:hover{background: #EEF5FC;}
+.interview-qna-wrapper{word-break:break-word}
 .interview-question{color: var(--secondary);font-weight:600;padding-bottom: 10PX;}
 .interview-answer{padding-bottom:20px}
 .short .profile-location,.short .show-less-location,.show-all-location{display:none}

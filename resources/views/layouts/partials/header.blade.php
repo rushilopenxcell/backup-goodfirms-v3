@@ -7,7 +7,7 @@
             <div class="container">
                 <div class="align-center flex space-between logo-search-inner-wrapper">
                     <div class="logo-wrapper">
-                        <button type="button" class="nav-toggle">
+                        <button type="button" class="nav-toggle" aria-label="Open collapsed menu">
                             <span class="icon-bar"></span>
                             <span class="icon-bar"></span>
                             <span class="icon-bar"></span>

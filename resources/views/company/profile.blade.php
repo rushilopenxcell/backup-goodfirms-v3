@@ -4,12 +4,11 @@
 @include('company.partials.tab')
 @include('company.partials.tab.overview')
 
-
-
 @include('company.reviews')
 @include('company.noreviews')
 @include('company.ebooks')
 @include('company.notClaimedProfile')
+
 @section('content')
     <main class="firm-profile" itemscope itemtype="https://schema.org/Organization">
         @yield('companyHeader')
@@ -42,6 +41,11 @@
         @if(!$company->is_claimed)
             @yield('notClaimedProfile')
         @endif
+
+        @if($company->sponsor_type <= 0)
+            @include('company.partials.scroll-cta')
+            @yield('scrollCTA')
+        @endif
     </main>
 @endsection
 
@@ -59,6 +63,23 @@
     </script>
     <script data-cfasync="false" type="text/javascript">!function (d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (!d.getElementById(id)) {js = d.createElement(s);js.id = id;js.src = "//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js, fjs);}}(document, "script", "twitter-wjs");</script>
     <script type="text/javascript">
+        @if($company->sponsor_type <= 0)
+            let t = 'slideInProfileCtaSeen';
+            if (!sessionStorage.getItem(t)) {
+                setInterval(function () {
+                    let i = $('#profileCta');
+                    i.addClass('show'),
+                        sessionStorage.setItem(t, 'true');
+
+                    i.on('click', '.close-slide', (function () {
+                        i.addClass('out'),
+                            setTimeout((function () {
+                                i.hide()
+                            }), 2000)
+                    }))
+                }, 3000);
+            }
+        @endif
 
         let lastId,
             topMenu = $("#profile-tab-wrapper"),
@@ -155,61 +176,17 @@
         document.addEventListener( 'DOMContentLoaded', initYouTubeVideos );
 
         $( '.profile-tab-wrapper ul.nav-tabs' ).find( 'li a[href^="#"]' ).on( 'click', function() {
-            let that = $(this);
-            let container = $( $(this).attr("href") );
-            if( container.length ) {
-                let scrollAmount = 0;
-                scrollAmount = container.offset().top - 64;
-                $( 'html, body' ).animate({
-                    scrollTop: scrollAmount
-                }, 1e3);
+
+            if(!$(this).parent().hasClass('active')) {
+                let container = $($(this).attr('href'));
+                if (container.length) {
+                    let scrollAmount = (container.attr('id') != 'overview') ? container.offset().top - $('#profile-tab-wrapper').outerHeight() : 0;
+                    $('html, body').animate({
+                        scrollTop: scrollAmount
+                    }, 1e3);
+                }
             }
-
-            var nav_tabs = container.selector;
-            if (nav_tabs == '#overview'){
-                $('.overview-tab').addClass('active');
-
-                $('.focus-tab').removeClass('active');
-                $('.interview-tab').removeClass('active');
-                $('.portfolio-tab').removeClass('active');
-                $('.reviews-tab').removeClass('active');
-            }
-            if (nav_tabs == '#focus'){
-                $('.focus-tab').addClass('active');
-
-                $('.overview-tab').removeClass('active');
-                $('.interview-tab').removeClass('active');
-                $('.portfolio-tab').removeClass('active');
-                $('.reviews-tab').removeClass('active');
-            }
-
-            if (nav_tabs == '#interview'){
-                $('.interview-tab').addClass('active');
-
-                $('.overview-tab').removeClass('active');
-                $('.focus-tab').removeClass('active');
-                $('.portfolio-tab').removeClass('active');
-                $('.reviews-tab').removeClass('active');
-            }
-
-            if (nav_tabs == '#portfolio'){
-                $('.portfolio-tab').addClass('active');
-
-                $('.overview-tab').removeClass('active');
-                $('.focus-tab').removeClass('active');
-                $('.interview-tab').removeClass('active');
-                $('.reviews-tab').removeClass('active');
-            }
-
-            if (nav_tabs == '#reviews'){
-                $('.reviews-tab').addClass('active');
-
-                $('.overview-tab').removeClass('active');
-                $('.focus-tab').removeClass('active');
-                $('.interview-tab').removeClass('active');
-                $('.portfolio-tab').removeClass('active');
-            }
-
+            return false;
         });
 
         $(document).on('click', '.read-more-summary', function () {
@@ -705,6 +682,5 @@
                 }
             }
         });
-
     </script>
 @endsection
