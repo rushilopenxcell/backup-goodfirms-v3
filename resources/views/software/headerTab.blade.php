@@ -13,24 +13,20 @@
                         <h1 itemprop="name">{{$software->name}}</h1>
                         <p class="profile-tagline">{{$software->tagline}}</p>
                     </div>
-                    @php $softwareAverage = number_format($software->average, 1, '.', ''); @endphp
-                    @if($software->total_reviews == 0)
-                        <div class="entity-review-wrapper">
-                            <span class="star-container"><span class="profile-star"></span><span class="fstar" style="width:{{($softwareAverage*100)/5}}%"></span></span><span
-                                class="review-rating">{{$softwareAverage}}</span><span
-                                class="review-count"><span>{{$software->total_reviews}}</span> Reviews</span>
-                        </div>
-                    @else
-                        <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope=""
-                             itemtype="https://schema.org/AggregateRating">
-                            <span class="star-container"><span class="profile-star"></span><span class="fstar" style="width:{{($softwareAverage*100)/5}}%"></span></span><span
-                                class="review-rating" itemprop="ratingValue">{{$softwareAverage}}</span><span
-                                class="review-count"><span itemprop="reviewCount">{{$software->total_reviews}}</span> Reviews</span>
+                    @if($software->total_reviews > 0)
+                        <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope="" itemtype="https://schema.org/AggregateRating">
+                            <span class="star-container">
+                                <span class="profile-star"></span>
+                                <span class="fstar" style="width:{{ (number_format($software->average, 1, '.', '') * 100) / 5 }}%"></span>
+                            </span>
+                            <meta itemprop="worstRating" content="0.5">
+                            <span class="review-rating" itemprop="ratingValue">{{ number_format($software->average, 1, '.', '') }}</span>
+                            <meta itemprop="bestRating" content="5">
+                            <span class="review-count"><span itemprop="reviewCount">{{ $software->total_reviews }}</span> Reviews</span>
                         </div>
                     @endif
 
-                    <a href="{{$software->website}}" class="visit-website blue-link" target="_blank" rel="nofollow">Visit
-                        website</a>
+                    <a href="{{$software->website}}" class="visit-website blue-link" target="_blank" rel="nofollow">Visit website</a>
                 </div>
                 <div class="profile-review-and-verified">
                     @if(isGuestOrReviewerLoggedIn())
