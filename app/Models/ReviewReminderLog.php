@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Notifications\Admin\ReviewAbandoned;
 use App\Notifications\User\ReviewReminder;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use Symfony\Component\Console\Output\ConsoleOutput;
@@ -24,7 +25,6 @@ class ReviewReminderLog extends MongoApp
         'reviewer_id',
         'reminder_count',
     ];
-    public $timestamps = false;
 
     protected static function boot()
     {
@@ -39,19 +39,22 @@ class ReviewReminderLog extends MongoApp
 
     public function manageReminders(Review|SoftwareReview $review)
     {
-        $adminEmail = $review instanceof Review? config('global.mail_addresses.ReviewAbandoned.service', 'info@goodfirms.co') : config('global.mail_addresses.ReviewAbandoned.software', 'info@goodfirms.co');
-        if ($this->reminder_count < config('global.REVIEW_REMINDER_COUNT'))
+        if ($this->reminder_count == 0 || Carbon::parse($this->updated)->diffInWeeks(now()) == 1)
         {
-            Notification::route('mail', $review->client_email)
-                ->notify(new ReviewReminder($review, $adminEmail));
-            $this->increment('reminder_count');
-        }
-        else
-        {
-            Notification::route('mail', $adminEmail)
-                ->notify(new ReviewAbandoned($review));
-            $review->is_abandoned = true;
-            $review->save();
+            $adminEmail = $review instanceof Review? config('global.mail_addresses.ReviewAbandoned.service', 'info@goodfirms.co') : config('global.mail_addresses.ReviewAbandoned.software', 'info@goodfirms.co');
+            if ($this->reminder_count < config('global.REVIEW_REMINDER_COUNT'))
+            {
+                Notification::route('mail', $review->client_email)
+                    ->notify(new ReviewReminder($review, $adminEmail));
+                $this->increment('reminder_count');
+            }
+            else
+            {
+                Notification::route('mail', $adminEmail)
+                    ->notify(new ReviewAbandoned($review));
+                $review->is_abandoned = true;
+                $review->save();
+            }
         }
 
     }
