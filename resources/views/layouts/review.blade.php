@@ -30,12 +30,6 @@
 @stop
 
 @section('footer_js')
-    <script type="text/javascript">
-        const STATIC_ASSET_URL = '{{ env('STATIC_ASSET_URL', 'https://assets.goodfirms.co') }}',
-            DEFAULT_SEARCH_ACTION = '{{ route('search') }}',
-            DEFAULT_SEARCH_ALGOLIA_ACTION = '{{ route('search.algolia') }}';
-    </script>
-    <script type="text/javascript" src="{{ asset_url('static/js/common.js') }}"></script>
     @yield('js')
 
     @if ($message = Session::get('success'))
