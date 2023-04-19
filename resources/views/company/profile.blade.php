@@ -180,12 +180,13 @@
             if(!$(this).parent().hasClass('active')) {
                 let container = $($(this).attr('href'));
                 if (container.length) {
-                    let scrollAmount = container.offset().top - $('#profile-tab-wrapper').outerHeight();
+                    let scrollAmount = (container.attr('id') != 'overview') ? container.offset().top - $('#profile-tab-wrapper').outerHeight() : 0;
                     $('html, body').animate({
                         scrollTop: scrollAmount
                     }, 1e3);
                 }
             }
+            return false;
         });
 
         $(document).on('click', '.read-more-summary', function () {
