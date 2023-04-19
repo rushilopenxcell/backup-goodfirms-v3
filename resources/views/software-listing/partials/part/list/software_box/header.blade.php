@@ -18,19 +18,21 @@
         @endif
     </h3>
     <div class="tagline">{{ $software->tagline }}</div>
-    <div class="review-link-wrapper">
-        <a target="_blank" href="{{ route('software.profile', $software->slug) }}#reviews" title="Review count of {{ $software->name }}" class="review-visit-profile">
-            @php
-                $review_counter = (isset($software->total_reviews) && !empty($software->total_reviews)) ? $software->total_reviews : 0;
-                $average_rating = number_format($software->average, 1, '.', '');
-                $fraction = ($average_rating * 100) / 5;
-            @endphp
-            <span class="star-container">
-                <span class="profile-star"></span>
-                <span class="fstar" style="width:{{ $fraction }}%"></span>
-            </span>
-            <span class="review-rating">{{ $average_rating }}<span class="review-count">{{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }}</span></span>
-        </a>
-    </div>
+    @php
+        $review_counter = (isset($software->total_reviews) && !empty($software->total_reviews)) ? $software->total_reviews : 0;
+        $average_rating = number_format($software->average, 1, '.', '');
+        $fraction = ($average_rating * 100) / 5;
+    @endphp
+    @if($review_counter > 0)
+        <div class="review-link-wrapper">
+            <a target="_blank" href="{{ route('software.profile', $software->slug) }}#reviews" title="Review count of {{ $software->name }}" class="review-visit-profile">
+                <span class="star-container">
+                    <span class="profile-star"></span>
+                    <span class="fstar" style="width:{{ $fraction }}%"></span>
+                </span>
+                <span class="review-rating">{{ $average_rating }}<span class="review-count">{{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }}</span></span>
+            </a>
+        </div>
+    @endif
     <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $software->website }}">Visit website</a>
 </div>
