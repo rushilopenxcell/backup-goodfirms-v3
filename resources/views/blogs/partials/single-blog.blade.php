@@ -31,7 +31,7 @@
         </h3>
         <div class="blog-short-description">
             <p>
-                {!! $blog->listing_description !!} ... <a href="{{ (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">Read more</a>
+                {!! $blog->listing_description !!} ... <a href="{{ (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}" title="{{ $blog->title }}">Read more</a>
             </p>
         </div>
     </div>
