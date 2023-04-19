@@ -11,7 +11,7 @@
             $companyWebsite = route('company.profile', ['slug' => $company['slug']]);
     ?>
     <a class="firm-logo {!! ($company['sponsor_type'] > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $companyWebsite }}" target="_blank" {!! ($company['sponsor_type'] > 0) ? 'rel="nofollow"' : '' !!}>
-        <img alt="{{ $company['company_name'] }}" class="lazy" data-src="{{ $company['company_pic'] }}"/>
+        <img alt="{{ $company['company_name'] }}" class="lazy" data-src="{{ $company['company_pic'] }}" width="80px" height="80px"/>
     </a>
     <h3>
         @if($company['sponsor_type'] > 0)
