@@ -29,8 +29,8 @@
         </td>
         <td align="right" >
             <a href="https://www.linkedin.com/company/goodfirms" target="_blank"><img style="vertical-align: middle;" src="https://assets.goodfirms.co/static/img/linkedin.png" alt="linkedin" width="20px;"></a>
-            <a href="https://www.facebook.com/goodfirms" target="_blank"><img style="vertical-align: middle; margin-left: 10px;" src="https://assets.goodfirms.co/static/img/facebook.png" alt="facebook" width="20px;" style="margin-left: 15px;"></a>
-            <a href="https://twitter.com/goodfirms" target="_blank"><img style="vertical-align: middle; margin-left: 10px;" src="https://assets.goodfirms.co/static/img/twitter.png" alt="twitter" width="20px;" style="margin-left: 15px;"></a>
+            <a href="https://www.facebook.com/goodfirms" target="_blank"><img style="vertical-align: middle; margin-left: 10px;" src="https://assets.goodfirms.co/static/img/facebook.png" alt="facebook" width="20px;"></a>
+            <a href="https://twitter.com/goodfirms" target="_blank"><img style="vertical-align: middle; margin-left: 10px;" src="https://assets.goodfirms.co/static/img/twitter.png" alt="twitter" width="20px;"></a>
         </td>
     </tr>
 </table>
