@@ -54,7 +54,8 @@ function clearLocation() {
 }
 
 function redirectBannerSearchPage() {
-    window.location.replace($('.banner-search-form').attr('data-action'));
+    let action = $('.banner-search-form').attr('data-action');
+    action && (window.location.href = action);
 }
 
 function setBannerSearchURL() {

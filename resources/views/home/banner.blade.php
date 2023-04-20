@@ -44,15 +44,15 @@
                 <form class="banner-search-form" method="GET">
                     <div class="service-search-wrapper">
                         <input type="search" autocomplete="off" placeholder="What are you looking for?" name="query" value="" class="live-category-search">
-                        <button type="button" class="category-action-button"></button>
+                        <button type="button" class="category-action-button" tabindex="-1" aria-label="Reset Category"></button>
                         <div class="category-results searched-item-results hide"></div>
                     </div>
                     <div class="location-search-wrapper">
                         <input type="search" autocomplete="off" placeholder="Location" name="query" value="" class="live-location-search">
-                        <button type="button" class="location-action-button"></button>
+                        <button type="button" class="location-action-button" tabindex="-1" aria-label="Reset Location"></button>
                         <div class="location-results searched-item-results hide"></div>
                     </div>
-                    <button type="button" class="banner-search-action">Find</button>
+                    <button type="button" class="banner-search-action" aria-label="Find Companies">Find</button>
                 </form>
             </div>
         </div>
