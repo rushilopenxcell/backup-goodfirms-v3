@@ -4,6 +4,8 @@ namespace App\Models;
 
 use App\Support\ArrayUtility;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Jenssegers\Mongodb\Eloquent\HybridRelations;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -49,6 +51,26 @@ class Blog extends App
                 $image->setAttribute('src', '');
                 $image->setAttribute('data-src', $src);
                 $image->setAttribute('class', 'lazy');
+
+                if ($image->hasAttribute('style') && !empty($image->getAttribute('style'))) {
+
+                    $pattern = '~([a-z-]+)\s*:\s*([^;$]+)~si';
+                    if (preg_match_all($pattern, $image->getAttribute('style'), $match)) {
+
+                        $style = Arr::whereNotNull(Arr::map($match[0], function ($val) {
+
+                            $splicedValue = Str::of(Str::lower($val))->explode(':');
+                            if(!empty($splicedValue) && !empty(trim($splicedValue->last(), '"\' ')) && ($splicedValue->first() == 'height' || $splicedValue->first() == 'width'))
+                                return $splicedValue;
+                        }));
+
+                        foreach ($style as $properties) {
+                            $image->setAttribute($properties->first(), $properties->last());
+                        }
+                    }
+                }
+
+                $image->removeAttribute('style');
             }
 
             return extract_dom_html($dom);

@@ -6,7 +6,7 @@
                 $companyReview = $companyReviews[$company['id']];
                 ?>
                     <div class="reviewer-image">
-                        <img alt="{{ $companyReview['client_name'] }}" class="lazy" data-src="{{ $companyReview['client_img'] }}">
+                        <img alt="{{ $companyReview['client_name'] }}" class="lazy" data-src="{{ $companyReview['client_img'] }}" width="32px" height="32px">
                     </div>
                     <div class="review-information">
                         <div class="review-conclusion">"<?= $companyReview['conclusion'] ?>"</div>
