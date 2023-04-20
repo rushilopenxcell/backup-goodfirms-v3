@@ -24,7 +24,7 @@ use Carbon\Carbon;
 @endsection
 
 @section('js')
-    <script type="text/javascript" src="{{ asset_url('static/js/listing.js') }}"></script>
+    <script defer data-cfasync="false" type="text/javascript" src="{{ asset_url('static/js/listing.js') }}"></script>
 @endsection
 
 
