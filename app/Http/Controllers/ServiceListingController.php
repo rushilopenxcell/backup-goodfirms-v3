@@ -415,7 +415,8 @@ class ServiceListingController extends Controller
                 if ($isRedirect instanceof RedirectResponse)
                     return $isRedirect;
             }
-        } catch (Exception) {
+        } catch (Exception $e) {
+            dd($e);
         }
 
         $this->set('serviceJsonList', $serviceJsonList);
