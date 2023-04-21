@@ -171,7 +171,7 @@
 
             $('select#job_title, select#budget, select#service_category').select2({}).on("change", function (e) {
                 $(this).valid()
-            });;
+            });
 
             jQuery.validator.methods.matches = function( value, element, params ) {
                 let re = new RegExp(params);
@@ -239,6 +239,11 @@
                     } else
                         error.insertAfter(element);
                 }
+            });
+
+            $('form#service_enquiry').submit(function(){
+                $(this).find('.submit_btn').prop('disabled', true);
+                return false;
             });
         });
     </script>
