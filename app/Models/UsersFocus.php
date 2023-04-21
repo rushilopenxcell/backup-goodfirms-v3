@@ -202,13 +202,10 @@ class UsersFocus extends App
                             ]);
                     });
             })
-            ->leftJoin('company_custom_ranks', function ($join) use ($categoryId, $sectionId, $focusId) {
-                $join->on('company_custom_ranks.company_profile_id', '=', 'users_foci.company_profile_id')
+            ->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
+                $join->on('company_feature_categories.company_profile_id', '=', 'users_foci.company_profile_id')
                     ->where([
-                        ['company_custom_ranks.category_id', $categoryId],
-                        ['company_custom_ranks.section_id', $sectionId],
-                        ['company_custom_ranks.focus_id', $focusId],
-                        ['company_custom_ranks.is_child', 0]
+                        ['company_feature_categories.category_id', $categoryId]
                     ]);
             })
             ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId, $sectionId, $focusId) {
@@ -266,14 +263,10 @@ class UsersFocus extends App
                             ]);
                     });
             })
-            ->leftJoin('company_custom_ranks', function ($join) use ($categoryId, $sectionId, $focusId, $parentFocusId) {
-                $join->on('company_custom_ranks.company_profile_id', '=', 'users_foci.company_profile_id')
+            ->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
+                $join->on('company_feature_categories.company_profile_id', '=', 'users_foci.company_profile_id')
                     ->where([
-                        ['company_custom_ranks.category_id', $categoryId],
-                        ['company_custom_ranks.section_id', $sectionId],
-                        ['company_custom_ranks.parent_focus_id', $parentFocusId],
-                        ['company_custom_ranks.focus_id', $focusId],
-                        ['company_custom_ranks.is_child', 1]
+                        ['company_feature_categories.category_id', $categoryId]
                     ]);
             })
             ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId, $sectionId, $focusId, $parentFocusId) {
