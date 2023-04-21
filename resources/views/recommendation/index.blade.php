@@ -243,7 +243,6 @@
 
             $('form#service_enquiry').submit(function(){
                 $(this).find('.submit_btn').prop('disabled', true);
-                return false;
             });
         });
     </script>
