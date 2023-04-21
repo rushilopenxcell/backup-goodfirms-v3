@@ -5,7 +5,7 @@
 </head>
 <body class="@yield('body_class')">
     @yield('body')
-    <script type="text/javascript">
+    <script async type="text/javascript">
         const STATIC_ASSET_URL = '{{ env('STATIC_ASSET_URL', 'https://assets.goodfirms.co') }}',
             DEFAULT_SEARCH_ACTION = '{{ route('search') }}',
             DEFAULT_SEARCH_ALGOLIA_ACTION = '{{ route('search.algolia') }}',
