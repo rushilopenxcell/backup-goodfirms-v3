@@ -256,7 +256,7 @@
                                 <div class="list-features-by-product">
                                     <label class="product-title">{{ $software->name }}</label>
                                     @foreach($softwareCategory->features as $feature)
-                                        @if(in_array($feature, $software->categories[array_search($softwareCategory->slug, array_column($software->categories, 'type'))]['options']))
+                                        @if(isset($software->categories[array_search($softwareCategory->slug, array_column($software->categories, 'type'))]['options']) && in_array($feature, $software->categories[array_search($softwareCategory->slug, array_column($software->categories, 'type'))]['options']))
                                             <div class="product-feature-wrapper">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" class="feature-exist">
                                                     <path d="M11 0c6.075 0 11 4.925 11 11s-4.925 11-11 11S0 17.075 0 11 4.925 0 11 0zm5.974 7.015a1.01 1.01 0 0 0-1.43-.019h0l-6.17 6.008-2.78-2.78-.037-.035a1.01 1.01 0 0 0-1.394.035 1.01 1.01 0 0 0 0 1.43h0l3.397 3.397.037.035a1.01 1.01 0 0 0 .768.257 1.01 1.01 0 0 0 .795-.283h0l6.795-6.616.035-.036a1.01 1.01 0 0 0-.016-1.394z" fill="#3a7af3"/>
@@ -282,7 +282,7 @@
                         </div>
                     </div>
                     <div class="other-info-container comparison-product-details">
-                        <div class="comparison-product-details-header">Other Informartion
+                        <div class="comparison-product-details-header">Other Information
                             <div class="summary-chevron-container">
                                 <svg class="summary-chevron" viewBox="0 0 100 100">
                                     <g class="summary-chevron-lines">
