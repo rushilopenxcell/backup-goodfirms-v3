@@ -40,6 +40,7 @@
                         @foreach($industryLeaders as $index => $company)
                             <div class="leaders-matrix-firm firm-wrapper" data-item-id="{{ $company['company_profile']['id'] }}">
                                 <div class="firm-header">
+                                    <div class="firm-header-wrapper">
                                     <div class="firm-logo">
                                         <img class="lazy" data-src="{{ $company['company_profile']['company_pic'] }}" alt="{{ $company['company_profile']['company_name'] }}">
                                     </div>
@@ -47,6 +48,7 @@
                                     <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
                                     <div class="review-link-wrapper">
                                         <a target="_blank" href="{{ route('company.profile', ['slug' => $company['company_profile']['slug']]) }}" title="{{ $company['company_profile']['company_name'] }}" class="visit-profile"><span class="review-count">Visit Profile</span></a>
+                                    </div>
                                     </div>
                                     <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $company['company_profile']['website'] }}">Visit website</a>
                                     <button type="button" class="lm-item-close-container">
@@ -131,6 +133,7 @@
 
                             <div class="leaders-matrix-firm firm-wrapper" data-item-id="{{ $company['company_profile']['id'] }}">
                             <div class="firm-header">
+                                <div class="firm-header-wrapper">
                                 <div class="firm-logo">
                                     <img class="lazy" data-src="{{ $company['company_profile']['company_pic'] }}" alt="{{ $company['company_profile']['company_name'] }}">
                                 </div>
@@ -138,6 +141,7 @@
                                 <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
                                 <div class="review-link-wrapper">
                                     <a target="_blank" href="{{ route('company.profile', ['slug' => $company['company_profile']['slug']]) }}" title="{{ $company['company_profile']['company_name'] }}" class="visit-profile"><span class="review-count">Visit Profile</span></a>
+                                </div>
                                 </div>
                                 <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $company['company_profile']['website'] }}">Visit website</a>
                                 <button type="button" class="lm-item-close-container">
