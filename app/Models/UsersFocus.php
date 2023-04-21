@@ -27,7 +27,7 @@ class UsersFocus extends App
     protected function companyPic(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ( $value == 'service.png' || $value == '' ) ? asset_url('services/service.png', true) : asset_url('services/general/' . rawurlencode( $value ), true),
+            get: fn ($value) => ( $value == 'service.png' || $value == '' ) ? asset_url('services/service.png', true) : asset_url('services/medium/' . rawurlencode( $value ), true),
         );
     }
 
