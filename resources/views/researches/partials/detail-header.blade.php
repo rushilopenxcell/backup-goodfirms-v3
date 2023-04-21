@@ -24,19 +24,13 @@
                 </ul>
             </div>
             <div class="article-header">
-                <div class="article-banner">
-                    <img itemprop="image" alt="{{ $research->title }}"
-                         data-src="{{ asset_url('blog/'. rawurlencode($research->banner), true) }}"
-                         class="lazy"
-                         width="100%"
-                         height="100%">
-                </div>
                 <div class="article-header-info">
                     <h1 itemprop="name">{{ $research->title }}</h1>
                     <div class="article-publish-info">
                         <div class="article-publish">
                             <span>Published on :</span>{{ date('F d, Y', strtotime($research->created)) }}
                         </div>
+                        <span class="separator"></span>
                         <div class="article-author-name">
                             <span>By :</span>{{ $research->author }}
                         </div>
