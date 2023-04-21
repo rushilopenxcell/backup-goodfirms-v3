@@ -10,8 +10,9 @@
         } else
             $companyWebsite = route('company.profile', ['slug' => $company['slug']]);
     ?>
+    <div class="firm-header-wrapper">
     <a class="firm-logo {!! ($company['sponsor_type'] > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $companyWebsite }}" target="_blank" {!! ($company['sponsor_type'] > 0) ? 'rel="nofollow"' : '' !!}>
-        <img alt="{{ $company['company_name'] }}" class="lazy" data-src="{{ $company['company_pic'] }}" width="80px" height="80px"/>
+        <img alt="{{ $company['company_name'] }}" class="lazy" data-src="{{ $company['company_pic'] }}" width="65px" height="65px"/>
     </a>
     <h3>
         @if($company['sponsor_type'] > 0)
@@ -40,5 +41,6 @@
             <?php
         }
     ?>
+    </div>
     <a class="visit-website web-url list-blue-link" href="{{ ($company['sponsor_type'] > 0) ? $companyWebsite : $company['website'] }}" target="_blank" rel="nofollow">Visit website</a>
 </div>
