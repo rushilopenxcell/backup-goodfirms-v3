@@ -29,7 +29,7 @@
                                     <div class="firm-header">
                                         <div class="firm-header-wrapper">
                                             <div class="firm-logo">
-                                                <img class="lazy" data-src="{{ $company->company_pic }}" alt="{{ $company->company_name }}">
+                                                <img class="lazy" data-src="{{ $company->listing_logo }}" alt="{{ $company->company_name }}">
                                             </div>
                                             <h3>
                                                 <span class="position">{{ $key+1 }}.</span>

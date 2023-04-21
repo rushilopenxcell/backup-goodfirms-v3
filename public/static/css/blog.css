@@ -1,5 +1,5 @@
 @media (min-width:1025px) { main .container { max-width:1054px } main.blog-content-wrapper .container,main.article-content-wrapper .container { max-width:730px }  }
-#blog-header .container {max-width: 1024px}
+#blog-header .container,#article-header .container{max-width: 1024px}
 #blog-list-header,#article-list-header,#blog-header,#article-header{border-bottom:1px solid var(--border-color)}
 h1{font-size:36px;margin-bottom:10px;line-height: normal;}
 .page-introduction p{margin-bottom:20px;color:var(--gray);}

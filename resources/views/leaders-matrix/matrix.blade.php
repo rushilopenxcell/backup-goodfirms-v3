@@ -42,7 +42,7 @@
                                 <div class="firm-header">
                                     <div class="firm-header-wrapper">
                                     <div class="firm-logo">
-                                        <img class="lazy" data-src="{{ $company['company_profile']['company_pic'] }}" alt="{{ $company['company_profile']['company_name'] }}">
+                                        <img class="lazy" data-src="{{ $company['company_profile']['listing_logo'] }}" alt="{{ $company['company_profile']['company_name'] }}">
                                     </div>
                                     <h3><a class="visit-website" rel="nofollow" href="{{ $company['company_profile']['website'] }}" target="_blank">{{ $company['company_profile']['company_name'] }}</a></h3>
                                     <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
@@ -135,7 +135,7 @@
                             <div class="firm-header">
                                 <div class="firm-header-wrapper">
                                 <div class="firm-logo">
-                                    <img class="lazy" data-src="{{ $company['company_profile']['company_pic'] }}" alt="{{ $company['company_profile']['company_name'] }}">
+                                    <img class="lazy" data-src="{{ $company['company_profile']['listing_logo'] }}" alt="{{ $company['company_profile']['company_name'] }}">
                                 </div>
                                 <h3><a class="visit-website" rel="nofollow" href="{{ $company['company_profile']['website'] }}" target="_blank">{{ $company['company_profile']['company_name'] }}</a></h3>
                                 <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
