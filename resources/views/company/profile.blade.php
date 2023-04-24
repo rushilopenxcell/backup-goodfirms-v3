@@ -493,7 +493,8 @@
                         scrollAmount = container.offset().top - ( ( ( ( $('#profile-tab-wrapper').length ) ? $('#profile-tab-wrapper').outerHeight() : 0 ) + ( ( $('.entity-detail-sticky-header-wrapper.sticky').length ) ? $('.entity-detail-sticky-header-wrapper.sticky').outerHeight() : 89.08 ) ) - 1);
 
                         $( 'html, body' ).animate({
-                            scrollTop: scrollAmount
+                            // scrollTop: scrollAmount
+                            scrollTop: container.offset().top - topMenuHeight
                         }, 1e3);
                     }
                 }
