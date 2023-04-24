@@ -75,8 +75,7 @@ class ServiceReviewController extends Controller
     public function findFirms(Request $request): JsonResponse|Redirector|RedirectResponse|Application
     {
         if ($request->ajax()) {
-
-            $filters = 'NOT user_id:' . CheckSSO::user()->id;
+            $filters = 'NOT user_id:' . ( (!is_null(CheckSSO::user()) && isset(CheckSSO::user()->id)) ? CheckSSO::user()->id : 0 );
             $query = $request->query('search', '');
 
             $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
