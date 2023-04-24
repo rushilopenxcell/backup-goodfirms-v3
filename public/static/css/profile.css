@@ -223,7 +223,7 @@ h2{padding-bottom:20px;border-bottom: 1px solid var(--border-color);font-size:24
 
 
 .entity-chart-container {display: flex;position: relative;width: 100%;height: 50px;border-left: 1px solid var(--secondary); border-right: 1px solid var(--secondary);align-items: center;}
-.entity-chart-bar {border-right: 3.43px solid var(--white);color: #fff;height:40px;outline: 0;position: relative;text-align: center;width: 0;font-size:16px;font-weight:600;display: flex;align-items: center;justify-content: center;flex: 1 1 auto;}
+.entity-chart-bar {border-right: 3.43px solid var(--white);color: #fff;height:40px;outline: 0;position: relative;text-align: center;width: 0;font-size:14px;font-weight:600;display: flex;align-items: center;justify-content: center;flex: 1 1 auto;}
 .industry-focus-container .entity-chart-bar{font-size:14px;font-weight:normal}
 .entity-chart-bar:last-child {border-right: 0;}
 .carousel {position: relative;padding-top: 30px;}
