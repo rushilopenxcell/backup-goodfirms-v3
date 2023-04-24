@@ -106,7 +106,7 @@
                                     <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#3a7af3" />
                                 </svg>
                             </button>
-                            <div class="allMenu ">
+                            <div class="allMenu">
                                 <ul class="left-submenu category-menu-list" id="service-category-menu">
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/directory/platform/app-development">Mobile App Development
@@ -197,78 +197,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Languages</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/languages/top-software-development-companies/java">Java</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/languages/top-software-development-companies/php">PHP</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/languages/top-software-development-companies/javascript">Javascript</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/languages/top-software-development-companies/angularjs">AngularJS</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/languages/top-software-development-companies/c-sharp">C#</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/languages/top-software-development-companies/python">Python</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/languages/top-software-development-companies/reactjs">ReactJS</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/languages/top-software-development-companies/node-js">Node.js</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-software-development-companies&languages">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Frameworks</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/frameworks/top-software-development-companies/net">.NET</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/frameworks/top-software-development-companies/cakephp">CakePHP</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/frameworks/top-software-development-companies/ruby-on-rails">Ruby on Rails</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/frameworks/top-software-development-companies/codeigniter">CodeIgniter</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/frameworks/top-software-development-companies/laravel">Laravel</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/frameworks/top-software-development-companies/zend">Zend</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/frameworks/top-software-development-companies/symfony">Symfony</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/frameworks/top-software-development-companies/django">Django</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-software-development-companies&frameworks">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-software-development-companies/in">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-software-development-companies/us">United States</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-software-development-companies/gb">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-software-development-companies/ru">Russia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-software-development-companies/ua">Ukraine</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-software-development-companies/by">Belarus</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-software-development-companies/ca">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-software-development-companies/au">Australia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-software-development-companies&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-software-development-companies/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-software-development-companies/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-software-development-companies/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-software-development-companies/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-software-development-companies/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-software-development-companies/georgia">Georgia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-software-development-companies/california">California</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-software-development-companies/new-jersey">New Jersey</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-software-development-companies&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-software-development-companies/los-angeles">Los Angeles</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-software-development-companies/san-francisco">San Francisco</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-software-development-companies/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-software-development-companies/seattle">Seattle</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-software-development-companies/melbourne">Melbourne</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-software-development-companies/chicago">Chicago</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-software-development-companies/toronto">Toronto</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-software-development-companies/sydney">Sydney</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-software-development-companies&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/directory/cms/top-website-development-companies">Web Development
@@ -279,59 +208,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">CMS</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/cms/top-website-development-companies/wordpress">Wordpress</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/cms/top-website-development-companies/drupal">Drupal</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/cms/top-website-development-companies/joomla">Joomla</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/cms/top-website-development-companies/sitecore">Sitecore</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-website-development-companies/in">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-website-development-companies/us">United States</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-website-development-companies/gb">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-website-development-companies/ru">Russia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-website-development-companies/ua">Ukraine</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-website-development-companies/by">Belarus</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-website-development-companies/ca">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-website-development-companies/au">Australia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-website-development-companies&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-website-development-companies/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-website-development-companies/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-website-development-companies/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-website-development-companies/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-website-development-companies/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-website-development-companies/georgia">Georgia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-website-development-companies/california">California</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-website-development-companies/new-jersey">New Jersey</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-website-development-companies&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-website-development-companies/los-angeles">Los Angeles</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-website-development-companies/san-francisco">San Francisco</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-website-development-companies/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-website-development-companies/chicago">Chicago</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-website-development-companies/seattle">Seattle</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-website-development-companies/melbourne">Melbourne</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-website-development-companies/toronto">Toronto</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-website-development-companies/sydney">Sydney</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-website-development-companies&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/ecommerce-development-companies">E-commerce Development
@@ -342,64 +219,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Platforms</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/magento">Magento</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/shopify">Shopify</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/bigcommerce">Bigcommerce</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/woocommerce">WooCommerce</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/cs-cart">CS-Cart</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/volusion">Volusion</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/3dcart">3dCart</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/opencart">OpenCart</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#ecommerce-development-companies&platforms">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/in">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/us">United States</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/gb">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/ru">Russia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/ua">Ukraine</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/by">Belarus</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/ca">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/au">Australia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#ecommerce-development-companies&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/georgia">Georgia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/california">California</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/new-jersey">New Jersey</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#ecommerce-development-companies&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/los-angeles">Los Angeles</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/san-francisco">San Francisco</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/chicago">Chicago</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/seattle">Seattle</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/melbourne">Melbourne</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/toronto">Toronto</a></li>
-                                                    <li><a href="https://www.goodfirms.co/ecommerce-development-companies/sydney">Sydney</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#ecommerce-development-companies&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/directory/services/list-blockchain-technology-companies">Blockchain Technology
@@ -410,67 +230,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Services</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/list-blockchain-technology-companies/smart-contract-development">Smart Contract</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/list-blockchain-technology-companies/private-blockchain-development">Private Blockchain</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/list-blockchain-technology-companies/ico-consulting">ICO Consulting</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/list-blockchain-technology-companies/cryptocurrency-exchange">Exchange</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/list-blockchain-technology-companies/cryptocurrency-wallet">Wallet Development</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Platforms</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/platforms/list-blockchain-technology-companies/ethereum">Ethereum</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/platforms/list-blockchain-technology-companies/hyperledger">Hyperledger</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/list-blockchain-technology-companies/india">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/list-blockchain-technology-companies/usa">United States</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/list-blockchain-technology-companies/uk">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/list-blockchain-technology-companies/australia">Australia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/list-blockchain-technology-companies/canada">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/list-blockchain-technology-companies/ukraine">Ukraine</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/list-blockchain-technology-companies/belarus">Belarus</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/list-blockchain-technology-companies/russia">Russia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#list-blockchain-technology-companies&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/list-blockchain-technology-companies/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/list-blockchain-technology-companies/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/list-blockchain-technology-companies/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/list-blockchain-technology-companies/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/list-blockchain-technology-companies/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/list-blockchain-technology-companies/georgia">Georgia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/list-blockchain-technology-companies/california">California</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/list-blockchain-technology-companies/new-jersey">New Jersey</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#list-blockchain-technology-companies&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/list-blockchain-technology-companies/los-angeles">Los Angeles</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/list-blockchain-technology-companies/san-francisco">San Francisco</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/list-blockchain-technology-companies/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/list-blockchain-technology-companies/chicago">Chicago</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/list-blockchain-technology-companies/seattle">Seattle</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/list-blockchain-technology-companies/melbourne">Melbourne</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/list-blockchain-technology-companies/sydney">Sydney</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/list-blockchain-technology-companies/toronto">Toronto</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#list-blockchain-technology-companies&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies">Digital Marketing
@@ -481,65 +241,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Services</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies">SEO</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies/content-marketing">Content Marketing</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies/social-media-marketing">SMM</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies/advertising-ppc">PPC</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies/mobile-app-marketing">App Marketing</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies/email-marketing">Email Marketing</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies/local-seo">Local SEO</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies/branding">Branding</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/marketing-services/top-digital-marketing-companies/market-research">Market Research</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-digital-marketing-companies&services">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-digital-marketing-companies/in">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-digital-marketing-companies/us">United States</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-digital-marketing-companies/gb">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-digital-marketing-companies/ru">Russia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-digital-marketing-companies/ua">Ukraine</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-digital-marketing-companies/by">Belarus</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-digital-marketing-companies/ca">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-digital-marketing-companies/au">Australia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-digital-marketing-companies&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-digital-marketing-companies/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-digital-marketing-companies/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-digital-marketing-companies/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-digital-marketing-companies/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-digital-marketing-companies/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-digital-marketing-companies/georgia">Georgia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-digital-marketing-companies/california">California</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-digital-marketing-companies/new-jersey">New Jersey</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-digital-marketing-companies&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-digital-marketing-companies/los-angeles">Los Angeles</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-digital-marketing-companies/san-francisco">San Francisco</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-digital-marketing-companies/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-digital-marketing-companies/chicago">Chicago</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-digital-marketing-companies/seattle">Seattle</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-digital-marketing-companies/melbourne">Melbourne</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-digital-marketing-companies/sydney">Sydney</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-digital-marketing-companies/toronto">Toronto</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-digital-marketing-companies&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/seo-agencies">SEO Services
@@ -550,50 +252,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu menu500">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/india">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/usa">United States</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/uk">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/australia">Australia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/canada">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/ukraine">Ukraine</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/belarus">Belarus</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/russia">Russia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#seo-agencies&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/georgia">Georgia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/california">California</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/new-jersey">New Jersey</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#seo-agencies&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/los-angeles">Los Angeles</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/san-francisco">San Francisco</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/chicago">Chicago</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/seattle">Seattle</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/melbourne">Melbourne</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/sydney">Sydney</a></li>
-                                                    <li><a href="https://www.goodfirms.co/seo-agencies/toronto">Toronto</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#seo-agencies&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/directory/platforms/top-web-design-companies">Web Designing (UI/UX)
@@ -604,64 +263,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Services</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/top-web-design-companies/user-experience">User Experience</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/top-web-design-companies/digital">Digital Design</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/top-web-design-companies/graphic">Graphic Design</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/top-web-design-companies/logo">Logo Design</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/top-web-design-companies/product">Product Design</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/top-web-design-companies/packaging">Packaging Design</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/top-web-design-companies/print">Print Design</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/services/top-web-design-companies/illustration">Illustration</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-web-design-companies&services">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-web-design-companies/in">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-web-design-companies/us">United States</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-web-design-companies/gb">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-web-design-companies/au">Australia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-web-design-companies/ca">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-web-design-companies/ua">Ukraine</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-web-design-companies/by">Belarus</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/country/top-web-design-companies/ru">Russia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-web-design-companies&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-web-design-companies/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-web-design-companies/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-web-design-companies/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-web-design-companies/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-web-design-companies/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-web-design-companies/georgia">Georgia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-web-design-companies/california">California</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/state/top-web-design-companies/new-jersey">New Jersey</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-web-design-companies&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-web-design-companies/los-angeles">Los Angeles</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-web-design-companies/san-francisco">San Francisco</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-web-design-companies/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-web-design-companies/chicago">Chicago</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-web-design-companies/seattle">Seattle</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-web-design-companies/melbourne">Melbourne</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-web-design-companies/sydney">Sydney</a></li>
-                                                    <li><a href="https://www.goodfirms.co/directory/city/top-web-design-companies/toronto">Toronto</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#top-web-design-companies&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/big-data-analytics">Big Data &amp; BI
@@ -672,64 +274,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Services</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/data-visualization">Data Visualization</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/data-analytics">Data Analytics</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/data-science">Data Science</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/predictive-analytics">Predictive Analytics</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/data-warehousing">Data Warehousing</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/data-mining">Data Mining</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/video-analytics">Video Analytics</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/marketing-analytics">Marketing Analytics</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#big-data-analytics&services">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/india">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/uk">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/canada">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/australia">Australia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/germany">Germany</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/poland">Poland</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/france">France</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/usa">United States</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#big-data-analytics&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/florida">Florida</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/michigan">Michigan</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/georgia">Georgia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#big-data-analytics&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/austin">Austin</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/baltimore">Baltimore</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/bellevue">Bellevue</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/boston">Boston</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/boulder">Boulder</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/charleston">Charleston</a></li>
-                                                    <li><a href="https://www.goodfirms.co/big-data-analytics/chicago">Chicago</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#big-data-analytics&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="category-menu">
                                         <a class="category-menu-title" href="https://www.goodfirms.co/artificial-intelligence">Artificial Intelligence
@@ -740,57 +285,7 @@
                                             </b>
                                         </a>
                                         <span class="category-inner-arrow"></span>
-                                        <div class="mega-sub-menu">
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Services</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/deep-learning">Deep Learning</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/machine-learning">Machine Learning</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Countries</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/india">India</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/uk">United Kingdom</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/canada">Canada</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/australia">Australia</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/germany">Germany</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/poland">Poland</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/usa">United States</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/russia">Russia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#artificial-intelligence&countries">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">States</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/florida">Florida</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/michigan">Michigan</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/texas">Texas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/washington">Washington</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/ohio">Ohio</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/new-york">New York</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/illinois">Illinois</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/georgia">Georgia</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#artificial-intelligence&states">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                            <div class="section-entity">
-                                                <button type="button" class="section-title">Cities</button>
-                                                <ul>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/atlanta">Atlanta</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/austin">Austin</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/chicago">Chicago</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/dallas">Dallas</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/los-angeles">Los Angeles</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/san-francisco">San Francisco</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/seattle">Seattle</a></li>
-                                                    <li><a href="https://www.goodfirms.co/artificial-intelligence/melbourne">Melbourne</a></li>
-                                                    <li class="browse-all-menu-link"><a href="https://www.goodfirms.co/directories#artificial-intelligence&cities">Browse all</a></li>
-                                                </ul>
-                                            </div>
-                                        </div>
+                                        <div class="mega-sub-menu"></div>
                                     </li>
                                     <li class="menu-browse-all category-menu">
                                         <a href="https://www.goodfirms.co/directories" class="browse-all-menu-link">Browse all categories</a>
@@ -804,21 +299,7 @@
                                     <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#3a7af3" />
                                 </svg>
                             </button>
-                            <div class="allMenu softwareMenu">
-                                <ul class="left-submenu category-menu-list" id="software-category-menu">
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/accounting-software/">Accounting Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/app-development-software/">App Development Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/crm-software/">CRM Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/ecommerce-software/">E-Commerce Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/erp-software/">ERP Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/hr-software/">HR Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/help-desk-software/">Help Desk Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/inventory-management-software/">Inventory Management Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/project-management-software/">Project Management Software</a></li>
-                                    <li class="category-menu"><a class="category-menu-title" href="https://www.goodfirms.co/scheduling-software/">Scheduling Software</a></li>
-                                    <li class="menu-browse-all category-menu"><a href="https://www.goodfirms.co/directories/software" class="browse-all-menu-link">Browse all categories</a></li>
-                                </ul>
-                            </div>
+                            <div class="allMenu softwareMenu"></div>
                         </li>
                     </ul>
                 </nav>
