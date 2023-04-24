@@ -3918,6 +3918,6 @@ United States </span>
     gtag('config', 'UA-66721889-1');
     gtag('config', 'G-Y4LXXPPS4N');
 </script>
-<script defer data-cfasync="false" src="https://assets.goodfirms.co/static/js/listing-test.js"></script>
+<script defer data-cfasync="false" src="https://www.goodfirms.co/static/js/listing-test.js"></script>
 </body>
 </html>
