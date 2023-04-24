@@ -239,10 +239,17 @@
                     } else
                         error.insertAfter(element);
                 },
-                submitHandler: function(form) {
-                    form.find('.submit_btn').attr('disabled', true);
-                    form.submit();
-                }
+                // submitHandler: function(form) {
+                //     form.find('.submit_btn').attr('disabled', true);
+                //     form.submit();
+                // }
+            });
+
+            $( "form#service_enquiry" ).keypress(function() {
+                $('form#service_enquiry').find('.submit_btn').prop('disabled', false);
+            });
+            $('form#service_enquiry').submit(function(){
+                $(this).find('.submit_btn').prop('disabled', true);
             });
 
         });
