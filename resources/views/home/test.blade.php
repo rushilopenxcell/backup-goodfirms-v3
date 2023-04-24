@@ -399,7 +399,7 @@ App Development
                             <meta itemprop="url" content="https://www.goodfirms.co/company/openxcell" />
                             <div class="firm-header-wrapper">
                                 <a class="firm-logo visit-website" href="https://www.openxcell.com/mobile-app-services/" target="_blank" rel="nofollow">
-                                    <img alt="OpenXcell" src="https://assets.goodfirms.co/services/general/openxcell.png" width="65px" height="65px" />
+                                    <img alt="OpenXcell" class="lazy" data-src="https://assets.goodfirms.co/services/general/openxcell.png" width="65px" height="65px" />
                                 </a>
                                 <h3>
                                     <a class="visit-website" href="https://www.openxcell.com/mobile-app-services/" target="_blank" rel="nofollow">OpenXcell</a>
@@ -458,7 +458,7 @@ United States,&nbsp;India </span>
                             <meta itemprop="url" content="https://www.goodfirms.co/company/utility" />
                             <div class="firm-header-wrapper">
                                 <a class="firm-logo visit-website" href="https://utilitynyc.com/?utm_source=gf&amp;utm_medium=lst&amp;utm_campaign=dev" target="_blank" rel="nofollow">
-                                    <img alt="Utility" src="https://assets.goodfirms.co/services/medium/utility.jpg" width="65px" height="65px" />
+                                    <img alt="Utility" class="lazy" data-src="https://assets.goodfirms.co/services/medium/utility.jpg" width="65px" height="65px" />
                                 </a>
                                 <h3>
                                     <a class="visit-website" href="https://utilitynyc.com/?utm_source=gf&amp;utm_medium=lst&amp;utm_campaign=dev" target="_blank" rel="nofollow">Utility</a>
