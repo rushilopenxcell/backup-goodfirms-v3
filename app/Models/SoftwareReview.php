@@ -120,6 +120,7 @@ class SoftwareReview extends MongoApp
         $this->client_img = $user->client_img ?? "";
         $this->hidden_identity = array_key_exists('hidden_identity', $data)? $data['hidden_identity'] : ($this->hidden_identity ?? 1);
         $this->is_featured = 0;
+        $this->is_abandoned = false;
         if (is_null($this->step))
             $this->step = 1;
         else if ($this->step < 2)
