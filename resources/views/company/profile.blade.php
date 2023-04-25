@@ -41,11 +41,6 @@
         @if(!$company->is_claimed)
             @yield('notClaimedProfile')
         @endif
-
-        @if($company->sponsor_type <= 0)
-            @include('company.partials.scroll-cta')
-            @yield('scrollCTA')
-        @endif
     </main>
 @endsection
 
@@ -66,7 +61,8 @@
         @if($company->sponsor_type <= 0)
             let t = 'slideInProfileCtaSeen';
             if (!sessionStorage.getItem(t)) {
-                setInterval(function () {
+                setTimeout(function () {
+                    $('main.firm-profile').append('<div class="call-to-action-slide" id="profileCta"><button type="button" class="close-slide" aria-label="listing cta close button"><span class="icon-bar"></span><span class="icon-bar"></span></button><h4>Can\'t find what you are looking for?</h4><p>Get a personalized list <br>of the best-fit companies <br>that match your requirements.</p><p class="cta-spe-p"></p><a class="cta-link" href="' + COMPANY_RECOMMENDATION_ACTION + '">Get a Personalized Shortlist</a><div class="cta-graphics"></div></div>');
                     let i = $('#profileCta');
                     i.addClass('show'),
                         sessionStorage.setItem(t, 'true');
@@ -497,7 +493,8 @@
                         scrollAmount = container.offset().top - ( ( ( ( $('#profile-tab-wrapper').length ) ? $('#profile-tab-wrapper').outerHeight() : 0 ) + ( ( $('.entity-detail-sticky-header-wrapper.sticky').length ) ? $('.entity-detail-sticky-header-wrapper.sticky').outerHeight() : 89.08 ) ) - 1);
 
                         $( 'html, body' ).animate({
-                            scrollTop: scrollAmount
+                            // scrollTop: scrollAmount
+                            scrollTop: container.offset().top - topMenuHeight
                         }, 1e3);
                     }
                 }

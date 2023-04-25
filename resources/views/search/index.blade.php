@@ -21,6 +21,39 @@
             </div>
             <div class="search-results-wrapper">
                 <div class="container">
+
+                    @if($menuCount > 0  && !empty($menuResult['hits']))
+                        <section class="categories-search search-section">
+                            <div class="search-container">
+                                <h2>Categories ({{ $menuCount }})</h2>
+                                @foreach ($menuResult['hits'] as $key => $menu)
+                                    @php
+                                        $highlightResult = $menu['_highlightResult'];
+                                        $title = $highlightResult['full_name']['value'];
+                                    @endphp
+                                    <div class="search-category-wrapper">
+                                        <a target="_blank" data-title="{{$menu['full_name']}}" data-type="{{$menu['type']}}" href="{{ $menu['url'] }}">
+                                            {!! $title !!}
+                                        </a>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            @if($searchIn == 'all' && $menuCount > 5)
+                                <div class="view-all-results">
+                                    <a target="_blank"
+                                       href="{{ url('/search/categories?query=' . $query) }}"
+                                       title="view all categories"
+                                       class="show-all-results">View all {{ $menuCount }} categories
+                                    </a>
+                                </div>
+                            @endif
+                            @if($searchIn != 'all')
+                                @include('search.pagination', [ 'nbHits' => $menuResult['nbHits'], 'hitsPerPage' => $menuResult['hitsPerPage'], 'nbPages' => $menuResult['nbPages'] ])
+                            @endif
+                        </section>
+                    @endif
+
                     @if($companyCount > 0  && !empty($companyResult['hits']))
                         <section class="company-search search-section">
                             <div class="search-container">
@@ -148,38 +181,6 @@
 
                             @if($searchIn != 'all')
                                 @include('search.pagination', [ 'nbHits' => $softwareResult['nbHits'], 'hitsPerPage' => $softwareResult['hitsPerPage'], 'nbPages' => $softwareResult['nbPages'] ])
-                            @endif
-                        </section>
-                    @endif
-
-                    @if($menuCount > 0  && !empty($menuResult['hits']))
-                        <section class="categories-search search-section">
-                            <div class="search-container">
-                                <h2>Categories ({{ $menuCount }})</h2>
-                                @foreach ($menuResult['hits'] as $key => $menu)
-                                    @php
-                                        $highlightResult = $menu['_highlightResult'];
-                                        $title = $highlightResult['full_name']['value'];
-                                    @endphp
-                                    <div class="search-category-wrapper">
-                                        <a target="_blank" data-title="{{$menu['full_name']}}" data-type="{{$menu['type']}}" href="{{ $menu['url'] }}">
-                                            {!! $title !!}
-                                        </a>
-                                    </div>
-                                @endforeach
-                            </div>
-
-                            @if($searchIn == 'all' && $menuCount > 5)
-                                <div class="view-all-results">
-                                    <a target="_blank"
-                                       href="{{ url('/search/categories?query=' . $query) }}"
-                                       title="view all categories"
-                                       class="show-all-results">View all {{ $menuCount }} categories
-                                    </a>
-                                </div>
-                            @endif
-                            @if($searchIn != 'all')
-                                @include('search.pagination', [ 'nbHits' => $menuResult['nbHits'], 'hitsPerPage' => $menuResult['hitsPerPage'], 'nbPages' => $menuResult['nbPages'] ])
                             @endif
                         </section>
                     @endif

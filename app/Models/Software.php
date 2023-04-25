@@ -23,6 +23,13 @@ class Software extends MongoApp
         );
     }
 
+    protected function listingLogo(): Attribute
+    {
+        return Attribute::make(
+            get: fn($value, $attributes) => (!isset($attributes['logo']) || ($attributes['logo'] == 'software.png' || $attributes['logo'] == '')) ? asset_url('software/small/software.png', true) : asset_url('software/small/' . rawurlencode($attributes['logo']), true),
+        );
+    }
+
     protected function website(): Attribute
     {
         return Attribute::make(

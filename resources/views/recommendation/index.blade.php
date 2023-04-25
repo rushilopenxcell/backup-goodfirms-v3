@@ -171,7 +171,7 @@
 
             $('select#job_title, select#budget, select#service_category').select2({}).on("change", function (e) {
                 $(this).valid()
-            });;
+            });
 
             jQuery.validator.methods.matches = function( value, element, params ) {
                 let re = new RegExp(params);
@@ -238,8 +238,20 @@
                         error.insertAfter(element);
                     } else
                         error.insertAfter(element);
-                }
+                },
+                // submitHandler: function(form) {
+                //     form.find('.submit_btn').attr('disabled', true);
+                //     form.submit();
+                // }
             });
+
+            $( "form#service_enquiry" ).keypress(function() {
+                $('form#service_enquiry').find('.submit_btn').prop('disabled', false);
+            });
+            $('form#service_enquiry').submit(function(){
+                $(this).find('.submit_btn').prop('disabled', true);
+            });
+
         });
     </script>
 @endsection

@@ -24,6 +24,13 @@ class CompanyProfile extends App
         );
     }
 
+    protected function listingLogo(): Attribute
+    {
+        return Attribute::make(
+            get: fn($value,$attributes) => ($attributes['company_pic'] == 'service.png' || $attributes['company_pic'] == '') ? asset_url('services/service.png', true) : asset_url('services/medium/' . rawurlencode($attributes['company_pic']), true),
+        );
+    }
+
     protected function getCompanySummaryAttribute($companySummary = ''): array|bool|string|null
     {
         if (!empty($companySummary)) {

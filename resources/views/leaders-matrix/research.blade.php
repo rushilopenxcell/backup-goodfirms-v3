@@ -27,25 +27,27 @@
                             <li class="firm-provider" id="{{ $company->slug }}">
                                 <div class="firm-wrapper" entity-name="{{ $company->name }}" entity-id="{{ $company->id }}">
                                     <div class="firm-header">
-                                        <div class="firm-logo">
-                                            <img class="lazy" data-src="{{ $company->company_pic }}" alt="{{ $company->company_name }}">
-                                        </div>
-                                        <h3>
-                                            <span class="position">{{ $key+1 }}.</span>
-                                            <a class="visit-profile" href="{{ route('company.profile', $company->slug) }}" target="_blank">{{ $company->company_name }}</a>
-                                        </h3>
-                                        <div class="tagline">{{ $company->tagline }}</div>
-                                        <div class="review-link-wrapper">
-                                            <a target="_blank" href="{{ route('company.profile', $company->slug) }}#reviews" title="Review count of {{ $company->company_name }}" class="visit-profile">
-                                                <span class="star-container">
-                                                    <span class="profile-star"></span>
-                                                    <span class="fstar" style="width:{{ (number_format($company->final_average_rating, 1, '.', '')*100)/5 }}%"></span>
-                                                </span>
-                                                <span class="review-rating">
-                                                    {{ number_format($company->final_average_rating, 1, '.', '') }}
-                                                    <span class="review-count">{{ $company->total_reviews }} {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }}</span>
-                                                </span>
-                                            </a>
+                                        <div class="firm-header-wrapper">
+                                            <div class="firm-logo">
+                                                <img class="lazy" data-src="{{ $company->listing_logo }}" alt="{{ $company->company_name }}">
+                                            </div>
+                                            <h3>
+                                                <span class="position">{{ $key+1 }}.</span>
+                                                <a class="visit-profile" href="{{ route('company.profile', $company->slug) }}" target="_blank">{{ $company->company_name }}</a>
+                                            </h3>
+                                            <div class="tagline">{{ $company->tagline }}</div>
+                                            <div class="review-link-wrapper">
+                                                <a target="_blank" href="{{ route('company.profile', $company->slug) }}#reviews" title="Review count of {{ $company->company_name }}" class="visit-profile">
+                                                    <span class="star-container">
+                                                        <span class="profile-star"></span>
+                                                        <span class="fstar" style="width:{{ (number_format($company->final_average_rating, 1, '.', '')*100)/5 }}%"></span>
+                                                    </span>
+                                                    <span class="review-rating">
+                                                        {{ number_format($company->final_average_rating, 1, '.', '') }}
+                                                        <span class="review-count">{{ $company->total_reviews }} {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }}</span>
+                                                    </span>
+                                                </a>
+                                            </div>
                                         </div>
                                         <a class="visit-website web-url list-blue-link" rel="nofollow" target="_blank" href="{{ $company->website }}">Visit website</a>
                                     </div>

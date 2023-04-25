@@ -43,18 +43,11 @@
                 </ul>
             </div>
             <div class="blog-header">
-                <div class="blog-banner">
-                    <img alt="{{ $blog->title }}"
-                         data-src="{{ asset_url('blog/'. $blog->picture, true) }}"
-                         class="lazy"
-                         width="100%"
-                         height="100%">
-                </div>
                 <div class="blog-header-info">
                     <h1>{{ $blog->title }}</h1>
                     <div class="blog-publish-info">
                         <div class="blog-publish"><span>Published on :</span>{{ date('F d, Y', strtotime($blog->publish_date))  }}</div>
-                        @if(!empty($blog->author))<div class="blog-author-name"><span>By :</span>{{ $blog->author }}</div>@endif
+                        @if(!empty($blog->author))<span class="separator"></span><div class="blog-author-name"><span>By :</span>{{ $blog->author }}</div>@endif
                     </div>
                 </div>
             </div>

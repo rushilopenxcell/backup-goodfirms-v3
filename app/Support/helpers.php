@@ -261,7 +261,7 @@ if (!function_exists('clean_html')) {
         $html = str_replace("\t", '', $html);
 
         if ($isExcludeStyle)
-            $html = preg_replace('/(<[^>]+) style=".*?"/i', '$1', $html);
+            $html = preg_replace('/(<(?!img)[^>]+) style=".*?"/i', '$1', $html);
 
         if ($isExcludeClasses) {
             $html = preg_replace('/(<[^>]+) class=".*?"/i', '$1', $html);
