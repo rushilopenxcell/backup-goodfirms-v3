@@ -31,10 +31,19 @@ class SendReviewReminderEmails extends Command
      */
     public function handle()
     {
-        $serviceReviews = Review::where('step', '<', 2 )->where('publish_status', 0)->where('is_abandoned', 0)->where('updated',  '<', Carbon::now()->subWeek()->toDateTimeString())->get();
-        $softwareReviews = SoftwareReview::where('step', '<', 2 )->where('is_active', 0)->where('updated', '<', Carbon::now()->subWeek()->timestamp)->where(function ($query){
+        //->where('updated',  '<', Carbon::now()->subWeek()->toDateTimeString())
+        $serviceReviews = Review::where('step', '<', 2 )
+            ->where('publish_status', 0)
+            ->where('is_abandoned', 0)
+            ->where('created', '<', Carbon::now()->subDay()->toDateTimeString())
+            ->get();
+
+        $softwareReviews = SoftwareReview::where('step', '<', 2 )
+            ->where('is_active', 0)
+            ->where(function ($query){
             $query->where('is_abandoned', 'exists', false)->orWhere('is_abandoned', false);
         })->get();
+
         foreach ($serviceReviews as $review)
         {
             /** @var Review $review */
@@ -49,8 +58,8 @@ class SendReviewReminderEmails extends Command
                 $log = ReviewReminderLog::create($data);
 
             }
-            $log->manageReminders($review);
 
+            $log->manageReminders($review);
 
         }
 
