@@ -33,11 +33,11 @@ class HomeController extends Controller
         VarDumper::dump(Cache::store('memcached'));
         VarDumper::dump(Cache::store('listingMemcached'));
 
-        if (!Cache::store('listingMemcached')->get('rendom_dhaval'))
-            Cache::store('listingMemcached')->put('rendom_dhaval', 'test');
+        if (!Cache::store('listingMemcached')->get('dhaval_test'))
+            Cache::store('listingMemcached')->put('dhaval_test', 'dahval-test');
 
-        VarDumper::dump(Cache::store('memcached')->get('rendom_dhaval'));
-        dd(Cache::store('listingMemcached')->get('rendom_dhaval'));
+        VarDumper::dump(Cache::store('memcached')->get('dhaval_test'));
+        dd(Cache::store('listingMemcached')->get('dhaval_test'));
 
         return view('home.test');
     }
