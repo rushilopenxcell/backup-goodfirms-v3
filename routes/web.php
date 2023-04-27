@@ -35,6 +35,7 @@ use App\Http\Controllers\SoftwareCompareController;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/dhaval-test', [HomeController::class, 'test']);
+Route::get('/dhaval-test1', [HomeController::class, 'test1']);
 
 /*
  * Search Page
