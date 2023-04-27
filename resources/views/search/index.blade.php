@@ -29,13 +29,15 @@
                                 @foreach ($menuResult['hits'] as $key => $menu)
                                     @php
                                         $highlightResult = $menu['_highlightResult'];
-                                        $title = $highlightResult['full_name']['value'];
+                                        $title = isset( $highlightResult['full_name'] ) ? $highlightResult['full_name']['value'] : '';
                                     @endphp
-                                    <div class="search-category-wrapper">
-                                        <a target="_blank" data-title="{{$menu['full_name']}}" data-type="{{$menu['type']}}" href="{{ $menu['url'] }}">
-                                            {!! $title !!}
-                                        </a>
-                                    </div>
+                                    @if(isset($title) && !empty($title))
+                                        <div class="search-category-wrapper">
+                                            <a target="_blank" data-title="{{$menu['full_name']}}" data-type="{{$menu['type']}}" href="{{ $menu['url'] }}">
+                                                {!! $title !!}
+                                            </a>
+                                        </div>
+                                    @endif
                                 @endforeach
                             </div>
 
