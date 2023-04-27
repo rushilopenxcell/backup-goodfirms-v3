@@ -30,8 +30,8 @@ class HomeController extends Controller
 
     public function test()
     {
-        VarDumper::dump(Cache::store('memcached')->get('categoryLists'));
-        VarDumper::dump(Cache::store('listingMemcached')->get('categoryLists'));
+        VarDumper::dump(Cache::store('memcached'));
+        VarDumper::dump(Cache::store('listingMemcached'));
 
         if (!Cache::store('listingMemcached')->get('rendom_dhaval'))
             Cache::store('listingMemcached')->put('rendom_dhaval', 'test');
