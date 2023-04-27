@@ -133,6 +133,22 @@ class HelpCenterController extends Controller
         return response()->json($data);
     }
 
+    public function findInactiveCompany(Request $request): JsonResponse
+    {
+        $search = $request->query('query', '');
+        $data['hits'] = CompanyProfile::where('company_name', 'LIKE', "{$search}%")
+            ->where('is_active', 0)
+            ->orderBy('company_name', 'asc')
+            ->take(5)
+            ->get([
+                'id',
+                'company_name',
+                'slug'
+            ])
+            ->toArray();
+
+        return response()->json($data);
+    }
     public function findSoftware(Request $request): JsonResponse
     {
         $search = $request->query('query', '');
