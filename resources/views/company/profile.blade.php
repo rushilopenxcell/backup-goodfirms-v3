@@ -53,7 +53,7 @@
     <script type="text/javascript" src="{{ asset_url('static/js/jquery.validate.min.js', true) }}"></script>
     <script type="text/javascript" async src="https://platform.twitter.com/widgets.js"></script>
     <script data-cfasync="false" type="text/javascript">
-        window.fbAsyncInit = function () {FB.init({appId: '{{ env('FB_APP_ID') }}',xfbml: true,version: 'v2.10'});FB.AppEvents.logPageView();};
+         window.fbAsyncInit = function () {FB.init({appId: '{{ env('FB_APP_ID') }}',xfbml: true,version: 'v2.10'});FB.AppEvents.logPageView();};
         (function (d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (d.getElementById(id)) {return;}js = d.createElement(s);js.id = id;js.src = "//connect.facebook.net/en_US/sdk.js";fjs.parentNode.insertBefore(js, fjs);}(document, 'script', 'facebook-jssdk'));
     </script>
     <script data-cfasync="false" type="text/javascript">!function (d, s, id) {var js, fjs = d.getElementsByTagName(s)[0];if (!d.getElementById(id)) {js = d.createElement(s);js.id = id;js.src = "//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js, fjs);}}(document, "script", "twitter-wjs");</script>
@@ -644,8 +644,50 @@
             }
         });
 
-        $( '.visit-website' ).on( 'click', function() {
+        $( document ).ready( function() {
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '{{ route('company.visit.profile') }}',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                    company_id: {{ $company->id }},
+                },
+                type: 'POST',
+                error: function() {
+                    return true
+                },
+                success: function() {
+                    return true
+                }
+            });
 
+
+            @if($company->is_active == 1)
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('profile.session') }}",
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content'),
+                    type: 'company-profile',
+                    id: {{ $company->id }}
+                },
+                type: 'POST',
+                error: function() {
+                    return true;
+                },
+                success: function() {
+                    return true;
+                }
+            });
+            @endif
+
+        });
+
+        $( '.visit-website' ).on( 'click', function() {
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
