@@ -2069,7 +2069,7 @@
                         </div>
                         <div class="firm-container">
                             <div class="firm-description">
-                                <p class="firm-short-description">Email us:&nbsp;hello@appello.com.au
+                                <p class="firm-short-description">Email us:&nbsp;
 
                                     Appello is a full-service software company that offers competitive mobile &amp; web software development for enterprise and startup clients in Australia. We create award-winning apps, web-apps, and software products.&nbsp;
 
