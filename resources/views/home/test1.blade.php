@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -973,9 +974,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">OpenXcell is an industry-leading web, software and mobile app development company in the USA and India, known for delivering innovative solutions and engaging mobile apps. OpenXcell is renowned as one of the best app development companies in the app space with its outstanding capabilities and a world-class team of mobi ... <a class="profile-link" href="https://www.goodfirms.co/company/openxcell" target="_blank">read more about OpenXcell</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Blake Ford" class="lazy" data-src="http://assets.goodfirms.co/2813/reviews/1588682270-blake-ford.png" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"The developing team at OpenXcell has always surprised us with some unique features"</div>
                                         <div class="reviewer-info">
@@ -1045,9 +1043,6 @@
 
                                     We are expert-led digital solution providers that empower startups, businesses, ... <a class="profile-link" href="https://www.goodfirms.co/company/ripenapps" target="_blank">read more about RipenApps</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Sushant Shukla" class="lazy" data-src="http://assets.goodfirms.co/reviewers/b4ecd3f04dfab27e72b7cddbebfedb7b.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"They were able to implement and work on a really complex project requirement."</div>
                                         <div class="reviewer-info">
@@ -1119,9 +1114,6 @@
 
                                     Dash Technologies Inc is a globally renowned web &amp; mobile app development company delivering world-class solutions. From startups to enterprises and everything in between, Dash Technologies execu ... <a class="profile-link" href="https://www.goodfirms.co/company/dash-technologies" target="_blank">read more about Dash Technologies</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Sandra Baker" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Fantastic Mobile App Developers that went above and beyond to deliver 2 great apps."</div>
                                         <div class="reviewer-info">
@@ -1191,9 +1183,6 @@
 
                                     SPEC INDIA has ... <a class="profile-link" href="https://www.goodfirms.co/company/spec-india" target="_blank">read more about SPEC INDIA</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="George Oluoch" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Excellent Tech Partnership with SPEC India. Smooth &amp; transparent working experience!"</div>
                                         <div class="reviewer-info">
@@ -1261,9 +1250,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Zco Corporation has distinguished itself as one of the best software development companies in the United States. They provide a full range of mobile app development solutions for their clients, including custom mobile apps, games, enterprise software, 3D animation, and augmented and virtual reality applications. From s ... <a class="profile-link" href="https://www.goodfirms.co/company/zco-corporation" target="_blank">read more about Zco Corporation</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Colleen Hall" class="lazy" data-src="http://assets.goodfirms.co/reviewers/57855-hall.colleen.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"A fresh new look!"</div>
                                         <div class="reviewer-info">
@@ -1333,9 +1319,6 @@
 
                                     Our  ... <a class="profile-link" href="https://www.goodfirms.co/company/indusnet-technologies" target="_blank">read more about Indus Net Technologies</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Jamila altawil" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Great team with excellent skills to put your thoughts in a real project"</div>
                                         <div class="reviewer-info">
@@ -1405,9 +1388,6 @@
 
                                     Collaborating with exciting startups and international organisations including the American Red Cross, LUSH, Global Forest Watc ... <a class="profile-link" href="https://www.goodfirms.co/company/3-sided-cube" target="_blank">read more about 3 SIDED CUBE</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Shubhi Rao" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Highly engaged, passionate and collaborative team across the board -- very good experience."</div>
                                         <div class="reviewer-info">
@@ -1477,9 +1457,6 @@
 
                                     We believe in working in ... <a class="profile-link" href="https://www.goodfirms.co/company/zealous-system" target="_blank">read more about Zealous System</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Graham Bradford" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Professional, clear and dedicated team of skilled people that we trust to deliver and most of all great value for money!"</div>
                                         <div class="reviewer-info">
@@ -1547,9 +1524,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">ROCKETECH&nbsp;is a software development company that specializes in analytics-driven web and mobile development. Our team has released 100+ products for 70+ startups and enterprises as IT consults. Our solutions are recognized The Apps Of The Day on App Store, receive recognition from Grammy awards and are highly accl ... <a class="profile-link" href="https://www.goodfirms.co/company/rocketech" target="_blank">read more about Rocketech</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Vladimir Sadovnikov" class="lazy" data-src="http://assets.goodfirms.co/reviewers/ad8cb16cfafd174f8326fd000e5255f8.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"They are great partners to work with"</div>
                                         <div class="reviewer-info">
@@ -1619,9 +1593,6 @@
 
                                     Idealogic is a full-cycle software development firm based in Kyiv and Zaporizhzhya, Ukraine with strong expertise in product design, custom software development, QA assurance, and post-release support in Fintech, Logistics, Retail, and Business Intelligence areas. We are focused on the partner ... <a class="profile-link" href="https://www.goodfirms.co/company/idealogic" target="_blank">read more about Idealogic</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Dan Jensen" class="lazy" data-src="http://assets.goodfirms.co/reviewers/a40c955106199e67f5802244586b5022.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Amazing experience! The level of support, communication and quality of development. "</div>
                                         <div class="reviewer-info">
@@ -1689,9 +1660,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">TRIARE (https://triare.net/)&nbsp;&nbsp;offers many services for business clients, including a comprehensive range of software and web solutions. From simple apps to complex e-commerce apps, the company provides a flexible collaboration model for everyone interested in effective collaboration. We provide IT expertise,  ... <a class="profile-link" href="https://www.goodfirms.co/company/triare" target="_blank">read more about TRIARE</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Marc Lanz" class="lazy" data-src="http://assets.goodfirms.co/reviewers/f6d3fa140c70a7c7125117340d1525b6.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Fantastic tech partners for our projects."</div>
                                         <div class="reviewer-info">
@@ -1759,9 +1727,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Quytech is a trusted Mobile app,&nbsp;AI/ML, Blockchain and Game&nbsp;development company with over 10 years of experience that help&nbsp;startups to take their first step in the right direction. We leverage the latest technology to shape your mobile app idea into reality. Our developed applications are appreciated for ... <a class="profile-link" href="https://www.goodfirms.co/company/quy-technology" target="_blank">read more about Quytech</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Daniel Kauth" class="lazy" data-src="http://assets.goodfirms.co/reviewers/20349-daniel.kauth.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Choose the right partner for your project!"</div>
                                         <div class="reviewer-info">
@@ -1831,9 +1796,6 @@
 
                                     Our core expertise is focussed on Mobile First,  ... <a class="profile-link" href="https://www.goodfirms.co/company/grey-chain" target="_blank">read more about Grey Chain</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Dr Randhawas Institute of Ultrasound Training" class="lazy" data-src="http://assets.goodfirms.co/reviewers/5dab3d55bf3a5635504cad9926dcc167.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Mobile. app development and E-learning website"</div>
                                         <div class="reviewer-info">
@@ -1903,9 +1865,6 @@
 
                                     Being one of the premium mobile app development companies of USA, the company has partnered with entrepreneurs, enterprises and digital agencies to build over 100+ excellent apps. The firm for its exceptional iPad ap ... <a class="profile-link" href="https://www.goodfirms.co/company/blue-label-labs" target="_blank">read more about Blue Label Labs</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Matthew Krause" class="lazy" data-src="http://assets.goodfirms.co/reviewers/336fccddace69436688133caa67cd9ac.png" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Blue Label Labs is an incredible partner"</div>
                                         <div class="reviewer-info">
@@ -1977,9 +1936,6 @@
                                     AGILE
                                     OUR ... <a class="profile-link" href="https://www.goodfirms.co/company/lean-apps-gmbh" target="_blank">read more about Lean Apps GMBH</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Pritam Misra" class="lazy" data-src="http://assets.goodfirms.co/reviewers/10302-pritammisra.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"LeanApps delivers - with flexibility to customer needs and proactive communication."</div>
                                         <div class="reviewer-info">
@@ -2049,9 +2005,6 @@
 
                                     Whether its business analysis, UI/UX, development or QA ... <a class="profile-link" href="https://www.goodfirms.co/company/promatics-technologies" target="_blank">read more about Promatics Technologies</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Daniel Winton" class="lazy" data-src="http://assets.goodfirms.co/reviewers/142510-daniel-winton.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"We are highly satisfied with the final results."</div>
                                         <div class="reviewer-info">
@@ -2123,9 +2076,6 @@
 
                                     Our full-stack engineers, frontend engineers, UX/UI des ... <a class="profile-link" href="https://www.goodfirms.co/company/appello-software" target="_blank">read more about Appello Software</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Theresa Buhk" class="lazy" data-src="http://assets.goodfirms.co/reviewers/7e69254d07b87ae12203a5436626be38.png" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Project management was very impressive."</div>
                                         <div class="reviewer-info">
@@ -2193,9 +2143,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">App Maisters Inc. is recognized as one of the Top Digital Solutions Providers in United States. Bringing Digital Transformation and Solutions to Startups, Enterprises &amp; Government Agencies, App Maisters offers a wide array of business solutions to ensure clients achieve Sustainable Competitive Advantage using our e ... <a class="profile-link" href="https://www.goodfirms.co/company/app-maisters-inc" target="_blank">read more about App Maisters Inc</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Aniqua Tabassum" class="lazy" data-src="http://assets.goodfirms.co/reviewers/648280521b5294d84136296e65a3aa76.png" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Great Work. Professional Project Managers. Highly Recommended"</div>
                                         <div class="reviewer-info">
@@ -2265,9 +2212,6 @@
 
                                     datarockets builds long term relation ... <a class="profile-link" href="https://www.goodfirms.co/company/datarockets" target="_blank">read more about datarockets</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Lannie Le" class="lazy" data-src="http://assets.goodfirms.co/reviewers/66628-star.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Speedy, communicative, and brilliant!"</div>
                                         <div class="reviewer-info">
@@ -2336,9 +2280,6 @@
                                 <p class="firm-short-description">We&rsquo;re a software innovation lab with a team of designers &amp; developers.
                                     Our Customer Experience and UX experts develop mobile apps (iPhone, Android, HTML5, hybrid), custom software, websites &amp; digital platforms for modern devices: Mobile, digital display, internet of things. We leverage the latest framewo ... <a class="profile-link" href="https://www.goodfirms.co/company/digital-scientists" target="_blank">read more about Digital Scientists</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="BJ Pilling" class="lazy" data-src="http://assets.goodfirms.co/reviewers/2788-bj-pilling.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Digital Scientists represents a top-level company, from their communication to development!"</div>
                                         <div class="reviewer-info">
@@ -2406,9 +2347,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Sidebench is an award-winning strategy, design, and development consultancy based in Los Angeles. We cater to innovative enterprise companies and top new ventures seeking product strategy, bringing them the strategic value of management consultants &amp; experienced founders, the technical chops of expert data &amp; sy ... <a class="profile-link" href="https://www.goodfirms.co/company/sidebench" target="_blank">read more about Sidebench</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Lauren Jenai" class="lazy" data-src="http://assets.goodfirms.co/reviewers/15769-ljg771.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"iOS Mobile App Dev &amp; Design for Health &amp; Fitness Program"</div>
                                         <div class="reviewer-info">
@@ -2478,9 +2416,6 @@
 
                                     We provide end-to-end Android app development services; ... <a class="profile-link" href="https://www.goodfirms.co/company/steelkiwi-inc" target="_blank">read more about Steelkiwi</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Nikola Ninkovi" class="lazy" data-src="http://assets.goodfirms.co/reviewers/3732-nikola-ninkovi.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Professional team with creative approach"</div>
                                         <div class="reviewer-info">
@@ -2548,9 +2483,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">SovTech is a bespoke software development service provider, offering end-to-end software solutions to a wide variety of FinTechs, enterprises, and start-ups. Software is the biggest growth catalyst for every business of the future, and our approach to software allows us to bring innovation to market faster than ever be ... <a class="profile-link" href="https://www.goodfirms.co/company/sovtech" target="_blank">read more about SovTech</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Abel McErick" class="lazy" data-src="http://assets.goodfirms.co/reviewers/00815ab318c95fcfa5834d972f57810f.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"I have enjoyed my project with Sovtech and appreciate every bit of it. "</div>
                                         <div class="reviewer-info">
@@ -2619,9 +2551,6 @@
                                 <p class="firm-short-description">HQSoftware is a custom software development company with focus on .Net, PHP, Node.js and Java. It provides all-around solutions from consulting and prototyping to software maintenance.&nbsp;
                                 </p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Philipp Grasmug" class="lazy" data-src="http://assets.goodfirms.co/reviewers/6750925f53da9f624b720d41899c689c.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"A reliable partner for mobile &amp; web development"</div>
                                         <div class="reviewer-info">
@@ -2689,9 +2618,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">MobileCoderz is the leading service provider for mobile app development, website development, UI/UX design, eCommerce development, etc. We specialize in providing customized solutions for web and mobile apps. We have accomplished 500+ projects and have a team size of 80+ tech-nerds. With the integration of the latest i ... <a class="profile-link" href="https://www.goodfirms.co/company/mobilecoderz-technologies" target="_blank">read more about MobileCoderz Technologies</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Paul  Badawi" class="lazy" data-src="http://assets.goodfirms.co/reviewers/eb10a7a37c4e57bedc93bcee80c36f32.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"No regrets – We hired the best team!!"</div>
                                         <div class="reviewer-info">
@@ -2761,9 +2687,6 @@
 
                                     We are experts in building cloud-native solu ... <a class="profile-link" href="https://www.goodfirms.co/company/mutual-mobile" target="_blank">read more about Mutual Mobile</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Mike Mehlmann" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Mutual Mobile help us achieve a Top 10 App Store Rating!"</div>
                                         <div class="reviewer-info">
@@ -2831,9 +2754,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">With over 250+ apps developed and successfully deployed in app stores, we are the pioneers in mobile app development with expertise in iPhone app development and Android app development. Mobulous Technologies is a key player in the domain of mobile app development with a team of 50+ passionate mobility experts which in ... <a class="profile-link" href="https://www.goodfirms.co/company/mobulous" target="_blank">read more about Mobulous</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Wasfa" class="lazy" data-src="http://assets.goodfirms.co/reviewers/c1e14997ff72840959011ad9b27d1a16.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"They are friendly, professional and prompt!"</div>
                                         <div class="reviewer-info">
@@ -2901,9 +2821,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Neebal, a technology solutions provider, has delivered top of the line solutions across Agro, Pharma, and BFSI verticals. Neebal aims to provide top tier services for API Integration, RPA, and advanced mobility with prime focus on Hyperautomation. Founded in 2010, Neebal is proud recipient of the Deloitte Technology Fa ... <a class="profile-link" href="https://www.goodfirms.co/company/neebal-technologies" target="_blank">read more about Neebal Technologies</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Rohit More" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Customer Centric and Reliable Vendor"</div>
                                         <div class="reviewer-info">
@@ -2971,9 +2888,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Codes Orbit is the organic collaboration between budding Entrepreneurs/business owners and the most highly respected programming team in the world. All aspects are covered, from start to finish mobile / web apps to complex AI development. Codes Orbit Australia has you covered. Talk to Australian owners and lets see you ... <a class="profile-link" href="https://www.goodfirms.co/company/codesorbit-australia" target="_blank">read more about CodesOrbit PVT LTD</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Josh Burwick" class="lazy" data-src="http://assets.goodfirms.co/reviewers/0a9ad8334c4b037c9155154f0a0e0d72.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Excellent experience. The entire team is exceptionally professional and very attentive to client needs. Great problem solvers. Think and adapt quickly"</div>
                                         <div class="reviewer-info">
@@ -3041,9 +2955,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">KPIS Pvt Ltd. is a web development, Mobile App and  and has been established since 2015. We at KPIS are on a mission to help small and medium size business to have an online presence by which they end up visible to their intended audience group and execute your business thought to the real world, by making your site, w ... <a class="profile-link" href="https://www.goodfirms.co/company/kpis-pvt-ltd" target="_blank">read more about KPIS pvt ltd</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Karan Anand" class="lazy" data-src="http://assets.goodfirms.co/reviewers/5bfe2c2db6af4ecd0cd084470309e86e.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Reliable Partnership"</div>
                                         <div class="reviewer-info">
@@ -3114,9 +3025,6 @@
                                     Our expertise in:
                                     - Full Lifecycle Software Ecosystem and the Full-stack Development using the latest technologies. ... <a class="profile-link" href="https://www.goodfirms.co/company/inapps-technology" target="_blank">read more about InApps Technology</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt=" Glen Pearce" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Overall the quality of the app and service is world-class."</div>
                                         <div class="reviewer-info">
@@ -3186,9 +3094,6 @@
 
                                     As an applications development company, we know how to build websites and apps that utilize proper design and programming to build products that ... <a class="profile-link" href="https://www.goodfirms.co/company/next-big-technology-nbt" target="_blank">read more about Next Big Technology(NBT)</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Kshitij Goswami" class="lazy" data-src="http://assets.goodfirms.co/reviewers/b21f6f709773e0b158fbaed73b32e7ea.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Most cooperative staff ever"</div>
                                         <div class="reviewer-info">
@@ -3262,9 +3167,6 @@
 
                                     We assign a task force of seni ... <a class="profile-link" href="https://www.goodfirms.co/company/postindustria-ltd" target="_blank">read more about Postindustria LTD</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Matthiew" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Satisfied with a long-time partner"</div>
                                         <div class="reviewer-info">
@@ -3343,9 +3245,6 @@
 
                                     Started in the year 2011 as Thoughtwaver IT solution is a software development company w ... <a class="profile-link" href="https://www.goodfirms.co/company/brancosoft-private-limited" target="_blank">read more about BrancoSoft Private Limited</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Victoria White" class="lazy" data-src="http://assets.goodfirms.co/reviewers/5e898514378971389c63fda88657d3ac.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"They are reliable, efficient, affordable, and trustworthy."</div>
                                         <div class="reviewer-info">
@@ -3413,9 +3312,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Fluper&nbsp;Ltd.&nbsp;is among the &quot;Leading, Authentic &amp; Committed&quot; Web &amp; Mobile Application Design &amp; Development Agency having a successful, authentic track record of delivering 150+ Apps in span of 4 Years. We provide authentic client testimonials with contact specific to every client&#39;s vert ... <a class="profile-link" href="https://www.goodfirms.co/company/fluper-ltd" target="_blank">read more about Fluper Ltd.</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Alena  Ella" class="lazy" data-src="http://assets.goodfirms.co/reviewers/bc1095ae5715eb6eda7f22308c1cc46c.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Strategic and goal-oriented app development company"</div>
                                         <div class="reviewer-info">
@@ -3483,9 +3379,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">We are an award-winning web and mobile app development company delivering the best-in-class solutions. This top mobile app development company has been successful in garnering the attention of supreme brands like NASSCOM, Scholastic, Seconds, Citrix, Rawbank, Nestle and more. We are one of the leading Android app devel ... <a class="profile-link" href="https://www.goodfirms.co/company/konstant-infosolutions" target="_blank">read more about Konstant Infosolutions</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Bol Cholcham Wurok" class="lazy" data-src="http://assets.goodfirms.co/reviewers/5829-bol-cholcham-wurok.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Great Service, they are highly expertise with their skills!"</div>
                                         <div class="reviewer-info">
@@ -3559,9 +3452,6 @@
                                     Startups
                                     Small B ... <a class="profile-link" href="https://www.goodfirms.co/company/trigma" target="_blank">read more about Trigma</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Rohan Rawat" class="lazy" data-src="http://assets.goodfirms.co/reviewers/2334e248d083940fef201903d40805dc.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Best cloud computing service we ever got by an Trigma"</div>
                                         <div class="reviewer-info">
@@ -3629,9 +3519,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Uplogic Technologies, is a global Web, IT &amp; Mobile App outsourcing company. We are well organized with a team of Professional Experts who has strong skills and expertise in Digital Products. Whether you are Enterprise looking to enhance or a startup looking to take flight off, We enrich you with cutting-edge techno ... <a class="profile-link" href="https://www.goodfirms.co/company/uplogic-technologies-pvt-ltd" target="_blank">read more about Uplogic Technologies Pvt Ltd</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Olatunde Ademoye" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">""</div>
                                         <div class="reviewer-info">
@@ -3699,9 +3586,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">We think big, design smart and develop fast. We create bespoke mobile solutions by evaluating the business aspect of each mobile endeavour and maximizing its potential through Discovery and Digital Innovation. Our extensive forte gained in Android and iOS platform development has made us a reliable partner for both ent ... <a class="profile-link" href="https://www.goodfirms.co/company/techugo" target="_blank">read more about Techugo</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Tajudeen Raji" class="lazy" data-src="http://assets.goodfirms.co/reviewers/501b544802359429f384ff078e2e73c5.png" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Techugo is awesome to work with"</div>
                                         <div class="reviewer-info">
@@ -3769,9 +3653,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">ToXSL Technologies is the top Web and Mobile App Development Company in India that offer customers the full-spectrum of software services for Web Development, Web Design, Mobile App Development, and Software Testing. Established to deliver leading and intelligent technology solutions to businesses, we offer the most cr ... <a class="profile-link" href="https://www.goodfirms.co/company/toxsl-technologies-pvt-ltd" target="_blank">read more about ToXSL Technologies Pvt Ltd</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Aditi" class="lazy" data-src="http://assets.goodfirms.co/reviewers/4fbde09c5da2d43536632bacd265eb16.png" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Perfect Application And Performance"</div>
                                         <div class="reviewer-info">
@@ -3839,9 +3720,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Ajath&nbsp;acts as a catalyst to provide that extra edge to our clients in the competitive market. Ajath Infotech Pvt Ltd is one of the leading Mobile app Development Company in Gurgaon, Delhi, Delhi NCR, Noida, India.&nbsp;&nbsp;We function as a full business partner, offering tech and digital marketing solutions that ... <a class="profile-link" href="https://www.goodfirms.co/company/ajath-infotech-pvt-ltd" target="_blank">read more about Ajath Infotech Pvt Ltd</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Simran Laheri" class="lazy" data-src="http://assets.goodfirms.co/reviewers/daf6e68502fd4c2ab3d5dc1289a7a54d.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"The most trusted firm in the business for premium mobile work!"</div>
                                         <div class="reviewer-info">
@@ -3914,9 +3792,6 @@
                                     Who we are and what we do?
                                     &nb ... <a class="profile-link" href="https://www.goodfirms.co/company/appsquadz-technologies-private-limited" target="_blank">read more about AppSquadz Technologies Private Limited</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="subhash chand" class="lazy" data-src="http://assets.goodfirms.co/reviewers/10304-subhashchand247.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Very responsive &amp; remarkable design skills"</div>
                                         <div class="reviewer-info">
@@ -3984,9 +3859,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Consagous is a premier mobile app development company with expertise in iPhone, Android, Hybrid and Windows App Development. The company has over 10 years of experience of delivering powerful mobile app solutions to clients all across the globe. It provides full array of mobile services from its offices in Chicago (USA ... <a class="profile-link" href="https://www.goodfirms.co/company/consagous-technologies" target="_blank">read more about Consagous Technologies</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Byron Gasaway LSSBB" class="lazy" data-src="http://assets.goodfirms.co/reviewers/5710-byron-gasaway-lssbb.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Complex App, A++ Build by Consagous"</div>
                                         <div class="reviewer-info">
@@ -4056,9 +3928,6 @@
 
                                     Webvolty is a leading Web Development company,in 2016 Year, and includes a team of design, In ... <a class="profile-link" href="https://www.goodfirms.co/company/webvolty-it-solution" target="_blank">read more about Webvolty IT Solution</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Bogdan Duchnowski" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"costmetic Store Mobile and desktop App for my cosmetic store "</div>
                                         <div class="reviewer-info">
@@ -4126,9 +3995,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">We&rsquo;ve&nbsp;worked with 300+ startups, small to medium-sized enterprises and top brands from 15+ different countries.&nbsp;We&#39;ve been&nbsp;empowering them with our&nbsp;digital intelligence and expertise&nbsp;over the past 10 years. We have successfully&nbsp;delivered 1000+&nbsp;Swift and Agile&nbsp;web and mo ... <a class="profile-link" href="https://www.goodfirms.co/company/dedicated-developers" target="_blank">read more about Dedicated Developers</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Damir Brajdic" class="lazy" data-src="http://assets.goodfirms.co/reviewers/c1930bfd861b9455eb0d00191ed25492.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"They delivered consistent high quality, carefully crafted content!"</div>
                                         <div class="reviewer-info">
@@ -4196,9 +4062,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">iCoderz is a leading&nbsp;mobile app development company in India that builds apps for various platforms (Android &amp; iOS). It inaugurated its operations in the year 2009 with a few young and dynamic techno-entrepreneurs with the aim of offering customized services in the area of mobile app development. iCoderz sets  ... <a class="profile-link" href="https://www.goodfirms.co/company/icoderz-solutions-pvt-ltd" target="_blank">read more about iCoderz Solutions Pvt. Ltd.</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Ahmed Shalaby" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"They provided professional technical support!"</div>
                                         <div class="reviewer-info">
@@ -4266,9 +4129,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Siddhi Infosoft&nbsp;has been a leading Web and&nbsp;Mobile app development company&nbsp;in the USA, UK, India, and, Canada for providing digital solutions to every industry sector out there. Founded in 2011, we&rsquo;ve grown with the digital ecosystem to support every stage of the product life cycle. Our web and mobi ... <a class="profile-link" href="https://www.goodfirms.co/company/siddhi-infosoft" target="_blank">read more about Siddhi Infosoft</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Andreas Ziegert" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Good and very quick implementation of the projects"</div>
                                         <div class="reviewer-info">
@@ -4336,9 +4196,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">NineHertz is a leading and fast growing mobile app development company with a core focus on working with prospects having out-of-the-box app ideas. Headquartered in India, the company has satellite offices in Ohio (USA), Dubai and Australia. With its dedicated &amp; technology driven team of 50+ app developers, UI spec ... <a class="profile-link" href="https://www.goodfirms.co/company/the-ninehertz" target="_blank">read more about The NineHertz</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Ravi Shankar" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Nine Hertz - A Great Mobile App Development Company to Work With!"</div>
                                         <div class="reviewer-info">
@@ -4406,9 +4263,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Capermint Technologies is #1 leading mobile game development and mobile app development company. We consider our valued clientele&rsquo;s requirement as the top-most priority. Our head office is located in the rapidly expanding Canadian Quebec province&#39;s city Montreal. We have one more associate office based in Ind ... <a class="profile-link" href="https://www.goodfirms.co/company/capermint-technologies-pvt-ltd" target="_blank">read more about Capermint Technologies Pvt Ltd</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Andras Keltif" class="lazy" data-src="http://assets.goodfirms.co/1418/reviews/1557898338-andras-keltif.png" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Highly satisfied with their services"</div>
                                         <div class="reviewer-info">
@@ -4478,9 +4332,6 @@
 
                                     Wh ... <a class="profile-link" href="https://www.goodfirms.co/company/appschopper" target="_blank">read more about AppsChopper</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Ava Brown" class="lazy" data-src="http://assets.goodfirms.co/reviewers/c308fe9556453479d5b2a9eda6703e25.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"AppsChopper is a Trustworthy Company with Immense Knowledge in Mobile App Development. Highly Recommended!!"</div>
                                         <div class="reviewer-info">
@@ -4548,9 +4399,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">&nbsp;is a global IT service provider having a strong presence in UK, USA, Singapore, and India. The company has the reputation of delivering niche solutions in the areas of web and mobile app development. Octal has repeatedly prescribed quality as its virtue. With the ISO 9001:2015 certification and strict discipline  ... <a class="profile-link" href="https://www.goodfirms.co/company/octal-it-solution" target="_blank">read more about Octal IT Solution</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Lames Thabet" class="lazy" data-src="http://assets.goodfirms.co/reviewers/1391757baae51ac5d132aecd15b27bdf.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"I&#039;m blown away with their great service &amp; deliverables"</div>
                                         <div class="reviewer-info">
@@ -4618,9 +4466,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Turn your business tdeas into reality with XongoLab Technolgies LLP which is NASSCOM certified leading web and mobile development company based in India. It is also recognized as an Indian Startup by Indian Government. With its strength in the knowledge and application of latest technology, it gradually emerged as the  ... <a class="profile-link" href="https://www.goodfirms.co/company/xongolab-technologies-llp" target="_blank">read more about XongoLab Technologies LLP</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="VICTOR LUCAS" class="lazy" data-src="http://assets.goodfirms.co/assets/img/default-reviewer.svg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Quick and Fast Support"</div>
                                         <div class="reviewer-info">
@@ -4688,9 +4533,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">TechGropse&nbsp;is a&nbsp;Mobile App Development Company&nbsp;with a strong team of highly skilled IT experts. Being a leading Mobile App Development Company, We have developed extended expertise in developing Native Mobile Apps&nbsp;for various segments. The company also develops cost-effective&nbsp;Hybrid Mobile Apps ... <a class="profile-link" href="https://www.goodfirms.co/company/techgropse-pvt-ltd" target="_blank">read more about TechGropse Pvt. Ltd.</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Harry Bhasin" class="lazy" data-src="http://assets.goodfirms.co/reviewers/60067-harshpreet.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Development Team I Would Love to Hire"</div>
                                         <div class="reviewer-info">
@@ -4758,9 +4600,6 @@
                             <div class="firm-description">
                                 <p class="firm-short-description">Parangat Technologies stands tall amongst mobile app development giants. Parangat team of top iPad developers pays special attention to communication and requirement analysis in order to understand project complexity which leads to the foundation of a great application/game and helps in creating long term value for the ... <a class="profile-link" href="https://www.goodfirms.co/company/parangat-technologies" target="_blank">read more about Parangat Technologies</a></p>
                                 <div class="firm-top-review">
-                                    <div class="reviewer-image">
-                                        <img alt="Narender Singh" class="lazy" data-src="http://assets.goodfirms.co/reviewers/9312-29narender.jpg" width="32px" height="32px">
-                                    </div>
                                     <div class="review-information">
                                         <div class="review-conclusion">"Excellent knowledge and team work"</div>
                                         <div class="reviewer-info">
@@ -5324,8 +5163,13 @@
                 }
             }
         });
+
+
+
     }
 </script>
 <script data-cfasync="false" defer type="text/javascript" src="https://www.goodfirms.co/static/js/listing.js"></script>
+
+
 </body>
 </html>
