@@ -30,13 +30,14 @@ class HomeController extends Controller
 
     public function test()
     {
-        VarDumper::dump(Cache::driver('memcached')->get('categoryLists'));
-        VarDumper::dump(Cache::driver('listingMemcached')->get('categoryLists'));
+        VarDumper::dump(Cache::store('memcached')->get('categoryLists'));
+        VarDumper::dump(Cache::store('listingMemcached')->get('categoryLists'));
 
-        if (!Cache::driver('listingMemcached')->get('dhaval'))
-            Cache::store('listingMemcached')->put('dhaval', 'test');
+        if (!Cache::store('listingMemcached')->get('rendom_dhaval'))
+            Cache::store('listingMemcached')->put('rendom_dhaval', 'test');
 
-        dd(Cache::driver('listingMemcached')->get('dhaval'));
+        VarDumper::dump(Cache::store('memcached')->get('rendom_dhaval'));
+        dd(Cache::store('listingMemcached')->get('rendom_dhaval'));
 
         return view('home.test');
     }
