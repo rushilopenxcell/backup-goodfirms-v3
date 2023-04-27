@@ -85,8 +85,8 @@ return [
             ],
             'servers' => [
                 [
-                    'host' => env('MEMCACHED_HOST', '127.0.0.1'),
-                    'port' => env('MEMCACHED_PORT', 11211),
+                    'host' => env('LISTING_MEMCACHED_HOST', '127.0.0.1'),
+                    'port' => env('LISTING_MEMCACHED_PORT', 11211),
                     'weight' => 100,
                 ],
             ],
