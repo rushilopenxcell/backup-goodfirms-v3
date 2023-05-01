@@ -346,6 +346,23 @@ if (!function_exists('remove_dom_children')) {
     }
 }
 
+if (!function_exists('extract_first_image')) {
+
+    function extract_first_image(string $content = ''): string
+    {
+        $dom = get_dom_document($content);
+        $images = $dom->getElementsByTagName('img');
+
+        if ($images instanceof DOMNodeList)
+            $image = $images->item(0);
+
+        if (isset($image) && $image instanceof DOMElement)
+            return $image->getAttribute('src');
+        else
+            return '';
+    }
+}
+
 if (!function_exists('is_cacheable_url')) {
 
     function is_cacheable_url(): bool

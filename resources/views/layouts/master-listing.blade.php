@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="ltr">
 <head>
-    @include('layouts.partials.listing-head')
+    @include('layouts.partials.head')
 </head>
 <body>
     @yield('body')
