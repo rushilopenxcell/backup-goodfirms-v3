@@ -4,9 +4,7 @@ namespace App\Models;
 
 use App\Support\ServiceFilters;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Symfony\Component\VarDumper\VarDumper;
 
 class UsersFocus extends App
 {
@@ -18,17 +16,6 @@ class UsersFocus extends App
     public function focus(): BelongsTo
     {
         return $this->belongsTo(Focus::class);
-    }
-
-    /**
-     * Get company's full profile picture url.
-     * @return Attribute
-     */
-    protected function companyPic(): Attribute
-    {
-        return Attribute::make(
-            get: fn ($value) => ( $value == 'service.png' || $value == '' ) ? asset_url('services/service.png', true) : asset_url('services/medium/' . rawurlencode( $value ), true),
-        );
     }
 
     public function scopeFilterQuery(Builder $query, array $queryParameter = []): Builder
