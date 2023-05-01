@@ -20,11 +20,11 @@ use Carbon\Carbon;
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('static/css/listing.css') }}">
+    <link rel="stylesheet" href="{{ url('/static/css/listing.css') }}">
 @endsection
 
 @section('js')
-    <script data-cfasync="false" defer type="text/javascript" src="{{ asset_url('static/js/listing.js') }}"></script>
+    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}"></script>
 @endsection
 
 
