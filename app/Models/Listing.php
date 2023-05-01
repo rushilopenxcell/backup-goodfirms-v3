@@ -3,9 +3,54 @@
 namespace App\Models;
 
 use App\Support\ArrayUtility;
+use Illuminate\Support\Arr;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Listing extends App
 {
+    protected $fillable = ['*'];
+
+    protected $hidden = [
+        'is_sponsor',
+        'is_sponsered',
+        'is_active',
+        'user_id',
+        'company_summary',
+        'short_services',
+        'short_experties',
+        'updated',
+        'total_question',
+        'total_portfolio',
+        'percentage',
+        'video_review',
+        'top_review_id',
+        'research_score',
+        'custom_research_score'
+    ];
+
+    protected static $unguarded = true;
+
+    protected function companyPic(): Attribute
+    {
+        return Attribute::make(
+            set: fn ($value, $attributes) => ( $value == 'service.png' || $value == '' ) ? asset_url('services/service.png', true) : ((!isset($attributes['index'])) ? asset_url('services/medium/' . rawurlencode( $value ), true) : (($attributes['index'] <= 2) ? asset_url('services/general/' . rawurlencode( $value ), true) : asset_url('services/medium/' . rawurlencode( $value ), true))),
+        );
+    }
+
+    protected function finalAverageRating(): Attribute
+    {
+        return Attribute::make(
+            set: fn ($value) => (float) number_format($value, 1, '.', ''),
+        );
+    }
+
+    protected function hourlyRate(): Attribute
+    {
+        return Attribute::make(
+            set: fn ($value) => ($value != 'NA') ? $value . '/hr' : $value,
+        );
+    }
+
     public static function localOrderBYField(): array
     {
         if (request()->query('sort_by', 'any') == 'any') {
@@ -172,7 +217,7 @@ class Listing extends App
             }
         }
 
-        return $companiesList;
+        return Listing::optimizeRegularListCompaniesList($menu, $sectionSlug, $slug, $companiesList);
     }
 
     public static function childListSearch($menu, $sectionSlug, $slug, $childSlug): array
@@ -305,10 +350,10 @@ class Listing extends App
             }
         }
 
-        return $companiesList;
+        return self::optimizeChildListCompaniesList($menu, $sectionSlug, $slug, $childSlug, $companiesList);
     }
 
-    public static function industryListSearch($industryMenu)
+    public static function industryListSearch($industryMenu): array
     {
         $limit = 51;
         $categoryId = $industryMenu['category_id'];
@@ -355,7 +400,7 @@ class Listing extends App
                 $companiesList['total'] = sizeof($companiesList['data']);
         }
 
-        return $companiesList;
+        return self::optimizeIndustryListCompaniesList($industryMenu, $companiesList);
     }
 
     public static function makeSchemaJson($companiesList, $menu): array
@@ -430,5 +475,268 @@ class Listing extends App
         }
 
         return $latestRecordDate;
+    }
+
+    protected static function getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company)
+    {
+        if (!empty($companiesLocations[$company['id']])) {
+
+            if (($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city')) {
+
+                $loc = '';
+
+                if (isset($companiesList['state']) && isset($companiesList['state']['state'])) {
+
+                    $loc = $companiesList['state']['state'];
+                    if ($companiesList['state']['state'] == 'New Jersey')
+                        $loc = 'NJ';
+                }
+
+                if ($loc == '') {
+
+                    if ((isset($companiesLocations[$company['id']]) && isset($companiesLocations[$company['id']]['city_id'])) && !empty($companiesLocations[$company['id']]['city_id']) && isset($cities[$companiesLocations[$company['id']]['city_id']])) {
+                        if (isset($companiesLocations[$company['id']]['country_name']) && !empty($companiesLocations[$company['id']]['country_name']))
+                            return $cities[$companiesLocations[$company['id']]['city_id']] . ", " . country_code_to_country($companiesLocations[$company['id']]['country_name']);
+                        else
+                            return $cities[$companiesLocations[$company['id']]['city_id']];
+                    } elseif (isset($companiesLocations[$company['id']]) && !empty($companiesLocations[$company['id']]['country_name']))
+                        return country_code_to_country($companiesLocations[$company['id']]['country_name']);
+                } else {
+                    if (isset($companiesLocations[$company['id']]) && !empty($companiesLocations[$company['id']]['city_id']) && isset($cities[$companiesLocations[$company['id']]['city_id']]))
+                        return $cities[$companiesLocations[$company['id']]['city_id']] . ", " . $loc;
+                    else
+                        return $loc;
+                }
+
+            } else {
+
+                $tmpcountry = 1;
+                $location = '';
+
+                foreach ($companiesLocations[$company['id']] as $lkey => $lvalue) {
+
+                    if ($lvalue['country_name'] && $tmpcountry <= 2) {
+
+                        if ($tmpcountry == 2)
+                            $location .= ", ";
+
+                        $location .= country_code_to_country($lvalue['country_name']);
+
+                        $tmpcountry++;
+
+                        if ($company['id'] == 816)
+                            break;
+                    }
+                }
+
+                return $location;
+            }
+        } else
+            return '';
+    }
+
+    protected static function getIndustryListingCompanyLocation($companiesLocations, $company): string
+    {
+        $location = '';
+
+        if( !empty( $companiesLocations[ $company['id'] ] ) ) {
+
+            $index = 1;
+            foreach( $companiesLocations[ $company['id'] ] as $companiesLocation ) {
+
+                if( $companiesLocation['country_name'] && $index <= 2 ) {
+
+                    if( $index == 2 )
+                        $location .= ", ";
+
+                    $location .= country_code_to_country($companiesLocation['country_name']);
+                    $index++;
+                }
+            }
+        }
+
+        return $location;
+    }
+
+    protected static function optimizeRegularListCompaniesList($menu, $sectionSlug, $slug, array $companiesList = []): array
+    {
+        if (isset($companiesList['data']) && !empty($companiesList['data'])) {
+
+            $pageNo = (isset($companiesList['current_page'])) ? $companiesList['current_page'] : 0;
+            $limitNo = (isset($companiesList['per_page'])) ? $companiesList['per_page'] : 0;
+            $position = ($pageNo * $limitNo) - $limitNo + 1;
+            $cities = [];
+
+            $sponsorCompaniesIds = ArrayUtility::extract($companiesList['data'], '{n}[sponsor_type>0].id');
+            $companiesListIds = ArrayUtility::extract($companiesList['data'], '{n}.id');
+            $topReviewId = ArrayUtility::extract($companiesList['data'], '{n}[top_review_id>0].top_review_id');
+
+            $companiesList['last_update'] = Listing::getLatestUpdatedRecord($companiesList['data']);
+            $companiesList['isSponsorCompanyExists'] = (!empty($sponsorCompaniesIds));
+
+            $sponsorCompanyUrls = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['focus_id']);
+            $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id']);
+            $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $slug);
+
+            if ($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city') {
+
+                $citiesIds = array_unique(ArrayUtility::extract($companiesLocations, '{n}.city_id'));
+                $cities = City::whereIn('id', $citiesIds)->pluck('city', 'id')->toArray();
+            }
+
+            $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
+            $companyReviews = Arr::map($companyReviews, function ($review) {
+                return (new ListingReview($review))->toArray();
+            });
+
+            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations, $cities) {
+
+                $position = ($position + $index);
+                $profileUrl = route('company.profile', ['slug' => $company['slug']]);
+
+                if ($company['sponsor_type'] > 0)
+                    $sponsorProfileUrl = sponsor_company_url($company['id'], $menu['focus_id'], $menu['parent_focus_id'], $sponsorCompanyUrls, $company['website']);
+                else
+                    $sponsorProfileUrl = $profileUrl;
+
+                $extraParameters = [
+                    'position' => $position,
+                    'profile_url' => $profileUrl,
+                    'sponsor_profile_url' => $sponsorProfileUrl,
+                    'description' => listing_company_description($directoryContent, $company),
+                    'review' => (isset($companyReviews[$company['id']]) && !empty($companyReviews[$company['id']])) ? $companyReviews[$company['id']] : [],
+                    'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company)
+                ];
+
+                $company = Arr::collapse([$company, $extraParameters]);
+                return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
+            });
+        } else
+            $companiesList['last_update'] = today();
+
+        return $companiesList;
+    }
+
+    protected static function optimizeChildListCompaniesList($menu, $sectionSlug, $slug, $childSlug, array $companiesList = []): array
+    {
+        if (isset($companiesList['data']) && !empty($companiesList['data'])) {
+
+            $pageNo = (isset($companiesList['current_page'])) ? $companiesList['current_page'] : 0;
+            $limitNo = (isset($companiesList['per_page'])) ? $companiesList['per_page'] : 0;
+            $position = ($pageNo * $limitNo) - $limitNo + 1;
+            $cities = [];
+            $countrySlug = '';
+
+            if (isset($companiesList['countrySlug']))
+                $countrySlug = $companiesList['countrySlug'];
+
+            $sponsorCompaniesIds = ArrayUtility::extract($companiesList['data'], '{n}[sponsor_type>0].id');
+            $companiesListIds = ArrayUtility::extract($companiesList['data'], '{n}.id');
+            $topReviewId = ArrayUtility::extract($companiesList['data'], '{n}[top_review_id>0].top_review_id');
+
+            $companiesList['last_update'] = Listing::getLatestUpdatedRecord($companiesList['data']);
+            $companiesList['isSponsorCompanyExists'] = (!empty($sponsorCompaniesIds));
+
+            $sponsorCompanyUrls = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['focus_id'], $menu['parent_focus_id']);
+            $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id'], $menu['parent_focus_id']);
+            $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $childSlug, $countrySlug);
+            $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
+
+            if ($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city') {
+
+                $citiesIds = array_unique(ArrayUtility::extract($companiesLocations, '{n}.city_id'));
+                $cities = City::whereIn('id', $citiesIds)->pluck('city', 'id')->toArray();
+            }
+
+            $companyReviews = Arr::map($companyReviews, function ($review) {
+                return (new ListingReview($review))->toArray();
+            });
+
+            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations, $cities) {
+
+                $position = ($position + $index);
+                $profileUrl = route('company.profile', ['slug' => $company['slug']]);
+
+                if ($company['sponsor_type'] > 0)
+                    $sponsorProfileUrl = sponsor_company_url($company['id'], $menu['focus_id'], $menu['parent_focus_id'], $sponsorCompanyUrls, $company['website']);
+                else
+                    $sponsorProfileUrl = $profileUrl;
+
+                $extraParameters = [
+                    'position' => $position,
+                    'profile_url' => $profileUrl,
+                    'sponsor_profile_url' => $sponsorProfileUrl,
+                    'description' => listing_company_description($directoryContent, $company),
+                    'review' => (isset($companyReviews[$company['id']]) && !empty($companyReviews[$company['id']])) ? $companyReviews[$company['id']] : [],
+                    'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company)
+                ];
+
+                $company = Arr::collapse([$company, $extraParameters]);
+                return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
+            });
+
+        } else
+            $companiesList['last_update'] = today();
+
+        return $companiesList;
+    }
+
+    protected static function optimizeIndustryListCompaniesList($industryMenu, array $companiesList = []): array
+    {
+        if (isset($companiesList['data']) && !empty($companiesList['data'])) {
+
+            $pageNo = (isset($companiesList['current_page'])) ? $companiesList['current_page'] : 0;
+            $limitNo = (isset($companiesList['per_page'])) ? $companiesList['per_page'] : 0;
+            $position = ($pageNo * $limitNo) - $limitNo + 1;
+
+
+            $sponsorCompaniesIds = ArrayUtility::extract($companiesList['data'], '{n}[sponsor_type>0].id');
+            $companiesListIds = ArrayUtility::extract($companiesList['data'], '{n}.id');
+            $topReviewId = ArrayUtility::extract($companiesList['data'], '{n}[top_review_id>0].top_review_id');
+
+            $companiesList['last_update'] = Listing::getLatestUpdatedRecord($companiesList['data']);
+            $companiesList['isSponsorCompanyExists'] = (!empty($sponsorCompaniesIds));
+
+            $sponsorCompanyUrls = IndustryLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $industryMenu['category_id'], $industryMenu['industry_id']);
+            $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $industryMenu['category_id'], '', 0);
+            $companiesLocations = Location::getIndustryCompanyLocation($companiesListIds);
+            $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
+
+            $companyReviews = Arr::map($companyReviews, function ($review) {
+                return (new ListingReview($review))->toArray();
+            });
+
+            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations) {
+
+                $position = ($position + $index);
+                $profileUrl = route('company.profile', ['slug' => $company['slug']]);
+
+                if ($company['sponsor_type'] > 0) {
+
+                    $sponsorProfileUrl = $company['website'];
+                    if(isset($sponsorCompanyUrls[$company['id']]))
+                        $sponsorProfileUrl = $sponsorCompanyUrls[$company['id']];
+                } else
+                    $sponsorProfileUrl = $profileUrl;
+
+                $extraParameters = [
+                    'position' => $position,
+                    'profile_url' => $profileUrl,
+                    'sponsor_profile_url' => $sponsorProfileUrl,
+                    'description' => listing_company_description($directoryContent, $company),
+                    'review' => (isset($companyReviews[$company['id']]) && !empty($companyReviews[$company['id']])) ? $companyReviews[$company['id']] : [],
+                    'location' => self::getIndustryListingCompanyLocation($companiesLocations, $company)
+                ];
+
+                $company = Arr::collapse([$company, $extraParameters]);
+                return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
+            });
+        } else
+            $companiesList['last_update'] = today();
+
+        return $companiesList;
     }
 }

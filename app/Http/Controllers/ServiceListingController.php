@@ -226,8 +226,7 @@ class ServiceListingController extends Controller
      */
     public function industryListing(string $categorySlug, $industrySlug = ''): Application|Factory|\Illuminate\Contracts\View\View|RedirectResponse|Redirector|null
     {
-        $companiesList = $relatedCategories = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
-        $latestRecordDate = today();
+        $companiesList = $relatedCategories = [];
 
         $industryMenu = IndustryMenu::where([
             ['category_slug', $categorySlug],
@@ -241,7 +240,6 @@ class ServiceListingController extends Controller
 
             $industryMenu = $industryMenu->toArray();
             $categoryId = $industryMenu['category_id'];
-            $industryId = $industryMenu['industry_id'];
 
             $this->set('listingType', 'industryListing');
             $this->set('category_id', $categoryId);
@@ -256,19 +254,7 @@ class ServiceListingController extends Controller
                 } else
                     $companiesList = Listing::industryListSearch($industryMenu);
 
-                if (!empty($companiesList['data'])) {
-
-                    $sponsorCompaniesIds = ArrayUtility::extract($companiesList['data'], '{n}[sponsor_type>0].id');
-                    $sponsorCompanyUrls = IndustryLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $categoryId, $industryId);
-                    $companiesListIds = ArrayUtility::extract($companiesList['data'], '{n}.id');
-                    $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $categoryId, [], 0);
-                    $companiesLocations = Location::getIndustryCompanyLocation($companiesListIds);
-                    $topReviewId = ArrayUtility::extract($companiesList['data'], '{n}[top_review_id>0].top_review_id');
-                    $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'project_name', 'client_img', 'client_name', 'overall', 'publish_date', 'conclusion', 'position', 'client_company_name', 'short_feedback_summary'])->toArray();
-                    $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
-                    $latestRecordDate = Listing::getLatestUpdatedRecord($companiesList['data']);
-
-                } else {
+                if (!isset($companiesList['data']) || empty($companiesList['data'])) {
 
                     $isRedirect = $this->_emptyPageRedirect(true);
                     if ($isRedirect instanceof RedirectResponse)
@@ -289,12 +275,6 @@ class ServiceListingController extends Controller
 
             $this->set('menu', $industryMenu);
             $this->set('companiesList', $companiesList);
-            $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
-            $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
-            $this->set('directoryContent', $directoryContent);
-            $this->set('companiesLocations', $companiesLocations);
-            $this->set('companyReviews', $companyReviews);
-            $this->set('last_update', $latestRecordDate);
             $this->set('relatedCategories', $relatedCategories);
             $this->set('childMenuList', $menuItems['child']);
             $this->set('parentMenuList', $menuItems['parent']);
@@ -311,12 +291,7 @@ class ServiceListingController extends Controller
 
     protected function _childDirectoryList($menu, $sectionSlug, $slug, $childSlug): Redirector|RedirectResponse|Application|null
     {
-        $cities = [];
-        $focusId = $menu['focus_id'];
-        $categoryId = $menu['category_id'];
-        $parentFocusId = $menu['parent_focus_id'];
-        $companiesList = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
-        $latestRecordDate = today();
+        $companiesList = [];
 
         try {
             if( is_cacheable_url() ) {
@@ -326,33 +301,7 @@ class ServiceListingController extends Controller
             } else
                 $companiesList = Listing::childListSearch($menu, $sectionSlug, $slug, $childSlug);
 
-            if (!empty($companiesList['data'])) {
-
-                Listing::makeSchemaJson($companiesList['data'], $menu);
-                $sponsorCompaniesIds = ArrayUtility::extract($companiesList['data'], '{n}[sponsor_type>0].id');
-                $sponsorCompanyUrls = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $categoryId, $focusId, $parentFocusId);
-                $companiesListIds = ArrayUtility::extract($companiesList['data'], '{n}.id');
-                $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $categoryId, $slug, $focusId, $parentFocusId);
-                $topReviewId = ArrayUtility::extract($companiesList['data'], '{n}[top_review_id>0].top_review_id');
-                $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'project_name', 'client_img', 'client_name', 'overall', 'publish_date', 'conclusion', 'position', 'client_company_name', 'short_feedback_summary'])->toArray();
-                $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
-                $latestRecordDate = Listing::getLatestUpdatedRecord($companiesList['data']);
-                $countrySlug = '';
-
-                if (isset($companiesList['countrySlug']))
-                    $countrySlug = $companiesList['countrySlug'];
-
-                $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $childSlug, $countrySlug);
-
-                if ($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city') {
-
-                    $citiesIds = array_unique(ArrayUtility::extract($companiesLocations, '{n}.city_id'));
-                    $cities = City::whereIn('id', $citiesIds)
-                        ->pluck('city', 'id')
-                        ->toArray();
-                }
-
-            } else {
+            if (!isset($companiesList['data']) || empty($companiesList['data'])) {
 
                 $isRedirect = $this->_emptyPageRedirect(!($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city'));
                 if ($isRedirect instanceof RedirectResponse)
@@ -362,24 +311,13 @@ class ServiceListingController extends Controller
         }
 
         $this->set('companiesList', $companiesList);
-        $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
-        $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
-        $this->set('directoryContent', $directoryContent);
-        $this->set('companyReviews', $companyReviews);
-        $this->set('companiesLocations', $companiesLocations);
-        $this->set('last_update', $latestRecordDate);
-        $this->set('cities', $cities);
 
         return null;
     }
 
     protected function _directoryList($menu, $sectionSlug, $slug): Redirector|RedirectResponse|Application|null
     {
-        $cities = [];
-        $focusId = $menu['focus_id'];
-        $categoryId = $menu['category_id'];
-        $companiesList = $serviceJsonList = $sponsorCompaniesIds = $sponsorCompanyUrls = $companyPercentage = $directoryContent = $companiesLocations = $companyReviews = [];
-        $latestRecordDate = today();
+        $companiesList = [];
 
         try {
 
@@ -390,26 +328,7 @@ class ServiceListingController extends Controller
             } else
                 $companiesList = Listing::regularListSearch($menu, $sectionSlug, $slug);
 
-            if (!empty($companiesList['data'])) {
-
-                $serviceJsonList = Listing::makeSchemaJson($companiesList['data'], $menu);
-                $sponsorCompaniesIds = ArrayUtility::extract($companiesList['data'], '{n}[sponsor_type>0].id');
-                $sponsorCompanyUrls = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $categoryId, $focusId);
-                $companiesListIds = ArrayUtility::extract($companiesList['data'], '{n}.id');
-                $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $categoryId, $slug, $focusId);
-                $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $slug);
-                $topReviewId = ArrayUtility::extract($companiesList['data'], '{n}[top_review_id>0].top_review_id');
-                $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'project_name', 'client_img', 'client_name', 'overall', 'publish_date', 'conclusion', 'position', 'client_company_name', 'short_feedback_summary'])->toArray();
-                $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
-                $latestRecordDate = Listing::getLatestUpdatedRecord($companiesList['data']);
-
-                if ($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city') {
-
-                    $citiesIds = array_unique(ArrayUtility::extract($companiesLocations, '{n}.city_id'));
-                    $cities = City::whereIn('id', $citiesIds)->pluck('city', 'id')->toArray();
-                }
-
-            } else {
+            if (!isset($companiesList['data']) || empty($companiesList['data'])) {
 
                 $isRedirect = $this->_emptyPageRedirect(!($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city'));
                 if ($isRedirect instanceof RedirectResponse)
@@ -418,15 +337,7 @@ class ServiceListingController extends Controller
         } catch (Exception) {
         }
 
-        $this->set('serviceJsonList', $serviceJsonList);
         $this->set('companiesList', $companiesList);
-        $this->set('isSponsorCompanyExists', (!empty($sponsorCompaniesIds)));
-        $this->set('sponsorCompanyUrls', $sponsorCompanyUrls);
-        $this->set('directoryContent', $directoryContent);
-        $this->set('companyReviews', $companyReviews);
-        $this->set('companiesLocations', $companiesLocations);
-        $this->set('last_update', $latestRecordDate);
-        $this->set('cities', $cities);
 
         return null;
     }
