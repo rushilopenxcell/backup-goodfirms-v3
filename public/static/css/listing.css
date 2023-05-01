@@ -1,4 +1,4 @@
-@media (min-width:1025px) { main .container { max-width:1054px; } }
+@media (min-width:1025px) { main .container,#header .container { max-width:1054px; } }
 #header,#software-list-header{border-bottom:1px solid var(--border-color)}
 
 .breadcrumb ul li.last_update{margin-left: auto}
@@ -953,7 +953,7 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
 @media (max-width:1024px) {
     .breadcrumb ul li {width: auto;display: none;}
     .breadcrumb ul li.last_update{display:block;margin-left: unset;}
-    main .container { padding:0 34px }
+    main .container,#header .container { padding:0 34px }
 
     .page-intro-image{display: none}
     .nav-tabs > li{width:auto}
@@ -1100,7 +1100,7 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
 }
 @media (max-width:767px) {
 
-    main .container {padding: 0 20px;}
+    main .container,#header .container {padding: 0 20px;}
     .filter-section{width:100%}
     h2,.service-leaders-matrix h2{font-size:16px;}
 
