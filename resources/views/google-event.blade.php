@@ -5,7 +5,7 @@
     @endpush
 @endif
 @push('inline_js')
-    {{!! $globalSearchEvent !!}}
+    {!! $globalSearchEvent !!}
     {!! $pageViseEvent !!}
 @endpush
 

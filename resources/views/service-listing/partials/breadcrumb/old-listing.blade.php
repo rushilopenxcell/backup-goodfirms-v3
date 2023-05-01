@@ -100,11 +100,9 @@ use Carbon\Carbon;
                 </li>
             @endif
 
-            @if( $last_update )
-                <li class="last_update">
-                    <div>{!! $total_firms !!}&nbsp;&nbsp;|&nbsp;&nbsp;Last updated: {{ Carbon::parse($last_update)->format('M j, Y') }}</div>
-                </li>
-            @endif
+            <li class="last_update">
+                <div>{!! $total_firms !!}&nbsp;&nbsp;|&nbsp;&nbsp;Last updated: {{ Carbon::parse(isset($companiesList['last_update']) ? $companiesList['last_update'] : now())->format('M j, Y') }}</div>
+            </li>
         </ul>
     </div>
 @endsection

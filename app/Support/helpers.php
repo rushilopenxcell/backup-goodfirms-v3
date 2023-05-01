@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Listing;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use App\Support\ServiceFilters;
@@ -69,10 +70,10 @@ if (!function_exists('listing_company_description')) {
      * get company description for service-listing page.
      *
      * @param array $directoryContent
-     * @param array $company
+     * @param array|Listing $company
      * @return string
      */
-    function listing_company_description(array $directoryContent, array $company): string
+    function listing_company_description(array $directoryContent, array|Listing $company): string
     {
         if ((isset($directoryContent) && isset($directoryContent['child_directory_content'])) && isset($directoryContent['child_directory_content'][$company['id']]))
             $description = strip_tags($directoryContent['child_directory_content'][$company['id']]);
