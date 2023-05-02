@@ -9,7 +9,7 @@
     url('../font/Roboto-Regular.svg#Roboto-Regular') format('svg');
     font-weight: 400;
     font-style: normal;
-    font-display: swap;
+    font-display: optional;
 }
 @font-face {
     font-family: 'Roboto';
@@ -21,7 +21,7 @@
     url('../font/Roboto-Medium.svg#Roboto-Medium') format('svg');
     font-weight: 600;
     font-style: normal;
-    font-display: swap;
+    font-display: optional;
 }
 @font-face {
     font-family: 'Roboto';
@@ -33,7 +33,7 @@
     url('../font/Roboto-Medium-Italic.svg#Roboto-Medium-Italic') format('svg');
     font-weight: 500;
     font-style: italic;
-    font-display: swap;
+    font-display: optional;
 }
 :root {
     --background:#EEF5FC;
