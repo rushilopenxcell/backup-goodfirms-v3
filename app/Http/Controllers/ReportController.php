@@ -9,27 +9,6 @@ use Illuminate\Support\Facades\DB;
 
 class ReportController extends Controller
 {
-    function getIdAddress(): ?string
-    {
-        foreach (array('HTTP_CLIENT_IP',
-                     'HTTP_X_FORWARDED_FOR',
-                     'HTTP_X_FORWARDED',
-                     'HTTP_X_CLUSTER_CLIENT_IP',
-                     'HTTP_FORWARDED_FOR',
-                     'HTTP_FORWARDED',
-                     'REMOTE_ADDR') as $key) {
-            if (array_key_exists($key, request()->server()) === true) {
-                foreach (explode(',', request()->server($key)) as $ip) {
-                    $ip = trim($ip);
-                    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false)
-                        return $ip;
-                }
-            }
-        }
-
-        return null;
-    }
-
     public function visitWebsite(Request $request): bool
     {
         if ($request->all()) {
@@ -37,7 +16,7 @@ class ReportController extends Controller
             $data = $request->all();
             if (isset($data['id']) && in_array($data['type'], array('software-profile', 'software-listing', 'service-listing', 'company-profile', 'ppc-service-listing'))) {
 
-                $ip = $this->getIdAddress();
+                $ip = $request->ip();
                 if (in_array($ip, config('global.LOCAL_IP_ADDRESSES')))
                     return false;
 
@@ -76,7 +55,7 @@ class ReportController extends Controller
 
     public function session(Request $request): bool
     {
-        $ip = $this->getIdAddress();
+        $ip = $request->ip();
         if (in_array($ip, config('global.LOCAL_IP_ADDRESSES')))
             return false;
 
@@ -85,7 +64,7 @@ class ReportController extends Controller
             if ($request->all()) {
 
                 $data = $request->all();
-                if (empty($request->server('HTTP_REFERER')) || !isset($data['type']))
+                if (empty($request->server('HTTP_REFERER', '')) || !isset($data['type']))
                     return false;
 
                 $page = $request->server('HTTP_REFERER');
@@ -102,7 +81,7 @@ class ReportController extends Controller
                 } else
                     $insertData = array('ip' => $ip, 'page' => $page, 'type' => $type, 'request_time' => $reqTime);
 
-                DB::connection('mongodb')->collection('session')->insert($insertData);
+                DB::connection('mongodb')->collection('sessions')->insert($insertData);
                 return true;
             }
         }
