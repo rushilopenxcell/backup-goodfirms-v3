@@ -18,6 +18,30 @@
 @endsection
 
 @section('js')
+    @push('inline_js')
+        $(document).on('click', '.visit-website', function(e) {
+            let id = $(this).parents('li.firm-wrapper').attr('entity-id');
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                },
+                url: '{{ route('report.visitWebsite') }}',
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    website: $(this).attr('href'),
+                    id: id,
+                    type: 'service-listing'
+                },
+                type: 'POST',
+                error: function() {
+                    return true;
+                },
+                success: function(msg) {
+                    return true;
+                }
+            });
+        });
+    @endpush
     <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}"></script>
 @endsection
 
