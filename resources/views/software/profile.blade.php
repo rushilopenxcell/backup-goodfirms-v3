@@ -30,7 +30,7 @@
         @endif
 
         @yield('ebooks')
-        @if( isset($software['is_claimed']) && $software['is_claimed'] == 0 )
+        @if( !isset($software['is_claimed']) || (isset($software['is_claimed']) && $software['is_claimed'] != 1 ))
             @yield('notClaimedProfile')
         @endif
     </main>
