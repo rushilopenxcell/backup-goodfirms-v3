@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\Routing\ResponseFactory;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CompaniesController extends Controller
 {
@@ -91,7 +92,7 @@ class CompaniesController extends Controller
             return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'keyClients', 'certificates', 'companyPortfolio', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
     }
 
-    public function resourceDownload(string $slug = ''): Response|Application|RedirectResponse|ResponseFactory
+    public function resourceDownload(string $slug = ''): Response|StreamedResponse|Application|RedirectResponse|ResponseFactory
     {
         if (is_null($slug))
             return redirect()->back()->with('error', 'Invalid URL');
@@ -100,43 +101,41 @@ class CompaniesController extends Controller
         if (!$resource)
             return redirect()->back()->with('error', 'Invalid URL');
 
-        if (!empty($resource->document)) {
+        try {
+            if (!empty($resource->document) && Storage::disk('s3_private_resource')->exists($resource->document)) {
 
-            $user = CheckSSO::user();
-            $resourceDownload = new ResourceDownload();
-            $resourceDownload->resource_id = $resource->_id;
-            $resourceDownload->email = request()->has('email') ? request('email') : ($user->email ? $user->email : '');
-            $resourceDownload->save();
+                $user = CheckSSO::user();
+                $resourceDownload = new ResourceDownload();
+                $resourceDownload->resource_id = $resource->_id;
+                $resourceDownload->email = request()->has('email') ? request('email') : ($user->email ? $user->email : '');
+                $resourceDownload->save();
 
-            try {
-                $downloadLog = new ResourceDownloadLog();
-                $downloadLog->resource_id = $resource->_id;
 
-                if (CheckSSO::checkAnyGuardLogin()) {
-                    if (CheckSSO::activeGuard() == 'reviewer')
-                        $downloadLog->reviewer_id = $user->id;
-                    else
-                        $downloadLog->user_id = $user->id;
-                }
+                    $downloadLog = new ResourceDownloadLog();
+                    $downloadLog->resource_id = $resource->_id;
 
-                $downloadLog->save();
+                    if (CheckSSO::checkAnyGuardLogin()) {
+                        if (CheckSSO::activeGuard() == 'reviewer')
+                            $downloadLog->reviewer_id = $user->id;
+                        else
+                            $downloadLog->user_id = $user->id;
+                    }
 
-                $resource->increment('total_downloads');
-                $this->syncResourceInAlgolia($resource);
+                    $downloadLog->save();
 
-                $assetPath = Storage::disk('s3_private_resource')->url($resource->document);
-                return response('ok')
-                    ->header('Content-Description', 'File Transfer')
-                    ->header('Content-Type', 'pdf')
-                    ->header('Content-Disposition', 'attachment; filename="' . basename($assetPath) . '"')
-                    ->header('Cache-Control', 'must-revalidate')
-                    ->header('Pragma', 'public');
-            } catch (Exception $e) {
+                    $resource->increment('total_downloads');
+                    $this->syncResourceInAlgolia($resource);
 
+                    return Storage::disk('s3_private_resource')->download($resource->document, null, [
+                        'Expires' => 0,
+                        'Cache-Control' => 'must-revalidate',
+                        'Pragma' => 'public'
+                    ]);
+            } else
                 return redirect()->back()->with('error', 'Resource has not been found. Please try again');
-            }
-        } else
+        } catch (Exception) {
             return redirect()->back()->with('error', 'Resource has not been found. Please try again');
+        }
     }
 
     public function syncResourceInAlgolia(Resource $resource)
