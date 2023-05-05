@@ -33,9 +33,9 @@ use App\Http\Controllers\SoftwareCompareController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/dhaval-test', [HomeController::class, 'test']);
-Route::get('/dhaval-test1', [HomeController::class, 'test1']);
+Route::middleware('cache.headers:max_age=3600;public')->group(function () {
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+});
 
 /*
  * Search Page
