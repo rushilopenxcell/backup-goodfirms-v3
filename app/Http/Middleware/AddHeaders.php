@@ -30,6 +30,12 @@ class AddHeaders
                         $preloadAssets .= ' <' . $image . '>; rel=preload; as=image,';
 
                     $preloadAssets .= ' </static/css/listing.css>; rel=preload; as=style, </static/js/listing.js>; rel=preload; as=script';
+
+                    $response->header('Vary', 'Cookie, Accept-Encoding');
+                } elseif ($controller == 'HomeController' && $action == 'index') {
+
+                    $preloadAssets .= ' </static/css/home.css>; rel=preload; as=style, </static/js/home.js>; rel=preload; as=script';
+                    $response->header('Vary', 'Cookie, Accept-Encoding');
                 }
             }
 
