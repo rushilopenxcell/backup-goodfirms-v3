@@ -43,6 +43,11 @@
         </div>
     @endif
     </div>
-    <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $software->website }}">Visit
-        website</a>
+    @if($software->is_featured == 2 || $software->is_sponsored == true)
+        <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}">Visit
+            website</a>
+    @else
+        <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $software->website }}">Visit
+            website</a>
+    @endif
 </div>
