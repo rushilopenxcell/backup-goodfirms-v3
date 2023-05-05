@@ -31,15 +31,15 @@ class AddHeaders
 
                     $preloadAssets .= ' </static/css/listing.css>; rel=preload; as=style, </static/js/listing.js>; rel=preload; as=script';
 
-                    $response->setVary('Cookie, Accept-Encoding', true);
+                    //$response->setVary('Cookie, Accept-Encoding', true);
                 } elseif ($controller == 'HomeController' && $action == 'index') {
 
                     $preloadAssets .= ' </static/css/home.css>; rel=preload; as=style, </static/js/home.js>; rel=preload; as=script';
-                    $response->setVary('Cookie, Accept-Encoding', true);
+                    //$response->setVary('Cookie, Accept-Encoding', true);
                 }
             }
 
-            $response->header('link', rtrim($preloadAssets, ','));
+            $response->header('Link', rtrim($preloadAssets, ','));
         }
 
         return $response;
