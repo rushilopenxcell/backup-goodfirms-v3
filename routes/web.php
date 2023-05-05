@@ -86,7 +86,8 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
  * 2). Directory
  * 3). Profile
  */
-Route::get('/directory/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListing']);
+Route::get('/directory/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListing'])
+    ->middleware('cache.headers:max_age=300;stale_if_error=360;public');
 Route::get('/{seoSlug}/{childSlug?}', [ServiceListingController::class, 'seoListing'])->where('seoSlug', 'seo-agencies');
 Route::get('/{serviceSlug}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'listing'])
     ->where('serviceSlug', 'ecommerce-development-companies|game-development-companies|implementation-services|devops-companies|bot-development|robotic-process-automation|supply-chain-logistics-companies|web-hosting-companies|progressive-web-app|hosting|cloud-computing-companies|software-testing-companies|business-services|translation-services-companies|it-services|bpo|rpo|admin|writing|law-firms|engineering|animation-multimedia|advertising-companies|big-data-analytics|artificial-intelligence|augmented-virtual-reality|internet-of-things|hosting');
