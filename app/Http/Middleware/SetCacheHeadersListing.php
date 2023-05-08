@@ -24,7 +24,7 @@ class SetCacheHeadersListing
             return $response;
         }
 
-        $response->setPublic()->setMaxAge(300)->setStaleIfError(360)->setVary('Cookie, Accept-Encoding', true);
+        $response->setPublic()->setStaleIfError(360)->setVary('Cookie, Accept-Encoding', true);
 
         return $response;
     }
