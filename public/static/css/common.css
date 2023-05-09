@@ -212,7 +212,7 @@ ul.category-menu-list > li.active-menu{border-left-color: var(--orange);backgrou
 
 a.category-menu-title {color: var(--secondary);font-weight:400;width:280px;margin: 0 10px;display: flex;height: 40px;align-items: center;padding:0 12px;justify-content: space-between;}
 .category-menu-list li:nth-child(6){padding-bottom: 0}
-li.category-menu.active-menu > a{background: #FFF7F5);color: var(--orange);}
+li.category-menu.active-menu > a{background: #FFF7F5;color: var(--orange);}
 #software-category-menu a.category-menu-title{width:auto}
 .category-inner-arrow{display:none}
 .mega-sub-menu {display: none;border-left: 1px solid var(--border-color);width:270px;position: absolute;right: -270px;top: 0px;bottom: 0}
