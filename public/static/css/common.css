@@ -210,7 +210,7 @@ a.shortlists-link{display: flex;height: 32px;justify-content: center;align-items
 ul.category-menu-list > li {width: 276px;font-size: 15px;margin-bottom: 10px;padding-left:0px;border-left:2px solid var(--white);padding-right:0px}
 ul.category-menu-list > li.active-menu{border-left-color: var(--orange);background:#FFF7F5}
 
-a.category-menu-title {color: var(--secondary);font-weight:400;width:280px;margin: 0 10px;display: flex;height: 40px;align-items: center;padding:0 12px;justify-content: space-between;}
+a.category-menu-title {color:var(--secondary);font-weight:400;width:280px;margin: 0 10px;display: flex;height: 40px;align-items: center;padding:0 12px;justify-content: space-between;}
 .category-menu-list li:nth-child(6){padding-bottom: 0}
 li.category-menu.active-menu > a{background: #FFF7F5;color: var(--orange);}
 #software-category-menu a.category-menu-title{width:auto}
