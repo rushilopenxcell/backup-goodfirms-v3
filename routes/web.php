@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\ShortlistController;
 use App\Http\Controllers\CompaniesController;
 use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\ResearchesController;
@@ -256,3 +257,9 @@ Route::get('/sitemap-standalone.xml', [SitemapController::class, 'standalone'])-
  * Old cakephp software review url redirect
  */
 Route::get('/software_reviews/add/{softwareSlug}/{id?}', [SoftwareReviewController::class, 'oldSoftwareReviewUrl'])->name('software.oldReviewUrl');
+
+//Shortlist Routes
+Route::get('/company-shortlist/', [ShortlistController::class, 'listCompanyShortlist']);
+Route::get('/company-shortlist/{companyProfile}', [ShortlistController::class, 'shortlistCompany'])->name('shortlist.company');
+Route::get('/software-shortlist/', [ShortlistController::class, 'listSoftwareShortlist']);
+Route::get('/software-shortlist/{software}', [ShortlistController::class, 'shortlistSoftware'])->name('shortlist.software');
