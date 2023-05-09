@@ -58,6 +58,6 @@
 <link rel="shortcut icon" href="{{ asset_url('static/img/favicon.ico') }}">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
 
-<link rel="stylesheet" href="{{ url('/static/css/common.min.css') }}">
+<link rel="stylesheet" href="{{ url('/static/css/common.css') }}">
 
 @yield('head_css')
