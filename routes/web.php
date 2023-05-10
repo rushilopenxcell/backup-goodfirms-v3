@@ -87,7 +87,7 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
  * 2). Directory
  * 3). Profile
  */
-Route::middleware('cache.headers.listing')->group(function () {
+//Route::middleware('cache.headers.listing')->group(function () {
 
     Route::get('/directory/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListing']);
     Route::get('/{seoSlug}/{childSlug?}', [ServiceListingController::class, 'seoListing'])->where('seoSlug', 'seo-agencies');
@@ -96,7 +96,7 @@ Route::middleware('cache.headers.listing')->group(function () {
     Route::get('/{categorySlug}/{industrySlug?}', [ServiceListingController::class, 'industryListing'])
         ->where('categorySlug', 'app-development|top-software-development-companies|top-website-development-companies|top-web-design-companies|blockchain-technology-companies|digital-marketing-companies')
         ->name('service.listing.industry');
-});
+//});
 Route::post('/company/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('company.claimProfile');
 Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
 Route::get('/company/{slug}', [CompaniesController::class, 'view'])->name('company.profile');
