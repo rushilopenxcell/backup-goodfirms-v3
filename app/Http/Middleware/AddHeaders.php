@@ -29,11 +29,12 @@ class AddHeaders
                     if (!empty($image = extract_first_image($response)))
                         $preloadAssets .= ' <' . $image . '>; rel=preload; as=image,';
 
-                    $preloadAssets .= ' <https://assets.goodfirms.co/images/firm-empty-star.svg>; rel=preload; as=image, <https://assets.goodfirms.co/images/firm-arrow-right.svg>; rel=preload; as=image, <https://assets.goodfirms.co/images/icon-visit-website.svg>; rel=preload; as=image, </static/css/listing.css>; rel=preload; as=style, </static/js/listing.js>; rel=preload; as=script';
-                }
+                    $preloadAssets .= ' </static/css/listing.css>; rel=preload; as=style, </static/js/listing.js>; rel=preload; as=script';
+                } elseif ($controller == 'HomeController' && $action == 'index')
+                    $preloadAssets .= ' </static/css/home.css>; rel=preload; as=style, </static/js/home.js>; rel=preload; as=script';
             }
 
-            $response->header('link', rtrim($preloadAssets, ','));
+            $response->header('Link', rtrim($preloadAssets, ','));
         }
 
         return $response;
