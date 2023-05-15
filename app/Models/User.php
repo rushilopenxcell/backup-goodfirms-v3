@@ -79,15 +79,4 @@ class User extends Authenticatable implements MustWelcomeEmail
     {
         $this->notify(new ResetPasswordNotification($token));
     }
-
-    //relations
-    function shortlistedCompanies()
-    {
-        return $this->hasMany(CompanyShortlist::class, 'user_id', 'company_id');
-    }
-
-    function shortlistedSoftwares()
-    {
-        return $this->hasMany(SoftwareShortlist::class, 'user_id', 'software_id');
-    }
 }
