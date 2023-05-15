@@ -52,4 +52,14 @@ class StaticPagesController extends Controller
     {
         return view('static-pages.boost-your-profile');
     }
+
+    public function menu(): View|Factory|string|Application
+    {
+        if (request()->has('t') && request()->query('t', '') == 'software')
+            return view('layouts.partials.software-menu');
+        elseif (request()->has('t') && request()->query('t', '') == 'service')
+            return view('layouts.partials.service-menu');
+        else
+            return view('layouts.partials.software-menu');
+    }
 }

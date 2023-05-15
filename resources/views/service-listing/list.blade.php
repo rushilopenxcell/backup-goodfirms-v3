@@ -17,7 +17,7 @@
                         @foreach ($companiesList['data'] as $company)
 
                             @if(isset($companiesList['isSponsorCompanyExists']) && $companiesList['isSponsorCompanyExists'])
-                                @if (!$loop->last && $company->sponsor_type <= 0 && (($pageNo == 1 && $sponsorEnd == 0) && request()->query('sort_by') != '1' ))
+                                @if ((!$loop->last && !$loop->first) && $company->sponsor_type <= 0 && (($pageNo == 1 && $sponsorEnd == 0) && request()->query('sort_by') != '1' ))
                                     <li class="call-to-action-banner">
                                         <div class="cta-wrapper firm-wrapper">
                                             <div class="cta-information">
