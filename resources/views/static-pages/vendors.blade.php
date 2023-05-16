@@ -325,7 +325,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('/static/css/static.css') }}">
+    <link rel="stylesheet" href="{{ url('/static/css/static.css') }}">
 @endsection
 @section('js')
     <script type="text/javascript" src="{{ asset_url('/static/js/carousel.js') }}"></script>
