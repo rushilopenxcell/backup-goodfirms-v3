@@ -1121,7 +1121,7 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     .cta-wrapper.firm-wrapper,.provider-helper{padding: 20px 25px 25px 25px;}
     .cta-information p, .provider-helper p{line-height: inherit}
     .cta-wrapper.firm-wrapper{background:none}
-    .provider-helper{background:var(--background) url(https://assets.goodfirms.co/images/list-bottom-banner-mobile.svg) no-repeat  100% 100%;}
+    .provider-helper{background:var(--background) url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="168" height="109"><path d="M91 109V78l-40.556 31H91z" fill="%23ffb7a0"/><path d="M133.557 109L93 78v31h40.557zm34.442 0v-8.509L156.649 109h11.35z" fill="%239cbcf9"/><path d="M49.104 109L92 76.013 40.782 36l-.713 73h9.035z" fill="%237f8ba4"/><path d="M144 109V36L93 75.898 136.174 109H144zm9.979 0l14.02-10.542V52.88L146 36v73h7.979z" fill="%23ffb7a0"/><path d="M0 60.499L29 83V38zM120 2l18 14V0h-15.453z" fill="%237f8ba4"/><path d="M167.999 42.926V.001l-.05-.001L140 21.416l27.999 21.51z" fill="%23ffb7a0"/></svg>') no-repeat  100% 100%}
     .related-service a{font-size:14px}
     .related-services-wrapper h2,.buyers-guide-wrapper h2, .faqs-wrapper h2{font-size:20px}
     .faq-questions-title{font-size:15px;font-weight: 600;}
