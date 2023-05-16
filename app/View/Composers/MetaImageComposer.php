@@ -15,6 +15,8 @@ class MetaImageComposer
      */
     public function compose(View $view): View
     {
+        $isEnableCategoryMenu = $isEnableSoftwareCategoryMenu = false;
+        $isEnableServiceCategoryMenu = true;
         $ogImage = asset_url('static/img/goodfirms-social-share.jpg', true);
         $ogImageWidth = '650';
         $ogImageHeight = '350';
@@ -44,6 +46,7 @@ class MetaImageComposer
                 }
             } else if ($controller == 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing'])) {
 
+                $isEnableCategoryMenu = true;
                 $menu = Arr::get($view->gatherData(), 'menu', []);
                 if (isset($menu['directory_img']) && !empty($menu['directory_img'])) {
 
@@ -53,6 +56,8 @@ class MetaImageComposer
                 }
             } else if ($controller == 'SoftwareListingController' && $action == 'index') {
 
+                $isEnableServiceCategoryMenu = false;
+                $isEnableSoftwareCategoryMenu = true;
                 $menu = Arr::get($view->gatherData(), 'softwareCategory', collect());
                 if (isset($menu->directory_img) && !empty($menu->directory_img)) {
 
@@ -64,6 +69,9 @@ class MetaImageComposer
         }
 
         $view->with([
+            'isEnableCategoryMenu' => $isEnableCategoryMenu,
+            'isEnableServiceCategoryMenu' => $isEnableServiceCategoryMenu,
+            'isEnableSoftwareCategoryMenu' => $isEnableSoftwareCategoryMenu,
             'ogImage' => $ogImage,
             'ogImageWidth' => $ogImageWidth,
             'ogImageHeight' => $ogImageHeight
