@@ -36,7 +36,7 @@ class ServiceReviewController extends Controller
         if ($id) {
             if (ctype_digit($id)) {
                 $company = CompanyProfile::where('is_active', true)->where('id', $id)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating']);
-                if ($company) {
+                if ($company && $current_userId) {
                     $reviewRecord = CheckSSO::user()->companyReview($company->id)->first(['id','publish_status']);
                     if(!is_null($reviewRecord))
                     {
@@ -50,7 +50,7 @@ class ServiceReviewController extends Controller
                 }
             } else {
                 $software = Software::where('is_active', true)->where('_id', $id)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average']);
-                if ($software) {
+                if ($software && $current_userId) {
 
                     $reviewRecord =  SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
                     if(!is_null($reviewRecord))
