@@ -4,9 +4,9 @@
     <div class="firm-header-wrapper">
         <a class="firm-logo {!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $company->sponsor_profile_url }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
             @if($loop->iteration <= 1)
-                <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="65px" height="65px"/>
+                <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" loading="lazy" width="65px" height="65px"/>
             @else
-                <img alt="{{ $company->company_name }}" class="lazy" data-src="{{ $company->company_pic }}" width="65px" height="65px"/>
+                <img alt="{{ $company->company_name }}" data-src="{{ $company->company_pic }}" loading="lazy" class="lazy" width="65px" height="65px"/>
             @endif
         </a>
         <h3>
