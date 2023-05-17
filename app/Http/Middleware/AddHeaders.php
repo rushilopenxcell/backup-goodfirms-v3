@@ -26,10 +26,10 @@ class AddHeaders
 
                 if (in_array($controller, ['ServiceListingController', 'SoftwareListingController']) && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'index'])) {
 
-                    $preloadAssets .= ' </static/css/listing.css>; rel=preload; as=style, </static/js/listing.js>; rel=preload; as=script, ';
+                    $preloadAssets .= ' </static/css/listing.css>; rel=preload; as=style, </static/js/listing.js>; rel=preload; as=script';
 
-                    if ($controller != 'SoftwareListingController' && !empty($image = extract_first_image($response)))
-                        $preloadAssets .= ' <' . $image . '>; rel=preload; as=image';
+                    /*if ($controller != 'SoftwareListingController' && !empty($image = extract_first_image($response)))
+                        $preloadAssets .= ' <' . $image . '>; rel=preload; as=image';*/
 
                 } elseif (
                     ($controller == 'ResearchesController' && in_array($action, ['index', 'resourceByCategory', 'resourceBySoftwareCategory', 'view'])) ||
