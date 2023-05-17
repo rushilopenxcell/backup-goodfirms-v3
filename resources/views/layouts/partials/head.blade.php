@@ -55,7 +55,7 @@
 
 <meta property="fb:app_id" content="208589359595574"/>
 
-<link rel="shortcut icon" href="{{ url('static/icons/favicon-32x32.png') }}" type="image/png">
+<link rel="shortcut icon" href="{{ url('static/icons/favicon.png') }}" type="image/png">
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-120x120.png') }}" type="application/octet-stream" sizes="120x120">
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-152x152.png') }}" type="application/octet-stream" sizes="152x152">
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-167x167.png') }}" type="application/octet-stream" sizes="167x167">
