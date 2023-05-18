@@ -2,6 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="ltr">
 <head>
     @include('layouts.partials.head')
+    <meta name="robots" content="noindex, nofollow" />
 </head>
 <body>
     @yield('body')
@@ -20,6 +21,6 @@
             }
         </script>
     @endif
-    <script data-cfasync="false" async src="https://www.googletagmanager.com/gtag/js?id=G-Y4LXXPPS4N"></script>
+    <script data-cfasync="false" defer src="https://www.googletagmanager.com/gtag/js?id=G-Y4LXXPPS4N"></script>
 </body>
 </html>
