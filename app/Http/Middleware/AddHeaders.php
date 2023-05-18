@@ -28,9 +28,6 @@ class AddHeaders
 
                     $preloadAssets .= ' </static/css/listing.css>; rel=preload; as=style, </static/js/listing.js>; rel=preload; as=script';
 
-                    if($action == 'oldListingTest')
-                        $preloadAssets = '<https://assets.goodfirms.co>; rel=preconnect, <https://www.googletagmanager.com>; rel=preconnect, <https://www.google-analytics.com>; rel=preconnect, <https://static.cloudflareinsights.com>; rel=preconnect, </static/font/Roboto-Medium.woff2>; rel=preload; as=font; crossorigin, </static/font/Roboto-Regular.woff2>; rel=preload; as=font; crossorigin, </static/font/Roboto-Medium-Italic.woff2>; rel=preload; as=font; crossorigin, </static/css/common.min.css>; rel=preload; as=style, </static/css/listing.css>; rel=preload; as=style, </static/js/common-test.js>; rel=preload; as=script, </static/js/listing-test.js>; rel=preload; as=script';
-
                     /*if ($controller != 'SoftwareListingController' && !empty($image = extract_first_image($response)))
                         $preloadAssets .= ' <' . $image . '>; rel=preload; as=image';*/
 
