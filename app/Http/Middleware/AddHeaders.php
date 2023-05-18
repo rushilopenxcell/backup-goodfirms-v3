@@ -47,7 +47,8 @@ class AddHeaders
                         $preloadAssets .= ', </static/css/boost.css>; rel=preload; as=style';
                     if (in_array($action, ['whyGoodfirms', 'buildYourProfile']))
                         $preloadAssets .= ', </static/js/carousel.js>; rel=preload; as=script';
-                }
+                } elseif ($controller == 'GlossariesController')
+                    $preloadAssets .= ', </static/css/glossary.css>; rel=preload; as=style';
             }
 
             $links = rtrim($preloadAssets, ',');
