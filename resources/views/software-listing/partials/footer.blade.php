@@ -11,7 +11,7 @@
         $buyersQuestions = $buyersAnswers = $faqQuestions = $faqAnswers = [];
         $isBuyresGuide = $isFaqs = $isRelatedCategories = false;
         $buyersBG = $faqsBG = $relatedBG = 'system-bg';
-        if(!in_array($softwareCategory->slug, array('accounting-software', 'order-management-software', 'school-management-software', 'shipping-software', 'learning-management-system-software', 'construction-management-software', 'payroll-software', 'email-marketing-software', 'help-desk-software', 'document-management-software', 'live-chat-software', 'ecommerce-software', 'video-making-software', 'video-conferencing-software', 'rental-software', 'call-tracking-software', 'mind-mapping-software', 'reservation-software', 'training-software', 'appointment-scheduling-software', 'scheduling-software', 'collaboration-software', 'applicant-tracking-software', 'crm-software','warehouse-management-software','erp-software','marketing-automation-software')))
+        if(!in_array($softwareCategory->slug, array('accounting-software', 'order-management-software', 'school-management-software', 'shipping-software', 'learning-management-system-software', 'email-marketing-software', 'live-chat-software', 'ecommerce-software', 'video-making-software', 'video-conferencing-software', 'rental-software', 'call-tracking-software', 'mind-mapping-software', 'reservation-software', 'training-software', 'appointment-scheduling-software', 'scheduling-software', 'collaboration-software', 'applicant-tracking-software', 'crm-software','warehouse-management-software','erp-software','marketing-automation-software', 'point-of-sale-software', 'crm-software', 'project-management-software', 'business-intelligence-software')))
         {
             if((isset($softwareCategory->question) && !empty($softwareCategory->question)) && (isset($softwareCategory->answer) && !empty($softwareCategory->answer)))
             {
@@ -21,7 +21,7 @@
                      $isBuyresGuide = true;
             }
         }
-        if(!in_array($softwareCategory->slug, array('shipping-software', 'learning-management-system-software', 'construction-management-software', 'payroll-software', 'project-management-software', 'email-marketing-software', 'help-desk-software', 'document-management-software', 'live-chat-software', 'ecommerce-software')))
+        if(!in_array($softwareCategory->slug, array('shipping-software', 'learning-management-system-software', 'project-management-software', 'email-marketing-software', 'live-chat-software', 'ecommerce-software', 'point-of-sale-software', 'crm-software', 'project-management-software', 'business-intelligence-software', 'collaboration-software')))
         {
             if(isset($softwareCategory->faq_question) && !empty($softwareCategory->faq_question) && isset($softwareCategory->faq_answer) && !empty($softwareCategory->faq_answer))
             {
