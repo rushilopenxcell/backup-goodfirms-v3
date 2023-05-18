@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Exception;
 use App\Models\Menu;
 use App\Models\Listing;
+//use Illuminate\Support\Facades\Session;
 use Illuminate\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
@@ -99,6 +100,79 @@ class ServiceListingController extends Controller
         }
 
         return view('service-listing.index');
+    }
+
+    public function oldListingTest($sectionSlug = '', $categorySlug = '', $slug = '', $childSlug = ''): \Illuminate\Contracts\View\View|Factory|Application|Redirector|RedirectResponse
+    {
+        if (str_starts_with($childSlug, 'page:') || str_starts_with($slug, 'page:')) {
+
+            if(($page = (int) str_replace('page:', '', $childSlug)) > 1)
+                return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page, 301);
+
+            if(($page = (int) str_replace('page:', '', $slug)) > 1)
+                return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page, 301);
+
+            return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')), 301);
+        }
+
+        $menu = Menu::checkPlatform($sectionSlug, $categorySlug, $slug, $childSlug);
+
+        if (!$menu)
+            abort(404);
+
+        $this->set('menu', $menu);
+        $this->set('type', $sectionSlug);
+        $this->set('slug', $slug);
+        $this->set('ptype', $categorySlug);
+        $this->set('parent_slug', $menu['tab_links']['directory']);
+        $this->set('tablinks', $menu['tab_links']);
+        $this->set('parent_type', $menu['parent_section_slug']);
+        $this->set('secondlevel_parent_section', $menu['second_level_parent_section']);
+        $this->set('category_id', $menu['category_id']);
+        $this->set('focus_id', $menu['focus_id']);
+        $this->set('parent_focus_id', $menu['parent_focus_id']);
+        $this->set('google_ads', true);
+        $this->set('child_slug', '');
+        $this->set('metaTitle', $menu['meta_title']);
+        $this->set('metaDescription', $menu['meta_description']);
+        $this->set('metaKeywords', $menu['meta_keywords']);
+
+        if ($childSlug)
+            $this->set('child_slug', $childSlug);
+
+        if (isset($menu['related_categories']) && !empty($menu['related_categories'])) {
+
+            $relatedCategories = json_encode(Arr::where(json_decode($menu['related_categories']), function ($value) use ($menu) {
+                return ($value != $menu['id']);
+            }));
+            $relatedCategories = Menu::relatedCategories($relatedCategories);
+            $this->set('relatedCategories', $relatedCategories);
+        }
+
+        if (!empty($childSlug))
+            $result = $this->_childDirectoryList($menu, $sectionSlug, $slug, $childSlug);
+        else
+            $result = $this->_directoryList($menu, $sectionSlug, $slug);
+
+        if ($result instanceof RedirectResponse)
+            return $result;
+
+        if (!empty($slug)) {
+            if ($sectionSlug == 'country') {
+
+                $specialCountries = array('ae' => 'uae', 'gb' => 'uk', 'us' => 'usa','in'=>'india');
+                $slug = strtolower($slug);
+
+                if (in_array($slug, $specialCountries))
+                    $slug = array_search($slug, $specialCountries);
+
+                $this->set('country_slug', strtolower($slug));
+            }
+
+        }
+
+        //Session::flash('success', 'This is a successful flash message');
+        return view('service-listing-test.index');
     }
 
     /**

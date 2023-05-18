@@ -88,6 +88,7 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
  */
 //Route::middleware('cache.headers.listing')->group(function () {
 
+    Route::get('/directory-test/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListingTest']);
     Route::get('/directory/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListing']);
     Route::get('/{seoSlug}/{childSlug?}', [ServiceListingController::class, 'seoListing'])->where('seoSlug', 'seo-agencies');
     Route::get('/{serviceSlug}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'listing'])
