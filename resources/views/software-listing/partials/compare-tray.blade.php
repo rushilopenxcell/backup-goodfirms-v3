@@ -7,7 +7,7 @@
                         <div class="compare-bottom-tray-container">
                             <div class="compare-drawer-thumbnail-row">
                                 <div class="compare-drawer-thumbnail-column">
-                                    <button class="compare-drawer-thumbnail-remove-button">
+                                    <button class="compare-drawer-thumbnail-remove-button" aria-label="remove button">
                                         <i class="thumbnail-remove-icon"></i>
                                     </button>
                                     <div class="compare-drawer-logo-wrapper">
@@ -24,7 +24,7 @@
                                     <button class="compare-drawer-remove-button">Clear All</button>
                                 </div>
                                 <div class="compare-button-wrapper">
-                                    <a class="compare-drawer-compare-button hide" href="" target="_self">
+                                    <a class="compare-drawer-compare-button hide" href="javascript:;" target="_self">
                                         <div class="compare-button-text">Compare</div>
                                     </a>
                                 </div>
