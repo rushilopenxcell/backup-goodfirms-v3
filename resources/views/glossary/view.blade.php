@@ -24,7 +24,7 @@
                     <h2 class="glossary-question">{{ $glossaryDetail->question }}</h2>
                     <p class="glossary-answer">{{ $glossaryDetail->content }}</p>
                     <div class="glossary-image">
-                        <img alt="{{ $glossaryDetail->title }}" data-src="{{ asset_url('glossary/' . $glossaryDetail->image, true) }}" loading="lazy" class="img-responsive lazy">
+                        <img alt="{{ $glossaryDetail->title }}" data-src="{{ asset_url('glossary/' . $glossaryDetail->image, true) }}" loading="lazy" class="img-responsive lazy" width="400" height="221">
                     </div>
                     <div class="glossary-detail">
                         {!! $glossaryDetail->description !!}
