@@ -2,8 +2,11 @@
     <section class="testimonial-wrapper">
         <div class="container">
             <div class="testimonial-images">
-                <img alt="Timour Procopovich's Testimonial" class="web" loading="lazy" src="{{asset_url('images/home-testimonial.png', true)}}" width="306" height="408" />
-                <img alt="Timour Procopovich's Testimonial" class="mobile" loading="lazy"  src="{{asset_url('images/m-home-testimonial.png', true)}}" width="344" height="225" />
+                <picture>
+                    <source media="(min-width:1025px)" srcset="{{asset_url('images/home-testimonial.png', true)}}">
+                    <source media="(min-width:320px)" srcset="{{asset_url('images/m-home-testimonial.png', true)}}">
+                    <img src="{{asset_url('images/home-testimonial.png', true)}}" alt="Timour Procopovich's Testimonial" style="width:auto;">
+                </picture>
             </div>
             <figure>
                 <blockquote>
