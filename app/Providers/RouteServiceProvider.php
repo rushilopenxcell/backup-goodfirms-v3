@@ -55,13 +55,11 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function removeIndexPHPFromURL()
     {
-        if (Str::contains(request()->getRequestUri(), '/index.php/')) {
-            $url = str_replace('index.php/', '', request()->getRequestUri());
-
-            if (strlen($url) > 0) {
-                header("Location: $url", true, 301);
-                exit;
-            }
+        if (Str::contains(request()->getRequestUri(), 'index.php'))
+        {
+            $new_uri = preg_replace('#index\.php\/?#', '', request()->getRequestUri());
+            header('Location: '.$new_uri, TRUE, 301);
+            exit;
         }
     }
 }
