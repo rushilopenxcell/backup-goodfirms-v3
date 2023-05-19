@@ -62,6 +62,6 @@
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-180x180.png') }}" type="application/octet-stream" sizes="180x180">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
 
-<link rel="stylesheet" href="{{ url('/static/css/common.min.css') }}">
+<link rel="stylesheet" href="{{ url('static/css/common.min.css') }}">
 
 @yield('head_css')
