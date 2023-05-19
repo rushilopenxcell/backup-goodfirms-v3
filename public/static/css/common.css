@@ -1,25 +1,3 @@
-/* FONT */
-@font-face {
-    font-display: swap;
-    font-family: Roboto;
-    font-style: normal;
-    font-weight: 400;
-    src: url("../font/roboto-latin-regular.woff2") format("woff2");
-}
-@font-face {
-    font-display: swap;
-    font-family: Roboto;
-    font-style: normal;
-    font-weight: 600;
-    src: url("../font/roboto-latin-medium.woff2") format("woff2");
-}
-@font-face {
-    font-display: swap;
-    font-family: Roboto;
-    font-style: italic;
-    font-weight: 500;
-    src: url("../font/roboto-latin-medium-italic.woff2") format("woff2");
-}
 :root {
     --background:#EEF5FC;
     --primary: #3A7AF3;
@@ -641,4 +619,26 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
     .call-to-action-slide{justify-content: center;align-items: center;padding: 30px 0;height: auto;}
     .call-to-action-slide .close-slide{right: 15px;top: 15px;}
     .cta-graphics{position: static;margin-top: 20px;}
+}
+/* FONT */
+@font-face {
+    font-display: swap;
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: 400;
+    src: url("../font/roboto-latin-regular.woff2") format("woff2");
+}
+@font-face {
+    font-display: swap;
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: 600;
+    src: url("../font/roboto-latin-medium.woff2") format("woff2");
+}
+@font-face {
+    font-display: swap;
+    font-family: Roboto;
+    font-style: italic;
+    font-weight: 500;
+    src: url("../font/roboto-latin-medium-italic.woff2") format("woff2");
 }
