@@ -101,7 +101,7 @@ return [
             'LISTING-CLAIM-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
             'SOFTWARE-LISTING-CLAIM-PROFILE'        => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com',
             'LISTING-CHANGE-USERNAME'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
-            'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com'
+            'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'vivek@goodfirms.com'
         ]
     ],
 
