@@ -1,7 +1,7 @@
 @section('defaultHeader')
     <section id="header">
         <div class="container">
-            @if(\App\Http\Middleware\CheckSSO::activeGuard() == null)
+            @if(\App\Http\Middleware\CheckSSO::activeGuard() == null && empty($software) && empty($company))
                 <div class="leave-review-heading">
                     <h2>Join 60,000+ unbiased reviewers by sharing your experience</h2>
                     <p>Your reviews help buyers in making informed decisions.</p>

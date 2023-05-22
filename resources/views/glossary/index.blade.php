@@ -11,7 +11,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('/static/css/glossary.css') }}">
+    <link rel="stylesheet" href="{{ url('/static/css/glossary.css') }}">
 @endsection
 
 @section('js')

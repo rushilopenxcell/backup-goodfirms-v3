@@ -3,24 +3,17 @@
 namespace App\Http\Controllers;
 
 use Exception;
-use App\Models\City;
 use App\Models\Menu;
-use App\Models\Review;
 use App\Models\Listing;
-use App\Models\Location;
 use Illuminate\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
 use App\Models\IndustryMenu;
-use App\Support\ArrayUtility;
 use App\Support\ServiceFilters;
 use Illuminate\Routing\Redirector;
-use App\Models\CompanyLocationUrl;
-use App\Models\IndustryLocationUrl;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
-use App\Models\CompanyDirectoryContent;
 use Illuminate\Contracts\Foundation\Application;
 
 class ServiceListingController extends Controller
@@ -38,9 +31,12 @@ class ServiceListingController extends Controller
      */
     public function oldListing($sectionSlug = '', $categorySlug = '', $slug = '', $childSlug = ''): \Illuminate\Contracts\View\View|Factory|Application|Redirector|RedirectResponse
     {
-        if (str_starts_with($childSlug, 'page:')) {
+        if (str_starts_with($childSlug, 'page:') || str_starts_with($slug, 'page:')) {
 
             if(($page = (int) str_replace('page:', '', $childSlug)) > 1)
+                return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page, 301);
+
+            if(($page = (int) str_replace('page:', '', $slug)) > 1)
                 return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page, 301);
 
             return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')), 301);

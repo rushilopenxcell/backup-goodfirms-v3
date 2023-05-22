@@ -1,27 +1,40 @@
-@include('layouts.partials.service-menu')
-@include('layouts.partials.software-menu')
 @section('menu')
     <div class="menu-insights-wrapper">
         <div class="container">
             <div class="flex space-between menu-container align-center">
                 <nav class="menu-wrapper">
                     <ul class="navbar-nav flex space-between align-center">
-                        <li class="navbar-nav-li">
-                            <button type="button" class="navbar-nav-button">Find Services
-                                <svg width="10px" height="6px" viewBox="0 0 10 6" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                    <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#3a7af3"/>
-                                </svg>
-                            </button>
-                            @yield('service-menu')
-                        </li>
-                        <li class="navbar-nav-li">
-                            <button type="button" class="navbar-nav-button">Find Software
-                                <svg width="10px" height="6px" viewBox="0 0 10 6" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                    <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#3a7af3"/>
-                                </svg>
-                            </button>
-                            @yield('software-menu')
-                        </li>
+                        @if(isset($isEnableCategoryMenu) && $isEnableCategoryMenu === true)
+
+                            @include('layouts.partials.category-menu')
+                            @yield('category-menu')
+                        @endif
+                        @if(isset($isEnableServiceCategoryMenu) && $isEnableServiceCategoryMenu === true)
+                            <li class="navbar-nav-li">
+                                <button type="button" class="navbar-nav-button">Find Services</button>
+                                <div class="allMenu">
+                                    @include('layouts.partials.service-menu')
+                                </div>
+                            </li>
+                        @else
+                            <li class="navbar-nav-li" data-list="menu_list">
+                                <button type="button" class="menu-request navbar-nav-button" data-request="/menu?v=main&t=service">Find Services</button>
+                                <div class="allMenu"></div>
+                            </li>
+                        @endif
+                        @if(isset($isEnableSoftwareCategoryMenu) && $isEnableSoftwareCategoryMenu === true)
+                            <li class="navbar-nav-li">
+                                <button type="button" class="navbar-nav-button">Find Software</button>
+                                <div class="allMenu softwareMenu">
+                                    @include('layouts.partials.software-menu')
+                                </div>
+                            </li>
+                        @else
+                            <li class="navbar-nav-li" data-list="menu_list">
+                                <button type="button" class="menu-request navbar-nav-button" data-request="/menu?v=main&t=software">Find Software</button>
+                                <div class="allMenu softwareMenu"></div>
+                            </li>
+                        @endif
                     </ul>
                 </nav>
                 <div class="insights-blog-wrapper flex space-between align-center">

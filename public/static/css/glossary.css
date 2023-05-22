@@ -38,6 +38,7 @@ h1{font-size:46px;margin-bottom:30px;line-height: normal;}
 .glossary-article h3{font-size:24px;margin-bottom:15px;}
 .glossary-article{line-height:30px;font-size:16px}
 .glossary-answer{padding:20px 0 30px 0}
+.glossary-image img{width:inherit;height:auto}
 .glossary-detail p{margin-bottom:30px}
 .glossary-detail{padding-top:20px}
 .glossary-detail ol,.glossary-detail ul{margin-top: 0;margin-bottom: 22px;}
@@ -48,13 +49,20 @@ h1{font-size:46px;margin-bottom:30px;line-height: normal;}
 }
 
 .glossary-detail ul li::before {
-    background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg) 0 4px no-repeat;
-    height: 14px;
-    width: 10px;
-    position: absolute;
-    left: 0;
     content: "";
-    top: 5px;
+    display: inline-block;
+    position: relative;
+    background-color: var(--primary);
+    -webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10"><path d="M.091 9.172l6.586-4.586L.091 0l2.404 4.586z"/></svg>');
+    mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10"><path d="M.091 9.172l6.586-4.586L.091 0l2.404 4.586z"/></svg>');
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    width: 7px;
+    height: 10px;
+    margin-left: -33px;
+    padding-right: 26px;
 }
 
 @media (max-width:1024px) {
