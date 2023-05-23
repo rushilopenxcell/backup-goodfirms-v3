@@ -1,7 +1,7 @@
 <?php
 return [
     1 => [
-        'name' => 'Mobile App Developers',
+        'name' => 'Mobile App Development',
         'sections' => [
             'Platforms' => [
                 'iPhone' => url('directory/platform/app-development/iphone'),
