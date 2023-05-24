@@ -261,6 +261,24 @@ h2{padding-bottom:20px;border-bottom: 1px solid var(--border-color);font-size:24
 .interview-qna-wrapper{word-break:break-word}
 .interview-question{color: var(--secondary);font-weight:600;padding-bottom: 10PX;}
 .interview-answer{padding-bottom:20px}
+
+.interview-answer ul li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    list-style: none!important
+}
+
+.interview-answer ul li::before {
+    content: "";
+    background: url(data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3IiBoZWlnaHQ9IjEwIj48cGF0aCBkPSJNLjA5MSA5LjE3Mmw2LjU4Ni00LjU4NkwuMDkxIDBsMi40MDQgNC41ODZ6IiBmaWxsPSIjM2E3YWYzIi8+PC9zdmc+) 0 1px no-repeat;
+    height: 14px;
+    width: 10px;
+    position: absolute;
+    left: 0;
+    top: 5px
+}
+
 .short .profile-location,.short .show-less-location,.show-all-location{display:none}
 .profile-location,.show-less-location,.short .show-all-location,.short .profile-location:first-child{display:block}
 .entity-slider-legend-container{display:none}
