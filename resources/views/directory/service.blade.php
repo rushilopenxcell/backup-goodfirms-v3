@@ -143,7 +143,11 @@
                     $(".explore-menus").removeAttr("style");
                 }
             });
-
+            $(document).on("click", ".explore-title", function (k) {
+                k.preventDefault();
+                $(document).off("scroll");
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
 
             $(document).on("keyup",'.hunt',function(){
                 let val = $(this).val().toLowerCase();
