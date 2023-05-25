@@ -36,8 +36,9 @@
                         </div>
                     </div>
                 </div>
-                <meta itemprop="publisher" content="{{ $research->author }}">
-                <meta content="{{ date('F d, Y', strtotime($research->created)) }}" itemprop="datePublished" >
+                <meta itemprop="publisher" content="{{ $research->author }}"/>
+                <meta content="{{ date('Y-m-d', strtotime($research->created)) }}" itemprop="datePublished"/>
+                <meta content="{{ date('Y-m-d', strtotime($research->updated)) }}" itemprop="dateModified"/>
             </div>
         </div>
     </section>
