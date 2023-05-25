@@ -9,7 +9,7 @@
                     </li>
                     @if(isset($blog->softwareCategory) && !empty($blog->softwareCategory))
                         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                            <a href="{{ route('software.listing', $blog->softwareCategory->slug) }}" itemprop="item">
+                            <a href="{{ route('software.listing', $blog->softwareCategory->slug) }}/" itemprop="item">
                                 <span itemprop="name">{{ $blog->softwareCategory->name }}</span>
                             </a>
                             <meta itemprop="position" content="2" />
