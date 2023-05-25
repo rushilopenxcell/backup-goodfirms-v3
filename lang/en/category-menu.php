@@ -4,15 +4,15 @@ return [
         'name' => 'Mobile App Development',
         'sections' => [
             'Platforms' => [
-                'iPhone' => url('directory/platform/app-development/iphone'),
-                'Android' => url('directory/platform/app-development/android'),
-                'iPad' => url('directory/platform/app-development/ipad'),
-                'Flutter' => url('directory/frameworks/app-development/flutter'),
-                'Hybrid' => url('directory/platform/app-development/hybrid'),
-                'React Native' => url('directory/frameworks/app-development/react-native'),
-                'Ionic' => url('directory/frameworks/app-development/ionic'),
-                'Xamarin' => url('directory/frameworks/app-development/xamarin'),
-                'Wearable' => url('directory/platform/app-development/wearable'),
+                'iPhone App Development' => url('directory/platform/app-development/iphone'),
+                'Android App Development' => url('directory/platform/app-development/android'),
+                'iPad App Development' => url('directory/platform/app-development/ipad'),
+                'Flutter App Development' => url('directory/frameworks/app-development/flutter'),
+                'Hybrid App Development' => url('directory/platform/app-development/hybrid'),
+                'React Native App Development' => url('directory/frameworks/app-development/react-native'),
+                'Ionic App Development' => url('directory/frameworks/app-development/ionic'),
+                'Xamarin App Development' => url('directory/frameworks/app-development/xamarin'),
+                'Wearable App Development' => url('directory/platform/app-development/wearable'),
                 'Browse all' => route('serviceDirectory') . '#app-development&platforms'
             ],
             'Countries' => [
@@ -69,10 +69,10 @@ return [
         'name' => 'Web Development',
         'sections' => [
             'CMS' => [
-                'WordPress' => url('directory/cms/top-website-development-companies/wordpress'),
-                'Drupal' => url('directory/cms/top-website-development-companies/drupal'),
-                'Joomla' => url('directory/cms/top-website-development-companies/joomla'),
-                'Sitecore' => url('directory/cms/top-website-development-companies/sitecore'),
+                'WordPress Development' => url('directory/cms/top-website-development-companies/wordpress'),
+                'Drupal Development' => url('directory/cms/top-website-development-companies/drupal'),
+                'Joomla Development' => url('directory/cms/top-website-development-companies/joomla'),
+                'Sitecore Development' => url('directory/cms/top-website-development-companies/sitecore'),
                 'Browse all' => route('serviceDirectory') . '#top-website-development-companies&cms'
             ],
             'Countries' => [
@@ -117,21 +117,21 @@ return [
         'name' => 'Custom Software Developers',
         'sections' => [
             'Languages' => [
-                'Java' => url('directory/languages/top-software-development-companies/java'),
-                'PHP' => url('directory/languages/top-software-development-companies/php'),
-                'Python' => url('directory/languages/top-software-development-companies/python'),
-                'C#' => url('directory/languages/top-software-development-companies/c-sharp'),
-                'ReactJS' => url('directory/languages/top-software-development-companies/reactjs'),
-                'NodeJS' => url('directory/languages/top-software-development-companies/node-js'),
-                'AngularJS' => url('directory/languages/top-software-development-companies/angularjs'),
+                'Java Development' => url('directory/languages/top-software-development-companies/java'),
+                'PHP Development' => url('directory/languages/top-software-development-companies/php'),
+                'Python Development' => url('directory/languages/top-software-development-companies/python'),
+                'C# Development' => url('directory/languages/top-software-development-companies/c-sharp'),
+                'ReactJS Development' => url('directory/languages/top-software-development-companies/reactjs'),
+                'NodeJS Development' => url('directory/languages/top-software-development-companies/node-js'),
+                'AngularJS Development' => url('directory/languages/top-software-development-companies/angularjs'),
                 'Browse all' => route('serviceDirectory') . '#top-software-development-companies&languages'
             ],
             'Frameworks' => [
-                '.NET' => url('directory/frameworks/top-software-development-companies/net'),
-                'CakePHP' => url('directory/frameworks/top-software-development-companies/cakephp'),
-                'Laravel' => url('directory/frameworks/top-software-development-companies/laravel'),
-                'Ruby On Rails' => url('directory/frameworks/top-software-development-companies/ruby-on-rails'),
-                'Codeigniter' => url('directory/frameworks/top-software-development-companies/codeigniter'),
+                '.NET Development' => url('directory/frameworks/top-software-development-companies/net'),
+                'CakePHP Development' => url('directory/frameworks/top-software-development-companies/cakephp'),
+                'Laravel Development' => url('directory/frameworks/top-software-development-companies/laravel'),
+                'Ruby On Rails Development' => url('directory/frameworks/top-software-development-companies/ruby-on-rails'),
+                'Codeigniter Development' => url('directory/frameworks/top-software-development-companies/codeigniter'),
                 'Browse all' => route('serviceDirectory') . '#top-software-development-companies&frameworks'
             ],
             'Countries' => [
@@ -228,10 +228,10 @@ return [
         'name' => 'E-Commerce Development',
         'sections' => [
             'Platforms' => [
-                'Magento' => url('ecommerce-development-companies/magento'),
-                'Shopify' => url('ecommerce-development-companies/shopify'),
-                'WooCommerce' => url('ecommerce-development-companies/woocommerce'),
-                'BigCommerce' => url('ecommerce-development-companies/bigcommerce'),
+                'Magento Development' => url('ecommerce-development-companies/magento'),
+                'Shopify Development' => url('ecommerce-development-companies/shopify'),
+                'WooCommerce Development' => url('ecommerce-development-companies/woocommerce'),
+                'BigCommerce Development' => url('ecommerce-development-companies/bigcommerce'),
                 'Browse all' => route('serviceDirectory') . '#ecommerce-development-companies&platforms'
             ],
             'Countries' => [
@@ -383,7 +383,7 @@ return [
         ]
     ],
     11 => [
-        'name' => 'Big Data',
+        'name' => 'Big Data Companies',
         'sections' => [
             'Services' => [
                 'Data Mining' => url('big-data-analytics/data-mining'),
@@ -483,9 +483,9 @@ return [
         'name' => 'Digital Marketing',
         'sections' => [
             'Services' => [
-                'SEO' => url('seo-agencies'),
+                'SEO Agencies' => url('seo-agencies'),
                 'Content Marketing' => url('directory/marketing-services/top-digital-marketing-companies/content-marketing'),
-                'PPC' => url('directory/marketing-services/top-digital-marketing-companies/advertising-ppc'),
+                'PPC Agencies' => url('directory/marketing-services/top-digital-marketing-companies/advertising-ppc'),
                 'Inbound Marketing' => url('directory/marketing-services/top-digital-marketing-companies/inbound-marketing'),
                 'Influencer Marketing' => url('directory/marketing-services/top-digital-marketing-companies/influencer'),
                 'Email Marketing' => url('directory/marketing-services/top-digital-marketing-companies/email-marketing'),
@@ -580,9 +580,9 @@ return [
                 'Hyperledger' => url('directory/platforms/list-blockchain-technology-companies/hyperledger'),
                 'Ethereum' => url('directory/platforms/list-blockchain-technology-companies/ethereum'),
                 'Smart Contract' => url('directory/services/list-blockchain-technology-companies/smart-contract-development'),
-                'Cryptocurrency Wallet' => url('directory/services/list-blockchain-technology-companies/cryptocurrency-wallet'),
+                'Crypto Wallet' => url('directory/services/list-blockchain-technology-companies/cryptocurrency-wallet'),
                 'Private Blockchain' => url('directory/services/list-blockchain-technology-companies/private-blockchain-development'),
-                'Cryptocurrency Exchange' => url('directory/services/list-blockchain-technology-companies/cryptocurrency-exchange'),
+                'Crypto Exchange' => url('directory/services/list-blockchain-technology-companies/cryptocurrency-exchange'),
                 'Browse all' => route('serviceDirectory') . '#list-blockchain-technology-companies&services'
             ],
             'Countries' => [
@@ -1042,7 +1042,7 @@ return [
         ]
     ],
     99 => [
-        'name' => 'SEO Services',
+        'name' => 'SEO Agencies',
         'sections' => [
             'Countries' => [
                 'India' => url('seo-agencies/india'),
