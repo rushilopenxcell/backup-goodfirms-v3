@@ -5,13 +5,13 @@
             <ul>
                 <li><a href="{{ url('directory/languages/top-software-development-companies') }}">Custom Software Developers</a></li>
                 <li><a href="{{ url('directory/services/list-blockchain-technology-companies') }}">Blockchain Development</a></li>
-                <li><a href="{{ url('directory/languages/top-software-development-companies/java') }}">Java</a></li>
-                <li><a href="{{ url('directory/languages/top-software-development-companies/php') }}">PHP</a></li>
-                <li><a href="{{ url('directory/languages/top-software-development-companies/python') }}">Python</a></li>
-                <li><a href="{{ url('directory/languages/top-software-development-companies/reactjs') }}">React</a></li>
-                <li><a href="{{ url('directory/languages/top-software-development-companies/angularjs') }}">AngularJS</a></li>
-                <li><a href="{{ url('directory/languages/top-software-development-companies/node-js') }}">NodeJS</a></li>
-                <li><a href="{{ url('directory/frameworks/top-software-development-companies/net') }}">.Net</a></li>
+                <li><a href="{{ url('directory/languages/top-software-development-companies/java') }}">Java Development</a></li>
+                <li><a href="{{ url('directory/languages/top-software-development-companies/php') }}">PHP Development</a></li>
+                <li><a href="{{ url('directory/languages/top-software-development-companies/python') }}">Python Development</a></li>
+                <li><a href="{{ url('directory/languages/top-software-development-companies/reactjs') }}">React Development</a></li>
+                <li><a href="{{ url('directory/languages/top-software-development-companies/angularjs') }}">AngularJS Development</a></li>
+                <li><a href="{{ url('directory/languages/top-software-development-companies/node-js') }}">NodeJS Development</a></li>
+                <li><a href="{{ url('directory/frameworks/top-software-development-companies/net') }}">.Net Development</a></li>
                 <li><a href="{{ url('software-testing-companies') }}">Software Testing</a></li>
             </ul>
         </div>
@@ -23,13 +23,13 @@
                 <li><a href="{{ url('directory/platform/app-development') }}">Mobile App Development</a></li>
                 <li><a href="{{ url('directory/cms/top-website-development-companies') }}">Web Development</a></li>
                 <li><a href="{{ url('ecommerce-development-companies') }}">E-Commerce Development</a></li>
-                <li><a href="{{ url('directory/platform/app-development/android') }}">Android</a></li>
-                <li><a href="{{ url('directory/platform/app-development/iphone') }}">iPhone</a></li>
-                <li><a href="{{ url('directory/frameworks/app-development/flutter') }}">Flutter</a></li>
-                <li><a href="{{ url('directory/cms/top-website-development-companies/wordpress') }}">WordPress</a></li>
-                <li><a href="{{ url('ecommerce-development-companies/magento') }}">Magento</a></li>
-                <li><a href="{{ url('ecommerce-development-companies/shopify') }}">Shopify</a></li>
-                <li><a href="{{ url('ecommerce-development-companies/woocommerce') }}">WooCommerce</a></li>
+                <li><a href="{{ url('directory/platform/app-development/android') }}">Android App Development</a></li>
+                <li><a href="{{ url('directory/platform/app-development/iphone') }}">iPhone App Development</a></li>
+                <li><a href="{{ url('directory/frameworks/app-development/flutter') }}">Flutter App Development</a></li>
+                <li><a href="{{ url('directory/cms/top-website-development-companies/wordpress') }}">WordPress Development</a></li>
+                <li><a href="{{ url('ecommerce-development-companies/magento') }}">Magento Development</a></li>
+                <li><a href="{{ url('ecommerce-development-companies/shopify') }}">Shopify Development</a></li>
+                <li><a href="{{ url('ecommerce-development-companies/woocommerce') }}">WooCommerce Development</a></li>
             </ul>
         </div>
     </li>
@@ -55,11 +55,11 @@
         <div class="mega-sub-menu">
             <ul>
                 <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies') }}">Digital Marketing</a></li>
-                <li><a href="{{ url('seo-agencies') }}">SEO Services</a></li>
+                <li><a href="{{ url('seo-agencies') }}">SEO Agencies</a></li>
                 <li><a href="{{ url('advertising-companies') }}">Advertising</a></li>
                 <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/social-media-marketing') }}">Social Media Marketing</a></li>
                 <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/content-marketing') }}">Content Marketing</a></li>
-                <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/advertising-ppc') }}">PPC</a></li>
+                <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/advertising-ppc') }}">PPC Agencies</a></li>
                 <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/branding') }}">Branding</a></li>
                 <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/email-marketing') }}">Email Marketing</a></li>
                 <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/market-research') }}">Market Research</a></li>
@@ -79,7 +79,7 @@
                 <li><a href="{{ url('progressive-web-app') }}">Progressive Web App</a></li>
                 <li><a href="{{ url('robotic-process-automation') }}">Robotic Process Automation</a></li>
                 <li><a href="{{ url('artificial-intelligence/chatgpt-development') }}">ChatGPT Development</a></li>
-                <li><a href="{{ url('metaverse-development') }}">Metaverse</a></li>
+                <li><a href="{{ url('metaverse-development') }}">Metaverse Development</a></li>
             </ul>
         </div>
     </li>
@@ -88,7 +88,7 @@
         <div class="mega-sub-menu">
             <ul>
                 <li><a href="{{ url('it-services') }}">IT Services</a></li>
-                <li><a href="{{ url('big-data-analytics') }}">Big Data & BI</a></li>
+                <li><a href="{{ url('big-data-analytics') }}">Big Data Companies</a></li>
                 <li><a href="{{ url('implementation-services') }}">Implementation Services</a></li>
                 <li><a href="{{ url('cloud-computing-companies') }}">Cloud Computing Services</a></li>
                 <li><a href="{{ url('business-services') }}">Business Services</a></li>
