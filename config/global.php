@@ -93,7 +93,7 @@ return [
             'SOFTWARE-REVIEWS-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co',
             'REVIEWS-EDIT-REQUEST'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'shirley@goodfirms.co',
             'SOFTWARE-REVIEWS-EDIT-REQUEST'         => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co',
-            'CHANGE-COMPANY-SERVICES'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
+            'CHANGE-COMPANY-SERVICES'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'LISTING-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
             'SOFTWARE-LISTING-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com',
             'LISTING-EDIT-PROFILE'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
