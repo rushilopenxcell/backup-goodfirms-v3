@@ -38,7 +38,7 @@ a.view-all-services{font-size: 16px;font-weight: 600;color: var(--orange);displa
 a.view-all-services:hover{color: var(--orange-hover)}
 .top-companies-wrapper,.top-industry-research-wrapper{position:relative;z-index: 1}
 .top-companies-list{padding: 35px 0 0 0;display: flex;flex-wrap: wrap;gap:24px}
-.top-companies-list li{height:60px;border: 1px solid var(--border-color);width:calc(33.334% - 16px);border-radius:var(--border-radius);}
+.top-companies-list li{height:60px;border: 1px solid var(--border-color);width:calc(33.33% - 16px);border-radius:var(--border-radius);}
 .top-companies-list li a{font-size:16px;color: var(--secondary);display: flex;padding:0 19px;gap:18px;height:60px;align-items: center}
 
 #latest-blogs-wrapper,#similar-blogs-wrapper,#latest-articles-wrapper,#similar-articles-wrapper{background: var(--white);padding:30px 0 50px 0}
