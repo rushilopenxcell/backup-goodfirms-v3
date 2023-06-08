@@ -94,14 +94,14 @@ return [
             'REVIEWS-EDIT-REQUEST'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'shirley@goodfirms.co',
             'SOFTWARE-REVIEWS-EDIT-REQUEST'         => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co',
             'CHANGE-COMPANY-SERVICES'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
-            'LISTING-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
-            'SOFTWARE-LISTING-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com',
-            'LISTING-EDIT-PROFILE'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
-            'SOFTWARE-EDIT-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com',
-            'LISTING-CLAIM-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
-            'SOFTWARE-LISTING-CLAIM-PROFILE'        => config('app.debug') ? 'dhaval@goodfirms.com' : 'preeti@goodfirms.com',
-            'LISTING-CHANGE-USERNAME'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'jeni@goodfirms.com',
-            'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'vivek@goodfirms.com'
+            'LISTING-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'SOFTWARE-LISTING-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'LISTING-EDIT-PROFILE'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'SOFTWARE-EDIT-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'LISTING-CLAIM-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'SOFTWARE-LISTING-CLAIM-PROFILE'        => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'LISTING-CHANGE-USERNAME'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com'
         ]
     ],
 
