@@ -36,8 +36,8 @@ class SoftwareActivationStatus extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS'))
-            ->subject('Listing Activation status - Interested in inquiring the status of GoodFirms profile!')
+        $this->from('listing@goodfirms.com', 'GoodFirms')
+            ->subject('Listing Activation status - Interested in inquiring the status of GoodFirms software listing profile!')
             ->view('emails.help-center.software.software-activation-status')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
         $this->withSymfonyMessage(function (Email $message) {
