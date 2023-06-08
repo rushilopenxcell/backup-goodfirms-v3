@@ -174,17 +174,19 @@
                                     $featuresUsed = '';
                                     $count = 0;
                                 @endphp
-                                @foreach($review['features']['category'] as $key => $category)
-                                    @if($count >= 1)
+                                @if(is_array($review['features']['category']))
+                                    @foreach($review['features']['category'] as $key => $category)
+                                        @if($count >= 1)
+                                            @php
+                                                $featuresUsed .= " , ";
+                                            @endphp
+                                        @endif
                                         @php
-                                            $featuresUsed .= " , ";
+                                            $featuresUsed .= $softwareCategories[$category];
+                                            $count++;
                                         @endphp
-                                    @endif
-                                    @php
-                                        $featuresUsed .= $softwareCategories[$category];
-                                        $count++;
-                                    @endphp
-                                @endforeach
+                                    @endforeach
+                                @endif
                                 <p>{{$featuresUsed}}</p>
                             </div>
                         @endif
