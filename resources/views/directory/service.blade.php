@@ -144,9 +144,12 @@
                 }
             });
             $(document).on("click", ".explore-title", function (k) {
-                k.preventDefault();
-                $(document).off("scroll");
-                window.scrollTo({top: 0, behavior: 'smooth'});
+
+                if (typeof $(this).attr('href') === 'undefined' || $(this).attr('href') == '') {
+                    k.preventDefault();
+                    $(document).off("scroll");
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                }
             });
 
             $(document).on("keyup",'.hunt',function(){

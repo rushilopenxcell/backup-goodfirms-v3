@@ -42,8 +42,8 @@ h1{font-size:24px;}
 .profile-tab-wrapper .profile-logo{height:40px;width:40px}
 .profile-tab-wrapper .profile-logo img{max-height: 38px;max-width: 38px;}
 
-.profile-tab-wrapper .profile-logo,.profile-tab-wrapper .blue-link{opacity:0}
-.profile-tab-wrapper.sticky .profile-logo,.profile-tab-wrapper.sticky .blue-link{opacity:1}
+.profile-tab-wrapper .profile-logo,.profile-tab-wrapper .blue-link{opacity:0;z-index:-1}
+.profile-tab-wrapper.sticky .profile-logo,.profile-tab-wrapper.sticky .blue-link{opacity:1;z-index:unset}
 
 .profile-tab-container{display: flex;justify-content: space-between;align-items: center;}
 .profile-tab-wrapper.sticky {position: fixed;top: 0;width: 100%;z-index:11}
