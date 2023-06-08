@@ -167,26 +167,24 @@
                     </div>
                     <div class="project-all-information">
 
-                        @if(isset($review['features']) && !empty($review['features']))
+                        @if(!empty($review['features']) && !empty($review['features']['category']) && is_array($review['features']['category']))
                             <div class="project-info">
                                 <h3>Which features have you used in {{ $software->name }}?</h3>
                                 @php
                                     $featuresUsed = '';
                                     $count = 0;
                                 @endphp
-                                @if(is_array($review['features']['category']))
-                                    @foreach($review['features']['category'] as $key => $category)
-                                        @if($count >= 1)
-                                            @php
-                                                $featuresUsed .= " , ";
-                                            @endphp
-                                        @endif
+                                @foreach($review['features']['category'] as $key => $category)
+                                    @if($count >= 1)
                                         @php
-                                            $featuresUsed .= $softwareCategories[$category];
-                                            $count++;
+                                            $featuresUsed .= " , ";
                                         @endphp
-                                    @endforeach
-                                @endif
+                                    @endif
+                                    @php
+                                        $featuresUsed .= $softwareCategories[$category];
+                                        $count++;
+                                    @endphp
+                                @endforeach
                                 <p>{{$featuresUsed}}</p>
                             </div>
                         @endif
