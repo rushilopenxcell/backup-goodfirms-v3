@@ -141,6 +141,10 @@
                 if(isset($software['package']) && !empty($software['package']))
                 {
                     $software['package'] =  json_decode(json_encode($software['package']), true);
+                    $software['package'] = \Illuminate\Support\Arr::where($software['package'], function ($package) {
+                        return (is_array($package) && (!empty($package['name']) && !empty($package['price'])));
+                    });
+
                     if(isset($software['package']) && !empty($software['package']))
                     {
                         foreach ($software['package'] as $pkg_k => $package)
