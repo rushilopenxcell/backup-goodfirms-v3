@@ -28,7 +28,7 @@
                     <h1 itemprop="name">{{ $research->title }}</h1>
                     <div class="article-publish-info">
                         <div class="article-publish">
-                            <span>Published on :</span>{{ date('F d, Y', strtotime($research->created)) }}
+                            <span>Updated on :</span>{{ date('F d, Y', strtotime($research->updated)) }}
                         </div>
                         <span class="separator"></span>
                         <div class="article-author-name">
@@ -37,7 +37,6 @@
                     </div>
                 </div>
                 <meta itemprop="publisher" content="{{ $research->author }}"/>
-                <meta content="{{ date('Y-m-d', strtotime($research->created)) }}" itemprop="datePublished"/>
                 <meta content="{{ date('Y-m-d', strtotime($research->updated)) }}" itemprop="dateModified"/>
             </div>
         </div>
