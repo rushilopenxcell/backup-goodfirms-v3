@@ -377,37 +377,4 @@ class ServiceListingController extends Controller
         } else
             abort(404);
     }
-
-    public function addTopServices($page=0){
-        if ($page != 0){
-            /*if ($page == 1 ){
-                $offset = 0;
-            }*/
-            $UsersFocusCompanyProfileIds = UsersFocus::groupBy('users_foci.company_profile_id')
-                //->limit(25000)
-                //->offset(0)
-                ->get()
-                ->pluck('company_profile_id')
-                ->toArray();
-            foreach ($UsersFocusCompanyProfileIds as $companyProfileId){
-
-                $UsersFocusData = UsersFocus::select('company_profile_id','category_id','focus_id','parent_focus_id','is_parent')->where([ 'company_profile_id' => $companyProfileId, 'is_parent' => '1'])
-                    ->limit(2)
-                    ->orderBy('percentage', 'desc')
-                    ->orderBy('research_score', 'desc')
-                    ->get()
-                    ->toArray();
-
-//                $UsersFocusData2 = UsersFocus::select('company_profile_id','category_id','focus_id','parent_focus_id','is_parent')->where([ 'company_profile_id' => $companyProfileId, 'is_parent' => '0'])
-//                    ->limit(2)
-//                    ->orderBy('percentage', 'desc')
-//                    ->orderBy('research_score', 'desc')
-//                    ->get()
-//                    ->toArray();
-
-                TopService::insert($UsersFocusData);
-//                TopService::insert($UsersFocusData2);
-            }
-        }
-    }
 }
