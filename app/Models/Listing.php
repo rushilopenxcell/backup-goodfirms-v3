@@ -55,10 +55,10 @@ class Listing extends App
     {
         if (request()->query('sort_by', 'any') == 'any') {
             $local['orderBy'] = 'company_sponsor_categories.is_sponsor desc,company_sponsor_categories.rank desc,company_sponsor_categories.global asc,company_feature_categories.featured desc,CASE WHEN custom_research_score > users_foci.research_score THEN custom_research_score ELSE users_foci.research_score END desc,';
-            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'company_profiles.is_sponsered', 'company_profiles.total_reviews', 'company_profiles.final_average_rating', 'company_profiles.is_active', 'company_profiles.id', 'company_profiles.user_id', 'company_profiles.company_name', 'company_profiles.total_employees', 'company_profiles.hourly_rate', 'company_profiles.company_pic', 'company_profiles.tagline', 'company_profiles.company_summary', 'company_profiles.short_services', 'company_profiles.short_experties', 'company_profiles.updated', 'company_profiles.sponsor_type', 'company_profiles.total_question', 'company_profiles.total_portfolio', 'company_profiles.website', 'company_profiles.slug', 'company_profiles.founded_year', 'users_foci.percentage', 'company_profiles.video_review', 'company_profiles.top_review_id','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
+            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'company_profiles.id', 'company_profiles.is_sponsered', 'company_profiles.total_reviews', 'company_profiles.final_average_rating', 'company_profiles.is_active', 'company_profiles.id', 'company_profiles.user_id', 'company_profiles.company_name', 'company_profiles.total_employees', 'company_profiles.hourly_rate', 'company_profiles.company_pic', 'company_profiles.tagline', 'company_profiles.company_summary', 'company_profiles.short_services', 'company_profiles.short_experties', 'company_profiles.updated', 'company_profiles.sponsor_type', 'company_profiles.total_question', 'company_profiles.total_portfolio', 'company_profiles.website', 'company_profiles.slug', 'company_profiles.founded_year', 'users_foci.percentage', 'company_profiles.video_review', 'company_profiles.top_review_id','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
         } else {
             $local['orderBy'] = 'average_review_categories.total desc,average_review_categories.final_average_rating desc,average_review_categories.total_reviews desc,';
-            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'company_profiles.is_sponsered', 'company_profiles.total_reviews', 'company_profiles.final_average_rating', 'company_profiles.is_active', 'company_profiles.id', 'company_profiles.user_id', 'company_profiles.company_name', 'company_profiles.total_employees', 'company_profiles.hourly_rate', 'company_profiles.company_pic', 'company_profiles.tagline', 'company_profiles.company_summary', 'company_profiles.short_services', 'company_profiles.short_experties', 'company_profiles.updated', 'company_profiles.sponsor_type', 'company_profiles.total_question', 'company_profiles.total_portfolio', 'company_profiles.website', 'company_profiles.slug', 'company_profiles.founded_year', 'users_foci.percentage', 'company_profiles.video_review', 'company_profiles.top_review_id', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
+            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'company_profiles.id', 'company_profiles.is_sponsered', 'company_profiles.total_reviews', 'company_profiles.final_average_rating', 'company_profiles.is_active', 'company_profiles.id', 'company_profiles.user_id', 'company_profiles.company_name', 'company_profiles.total_employees', 'company_profiles.hourly_rate', 'company_profiles.company_pic', 'company_profiles.tagline', 'company_profiles.company_summary', 'company_profiles.short_services', 'company_profiles.short_experties', 'company_profiles.updated', 'company_profiles.sponsor_type', 'company_profiles.total_question', 'company_profiles.total_portfolio', 'company_profiles.website', 'company_profiles.slug', 'company_profiles.founded_year', 'users_foci.percentage', 'company_profiles.video_review', 'company_profiles.top_review_id', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
         }
 
         return $local;
@@ -576,6 +576,7 @@ class Listing extends App
 
             $sponsorCompanyUrls = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['focus_id']);
             $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id']);
+            $topServices = TopService::getParentChildTopServices($companiesListIds, $menu['category_id'], $slug, $menu['focus_id']);
             $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $slug);
 
             if ($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city') {
@@ -590,7 +591,7 @@ class Listing extends App
                 return (new ListingReview($review))->toArray();
             });
 
-            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations, $cities) {
+            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $topServices, $companyReviews, $companiesLocations, $cities) {
 
                 $position = ($position + $index);
                 $profileUrl = route('company.profile', ['slug' => $company['slug']]);
@@ -606,7 +607,8 @@ class Listing extends App
                     'sponsor_profile_url' => $sponsorProfileUrl,
                     'description' => listing_company_description($directoryContent, $company),
                     'review' => (isset($companyReviews[$company['id']]) && !empty($companyReviews[$company['id']])) ? $companyReviews[$company['id']] : [],
-                    'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company)
+                    'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company),
+                    'top_services' => listing_top_services($topServices, $company),
                 ];
 
                 $company = Arr::collapse([$company, $extraParameters]);
@@ -640,6 +642,7 @@ class Listing extends App
 
             $sponsorCompanyUrls = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['focus_id'], $menu['parent_focus_id']);
             $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id'], $menu['parent_focus_id']);
+            $topServices = TopService::getParentChildTopServices($companiesListIds, $menu['category_id'], $slug, $menu['focus_id'], $menu['parent_focus_id']);
             $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $childSlug, $countrySlug);
             $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
@@ -654,7 +657,7 @@ class Listing extends App
                 return (new ListingReview($review))->toArray();
             });
 
-            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations, $cities) {
+            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $topServices, $companyReviews, $companiesLocations, $cities) {
 
                 $position = ($position + $index);
                 $profileUrl = route('company.profile', ['slug' => $company['slug']]);
@@ -670,7 +673,8 @@ class Listing extends App
                     'sponsor_profile_url' => $sponsorProfileUrl,
                     'description' => listing_company_description($directoryContent, $company),
                     'review' => (isset($companyReviews[$company['id']]) && !empty($companyReviews[$company['id']])) ? $companyReviews[$company['id']] : [],
-                    'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company)
+                    'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company),
+                    'top_services' => listing_top_services($topServices, $company)
                 ];
 
                 $company = Arr::collapse([$company, $extraParameters]);
@@ -701,6 +705,7 @@ class Listing extends App
 
             $sponsorCompanyUrls = IndustryLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $industryMenu['category_id'], $industryMenu['industry_id']);
             $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $industryMenu['category_id'], '', 0);
+            $topServices = TopService::getParentChildTopServices($companiesListIds, $industryMenu['category_id'], '', 0);
             $companiesLocations = Location::getIndustryCompanyLocation($companiesListIds);
             $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
@@ -709,7 +714,7 @@ class Listing extends App
                 return (new ListingReview($review))->toArray();
             });
 
-            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations) {
+            $companiesList['data'] = Arr::map($companiesList['data'], function ($company, $index) use($position, $sponsorCompanyUrls, $directoryContent, $topServices, $companyReviews, $companiesLocations) {
 
                 $position = ($position + $index);
                 $profileUrl = route('company.profile', ['slug' => $company['slug']]);
@@ -728,7 +733,8 @@ class Listing extends App
                     'sponsor_profile_url' => $sponsorProfileUrl,
                     'description' => listing_company_description($directoryContent, $company),
                     'review' => (isset($companyReviews[$company['id']]) && !empty($companyReviews[$company['id']])) ? $companyReviews[$company['id']] : [],
-                    'location' => self::getIndustryListingCompanyLocation($companiesLocations, $company)
+                    'location' => self::getIndustryListingCompanyLocation($companiesLocations, $company),
+                    'top_services' => listing_top_services($topServices, $company),
                 ];
 
                 $company = Arr::collapse([$company, $extraParameters]);

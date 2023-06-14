@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Listing;
+use App\Models\TopServiceKeyword;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use App\Support\ServiceFilters;
@@ -86,6 +87,31 @@ if (!function_exists('listing_company_description')) {
             return substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
         else
             return $description;
+    }
+}
+
+if (!function_exists('listing_top_services')) {
+    /**
+     * get company description for service-listing page.
+     *
+     * @param array $topServices
+     * @param array|Listing $company
+     */
+    function listing_top_services(array $topServices, array|Listing $company)
+    {
+        if ((isset($topServices) && isset($topServices['child_services'])) && isset($topServices['child_services'][$company['id']]))
+
+
+            $services = TopServiceKeyword::whereIn('id', json_decode($topServices['child_services'][$company['id']]))->pluck('name', 'id')->toArray();
+
+        else if ((isset($topServices) && isset($topServices['parent_services'])) && isset($topServices['parent_services'][$company['id']]))
+
+            $services = TopServiceKeyword::whereIn('id', json_decode($topServices['parent_services'][$company['id']]))->pluck('name', 'id')->toArray();
+
+        else
+            $services = '';
+
+        return $services;
     }
 }
 

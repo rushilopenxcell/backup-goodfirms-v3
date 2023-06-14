@@ -21,6 +21,7 @@ class ListingCompany extends App
         'sponsor_profile_url',
         'description',
         'review',
-        'location'
+        'location',
+        'top_services'
     ];
 }
