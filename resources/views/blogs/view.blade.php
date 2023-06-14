@@ -24,7 +24,6 @@
                     </div>
                     <meta itemprop="name" content="GoodFirms">
                 </div>
-                <meta itemprop="datePublished" content="{{ date('Y-m-d', strtotime($blog->created))  }}"/>
                 <meta itemprop="dateModified" content="{{ date('Y-m-d', strtotime($blog->updated))  }}"/>
                 <div itemprop="author" itemscope itemtype="https://schema.org/Person">
                     <meta itemprop="name" content="GoodFirms">
