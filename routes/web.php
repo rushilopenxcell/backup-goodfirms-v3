@@ -37,8 +37,6 @@ use App\Http\Controllers\SoftwareCompareController;
     Route::get('/', [HomeController::class, 'index'])->name('home');
 //});
 
-Route::get('/top-services/{page?}', [ServiceListingController::class, 'addTopServices']);
-
 /*
  * Search Page
  */
