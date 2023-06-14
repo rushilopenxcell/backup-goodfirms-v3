@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Software;
 use App\Models\HelpCenter;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use App\Models\CompanyProfile;
 use Illuminate\Mail\SentMessage;
@@ -272,7 +273,7 @@ class HelpCenterController extends Controller
         }
 
         if (isset($helpCenter->email))
-            Mail::to($helpCenter->email)->send(new ThankYouForReaching());
+            Mail::to($helpCenter->email)->send(new ThankYouForReaching($helpCenter));
 
         return $response;
     }

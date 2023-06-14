@@ -8,11 +8,7 @@
     </main>
 @endsection
 @section('css')
-    @if (config('app.debug'))
-        <link rel="stylesheet" href="{{ url('/static/css/directory.css') }}">
-    @else
-        <link rel="stylesheet" href="{{ asset('static/css/directory.css') }}">
-    @endif
+    <link rel="stylesheet" href="{{ url('/static/css/directory.css') }}">
 @endsection
 @section('js')
     <script type="text/javascript">
@@ -144,9 +140,12 @@
                 }
             });
             $(document).on("click", ".explore-title", function (k) {
-                k.preventDefault();
-                $(document).off("scroll");
-                window.scrollTo({top: 0, behavior: 'smooth'});
+
+                if (typeof $(this).attr('href') === 'undefined' || $(this).attr('href') == '') {
+                    k.preventDefault();
+                    $(document).off("scroll");
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                }
             });
 
             $(document).on("keyup",'.hunt',function(){

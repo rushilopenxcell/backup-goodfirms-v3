@@ -167,7 +167,7 @@
                     </div>
                     <div class="project-all-information">
 
-                        @if(isset($review['features']) && !empty($review['features']))
+                        @if(!empty($review['features']) && !empty($review['features']['category']) && is_array($review['features']['category']))
                             <div class="project-info">
                                 <h3>Which features have you used in {{ $software->name }}?</h3>
                                 @php

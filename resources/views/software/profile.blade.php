@@ -37,7 +37,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('static/css/profile.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/profile.css') }}">
 @endsection
 
 @section('js')
