@@ -12,7 +12,6 @@
 @section('content')
 
     <main class="directory software-directory" itemscope itemtype="https://schema.org/WebPage">
-        <meta content="{{ Carbon::parse($softwareCategory->created)->format('M j, Y') }}" itemprop="datePublished" >
         <meta content="{{ Carbon::parse($last_update)->format('M j, Y') }}" itemprop="dateModified">
         <meta content="{{ url()->current() }}" itemprop="url">
         @yield('softwareHeader')
