@@ -183,6 +183,12 @@ h3 a:hover,h3 a:focus,h3:hover span,h3:focus span,h3:hover a,h3:focus a,h3 span:
 .shortlist-wrapper{height: 16px;width: 13px;position: absolute;right:20px;top: -1px;cursor:pointer}
 .add-to-shortlists{background:url(https://assets.goodfirms.co/images/shortlists-save.svg) no-repeat no-repeat 0 0;height: 16px;width: 13px;display: flex;cursor: pointer;}
 .add-to-shortlists.active{background:url(https://assets.goodfirms.co/images/shortlists-active.svg) no-repeat no-repeat 0 0;}
+.firm-top-services{display:flex;gap:15px;padding:0 25px 20px}
+.firm-top-services-title{color:var(--gray)}
+.firm-top-services ul{display:flex;gap:8px 12px;width:calc(100% - 110px)}
+.firm-top-services ul li{font-size:15px;font-weight:400;color:var(--secondary);width:auto}
+.firm-top-services ul li:after{content:"";border-right:1px solid var(--border-color);padding-right:10px;font-size:10px}
+.firm-top-services ul li:last-child:after{display:none}
 .firm-container{display: flex;border-top: 1px solid var(--border-color);}
 .firm-description{display: flex;width: calc(100% - 230px);flex-direction: column;padding: 25px;}
 .firm-services{width:230px;border-left:1px solid var(--border-color);padding:25px 0 0 25px}
@@ -1004,6 +1010,7 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     .firm-wrapper h3{margin-bottom:0px}
     .firm-short-description{min-height: auto;margin-bottom:25px}
     .firm-description,.firm-header,.lm-companies-detail-wrapper .firm-header{padding:20px}
+    .firm-top-services{padding:0 20px 20px}
     .firm-header .list-blue-link{right: 30px;top: 40px;}
     .no-directory-list h3{margin:0}
     .cta-wrapper{background:url(https://assets.goodfirms.co/images/list-banner-right-tablet.svg) no-repeat 115% -20px; }
@@ -1111,6 +1118,8 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     .tagline{clear: both;padding-top: 15px;margin-bottom: 12px;line-height: inherit;display: inline-block}
     .review-link-wrapper{margin:0}
     .firm-header .list-blue-link{position: static;width: 100%;margin-top: 15px;}
+    .firm-top-services{flex-direction:column}
+    .firm-top-services ul{width:100%}
     .firm-services{padding:20px 0 0 20px}
     .firm-services div {width: 100%;margin-bottom: 20px;}
     .no-directory-list h3 {height: auto;}
