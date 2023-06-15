@@ -35,7 +35,7 @@ class ChangeServicesAndOfferings extends Mailable
      */
     public function build()
     {
-        return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
+        return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
             ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
             ->subject('Edit Service Listing Profile - Change Services & Offerings')
             ->view('emails.help-center.company.change-services-and-offerings')
