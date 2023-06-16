@@ -3,9 +3,9 @@
 namespace App\Mail\HelpCenter\Software;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Str;
 use Symfony\Component\Mime\Email;
 
 class ClaimProfile extends Mailable
@@ -13,8 +13,8 @@ class ClaimProfile extends Mailable
     use Queueable, SerializesModels;
 
     public $helpCenterFormData;
-    public $organizationName;
-    public $organizationSlug;
+    public string $organizationName;
+    public string $organizationSlug;
 
     /**
      * Create a new message instance.
@@ -22,11 +22,11 @@ class ClaimProfile extends Mailable
      * @return void
      */
 
-    public function __construct($helpCenterFormData, $organizationName, $organizationSlug)
+    public function __construct($helpCenterFormData, string $organizationName = '', string $organizationSlug = '')
     {
         $this->helpCenterFormData = $helpCenterFormData;
-        $this->organizationName = isset($organizationName) ? $organizationName : '';
-        $this->organizationSlug = isset($organizationSlug) ? $organizationSlug : '';
+        $this->organizationName = $organizationName;
+        $this->organizationSlug = $organizationSlug;
     }
 
     /**
@@ -36,13 +36,15 @@ class ClaimProfile extends Mailable
      */
     public function build()
     {
-        $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
+        return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
+            ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
             ->subject('Claim Profile - Interested in claiming a GoodFirms software listing profile!')
             ->view('emails.help-center.software.claim-profile')
-            ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
-        $this->withSymfonyMessage(function (Email $message) {
-            $message->getHeaders()->addTextHeader('X-Mailgun-Track', 'no');
-        });
-        return $this;
+            ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')
+            ->withSymfonyMessage(function (Email $message) {
+                $message->getHeaders()
+                    ->addTextHeader('X-Mailgun-Track', 'no')
+                    ->addTextHeader('X-Entity-Ref-ID', Str::uuid());
+            });
     }
 }

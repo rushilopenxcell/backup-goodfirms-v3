@@ -3,9 +3,9 @@
 namespace App\Mail\HelpCenter\Company;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Str;
 use Symfony\Component\Mime\Email;
 
 class EditCompanyProfile extends Mailable
@@ -36,13 +36,17 @@ class EditCompanyProfile extends Mailable
      */
     public function build()
     {
-        $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
+        return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
+            ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
             ->subject('Edit Profile - Request to update GoodFirms service listing profile!')
             ->view('emails.help-center.company.edit-company-profile')
-            ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug');
-        $this->withSymfonyMessage(function (Email $message) {
-            $message->getHeaders()->addTextHeader('X-Mailgun-Track', 'no');
-        });
-        return $this;
+            ->with('helpCenterFormData')
+            ->with('organizationName')
+            ->with('organizationSlug')
+            ->withSymfonyMessage(function (Email $message) {
+                $message->getHeaders()
+                    ->addTextHeader('X-Mailgun-Track', 'no')
+                    ->addTextHeader('X-Entity-Ref-ID', Str::uuid());
+            });
     }
 }
