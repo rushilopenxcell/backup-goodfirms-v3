@@ -3,9 +3,9 @@
 namespace App\Mail\HelpCenter\Sponsorship;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Str;
 use Symfony\Component\Mime\Email;
 
 class UpgradeSponsorshipPlan extends Mailable
@@ -13,9 +13,9 @@ class UpgradeSponsorshipPlan extends Mailable
     use Queueable, SerializesModels;
 
     public $helpCenterFormData;
-    public $organizationName;
-    public $organizationSlug;
-    public $sponsorshipCategory;
+    public string $organizationName;
+    public string $organizationSlug;
+    public string $sponsorshipCategory;
 
     /**
      * Create a new message instance.
@@ -23,12 +23,12 @@ class UpgradeSponsorshipPlan extends Mailable
      * @return void
      */
 
-    public function __construct($helpCenterFormData, $organizationName, $organizationSlug, $sponsorshipCategory)
+    public function __construct($helpCenterFormData, string $organizationName = '', string $organizationSlug = '', string $sponsorshipCategory = '')
     {
         $this->helpCenterFormData = $helpCenterFormData;
-        $this->organizationName = isset($organizationName) ? $organizationName : '';
-        $this->organizationSlug = isset($organizationSlug) ? $organizationSlug : '';
-        $this->sponsorshipCategory = isset($sponsorshipCategory) ? $sponsorshipCategory : '';
+        $this->organizationName = $organizationName;
+        $this->organizationSlug = $organizationSlug;
+        $this->sponsorshipCategory = $sponsorshipCategory;
     }
 
     /**
@@ -38,13 +38,17 @@ class UpgradeSponsorshipPlan extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS'))
+        return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
+            ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
             ->subject('Upgrade Request - Interested in upgrading my sponsorship plan!')
             ->view('emails.help-center.sponsorship.upgrade-sponsorship-plan')
-            ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')->with('sponsorshipCategory');
-        $this->withSymfonyMessage(function (Email $message) {
-            $message->getHeaders()->addTextHeader('X-Mailgun-Track', 'no');
+            ->with('helpCenterFormData')
+            ->with('organizationName')
+            ->with('organizationSlug')
+            ->with('sponsorshipCategory')->withSymfonyMessage(function (Email $message) {
+                $message->getHeaders()
+                    ->addTextHeader('X-Mailgun-Track', 'no')
+                    ->addTextHeader('X-Entity-Ref-ID', Str::uuid());
         });
-        return $this;
     }
 }

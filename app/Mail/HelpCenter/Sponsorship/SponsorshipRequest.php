@@ -3,9 +3,9 @@
 namespace App\Mail\HelpCenter\Sponsorship;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Str;
 use Symfony\Component\Mime\Email;
 
 class SponsorshipRequest extends Mailable
@@ -13,9 +13,9 @@ class SponsorshipRequest extends Mailable
     use Queueable, SerializesModels;
 
     public $helpCenterFormData;
-    public $organizationName;
-    public $organizationSlug;
-    public $sponsorshipCategory;
+    public string $organizationName;
+    public string $organizationSlug;
+    public string $sponsorshipCategory;
 
     /**
      * Create a new message instance.
@@ -23,12 +23,12 @@ class SponsorshipRequest extends Mailable
      * @return void
      */
 
-    public function __construct($helpCenterFormData, $organizationName, $organizationSlug, $sponsorshipCategory)
+    public function __construct($helpCenterFormData, string $organizationName = '', string $organizationSlug = '', string $sponsorshipCategory = '')
     {
         $this->helpCenterFormData = $helpCenterFormData;
-        $this->organizationName = isset($organizationName) ? $organizationName : '';
-        $this->organizationSlug = isset($organizationSlug) ? $organizationSlug : '';
-        $this->sponsorshipCategory = isset($sponsorshipCategory) ? $sponsorshipCategory : '';
+        $this->organizationName = $organizationName;
+        $this->organizationSlug = $organizationSlug;
+        $this->sponsorshipCategory = $sponsorshipCategory;
     }
 
     /**
@@ -38,14 +38,18 @@ class SponsorshipRequest extends Mailable
      */
     public function build()
     {
-        $this->from($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS'))
+        return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
+            ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
             ->subject('Become a Sponsor - Interested in becoming a Sponsor on GoodFirms!')
             ->view('emails.help-center.sponsorship.sponsorship-request')
-            ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')->with('sponsorshipCategory');
-        $this->withSymfonyMessage(function (Email $message) {
-            $message->getHeaders()->addTextHeader('X-Mailgun-Track', 'no');
-        });
-
-        return $this;
+            ->with('helpCenterFormData')
+            ->with('organizationName')
+            ->with('organizationSlug')
+            ->with('sponsorshipCategory')
+            ->withSymfonyMessage(function (Email $message) {
+                $message->getHeaders()
+                    ->addTextHeader('X-Mailgun-Track', 'no')
+                    ->addTextHeader('X-Entity-Ref-ID', Str::uuid());
+            });
     }
 }

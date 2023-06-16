@@ -4,7 +4,6 @@ namespace App\Mail\HelpCenter\Software;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Headers;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Str;
 use Symfony\Component\Mime\Email;
@@ -41,7 +40,9 @@ class ChangeLoginEmail extends Mailable
             ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
             ->subject('Change username - Request to change the username of our software listing profile.')
             ->view('emails.help-center.software.change-login-email')
-            ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')
+            ->with('helpCenterFormData')
+            ->with('organizationName')
+            ->with('organizationSlug')
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()
                     ->addTextHeader('X-Mailgun-Track', 'no')
