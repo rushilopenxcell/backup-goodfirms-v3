@@ -5,6 +5,7 @@ namespace App\Mail\HelpCenter\Company;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Str;
 use Symfony\Component\Mime\Email;
 
 class ChangeServicesAndOfferings extends Mailable
@@ -41,7 +42,9 @@ class ChangeServicesAndOfferings extends Mailable
             ->view('emails.help-center.company.change-services-and-offerings')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')
             ->withSymfonyMessage(function (Email $message) {
-                $message->getHeaders()->addTextHeader('X-Mailgun-Track', 'no');
+                $message->getHeaders()
+                    ->addTextHeader('X-Mailgun-Track', 'no')
+                    ->addTextHeader('X-Entity-Ref-ID', Str::uuid());
             });
     }
 }
