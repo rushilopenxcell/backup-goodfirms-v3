@@ -53,6 +53,9 @@
                                 <li>
                                     <a href="{{ route('help-center.view', ['contactSlug' => 'featured-goodbox']) }}">I am facing problem using GoodFirms Widget</a>
                                 </li>
+                                <li>
+                                    <a href="{{ route('help-center.view', ['contactSlug' => 'request-custom-badge']) }}">I want custom badge for my company</a>
+                                </li>
                             </ul>
                         </div>
                     </div>
