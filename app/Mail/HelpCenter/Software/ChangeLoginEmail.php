@@ -4,7 +4,9 @@ namespace App\Mail\HelpCenter\Software;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Headers;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Str;
 use Symfony\Component\Mime\Email;
 
 class ChangeLoginEmail extends Mailable
@@ -41,7 +43,9 @@ class ChangeLoginEmail extends Mailable
             ->view('emails.help-center.software.change-login-email')
             ->with('helpCenterFormData')->with('organizationName')->with('organizationSlug')
             ->withSymfonyMessage(function (Email $message) {
-                $message->getHeaders()->addTextHeader('X-Mailgun-Track', 'no');
+                $message->getHeaders()
+                    ->addTextHeader('X-Mailgun-Track', 'no')
+                    ->addTextHeader('X-Entity-Ref-ID', Str::uuid());
             });
     }
 }
