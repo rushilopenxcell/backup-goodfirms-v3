@@ -223,7 +223,7 @@ Route::get('menu', [StaticPagesController::class, 'menu'])->middleware('cache.he
  */
 Route::get('/contact-us', [HelpCenterController::class, 'index'])->name('help-center');
 Route::get('/{contactSlug}', [HelpCenterController::class, 'view'])
-    ->where('contactSlug', 'sponsorship-become-a-sponsor|sponsorship-cancellation-request|sponsorship-upgrade-request|featured-badge|featured-goodbox|reviews-activation-status|reviews-edit-request|listing-activation-status|change-company-services|listing-claim-profile|listing-edit-profile|listing-change-username|listing-activation-status|software-listing-claim-profile|software-listing-activation-status|software-edit-profile|software-listing-change-username')
+    ->where('contactSlug', 'sponsorship-become-a-sponsor|sponsorship-cancellation-request|sponsorship-upgrade-request|featured-badge|featured-goodbox|request-custom-badge|reviews-activation-status|reviews-edit-request|listing-activation-status|change-company-services|listing-claim-profile|listing-edit-profile|listing-change-username|listing-activation-status|software-listing-claim-profile|software-listing-activation-status|software-edit-profile|software-listing-change-username')
     ->name('help-center.view');
 Route::post('/{contactSlug}', [HelpCenterController::class, 'save'])->name('help-center.save');
 Route::get('/contact-us/firms/company', [HelpCenterController::class, 'findCompany'])->name('help-center.find.company');

@@ -130,6 +130,11 @@ return [
                 'keywords' => '',
                 'description' => 'Put a Badge of GoodFirms on your website to become a featured partner'
             ],
+            'request-custom-badge' => [
+                'title' => 'Custom Badge Request',
+                'keywords' => '',
+                'description' => 'Put a Badge of GoodFirms on your website to become a featured partner'
+            ],
             'featured-goodbox' => [
                 'title' => 'Featured - Goodbox',
                 'keywords' => '',

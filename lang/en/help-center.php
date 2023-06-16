@@ -20,6 +20,10 @@ return [
         'title' => 'GoodFirms Goodbox',
         'description' => 'Fill the form for any GoodFirms widget related queries.'
     ],
+    'request-custom-badge' => [
+        'title' => 'Request Custom Badge',
+        'description' => 'Put a Badge of GoodFirms on your website to become a featured partner'
+    ],
     'reviews-activation-status' => [
         'title' => 'Review - Activation Status',
         'description' => 'Send a request to know the status of your submitted reviews.'
