@@ -88,6 +88,7 @@ return [
             'SPONSORSHIP-CANCELLATION-REQUEST'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
             'SPONSORSHIP-UPGRADE-REQUEST'           => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
             'FEATURED-BADGE'                        => config('app.debug') ? 'dhaval@goodfirms.com' : 'jin@goodfirms.co',
+            'REQUEST-CUSTOM-BADGE'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'jin@goodfirms.co',
             'FEATURED-GOODBOX'                      => config('app.debug') ? 'dhaval@goodfirms.com' : 'jin@goodfirms.co',
             'REVIEWS-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'shirley@goodfirms.co',
             'SOFTWARE-REVIEWS-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'janice@goodfirms.co',

@@ -31,6 +31,7 @@ use App\Mail\HelpCenter\FeaturedPartners\FeaturedGoodbox;
 use App\Mail\HelpCenter\Software\SoftwareActivationStatus;
 use App\Mail\HelpCenter\Company\ChangeServicesAndOfferings;
 use App\Mail\HelpCenter\Sponsorship\UpgradeSponsorshipPlan;
+use App\Mail\HelpCenter\FeaturedPartners\RequestCustomBadge;
 use App\Mail\HelpCenter\Sponsorship\SponsorshipCancellationRequest;
 use App\Mail\HelpCenter\Software\ClaimProfile as ClaimSoftwareProfile;
 use App\Mail\HelpCenter\Software\ChangeLoginEmail as ChangeSoftwareLoginEmail;
@@ -222,6 +223,10 @@ class HelpCenterController extends Controller
         } elseif ($slug == 'featured-badge') {
             $response = Mail::to(config('global.mail_addresses.HelpCenters.FEATURED-BADGE'))
                 ->send(new FeaturedBadge($helpCenter, $organizationName, $organizationSlug));
+
+        }elseif ($slug == 'request-custom-badge') {
+            $response = Mail::to(config('global.mail_addresses.HelpCenters.REQUEST-CUSTOM-BADGE'))
+                ->send(new RequestCustomBadge($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'featured-goodbox') {
             $response = Mail::to(config('global.mail_addresses.HelpCenters.FEATURED-GOODBOX'))
