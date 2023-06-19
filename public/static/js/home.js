@@ -379,3 +379,76 @@ $(document).on("click", ".segment-title .collapse", function (k) {
         return false
     }
 });
+
+$(document).on('click', '.map-point', function(e) {
+    let target_div = $(this).attr('id');
+    $('.category-by-country').addClass('hide').removeClass('open');
+    $('.'+target_div).removeClass('hide').addClass('open').removeClass('hoverShow');
+    $('.map-point').removeClass('open');
+    $(this).addClass('open');
+    $('.map-point').find('.icon-wrapper').html('');
+    $('#'+$(this).attr('id')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$('#'+$(this).attr('id')).attr("value")+'</i></div>');
+});
+
+$(".map-point").on({
+    mouseenter: function () {
+        if ($(window).width() > 1024) {
+            if(!$('.'+$(this).attr('id')).hasClass('open'))
+            {
+                $('.map-point').find('.icon-wrapper').html('');
+                $('.'+$(this).attr('id')).removeClass('hide').addClass('hoverShow');
+            }
+        }
+    },
+    mouseleave: function (e) {
+        if ($(window).width() > 1024)
+        {
+            if(!$('.'+$(this).attr('id')).hasClass('open'))
+            {
+                let defaultOpen = $('.map-point.open');
+                $('#'+defaultOpen.attr('id')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$('#'+defaultOpen.attr('id')).attr("value")+'</i></div>');
+                $('.'+$(this).attr('id')).removeClass('hoverShow').addClass('hide');
+            }
+            else
+            {
+                e.preventDefault();
+                    return false;
+            }
+        }
+        else
+            {
+                e.preventDefault();
+                return false;
+            }
+        }
+});
+
+$(document).on("click", ".country-header h3", function (k) {
+    if ($(window).width() <= 767) {
+        k.preventDefault();
+        if (!$(this).parents(".category-by-country").hasClass('open')) {
+            $('.category-by-country').removeClass('open').addClass('hide');
+            $(this).parents(".category-by-country").addClass('open').removeClass('hide');
+            $('.map-point').find('.icon-wrapper').html('');
+            $('#'+$(this).parents(".category-by-country").attr('dataID')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$(this).text()+'</i></div>');
+        }
+        return false
+    }
+});
+
+$(document).on("click", ".show-providers", function (k) {
+    $('.CategoryAllList ul li').removeClass('active');
+    $(this).parents('li').addClass('active');
+    $('.provider').removeClass('active');
+    $('.'+$(this).attr('id')).addClass('active');
+    $('.category-selected').text($(this).text());
+    if ($(window).width() <= 1024)
+    {
+        $(this).parents(".CategoryAllList").toggleClass('open');
+    }
+});
+
+$(document).on("click", ".select-category", function (k) {
+    if ($(window).width() <= 1024)
+        $(this).parents(".CategoryAllList").toggleClass('open');
+});
