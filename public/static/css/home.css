@@ -186,57 +186,53 @@ a.view-all-services:hover{color: var(--orange-hover)}
 .c-tra::before{content: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCIgeG1sbnM6dj0iaHR0cHM6Ly92ZWN0YS5pby9uYW5vIj48cGF0aCBkPSJNNi40NzkuMDc3Yy4yNDYtLjEyNi40NzctLjA5Mi42OTcuMDY2TDkuNTk0IDEuODljLjI2Ny4xOTcuNTMuMjE3Ljg0LjEzNi4xMi0uMDMyLjI2OS4wNTMuNDA2LjA3Ny4zODEuMDY1LjcwNC4yMzQuOTQ2LjUzNnMuMzguNjQ1LjM3NiAxLjA1NWwuMDA2IDIuODg1Yy4wMDcuMjI3LS4wMDguNDU1LS4wMTYuNjgyLS4wMDUuMTQ1LjA1Ni4xOTYuMjAyLjE3OS40NjctLjA1My45MzQuMDM1IDEuNDAyLS4wMDEuNjAzLS4wNDYgMS4yMDYuMDI3IDEuODEtLjAwNS40NC0uMDIzLjg4NC4wMjMgMS4zMjQgMCAuNDc1LS4wMjUuOTQ3LjAyNiAxLjQyMi4wMDUuOTEtLjA0IDEuNjQ4LjYxOSAxLjY0OSAxLjUzOXYzLjcwOGwuMDA0IDMuNjNjLjAwMS4zNTgtLjA4OC42ODQtLjI5Ny45NzEtLjMxOC40MzctLjc2OS42My0xLjI5Ni42NDItLjUwNi4wMTItMS4wMTMtLjAxLTEuNTE5LjAwNi0uNjQ5LjAyLTEuMjk4LS4wMjYtMS45NDguMDExLS4yODEuMDE2LS41NzEtLjAxMS0uODU2LS4wMTctLjEzNC0uMDAzLS4xODUuMDUtLjE4My4xODRsLjAwMyAxLjE4OGMwIC4yNzctLjEwNi40OTUtLjM2LjYyMXMtLjQ5OC4wOTEtLjczMS0uMDhsLTIuMzA0LTEuNjcyYy0uMjM3LS4xNzYtLjQ3OS0uMjctLjc3NS0uMjQ1LS4yMjcuMDE5LS40NTMtLjAwOC0uNjgtLjA0MS0uNjE4LS4wOS0xLjIyMi0uOTAyLTEuMjAxLTEuNTU5bC0uMDA0LTIuNzA4Yy0uMDExLS4yOTguMDEtLjU5OC4wMTgtLjg5Ny4wMDMtLjExMS0uMDM0LS4xNzktLjE1OC0uMTYzLS4zNy4wNDktLjc0MS0uMDItMS4xMS0uMDAzbC0yLjQ5NC4wMWMtLjg2MyAwLTEuNzI4LjAyOC0yLjU5MS0uMDEzLS43NDUtLjAzNi0xLjM5NS0uNjExLTEuNDUzLTEuNDE4LS4wMjYtLjM1Ny0uMDI5LS43MTMtLjAwOS0xLjA3MS4wMTctLjMxLS4wMzEtLjYyNS0uMDEzLS45MzUuMDQyLS43NDEtLjAwOC0xLjQ4MS4wMTMtMi4yMjJMLjAwMyA0LjU1LjAzNSAzLjQzOWMuMDUzLS42NjUuNjU0LTEuMzc2IDEuNTIyLTEuMzY1bC43NjEtLjAwOGMuNTA2LS4wNTYgMS4wMDkuMDUgMS41MTQuMDA2LjEyMS0uMDExLjI0Ni4wMTcuMzYtLjA1Ni4wODItLjA1My4xMzkuMDU0LjIxNy4wNTEuNDUxLS4wMTguOTA3LjA3NCAxLjM1My0uMDU4LjAzNC0uMDEuMDYxIDAgLjA5My4wMTEuMjQ1LjA4Mi4yNTguMDY4LjI2NS0uMTkyTDYuMTE2LjY3OGMuMDE4LS4yNjkuMTE4LS40NzYuMzYyLS42MDJ6TTIuMDQgMTQuMzY1Yy4zNTMtLjM0NS44MjItLjI4MiAxLjExOS4xMDUuMTcxLjIyMy4zOTQuNDA3LjU5Ny42MDQuMy4yOTEuNjIzLjU2Ni44NjUuOTA1LjIwMi4yODQuMTc0LjU5OS0uMTM5Ljg5MS0uMTk1LjE4Mi0uNTg1LjE2MS0uODIzLS4wNDhsLS40NTItLjQzMmMtLjA0OC4zNTEtLjA0OC42NS0uMDI3Ljk0Ni4wMDcuMDkzLjAxMS4wNzUuMDEzLjAybC4wMDEtLjAzLjAwNS4wMzVjLjA1Mi4yMzMuMjI3LjM5NS40NzguNDNsLjA5Ny4wMDcgMS4wMzIuMDAzYy41MjQuMDA0LjgxNS40NC42MjUuOTI3LS4wNjguMTc2LS4yMDkuMjcxLS4zNzIuMzE2LS4yNTUuMDctLjUyMS4wODUtLjc4Ni4wNjQtLjI0LS4wMTgtLjQ4LjAwMi0uNzItLjAzLS45OTktLjEzMi0xLjY0Mi0uODQ0LTEuNjU0LTEuODQ4bC0uMDAzLS4yMjR2LS4wMzYtLjE1My0uMTA3YzAtLjA2OC4wMjktLjE2Mi0uMDUxLS4xOTNzLS4xNDcuMDMtLjIwNC4wODZsLS4xOTUuMTkxYy0uMjYuMjUyLS42NTguMjU0LS45MDkuMDA2LS4yNzYtLjI3My0uMjg3LS42NDMtLjAxNS0uOTE5bDEuNTE4LTEuNTE4em0xNC41NDYtNS42NGgtMS42MzdsLTEuODcxLjAwNS0uNDk0LjAwOS0uMjQ2LS4wMDdjLS4xNTgtLjAxMS0uMTg5LjA0Ni0uMTg4LjE4NWwuMDAyIDEuNjc2LjAwNi43MDJjMCAuMDM4LS4wMDIuMDgtLjAxOC4xMTMtLjMxMS42NTQtLjY1NSAxLjE3NC0xLjc0OSAxLjE3bC0xLjA3Mi0uMDJjLS4xMDgtLjAwMi0uMTk0LjAyLS4xOTYuMTU3bC0uMDE2LjUzMi4wMDEuMjY2LjAxIDIuNTEzYy4wMDkuNjQ1LjEwMi42MjIuNjkxLjU5OC4zODYtLjAxNi43NTEuMDAyIDEuMDgxLjI1OGwxLjQwMyAxLjAxNmMuMDYuMDQzLjEyMS4wODQuMTk3LjA1NS4wODctLjAzMy4wNzMtLjExNS4wNzQtLjE4NGwuMDAxLS40NjhhLjY0LjY0IDAgMCAxIC42NzQtLjY2N2wxLjY4NC0uMDA0aDEuNjA2bDEuNzAzLjAwM2MuMzYgMCAuNDUyLS4wOTEuNDUyLS40NDdsLS4wMDEtMy41MjctLjAxNi0uODU3LjAxMy0yLjYzYy4wMDQtLjM1LS4xMDMtLjQ0NS0uNDU4LS40NDUtMS4wOTEgMC0yLjE4My0uMDAxLTMuMjc0IDB6bS0yLjYzNSAxLjIyMWMuMjUzLjAwMS4zOTMuMTAyLjQ5NC4zODlsLjY2MiAxLjkyOS43ODMgMi4yNjNhLjYyLjYyIDAgMCAxIC4wNDUuMjI4Yy4wMDMuMjI3LS4xMjkuNDE1LS4zMzIuNDczLS4yMjEuMDYzLS40NDItLjAxNS0uNTYxLS4yMS0uMDYtLjA5OS0uMTIyLS4yMDEtLjE0MS0uMzE5LS4wMzktLjIzNi0uMjA5LS40MjUtLjIyNi0uNjctLjAwNy0uMDk0LS4wOTQtLjExMS0uMTc5LS4xMTEtLjM4OS4wMDEtLjc3OS4wMDItMS4xNjgtLjAwMy0uMTA4LS4wMDEtLjE2Ni4wMzktLjIwMS4xNDFsLS4zMDMuODIzYy0uMDk0LjI0Ni0uMjU0LjM2Ni0uNDc1LjM2NS0uMjM0LS4wMDItLjQtLjEzMS0uNDg5LS4zNzZhLjM2LjM2IDAgMCAxIC4wMDgtLjI2NWwxLjE3Mi0zLjE0LjQzNy0xLjEzOWMuMDk4LS4yOS4yMjctLjM3OS40NzUtLjM3OHptLS4wMTIgMi4wNTljLS4wNDYtLjAwMi0uMDY0LjA0LS4wNzcuMDc2bC0uMTg2LjUwOWMtLjE1Ni40MDMtLjExLjMyNS4yNjQuMzRoLjEyNGMuMjE3LS4wMDMuMjMxLS4wMjEuMTYzLS4yMjFsLS4yMjEtLjYyYy0uMDEzLS4wMzUtLjAxOS0uMDgyLS4wNjctLjA4NHpNNy42NzEgMi4wOTdjLS4xNzItLjEyMS0uMjQxLS4wODQtLjI1LjEyOGwtLjAwNi40NDljLS4wMTYuNDQ0LS4yNzcuNzA0LS43MTguNjk3LS4zNTMtLjAwNi0uNzA1LjAzMy0xLjA2LjAwOC0uNTIxLS4wMzctMS4wNDQuMDE0LTEuNTY2LjAwNC0uMzg2LS4wMDctLjc3Ny4wMDktMS4xNjQuMDE3cy0uNzc2LS4wMTEtMS4xNjQtLjAyNGMtLjM1Mi0uMDEzLS40NDIuMDg0LS40NDMuNDMxdjEuNTRsLjAwOCAyLjc2OC0uMDEgMi43MjljLS4wMDYuMzIuMTE2LjQzNi40MzMuNDM2bDMuMTk2LS4wMDMgMi41OTMtLjAwN2gyLjMxOWwuNjgyLS4wMDRjLjI2OS0uMDIyLjM0OS0uMTI0LjM1MS0uMzk0bC4wMDItMS4xM1Y2LjczOSAzLjc1N2MwLS4yNjYtLjA5LS4zNjUtLjM2LS4zNzlhMy45OCAzLjk4IDAgMCAwLS40NDkuMDAxYy0uMzk3LjAyMy0uNzQ2LS4wNjMtMS4wNjktLjMyNS0uNDI0LS4zNDMtLjg4Mi0uNjQ0LTEuMzI4LS45NTh6TTYuMDM4IDQuMzAybC4wODguMDAyYy4yMzEuMDI3LjQxMy4yMTMuNDI4LjQ2YTUuMTEgNS4xMSAwIDAgMSAuMDA0LjYwNWMtLjAxMS4xOS4wNDkuMjY3LjI1Mi4yNjJsMS41MjItLjAwM2ExLjc2IDEuNzYgMCAwIDEgLjM0OC4wMzFjLjI0Ni4wNTIuNC4yNy4zNzguNTE3YS40Ni40NiAwIDAgMS0uNDQ2LjQzNmMtLjIyNy4wMTMtLjQ1NS4wMS0uNjgzLjAwMS0uMTMzLS4wMDUtLjE5Ni4wNDktLjI0NS4xNjgtLjIyNC41NDMtLjQ5MyAxLjA2MS0uODcgMS41MTctLjA2MS4wNzMtLjA5My4xMzEuMDE2LjIwMy4zNjkuMjQyLjc2MS40MjEgMS4yMDEuNDg2LjI3Ny4wNDEuNDc2LjMwOC40MzUuNTc1LS4wMzkuMjUxLS4zMTMuNDM1LS41ODMuNDA0LS40MjYtLjA0OS0uODE3LS4xOTctMS4xODYtLjQwNS0uMjA4LS4xMTctLjQ0MS0uMTk2LS42MDYtLjM4My0uMDU0LS4wNjEtLjExMy0uMDQ5LS4xNzEuMDAxLS41MDIuNDM0LTEuMTI2LjYwOS0xLjczNC44MTYtLjE5OC4wNjctLjUxNC0uMTE3LS41OTYtLjM0MS0uMDk0LS4yNTguMDItLjU1LjI4My0uNjE2LjI4Mi0uMDcxLjU1Mi0uMTczLjgyMy0uMjcuMTg0LS4wNjYuMzQ4LS4xNzUuNTEzLS4yNzkuMTA3LS4wNjguMDQxLS4xMzEtLjAwNi0uMTkyLS4xODQtLjIzNi0uMzUyLS40ODItLjUwNy0uNzM5LS4xNDgtLjI0Ny0uMjU1LS41MTItLjM3NC0uNzcyLS4wNTctLjEyNC0uMTM0LS4xNzktLjI3MS0uMTdzLS4yNzMuMDAzLS40MSAwYy0uMzAxLS4wMDYtLjUxNi0uMTk0LS41MzEtLjQ2MS0uMDE2LS4yODEuMTc4LS41MDIuNDkxLS41MnMuNjI0LS4wMDQuOTM2LS4wMDRsLjgzOS0uMDAzYy4xMjYuMDAxLjE3NS0uMDExLjE3Ni0uMTg0LjAwMi0uMjU1LS4wMTctLjUxOS4wNDItLjc3MWEuNDkuNDkgMCAwIDEgLjUyOS0uMzY5em0uNDI0IDIuMzEyYy0uMjcyLS4wMTMtLjU0Mi4wNDctLjc4NC4wMDNoLS4xMjdjLS4xOTkuMDAzLS4yMDkuMDE4LS4xMTguMTk3LjEzOC4yNzEuMjgxLjUzOS40NzEuNzguMDc2LjA5Ni4xMzYuMTA5LjIwOCAwIC4xNjktLjI1My4zNTEtLjQ5OC40ODQtLjc3My4wODktLjE4NS4wNzYtLjE5Ny0uMTM1LS4yMDd6TTE0Ljk4OS43MTdsMS4xMy4wMTljMS4wMDYuMDA3IDEuNzc2LjgxNSAxLjgwMSAxLjc4NmwuMDA3LjMwOHYuMDQzbC0uMDAzLjM1Mi4wMS4xOTRjLjE3Ni0uMTAxLjI4Mi0uMjUuNDEtLjM3MS4yNTctLjI0Mi41NDgtLjI4NC44MzctLjExNS4yMzUuMTM3LjM0LjQ0Ni4yNjIuNzU1LS4wMjcuMTA3LS4wOTMuMTg2LS4xNjYuMjU5TDE3Ljc2IDUuNDY3Yy0uMjk4LjI5MS0uNjk4LjI3OS0uOTktLjAxM2wtMS40NDgtMS40NDZjLS4yMDQtLjIwNC0uMjk5LS40NDItLjIwNy0uNzI3YS42MS42MSAwIDAgMSAuNTAzLS40MzdjLjI1MS0uMDQzLjQ1Ni4wNTcuNjI5LjIzNmwuMzM5LjMzNWMuMDUzLS4wNjIuMDQzLS4xMTcuMDM4LS4xNjYtLjA0NS0uNTQyLjAxNS0uMDgzLjAwMi0uNjI1LS4wMDktLjM2Mi0uMjQ5LS42MDctLjYxNi0uNjExLS4zNTctLjAwNC0uNzE0LjAwNi0xLjA3MS0uMDAzYS42OS42OSAwIDAgMS0uNjQ3LS42NTljLjAxLS4zNC4zMzgtLjYzOS42OTctLjYzNHoiIGZpbGw9IiMzYTdhZjMiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPg==');}
 .category-by-country.hoverShow{z-index:1}
 .service-provider-category{padding:60px 0 100px 0}
-.select-category::after{height: 20px; width: 29px; display: inline-block; position: relative; top: 0px;content: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMCIgaGVpZ2h0PSI2Ij4NCiAgICA8cGF0aCBkPSJNMS4wNzMuMjVMLS4wMTggMS4zNDFsNC41ODYgNC41ODYgNC41ODYtNC41ODZMOC4wNjMuMjUgNC41NjggMy43NDV6IiBmaWxsPSIjM2E3YWYzIj48L3BhdGg+DQo8L3N2Zz4=');}
+.select-category::after{content:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMCIgaGVpZ2h0PSI2Ij4NCiAgICA8cGF0aCBkPSJNMS4wNzMuMjVMLS4wMTggMS4zNDFsNC41ODYgNC41ODYgNC41ODYtNC41ODZMOC4wNjMuMjUgNC41NjggMy43NDV6IiBmaWxsPSIjM2E3YWYzIj48L3BhdGg+DQo8L3N2Zz4=');display:flex;height:20px;width:29px;align-self:center;justify-content:center}
 .select-category{border:1px solid var(--border-color);border-radius: var(--border-radius);height:44px;background: var(--white);display: flex;align-items: center; padding: 0 0 0 16px;width: 100%;cursor: pointer;}
-.category-selected{width: calc(100% - 30px);display: flex;}
-.provider-by-category-all-list{padding-top:40px;display: flex;gap: 80px}
-.Category-all-list{width:250px;order: 0}
-.provider-all-list{width: calc(100% - 330px);display: flex;flex-wrap: wrap;order: 1}
-.provider-all-list .provider{display: none}
-.provider-all-list .provider.active{display: block}
-.provider-list{display: flex;flex-wrap: wrap;gap: 20px 30px;position: relative;}
-.firm-provider-section{width:calc(50% - 15px);padding: 20px;border: 1px solid var(--border-color);border-radius: var(--border-radius);position: relative;overflow: hidden}
-.firm-provider{display: flex;flex-direction: row;gap: 15px;position: relative;z-index: 0}
-.provider-info{display: flex;flex-direction: column;line-height: normal;gap:6px}
-.provider-info h3 a,.provider-info h3 {font-size: 18px;margin: 0;line-height: normal;}
-.provider-info h3 a{color: var(--secondary)}
-.provider-info h3 a:hover{color: var(--primary)}
-.provider-info .review-count{font-size:12px;font-weight:600;color: var(--primary)}
-.provider-logo{display: flex;width: 67px;height: 67px;justify-content: center;align-items: center; border-radius: 10px; border: 1px solid var(--border-color);overflow: hidden; position: relative;background: var(--white);}
-.firm-logo img[alt] {
-    font-size: 0;
-}
-.firm-logo img {
-    max-height: 65px;
-    max-width: 65px;
-}
-.profile-url{height: 100%;left: 0;position: absolute;top: 0;width: 100%;z-index: 1}
-.provider-info .review-count:hover{color: var(--hover-color)}
-.explore-page{display: flex;justify-content: space-between;margin-bottom: 20px;}
+.category-selected{width:calc(100% - 30px);display:flex;align-self:center;justify-content:flex-start}
+.provider-by-category-all-list{padding-top:40px;display:flex;gap:80px}
+.category-all-list{width:250px;order:0}
+.provider-all-list{width:calc(100% - 330px);display:flex;flex-wrap:wrap;order:1}
+.provider-all-list .provider{display:none}
+.provider-all-list .provider.active{display:block}
+.provider-list{display:flex;flex-wrap:wrap;gap:20px 30px;position:relative}
+.firm-provider-section{width:calc(50% - 15px);padding:20px;border:1px solid var(--border-color);border-radius:var(--border-radius);position:relative;overflow:hidden}
+.firm-provider{display:flex;flex-direction:row;gap:15px;position:relative;z-index:0}
+.provider-info{display:flex;flex-direction:column;line-height:normal;gap:6px}
+.provider-info h3 a,.provider-info h3 {font-size:18px;margin:0;line-height:normal}
+.provider-info h3 a{color:var(--secondary)}
+.provider-info h3 a:hover{color:var(--primary)}
+.provider-info .review-count{font-size:12px;font-weight:600;color:var(--primary)}
+.provider-logo{display:flex;width:67px;height:67px;justify-content:center;align-items:center;border-radius:10px;border:1px solid var(--border-color);overflow:hidden;position:relative;background:var(--white)}
+.provider-logo img[alt]{font-size:0}
+.provider-logo img[alt]::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:var(--background)}
+.provider-logo img[alt]:after{content:"";position:absolute;top:0;left:0;width:65px;height:65px;background-color:var(--background);background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2NScgaGVpZ2h0PSc2NSc+PHBhdGggZD0nTTAgMGg2NXY2NUgweicgZmlsbD0nI2ZmZicvPjxwYXRoIGQ9J000Mi42NjEgNDAuMzgxYy0uNTQzIDAtMS4wODYuMDA4LTEuNjI5LS4wMDMtLjMwMS0uMDA2LS40MzcuMTAzLS40My40MTh2MS44MmMtLjAwNi4zLjA5Ny40MzguNDEzLjQzNWwzLjI1OS0uMDAyYy4yNzYuMDAxLjQxNC0uMTAxLjQxLS4zOTNsLjAwMS0xLjg2OGMuMDA2LS4zMi0uMTUtLjQxNi0uNDQyLS40MTFsLTEuNTgxLjAwM2gwek0yOS4wNyA0My4wNDhsMS42My4wMDNjLjI5OS4wMDYuNDQxLS4xMDEuNDM1LS40MTd2LTEuODIxYy4wMDYtLjMwMS0uMTA0LS40MzctLjQxOC0uNDM0bC0zLjI2MS4wMDFjLS4yNzctLjAwMS0uNDEuMDk4LS40MDUuMzkybC0uMDAxIDEuODY5Yy0uMDA4LjMyNC4xNDQuNDE2LjQzNy40MTFsMS41ODItLjAwM2gwem0xMy42MDUtMTAuODE2Yy0uNTU5IDAtMS4xMTkuMDA4LTEuNjc4LS4wMDMtLjI4OS0uMDA2LS4zOTkuMTE0LS4zOTUuMzk5bC4wMDEgMS45NjVjLS4wMDMuMjY2LjEwOC4zNy4zNzMuMzY4bDMuMzA4LjAwMWMuMjg4LjAwMi40MDMtLjExMS40LS4zOTZsLjAwMS0xLjkxN2MuMDA2LS4zMS0uMTIyLS40MjktLjQyOC0uNDIxbC0xLjU4Mi4wMDRoMHptLTEzLjYxMiAyLjcyNmwxLjYzMS4wMDRjLjI5NC4wMDcuNDQ4LS4wNzcuNDQxLS40MDN2LTEuOTE4Yy4wMDctLjMxOC0uMTM1LS40MTYtLjQzNC0uNDEzaC0zLjIxNGMtLjI5NC0uMDAzLS40NDUuMDgxLS40MzcuNDA3djEuOTE4Yy0uMDA4LjMyMS4xMjkuNDE4LjQzLjQxbDEuNTgzLS4wMDRoMHptMTMuNTY5LTguMTU1bDEuNjMuMDA0Yy4zMS4wMDguNDMtLjExOS40MjQtLjQyNWwtLjAwMS0xLjkxNmMuMDA0LS4yODktLjEyMi0uMzkzLS40MDUtLjM5MWwtMy4zMDguMDAxYy0uMjY4LS4wMDItLjM3MS4xMS0uMzY4LjM3M2wtLjAwMSAxLjk2NWMtLjAwNS4yOS4xMTQuNC4zOTkuMzk0bDEuNjMtLjAwM2gwek0yMS42MzEgMzkuMTd2LTIuODc5bC0uMDA1LTMuMjE1Yy0uMDAxLS4xMzkuMDg3LS4zNTMtLjE1MS0uMzkxLS4zNTMtLjA1Ni0xLjE2NC42OTEtMS4xNjQgMS4wNjNsLS4wMTIgMTEuNDJjLS4wMDMuNTM2LjI0LjU5LjY3LjU5cy42NzktLjA1NS42NzItLjU5MWwtLjAxMS01Ljk5OGgwem0xMi4yMDYtNS4wODlWMjMuMDlsLS4wMTMtLjQzMWMtLjAxLS4xMDctLjA2Mi0uMTY0LS4xOTItLjE0OS0uNTUuMDYzLTEuMTIzLjY5NC0xLjEyMyAxLjI1MXYxMi4yODdsLjAwMyA5LjExOWMwIC4xODItLjA3Ny40MzkuMTQxLjUxN2ExLjQ3IDEuNDcgMCAwIDAgMS4wMzMtLjAwMmMuMjUtLjEuMTQ3LS4zOTcuMTQ3LS42MDhsLjAwNC0xMC45OTFoMHptLTEwLjgyOSA0LjYzOEwyMyA0NS4xOThjLS4wMDMuNDE1LjEyNi41NjEuNTQ5LjU1OGw3LjA1Ny4wMDNjLjYuMDA2LjUxNy0uMzUxLjUzMS0uNzIxLjAxMy0uMzc4LS4wMTQtLjYzNS0uNTIzLS42MjJsLTMuOTM2LjAwOWMtLjcyNi0uMDAzLS45MzUtLjIxNy0uOTM3LS45NTJWMzkuOTdjLjAwMi0uNzU5LjIwNi0uOTY0Ljk3MS0uOTY2bDMuODQuMDA2Yy40Mi4wMDcuNjE5LS4wOTIuNTg5LS41NTgtLjAzNi0uNTU3LS4wMy0xLjEyLS4wMDItMS42NzkuMDIxLS40MTUtLjE1Ny0uNTEyLS41MzctLjUwN2wtMy44ODguMDA2Yy0uNzkxLS4wMDEtLjk3Mi0uMTc2LS45NzMtLjk0NlYzMS45MmMuMDAxLS44NjMuMTk4LTEuMDU5IDEuMDgzLTEuMDYxbDMuNzkyLjAwNWMuNC4wMDYuNTMzLS4xMzkuNTIzLS41MzJsLS4wMDMtMi41OTFjLjAwNS0uMzg1LS4xMjUtLjM5LS40MjItLjIyNGwtNy4zMDMgNC4wNWMtLjMxNC4xNzItLjQxMi4zOC0uNDEuNzIzbC4wMDYgNi40M2gwem0xMi4yMDQtNS4xMmwtLjAwOCAxMS41NjhjLS4wMDEuNDMyLjEyLjU4OC41NjguNTg1bDguMzU1LjAwM2MuNTY0LjAwNS41Ni0uMjg5LjU2NC0uNjkycy0uMDI1LS42NjItLjU1Mi0uNjQ4bC0zLjg0MS4wMWMtLjgxNS0uMDAyLTEuMDA4LS4yLTEuMDA5LTEuMDI5di0zLjQwOGMuMDAyLS43NjguMjA3LS45ODIuOTU2LS45ODRsMy45MzcuMDA0Yy4zNjkuMDA0LjUyMi0uMTExLjUwNy0uNDk0YTIwLjk0IDIwLjk0IDAgMCAxIC4wMDEtMS43MjdjLjAxNy0uMzk4LS4xMjgtLjUyNy0uNTI1LS41MjJsLTMuOTg1LjAwNmMtLjY3Ni0uMDAyLS44ODYtLjIxMi0uODg5LS44OTNsLS4wMDEtMy40NTZjLjAwMS0uODYxLjIwNC0xLjA2MiAxLjA4NC0xLjA2NGwzLjc5My4wMDVjLjQwMS4wMDYuNTQxLS4xNDIuNTIzLS41MzRsLjAwMi0xLjU4M2MuMDI2LS40NDMtLjE0MS0uNTg3LS41NzktLjU4bC0zLjg4OS4wMDRjLS42OTctLjAwNi0uOTMxLS4yNDQtLjkzMy0uOTIzdi0zLjZjLjAwMi0uNjgyLjIwNC0uODgyLjg5Mi0uODg0bDMuOTM3LjAwOGMuNDQ3LjAwOS41NzgtLjEzNS41NzMtLjU3M2wtLjAwOS01LjE4NGMtLjAwMS0uNTU4LS4wMy0uNTcxLS41MjItLjNsLTguNDE4IDQuNjE1Yy0uMzg3LjIxLS41NDMuNDQ0LS41NDEuODkzbC4wMSAxMS4zNzZoMHpNMzIuNDY0IDQ3LjEyYy01LjAyNyAwLTEwLjA1MyAwLTE1LjA3OSAwLS4xNDQgMC0uMjg4LjAwNC0uNDMyLS4wMDUtLjQwNi0uMDI0LS42ODItLjIyNC0uNzAyLS42NC0uMDItLjQyMy4yNDgtLjY1Ni42NDktLjY4Ni40NzgtLjAzNi45Ni0uMDU0IDEuNDM4LS4wMjguNDYzLjAyNS42MDUtLjE0Ni42MDMtLjYwNmwtLjAyNS0xMS41NjljLS4wMDctLjc3Mi4yMjctMS4yMTYuOTE4LTEuNTkxbDEwLjc5OC01Ljk2NmMuMzc1LS4yMDcuNTI5LS40MzQuNTEtLjg2MS0uMDMzLS43MzQtLjAwMS0xLjQ3Mi0uMDExLTIuMjA4LS4wMDYtLjQzLjE3MS0uNzE3LjU1Mi0uOTI1bDEzLjE3LTcuMjM0Yy43NDEtLjQwNyAxLjIxMi0uMSAxLjIxMi43OThsLjAwMSAxOS4yNDl2MTAuMTc3YzAgLjcyNy4wMDEuNzI2Ljc1LjcyOS4zNjguMDAxLjczNy0uMDEgMS4xMDQuMDExLjUzNS4wMzEuODMuMjg0LjgzMS42NzkuMDAxLjQyLS4zMTMuNjczLS44Ny42NzRsLTguMDIuMDA3aC03LjM5NnYtLjAwNXonIGZpbGw9JyM3ZjhiYTUnIG9wYWNpdHk9Jy41Jy8+PC9zdmc+)}
+.profile-url{height:100%;left:0;position:absolute;top:0;width:100%;z-index:1}
+.provider-info .review-count:hover{color:var(--hover-color)}
+.explore-page{display:flex;justify-content:space-between;margin-bottom:20px}
 .explore-page .category-label{font-size:18px;font-weight:600}
 .view-all-list{font-size:15px;font-weight:600}
 .select-category{display:none}
-.Category-all-list ul{display:flex;flex-direction: column;gap:11px}
-.show-providers{height:50px;display:flex;font-size:18px;font-weight:600;align-items: center; padding: 0 0 0 20px;border-radius: var(--border-radius);width: 100%;cursor:pointer}
-.show-providers:hover{background:#EFEBED;border-radious: var(--border-radius);}
-li.active .show-providers{background: var(--orange);color: var(--white);}
-.review-wrapper{display: flex;gap: 11px;}
-.provider-info .star-container {width:84px;height: 14px;position: relative;}
-.provider-info .profile-star{background:url('data:image/svg+xml,<svg width="17px" height="14px" viewBox="0 0 17 14" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g id="star-small" fill-rule="nonzero"><path d="M14.6832955,1.24600774e-10 L14.6832955,14 L0,14 L0,1.24600774e-10 L14.6832955,1.24600774e-10 Z M7.66516162,0.201075943 C7.53283775,-0.0670253144 7.15049809,-0.0670253144 7.01817421,0.201075943 L5.02895376,4.23177387 C4.97642409,4.33819644 4.87481826,4.41199245 4.75730812,4.42907822 L0.309281043,5.07542946 C0.0133699598,5.11841654 -0.104776357,5.48203455 0.109341122,5.69069912 L3.32801033,8.82812001 C3.41298479,8.9110042 3.45179131,9.03042286 3.43170644,9.14738771 L2.67193474,13.5775111 C2.62131359,13.8721498 2.93067517,14.0969005 3.19532292,13.9577605 L7.17376383,11.8661162 C7.27891405,11.810951 7.40442179,11.810951 7.50957201,11.8661162 L11.4880129,13.9577605 C11.7526607,14.0969005 12.0619314,13.8721498 12.0114011,13.5775111 L11.2515385,9.14738771 C11.2315445,9.03042286 11.2702602,8.9110042 11.3553255,8.82812001 L14.5739947,5.69069912 C14.7880213,5.48203455 14.6699659,5.11841654 14.3740548,5.07542946 L9.92593684,4.42907822 C9.80851758,4.41199245 9.70691175,4.33819644 9.65438208,4.23177387 L7.66516162,0.201075943 Z M14.6832955,0 L17.6832955,0 L17.6832955,14 L14.6832955,14 L14.6832955,0 Z" id="Shape" fill="%23EEF5FC"></path><path d="M7.66516162,0.201075943 L9.65438208,4.23177387 C9.70691175,4.33819644 9.80851758,4.41199245 9.92593684,4.42907822 L14.3740548,5.07542946 C14.6699659,5.11841654 14.7880213,5.48203455 14.5739947,5.69069912 L11.3553255,8.82812001 C11.2702602,8.9110042 11.2315445,9.03042286 11.2515385,9.14738771 L12.0114011,13.5775111 C12.0619314,13.8721498 11.7526607,14.0969005 11.4880129,13.9577605 L7.50957201,11.8661162 C7.40442179,11.810951 7.27891405,11.810951 7.17376383,11.8661162 L3.19532292,13.9577605 C2.93067517,14.0969005 2.62131359,13.8721498 2.67193474,13.5775111 L3.43170644,9.14738771 C3.45179131,9.03042286 3.41298479,8.9110042 3.32801033,8.82812001 L0.109341122,5.69069912 C-0.104776357,5.48203455 0.0133699598,5.11841654 0.309281043,5.07542946 L4.75730812,4.42907822 C4.87481826,4.41199245 4.97642409,4.33819644 5.02895376,4.23177387 L7.01817421,0.201075943 C7.15049809,-0.0670253144 7.53283775,-0.0670253144 7.66516162,0.201075943 Z M7.341,1.804 L5.92566645,4.67438697 C5.72745522,5.07595331 5.34430227,5.35424532 4.90110972,5.41868476 L1.735,5.879 L4.02625763,8.1122634 C4.31115661,8.39015416 4.45840792,8.77688631 4.43440924,9.16923057 L4.41731676,9.31642112 L3.876,12.469 L6.70918494,10.9805845 C7.06124433,10.7958826 7.47395796,10.7753602 7.84003803,10.9193018 L7.97492256,10.9809898 L10.806,12.469 L10.2658362,9.31588384 C10.1988007,8.92372642 10.3069191,8.52438763 10.556961,8.22107317 L10.6573145,8.11203296 L12.947,5.878 L9.78194245,5.41865672 C9.38815394,5.36135623 9.04171602,5.13509051 8.83040536,4.80353245 L8.75764177,4.67433101 L7.341,1.804 Z" id="outline" fill="%23FF7042"></path></g></g></svg>') repeat-x;width:84px;position:absolute;z-index:2;height:14px}
-.provider-info .estar,.provider-info .fstar {position: absolute;height: 14px;left: 0;}
-.provider-info .fstar {background: var(--orange);z-index: 1;}
-.category-selected:before{content: "Mobile App Development";}
-.category-selected.changed::before{display: none}
-#app-development::before{content: "Mobile App Development"}
-#top-software-development-companies::before{content: "Software Development"}
-#top-website-development-companies::before{content: "Web Development"}
-#ecommerce-development-companies::before{content: "E-commerce Development"}
-#list-blockchain-technology-companies::before{content: "Blockchain Technology"}
-#top-digital-marketing-companies::before{content: "Digital Marketing"}
-#seo-agencies::before{content: "SEO"}
-#top-web-design-companies::before{content: "Web Designing (UI/UX)"}
-#big-data-analytics::before{content: "Big Data & BI"}
-#artificial-intelligence::before{content: "Artificial Intelligence"}
+.category-all-list ul{display:flex;flex-direction:column;gap:11px}
+.show-providers{height:50px;display:flex;font-size:18px;font-weight:600;align-items:center;padding:0 0 0 20px;border-radius:var(--border-radius);width:100%;cursor:pointer}
+.show-providers:hover{background:#EFEBED}
+li.active .show-providers{background:var(--orange);color:var(--white)}
+.review-wrapper{display:flex;gap:11px}
+.provider-info .star-container {width:84px;height:14px;position:relative}
+.provider-info .profile-star{background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="17" height="14"><path d="M14.683 0v14H0V0h14.683zM7.665.201a.36.36 0 0 0-.647 0L5.029 4.232a.36.36 0 0 1-.272.197l-4.448.646a.36.36 0 0 0-.2.615l3.219 3.137a.36.36 0 0 1 .104.319l-.76 4.43a.36.36 0 0 0 .523.38l3.978-2.092a.36.36 0 0 1 .336 0l3.978 2.092a.36.36 0 0 0 .523-.38l-.76-4.43a.36.36 0 0 1 .104-.319l3.219-3.137a.36.36 0 0 0-.2-.615l-4.448-.646a.36.36 0 0 1-.272-.197L7.665.201zM14.683 0h3v14h-3V0z" fill="%23eef5fc"/><path d="M7.665.201l1.989 4.031a.36.36 0 0 0 .272.197l4.448.646a.36.36 0 0 1 .2.615l-3.219 3.137a.36.36 0 0 0-.104.319l.76 4.43a.36.36 0 0 1-.523.38L7.51 11.866a.36.36 0 0 0-.336 0l-3.978 2.092a.36.36 0 0 1-.523-.38l.76-4.43a.36.36 0 0 0-.104-.319L.109 5.691a.36.36 0 0 1 .2-.615l4.448-.646a.36.36 0 0 0 .272-.197L7.018.201a.36.36 0 0 1 .647 0zm-.324 1.603l-1.415 2.87a1.36 1.36 0 0 1-1.025.744l-3.166.46 2.291 2.233a1.36 1.36 0 0 1 .408 1.057l-.017.147-.541 3.153 2.833-1.488a1.36 1.36 0 0 1 1.131-.061l.135.062 2.831 1.488-.54-3.153a1.36 1.36 0 0 1 .291-1.095l.1-.109 2.29-2.234-3.165-.459a1.36 1.36 0 0 1-.952-.615l-.073-.129-1.417-2.87z" fill="%23ff7042"/></svg>') repeat-x;width:84px;position:absolute;z-index:2;height:14px}
+.provider-info .estar,.provider-info .fstar {position:absolute;height:14px;left:0}
+.provider-info .fstar {background:var(--orange);z-index:1}
+.category-selected:before{content:"Mobile App Development"}
+.category-selected.changed::before{display:none}
+#app-development::before{content:"Mobile App Development"}
+#top-software-development-companies::before{content:"Software Development"}
+#top-website-development-companies::before{content:"Web Development"}
+#ecommerce-development-companies::before{content:"E-commerce Development"}
+#list-blockchain-technology-companies::before{content:"Blockchain Technology"}
+#top-digital-marketing-companies::before{content:"Digital Marketing"}
+#seo-agencies::before{content:"SEO"}
+#top-web-design-companies::before{content:"Web Designing (UI/UX)"}
+#big-data-analytics::before{content:"Big Data & BI"}
+#artificial-intelligence::before{content:"Artificial Intelligence"}
 
 @media (max-width:1899px) {
     .browse-center-bg{left:100px;bottom:50px}
@@ -308,11 +304,11 @@ li.active .show-providers{background: var(--orange);color: var(--white);}
     .world-services h2, .provider-by-category-header h2{font-size:30px}
     .category-by-country{position: relative;width: 100%;margin-top: -65px;top: 0;}
     .select-category{display: flex;}
-    .Category-all-list ul{display: none}
-    .Category-all-list{width: 100%;position: relative;z-index: 2;}
+    .category-all-list ul{display: none}
+    .category-all-list{width: 100%;position: relative;z-index: 2;}
     .provider-by-category-all-list{flex-direction: column;gap:25px;}
     .provider-all-list{width:100%}
-    .Category-all-list.open ul{display: flex;padding: 10px;background: var(--white);border: 1px solid var(--border-color);position: absolute;z-index: 1;top: 44px;gap:0}
+    .category-all-list.open ul{display: flex;padding: 10px;background: var(--white);border: 1px solid var(--border-color);position: absolute;z-index: 1;top: 44px;gap:0}
     .show-providers{font-size:15px;height:44px}
     .service-provider-category{padding:60px 0}
 
@@ -376,7 +372,7 @@ li.active .show-providers{background: var(--orange);color: var(--white);}
     .provider-by-category-header{text-align: left}
     .provider-list{gap:10px}
     .firm-provider-section{width:100%}
-    .Category-all-list ul{gap: 0}
+    .category-all-list ul{gap: 0}
     .all-other-country-url{gap: 20px; padding-top: 20px;}
 }
 @media (max-width:480px) {

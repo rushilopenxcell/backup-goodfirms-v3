@@ -42,10 +42,10 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="Category-all-list">
-                    <button type="button" value="Click me"  class="select-category">
+                <div class="category-all-list">
+                    <div class="select-category">
                         <span class="category-selected"></span>
-                    </button>
+                    </div>
                     <ul>
                         @foreach (config('global.static_categories_url') as $categorySlug => $category)
                             <li class="{{ $categorySlug === "app-development" ? 'active' : '' }}">
