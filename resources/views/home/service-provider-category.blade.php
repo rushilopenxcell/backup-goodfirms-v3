@@ -1,12 +1,12 @@
 @section('serviceProvider')
     <section class="service-provider-category">
         <div class="container">
-            <div class="providerByCategoryHeader">
+            <div class="provider-by-category-header">
                 <h2>Choose from leading companies across top service categories</h2>
                 <p class="shortlist-text">We feature top companies offering popular services to ensure you find the right partner for every project.</p>
             </div>
-            <div class="providerByCategoryAllList">
-                <div class="providerAllList">
+            <div class="provider-by-category-all-list">
+                <div class="provider-all-list">
                     @foreach ($categoryProviderList as $categorySlug => $companies)
                         <div class="provider {{$categorySlug}} {{$categorySlug=="app-development"?'active':''}}">
                             <div class="explore-page">
@@ -39,7 +39,7 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="CategoryAllList">
+                <div class="Category-all-list">
                     <button type="button" value="Click me"  class="select-category">
                         <span class="category-selected"></span>
                     </button>
