@@ -84,6 +84,14 @@
             </div>
             <div class="container">
                 <div class="pricing_plan">
+                    @php
+                        $activeGuard = \App\Http\Middleware\CheckSSO::activeGuard();
+
+                            if (is_null($activeGuard))
+                                $signupUrl = config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup');
+                            else
+                                $signupUrl = ($activeGuard == 'web')? 'javascript:;' : config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup');
+                 @endphp
                     <div class="plan_free gf_plan">
                         <div class="plan_name">FREE</div>
                         <div class="gf_plan_bg">
@@ -121,7 +129,8 @@
                                     </div>--}}
                                 </div>
                             </div>
-                            <a class="link-button" href="{{ config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') }}">Sign Up</a>
+
+                            <a class="link-button {{ ($signupUrl == 'javascript:;') ? 'vendor-logged-in-error' : '' }}" href="{{ $signupUrl }}">Sign Up</a>
                         </div>
                     </div>
                     <div class="plan_featured gf_plan">
@@ -165,7 +174,7 @@
                                     </div>--}}
                                 </div>
                             </div>
-                            <a class="link-button" href="{{ config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') }}">Sign Up</a>
+                            <a class="link-button {{ ($signupUrl == 'javascript:;') ? 'vendor-logged-in-error' : '' }}" href="{{ $signupUrl }}">Sign Up</a>
                         </div>
                     </div>
                     <div class="plan_premium gf_plan">
@@ -625,6 +634,11 @@
             $('#software-pricing').addClass('active');
             $('.plan-menu').find('li').removeClass('active');
             $(this).parents('li').addClass('active');
+        });
+
+        $('.vendor-logged-in-error').on('click', function ()
+        {
+            notificationMessage("You are already logged in as a vendor.", 'alert-danger');
         });
 
         $(".category-selection ul li").on('click', function () {
