@@ -201,7 +201,7 @@
                 </div>
             </div>
             <div class="all-other-country-url">
-                <p>Are you not able to find a country you are looking for?</p>
+                <p>Don't see the country you are looking for?</p>
                 <a class="link-button" href="{{ url('directories') }}">Browse All Countries</a>
             </div>
         </div>

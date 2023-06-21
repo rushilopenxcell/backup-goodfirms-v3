@@ -100,7 +100,7 @@ class EventComposer
                                     });
                                     $(document).on('click', '.country-header a', function () {
                                         gtag('event', 'HomePageMap - Browse all', {
-                                            'event_category': 'HomePage - Browse all',
+                                            'event_category': 'HomePageMap - Browse all',
                                             'event_label': $(this).parents('.country-header').find('h3').text()
                                         });
                                     });
@@ -109,6 +109,12 @@ class EventComposer
                                         gtag('event', 'HomePageMap - '+country, {
                                             'event_category': 'HomePageMap - '+country,
                                             'event_label': $(this).text()
+                                        });
+                                    });
+                                    $(document).on('click', '.all-other-country-url a.link-button', function () {
+                                        gtag('event', 'HomePageMap - Browse All Countries', {
+                                            'event_category': 'HomePageMap - Browse All Countries',
+                                            'event_label': 'Browse All Countries'
                                         });
                                     });";
             }

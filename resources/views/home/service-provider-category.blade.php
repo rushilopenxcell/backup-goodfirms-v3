@@ -8,9 +8,9 @@
             <div class="provider-by-category-all-list">
                 <div class="provider-all-list">
                     @foreach ($categoryProviderList as $categorySlug => $companies)
-                        <div class="provider {{$categorySlug}} {{$categorySlug=="app-development"?'active':''}}">
+                        <div class="provider {{ $categorySlug }} {{ $categorySlug === "app-development" ? 'active' : '' }}">
                             <div class="explore-page">
-                                <span class="category-label">{{config('global.static_categories_url')[$categorySlug]['name']}}</span>
+                                <span class="category-label">{{ config('global.static_categories_url')[$categorySlug]['name'] }}</span>
                                 <a href="{{ url(config('global.static_categories_url')[$categorySlug]['url']) }}" class="view-all-list">View all</a>
                             </div>
                             <ul class="provider-list">
@@ -18,13 +18,11 @@
                                     <li class="firm-provider-section">
                                         <div class="firm-provider">
                                             <div class="provider-logo">
-                                                <img alt="{{ $company['company_name'] }}" data-src="{{ $company['listing_logo'] }}" loading="lazy"  class="lazy" width="65px" height="65px">
+                                                <img alt="{{ $company['company_name'] }}" data-src="{{ $company['listing_logo'] }}" loading="lazy" class="lazy" width="65px" height="65px">
                                             </div>
                                             <div class="provider-info">
                                                 <h3>
-                                                    <a title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}">
-                                                        {{ $company['company_name'] }}
-                                                    </a>
+                                                    <a title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}">{{ $company['company_name'] }}</a>
                                                 </h3>
                                                 <div class="review-wrapper">
                                                     <span class="star-container">
@@ -50,8 +48,8 @@
                     </button>
                     <ul>
                         @foreach (config('global.static_categories_url') as $categorySlug => $category)
-                            <li class="{{$categorySlug=="app-development"?'active':''}}">
-                                <div class="show-providers" id="{{$categorySlug}}"></div>
+                            <li class="{{ $categorySlug === "app-development" ? 'active' : '' }}">
+                                <div class="show-providers" id="{{ $categorySlug }}"></div>
                             </li>
                         @endforeach
                     </ul>
