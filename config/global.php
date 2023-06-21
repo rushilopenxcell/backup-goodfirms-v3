@@ -265,4 +265,22 @@ return [
     'sitemap_limit' => 5000,
 
     'REVIEW_REMINDER_COUNT' => 3,
+
+    /*
+    |--------------------------------------------------------------------------
+    | Static category list and their url for home page
+    |--------------------------------------------------------------------------
+    */
+    'static_categories_url' => [
+        'app-development' =>  ['name'=>'Mobile App Development','url'=>'directory/platform/app-development'],
+        'top-software-development-companies' =>  ['name'=>'Software Development','url'=>'directory/languages/top-software-development-companies'],
+        'top-website-development-companies' =>  ['name'=>'Web Development','url'=>'directory/cms/top-website-development-companies'],
+        'ecommerce-development-companies' =>  ['name'=>'E-commerce Development','url'=>'ecommerce-development-companies'],
+        'list-blockchain-technology-companies' =>  ['name'=>'Blockchain Technology','url'=>'directory/services/list-blockchain-technology-companies'],
+        'top-digital-marketing-companies' =>  ['name'=>'Digital Marketing','url'=>'directory/marketing-services/top-digital-marketing-companies'],
+        'seo-agencies' =>  ['name'=>'SEO','url'=>'seo-agencies'],
+        'top-web-design-companies' =>  ['name'=>'Web Designing (UI/UX)','url'=>'directory/platforms/top-web-design-companies'],
+        'big-data-analytics' =>  ['name'=>'Big Data & BI','url'=>'big-data-analytics'],
+        'artificial-intelligence' =>  ['name'=>'Artificial Intelligence','url'=>'artificial-intelligence'],
+    ],
 ];

@@ -15,7 +15,7 @@ class UpgradeSponsorshipPlan extends Mailable
     public $helpCenterFormData;
     public string $organizationName;
     public string $organizationSlug;
-    public string $sponsorshipCategory;
+    public $sponsorshipCategory;
 
     /**
      * Create a new message instance.
@@ -23,7 +23,7 @@ class UpgradeSponsorshipPlan extends Mailable
      * @return void
      */
 
-    public function __construct($helpCenterFormData, string $organizationName = '', string $organizationSlug = '', string $sponsorshipCategory = '')
+    public function __construct($helpCenterFormData, string $organizationName, string $organizationSlug, $sponsorshipCategory)
     {
         $this->helpCenterFormData = $helpCenterFormData;
         $this->organizationName = $organizationName;
