@@ -437,7 +437,7 @@ $(document).on("click", ".country-header h3", function (k) {
 });
 
 $(document).on("click", ".show-providers", function (k) {
-    $('.CategoryAllList ul li').removeClass('active');
+    $('.Category-all-list ul li').removeClass('active');
     $(this).parents('li').addClass('active');
     $('.provider').removeClass('active');
     $('.'+$(this).attr('id')).addClass('active');
@@ -446,11 +446,11 @@ $(document).on("click", ".show-providers", function (k) {
     $('.category-selected').addClass('changed');
     if ($(window).width() <= 1024)
     {
-        $(this).parents(".CategoryAllList").toggleClass('open');
+        $(this).parents(".Category-all-list").toggleClass('open');
     }
 });
 
 $(document).on("click", ".select-category", function (k) {
     if ($(window).width() <= 1024)
-        $(this).parents(".CategoryAllList").toggleClass('open');
+        $(this).parents(".Category-all-list").toggleClass('open');
 });
