@@ -81,7 +81,7 @@ a.view-all-services:hover{color: var(--orange-hover)}
 
 .category-action-button.close,.location-action-button.close {top:19px;cursor: pointer;display: block}
 .category-action-button.close::before,.location-action-button.close::before{background-color:var(--gray);-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="14px" height="14px" viewBox="0 0 10 10"><polygon points="6.93 0.69 6.24 0 3.46 2.78 0.69 0 0 0.69 2.78 3.46 0 6.24 0.69 6.93 3.46 4.15 6.24 6.93 6.93 6.24 4.15 3.46 6.93 0.69"/></svg>');mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="14px" height="14px" viewBox="0 0 10 10"><polygon points="6.93 0.69 6.24 0 3.46 2.78 0.69 0 0 0.69 2.78 3.46 0 6.24 0.69 6.93 3.46 4.15 6.24 6.93 6.93 6.24 4.15 3.46 6.93 0.69"/></svg>');content: "";display: block;height: 22px;margin: auto;width: 22px;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
-.world-services{display: flex;align-items: center;flex-direction: column; background: var(--white);padding: 70px 0 120px 0;}
+.world-services{display: flex;align-items: center;flex-direction: column; background: var(--white);padding: 70px 0 ;}
 .world-map-header,.providerByCategoryHeader{text-align: center}
 .map-section-wrapper{margin-top:70px;position: relative;}
 .map-section picture{display: flex}
@@ -89,8 +89,8 @@ a.view-all-services:hover{color: var(--orange-hover)}
 .map-section .point {
     cursor: pointer;
     position: absolute;
-    width: 10px;
-    height: 10px;
+    width: 15px;
+    height: 15px;
     background-color: var(--orange);
     border-radius: 10px;
     transition: all 0.2s ease;
@@ -99,13 +99,15 @@ a.view-all-services:hover{color: var(--orange-hover)}
     box-shadow: 0 0 0 rgba(255, 112, 66, 0.4);
     animation: pulse 1.5s infinite;
 }
-.map-section .point:hover {
+.map-section .point:hover,.map-section .point.open {
+    background-color: var(--primary);
     animation: none;
     transform: translate(-50%, -50%) scale3D(1, 1, 1);
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
-    height: 14px;
-    width: 14px;
+    height: 20px;
+    width: 20px;
 }
+
 .map-section .point .custom_tooltip__container i{font-size:15px}
 .map-section .us {top: 32%;left: 13%;}
 .map-section .india {top: 42.7%;left: 70%;}
@@ -131,6 +133,24 @@ a.view-all-services:hover{color: var(--orange-hover)}
         box-shadow: 0 0 0 0 rgba(255, 112, 66, 0);
     }
 }
+.all-other-country-url{display: flex;flex-direction: column;gap: 30px;padding-top: 40px;justify-content: center; align-items: center;}
+
+.all-other-country-url .link-button {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+    color: var(--primary);
+    background: var(--white);
+    width:200px;
+}
+.all-other-country-url .link-button:hover {
+    background: #EEF5FC;
+    border-color: #EEF5FC;
+}
+
 .category-by-country{position: absolute;width: 600px;height: auto;background: var(--white);border: 1px solid var(--border-color);border-radius: var(--border-radius);top: 40%;}
 .country-header{display: flex;height:69px;border-bottom:1px solid var(--border-color);padding:0 25px;display: flex;flex-direction: row;justify-content: space-between;align-items: center;}
 .country-header h3{margin-bottom:0;font-size:20px}
@@ -170,8 +190,8 @@ a.view-all-services:hover{color: var(--orange-hover)}
 .select-category{border:1px solid var(--border-color);border-radius: var(--border-radius);height:44px;background: var(--white);display: flex;align-items: center; padding: 0 0 0 16px;width: 100%;cursor: pointer;}
 .category-selected{width: calc(100% - 30px);display: flex;}
 .providerByCategoryAllList{padding-top:40px;display: flex;gap: 80px}
-.CategoryAllList{width:250px}
-.providerAllList{width: calc(100% - 330px);display: flex;flex-wrap: wrap}
+.CategoryAllList{width:250px;order: 0}
+.providerAllList{width: calc(100% - 330px);display: flex;flex-wrap: wrap;order: 1}
 .providerAllList .provider{display: none}
 .providerAllList .provider.active{display: block}
 .provider-list{display: flex;flex-wrap: wrap;gap: 20px 30px;position: relative;}
@@ -203,8 +223,18 @@ li.active .show-providers{background: var(--orange);color: var(--white);}
 .provider-info .profile-star{background:url('data:image/svg+xml,<svg width="17px" height="14px" viewBox="0 0 17 14" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g id="star-small" fill-rule="nonzero"><path d="M14.6832955,1.24600774e-10 L14.6832955,14 L0,14 L0,1.24600774e-10 L14.6832955,1.24600774e-10 Z M7.66516162,0.201075943 C7.53283775,-0.0670253144 7.15049809,-0.0670253144 7.01817421,0.201075943 L5.02895376,4.23177387 C4.97642409,4.33819644 4.87481826,4.41199245 4.75730812,4.42907822 L0.309281043,5.07542946 C0.0133699598,5.11841654 -0.104776357,5.48203455 0.109341122,5.69069912 L3.32801033,8.82812001 C3.41298479,8.9110042 3.45179131,9.03042286 3.43170644,9.14738771 L2.67193474,13.5775111 C2.62131359,13.8721498 2.93067517,14.0969005 3.19532292,13.9577605 L7.17376383,11.8661162 C7.27891405,11.810951 7.40442179,11.810951 7.50957201,11.8661162 L11.4880129,13.9577605 C11.7526607,14.0969005 12.0619314,13.8721498 12.0114011,13.5775111 L11.2515385,9.14738771 C11.2315445,9.03042286 11.2702602,8.9110042 11.3553255,8.82812001 L14.5739947,5.69069912 C14.7880213,5.48203455 14.6699659,5.11841654 14.3740548,5.07542946 L9.92593684,4.42907822 C9.80851758,4.41199245 9.70691175,4.33819644 9.65438208,4.23177387 L7.66516162,0.201075943 Z M14.6832955,0 L17.6832955,0 L17.6832955,14 L14.6832955,14 L14.6832955,0 Z" id="Shape" fill="%23EEF5FC"></path><path d="M7.66516162,0.201075943 L9.65438208,4.23177387 C9.70691175,4.33819644 9.80851758,4.41199245 9.92593684,4.42907822 L14.3740548,5.07542946 C14.6699659,5.11841654 14.7880213,5.48203455 14.5739947,5.69069912 L11.3553255,8.82812001 C11.2702602,8.9110042 11.2315445,9.03042286 11.2515385,9.14738771 L12.0114011,13.5775111 C12.0619314,13.8721498 11.7526607,14.0969005 11.4880129,13.9577605 L7.50957201,11.8661162 C7.40442179,11.810951 7.27891405,11.810951 7.17376383,11.8661162 L3.19532292,13.9577605 C2.93067517,14.0969005 2.62131359,13.8721498 2.67193474,13.5775111 L3.43170644,9.14738771 C3.45179131,9.03042286 3.41298479,8.9110042 3.32801033,8.82812001 L0.109341122,5.69069912 C-0.104776357,5.48203455 0.0133699598,5.11841654 0.309281043,5.07542946 L4.75730812,4.42907822 C4.87481826,4.41199245 4.97642409,4.33819644 5.02895376,4.23177387 L7.01817421,0.201075943 C7.15049809,-0.0670253144 7.53283775,-0.0670253144 7.66516162,0.201075943 Z M7.341,1.804 L5.92566645,4.67438697 C5.72745522,5.07595331 5.34430227,5.35424532 4.90110972,5.41868476 L1.735,5.879 L4.02625763,8.1122634 C4.31115661,8.39015416 4.45840792,8.77688631 4.43440924,9.16923057 L4.41731676,9.31642112 L3.876,12.469 L6.70918494,10.9805845 C7.06124433,10.7958826 7.47395796,10.7753602 7.84003803,10.9193018 L7.97492256,10.9809898 L10.806,12.469 L10.2658362,9.31588384 C10.1988007,8.92372642 10.3069191,8.52438763 10.556961,8.22107317 L10.6573145,8.11203296 L12.947,5.878 L9.78194245,5.41865672 C9.38815394,5.36135623 9.04171602,5.13509051 8.83040536,4.80353245 L8.75764177,4.67433101 L7.341,1.804 Z" id="outline" fill="%23FF7042"></path></g></g></svg>') repeat-x;width:84px;position:absolute;z-index:2;height:14px}
 .provider-info .estar,.provider-info .fstar {position: absolute;height: 14px;left: 0;}
 .provider-info .fstar {background: var(--orange);z-index: 1;}
-
-
+.category-selected:before{content: "Mobile App Development";}
+.category-selected.changed::before{display: none}
+#app-development::before{content: "Mobile App Development"}
+#top-software-development-companies::before{content: "Software Development"}
+#top-website-development-companies::before{content: "Web Development"}
+#ecommerce-development-companies::before{content: "E-commerce Development"}
+#list-blockchain-technology-companies::before{content: "Blockchain Technology"}
+#top-digital-marketing-companies::before{content: "Digital Marketing"}
+#seo-agencies::before{content: "SEO"}
+#top-web-design-companies::before{content: "Web Designing (UI/UX)"}
+#big-data-analytics::before{content: "Big Data & BI"}
+#artificial-intelligence::before{content: "Artificial Intelligence"}
 
 @media (max-width:1899px) {
     .browse-center-bg{left:100px;bottom:50px}
@@ -324,7 +354,7 @@ li.active .show-providers{background: var(--orange);color: var(--white);}
     .testimonial-wrapper figure{width:auto}
     .write-review-description,.getListed-description{max-width: 600px;width: 100%;}
     .map-section{display: none}
-    .world-services {padding: 20px 0;}
+    .world-services {padding:20px 0 30px 0;}
     .world-services h2{font-size: 24px;font-weight: 400;}
     .map-section-wrapper{margin-top:0px}
     .category-by-country{margin-top:20px}
@@ -345,6 +375,7 @@ li.active .show-providers{background: var(--orange);color: var(--white);}
     .provider-list{gap:10px}
     .firm-provider-section{width:100%}
     .CategoryAllList ul{gap: 0}
+    .all-other-country-url{gap: 20px; padding-top: 20px;}
 }
 @media (max-width:480px) {
     .testimonial-wrapper blockquote::after {margin-top: 5px;}

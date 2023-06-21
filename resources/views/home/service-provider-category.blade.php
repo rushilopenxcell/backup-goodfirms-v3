@@ -6,18 +6,6 @@
                 <p class="shortlist-text">We feature top companies offering popular services to ensure you find the right partner for every project.</p>
             </div>
             <div class="providerByCategoryAllList">
-                <div class="CategoryAllList">
-                    <button type="button" value="Click me"  class="select-category">
-                        <span class="category-selected">Mobile App Development</span>
-                    </button>
-                    <ul>
-                        @foreach (config('global.static_categories_url') as $categorySlug => $category)
-                            <li class="{{$categorySlug=="app-development"?'active':''}}">
-                                <button type="button" class="show-providers" id="{{$categorySlug}}">{{$category['name']}}</button>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
                 <div class="providerAllList">
                     @foreach ($categoryProviderList as $categorySlug => $companies)
                         <div class="provider {{$categorySlug}} {{$categorySlug=="app-development"?'active':''}}">
@@ -25,10 +13,10 @@
                                 <span class="category-label">{{config('global.static_categories_url')[$categorySlug]['name']}}</span>
                                 <a href="{{ url(config('global.static_categories_url')[$categorySlug]['url']) }}" class="view-all-list">View all</a>
                             </div>
-                            <div class="provider-list">
+                            <ul class="provider-list">
                                 @foreach ($companies as $companyKey => $company)
-                                    <div class="firm-provider-section">
-                                        <a class="profile-url" href="{{ $company['profile_url'] }}#reviews"></a>
+                                    <li class="firm-provider-section">
+                                        <a class="profile-url" title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}#reviews"></a>
                                         <div class="firm-provider">
                                             <div class="provider-logo">
                                                 <img alt="{{ $company['company_name'] }}" src="{{ $company['listing_logo'] }}" width="65px" height="65px">
@@ -45,11 +33,23 @@
                                                 <div class="review-count">{{ $company['total_reviews'] }} {{ \Illuminate\Support\Str::plural('Review', $company['total_reviews']) }}</div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </li>
                                 @endforeach
-                            </div>
+                            </ul>
                         </div>
                     @endforeach
+                </div>
+                <div class="CategoryAllList">
+                    <button type="button" value="Click me"  class="select-category">
+                        <span class="category-selected"></span>
+                    </button>
+                    <ul>
+                        @foreach (config('global.static_categories_url') as $categorySlug => $category)
+                            <li class="{{$categorySlug=="app-development"?'active':''}}">
+                                <div class="show-providers" id="{{$categorySlug}}"></div>
+                            </li>
+                        @endforeach
+                    </ul>
                 </div>
             </div>
         </div>
