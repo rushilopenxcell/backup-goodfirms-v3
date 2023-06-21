@@ -260,3 +260,7 @@ Route::get('/sitemap-standalone.xml', [SitemapController::class, 'standalone'])-
  * Old cakephp software review url redirect
  */
 Route::get('/software_reviews/add/{softwareSlug}/{id?}', [SoftwareReviewController::class, 'oldSoftwareReviewUrl'])->name('software.oldReviewUrl');
+
+Route::middleware(['sso.admin'])->group(function () {
+    Route::get('/clear-cache', [StaticPagesController::class, 'clearCache']);
+});
