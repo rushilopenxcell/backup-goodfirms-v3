@@ -16,13 +16,16 @@
                             <ul class="provider-list">
                                 @foreach ($companies as $companyKey => $company)
                                     <li class="firm-provider-section">
-                                        <a class="profile-url" title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}#reviews"></a>
                                         <div class="firm-provider">
                                             <div class="provider-logo">
-                                                <img alt="{{ $company['company_name'] }}" src="{{ $company['listing_logo'] }}" width="65px" height="65px">
+                                                <img alt="{{ $company['company_name'] }}" data-src="{{ $company['listing_logo'] }}" loading="lazy"  class="lazy" width="65px" height="65px">
                                             </div>
                                             <div class="provider-info">
-                                                <h3>{{ $company['company_name'] }}</h3>
+                                                <h3>
+                                                    <a title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}">
+                                                        {{ $company['company_name'] }}
+                                                    </a>
+                                                </h3>
                                                 <div class="review-wrapper">
                                                     <span class="star-container">
                                                         <span class="profile-star"></span>
@@ -30,7 +33,9 @@
                                                     </span>
                                                     <span class="review-rating">{{ number_format($company['final_average_rating'], 1, '.', '') }}</span>
                                                 </div>
-                                                <div class="review-count">{{ $company['total_reviews'] }} {{ \Illuminate\Support\Str::plural('Review', $company['total_reviews']) }}</div>
+                                                <a class="review-count" title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}#reviews">
+                                                    {{ $company['total_reviews'] }} {{ \Illuminate\Support\Str::plural('Review', $company['total_reviews']) }}
+                                                </a>
                                             </div>
                                         </div>
                                     </li>
