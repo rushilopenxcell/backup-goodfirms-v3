@@ -5,12 +5,16 @@
 @include('home.write-review')
 @include('home.testimonial')
 @include('home.get-listed')
+@include('home.map')
+@include('home.service-provider-category')
 @section('content')
     <main>
         <article>
             @yield('banner')
             @yield('shortlist')
             @yield('browseService')
+            @yield('map')
+            @yield('serviceProvider')
             @yield('writeareview')
             @yield('testimonial')
             @yield('getListed')

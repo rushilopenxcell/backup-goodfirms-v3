@@ -379,3 +379,78 @@ $(document).on("click", ".segment-title .collapse", function (k) {
         return false
     }
 });
+
+$(document).on('click', '.map-point', function(e) {
+    let target_div = $(this).attr('id');
+    $('.category-by-country').addClass('hide').removeClass('open');
+    $('.'+target_div).removeClass('hide').addClass('open').removeClass('hoverShow');
+    $('.map-point').removeClass('open');
+    $(this).addClass('open');
+    $('.map-point').find('.icon-wrapper').html('');
+    $('#'+$(this).attr('id')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$('#'+$(this).attr('id')).attr("value")+'</i></div>');
+});
+
+$(".map-point").on({
+    mouseenter: function () {
+        if ($(window).width() > 1024) {
+            if(!$('.'+$(this).attr('id')).hasClass('open'))
+            {
+                $('.map-point').find('.icon-wrapper').html('');
+                $('.'+$(this).attr('id')).removeClass('hide').addClass('hoverShow');
+            }
+        }
+    },
+    mouseleave: function (e) {
+        if ($(window).width() > 1024)
+        {
+            if(!$('.'+$(this).attr('id')).hasClass('open'))
+            {
+                let defaultOpen = $('.map-point.open');
+                $('#'+defaultOpen.attr('id')).find('.icon-wrapper').html('<span class="custom_tooltip__container"><i>'+$('#'+defaultOpen.attr('id')).attr("value")+'</i></span>');
+                $('.'+$(this).attr('id')).removeClass('hoverShow').addClass('hide');
+            }
+            else
+            {
+                e.preventDefault();
+                    return false;
+            }
+        }
+        else
+            {
+                e.preventDefault();
+                return false;
+            }
+        }
+});
+
+$(document).on("click", ".country-header h3", function (k) {
+    if ($(window).width() <= 767) {
+        k.preventDefault();
+        if (!$(this).parents(".category-by-country").hasClass('open')) {
+            $('.category-by-country').removeClass('open').addClass('hide');
+            $(this).parents(".category-by-country").addClass('open').removeClass('hide');
+            $('.map-point').removeClass('open').find('.icon-wrapper').html('');
+            $('#' + $(this).parents(".category-by-country").data('id') ).addClass('open').find('.icon-wrapper').html('<span class="custom_tooltip__container"><i>' + $(this).text() + '</i></span>');
+        }
+        return false
+    }
+});
+
+$(document).on("click", ".show-providers", function (k) {
+    $('.Category-all-list ul li').removeClass('active');
+    $(this).parents('li').addClass('active');
+    $('.provider').removeClass('active');
+    $('.'+$(this).attr('id')).addClass('active');
+    const defaultCategories = { 'app-development': "Mobile App Development", 'top-software-development-companies': "Software Development", 'top-website-development-companies': "Web Development",'ecommerce-development-companies':"E-commerce Development",'list-blockchain-technology-companies':"Blockchain Technology",'top-digital-marketing-companies':"Digital Marketing",'seo-agencies':"SEO",'top-web-design-companies':"Web Designing (UI/UX)",'big-data-analytics':"Big Data & BI",'artificial-intelligence':"Artificial Intelligence" };
+    $('.category-selected').text(defaultCategories[$(this).attr('id')]);
+    $('.category-selected').addClass('changed');
+    if ($(window).width() <= 1024)
+    {
+        $(this).parents(".Category-all-list").toggleClass('open');
+    }
+});
+
+$(document).on("click", ".select-category", function (k) {
+    if ($(window).width() <= 1024)
+        $(this).parents(".Category-all-list").toggleClass('open');
+});
