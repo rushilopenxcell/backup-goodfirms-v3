@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HomeCompany;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Contracts\Support\Renderable;
 
 class HomeController extends Controller
@@ -13,7 +15,6 @@ class HomeController extends Controller
      */
     public function __construct()
     {
-        //$this->middleware('auth');
     }
 
     /**
@@ -23,16 +24,10 @@ class HomeController extends Controller
      */
     public function index(): Renderable
     {
+        $this->set('categoryProviderList', Cache::remember('homeCategory', 86400, static function() {
+            return HomeCompany::getCompanyListByCategory();
+        }));
+
         return view('home.index');
-    }
-
-    public function test()
-    {
-        return view('home.test');
-    }
-
-    public function test1()
-    {
-        return view('home.test1');
     }
 }
