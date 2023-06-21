@@ -78,6 +78,40 @@ class EventComposer
             else if ($controller == 'ResearchesController' && $action == 'view') {
 
             }
+            else if ($controller == 'HomeController' && $action == 'index') {
+                $pageViseEvent = "
+                                    $(document).on('click', '.provider-info h3 a', function () {
+                                        gtag('event', 'HomePage - Company Name', {
+                                            'event_category': 'HomePage - Company Name',
+                                            'event_label': $(this).text()
+                                        });
+                                    });
+                                    $(document).on('click', '.provider-info a.review-count', function () {
+                                        gtag('event', 'HomePage - Company reviews', {
+                                            'event_category': 'HomePage - Company reviews',
+                                            'event_label': $(this).parents('.provider-info').find('h3 a').text()
+                                        });
+                                    });
+                                    $(document).on('click', 'a.view-all-list', function () {
+                                        gtag('event', 'HomePageCompanyList - View all Companies', {
+                                            'event_category': 'HomePageCompanyList - View all Companies',
+                                            'event_label': $(this).parents('.explore-page').find('.category-label').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.country-header a', function () {
+                                        gtag('event', 'HomePageMap - Browse all', {
+                                            'event_category': 'HomePage - Browse all',
+                                            'event_label': $(this).parents('.country-header').find('h3').text()
+                                        });
+                                    });
+                                    $(document).on('click', '.country-list li a', function () {
+                                        let country = $(this).parents('.category-by-country').find('.country-header').find('h3').text();
+                                        gtag('event', 'HomePageMap - '+country, {
+                                            'event_category': 'HomePageMap - '+country,
+                                            'event_label': $(this).text()
+                                        });
+                                    });";
+            }
             else if ($controller == 'LeaderMatrixController') {
                 $pageViseEvent = "
                                     $(document).on('click', '.listing-tabs a', function () {
