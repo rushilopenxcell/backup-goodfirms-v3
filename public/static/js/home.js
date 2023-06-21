@@ -406,7 +406,7 @@ $(".map-point").on({
             if(!$('.'+$(this).attr('id')).hasClass('open'))
             {
                 let defaultOpen = $('.map-point.open');
-                $('#'+defaultOpen.attr('id')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$('#'+defaultOpen.attr('id')).attr("value")+'</i></div>');
+                $('#'+defaultOpen.attr('id')).find('.icon-wrapper').html('<span class="custom_tooltip__container"><i>'+$('#'+defaultOpen.attr('id')).attr("value")+'</i></span>');
                 $('.'+$(this).attr('id')).removeClass('hoverShow').addClass('hide');
             }
             else
@@ -429,8 +429,8 @@ $(document).on("click", ".country-header h3", function (k) {
         if (!$(this).parents(".category-by-country").hasClass('open')) {
             $('.category-by-country').removeClass('open').addClass('hide');
             $(this).parents(".category-by-country").addClass('open').removeClass('hide');
-            $('.map-point').find('.icon-wrapper').html('');
-            $('#'+$(this).parents(".category-by-country").attr('dataID')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$(this).text()+'</i></div>');
+            $('.map-point').removeClass('open').find('.icon-wrapper').html('');
+            $('#' + $(this).parents(".category-by-country").data('id') ).addClass('open').find('.icon-wrapper').html('<span class="custom_tooltip__container"><i>' + $(this).text() + '</i></span>');
         }
         return false
     }

@@ -17,19 +17,17 @@
                         <img src="{{url('/static/img/home/worldmap-large.jpg')}}" alt="Browse services from around the world" style="width:auto;">
                     </picture>
                     <button type="button" value="India" id="in-country" class="custom_tooltip point map-point india"  data-content="<i>India</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
-                    <button type="button" value="Untied States" id="us-country" class="custom_tooltip point map-point us open"  data-content="<i>Untied States</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"><div class="custom_tooltip__container "><i>United States</i></div></span></button>
+                    <button type="button" value="Untied States" id="us-country" class="custom_tooltip point map-point us open"  data-content="<i>Untied States</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"><span class="custom_tooltip__container"><i>United States</i></span></span></button>
                     <button type="button" value="United Kingdom" id="uk-country" class="custom_tooltip point map-point uk"  data-content="<i>United Kingdom</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="Australia" id="au-country" class="custom_tooltip point map-point australia"  data-content="<i>Australia</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="Canada" id="ca-country" class="custom_tooltip point map-point canada"  data-content="<i>Canada</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="UAE" id="ae-country" class="custom_tooltip point map-point uae"  data-content="<i>UAE</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
-    {{--                <button type="button" value="Singapore" class="custom_tooltip point map-point singapore"  data-content="<i>Singapore</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>--}}
                     <button type="button" value="Germany" id="de-country" class="custom_tooltip point map-point germany"  data-content="<i>Germany</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="Saudi Arabia" id="sa-country" class="custom_tooltip point map-point saudi-arabia"  data-content="<i>Saudi Arabia</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="Egypt" id="eg-country" class="custom_tooltip point map-point egypt"  data-content="<i>Egypt</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="France" id="fr-country" class="custom_tooltip point map-point france"  data-content="<i>France</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
-    {{--                <button type="button" value="South Africa" class="custom_tooltip point map-point south-africa"  data-content="<i>South Africa</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>--}}
                 </div>
-                <div class="category-by-country us-country open" dataID="us-country">
+                <div class="category-by-country us-country open" data-id="us-country">
                     <div class="country-header">
                         <h3>Untied States</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -46,7 +44,7 @@
                         <li><a class="c-aug" href="{{ url('augmented-virtual-reality') }}">AR/VR Developers</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country in-country hide" dataID="in-country">
+                <div class="category-by-country in-country hide" data-id="in-country">
                     <div class="country-header">
                         <h3>India</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -63,7 +61,7 @@
                         <li><a class="c-big" href="{{ url('big-data-analytics/india') }}">Big Data Developers</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country uk-country hide" dataID="uk-country">
+                <div class="category-by-country uk-country hide" data-id="uk-country">
                     <div class="country-header">
                         <h3>United Kingdom</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -80,7 +78,7 @@
                         <li><a class="c-aug" href="{{ url('augmented-virtual-reality/uk') }}">AR/VR Developers</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country au-country hide" dataID="au-country">
+                <div class="category-by-country au-country hide" data-id="au-country">
                     <div class="country-header">
                         <h3>Australia</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -90,14 +88,14 @@
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/au') }}">Web Designers</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/au') }}">Software Developers</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/australia') }}">SEO Experts</a></li>
-                        <li><a class="c-dig" ref="{{ url('directory/country/top-digital-marketing-companies/au') }}">Digital Marketing</a></li>
+                        <li><a class="c-dig" href="{{ url('directory/country/top-digital-marketing-companies/au') }}">Digital Marketing</a></li>
                         <li><a class="c-adv" href="{{ url('advertising-companies/australia') }}">Advertising</a></li>
                         <li><a class="c-dev" href="{{ url('devops-companies/australia') }}">Devops Developers</a></li>
                         <li><a class="c-aug" href="{{ url('augmented-virtual-reality/australia') }}">AR/VR Developers</a></li>
                         <li><a class="c-it" href="{{ url('it-services/australia') }}">IT Services</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country ca-country hide" dataID="ca-country">
+                <div class="category-by-country ca-country hide" data-id="ca-country">
                     <div class="country-header">
                         <h3>Canada</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -114,7 +112,7 @@
                         <li><a class="c-clo" href="{{ url('cloud-computing-companies/canada') }}">Cloud Computing</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country ae-country hide" dataID="ae-country">
+                <div class="category-by-country ae-country hide" data-id="ae-country">
                     <div class="country-header">
                         <h3>UAE</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -131,7 +129,7 @@
                         <li><a class="c-iot" href="{{ url('internet-of-things/uae') }}">IoT Development</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country de-country hide" dataID="de-country">
+                <div class="category-by-country de-country hide" data-id="de-country">
                     <div class="country-header">
                         <h3>Germany</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -148,7 +146,7 @@
                         <li><a class="c-big" href="{{ url('big-data-analytics/germany') }}">Big Data</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country sa-country hide" dataID="sa-country">
+                <div class="category-by-country sa-country hide" data-id="sa-country">
                     <div class="country-header">
                         <h3>Saudi Arabia</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -165,7 +163,7 @@
                         <li><a class="c-bpo" href="{{ url('bpo/saudi-arabia') }}">BPO Services</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country fr-country hide" dataID="fr-country">
+                <div class="category-by-country fr-country hide" data-id="fr-country">
                     <div class="country-header">
                         <h3>France</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
@@ -182,7 +180,7 @@
                         <li><a class="c-tra" href="{{ url('translation-services-companies/france') }}">Translation services</a></li>
                     </ul>
                 </div>
-                <div class="category-by-country eg-country hide" dataID="eg-country">
+                <div class="category-by-country eg-country hide" data-id="eg-country">
                     <div class="country-header">
                         <h3>Egypt</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
