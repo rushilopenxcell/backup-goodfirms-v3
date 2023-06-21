@@ -18,7 +18,7 @@
                                     <li class="firm-provider-section">
                                         <div class="firm-provider">
                                             <div class="provider-logo">
-                                                <img alt="{{ $company['company_name'] }}" data-src="{{ $company['listing_logo'] }}" loading="lazy" class="lazy" width="65px" height="65px">
+                                                <img property="image" loading="lazy" alt="{{ $company['company_name'] }}" data-src="{{ $company['listing_logo'] }}" class="lazy" width="65px" height="65px">
                                             </div>
                                             <div class="provider-info">
                                                 <h3>
@@ -42,10 +42,10 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="Category-all-list">
-                    <button type="button" value="Click me"  class="select-category">
+                <div class="category-all-list">
+                    <div class="select-category">
                         <span class="category-selected"></span>
-                    </button>
+                    </div>
                     <ul>
                         @foreach (config('global.static_categories_url') as $categorySlug => $category)
                             <li class="{{ $categorySlug === "app-development" ? 'active' : '' }}">

@@ -8,13 +8,13 @@
             <div class="map-section-wrapper">
                 <div class="map-section">
                     <picture>
-                        <source srcset="{{url('/static/img/home/worldmap-large-webp.webp')}}" type="image/webp">
-                        <source srcset="{{url('/static/img/home/worldmap-large.jpg')}}" type="image/jpeg">
-                        <source media="(min-width:1025px)" srcset="{{url('/static/img/home/worldmap-large-webp.webp')}}" type="image/webp">
-                        <source media="(min-width:1025px)" srcset="{{url('/static/img/home/worldmap-large.jpg')}}" type="image/jpeg">
-                        <source media="(min-width:768px)" srcset="{{url('/static/img/home/worldmap-tablet-webp.webp')}}" type="image/webp">
-                        <source media="(min-width:768px)" srcset="{{url('/static/img/home/worldmap-tablet.jpg')}}" type="image/jpeg">
-                        <img src="{{url('/static/img/home/worldmap-large.jpg')}}" alt="Browse services from around the world" style="width:auto;">
+                        <source srcset="{{ url('/static/img/home/worldmap-large-webp.webp') }}" type="image/webp">
+                        <source srcset="{{ url('/static/img/home/worldmap-large.jpg') }}" type="image/jpeg">
+                        <source media="(min-width:1025px)" srcset="{{ url('/static/img/home/worldmap-large-webp.webp') }}" type="image/webp">
+                        <source media="(min-width:1025px)" srcset="{{ url('/static/img/home/worldmap-large.jpg') }}" type="image/jpeg">
+                        <source media="(min-width:768px)" srcset="{{ url('/static/img/home/worldmap-tablet-webp.webp') }}" type="image/webp">
+                        <source media="(min-width:768px)" srcset="{{ url('/static/img/home/worldmap-tablet.jpg') }}" type="image/jpeg">
+                        <img property="image" loading="lazy" src="{{ url('/static/img/home/worldmap-large.jpg') }}" alt="Browse services from around the world" style="width:auto;">
                     </picture>
                     <button type="button" value="India" id="in-country" class="custom_tooltip point map-point india"  data-content="<i>India</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="Untied States" id="us-country" class="custom_tooltip point map-point us open"  data-content="<i>Untied States</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"><span class="custom_tooltip__container"><i>United States</i></span></span></button>
