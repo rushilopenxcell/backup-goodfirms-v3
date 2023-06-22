@@ -367,7 +367,7 @@ $(document).on("click", ".banner-search-action", function () {
     }
 });
 
-$(document).on("click", ".segment-title .collapse", function (k) {
+$(document).on("click", ".segment-title", function (k) {
     if ($(window).width() <= 767) {
         k.preventDefault();
         if ($(this).parents(".service-segment-element").hasClass('open')) {
