@@ -367,7 +367,7 @@ $(document).on("click", ".banner-search-action", function () {
     }
 });
 
-$(document).on("click", ".segment-title .collapse", function (k) {
+$(document).on("click", ".segment-title", function (k) {
     if ($(window).width() <= 767) {
         k.preventDefault();
         if ($(this).parents(".service-segment-element").hasClass('open')) {
@@ -437,20 +437,19 @@ $(document).on("click", ".country-header h3", function (k) {
 });
 
 $(document).on("click", ".show-providers", function (k) {
-    $('.Category-all-list ul li').removeClass('active');
+    $('.category-all-list ul li').removeClass('active');
     $(this).parents('li').addClass('active');
     $('.provider').removeClass('active');
     $('.'+$(this).attr('id')).addClass('active');
     const defaultCategories = { 'app-development': "Mobile App Development", 'top-software-development-companies': "Software Development", 'top-website-development-companies': "Web Development",'ecommerce-development-companies':"E-commerce Development",'list-blockchain-technology-companies':"Blockchain Technology",'top-digital-marketing-companies':"Digital Marketing",'seo-agencies':"SEO",'top-web-design-companies':"Web Designing (UI/UX)",'big-data-analytics':"Big Data & BI",'artificial-intelligence':"Artificial Intelligence" };
-    $('.category-selected').text(defaultCategories[$(this).attr('id')]);
-    $('.category-selected').addClass('changed');
+    $('.category-selected').text(defaultCategories[$(this).attr('id')]).addClass('changed');
     if ($(window).width() <= 1024)
     {
-        $(this).parents(".Category-all-list").toggleClass('open');
+        $(this).parents(".category-all-list").toggleClass('open');
     }
 });
 
 $(document).on("click", ".select-category", function (k) {
     if ($(window).width() <= 1024)
-        $(this).parents(".Category-all-list").toggleClass('open');
+        $(this).parents(".category-all-list").toggleClass('open');
 });
