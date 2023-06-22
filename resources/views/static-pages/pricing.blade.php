@@ -90,8 +90,8 @@
                             if (is_null($activeGuard))
                                 $signupUrl = config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup');
                             else
-                                $signupUrl = ($activeGuard == 'web')? 'javascript:;' : config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup');
-                 @endphp
+                                $signupUrl = ($activeGuard == 'admin')? config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') : 'javascript:;';
+                    @endphp
                     <div class="plan_free gf_plan">
                         <div class="plan_name">FREE</div>
                         <div class="gf_plan_bg">
@@ -130,7 +130,7 @@
                                 </div>
                             </div>
 
-                            <a class="link-button {{ ($signupUrl == 'javascript:;') ? 'vendor-logged-in-error' : '' }}" href="{{ $signupUrl }}">Sign Up</a>
+                            <a class="link-button {{ ($signupUrl == 'javascript:;') ? ($activeGuard == 'web')? 'vendor-logged-in-error' : 'reviewer-logged-in-error' : '' }}" href="{{ $signupUrl }}">Sign Up</a>
                         </div>
                     </div>
                     <div class="plan_featured gf_plan">
@@ -174,7 +174,13 @@
                                     </div>--}}
                                 </div>
                             </div>
-                            <a class="link-button {{ ($signupUrl == 'javascript:;') ? 'vendor-logged-in-error' : '' }}" href="{{ $signupUrl }}">Sign Up</a>
+                            @php
+                            if(!is_null($activeGuard) && $activeGuard == 'web')
+                            {
+                                $signupUrl = 'mailto:jin@goodfirms.co';
+                            }
+                            @endphp
+                            <a class="link-button {{ ($signupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}" href="{{ $signupUrl }}">{{ ($activeGuard == 'web')? "Get Featured" : "Sign Up" }}</a>
                         </div>
                     </div>
                     <div class="plan_premium gf_plan">
