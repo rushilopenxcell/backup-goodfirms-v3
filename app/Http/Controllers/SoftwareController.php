@@ -11,6 +11,7 @@ use App\Models\SoftwareReview;
 use App\Models\SoftwareScreenshot;
 use App\Models\SoftwareCategory;
 use App\Models\SoftwareReviewRequest;
+use App\Models\SoftwareMenu;
 use App\Support\ArrayUtility;
 use Illuminate\Http\Request;
 use MongoDB\BSON\ObjectId;
@@ -60,11 +61,14 @@ class SoftwareController extends Controller
         $is_last_page_category_list = 0;
         /* End Show screenshot of category wise by last url visited */
 
+        $isActiveSoftwareMenuList = [];
         if (isset($software['categories'])) {
             foreach ($software['categories'] as $sk => $val) {
+                $softwareCategory[] = $val['type'];
                 if($screenshots_category_slug == $val['type'])
                     $is_last_page_category_list = 1;
             }
+            $isActiveSoftwareMenuList = SoftwareMenu::whereIn('slug', $softwareCategory)->where('is_active',true)->pluck('slug')->toArray();
         }
 
         /* Show screenshot of category wise by last url visited */
@@ -157,9 +161,9 @@ class SoftwareController extends Controller
         $metaDescription = substr(strip_tags($software['summary']), 0, 160);;
 
         if(request()->ajax())
-            return view('software.reviews', compact('software', 'reviews','softwareLists','softwareCategories','interview'));
+            return view('software.reviews', compact('software', 'isActiveSoftwareMenuList', 'reviews','softwareLists','softwareCategories','interview'));
         else
-            return view('software.profile', compact('software','resources','interview','reviews', 'featuredReview','softwareVideo', 'softwareSummary','softwareScreenshots', 'countries','softwareLists', 'softwareCategories','metaTitle', 'metaDescription'));
+            return view('software.profile', compact('software','isActiveSoftwareMenuList', 'resources','interview','reviews', 'featuredReview','softwareVideo', 'softwareSummary','softwareScreenshots', 'countries','softwareLists', 'softwareCategories','metaTitle', 'metaDescription'));
     }
 
     public function unsubscribe($email) {
