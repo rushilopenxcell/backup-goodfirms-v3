@@ -96,20 +96,42 @@ if (!function_exists('listing_top_services')) {
      *
      * @param array $topServices
      * @param array|Listing $company
+     * @return array|string
      */
-    function listing_top_services(array $topServices, array|Listing $company)
+    function listing_top_services(array $topServices, array|Listing $company): array|string
     {
-        if ((isset($topServices) && isset($topServices['child_services'])) && isset($topServices['child_services'][$company['id']]))
+        $selectedServices = [];
+        $services = '';
 
+        try {
 
-            $services = TopServiceKeyword::whereIn('id', json_decode($topServices['child_services'][$company['id']]))->pluck('name', 'id')->toArray();
+            if (isset($topServices['child_services'][$company['id']])) {
 
-        else if ((isset($topServices) && isset($topServices['parent_services'])) && isset($topServices['parent_services'][$company['id']]))
+                $selectedServices = array_map(static function ($value) {
+                    return (int) $value;
+                }, json_decode($topServices['child_services'][$company['id']], false, 512, JSON_THROW_ON_ERROR));
+                $services = TopServiceKeyword::whereIn('id', $selectedServices)->pluck('name', 'id')->toArray();
+            } else if (isset($topServices['parent_services'][$company['id']])) {
 
-            $services = TopServiceKeyword::whereIn('id', json_decode($topServices['parent_services'][$company['id']]))->pluck('name', 'id')->toArray();
+                $selectedServices = array_map(static function ($value) {
+                    return (int) $value;
+                }, json_decode($topServices['parent_services'][$company['id']], false, 512, JSON_THROW_ON_ERROR));
+                $services = TopServiceKeyword::whereIn('id', $selectedServices)->pluck('name', 'id')->toArray();
+            }
 
-        else
-            $services = '';
+        } catch (JsonException) {
+        }
+
+        if (!empty($services)) {
+            $services = array_flip($services);
+            uasort($services, static function($a, $b) use ($selectedServices) {
+                $indexA = array_search($a, $selectedServices, true);
+                $indexB = array_search($b, $selectedServices, true);
+                return $indexA - $indexB;
+            });
+
+            $services = array_flip($services);
+        }
 
         return $services;
     }

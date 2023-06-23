@@ -80,6 +80,31 @@ class EventComposer
             }
             else if ($controller == 'HomeController' && $action == 'index') {
                 $pageViseEvent = "
+                                    $(document).on('click', '.browse-service-segment .service-segment-description a.view-all-services', function () {
+                                        gtag('event', 'HomePageServiceCategoryList - Browse all', {
+                                            'event_category': 'HomePageServiceCategoryList - Browse all',
+                                            'event_label': $(this).text()
+                                        });
+                                    });
+                                    $(document).on('click', '.service-segment-listing .navigation-links li a', function () {
+                                        let categoryName = $(this).parents('.service-segment-element').find('.segment-title').text();
+                                        gtag('event', 'HomePageServiceCategoryList - ' + categoryName, {
+                                            'event_category': 'HomePageServiceCategoryList - ' + categoryName,
+                                            'event_label': $(this).text()
+                                        });
+                                    });
+                                    $(document).on('click', '.browse-software-segment .software-segment-description a.view-all-software', function () {
+                                        gtag('event', 'HomePageSoftwareCategoryList - Browse all', {
+                                            'event_category': 'HomePageSoftwareCategoryList - Browse all',
+                                            'event_label': $(this).text()
+                                        });
+                                    });
+                                    $(document).on('click', '.software-navigation-links li a', function () {
+                                        gtag('event', 'HomePageSoftwareCategoryList', {
+                                            'event_category': 'HomePageSoftwareCategoryList',
+                                            'event_label': $(this).text()
+                                        });
+                                    });
                                     $(document).on('click', '.provider-info h3 a', function () {
                                         gtag('event', 'HomePage - Company Name', {
                                             'event_category': 'HomePage - Company Name',
