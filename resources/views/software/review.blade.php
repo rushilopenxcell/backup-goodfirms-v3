@@ -89,9 +89,15 @@
                                 @if( empty($int_soft_id['future']) )
                                     @if(isset($softwareLists[$int_soft_id]) && !empty($softwareLists[$int_soft_id]))
                                         <div class="integration-software custom_tooltip" data-content="<i>{{ $softwareLists[$int_soft_id]['name'] }}</i>" data-tooltip-position=".icon-wrapper">
-                                            <a class="icon-wrapper" href="{{url( 'software/' . $softwareLists[$int_soft_id]['slug'])}}">
-                                                <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}">
-                                            </a>
+                                            @if($softwareLists[$int_soft_id]['is_active'] === true)
+                                                <a class="icon-wrapper" href="{{url( 'software/' . $softwareLists[$int_soft_id]['slug'])}}">
+                                                    <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}">
+                                                </a>
+                                            @else
+                                                <span class="icon-wrapper">
+                                                    <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}">
+                                                </span>
+                                            @endif
                                         </div>
                                     @endif
                                 @endif
@@ -106,8 +112,15 @@
                                     @if( empty($int_soft_id['future']) )
                                         @if(isset($softwareLists[$int_soft_id]) && !empty($softwareLists[$int_soft_id]))
                                             <div class="integration-software custom_tooltip" data-content="<i>{{ $softwareLists[$int_soft_id]['name'] }}</i>" data-tooltip-position=".icon-wrapper">
-                                                <a class="icon-wrapper" href="{{url( 'software/' . $softwareLists[$int_soft_id]['slug'])}}">
-                                                    <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}"></a>
+                                                @if($softwareLists[$int_soft_id]['is_active'] === true)
+                                                    <a class="icon-wrapper" href="{{url( 'software/' . $softwareLists[$int_soft_id]['slug'])}}">
+                                                        <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}">
+                                                    </a>
+                                                @else
+                                                    <span class="icon-wrapper">
+                                                        <img data-src="{{ $softwareLists[$int_soft_id]['logo'] }}" class="lazy" alt="{{ $softwareLists[$int_soft_id]['name'] }}">
+                                                    </span>
+                                                @endif
                                             </div>
                                         @endif
                                     @endif
