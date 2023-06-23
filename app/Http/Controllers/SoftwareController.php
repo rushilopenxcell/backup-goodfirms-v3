@@ -124,9 +124,9 @@ class SoftwareController extends Controller
         $normalSoftwareIds = array();
 
         if(!empty($integrateSoftwareIdsList)) {
-            foreach ($integrateSoftwareIdsList as $key => $integrateSoftwareIds) {
+            foreach ($integrateSoftwareIdsList as $integrateSoftwareIds) {
                 if($integrateSoftwareIds) {
-                    foreach ($integrateSoftwareIds as $key => $softwareId) {
+                    foreach ($integrateSoftwareIds as $softwareId) {
                         if(empty($softwareId['future']))
                             $normalSoftwareIds[] = $softwareId;
                     }
@@ -135,9 +135,9 @@ class SoftwareController extends Controller
         }
 
         if(!empty($usedSoftwareIdsList)) {
-            foreach ($usedSoftwareIdsList as $key => $usedSoftwareIds) {
+            foreach ($usedSoftwareIdsList as $usedSoftwareIds) {
                 if($usedSoftwareIds) {
-                    foreach ($usedSoftwareIds as $key => $usedSoftwareId) {
+                    foreach ($usedSoftwareIds as $usedSoftwareId) {
                         if(empty($usedSoftwareId['future']))
                             $normalSoftwareIds[] = $usedSoftwareId;
                     }
@@ -149,7 +149,7 @@ class SoftwareController extends Controller
         $softwareLists     = array();
         if(!empty($normalSoftwareIds)) {
 
-            $normalSoftwares = Software::whereIn('_id',$normalSoftwareIds)->orderBy('name', 1)->get(['_id','name','slug','logo'])->toArray();
+            $normalSoftwares = Software::whereIn('_id',$normalSoftwareIds)->orderBy('name', 1)->get(['_id','name','slug','logo','is_active'])->toArray();
             if (!empty($normalSoftwares)) {
                 foreach ($normalSoftwares as $key => $softwareDetails) {
                     $softwareLists[$softwareDetails['_id']] = $softwareDetails;
