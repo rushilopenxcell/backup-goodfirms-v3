@@ -11,12 +11,11 @@ h1{font-size:46px;margin-bottom:15px;line-height: normal;}
 .pricing_plan{display: flex;margin-top: -110px;position: relative;background: var(--white);}
 .gf_plan{flex:1 1 0px}
 .plan_name{height:55px;display: flex;justify-content: center;align-items: center;color: var(--white);font-weight:600;text-transform: uppercase;background: #7FACFF;font-size:20px}
-.plan_featured .plan_name{background: #3A7AF3}
-.plan_premium .plan_name{background: #FF9A7A}
+.plan_premium .plan_name{background: #3A7AF3}
+.pricing .container{max-width: 1054px}
 .plan_sponsored .plan_name{background: var(--orange) }
 .plan_free{border:1px solid var(--primary);border-radius: 5px 0 0 5px;}
-.plan_featured{border:1px solid var(--primary);border-left:none}
-.plan_premium{border:1px solid var(--orange);border-left:none}
+.plan_premium{border:1px solid var(--primary);border-left:none;border-right-color: var(--orange);}
 .plan_sponsored{border:1px solid var(--orange);border-left:none;border-radius: 0 5px 5px 0;}
 .gf_plan_bg{display: flex;padding:30px;flex-direction: column;height: calc(100% - 55px);}
 .plan_featured .gf_plan_bg{background:#F5FAFF;height: calc(100% - 55px);}
@@ -30,12 +29,11 @@ h1{font-size:46px;margin-bottom:15px;line-height: normal;}
 
 .listing_priority_box{display: flex;padding: 20px 0 40px 0;flex-direction: column;gap: 4px;justify-content: center;font-weight: 600}
 .lp_ele,.lp_active_ele{height:36px;display: flex;align-items: center;border-radius: var(--border-radius);background:#EEF5FC;justify-content: center}
-.lp_active_ele{background:#7FACFF;color: var(--white)}
+.lp_active_ele{background:var(--primary);color: var(--white)}
 
-.plan_featured .lp_ele{background:#DDECFC;}
-.plan_featured .lp_active_ele{background:#7FACFF;color: var(--white)}
-.plan_premium .lp_ele{background:#FFF8F4;}
-.plan_premium .lp_active_ele{background:#FC9778;color: var(--white)}
+.plan_premium .lp_ele{background:#DDECFC;}
+.plan_premium .lp_active_ele{background:var(--primary);color: var(--white)}
+
 .plan_sponsored .lp_ele{background:#FFEFE8;}
 .plan_sponsored .lp_active_ele{background:var(--orange);color: var(--white)}
 .plan-features-label{font-size:20px;font-weight:600}
@@ -48,8 +46,7 @@ h1{font-size:46px;margin-bottom:15px;line-height: normal;}
 .spo_spe_wrong_icon::after{transform: rotate(-45deg);}
 main .link-button{height:50px;display: flex;align-items: center;justify-content: center;font-weight:600;}
 .gf_plan .link-button{margin-top: auto}
-.plan_premium .link-button{background: var(--orange);border-color: var(--orange)}
-.plan_premium .link-button:hover{background: var(--orange-hover)}
+
 .plan_sponsored .link-button{background: transparent;border-color: var(--orange);color: var(--orange)}
 .plan_sponsored .link-button:hover{background: var(--orange);color: var(--white)}
 #sponsor-detail-section{padding:70px 0}
@@ -88,6 +85,8 @@ ul.plan-menu li.active{border-color: var(--primary)}
 .spo_spe_header{display: flex;flex-direction: column; gap:10px; color: var(--gray);}
 .spo_spe_header .uppercase{font-size:18px;font-weight:600;color: var(--secondary);text-transform: uppercase}
 .spo_spe_link .link-button{height:40px;text-transform: uppercase;width: 136px;}
+.spo_spe_link .link-button.contact-us{border: 1px solid var(--primary);color: var(--primary);background: var(--white);}
+.spo_spe_link .link-button.contact-us:hover{background: var(--primary);color: var(--white);}
 .spo_spe_link{margin-left:30px}
 .spo-amount{color: var(--secondary);font-size:28px;font-weight:600;margin-right:5px}
 .pricing_div .common_price:last-child{border-bottom: 0}
@@ -430,6 +429,8 @@ main .singIn-link svg{display: none}
 .plan-container h2{font-size:36px}
 .plan-container .link-button {background: var(--orange);border-color: var(--orange);width:174px;margin-top: 35px;}
 .plan-container .link-button:hover {background: var(--orange-hover);}
+.plan-image{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNzUiIGhlaWdodD0iMTc4IiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik05MS44NyAzLjg0N2MtNDMuNzE3IDAtNzkuMjg0IDM1LjU2Ny03OS4yODQgNzkuMjg0czM1LjU2NyA3OS4yODMgNzkuMjg0IDc5LjI4MyA3OS4yODQtMzUuNTY3IDc5LjI4NC03OS4yODNTMTM1LjU4NyAzLjg0NyA5MS44NyAzLjg0N20wIDE2Mi40MTRjLTQ1LjgzOCAwLTgzLjEzLTM3LjI5Mi04My4xMy04My4xM1M0Ni4wMzEgMCA5MS44NyAwIDE3NSAzNy4yOTIgMTc1IDgzLjEzcy0zNy4yOTIgODMuMTMtODMuMTMgODMuMTMiIGZpbGw9IiNiOGQwZjkiPjwvcGF0aD48cGF0aCBkPSJNMTUwLjk2MSA4Mi45NDdjMCAzMi42MzUtMjYuNDU2IDU5LjA5MS01OS4wOTEgNTkuMDkxcy01OS4wOTEtMjYuNDU2LTU5LjA5MS01OS4wOTFTNTkuMjM1IDIzLjg1NiA5MS44NyAyMy44NTZzNTkuMDkxIDI2LjQ1NiA1OS4wOTEgNTkuMDkxIiBmaWxsPSIjZWVmNWZjIj48L3BhdGg+PGcgZmlsbD0iI2I4ZDBmOSI+PHBhdGggZD0iTTkxLjg3IDI1Ljc4Yy0zMS41MjIgMC01Ny4xNjggMjUuNjQ1LTU3LjE2OCA1Ny4xNjhzMjUuNjQ1IDU3LjE2OCA1Ny4xNjggNTcuMTY4IDU3LjE2OC0yNS42NDUgNTcuMTY4LTU3LjE2OFMxMjMuMzkyIDI1Ljc4IDkxLjg3IDI1Ljc4bTAgMTE4LjE4MmMtMzMuNjQzIDAtNjEuMDE0LTI3LjM3MS02MS4wMTQtNjEuMDE0UzU4LjIyNiAyMS45MzMgOTEuODcgMjEuOTMzczYxLjAxNCAyNy4zNzEgNjEuMDE0IDYxLjAxNC0yNy4zNzEgNjEuMDE0LTYxLjAxNCA2MS4wMTQiPjwvcGF0aD48cGF0aCBkPSJNODkuOTQ2IDMwLjY5NWgzLjg0N3YtNi44MzhoLTMuODQ3em0tMi41NDMgNTguMzY5aDMuODQ3VjQ1LjIzNWgtMy44NDd6Ij48L3BhdGg+PHBhdGggZD0iTTExOC4xMTggODkuNzYzbC0zMC4yNS0uMjAyLjAyNi0zLjg0NyAzMC4yNTEuMjAyem0yNi4xODctNC43MWg2LjgzOHYtMy44NDdoLTYuODM4em0tMjQuNTY3LTQ2LjM4bC0zLjMzMi0xLjkyMiAzLjQxOC01LjkyMyAzLjMzMiAxLjkyMnptMjIuNTEzIDc1Ljc0M2wtNS45MjMtMy40MTggMS45MjItMy4zMzIgNS45MjMgMy40MTh6bS00LjgzMS01Ny4zMzFsLTIuMDMtMy4yNjcgNS44MDgtMy42MDkgMi4wMyAzLjI2N3ptLTE1Ljg5NSA3Ny40MDNsLTMuNjA5LTUuODA4IDMuMjY3LTIuMDMgMy42MSA1LjgwOHpNNjIuNTU3IDM5LjYxMWwtMy42MDktNS44MDggMy4yNjctMi4wMzEgMy42MSA1LjgwOHoiPjwvcGF0aD48L2c+PGcgdHJhbnNmb3JtPSJtYXRyaXgoLjk5OTg0OCAtLjAxNzQ1MiAuMDE3NDUyIC45OTk4NDggMCAzNS4xNzM3ODgpIj48cGF0aCBkPSJNOTAuNjkgMTM4LjY5YzcuMjg0LjM0MiAxNi42NzctNC40NzkgMjUuNjU4LTEwLjMwNCAzLjEzOC0yLjAzNiAzLjk2LTUuMjc5IDIuODg1LTguODgtLjM4NC0xLjI4OC0uNzM1LTIuNjgtMS40OTEtMy43NDctMy42NTMtNS4xNTUtNy4yMjEtMTAuMzk3LTExLjI1OS0xNS4yNDEtMi4zNzktMi44NTMtNS4zOTItNS4yODktOC40NTctNy40MjktMy43MzQtMi42MDctNi45MjQtMi4xNDItMTAuMjQ4Ljk0Ni0xLjUwOCAxLjM5OS0yLjgxNSAzLjAxNC00LjIyMiA0LjUyM2wtNy4wMTEgNy40NjZjLTEuNzg0IDEuODE0LTMuOTg5IDIuMjg3LTYuNDg4IDEuNzE3LTMuODAzLS44NjgtNi44ODktMy4wMTktOS44MDYtNS40MjQtOS41NTktNy44ODItMTcuMTU1LTE3LjQyOC0yMy40MjgtMjguMDU3LTIuODYxLTQuODQ4LTUuNDctOS44MjktNi40OTgtMTUuNDU0LS45MzItNS4xLjA4Ni03LjYgNC41NjYtMTAuMTE1IDMuNzE2LTIuMDg3IDcuNjQyLTMuNzk3IDExLjQxOS01Ljc3OSA1Ljc3Ni0zLjAzMSA3LjMyOC02LjUxIDQuNjIxLTEyLjQ1Mi0yLjIyMy00Ljg4MS01LjE3Ni05LjQ2Ny04LjE0NC0xMy45NTktMi44NjUtNC4zMzctNi4xNzYtOC4zODktMTAuNjEyLTExLjI5My0zLjc0NS0yLjQ1Mi02Ljg3Ny0yLjU2NC0xMC4xODUuMzcxLTYuMzY0IDUuNjQ2LTEyLjEzOCAxMS44NjUtMTUuMzkzIDE5LjkzMUMyLjYwMiAzNS40IDIuNjg1IDQ1LjYwMiA1LjE5OSA1NS43MzNjNy43NzEgMzEuMzE3IDI1LjU5NSA1NS40OTkgNTIuNjU4IDcyLjg4MiA4Ljc4NCA1LjY0MiAxOC4yOTkgOS40ODkgMzIuODMyIDEwLjA3NG0tMy43OTMgMy4yNDRjLTExLjI3MS0uNDQ1LTIxLjQ0NS00LjMzOS0zMC43ODQtMTAuMzQxQzI3Ljk3OSAxMTMuNTA3IDkuNDQ2IDg4LjM4NCAxLjcxNiA1NS42OTktMS4wODIgNDMuODcxLS43NiAzMi4wNjQgNC45NDEgMjAuOTI5IDguNDk1IDEzLjk4OCAxMy42NzUgOC4yNzQgMTkuNDYgMy4xOGM0LjYyMy00LjA3IDkuNTY0LTQuMTI1IDE0LjczLS43ODMuOTUzLjYxNiAxLjg4NCAxLjI5OSAyLjcwNSAyLjA3N0M0NC4wNiAxMS4yNTkgNDkuNjMxIDE5LjIgNTMuODE2IDI4LjExNGMuNTk4IDEuMjc0Ljk3IDIuNjc4IDEuMjc5IDQuMDU5IDEuMjI0IDUuNDY2LS4yODcgOS40OTYtNS4wNjIgMTIuNDY3LTMuMDA1IDEuODY5LTYuMzEgMy4yNTUtOS40NyA0Ljg3Ny0xLjM5MS43MTQtMi43OTQgMS40MTQtNC4xMjcgMi4yMjYtMi45NyAxLjgwOC0zLjYwOCAyLjk2OC0yLjc1NiA2LjM2My43MjIgMi44NzggMS42NDcgNS43NjkgMi45NDcgOC40MjcgNi4wNDkgMTIuMzYgMTQuMjM5IDIzLjE1MiAyNC42NzIgMzIuMTI4IDIuNTk2IDIuMjMzIDUuNzg0IDMuODA0IDguNzkgNS41MjIgMS41MTIuODY1IDMuMDc4LjQ3IDQuMjgyLS44MTVsNy4zNzktNy45OTFjMS41NTktMS42NTMgMy4wOTMtMy4zNTkgNC44MzUtNC44MDQgMy40NDktMi44NjEgNy40NjktMy40NDYgMTEuMzYtMS4zMzggMy4wODQgMS42NyA2LjE5MSAzLjcwMyA4LjUyNSA2LjI2OSA0LjUzNSA0Ljk4NCA4LjY5NSAxMC4zMzkgMTIuNjggMTUuNzgyIDEuNTkzIDIuMTc3IDIuNjAxIDQuOTA4IDMuMzczIDcuNTM1IDEuNDQ2IDQuOTI0LjIwMSA5LjQyNC00LjA4NyAxMi4yODktOS41MTYgNi4zNTUtMTkuNjMzIDExLjI3LTMxLjUzOCAxMC44MjQiIGZpbGw9IiNiOGQwZjkiPjwvcGF0aD48cGF0aCBkPSJNOTAuNjkgMTM4LjY5Yy0xNC41MzMtLjU4Ni0yNC4wNDgtNC40MzMtMzIuODMyLTEwLjA3NEMzMC43OTQgMTExLjIzMyAxMi45NyA4Ny4wNSA1LjE5OSA1NS43MzMgMi42ODUgNDUuNjAyIDIuNjAyIDM1LjQgNi41OTQgMjUuNTA5YzMuMjU1LTguMDY2IDkuMDI5LTE0LjI4NSAxNS4zOTMtMTkuOTMxIDMuMzA4LTIuOTM1IDYuNDQxLTIuODIzIDEwLjE4NS0uMzcxIDQuNDM2IDIuOTA1IDcuNzQ2IDYuOTU2IDEwLjYxMiAxMS4yOTMgMi45NjggNC40OTMgNS45MjEgOS4wNzkgOC4xNDQgMTMuOTU5IDIuNzA3IDUuOTQyIDEuMTU1IDkuNDItNC42MjEgMTIuNDUyLTMuNzc3IDEuOTgyLTcuNzAyIDMuNjkyLTExLjQxOSA1Ljc3OS00LjQ4IDIuNTE1LTUuNDk3IDUuMDE1LTQuNTY2IDEwLjExNSAxLjAyOCA1LjYyNiAzLjYzNyAxMC42MDYgNi40OTggMTUuNDU0IDYuMjczIDEwLjYyOSAxMy44NjkgMjAuMTc1IDIzLjQyOCAyOC4wNTcgMi45MTcgMi40MDUgNi4wMDIgNC41NTUgOS44MDYgNS40MjQgMi40OTkuNTcxIDQuNzA0LjA5NyA2LjQ4OC0xLjcxNyAyLjM5NC0yLjQzMiA0LjY4My00Ljk2OSA3LjAxMS03LjQ2NiAxLjQwNy0xLjUxIDIuNzE0LTMuMTI0IDQuMjIyLTQuNTIzIDMuMzI1LTMuMDg4IDYuNTE0LTMuNTUzIDEwLjI0OC0uOTQ2IDMuMDY1IDIuMTQgNi4wNzkgNC41NzYgOC40NTcgNy40MjkgNC4wMzggNC44NDQgNy42MDYgMTAuMDg2IDExLjI1OSAxNS4yNDEuNzU3IDEuMDY4IDEuMTA3IDIuNDYgMS40OTEgMy43NDcgMS4wNzUgMy42MDEuMjUzIDYuODQ0LTIuODg1IDguODgtOC45ODEgNS44MjYtMTguMzczIDEwLjY0Ni0yNS42NTggMTAuMzA0IiBmaWxsPSIjZWVmNWZjIj48L3BhdGg+PC9nPjwvc3ZnPg==);height: 178px;width: 175px;background-repeat: no-repeat;}
+
 @media (max-width:1700px) {
     .static-image-center {position: absolute;left: 5%;bottom: 34%;}
     .core-image,.browse-center-bg{display: none}
@@ -472,16 +473,6 @@ main .singIn-link svg{display: none}
     #static-banner-image p{font-weight:400;font-size: 15px;}
     #static-banner-image{padding-top: 35px; height: 334px;}
     .pricing_plan{margin-top: -145px;flex-wrap: wrap;}
-    .gf_plan{width:50%;flex: 1 1 auto;}
-    .plan_featured{border-radius: 0 5px 5px 0;}
-    .plan_featured .gf_plan_bg{border-radius: 0 0  5px 0;}
-    .plan_premium{border-radius:5px 0 0 5px;margin-top:30px;border-left: 1px solid var(--orange)}
-    .plan_premium .gf_plan_bg{border-radius: 0 0 0 5px;}
-    .plan_sponsored{margin-top:30px}
-    .verified-count{font-size:32px}
-    #sponsor-detail-section{padding:60px 0}
-    .offering-text{padding-bottom:35px}
-    .sponsor_partner,.featured_partner,.comp_prod_partner{line-height:1.5;background-position: 0 10px;}
     .opportunities{text-align: center;max-width:580px;margin:0 auto}
     .offering-text p{max-width:550px}
 
@@ -544,6 +535,18 @@ main .singIn-link svg{display: none}
     .plan-to-choose {padding: 50px 0 30px 0;}
 }
 @media (max-width:1023px){
+
+
+    .gf_plan{width:50%;flex: 1 1 auto;}
+    .plan_premium{border-radius: 0 5px 5px 0;border-right-color: var(--primary);}
+    .plan_premium .gf_plan_bg{border-radius: 0 0  5px 0;}
+    .plan_sponsored .gf_plan_bg{border-radius: 0 0 5px 5px}
+    .plan_sponsored{margin-top:30px;border-radius: 5px;border-left: 1px solid var(--orange)}
+    .verified-count{font-size:32px}
+    #sponsor-detail-section{padding:60px 0}
+    .offering-text{padding-bottom:35px}
+    .sponsor_partner,.featured_partner,.comp_prod_partner{line-height:1.5;background-position: 0 10px;}
+
     .hero{flex-flow: column; gap: 30px;}
     .banner-section{padding-top: 30px;}
     .banner-static-image{display: none;}
@@ -658,12 +661,12 @@ main .singIn-link svg{display: none}
 @media (max-width:599px) {
     .gf_plan{width:100%;border-radius:5px;}
     .plan_featured,.plan_free{border-radius:5px;}
-    .plan_featured{border-left:1px solid var(--primary)}
+    .plan_premium{border-left:1px solid var(--primary)}
 
     .pricing_plan{gap:30px}
-    .plan_premium{margin-top:0}
+
     .plan_sponsored{border-left:1px solid var(--orange);margin-top:0}
-    .plan_featured .gf_plan_bg,.plan_sponsored .gf_plan_bg{border-radius:0 0 5px 5px}
+    .plan_premium .gf_plan_bg,.plan_sponsored .gf_plan_bg{border-radius:0 0 5px 5px}
 
     .plan-features-label button.collapse{display: block;cursor: pointer}
     .plan-features-label{display: flex;justify-content: space-between;align-items: center;border-top: 1px solid var(--border-color);padding-top: 15px;}
