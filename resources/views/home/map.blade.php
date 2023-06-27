@@ -17,7 +17,7 @@
                         <img property="image" loading="lazy" src="{{ url('/static/img/home/worldmap-large.jpg') }}" alt="Browse services from around the world" style="width:auto;">
                     </picture>
                     <button type="button" value="India" id="in-country" class="custom_tooltip point map-point india"  data-content="<i>India</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
-                    <button type="button" value="Untied States" id="us-country" class="custom_tooltip point map-point us open"  data-content="<i>Untied States</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"><span class="custom_tooltip__container"><i>United States</i></span></span></button>
+                    <button type="button" value="United States" id="us-country" class="custom_tooltip point map-point us open"  data-content="<i>United States</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"><span class="custom_tooltip__container"><i>United States</i></span></span></button>
                     <button type="button" value="United Kingdom" id="uk-country" class="custom_tooltip point map-point uk"  data-content="<i>United Kingdom</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="Australia" id="au-country" class="custom_tooltip point map-point australia"  data-content="<i>Australia</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
                     <button type="button" value="Canada" id="ca-country" class="custom_tooltip point map-point canada"  data-content="<i>Canada</i>" data-tooltip-position=".icon-wrapper"><span class="icon-wrapper"></span></button>
@@ -29,7 +29,7 @@
                 </div>
                 <div class="category-by-country us-country open" data-id="us-country">
                     <div class="country-header">
-                        <h3>Untied States</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>United States</h3><a href="{{ url('directories') }}">Browse all</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/platform/app-development') }}">App Developers</a></li>
