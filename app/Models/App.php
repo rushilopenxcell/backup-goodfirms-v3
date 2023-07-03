@@ -11,6 +11,8 @@ use Illuminate\Database\Eloquent\Model as EloquentModel;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 /**
  * @method EloquentModel|Collection|null static $this find($id, $columns = ['*']) Find a model by its primary key.
@@ -88,6 +90,17 @@ class App extends Model
     public static function getActive(): EloquentBuilder
     {
         return static::where('is_active', 1);
+    }
+
+    static protected function validate_with_prefix(array $data, array $rules, string $error_prefix = '', array $messages = [], array $customAttributes = []): array
+    {
+        $validator = Validator::make($data, $rules, $messages, $customAttributes);
+        if ($validator->fails()) {
+            $validation_errors = $validator->errors()->getMessages();
+
+            throw ValidationException::withMessages($validation_errors);
+        }
+        return $validator->validated();
     }
 }
 
