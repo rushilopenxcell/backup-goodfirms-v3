@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Exception;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use MongoDB\BSON\ObjectID;
 use Jenssegers\Mongodb\Eloquent\Model;
 use Jenssegers\Mongodb\Eloquent\Builder as JenssegersEloquentBuilder;
@@ -50,5 +52,16 @@ class MongoApp extends Model
         } catch (Exception $e) {
             return false;
         }
+    }
+
+    static protected function validate_with_prefix(array $data, array $rules, string $error_prefix = '', array $messages = [], array $customAttributes = []): array
+    {
+        $validator = Validator::make($data, $rules, $messages, $customAttributes);
+        if ($validator->fails()) {
+            $validation_errors = $validator->errors()->getMessages();
+
+            throw ValidationException::withMessages($validation_errors);
+        }
+        return $validator->validated();
     }
 }
