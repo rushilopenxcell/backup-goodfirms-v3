@@ -81,6 +81,9 @@
                                             <li class="radio-group {{ old('software_pricing', $review->software_pricing ?? "") == "expensive" ? 'checked' : '' }}"><label for="expensive"><input id="expensive" name="software_pricing"  type="radio"  value="expensive" {{ old('software_pricing', $review->software_pricing ?? "") == "expensive" ? 'checked' : '' }} />Expensive</label></li>
                                         </ul>
                                     </div>
+                                    @error('software_pricing')
+                                    <label for="software_pricing" class="error">{{ $message }}</label>
+                                    @enderror
                                 </div>
 
                                 <div class="form-group is_integrated_block">
@@ -91,7 +94,13 @@
                                             <li class="radio-group {{ old('is_integrated', $review->is_integrated ?? "") == "no" ? 'checked' : '' }}"><label for="no"><input id="no" name="is_integrated" type="radio" value="no" {{ old('is_integrated', $review->is_integrated ?? "") == "no" ? 'checked' : '' }}/>No</label></li>
                                             <li class="radio-group {{ old('is_integrated', $review->is_integrated ?? "") == "other" ? 'checked' : '' }}"><label for="other"><input id="other" name="is_integrated" type="radio" value="other" {{ old('is_integrated', $review->is_integrated ?? "") == "other" ? 'checked' : '' }} />I don’t know</label></li>
                                         </ul>
+                                        @error('is_integrated')
+                                        <label for="is_integrated" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
+                                    @error('integrate_software')
+                                    <label for="integrate_software" class="error">{{ $message }}</label>
+                                    @enderror
                                 </div>
                                 @php
                                     $integratedSection = 'hide';
@@ -124,6 +133,12 @@
                                         </ul>
                                     </div>
                                 </div>
+                                @error('switched_from')
+                                <label for="switched_from" class="error">{{ $message }}</label>
+                                @enderror
+                                @error('used_software')
+                                <label for="used_software" class="error">{{ $message }}</label>
+                                @enderror
                                 @php
                                     $switcheddSection = 'hide';
                                     if(!empty($used_software_lists) && isset($review->used_software) && !empty($review->used_software))

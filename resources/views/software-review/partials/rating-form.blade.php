@@ -67,6 +67,9 @@
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="ease_of_use" id="ease_of_use" class="rating-input" value="{{ old('ease_of_use', $review->ease_of_use ?? "0") }}">
+                                        @error('ease_of_use')
+                                        <label for="ease_of_use" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
                                     <div class="rating-scheduling rating-wrapper">
                                         <label class="required">How were the features and functionality of {{ $software->name }}?</label>
@@ -74,6 +77,9 @@
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="features_functionality" id="features_functionality" class="rating-input" value="{{ old('features_functionality', $review->features_functionality ?? "0") }}">
+                                        @error('features_functionality')
+                                        <label for="features_functionality" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
                                     <div class="rating-communication rating-wrapper">
                                         <label class="required">How was the customer support from {{ $software->name }}?</label>
@@ -81,6 +87,9 @@
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="customer_support" id="customer_support" class="rating-input" value="{{ old('customer_support', $review->customer_support ?? "0") }}">
+                                        @error('customer_support')
+                                        <label for="customer_support" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
                                     <div class="rating-overall rating-wrapper">
                                         <label class="required">How was your overall experience using {{ $software->name }}?</label>
@@ -88,6 +97,9 @@
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="overall" id="overall" class="rating-input" value="{{ old('overall', $review->overall ?? "0") }}">
+                                        @error('overall')
+                                        <label for="overall" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
                                     <label class="error rating-error"></label>
                                 </div>

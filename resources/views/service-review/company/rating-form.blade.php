@@ -77,6 +77,9 @@
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="quality" id="quality" class="rating-input" value="{{ old('quality', $review->quality ?? "0") }}">
+                                        @error('quality')
+                                        <label for="quality" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
                                     <div class="rating-scheduling rating-wrapper">
                                         <label class="required">How was {{$company['company_name']}} in terms of scheduling and timing?</label>
@@ -84,6 +87,9 @@
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="ability" id="scheduling_timeline" class="rating-input" value="{{ old('ability', $review->ability ?? "0") }}">
+                                        @error('ability')
+                                        <label for="ability" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
                                     <div class="rating-communication rating-wrapper">
                                         <label class="required">How was {{$company['company_name']}} in terms of communication?</label>
@@ -91,6 +97,9 @@
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="reliability" id="communication" class="rating-input" value="{{ old('reliability', $review->reliability ?? "0") }}">
+                                        @error('reliability')
+                                        <label for="reliability" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
                                     <div class="rating-overall rating-wrapper">
                                         <label class="required">How was your overall experience with {{$company['company_name']}}?</label>
@@ -98,6 +107,9 @@
                                             <button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button><button type="button" class="ratingStar"></button>
                                         </div>
                                         <input type="hidden" name="overall" id="overall" class="rating-input" value="{{ old('overall', $review->overall ?? "0") }}">
+                                        @error('overall')
+                                        <label for="overall" class="error">{{ $message }}</label>
+                                        @enderror
                                     </div>
                                     <label class="error rating-error"></label>
                                 </div>
