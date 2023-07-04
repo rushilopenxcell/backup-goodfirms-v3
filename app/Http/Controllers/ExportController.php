@@ -32,11 +32,11 @@ class ExportController extends Controller
 
         foreach ($menus as $menu) {
 
-            if(in_array($menu->focus_id, Config::get('global.SEO_SHORT_MENU_URL_ID'), false)) {
+            if(in_array($menu->focus_id, Config::get('global.SEO_SHORT_MENU_URL_ID'), true)) {
                 $url = url($menu->slug);
-            } else if(in_array($menu->parent_focus_id, Config::get('global.SEO_SHORT_MENU_URL_ID'), false)) {
+            } else if(in_array($menu->parent_focus_id, Config::get('global.SEO_SHORT_MENU_URL_ID'), true)) {
                 $url = url($menu->parent_focus_slug . '/' . $menu->slug);
-            } else if(in_array($menu->category_id, Config::get('global.OLD_MENU_SHORT_URL_CATEGORY_ID'), false)) {
+            } else if(in_array($menu->category_id, Config::get('global.OLD_MENU_SHORT_URL_CATEGORY_ID'), true)) {
                 if ($menu->is_parent === 1) {
                     $url = url($menu->slug);
                 } else if($menu->is_child === 1) {
@@ -44,7 +44,7 @@ class ExportController extends Controller
                 } else {
                     $url = url($menu->category_slug . '/' . $menu->slug);
                 }
-            } else if(in_array($menu->category_id, Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID'), false)) {
+            } else if(in_array($menu->category_id, Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID'), true)) {
                 if ($menu->is_parent === 1) {
                     $url = url($menu->tab . '/' . $menu->section->slug . '/' . $menu->category_slug);
                 } else if($menu->is_child === 1) {
@@ -52,14 +52,12 @@ class ExportController extends Controller
                 } else {
                     $url = url($menu->tab . '/' . $menu->section->slug . '/' . $menu->category_slug . '/' . $menu->slug);
                 }
+            } else if ($menu->is_parent === 1) {
+                $url = url($menu->category_slug);
+            } else if($menu->is_child === 1) {
+                $url = url($menu->category_slug . '/' . $menu->parent_focus_slug . '/' . $menu->slug);
             } else {
-                if ($menu->is_parent === 1) {
-                    $url = url($menu->category_slug);
-                } else if($menu->is_child === 1) {
-                    $url = url($menu->category_slug . '/' . $menu->parent_focus_slug . '/' . $menu->slug);
-                } else {
-                    $url = url($menu->category_slug . '/' . $menu->slug);
-                }
+                $url = url($menu->category_slug . '/' . $menu->slug);
             }
 
             $exportData[] = [
