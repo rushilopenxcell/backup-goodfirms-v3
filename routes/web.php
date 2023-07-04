@@ -1,14 +1,14 @@
 <?php
 
-use App\Http\Controllers\CommonController;
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\RequestClaimsController;
-use App\Http\Controllers\SitemapController;
-use App\Http\Controllers\SoftwareController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\BlogsController;
 use App\Http\Controllers\SearchController;
+use App\Http\Controllers\CommonController;
+use App\Http\Controllers\ExportController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SoftwareController;
 use App\Http\Controllers\CompaniesController;
 use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\ResearchesController;
@@ -16,6 +16,7 @@ use App\Http\Controllers\GlossariesController;
 use App\Http\Controllers\HelpCenterController;
 use App\Http\Controllers\StaticPagesController;
 use App\Http\Controllers\LeaderMatrixController;
+use App\Http\Controllers\RequestClaimsController;
 use App\Http\Controllers\ServiceReviewController;
 use App\Http\Controllers\SoftwareReviewController;
 use App\Http\Controllers\RecommendationController;
@@ -213,6 +214,7 @@ Route::get('build-your-profile', [StaticPagesController::class, 'buildYourProfil
 Route::post('build-your-profile/ceo-interview', [CommonController::class, 'ceoInterviews'])->name('ceo-interview');
 Route::get('boost-your-profile', [StaticPagesController::class, 'boostYourProfile'])->name('static.boost-your-profile');
 Route::get('menu', [StaticPagesController::class, 'menu'])->middleware('cache.headers:public;max_age=300');
+Route::get('export-menu', [ExportController::class, 'menu']);
 
 /*
  * Help Centers
