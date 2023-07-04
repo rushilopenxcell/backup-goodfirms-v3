@@ -17,6 +17,9 @@ class ExportController extends Controller
             ->where('tab', 'directory')
             ->where(function (Builder $query) {
                 $query->orWhere(function(Builder $query) {
+                    $query->whereNot('description')
+                        ->where('description', '!=', '');
+                })->orWhere(function(Builder $query) {
                     $query->whereNot('question')
                         ->where('question', '!=', '[]');
                 })->orWhere(function(Builder $query) {
@@ -63,6 +66,7 @@ class ExportController extends Controller
             $exportData[] = [
                 'url' => $url,
                 'title' => trim($menu->heading_text),
+                'description' => (!is_null($menu->description) && trim($menu->description) !== '') ? 'Yes' : 'No',
                 'buyersGuide' => (!is_null($menu->question) && $menu->question !== '[]') ? 'Yes' : 'No',
                 'faq' => (!is_null($menu->faq_question) && $menu->faq_question !== '[]') ? 'Yes' : 'No',
                 'relatedCategories' => (!is_null($menu->related_categories) && $menu->related_categories !== '[]') ? 'Yes' : 'No'
@@ -71,12 +75,13 @@ class ExportController extends Controller
 
         return Response::stream(static function() use ($exportData) {
             $file = fopen('php://output', 'wb');
-            fputcsv($file, ['URL', 'Title', 'Buyers Guide', 'FAQ', 'Related Categories']);
+            fputcsv($file, ['URL', 'Title', 'Description', 'Buyers Guide', 'FAQ', 'Related Categories']);
 
             foreach($exportData as $menu) {
                 fputcsv($file, [
                     $menu['url'],
                     $menu['title'],
+                    $menu['description'],
                     $menu['buyersGuide'],
                     $menu['faq'],
                     $menu['relatedCategories']
