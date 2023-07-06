@@ -10,8 +10,8 @@
                     @foreach ($categoryProviderList as $categorySlug => $companies)
                         <div class="provider {{ $categorySlug }} {{ $categorySlug === "app-development" ? 'active' : '' }}">
                             <div class="explore-page">
-                                <span class="category-label">List of {{ config('global.static_categories_url')[$categorySlug]['name'] }} companies</span>
-                                <a href="{{ url(config('global.static_categories_url')[$categorySlug]['url']) }}" class="view-all-list">View all</a>
+                                <span class="category-label">List of {{ config('global.static_categories_url')[$categorySlug]['name'] }} Companies</span>
+                                <a href="{{ url(config('global.static_categories_url')[$categorySlug]['url']) }}" class="view-all-list">View All</a>
                             </div>
                             <ul class="provider-list">
                                 @foreach ($companies as $companyKey => $company)
