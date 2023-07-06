@@ -29,7 +29,7 @@
                 </div>
                 <div class="category-by-country us-country open" data-id="us-country">
                     <div class="country-header">
-                        <h3>United States</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>United States</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/platform/app-development') }}">App Developers</a></li>
@@ -46,7 +46,7 @@
                 </div>
                 <div class="category-by-country in-country hide" data-id="in-country">
                     <div class="country-header">
-                        <h3>India</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>India</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/in') }}">App Developers</a></li>
@@ -63,7 +63,7 @@
                 </div>
                 <div class="category-by-country uk-country hide" data-id="uk-country">
                     <div class="country-header">
-                        <h3>United Kingdom</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>United Kingdom</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/gb') }}">App Developers</a></li>
@@ -80,7 +80,7 @@
                 </div>
                 <div class="category-by-country au-country hide" data-id="au-country">
                     <div class="country-header">
-                        <h3>Australia</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>Australia</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/au') }}">App Developers</a></li>
@@ -97,7 +97,7 @@
                 </div>
                 <div class="category-by-country ca-country hide" data-id="ca-country">
                     <div class="country-header">
-                        <h3>Canada</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>Canada</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/ca') }}">App Developers</a></li>
@@ -114,7 +114,7 @@
                 </div>
                 <div class="category-by-country ae-country hide" data-id="ae-country">
                     <div class="country-header">
-                        <h3>UAE</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>UAE</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/ae') }}">Mobile App Development</a></li>
@@ -131,7 +131,7 @@
                 </div>
                 <div class="category-by-country de-country hide" data-id="de-country">
                     <div class="country-header">
-                        <h3>Germany</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>Germany</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/de') }}">App Development</a></li>
@@ -148,7 +148,7 @@
                 </div>
                 <div class="category-by-country sa-country hide" data-id="sa-country">
                     <div class="country-header">
-                        <h3>Saudi Arabia</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>Saudi Arabia</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/saudi-arabia') }}">App Development</a></li>
@@ -165,7 +165,7 @@
                 </div>
                 <div class="category-by-country fr-country hide" data-id="fr-country">
                     <div class="country-header">
-                        <h3>France</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>France</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/fr') }}">Web Design</a></li>
@@ -182,7 +182,7 @@
                 </div>
                 <div class="category-by-country eg-country hide" data-id="eg-country">
                     <div class="country-header">
-                        <h3>Egypt</h3><a href="{{ url('directories') }}">Browse all</a>
+                        <h3>Egypt</h3><a href="{{ url('directories') }}">Browse All</a>
                     </div>
                     <ul class="country-list">
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/egypt') }}">Software development</a></li>

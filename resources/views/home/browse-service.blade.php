@@ -5,7 +5,7 @@
                 <div class="service-segment-description">
                     <h2>Browse services by category</h2>
                     <p>GoodFirms makes it easier to identify companies that fulfil your project specifications.</p>
-                    <a href="{{route('serviceDirectory')}}" class="view-all-services">Browse all services</a>
+                    <a href="{{route('serviceDirectory')}}" class="view-all-services">Browse All Services</a>
                 </div>
                 <div class="service-segment-listing">
                     <div class="service-segment-element software-development">
@@ -86,7 +86,7 @@
                 <div class="software-segment-description">
                     <h3>Compare and choose the best software you need</h3>
                     <p>With 30,000+ trusted and verified software, choosing the perfect solution for your needs has never been easier.</p>
-                    <a href="{{url('directories/software/')}}" class="view-all-software">Browse all Software</a>
+                    <a href="{{url('directories/software/')}}" class="view-all-software">Browse All Software</a>
                 </div>
                 <ul class="software-navigation-links">
                     <li class="account-link"><a href="{{url('accounting-software')}}/">Accounting Software</a></li>

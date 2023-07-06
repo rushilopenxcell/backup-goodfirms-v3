@@ -216,7 +216,7 @@ if (!function_exists('GetLocationByIp')) {
 
     function GetLocationByIp($ip_address): string
     {
-        $details = unserialize(file_get_contents("http://ip-api.com/php/" . $ip_address . "?fields=countryCode"));
+        $details = unserialize(file_get_contents("http://ip-api.com/php/" . $ip_address . "?fields=countryCode"), ['allowed_classes' => true]);
         if (!empty($details))
             return strtolower($details['countryCode']);
         else
