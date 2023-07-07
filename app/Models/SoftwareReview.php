@@ -77,7 +77,7 @@ class SoftwareReview extends MongoApp
             'category_id' => [ Rule::requiredIf(function () use ($data) {
                 return key_exists('use_in_time', $data) || key_exists('use_time_format', $data) || key_exists('frequent_use', $data);
             }), 'array'],
-            'category_id.*' => 'required|exists:categories,id',
+            'category_id.*' => 'required',
             'use_in_time' => 'sometimes|required|numeric|min:0',
             'use_time_format' => 'sometimes|required|string',
             'frequent_use' => 'sometimes|required|string',
