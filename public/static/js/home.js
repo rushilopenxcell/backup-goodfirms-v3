@@ -79,6 +79,7 @@ function setBannerLocationSearchURL() {
     $('.live-location-search').attr('data-url', dataUrl);
     $('form.banner-search-form').attr('data-action', dataUrl);
     $('.location-results').addClass('hide');
+    $('.location-action-button').removeClass('spin');
 }
 
 function categoryResult(content, type = '') {
@@ -380,7 +381,7 @@ $(document).on("click", ".segment-title", function (k) {
     }
 });
 
-$(document).on('click', '.map-point', function(e) {
+$(document).on('click touchstart', '.map-point', function(e) {
     let target_div = $(this).attr('id');
     $('.category-by-country').addClass('hide').removeClass('open');
     $('.'+target_div).removeClass('hide').addClass('open').removeClass('hoverShow');

@@ -31,7 +31,7 @@ input[type="radio"], input[type="checkbox"]{height:16px !important;width:16px !i
 .select2-container--default .select2-selection--single,.select2-container--default .select2-selection--multiple{height:44px;border-color: var(--border-color);color: var(--secondary)}
 .select2-container--default.select2-container--focus .select2-selection--multiple{border-color: var(--border-color);color: var(--secondary)}
 div.select2-container .select2-selection--multiple{height:auto;border: none;min-height: auto;}
-.select2-container--default .select2-selection--single .select2-selection__placeholder,.select2-container--default .select2-selection--single .select2-selection__rendered{line-height: normal;display: flex;height: 44px;align-items: center;color: var(--gray);font-size: 14px;padding-left:20px}
+.select2-container--default .select2-selection--single .select2-selection__placeholder,.select2-container--default .select2-selection--single .select2-selection__rendered{line-height: normal;display: flex;height: 44px;align-items: center;color: var(--secondary);;font-size: 14px;padding-left:20px}
 .select2-container--default .select2-selection--single .select2-selection__placeholder{padding-left: 0}
 .select2-container--default .select2-selection--single .select2-selection__arrow b,.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b{border: solid var(--primary);border-width: 0 2px 2px 0;display: inline-block;padding: 3px;transform: rotate(45deg);-webkit-transform: rotate(45deg);margin: 3px -0 0 -15px;}
 .select2-container--default .select2-selection--multiple .select2-selection__rendered{padding:0 20px}

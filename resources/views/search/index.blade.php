@@ -290,5 +290,5 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('/static/css/search.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/search.css') }}?v={{filemtime('static/css/search.css')}}">
 @endsection

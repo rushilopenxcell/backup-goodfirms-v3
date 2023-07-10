@@ -155,5 +155,5 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('static/css/recommendation.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/recommendation.css') }}?v={{filemtime('static/css/recommendation.css')}}">
 @endsection

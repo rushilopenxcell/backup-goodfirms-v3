@@ -166,7 +166,7 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .faq-page-wrapper{padding:30px 0;background: var(--white)}
 
 #goodfirms-faqs-wrapper #static-banner-image{height: 243px;text-align: center}
-#goodfirms-faqs-wrapper #static-banner-image h1{margin-bottom:30px}
+#goodfirms-faqs-wrapper #static-banner-image h1{margin-top:30px}
 #goodfirms-faqs-wrapper .static-image-bottom-right{height: 211px}
 
 .faq-page-wrapper .container{max-width: 1054px;}
@@ -435,7 +435,9 @@ main .singIn-link svg{display: none}
     .static-image-center {position: absolute;left: 5%;bottom: 34%;}
     .core-image,.browse-center-bg{display: none}
 }
-
+@media (max-width:1599px) {
+    .bg-image-center{display: none}
+}
 @media (max-width:1500px) {
     .static-image-center {display: none;}
 }
@@ -502,7 +504,10 @@ main .singIn-link svg{display: none}
     .tablet-explore-faqs svg{display: block}
     .faq-page-left {bottom: 0;left: 0;position: fixed;z-index: 1001;display: none;top: 0;background-color: var(--white);overflow: hidden;width: 309px;border-radius: 0;border: 0;box-shadow: var(--box-shadow);padding:20px}
     .explore-overlay {position: fixed;top: 0;right: 0;bottom: 0;left: 0;z-index: 15;background-color: rgba(0,0,0,.10);display: none;}
-    #goodfirms-faqs-wrapper #static-banner-image{height:185px}
+    #goodfirms-faqs-wrapper #static-banner-image{height:150px}
+    #goodfirms-faqs-wrapper #static-banner-image h1 {
+        margin-top: 17px;
+    }
     .faq-page-right{width:100%}
     .about-page-container .static-image{display: flex;order: 1;width:321px}
     .about-page-container{flex-direction: column;gap: 50px;text-align: center;padding:70px 0 00px 0}
@@ -580,6 +585,8 @@ main .singIn-link svg{display: none}
 }
 
 @media (max-width:767px) {
+    #goodfirms-faqs-wrapper #static-banner-image{height:110px}
+    #goodfirms-faqs-wrapper #static-banner-image h1{margin-top:0}
     .static-detail p{margin-bottom:20px}
     .static-article h2{font-size:24px}
     .static-article h3{font-size:20px}
@@ -625,7 +632,7 @@ main .singIn-link svg{display: none}
     .browse-bg-image{display: none}
     .principal-info{padding-top:50px;gap: 30px 50px;width: auto;}
     #specification-wrapper{padding:50px 0 70px 0}
-    .spec-block {width: 240px;}
+    .spec-block {width: 260px;}
     .specification-container{gap: 50px 70px;padding-top:50px}
     #client-wrapper{padding:50px 0}
     #client-wrapper blockquote::after{display: none}
@@ -700,7 +707,7 @@ main .singIn-link svg{display: none}
     .transparent-box{padding:20px 25px}
     .faq-questions-group .flex.flex-wrap{flex-wrap: wrap}
     .col-half{width:100%}
-    #goodfirms-faqs-wrapper #static-banner-image{padding:30px 0;min-height: 165px;height: auto;}
+    #goodfirms-faqs-wrapper #static-banner-image h1{font-size:22px;margin-top:5px}
     #goodfirms-faqs-wrapper #static-banner-image p{margin-bottom:0}
     .directories-link{flex-direction: column;gap:25px;width:100%}
     .directories-link a{width:100%}
@@ -714,6 +721,7 @@ main .singIn-link svg{display: none}
     .write-review-image svg{max-width: 400px; height: auto;}
     .write-review{padding: 50px 0;}
     .goodfirms-process{padding:50px 30px;}
+    .why-get-listed .goodfirms-process{padding:50px 0}
     .block-img{display: none;}
     .block-content{padding-left: 0;}
 }

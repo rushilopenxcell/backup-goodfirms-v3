@@ -400,11 +400,7 @@
 @endsection
 
 @section('css')
-    @if (config('app.debug'))
-        <link rel="stylesheet" href="{{ url('/static/css/blog.css') }}">
-    @else
-        <link rel="stylesheet" href="{{ asset('static/css/blog.css') }}">
-    @endif
+    <link rel="stylesheet" href="{{ url('static/css/blog.css') }}?v={{filemtime('static/css/blog.css')}}">
 @endsection
 
 @section('js')

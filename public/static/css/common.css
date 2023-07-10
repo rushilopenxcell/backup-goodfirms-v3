@@ -42,6 +42,7 @@ h3 { font-size: 24px; }
 .form-group > label { font-size: 13px; display: inline-block; vertical-align: top; width: 100%; line-height: 15px; margin: 0 0 9px; }
 input { font-family: var(--primary-font); }
 input[type="text"],input[type="search"]{border: none}
+input[type="search"]{background: var(--white);}
 input[type="radio"], input[type="checkbox"] { margin-right: 10px; }
 input[type="file"] { background-color:#fff; color:#000; }
 button{border: 0;background: transparent;margin: 0;padding: 0}
@@ -225,6 +226,7 @@ button.section-title::after {content: "";position: absolute;top: 0;right: 20px;b
 footer{background:#00174A;padding-top:80px}
 .company_address{font-size: 14px;color: #FFFFFF;line-height: 24px;opacity: 0.5;margin-top:30px}
 .company_address a{font-size:12px;color: #FFFFFF;line-height: 16px;opacity: 0.5;}
+.company_address a:hover{opacity: 1}
 .footer-social{display: flex;gap: 10px;margin: 30px 0;line-height: normal;}
 .footer-social a{height:20px}
 .section-footer{padding-bottom:55px}
@@ -235,6 +237,7 @@ footer{background:#00174A;padding-top:80px}
 .list-title {opacity: 0.3;font-size: 20px;color: #FFFFFF;padding-bottom:33px;font-weight: 600;line-height:normal;display:block}
 .footer-lists li{line-height:36px}
 .footer-lists li a{color:var(--white);}
+.footer-lists li a:hover{color:#a3c0f3}
 /* End Footer CSS */
 
 /* Pagination Css */
@@ -340,7 +343,7 @@ h1{font-size:36px;line-height: normal;}
 .form-group > label{font-size:16px}
 .form-group > label.error{font-size:14px}
 .form-group-2{display: flex;flex-direction: row;gap: 30px;}
-.form-group input{width:100%;height:44px;border: 1px solid var(--border-color);border-radius: var(--border-radius);padding:3px 20px 0; font-size: 14px;color: var(--gray);}
+.form-group input{width:100%;height:44px;border: 1px solid var(--border-color);border-radius: var(--border-radius);padding:3px 20px 0; font-size: 14px;color: var(--secondary);}
 .form-group{margin-bottom:30px}
 label.required::after{content:"*";color:#FF3032;margin-left: 4px;}
 select{width:100%;height:44px}
@@ -402,12 +405,13 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
     }
 }
 
-.call-to-action-slide{width:540px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:300px;flex-direction: column;color: var(--white);}
+.call-to-action-slide{width:400px;display: flex;padding:30px 0 0 30px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:250px;flex-direction: column;color: var(--white);}
 .call-to-action-slide .close-slide{position: absolute;right: 20px;top: 20px;height: 15px;width: 15px;cursor: pointer;}
 .call-to-action-slide .close-slide .icon-bar{margin: auto;background-color: var(--white);border-radius: 1px;display: block;height: 2px;position: relative;width: 16px;top: 1px;transform: rotate(45deg);}
 .call-to-action-slide .close-slide .icon-bar:nth-child(2){margin: auto;background-color: var(--white);border-radius: 1px;display: block;height: 2px;position: relative;width: 16px;top: -1px;transform: rotate(-45deg);}
-.call-to-action-slide h4{margin:0 0 15px 0;font-size:22px;line-height:normal;}
-.cta-spe-p{padding:25px 0}
+.call-to-action-slide h4{margin:0 0 15px 0;font-size:20px;line-height:normal;}
+.call-to-action-slide p{font-size:14px;max-width: 312px;line-height:24px}
+.cta-spe-p{padding:15px 0 25px 0}
 .call-to-action-slide .cta-link {
     background: var(--orange);
     border-radius: var(--border-radius);
@@ -422,7 +426,6 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
 .call-to-action-slide .cta-link:hover, .call-to-action-slide .cta-link:focus {
     background: var(--orange-hover);
 }
-.cta-graphics{background: url(https://assets.goodfirms.co/images/cta-computer.svg);position: absolute;right: 25px;bottom: 55px;width: 208px;height: 178px;z-index: 0;}
 /* End call to action slide */
 
 /* width */
@@ -577,8 +580,8 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
     .goodfirms-address{width:50%}
     .footer-lists{margin-left:0}
     .footer-about-wrapper{width:50%}
-    .footer-business-wrapper{width:100%;padding-top:60px;}
-    .footer-business-wrapper  .footer-lists{width:50%}
+    .footer-business-wrapper{width:100%;padding-top:60px}
+    .footer-business-wrapper .footer-lists{width:50%}
     .list-title{padding-bottom:20px}
     .section-footer{padding-bottom:45px}
     .form-group-2 .form-group{width:50%}
@@ -598,11 +601,10 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
     .list-title {padding-bottom: 15px;}
     .form-group-2 .form-group{width:100%}
     .form-group-2{flex-direction:column;gap:0}
-
-    .call-to-action-slide{transform:translateY(100%);-webkit-transform:translateY(100%);width: 100%;}
+    .call-to-action-slide{transform:translateY(100%);-webkit-transform:translateY(100%);width: 100% !important;}
     .call-to-action-slide.show{ animation:mobile-show 2s forwards;-webkit-animation:mobile-show 2s forwards;}
     .call-to-action-slide.out{ animation:mobile-out 2s forwards;-webkit-animation:mobile-out 2s forwards;}
-    .cta-graphics{right: 15%;}
+
 }
 
 @media (max-width:530px) {
@@ -612,13 +614,11 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
 
 @media (max-width:580px) {
     .call-to-action-slide{padding: 30px 0 0 25px;}
-    .cta-graphics{right: 5%;}
 }
 
 @media (max-width:480px) {
-    .call-to-action-slide{justify-content: center;align-items: center;padding: 30px 0;height: auto;}
+    .call-to-action-slide{justify-content: center;align-items: center;padding: 30px 0;height: auto;text-align: center;}
     .call-to-action-slide .close-slide{right: 15px;top: 15px;}
-    .cta-graphics{position: static;margin-top: 20px;}
 }
 /* FONT */
 @font-face {

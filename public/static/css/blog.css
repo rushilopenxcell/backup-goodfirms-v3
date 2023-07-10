@@ -138,7 +138,7 @@ blockquote {background: #fff9f6;page-break-inside: avoid;padding: 12px 30px 13px
 .subscribe-wrapper input.subscribe-input{width:450px}
 .newsletter-svg{display: flex;position: absolute;right: 20px;top: 30px;}
 .inner-list-page .latest-articles-list{margin-top:10px}
-.call-to-action-slide{width:540px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:300px;flex-direction: column;color: var(--white);}
+.call-to-action-slide{width:485px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:300px;flex-direction: column;color: var(--white);}
 .call-to-action-slide h4{margin:0 0 15px 0;font-size:22px;line-height:normal;}
 .cta-spe-p{padding:25px 0}
 .cta-graphics{background: url(https://assets.goodfirms.co/images/cta-computer.svg);position: absolute;right: 25px;bottom: 55px;width: 208px;height: 178px;z-index: 0;}
@@ -205,6 +205,7 @@ blockquote {background: #fff9f6;page-break-inside: avoid;padding: 12px 30px 13px
 .participate-input{max-width:350px}
 .call-to-action-slide p{max-width:465px}
 #participate-form{padding-top:30px}
+#participate-form #email-error{width: fit-content;background: #ffe1d7;padding: 3px 5px;border-radius: 3px;}
 .participate-graphics{position: absolute;z-index: 0;width: 101px;height: 138px;right: 24px;bottom: 20px;}
 .blueborder {border: 1px solid #7a8cba;border-radius: var(--border-radius);overflow: hidden;padding: 20px;margin-bottom: 25px;}
 .openPopupModal{display:none;background: #FFFFFF;border: 1px solid var(--border-color);box-shadow:var(--box-shadow);width:100%;max-width:700px;position: absolute;top:0}
@@ -330,7 +331,9 @@ th {
 .unsubscribe-description button{width:auto; display: inline-block; height: 46px; line-height: 46px;}
 .unsubscribe-description input{width: 100%; height: 44px; border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0 20px; font-size: 14px; color: var(--gray); color: #00174a;}
 label.error#participate-email-error{color: #FF7B7B;}
-
+@media (max-width:1599px) {
+    .browse-center-bg{display: none}
+}
 @media (max-width:1023px) {
     .unsubscribe-page{padding: 50px 20px 80px;}
     .unsubscribe-section{flex-direction: column-reverse;}
@@ -505,6 +508,9 @@ label.error#participate-email-error{color: #FF7B7B;}
     .tweet-full {padding: 0 20px 15px 20px;}
     .flex{flex-wrap: wrap}
     .flex .col-md-4,.flex .col-md-6,.flex .col-md-3  {width: 100%;}
+
+    .list-of-blogs .blog-wrapper,.popular-blog,.latest-blog-wrapper,.top-popular-blog,.latest-article-wrapper,.featured-article,.top-featured-article{border-bottom:1px solid var(--border-color);padding-bottom: 20px;}
+    .popular-blog:last-child,.latest-blog-wrapper:last-child,.list-of-blogs .blog-wrapper:last-child,.latest-article-wrapper:last-child,.featured-article:last-child{border-bottom: 0;padding-bottom: 0}
 }
 
 @media (max-width:640px) {

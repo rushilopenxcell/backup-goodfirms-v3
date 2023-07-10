@@ -86,8 +86,8 @@
 
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('/static/css/select2.min.css', true) }}">
-    <link rel="stylesheet" href="{{ asset_url('/static/css/contact.css') }}">
+    <link rel="stylesheet" href="{{ asset_url('static/css/select2.min.css', true) }}" />
+    <link rel="stylesheet" href="{{ url('static/css/contact.css') }}?v={{filemtime('static/css/contact.css')}}">
 @endsection
 @section('js')
     <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js"></script>
