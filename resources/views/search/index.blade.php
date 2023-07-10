@@ -16,7 +16,7 @@
         @else
             <div class="search-header">
                 <div class="container">
-                    <div class="search-query">Your Search: <b>{{ $query }}</b> returned {{ $allCount }} results</div>
+                    <div class="search-query-div"><div class="search-query">Your Search: <b>{{ $query }}</b> returned {{ $allCount }} results</div></div>
                 </div>
             </div>
             <div class="search-results-wrapper">
