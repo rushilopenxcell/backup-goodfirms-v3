@@ -8,7 +8,7 @@
     </main>
 @endsection
 @section('css')
-    <link rel="stylesheet" href="{{ url('/static/css/directory.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/directory.css') }}?v={{filemtime('static/css/directory.css')}}">
 @endsection
 @section('js')
     <script type="text/javascript">

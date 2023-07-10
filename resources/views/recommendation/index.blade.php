@@ -160,7 +160,7 @@
 
 @section('css')
     <link rel="stylesheet" href="{{ asset_url('assets/css/select2.min.css', true) }}" />
-    <link rel="stylesheet" href="{{ asset_url('static/css/recommendation.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/recommendation.css') }}?v={{filemtime('static/css/recommendation.css')}}">
 @endsection
 
 @section('js')

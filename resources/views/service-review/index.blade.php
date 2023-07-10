@@ -10,7 +10,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('static/css/review.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/review.css') }}?v={{filemtime('static/css/review.css')}}">
 @endsection
 
 @section('js')

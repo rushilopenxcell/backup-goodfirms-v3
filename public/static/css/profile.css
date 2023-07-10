@@ -76,7 +76,7 @@ h1{font-size:24px;}
 .review-container{border:1px solid var(--border-color);border-radius: var(--border-radius)}
 .featured-review-container .review-container{border-color: var(--orange)}
 .review-header{display: flex;padding: 25px 25px 15px 25px;gap: 15px;}
-.review-container h2{font-size:20px;padding-left:25px;margin-bottom:18px;padding-bottom: 0;border-bottom: none;}
+.review-container h2{font-size:20px;padding: 0 25px;;margin-bottom:18px;padding-bottom: 0;border-bottom: none;}
 .review-details{border-top:1px solid var(--border-color);display: flex;flex-wrap: wrap}
 .reviewer-image{display: flex;position:relative;height: 42px;width: 42px;border-radius: 20px;overflow: hidden;border: 1px solid var(--border-color);justify-content: center;align-items: center;flex: 0 1 auto;}
 .reviewer-image span{display: flex;flex: 1;font-weight:600;font-size: 24px;justify-content: center;align-items: center;color: #fff;background-color: #2d66d2;
@@ -300,8 +300,8 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
 .closePortfolio::after,.closeEbooks::after {border: 2px solid var(--gray);height: 10px;width: 10px;border-left: 0;border-bottom: 0;content: "";-ms-transform: rotate(45deg);-webkit-transform: rotate(45deg);transform: rotate(45deg);position: absolute;right:9px;top:2px;}
 .portfolio-images-container{margin-top: 20px;border: 1px solid var(--border-color);}
 .portfolio-images-container ul{display: flex;overflow-x: scroll;gap: 20px;}
-.portfolio-images-container ul img{max-width: fit-content;max-height: 540px;}
-.portfolio-images-container ul li{display: flex;justify-content: center;align-items: center;}
+.portfolio-images-container ul img{max-width: fit-content;max-height: 525px;}
+.portfolio-images-container ul li{display: flex;justify-content: center;align-items: center;height:530px}
 .portfolio-meta-container{padding-top:30px}
 .portfolio-meta{display:flex;gap: 135px;}
 .portfolio-summary{padding:22px 0}
@@ -329,13 +329,15 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
 
 #reviews .rating-star{background-size: 27px;height: 22px;width: 132px;}
 #reviews .star-container{width: 132px;height: 22px;margin-right: 10px;}
+.featured-review-container .star-container{margin-right:10px}
 #reviews .review-details .star-container{width:110px;height:18px;}
 #reviews .review-details .rating-star{width:110px;height:18px;background-size: auto;}
 #reviews .review-details .filled-star{height:18px}
 .set-service-span{display: flex;align-items: center;gap:8px}
 .reviews-star-wrapper{display: flex;gap: 10px;align-items: center}
 #reviews .filled-star{height:22px}
-.reviews-filter-section{display: flex;align-items: center;}
+.reviews-filter-section{display: flex;align-items: center;justify-content: space-between;}
+.review-filter-category-wrapper{display: flex;gap: 30px;}
 .reviews-filter-input{display: flex;justify-content: center;align-items: center;gap: 10px;color: var(--secondary);font-size: 14px;margin-left: auto;}
 .reviews-filter-input-label{font-size: 12px;color: var(--secondary);}
 .filter-selection{width:145px}
@@ -498,7 +500,9 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
 .profile-key-client ul li,.profile-key-client ol li,.profile-summary ul li,.profile-summary ol li{position:relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
 .profile-key-client ul li::before,.profile-key-client ol li::before,.profile-summary ul li::before,.profile-summary ol li::before{background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg)  0 1px no-repeat;height: 14px;
     width: 10px;position: absolute;left:0;content: "";top: 5px}
-
+.call-to-action-slide{width:364px;height:220px}
+.call-to-action-slide h4{margin-bottom: 20px;}
+.call-to-action-slide p{margin-bottom: 25px;font-size: 15px;}
 @media (min-width: 1025px) and (max-width: 1054px) {
     .portfolio-image-wrapper{height:155.05px}
     .ebooks-cards-section{gap:25px;}
@@ -525,9 +529,10 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
     .certifications-wrapper{padding-top:15px}
     .portfolio-meta{gap:70px}
     .reviews-filter-section{flex-wrap: wrap;gap: 25px 0;}
-    .reviews-star-wrapper{width: calc(50% - 5px);}
-    .review_filter{width: calc(50% - 5px);margin-left: auto;justify-content: end;}
-    .review_sort_by{width: calc(50% - 5px);justify-content: flex-start; margin-left: 0;}
+    .reviews-star-wrapper{width:auto;}
+    .review-filter-category-wrapper{width:100%}
+    .review_filter{margin-left: 0;justify-content: end;}
+    .review_sort_by{justify-content: flex-start; margin-left: 0;}
     .pagination-wrapper{padding-bottom:30px}
     .empty-review-wrapper{padding:50px 0 80px 0}
     .ebooks-cards-section{gap:26px}
@@ -646,7 +651,7 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
     .featured-review-wrapper{padding-top:0}
     .interview-header-wrapper{flex-direction: column;align-items: flex-start;padding-bottom:20px}
     .interviewer-linkedin-profile{margin-top: 25px;}
-    button.collapse{display:inline-block;cursor:pointer}
+    button.collapse{display:inline-block;cursor:pointer;width: 24px;height: 24px;}
 
     .focus-container,.client-industry-focus-container,.interview-section,.key-client-list-section,.portfolio-list,.reviews-filter-section,.all-reviews-container,.ebooks-list,.coreFeaturesWrapperContainer,.pricing-area-section,.plan-package-area-wrapper {display:none}
     section.open h2{padding-bottom:30px}
@@ -669,6 +674,7 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
     .closePortfolio::before,.closeEbooks::before{height:7px;width:7px}
     .closePortfolio::after,.closeEbooks::after{height:7px;width:7px;right: 6px;}
     .portfolio-images-container ul img{max-height:234px}
+    .portfolio-images-container ul li{height:240px}
     .portfolio-meta {gap: 20px 70px;flex-wrap: wrap;}
     .review-response{padding:20px}
     .review-share{padding-bottom:0}
@@ -729,6 +735,19 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
     .coreFeatureSection ul li{width:100%}
     .ebooks-info-container{width:100%}
 
+    .reviews-filter-section{flex-direction: column;align-items: flex-start;gap: 20px 0;}
+    .review_filter{margin-left: 0;justify-content: start;}
+    .reviews-star-wrapper .review-count{margin-left:0}
+    .review-filter-category-wrapper{flex-direction: column;gap: 20px;}
+    .reviews-filter-input{width:100%}
+    #reviews .blue-link{margin-left:0;width:100%}
+    .reviews-star-wrapper{width:100%;order:4}
+    .filter-selection{width:100% !important;}
+    .reviews-filter-input-label{width:60px}
+    .reviews-filter-select{width: calc(100% - 60px);position: relative;}
+    .reviews-filter-input ul{width:100%}
+
+
 }
 @media (max-width:630px) {
     .short .ebook-card:nth-child(5), .short .ebook-card:nth-child(6){display: none}
@@ -737,16 +756,7 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
     .portfolio-cards-section{gap:15px}
     .portfolio-card {width: calc(50% - 7.5px);}
     .portfolio-image-wrapper {min-height: 142px;height: auto;}
-    .reviews-filter-section{flex-direction: column;align-items: flex-start;gap: 20px 0;}
-    .review_filter{margin-left: 0;justify-content: start;}
-    .reviews-star-wrapper .review-count{margin-left:0}
-    .reviews-filter-input{width:100%}
-    #reviews .blue-link{margin-left:0;width:100%}
-    .reviews-star-wrapper{width:100%;order:4}
-    .filter-selection{width:100% !important;}
-    .reviews-filter-input-label{width:60px}
-    .reviews-filter-select{width: calc(100% - 60px);position: relative;}
-    .reviews-filter-input ul{width:100%}
+
     .review-summary .video-player, .review-summary .youtube-player, .review-summary iframe {height: 298.5px;max-height: 298.5px;max-width: 398px}
     .youtube-player img {width: 398px;height:298.5px}
 }
@@ -763,6 +773,8 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
     .empty-review-message{font-size:16px}
     .ebooks-cards-section {gap: 20px 30px;}
     .popoverContainer.show .popup-body.view-timing-wrapper{flex-direction: column;width: 250px;}
+    #reviews .star-container{margin-right: 15px;}
+    .featured-review-container .star-container{margin-right:15px}
 }
 @media (max-width:428px) {
     .portfolio-image-wrapper {height:123.833px}

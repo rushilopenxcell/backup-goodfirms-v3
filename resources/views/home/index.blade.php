@@ -23,7 +23,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ url('/static/css/home.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/home.css') }}?v={{filemtime('static/css/home.css')}}">
 @endsection
 
 @section('js')
