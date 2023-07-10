@@ -105,9 +105,14 @@ $(".nofollow a").each(function() {
 
 $(window).resize(function () {
     if ($(window).width() < 1025) {
-        if($('.show-filter').hasClass('hide'))
+        // if($('.show-filter').hasClass('hide'))
+        //     $('.filter-section').removeAttr("style");
+        if($('.show-filter:visible').length == 0)
+        {
             $('.filter-section').removeAttr("style");
-        $('.filter-overlay').hide();
+            $('.filter-overlay').hide();
+        }
+
     }
 }).resize();
 
@@ -119,16 +124,18 @@ $(document).on('click', '.close-filter', function () {
 
 $(document).on('click', '.back-filter', function () {
     $('.filter-section, .filter-overlay').hide();
+    $('.close-filter').addClass('hide');
+    $('.show-filter').removeClass('hide');
 });
 
 $(document).on('click', '.filter-selection', function () {
     let eleSection = $(this).parents(".filter-input");
     eleSection.toggleClass('open');
     $(".filter-input").not(eleSection).removeClass('open');
-    // if ($('.location-filter.open').length == 1 || $('.categories-filter.open').length == 1 || $('.industries-filter.open').length == 1) {
-    //     eleSection.find('input[type="text"]').val('');
-    //     eleSection.find('input[type="text"]').focus();
-    // }
+    if ($('.location-filter.open').length === 1 || $('.categories-filter.open').length === 1 || $('.industries-filter.open').length === 1) {
+        eleSection.find('input[type="text"]').val('');
+        eleSection.find('input[type="text"]').focus();
+    }
 });
 
 $(document).mouseup(function (e) {
