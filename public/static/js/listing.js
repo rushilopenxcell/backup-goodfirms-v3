@@ -125,10 +125,10 @@ $(document).on('click', '.filter-selection', function () {
     let eleSection = $(this).parents(".filter-input");
     eleSection.toggleClass('open');
     $(".filter-input").not(eleSection).removeClass('open');
-    if ($('.location-filter.open').length === 1 || $('.categories-filter.open').length === 1 || $('.industries-filter.open').length === 1) {
-        eleSection.find('input[type="text"]').val('');
-        eleSection.find('input[type="text"]').focus();
-    }
+    // if ($('.location-filter.open').length == 1 || $('.categories-filter.open').length == 1 || $('.industries-filter.open').length == 1) {
+    //     eleSection.find('input[type="text"]').val('');
+    //     eleSection.find('input[type="text"]').focus();
+    // }
 });
 
 $(document).mouseup(function (e) {
