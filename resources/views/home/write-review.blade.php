@@ -12,7 +12,7 @@
                 <div class="write-review-image">
                     <svg width="502px" height="378px" viewBox="0 0 502 378" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                         <style>
-                            <![CDATA[.B{stroke:#3a7af3}.C{fill:#00174a}.D{fill:#fff}.E{opacity:.2}.F{fill:#3a7af3}.G{opacity:.082}.H{fill:#dbe5ff}.I{fill:#fbc343}.J{stroke-width:.5}.K{opacity:.206}.L{stroke-linecap:square}]]>
+                            <![CDATA[.B{stroke:#3a7af3}.C{fill:#00174a}.D{fill:#fff}.E{opacity:.2}.F{fill:#3a7af3}.G{opacity:.082}.H{fill:#dbe5ff}.I{fill:#FF7042}.J{stroke-width:.5}.K{opacity:.206}.L{stroke-linecap:square}]]>
                         </style>
                         <defs>
                             <path id="A" d="M0 0h304.487v180.878H0z"/>

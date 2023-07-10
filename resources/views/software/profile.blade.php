@@ -37,7 +37,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ url('static/css/profile.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/profile.css') }}?v={{filemtime('static/css/profile.css')}}">
 @endsection
 
 @section('js')
@@ -272,6 +272,9 @@
             $(this).parents('.review-details').removeClass('short');
         });
         $(document).on('click', '.hide-full-review', function () {
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $(this).parents('.review-container').offset().top - topMenuHeight
+            }, 1e3);
             $(this).parents('.review-details').addClass('short');
         });
         $(document).on('click', '.read-full-interview', function () {
@@ -306,6 +309,10 @@
                 $([document.documentElement, document.body]).animate({
                     scrollTop: $("#" + urlElements[1]).offset().top - topMenuHeight
                 }, 1e3);
+                if ($(window).width() <= 767)
+                {
+                    $("#" + urlElements[1]).addClass('open');
+                }
             }
 
             // visit profile update

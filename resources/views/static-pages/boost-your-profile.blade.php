@@ -579,8 +579,8 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ url('/static/css/static.css') }}">
-    <link rel="stylesheet" href="{{ url('/static/css/boost.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/static.css') }}?v={{filemtime('static/css/static.css')}}">
+    <link rel="stylesheet" href="{{ url('static/css/boost.css') }}?v={{filemtime('static/css/boost.css')}}">
 @endsection
 
 @section('js')

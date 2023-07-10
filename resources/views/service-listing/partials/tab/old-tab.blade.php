@@ -37,7 +37,7 @@
             @endphp
         @endif
         <div class="listing-tabs">
-            <a href="{{ $researchLink }}" target="_blank">Leaders Matrix</a>
+            <a href="{{ $researchLink }}">Leaders Matrix</a>
         </div>
     @endif
 @endsection
