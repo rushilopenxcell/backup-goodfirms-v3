@@ -94,12 +94,12 @@ h1{font-size:24px;}
 .reviewer-image img[alt]:after {
     background-color:#cae0e7;
     content:"";
-    height:40px;
+    height:32px;
     left:4px;
-    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgZmlsbC1ydWxlPSJldmVub2RkIiB4bWxuczp2PSJodHRwczovL3ZlY3RhLmlvL25hbm8iPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzJ2MzJIMHoiLz48cGF0aCBkPSJNMTguNjY3IDE2LjEyN2MtLjg1NCAwLTEuMjY1LjQ3Ni0yLjY2Ny40NzZzLTEuODEtLjQ3Ni0yLjY2Ny0uNDc2YTQgNCAwIDAgMC00IDR2Ljc2MmExLjQzIDEuNDMgMCAwIDAgMS40MjkgMS40MjloMTAuNDc2YTEuNDMgMS40MyAwIDAgMCAxLjQyOS0xLjQyOXYtLjc2MmE0IDQgMCAwIDAtNC00em0yLjU3MSA0Ljc2MkgxMC43NjJ2LS43NjJjMC0xLjQxNyAxLjE1NS0yLjU3MSAyLjU3MS0yLjU3MS40MzUgMCAxLjE0LjQ3NiAyLjY2Ny40NzYgMS41MzkgMCAyLjIyOS0uNDc2IDIuNjY3LS40NzYgMS40MTcgMCAyLjU3MSAxLjE1NSAyLjU3MSAyLjU3MXYuNzYyek0xNiAxNS42NTFhNC4yOSA0LjI5IDAgMCAwIDQuMjg2LTQuMjg2QTQuMjkgNC4yOSAwIDAgMCAxNiA3LjA3OWE0LjI5IDQuMjkgMCAwIDAtNC4yODYgNC4yODZBNC4yOSA0LjI5IDAgMCAwIDE2IDE1LjY1MXptMC03LjE0M2MxLjU3NCAwIDIuODU3IDEuMjgzIDIuODU3IDIuODU3UzE3LjU3NCAxNC4yMjIgMTYgMTQuMjIycy0yLjg1Ny0xLjI4My0yLjg1Ny0yLjg1N1MxNC40MjYgOC41MDggMTYgOC41MDh6IiBmaWxsPSIjN2Y4YmE1IiBmaWxsLXJ1bGU9Im5vbnplcm8iIG9wYWNpdHk9Ii41Ii8+PC9zdmc+");
+    background-image: url("https://assets.goodfirms.co/assets/img/default-reviewer.svg");
     position:absolute;
     top:4px;
-    width:40px
+    width:32px
 }
 .reviewer-image img {max-height:40px;max-width: 40px;}
 .reviewer-name{color: var(--secondary)}
