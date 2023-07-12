@@ -19,7 +19,7 @@ h1{font-size:46px;margin-bottom:30px;line-height: normal;}
 .grow-your-business{margin-top:30px;border:1px solid var(--border-color);background:var(--background);padding:25px;display: flex;justify-content: space-between;align-items: center}
 .grow-your-business h3{margin-bottom:0;font-size:22px;line-height: normal}
 .get-listed{height:40px;width:120px;color: var(--white);display: flex;justify-content: center;align-items: center;font-size:14px;font-weight:600;background: var(--orange);border-radius: var(--border-radius) }
-.get-listed:hover{background: var(--orange-hover);color: var(--white)}
+.get-listed:hover,.get-listed:focus{background: var(--orange-hover);color: var(--white)}
 .formHeader{padding:50px 0;text-align: center;border-bottom: 1px solid var(--border-color);overflow: hidden;}
 .formHeader h1{font-size:36px;margin-bottom:25px}
 .formHeader p{color: var(--gray)}
