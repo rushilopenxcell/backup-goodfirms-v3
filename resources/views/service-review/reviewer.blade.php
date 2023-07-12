@@ -60,6 +60,13 @@
                                     <div class="form-group">
                                         <label for="client_company_name" class="required">Company name</label>
                                         <input type="text" class="form-control" id="client_company_name" maxlength="150" name="client_company_name" value="{{ ($review->client_company_name ?? $reviewer->company_name) ?? "" }}" placeholder="Enter your company's name">
+                                        <div class="field-info">
+                                            <span class="field-info-text hide">
+                                                Enter the name of your company or N/A if not applicable.</span>
+                                            <div id="svg-div">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"><path d="M6.3 10.5h1.4V6.3H6.3v4.2zM7 0a7 7 0 1 0 0 14A7 7 0 1 0 7 0zm0 12.6A5.61 5.61 0 0 1 1.4 7 5.61 5.61 0 0 1 7 1.4 5.61 5.61 0 0 1 12.6 7 5.61 5.61 0 0 1 7 12.6zm-.7-7.7h1.4V3.5H6.3v1.4z" fill="#7f8ba5"/></svg>
+                                            </div>
+                                        </div>
                                         @error('client_company_name')
                                         <label for="client_company_name" class="error">{{ $message }}</label>
                                         @enderror
@@ -72,7 +79,7 @@
                                         @enderror
                                     </div>
                                     <div class="form-group">
-                                        <label for="posted_type" class="required">Your location</label>
+                                        <label for="location" class="required">Your location</label>
                                         <select class="form-select" name="location" id="location">
                                             <option></option>
                                             @php
@@ -90,15 +97,15 @@
                                         @enderror
                                     </div>
                                     <div class="form-group">
-                                        <label for="client_company_website" class="required">Company website</label>
+                                        <label for="client_company_website">Your website</label>
                                         <input type="text" class="form-control" id="client_company_website" maxlength="150" value="{{ $review->client_company_website ?? "" }}" name="client_company_website" placeholder="Enter url of your company's website">
                                         @error('client_company_website')
                                         <label for="client_company_website" class="error">{{ $message }}</label>
                                         @enderror
                                     </div>
                                     <div class="form-group">
-                                          <label for="client_email" class="required">Company email address</label>
-                                        <input type="text" class="form-control" id="client_email" maxlength="150" name="client_email" value="{{ ($review->client_email ?? $reviewer->email) ?? "" }}" placeholder="Enter url of your company email address">
+                                          <label for="client_email" class="required">Your business email address</label>
+                                        <input type="text" class="form-control" id="client_email" maxlength="150" name="client_email" value="{{ ($review->client_email ?? $reviewer->email) ?? "" }}" placeholder="Enter your company email address">
                                         @error('client_email')
                                         <label for="client_email" class="error">{{ $message }}</label>
                                         @enderror

@@ -126,7 +126,10 @@ div.select2-container .select2-selection--multiple .select2-selection__rendered{
 .review-heading-text{padding-bottom:30px}
 .telephonicReviewWrapper h3{font-size:18px;margin-bottom: 15px;}
 .telephonicReviewWrapper .schedule-call-link{height:44px;margin: 25px 0 0 0;max-width: fit-content;}
+.form-group {position:relative}
 .form-group input{padding-right:60px}
+.field-info{position:absolute;right:20px;top:37px}
+.field-info-text{position:absolute;width:290px;font-size:12px;background:white;padding:10px 15px;border:1px solid var(--border-color);border-radius:var(--border-radius);top:-75px;right:-20px;box-shadow:var(--box-shadow)}
 .count-number-wrapper,.textarea-count-number-wrapper{position:relative;display: flex;flex-direction: column;}
 #project_summary,#feedback_summary,#weakness,#strength{height:100px;padding-bottom:25px;border: none;border-bottom: 25px solid #fff;outline: 1px solid var(--border-color);}
 .count-number{font-size: 12px;color: var(--gray);position: absolute;top: 14px;right:10px;}
