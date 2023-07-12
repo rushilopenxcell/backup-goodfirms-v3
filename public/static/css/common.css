@@ -238,6 +238,7 @@ footer{background:#00174A;padding-top:80px;content-visibility: auto;contain-intr
 .footer-lists li{line-height:36px}
 .footer-lists li a{color:var(--white);}
 .footer-lists li a:hover{color:#a3c0f3}
+.footer-social a svg {opacity: 1;}
 /* End Footer CSS */
 
 /* Pagination Css */
