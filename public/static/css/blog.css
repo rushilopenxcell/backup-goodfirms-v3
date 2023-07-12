@@ -104,7 +104,7 @@ button:disabled,button[disabled]{opacity: 0.7;cursor: default;}
 .blog-content-wrapper,.article-content-wrapper{background: var(--white)}
 .blog-content,.article-content{padding:20px 0 40px 0;font-size:16px;line-height:30px;word-break:break-word}
 .blog-content p,.article-content p{margin-bottom:20px}
-.blog-content p:nth-child(n+4),.article-content p:nth-child(n+4){content-visibility:auto; contain-intrinsic-size: auto 500px;}
+.blog-content p:nth-child(n+3),.article-content p:nth-child(n+3){content-visibility:auto; contain-intrinsic-size: auto 500px;}
 .blog-content h2,.article-content h2{font-size:24px;margin-bottom:10px;line-height:36px;content-visibility:auto;contain-intrinsic-size: auto 60px;}
 .blog-content img,.article-content img{border:1px solid var(--border-color);height: auto !important;}
 .blog-content h3,.article-content h3{font-size:18px;margin-bottom:10px;line-height: 24px;content-visibility:auto;contain-intrinsic-size: auto 60px;}
