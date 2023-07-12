@@ -60,7 +60,7 @@ $("#review-product").validate({
             required: true,
         },
         "client_company_website": {
-            required: true,
+            required: false,
             maxlength: 150,
             valid_url: true,
         },
@@ -99,7 +99,6 @@ $("#review-product").validate({
             required: "Please select your country",
         },
         "client_company_website": {
-            required: "Please write your company website",
             maxlength: "Please enter max. 150 characters",
             valid_url: "Please enter a valid URL",
         },
@@ -111,6 +110,24 @@ $("#review-product").validate({
         "client_profile_link": {
             valid_url: "Please enter a valid URL",
         },
+    }
+});
+
+$(".field-info svg").on({
+    mouseenter: function () {
+        if ($(window).width() > 1024)
+            $('.field-info-text').removeClass('hide');
+    },
+    mouseleave: function (e) {
+        if ($(window).width() > 1024)
+            $('.field-info-text').addClass('hide');
+    }
+});
+window.addEventListener('click', function(e){
+    if (document.getElementById('svg-div').contains(e.target)){
+        $('.field-info-text').toggleClass('hide');
+    } else{
+        $('.field-info-text').addClass('hide');
     }
 });
 /*End Project Details*/

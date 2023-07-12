@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Review\SoftwareRatingForm;
+use App\Http\Requests\Review\SoftwareUsageForm;
 use App\Models\Software;
 use MongoDB\BSON\ObjectId;
 use Illuminate\Http\Request;
@@ -113,7 +115,7 @@ class SoftwareReviewController extends Controller
         return view('software-review.usage', compact('software', 'softwareId', 'id', 'changeUrl', 'isAddForm', 'categories', 'review', 'integrate_software_lists', 'used_software_lists'));
     }
 
-    public function softwareUsage(Request $request, $softwareId, $id = null): Redirector|RedirectResponse|Application
+    public function softwareUsage(SoftwareUsageForm $request, $softwareId, $id = null): Redirector|RedirectResponse|Application
     {
         $current_userId = 0;
         $data = $request->all();
@@ -186,7 +188,7 @@ class SoftwareReviewController extends Controller
         return view('software-review.rating', compact('software', 'softwareId', 'id', 'review'));
     }
 
-    public function softwareRating(Request $request, $id): Redirector|RedirectResponse|Application
+    public function softwareRating(SoftwareRatingForm $request, $id): Redirector|RedirectResponse|Application
     {
         $current_userId = 0;
 
@@ -252,7 +254,7 @@ class SoftwareReviewController extends Controller
         return view('software-review.usage', compact('software', 'softwareId', 'id', 'categories', 'review', 'integrate_software_lists', 'used_software_lists'));
     }
 
-    public function updateUsage(Request $request, $id): RedirectResponse
+    public function updateUsage(SoftwareUsageForm $request, $id): RedirectResponse
     {
         $review = SoftwareReview::where('_id', new ObjectId($id))->first();
         $review->addOrUpdate($request->all(), CheckSSO::user());
