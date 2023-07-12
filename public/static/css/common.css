@@ -223,7 +223,7 @@ button.section-title::after {content: "";position: absolute;top: 0;right: 20px;b
 
 /*End Header CSS*/
 /*Footer CSS */
-footer{background:#00174A;padding-top:80px}
+footer{background:#00174A;padding-top:80px;content-visibility: auto;contain-intrinsic-size: auto 430px;}
 .company_address{font-size: 14px;color: #FFFFFF;line-height: 24px;opacity: 0.5;margin-top:30px}
 .company_address a{font-size:12px;color: #FFFFFF;line-height: 16px;opacity: 0.5;}
 .company_address a:hover{opacity: 1}
