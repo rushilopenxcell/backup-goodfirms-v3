@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Review\ReviewerDetailForm;
+use App\Http\Requests\Review\ServiceProjectForm;
+use App\Http\Requests\Review\ServiceRatingForm;
 use App\Models\Review;
 use App\Models\Country;
 use App\Models\Industry;
@@ -195,7 +198,7 @@ class ServiceReviewController extends Controller
         return view('service-review.company.rating', compact('company', 'companyId', 'reviewId', 'categories', 'review'));
     }
 
-    public function companyRating(Request $request, $reviewId): RedirectResponse
+    public function companyRating(ServiceRatingForm $request, $reviewId): RedirectResponse
     {
         $review = Review::where('id', $reviewId)->where('reviewer_id', CheckSSO::user()->id)->first();
 
@@ -264,7 +267,7 @@ class ServiceReviewController extends Controller
         return view('service-review.reviewer', compact('company', 'companyId', 'software', 'softwareId', 'id', 'country_list', 'reviewer', 'review'));
     }
 
-    public function reviewSubmit(Request $request, $id): Factory|View|Redirector|RedirectResponse|Application
+    public function reviewSubmit(ReviewerDetailForm $request, $id): Factory|View|Redirector|RedirectResponse|Application
     {
         $data = $request->all();
         $user = CheckSSO::user();
@@ -272,6 +275,14 @@ class ServiceReviewController extends Controller
         $company = $software = [];
         $softwareId = $companyId = '';
         $review = null;
+
+        if ($user)
+        {
+            $user->company_name = $user->company_name ?? $data['client_company_name'];
+            $user->headline = $user->position = $user->position ?? $data['position'];
+            $user->country = $user->country ?? $data['location'];
+            $user->save();
+        }
 
         if (ctype_digit($id)) {
 
@@ -326,7 +337,7 @@ class ServiceReviewController extends Controller
         return view('service-review.review-submit', compact('company', 'companyId', 'software', 'softwareId', 'id'));
     }
 
-    public function companyReviewManage(Request $request, $companyId, $id = ''): RedirectResponse
+    public function companyReviewManage(ServiceProjectForm $request, $companyId, $id = ''): RedirectResponse
     {
         $companyProfile = CompanyProfile::find($companyId);
         $token = null;
@@ -381,7 +392,7 @@ class ServiceReviewController extends Controller
         return view('service-review.company.index', compact('company', 'companyId', 'industries', 'id', 'review'));
     }
 
-    public function updateProject(Request $request, $id): RedirectResponse
+    public function updateProject(ServiceProjectForm $request, $id): RedirectResponse
     {
         $review = Review::where('id', $id)->where('publish_status', 0)->first();
         if (is_null($review))
