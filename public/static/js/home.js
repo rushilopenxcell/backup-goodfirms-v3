@@ -391,6 +391,16 @@ $(document).on('click touchstart', '.map-point', function(e) {
     $('#'+$(this).attr('id')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$('#'+$(this).attr('id')).attr("value")+'</i></div>');
 });
 
+window.addEventListener("touchstart", touchHandler, false);
+
+function touchHandler(event){
+    if(event.touches.length > 1){
+        //the event is multi-touch
+        //you can then prevent the behavior
+        event.preventDefault()
+    }
+}
+
 $(document).on('touchend', '.map-point', function(e) {
     e.preventDefault();
 });
