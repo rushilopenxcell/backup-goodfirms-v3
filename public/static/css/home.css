@@ -254,6 +254,7 @@ li.active .show-providers{background:var(--orange);color:var(--white)}
     .category-by-country{top: 46%;}
     a.view-all-services{position: static}
     .bg-image-center {display: none}
+    .map-section .point{height:17px;width:17px}
 }
 
 @media (max-width:1024px) {
