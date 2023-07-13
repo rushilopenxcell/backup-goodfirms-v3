@@ -18,9 +18,8 @@
         @if ($company->total_reviews > 0)
             <div class="review-link-wrapper">
                 <a href="{{ $company->profile_url }}#reviews" target="_blank" title="Review count of {{ $company->company_name }}" class="visit-profile">
-                    <span class="star-container">
-                        <span class="profile-star"></span>
-                        <span class="fstar" style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span>
+                    <span class="rating-star-container-base">
+                        <span class="rating-star-container"  style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span>
                     </span>
                     <span class="review-rating">
                         {{ $company->final_average_rating }}
