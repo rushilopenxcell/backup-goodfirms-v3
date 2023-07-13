@@ -381,7 +381,8 @@ $(document).on("click", ".segment-title", function (k) {
     }
 });
 
-$(document).on('click touchstart', '.map-point', function(e) {
+$(document).on('click touchend', '.map-point', function(e) {
+    e.preventDefault();
     let target_div = $(this).attr('id');
     $('.category-by-country').addClass('hide').removeClass('open');
     $('.'+target_div).removeClass('hide').addClass('open').removeClass('hoverShow');
@@ -389,20 +390,6 @@ $(document).on('click touchstart', '.map-point', function(e) {
     $(this).addClass('open');
     $('.map-point').find('.icon-wrapper').html('');
     $('#'+$(this).attr('id')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$('#'+$(this).attr('id')).attr("value")+'</i></div>');
-});
-
-window.addEventListener("touchstart", touchHandler, false);
-
-function touchHandler(event){
-    if(event.touches.length > 1){
-        //the event is multi-touch
-        //you can then prevent the behavior
-        event.preventDefault()
-    }
-}
-
-$(document).on('touchend', '.map-point', function(e) {
-    e.preventDefault();
 });
 
 $(".map-point").on({
