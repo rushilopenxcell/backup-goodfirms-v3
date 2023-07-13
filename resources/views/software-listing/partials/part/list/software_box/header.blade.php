@@ -33,12 +33,10 @@
         <div class="review-link-wrapper">
             <a target="_blank" href="{{ route('software.profile', $software->slug) }}#reviews"
                title="Review count of {{ $software->name }}" class="review-visit-profile">
-                <span class="star-container">
-                    <span class="profile-star"></span>
-                    <span class="fstar" style="width:{{ $fraction }}%"></span>
+                <span class="rating-star-container-base">
+                    <span class="rating-star-container"  style="width:{{ $fraction }}%"></span>
                 </span>
-                <span class="review-rating">{{ $average_rating }}<span
-                        class="review-count">{{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }}</span></span>
+                <span class="review-rating">{{ $average_rating }}<span class="review-count">{{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }}</span></span>
             </a>
         </div>
     @endif
