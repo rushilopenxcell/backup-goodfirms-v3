@@ -391,6 +391,10 @@ $(document).on('click touchstart', '.map-point', function(e) {
     $('#'+$(this).attr('id')).find('.icon-wrapper').html('<div class="custom_tooltip__container "><i>'+$('#'+$(this).attr('id')).attr("value")+'</i></div>');
 });
 
+$(document).on('touchend', '.map-point', function(e) {
+    e.preventDefault();
+});
+
 $(".map-point").on({
     mouseenter: function () {
         if ($(window).width() > 1024) {
