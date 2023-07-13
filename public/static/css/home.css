@@ -258,7 +258,7 @@ li.active .show-providers{background:var(--orange);color:var(--white)}
 }
 
 @media (max-width:1024px) {
-
+    .map-section .point:hover{height:17px;width:17px;background-color:var(--orange);border-radius:10px;transition:all 0.2s ease;will-change:transform, box-shadow;transform:translate(-50%, -50%);box-shadow:0 0 0 rgba(255, 112, 66, 0.4);animation:pulse 1.5s infinite}
     h1{font-size: 34px;font-weight:400}
     .headline-searchbar-wrapper{padding:60px 0 90px 0}
     .headline-searchbar-wrapper p{max-width:550px;font-weight:400;text-align: center;line-height: 28px;}
