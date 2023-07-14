@@ -202,7 +202,8 @@
                         required: true
                     },
                     fullName: {
-                        required: true
+                        required: true,
+                        regex: /^[a-z ]+$/i
                     },
                     email: {
                         required: true,
@@ -242,7 +243,8 @@
                         required: 'Please select company'
                     },
                     fullName: {
-                        required: 'Please enter full name'
+                        required: 'Please enter full name',
+                        regex: 'Only characters and spaces allowed'
                     },
                     email: {
                         required: 'Please enter email',
