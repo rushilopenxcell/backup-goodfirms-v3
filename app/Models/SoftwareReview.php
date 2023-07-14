@@ -7,8 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Jenssegers\Mongodb\Eloquent\HybridRelations;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Validation\Rule;
-
 /**
  * Class Software
  * @package App\Models
@@ -73,41 +71,6 @@ class SoftwareReview extends MongoApp
 
     public function addOrUpdate(array $data, $user = null, $software = null)
     {
-        self::validate_with_prefix($data, [
-            'category_id' => [ Rule::requiredIf(function () use ($data) {
-                return key_exists('use_in_time', $data) || key_exists('use_time_format', $data) || key_exists('frequent_use', $data);
-            }), 'array'],
-            'category_id.*' => 'required',
-            'use_in_time' => 'sometimes|required|numeric|min:0',
-            'use_time_format' => 'sometimes|required|string',
-            'frequent_use' => 'sometimes|required|string',
-            'software_pricing' => [ Rule::requiredIf(function () use ($data) {
-                return key_exists('use_in_time', $data) || key_exists('use_time_format', $data) || key_exists('frequent_use', $data);
-            }), 'string'],
-            'is_integrated' => [ Rule::requiredIf(function () use ($data) {
-                return key_exists('use_in_time', $data) || key_exists('use_time_format', $data) || key_exists('frequent_use', $data);
-            }), 'string'],
-            'integrate_software' => 'required_if:is_integrated,yes|array',
-            'switched_from' => [ Rule::requiredIf(function () use ($data) {
-                return key_exists('use_in_time', $data) || key_exists('use_time_format', $data) || key_exists('frequent_use', $data);
-            }), 'string'],
-            'used_software' => 'required_if:switched_from,yes|array',
-            'title' => 'sometimes|required|string|max:100',
-            'summary' => 'sometimes|required|string|max:1000',
-            'strength' => 'sometimes|required|string|max:500',
-            'weakness' => 'sometimes|required|string|max:500',
-            'ease_of_use' => 'sometimes|required|numeric|between:1,5',
-            'features_functionality' => 'sometimes|required|numeric|between:1,5',
-            'customer_support' => 'sometimes|required|numeric|between:1,5',
-            'overall' => 'sometimes|required|numeric|between:1,5',
-            'client_name' => 'sometimes|required|string|max:50',
-            'client_company_name' => 'sometimes|required|string|max:150',
-            'location' => 'sometimes|required',
-            'client_company_website' => 'sometimes|required|url|max:150',
-            'client_email' => 'sometimes|required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i|max:150',
-            'client_profile_link' => 'nullable|url',
-        ]);
-
         $this->reviewer_id = $this->reviewer_id ?? (string)$user->id;
         $this->features = array_key_exists('category_id', $data) ? ['category' => $data['category_id']] : ($this->features ?? []);
         $this->use_in_time = array_key_exists('use_in_time', $data) ? $data['use_in_time'] : ($this->use_in_time ?? "");
