@@ -24,12 +24,12 @@ class ReviewerDetailForm extends FormRequest
     public function rules()
     {
         return [
-            'client_name' => 'sometimes|required|string|max:50',
-            'client_company_name' => 'sometimes|required|string|max:150',
-            'position' => 'sometimes|required|string|max:100',
-            'location' => 'sometimes|required',
-            'client_company_website' => 'sometimes|url|max:150',
-            'client_email' => 'sometimes|required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i|max:150',
+            'client_name' => 'required|string|max:50',
+            'client_company_name' => 'required|string|max:150',
+            'position' => 'required|string|max:100',
+            'location' => 'required',
+            'client_company_website' => 'nullable|url|max:150',
+            'client_email' => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i|max:150',
             'client_profile_link' => 'nullable|url',
         ];
     }
