@@ -41,30 +41,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  */
 class Review extends App
 {
-    const VALIDATION_RULES = [
-        'project_name' => 'sometimes|required|string|max:60',
-        'cost' => 'sometimes|required|string',
-        'industry_id' => 'sometimes|required|exists:industries,id',
-        'project_status' => 'sometimes|required|boolean',
-        'category_id' => 'sometimes|required|array',
-        'category_id.*' => 'sometimes|required|exists:categories,id',
-        'conclusion' => 'sometimes|required|string|max:100',
-        'feedback_summary' => 'sometimes|required|string|max:1000',
-        'strength' => 'sometimes|required|string|max:500',
-        'weakness' => 'sometimes|required|string|max:500',
-        'quality' => 'sometimes|required|numeric|between:1,5',
-        'ability' => 'sometimes|required|numeric|between:1,5',
-        'reliability' => 'sometimes|required|numeric|between:1,5',
-        'overall' => 'sometimes|required|numeric|between:1,5',
-        'client_name' => 'sometimes|required|string|max:50',
-        'client_company_name' => 'sometimes|required|string|max:150',
-        'position' => 'sometimes|required|string|max:100',
-        'location' => 'sometimes|required',
-        'client_company_website' => 'sometimes|required|url|max:150',
-        'client_email' => 'sometimes|required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i|max:150',
-        'client_profile_link' => 'nullable|url',
-    ];
-
     /**
      * Get the user's profile picture.
      *
@@ -94,7 +70,6 @@ class Review extends App
 
     public function addOrUpdate(array $data, $user = null, $company = null)
     {
-        self::validate_with_prefix($data, self::VALIDATION_RULES);
         $this->reviewer_id = $this->reviewer_id ?? ($user->id ?? 0);
         $this->project_name = array_key_exists('project_name', $data)? $data['project_name'] : ($this->project_name ?? "");
         $this->cost = array_key_exists('cost', $data)? $data['cost'] : ($this->cost ?? "");
@@ -129,6 +104,7 @@ class Review extends App
         $this->client_img = $user->client_img ?? '';
         $this->hidden_identity = array_key_exists('hidden_identity', $data)? $data['hidden_identity'] : ($this->hidden_identity ?? 1);
 
+        //save user details if empty
         if (!isset($this->step))
             $this->step = 1;
         else if ($this->step < 2)
