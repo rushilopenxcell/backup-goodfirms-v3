@@ -10,8 +10,8 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('/static/css/select2.min.css', true) }}">
-    <link rel="stylesheet" href="{{ asset_url('/static/css/review.css') }}">
+    <link rel="stylesheet" href="{{ asset_url('static/css/select2.min.css', true) }}" />
+    <link rel="stylesheet" href="{{ url('static/css/review.css') }}?v={{filemtime('static/css/review.css')}}">
 @endsection
 
 @section('js')

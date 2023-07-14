@@ -372,7 +372,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('static/css/listing.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/listing.css') }}?v={{filemtime('static/css/listing.css')}}">
 @endsection
 
 @section('js')

@@ -5,7 +5,7 @@ $metaDescription = 'Server Error';
 @extends('layouts.master')
 
 @section('head_css')
-    <link rel="stylesheet" href="{{ asset_url('static/css/error.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/error.css') }}?v={{filemtime('static/css/error.css')}}">
 @stop
 
 @section('body')

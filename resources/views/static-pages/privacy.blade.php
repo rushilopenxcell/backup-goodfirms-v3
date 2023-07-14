@@ -109,5 +109,5 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ url('/static/css/static.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/static.css') }}?v={{filemtime('static/css/static.css')}}">
 @endsection

@@ -147,15 +147,17 @@
                         </div>
                     </div>
                 </div>
+                @if(!isReviewerOrUserLoggedIn())
                 <div class="grow-your-business">
                     <h3>Grow your business by registering with us.</h3>
                     <a class="get-listed" href="{{ get_user_signup_url() }}">Get Listed</a>
                 </div>
+                @endif
             </div>
         </section>
     </main>
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('/static/css/contact.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/contact.css') }}?v={{filemtime('static/css/contact.css')}}">
 @endsection

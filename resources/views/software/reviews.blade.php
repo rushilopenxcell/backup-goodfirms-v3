@@ -8,8 +8,9 @@
             <div class="reviews-filter-section">
                 @php $softwareAverage = number_format($software->average, 1, '.', ''); @endphp
                 <div class="reviews-star-wrapper">
-                    <span class="star-container"><span class="rating-star"></span><span class="filled-star"
-                                                                                        style="width:{{($softwareAverage*100)/5}}%"></span></span>
+                    <span class="rating-star-container-base">
+                        <span class="rating-star-container" style="width:{{($softwareAverage*100)/5}}%"></span>
+                    </span>
                     <span class="review-rating">{{ $softwareAverage }}</span>
                     <span class="review-count">{{ $software->total_reviews }} Reviews</span>
                 </div>

@@ -76,5 +76,5 @@ $metaDescription = 'Error page';
     </main>
 @endsection
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('static/css/error.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/error.css') }}?v={{filemtime('static/css/error.css')}}">
 @endsection

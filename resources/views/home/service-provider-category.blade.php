@@ -10,8 +10,8 @@
                     @foreach ($categoryProviderList as $categorySlug => $companies)
                         <div class="provider {{ $categorySlug }} {{ $categorySlug === "app-development" ? 'active' : '' }}">
                             <div class="explore-page">
-                                <span class="category-label">List of {{ config('global.static_categories_url')[$categorySlug]['name'] }} companies</span>
-                                <a href="{{ url(config('global.static_categories_url')[$categorySlug]['url']) }}" class="view-all-list">View all</a>
+                                <span class="category-label">List of {{ config('global.static_categories_url')[$categorySlug]['name'] }} Companies</span>
+                                <a href="{{ url(config('global.static_categories_url')[$categorySlug]['url']) }}" class="view-all-list">View All</a>
                             </div>
                             <ul class="provider-list">
                                 @foreach ($companies as $companyKey => $company)
@@ -25,9 +25,8 @@
                                                     <a title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}">{{ $company['company_name'] }}</a>
                                                 </h3>
                                                 <div class="review-wrapper">
-                                                    <span class="star-container">
-                                                        <span class="profile-star"></span>
-                                                        <span class="fstar" style="width: {{ ($company['final_average_rating'] * 100) / 5 }}%"></span>
+                                                    <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width: {{ ($company['final_average_rating'] * 100) / 5 }}%"></span>
                                                     </span>
                                                     <span class="review-rating">{{ number_format($company['final_average_rating'], 1, '.', '') }}</span>
                                                 </div>

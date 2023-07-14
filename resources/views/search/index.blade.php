@@ -16,7 +16,7 @@
         @else
             <div class="search-header">
                 <div class="container">
-                    <div class="search-query">Your Search: <b>{{ $query }}</b> returned {{ $allCount }} results</div>
+                    <div class="search-query-div"><div class="search-query">Your Search: <b>{{ $query }}</b> returned {{ $allCount }} results</div></div>
                 </div>
             </div>
             <div class="search-results-wrapper">
@@ -290,5 +290,5 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset_url('/static/css/search.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/search.css') }}?v={{filemtime('static/css/search.css')}}">
 @endsection

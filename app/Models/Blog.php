@@ -51,6 +51,7 @@ class Blog extends App
                 $image->setAttribute('src', '');
                 $image->setAttribute('data-src', $src);
                 $image->setAttribute('class', 'lazy');
+                $image->setAttribute('loading', 'lazy');
 
                 if ($image->hasAttribute('style') && !empty($image->getAttribute('style'))) {
 

@@ -45,7 +45,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ url('static/css/profile.css') }}">
+    <link rel="stylesheet" href="{{ url('static/css/profile.css') }}?v={{filemtime('static/css/profile.css')}}" >
 @endsection
 
 @section('js')
@@ -62,7 +62,7 @@
             let t = 'slideInProfileCtaSeen';
             if (!sessionStorage.getItem(t)) {
                 setTimeout(function () {
-                    $('main.firm-profile').append('<div class="call-to-action-slide" id="profileCta"><button type="button" class="close-slide" aria-label="listing cta close button"><span class="icon-bar"></span><span class="icon-bar"></span></button><h4>Can\'t find what you are looking for?</h4><p>Get a personalized list <br>of the best-fit companies <br>that match your requirements.</p><p class="cta-spe-p"></p><a class="cta-link" href="' + COMPANY_RECOMMENDATION_ACTION + '">Get a Personalized Shortlist</a><div class="cta-graphics"></div></div>');
+                    $('main.firm-profile').append('<div class="call-to-action-slide" id="profileCta"><button type="button" class="close-slide" aria-label="listing cta close button"><span class="icon-bar"></span><span class="icon-bar"></span></button><h4>Get a Free Personalized Shortlist</h4><p>Click below to get a curated list of companies that best-fit your project requirements.</p><a class="cta-link" href="' + COMPANY_RECOMMENDATION_ACTION + '">Get Free Shortlist</a></div>');
                     let i = $('#profileCta');
                     i.addClass('show'),
                         sessionStorage.setItem(t, 'true');
@@ -193,6 +193,9 @@
             $(this).parents('.review-details').removeClass('short');
         });
         $(document).on('click', '.hide-full-review', function () {
+            $([document.documentElement, document.body]).animate({
+                scrollTop: $(this).parents('.review-container').offset().top - topMenuHeight
+            }, 1e3);
             $(this).parents('.review-details').addClass('short');
         });
         $(document).on('click', '.read-full-interview', function () {
@@ -227,6 +230,10 @@
                 $([document.documentElement, document.body]).animate({
                     scrollTop: $("#" + urlElements[1]).offset().top - topMenuHeight
                 }, 1e3);
+                if ($(window).width() <= 767)
+                {
+                    $("#" + urlElements[1]).addClass('open');
+                }
             }
         });
 
@@ -521,7 +528,7 @@
 
         function reInitLazyLoad() {
 
-            var e;if("IntersectionObserver"in window){e=document.querySelectorAll(".lazy");var n=new IntersectionObserver(function(e,t){e.forEach(function(e){if(e.isIntersecting){var t=e.target;t.src=t.getAttribute("lsrc"),t.classList.remove("lazy"),n.unobserve(t)}})});e.forEach(function(e){n.observe(e)})}else{var t;function r(){t&&clearTimeout(t),t=setTimeout(function(){var n=window.pageYOffset;e.forEach(function(e){e.offsetTop<window.innerHeight+n&&(e.src=e.getAttribute("lsrc"),e.classList.remove("lazy"))}),0==e.length&&(document.removeEventListener("scroll",r),window.removeEventListener("resize",r),window.removeEventListener("orientationChange",r))},20)}e=document.querySelectorAll(".lazy"),document.addEventListener("scroll",r),window.addEventListener("resize",r),window.addEventListener("orientationChange",r)};
+            var e;if("IntersectionObserver"in window){e=document.querySelectorAll(".lazy");var n=new IntersectionObserver(function(e,t){e.forEach(function(e){if(e.isIntersecting){var t=e.target;t.src=t.getAttribute("data-src"),t.classList.remove("lazy"),n.unobserve(t)}})});e.forEach(function(e){n.observe(e)})}else{var t;function r(){t&&clearTimeout(t),t=setTimeout(function(){var n=window.pageYOffset;e.forEach(function(e){e.offsetTop<window.innerHeight+n&&(e.src=e.getAttribute("data-src"),e.classList.remove("lazy"))}),0==e.length&&(document.removeEventListener("scroll",r),window.removeEventListener("resize",r),window.removeEventListener("orientationChange",r))},20)}e=document.querySelectorAll(".lazy"),document.addEventListener("scroll",r),window.addEventListener("resize",r),window.addEventListener("orientationChange",r)};
         }
 
         $( document ).on( 'click', '.facebook-share-btn', function() {
