@@ -10,7 +10,9 @@
                     $companyAverage = number_format($final_average_rating, 1, '.', '');
                 @endphp
                 <div class="reviews-star-wrapper">
-                    <span class="star-container"><span class="rating-star"></span><span class="filled-star" style="width:{{($companyAverage*100)/5}}%"></span></span>
+                    <span class="rating-star-container-base">
+                        <span class="rating-star-container" style="width:{{($companyAverage*100)/5}}%"></span>
+                    </span>
                     <span class="review-rating">{{ $companyAverage}}</span>
                     <span class="review-count">{{ $company->total_reviews }} Reviews</span>
                 </div>

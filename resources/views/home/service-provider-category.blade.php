@@ -25,9 +25,8 @@
                                                     <a title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}">{{ $company['company_name'] }}</a>
                                                 </h3>
                                                 <div class="review-wrapper">
-                                                    <span class="star-container">
-                                                        <span class="profile-star"></span>
-                                                        <span class="fstar" style="width: {{ ($company['final_average_rating'] * 100) / 5 }}%"></span>
+                                                    <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width: {{ ($company['final_average_rating'] * 100) / 5 }}%"></span>
                                                     </span>
                                                     <span class="review-rating">{{ number_format($company['final_average_rating'], 1, '.', '') }}</span>
                                                 </div>

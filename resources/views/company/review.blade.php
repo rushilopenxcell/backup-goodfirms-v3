@@ -43,23 +43,27 @@
                     <ul class="review-rating-breakdown-list">
                         <li>
                             <span>Quality</span>
-                            <span class="star-container"><span class="rating-star"></span><span class="filled-star"
-                                                                                                style="width:{{ (100*$review->quality)/5 }}%"></span></span>
+                            <span class="rating-star-container-base">
+                                <span class="rating-star-container" style="width:{{ (100*$review->quality)/5 }}%"></span>
+                            </span>
                         </li>
                         <li>
                             <span>Schedule & Timing</span>
-                            <span class="star-container"><span class="rating-star"></span><span class="filled-star"
-                                                                                                style="width:{{ (100*($review->ability))/5 }}%"></span></span>
+                            <span class="rating-star-container-base">
+                                <span class="rating-star-container" style="width:{{ (100*$review->ability)/5 }}%"></span>
+                            </span>
                         </li>
                         <li>
                             <span>Communication</span>
-                            <span class="star-container"><span class="rating-star"></span><span class="filled-star"
-                                                                                                style="width:{{ (100*($review->reliability))/5 }}%"></span></span>
+                            <span class="rating-star-container-base">
+                                <span class="rating-star-container" style="width:{{ (100*$review->reliability)/5 }}%"></span>
+                            </span>
                         </li>
                         <li>
                             <span>Overall Rating</span>
-                            <span class="star-container"><span class="rating-star"></span><span class="filled-star"
-                                                                                                style="width:{{ (100*$review->overall)/5 }}%"></span></span>
+                            <span class="rating-star-container-base">
+                                <span class="rating-star-container" style="width:{{ (100*$review->overall)/5 }}%"></span>
+                            </span>
                         </li>
                     </ul>
                 </div>
