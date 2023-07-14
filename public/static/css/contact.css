@@ -26,7 +26,7 @@ h1{font-size:46px;margin-bottom:30px;line-height: normal;}
 .contactFormWrapper{background: var(--white);padding:50px 0}
 .radioBox ul{display:flex;gap:20px}
 .radioBox ul li label{display: flex;cursor: pointer;align-items: center;}
-input[type="radio"], input[type="checkbox"]{height:16px !important;width:16px !important;margin-right:5px;margin-top: 0;}
+input[type="radio"], input[type="checkbox"]{height:16px !important;width:16px !important;margin-right:5px;margin-top: 0;padding-right: 0;}
 
 .select2-container--default .select2-selection--single,.select2-container--default .select2-selection--multiple{height:44px;border-color: var(--border-color);color: var(--secondary)}
 .select2-container--default.select2-container--focus .select2-selection--multiple{border-color: var(--border-color);color: var(--secondary)}
