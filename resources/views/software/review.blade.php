@@ -69,19 +69,19 @@
                             @endphp
                             <li>
                                 <span>Ease of Use</span>
-                                <span class="star-container"><span class="rating-star"></span><span class="filled-star" style="width:<?= (isset($easeOfUse) ? $easeOfUse : 0)?>%"></span></span>
+                                <span class="rating-star-container-base"><span class="rating-star-container" style="width:<?= (isset($easeOfUse) ? $easeOfUse : 0)?>%"></span></span>
                             </li>
                             <li>
                                 <span>Features</span>
-                                <span class="star-container"><span class="rating-star"></span><span class="filled-star" style="width:<?= (isset($featuresFunctionality) ? $featuresFunctionality : 0)?>%"></span></span>
+                                <span class="rating-star-container-base"><span class="rating-star-container" style="width:<?= (isset($featuresFunctionality) ? $featuresFunctionality : 0)?>%"></span></span>
                             </li>
                             <li>
                                 <span>Customer Support</span>
-                                <span class="star-container"><span class="rating-star"></span><span class="filled-star" style="width:<?= (isset($customerSupport) ? $customerSupport : 0)?>%"></span></span>
+                                <span class="rating-star-container-base"><span class="rating-star-container" style="width:<?= (isset($customerSupport) ? $customerSupport : 0)?>%"></span></span>
                             </li>
                             <li>
                                 <span>Overall Rating</span>
-                                <span class="star-container"><span class="rating-star"></span><span class="filled-star" style="width:<?= (isset($overall) ? $overall : 0)?>%"></span></span>
+                                <span class="rating-star-container-base"><span class="rating-star-container" style="width:<?= (isset($overall) ? $overall : 0)?>%"></span></span>
                             </li>
                         </ul>
                     </div>
