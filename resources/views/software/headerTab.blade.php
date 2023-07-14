@@ -15,10 +15,7 @@
                     </div>
                     @if($software->total_reviews > 0)
                         <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope="" itemtype="https://schema.org/AggregateRating">
-                            <span class="star-container">
-                                <span class="profile-star"></span>
-                                <span class="fstar" style="width:{{ (number_format($software->average, 1, '.', '') * 100) / 5 }}%"></span>
-                            </span>
+                            <span class="rating-star-container-base"><span class="rating-star-container" style="width:{{ (number_format($software->average, 1, '.', '') * 100) / 5 }}%"></span></span>
                             <meta itemprop="worstRating" content="0.5">
                             <span class="review-rating" itemprop="ratingValue">{{ number_format($software->average, 1, '.', '') }}</span>
                             <meta itemprop="bestRating" content="5">
