@@ -21,8 +21,8 @@
                                     <li class="call-to-action-banner">
                                         <div class="cta-wrapper firm-wrapper">
                                             <div class="cta-information">
-                                                <h4>Need help with finding the right partner?</h4>
-                                                <p>Get a hand-picked list of best-fit companies for your project.</p>
+                                                <h4>Need assistance in finding the best match for your requirements?</h4>
+                                                <p>Let experts help you find the top industry players.</p>
                                             </div>
                                             <a href="{{ route('companyRecommendation') }}" class="cta-link">Get a Personalized Shortlist</a>
                                         </div>
