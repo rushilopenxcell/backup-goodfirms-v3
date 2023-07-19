@@ -40,7 +40,7 @@ class ClaimRequestAdd extends Mailable
      */
     public function build()
     {
-        return $this->subject("Profile Claim Request - ".$this->companyName)->view('emails.user.claim-request-add')
+        return $this->subject(ucfirst($this->type)." Profile Claim Request - ".$this->companyName)->view('emails.user.claim-request-add')
             ->with('firstName', $this->firstName)
             ->with('lastname', $this->lastname)
             ->with('companyName', $this->companyName)
