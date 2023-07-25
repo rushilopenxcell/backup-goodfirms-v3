@@ -309,7 +309,7 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
 .portfolio-images-container{margin-top: 20px;border: 1px solid var(--border-color);}
 .portfolio-images-container ul{display: flex;overflow-x: scroll;gap: 20px;}
 .portfolio-images-container ul img{max-width: fit-content;max-height: 500px;}
-.portfolio-images-container ul li{display: flex;justify-content: center;align-items: center;height:500px}
+.portfolio-images-container ul li{display: flex;justify-content: center;align-items: center;height:500px;width: fit-content;}
 .portfolio-meta-container{padding-top:30px}
 .portfolio-meta{display:flex;gap: 135px;}
 .portfolio-summary{padding:22px 0}
