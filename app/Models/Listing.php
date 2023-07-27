@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Support\ArrayUtility;
 use Illuminate\Support\Arr;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\DB;
+use Symfony\Component\VarDumper\VarDumper;
 
 class Listing extends App
 {
@@ -574,10 +576,13 @@ class Listing extends App
             $companiesList['last_update'] = Listing::getLatestUpdatedRecord($companiesList['data']);
             $companiesList['isSponsorCompanyExists'] = (!empty($sponsorCompaniesIds));
 
-            $sponsorCompanyUrls = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['focus_id']);
-            $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id']);
-            $topServices = TopService::getParentChildTopServices($companiesListIds, $menu['category_id'], $slug, $menu['focus_id']);
-            $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $slug);
+            $sponsorCompanyUrls         = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['focus_id']);
+            $directoryContent           = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id']);
+            $topServices                = TopService::getParentChildTopServices($companiesListIds, $menu['category_id'], $slug, $menu['focus_id']);
+            $companiesLocations         = Location::getCompanyLocation($companiesListIds, $sectionSlug, $slug);
+            $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$menu['category_id'])->get()->toArray();
+            $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
+            $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
 
             if ($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city') {
 
@@ -585,7 +590,13 @@ class Listing extends App
                 $cities = City::whereIn('id', $citiesIds)->pluck('city', 'id')->toArray();
             }
 
-            $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = Review::whereIn('id', $reviewIds);
+
+                if(!empty($selectedReviewId))
+                    $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
+
+            $companyReviews = $companyReviews->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
             $companyReviews = Arr::map($companyReviews, function ($review) {
                 return (new ListingReview($review))->toArray();
@@ -644,7 +655,15 @@ class Listing extends App
             $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id'], $menu['parent_focus_id']);
             $topServices = TopService::getParentChildTopServices($companiesListIds, $menu['category_id'], $slug, $menu['focus_id'], $menu['parent_focus_id']);
             $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $childSlug, $countrySlug);
-            $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$menu['category_id'])->get()->toArray();
+            $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
+            $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
+            $companyReviews = Review::whereIn('id', $reviewIds);
+
+            if(!empty($selectedReviewId))
+                $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
+
+            $companyReviews = $companyReviews->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
 
             if ($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city') {
@@ -707,7 +726,15 @@ class Listing extends App
             $directoryContent = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $industryMenu['category_id'], '', 0);
             $topServices = TopService::getParentChildTopServices($companiesListIds, $industryMenu['category_id'], '', 0);
             $companiesLocations = Location::getIndustryCompanyLocation($companiesListIds);
-            $companyReviews = Review::whereIn('id', $topReviewId)->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$industryMenu['category_id'])->get()->toArray();
+            $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
+            $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
+            $companyReviews = Review::whereIn('id', $reviewIds);
+
+            if(!empty($selectedReviewId))
+                $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
+
+            $companyReviews = $companyReviews->get(['id', 'company_profile_id', 'reviewer_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
 
             $companyReviews = Arr::map($companyReviews, function ($review) {
