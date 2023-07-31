@@ -1189,7 +1189,10 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     #software-providers .firm-services .firm-trial{order:2;width:calc(50% - 1px) !important;;border-top:1px solid var(--border-color);border-left:1px solid var(--border-color)}
     #software-providers .firm-services .addToCompareContainer{order:3}
 
-
+    .firm-directory-list li:nth-child(n+2) {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 630px;
+    }
     .comparison-product-title{font-size:20px}
     .comparison-product-column .link-button{height:30px}
     .product-feature-wrapper{align-items: flex-start;}
