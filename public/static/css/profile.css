@@ -308,8 +308,8 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
 .closePortfolio::after,.closeEbooks::after {border: 2px solid var(--gray);height: 10px;width: 10px;border-left: 0;border-bottom: 0;content: "";-ms-transform: rotate(45deg);-webkit-transform: rotate(45deg);transform: rotate(45deg);position: absolute;right:9px;top:2px;}
 .portfolio-images-container{margin-top: 20px;border: 1px solid var(--border-color);}
 .portfolio-images-container ul{display: flex;overflow-x: scroll;gap: 20px;}
-.portfolio-images-container ul img{max-width: fit-content;max-height: 525px;}
-.portfolio-images-container ul li{display: flex;justify-content: center;align-items: center;height:530px}
+.portfolio-images-container ul img{max-width: fit-content;max-height: 500px;}
+.portfolio-images-container ul li{display: flex;justify-content: center;align-items: center;height:500px;width: fit-content;}
 .portfolio-meta-container{padding-top:30px}
 .portfolio-meta{display:flex;gap: 135px;}
 .portfolio-summary{padding:22px 0}
@@ -518,6 +518,7 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
 .call-to-action-slide{width:364px;height:220px}
 .call-to-action-slide h4{margin-bottom: 20px;}
 .call-to-action-slide p{margin-bottom: 25px;font-size: 15px;}
+.portfolio-image-wrapper img{object-fit: cover;width: 100%;}
 @media (min-width: 1025px) and (max-width: 1054px) {
     .portfolio-image-wrapper{height:155.05px}
     .ebooks-cards-section{gap:25px;}
@@ -762,7 +763,6 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
     .reviews-filter-input-label{width:60px}
     .reviews-filter-select{width: calc(100% - 60px);position: relative;}
     .reviews-filter-input ul{width:100%}
-
 
 }
 @media (max-width:630px) {

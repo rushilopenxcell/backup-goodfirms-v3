@@ -30,8 +30,7 @@ class CanonicalComposer
                 if(request()->route()->getName() == 'software.listing')
                     $canonicalUrl = $canonicalUrl . '/';
             }
-
-            if(request()->route()->getName() == 'blog.detail' || request()->route()->getName() == 'software.blog.detail')
+            if(request()->route()->getName() == 'blog.view' || request()->route()->getName() == 'blog.view.software')
                 $ampUrl = rtrim(url()->current(), '/') . '/amp';
         }
 
