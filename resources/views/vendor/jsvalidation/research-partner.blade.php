@@ -1,5 +1,6 @@
 $("<?= $validator['selector']; ?>").each(function () {
-    $(this).validate({
+
+var formValidator = $(this).validate({
         errorElement: 'label',
         errorClass: 'error',
         errorPlacement: function (error, element) {
@@ -58,12 +59,13 @@ $("<?= $validator['selector']; ?>").each(function () {
                         $(form).find('input[name="email"]').val('');
                     } else
                         notificationMessage(result.message,'alert-danger');
+                    formValidator.resetForm();
                 },
                 error: function (err) {
 
                     $("#participate-action").removeClass("spin");
                     let responseData = JSON.parse(err.responseText);
-                    if (responseData.success == false) {
+                    if (responseData.success == false)  {
                         if($('#participate-form .form-group:first').children('#email-error').length) {
                             $("#participate-form #email-error").css('display', '');
                             $("#participate-form #email-error").html(responseData.error);
