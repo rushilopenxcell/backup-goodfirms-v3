@@ -1,5 +1,5 @@
 $("<?= $validator['selector']; ?>").each(function () {
-    $(this).validate({
+var formValidator = $(this).validate({
         errorElement: 'label',
         errorClass: 'error',
         errorPlacement: function (error, element) {
@@ -54,6 +54,7 @@ $("<?= $validator['selector']; ?>").each(function () {
                         $(form).find('input[name="email"]').val('');
                     } else
                         notificationMessage(result.message,'alert-danger');
+                    formValidator.resetForm();
                 },
                 error: function (err) {
                     let responseData = JSON.parse(err.responseText);
