@@ -594,7 +594,7 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
 @media (max-width:767px){
     .container{padding:0 20px}
     h1{font-size:24px;line-height: 1.5;}
-    .slide-active .menu-insights-wrapper{width:100%}
+    .slide-active .menu-insights-wrapper{width:100%;content-visibility: visible;}
     .website-search-form{margin-right:0}
     .section-footer,.footer-business-wrapper{flex-direction: column;}
     .goodfirms-address{padding-bottom:30px}
