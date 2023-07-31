@@ -1132,7 +1132,7 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
 @media (max-width:767px) {
 
     main .container,#header .container {padding: 0 20px;}
-    .filter-section{width:100%}
+    .filter-section{width:100%;content-visibility:auto;contain-intrinsic-size: auto 60px;}
     h2,.service-leaders-matrix h2{font-size:16px;}
 
     .firm-wrapper h3,.lm-item-detail h3{height: 67px;display: flex;align-items: center;margin: 0;}
