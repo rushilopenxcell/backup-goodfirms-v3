@@ -999,7 +999,7 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
     .back-filter::after{border:2px solid var(--primary);height:7px;width:7px;border-left:0;border-bottom:0;content:"";-ms-transform:rotate(45deg);-webkit-transform:rotate(45deg);transform:rotate(45deg);position:absolute;right:10px;top:6px;}
     .back-filter::before{border:2px solid var(--primary);height:7px;width:7px;border-left:0;border-bottom:0;content:"";-ms-transform:rotate(135deg);-webkit-transform:rotate(-135deg);transform:rotate(-135deg);top:6px;right:0;position:absolute;}
     .filter-section .filter-input{padding: 12px 20px;border-bottom: 1px solid var(--border-color);}
-    .filter-section .filter-input.location-filter{padding:20px}
+
     .filter-section .filter-selection{width:100% !important;border: none;font-size: 14px;padding:0}
     .filter-section .filter-input.open button.filter-selection, .filter-section .filter-input button.filter-selection.selected{border:none}
     .filter-section .filter-input ul{position: static;border:none;box-shadow: none;padding:5px 0 15px 0;width: 100% !important;}
