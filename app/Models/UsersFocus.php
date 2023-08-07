@@ -291,13 +291,20 @@ class UsersFocus extends App
         extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
 
         return $query
-            ->leftJoin('company_sponsor_categories', function ($join) use ($categoryId) {
+            ->leftJoin('company_sponsor_categories', function ($join) use ($categoryId,$industryId) {
                 $join->on('company_sponsor_categories.company_profile_id', '=', 'users_foci.company_profile_id')
-                    ->where([
-                        ['company_sponsor_categories.category_id', $categoryId],
-                        ['company_sponsor_categories.parent_focus_id', 0],
-                        ['company_sponsor_categories.focus_id', 0]
-                    ]);
+//                    ->where([
+//                        ['company_sponsor_categories.category_id', $categoryId],
+//                        ['company_sponsor_categories.parent_focus_id', 0],
+//                        ['company_sponsor_categories.focus_id', 0]
+//                    ]);
+                ->where(function ($query) use ($categoryId, $industryId) {
+                    $query->where([['company_sponsor_categories.global', 1], ['company_sponsor_categories.category_id', $categoryId]])
+                        ->orWhere([
+                            ['company_sponsor_categories.category_id', $categoryId],
+                            ['company_sponsor_categories.industry_id', $industryId]
+                        ]);
+                });
             })
             ->rightJoin('company_industries', function ($join) use ($industryId) {
                 $join->on('company_industries.company_profile_id', '=', 'users_foci.company_profile_id')
