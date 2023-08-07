@@ -114,9 +114,9 @@ class SoftwareController extends Controller
             elseif( request('sort_by') == 'rating_asc' )
                 $reviews = $reviews->orderBy('overall', 'ASC');
             else
-                $reviews = $reviews->orderBy('show_on_front', 'DESC')->orderBy('youtube_video_id', 'ASC')->orderBy('video', 'ASC')->orderBy('publish_date', 'DESC');
+                $reviews = $reviews->orderBy('publish_date', 'DESC')->orderBy('youtube_video_id', 'ASC')->orderBy('video', 'ASC');
         } else
-            $reviews = $reviews->orderBy('show_on_front', 'DESC')->orderBy('youtube_video_id', 'ASC')->orderBy('video', 'ASC')->orderBy('publish_date', 'DESC');
+            $reviews = $reviews->orderBy('publish_date', 'DESC')->orderBy('youtube_video_id', 'ASC')->orderBy('video', 'ASC')->orderBy('publish_date', 'DESC');
 
         $integrateSoftwareIdsList = ArrayUtility::extract($reviews->get()->toArray(), '{n}.integrate_software');
         $usedSoftwareIdsList      = ArrayUtility::extract($reviews->get()->toArray(), '{n}.used_software');
