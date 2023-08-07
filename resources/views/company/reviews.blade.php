@@ -52,11 +52,11 @@
                             </button>
                             <ul>
                                 <li data-sort="relevance" id="sortByRelevance"
-                                    class="{{ request()->query->has('sort_by') ? "" : "checked" }} {{ request()->query('sort_by') == "relevance" ? "checked" : "" }}">
+                                    class="{{ request()->query->has('sort_by') && request()->query('sort_by') == "relevance" ? "checked" : "" }}">
                                     Relevance
                                 </li>
                                 <li data-sort="most_recent" id="sortByMostRecent"
-                                    class="{{ request()->query->has('sort_by') && request()->query('sort_by') == "most_recent" ? "checked" : "" }}">
+                                    class="{{ request()->query->has('sort_by') ? "" : "checked" }} {{ request()->query('sort_by') == "most_recent" ? "checked" : "" }}">
                                     Most Recent
                                 </li>
                                 <li data-sort="rating_desc" id="sortByRatingDesc"
