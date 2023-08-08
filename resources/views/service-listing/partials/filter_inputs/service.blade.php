@@ -18,11 +18,10 @@
         <ul class="filter-input-ul">
             <li>
                 <input type="text"
-                       class="cate-filter"
+                       class="cate-filter inlineTextFilter"
                        placeholder="Search"
                        autocomplete="off"
                        value=""
-                       onkeyup="inlineFilter(this)"
                        spellcheck="false">
             </li>
             <?php
