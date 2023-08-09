@@ -280,9 +280,7 @@ $(document).on( 'change', '.addToCompareContainer label input[type=checkbox]', f
 });
 
 $(document).on( 'click', '.compare-drawer-thumbnail-remove-button', function() {
-
     let productId = $(this).parents( '.compare-drawer-thumbnail-column' ).attr( 'product-id' );
-
     $( '.software-firm[entity-id="' + productId + '"]' ).find( '.addToCompareContainer label' ).removeClass( 'checked' );
     $( '.software-firm[entity-id="' + productId + '"]' ).find( '.addToCompareContainer label input[type=checkbox]' ).prop( 'checked', false ).change();
 });
@@ -302,10 +300,7 @@ $(document).on( 'click', '.compare-drawer-remove-button', function() {
 });
 
 $(document).on( 'click', '.compare-drawer-compare-button', function() {
-
-
     $( '.software-firm .addToCompareContainer label input[type=checkbox]' ).each( function() {
-
         $(this).prop( 'checked', false ).removeAttr( 'disabled' );
         $(this).parents( 'label' ).removeClass( 'checked' ).removeAttr( 'disabled' );
     });
@@ -333,3 +328,7 @@ $(window).on("scroll.detectScrollToRequiredPosition", (t = .60 * $(document).hei
             $(window).off("scroll.detectScrollToRequiredPosition"))
     }
 ));
+
+$(document).on('keyup', '.inlineTextFilter', function (e) {
+    inlineFilter(this);
+});

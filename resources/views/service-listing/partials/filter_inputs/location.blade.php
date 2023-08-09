@@ -19,11 +19,10 @@
             <ul class="filter-input-ul">
                 <li>
                     <input type="text"
-                           class="location-filter"
+                           class="location-filter inlineTextFilter"
                            placeholder="Search"
                            autocomplete="off"
                            value=""
-                           onkeyup="inlineFilter(this)"
                            spellcheck="false">
                 </li>
                 <?php
