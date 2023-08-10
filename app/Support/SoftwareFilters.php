@@ -136,7 +136,7 @@ class SoftwareFilters
                 unset( $queryStrings[$slug] );
         }
 
-        return rtrim( url()->current() . '?' . http_build_query($queryStrings, null, '&', PHP_QUERY_RFC3986), '?');
+        return rtrim( rtrim(url()->current(), '/') . '/?' . http_build_query($queryStrings, null, '&', PHP_QUERY_RFC3986), '?');
 
     }
 }
