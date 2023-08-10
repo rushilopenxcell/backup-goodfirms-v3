@@ -294,6 +294,8 @@ class Location extends App
                     $cityId = static::getCityId('birmingham-usa');
                 else if ($slug == 'kiev')
                     $cityId = static::getCityId('kyiv');
+                else if ($slug == 'santa-clara')
+                    $cityId = static::getCityId('santa-clara');
                 else {
 
                     $newSlug = trim(str_replace('-', ' ', $slug));
