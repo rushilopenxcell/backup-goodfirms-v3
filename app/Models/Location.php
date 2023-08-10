@@ -37,7 +37,7 @@ class Location extends App
 
     public static function getCityId($slug): array
     {
-        if ($slug != 'portland-maine' && $slug != 'st-louis' && $slug != 'cluj-napoca' && $slug != 'winston-salem' && $slug != 'columbia-south-carolina' && $slug != 'birmingham-usa')
+        if ($slug != 'portland-maine' && $slug != 'st-louis' && $slug != 'cluj-napoca' && $slug != 'winston-salem' && $slug != 'columbia-south-carolina' && $slug != 'birmingham-usa' && $slug != 'santa-clara')
             $slug = trim(str_replace('-', ' ', $slug));
 
         if ($slug == 'kiev')
