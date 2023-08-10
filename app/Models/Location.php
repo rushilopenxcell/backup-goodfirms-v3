@@ -37,7 +37,7 @@ class Location extends App
 
     public static function getCityId($slug): array
     {
-        if ($slug != 'portland-maine' && $slug != 'st-louis' && $slug != 'cluj-napoca' && $slug != 'winston-salem' && $slug != 'columbia-south-carolina' && $slug != 'birmingham-usa')
+        if ($slug != 'portland-maine' && $slug != 'st-louis' && $slug != 'cluj-napoca' && $slug != 'winston-salem' && $slug != 'columbia-south-carolina' && $slug != 'birmingham-usa' && $slug != 'santa-clara')
             $slug = trim(str_replace('-', ' ', $slug));
 
         if ($slug == 'kiev')
@@ -172,7 +172,7 @@ class Location extends App
         else if ($slug == 'roseland')
             $city = City::where([['city', $slug], ['state', 'New Jersey']])->first()->toArray();
         else if ($slug == 'manila')
-            $city = City::where([['city', $slug], ['state', 'Manila']])->first()->toArray();
+            $city = City::where([['city', $slug], ['state', 'Metro Manila']])->first()->toArray();
         else if ($slug == 'sheffield')
             $city = City::where([['city', $slug], ['state', 'England']])->first()->toArray();
         else if ($slug == 'glasgow')
@@ -217,6 +217,8 @@ class Location extends App
             $city = City::where([['city', 'Portland'], ['state', 'Maine']])->first()->toArray();
         else if ($slug == 'st-louis')
             $city = City::where([['city', 'St. Louis'], ['state', 'Missouri']])->first()->toArray();
+        else if ($slug == 'santa-clara')
+            $city = City::where([['city', 'Santa Clara'], ['state', 'California']])->first()->toArray();
         else
             $city = City::where('city', $slug)->first()->toArray();
 
@@ -292,6 +294,8 @@ class Location extends App
                     $cityId = static::getCityId('birmingham-usa');
                 else if ($slug == 'kiev')
                     $cityId = static::getCityId('kyiv');
+                else if ($slug == 'santa-clara')
+                    $cityId = static::getCityId('santa-clara');
                 else {
 
                     $newSlug = trim(str_replace('-', ' ', $slug));
