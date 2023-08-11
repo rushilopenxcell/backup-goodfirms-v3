@@ -102,7 +102,7 @@ class HelpCenterController extends Controller
         $search = $request->query('query', '');
         $type = $request->query('type', '');
 
-        $companyProfiles = CompanyProfile::select(['id', 'company_name', 'slug'])
+        $companyProfiles = CompanyProfile::select(['id', 'company_name', 'slug','company_pic'])
             ->where('is_active', 1)
             ->where('company_name', 'LIKE', "{$search}%");
 
@@ -128,7 +128,8 @@ class HelpCenterController extends Controller
             ->get([
                 'id',
                 'company_name',
-                'slug'
+                'slug',
+                'company_pic'
             ])
             ->toArray();
 
@@ -145,7 +146,8 @@ class HelpCenterController extends Controller
             ->get([
                 'id',
                 'company_name',
-                'slug'
+                'slug',
+                'company_pic'
             ])
             ->toArray();
 
@@ -160,7 +162,8 @@ class HelpCenterController extends Controller
             ->take(5)
             ->get([
                 'name',
-                'slug'
+                'slug',
+                'logo'
             ])
             ->toArray();
         return response()->json($data);
@@ -174,7 +177,8 @@ class HelpCenterController extends Controller
             ->take(5)
             ->get([
                 'name',
-                'slug'
+                'slug',
+                'logo'
             ])
             ->toArray();
         return response()->json($data);

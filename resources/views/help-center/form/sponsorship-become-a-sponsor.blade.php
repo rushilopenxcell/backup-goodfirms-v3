@@ -154,6 +154,8 @@
 
 @section('css')
     <link rel="stylesheet" href="{{ asset_url('static/css/select2.min.css', true) }}" />
+{{--    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0-rc.2/css/select2.min.css" />--}}
+{{--    <link rel="stylesheet" href="http://file.adwitt.com/style/header.css" />--}}
     <link rel="stylesheet" href="{{ url('static/css/contact.css') }}?v={{filemtime('static/css/contact.css')}}">
 @endsection
 
@@ -200,6 +202,16 @@
             placeholder: "Select your budget"
         });
 
+        function formatRepo (repo) {
+            if (repo.loading) return repo.text;
+            console.log(repo);
+            var markup = "<div class='select2-result-repository clearfix'>" +
+                "<div class='select2-result-repository__avatar'><img src='" + repo.logo + "' /></div>" +
+                "<div class='select2-result-repository__meta'>" +
+                "<div class='select2-result-repository__title'>" + repo.text + "</div></div></div>";
+            return markup;
+        }
+
         $('#company_profile_id').select2({
             ajax: {
                 delay: 250,
@@ -217,7 +229,8 @@
                             return {
                                 text: item.company_name,
                                 id: item.id,
-                                slug: item.slug
+                                slug: item.slug,
+                                logo: item.company_pic
                             }
                         })
                     };
@@ -230,7 +243,9 @@
             },
             minimumInputLength: 3,
             placeholder: 'Select Company',
-            allowClear: false
+            allowClear: false,
+            templateResult: formatRepo,
+            escapeMarkup: function (markup) { return markup; }
         }).on('change', function () {
             $(this).valid();
         });
@@ -252,7 +267,8 @@
                             return {
                                 text: item.name,
                                 id: item._id,
-                                slug: item.slug
+                                slug: item.slug,
+                                logo: item.logo,
                             }
                         })
                     };
@@ -265,7 +281,9 @@
             },
             minimumInputLength: 3,
             placeholder: 'Select Software',
-            allowClear: false
+            allowClear: false,
+            templateResult: formatRepo,
+            escapeMarkup: function (markup) { return markup; }
         }).on('change', function () {
             $(this).valid();
         });
