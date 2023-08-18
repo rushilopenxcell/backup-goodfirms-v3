@@ -392,7 +392,7 @@ class Menu extends App
         $temp['parent'] = $menuItems['parent'];
         $temp['parent'][4] = $menuItems['parent'][10];
         $temp['parent'][5] = $menuItems['parent'][6];
-        $temp['parent'][6] = $menuItems['parent'][33];
+        $temp['parent'][6] = $menuItems['parent'][34];
         $temp['parent'][7] = $menuItems['parent'][7];
         $temp['parent'][8] = $menuItems['parent'][8];
         $temp['parent'][9] = $menuItems['parent'][11];
@@ -419,7 +419,8 @@ class Menu extends App
         $temp['parent'][30] = $menuItems['parent'][29];
         $temp['parent'][31] = $menuItems['parent'][30];
         $temp['parent'][32] = $menuItems['parent'][31];
-        $temp['parent'][33] = $menuItems['parent'][5];
+        $temp['parent'][33] = $menuItems['parent'][33];
+        $temp['parent'][34] = $menuItems['parent'][5];
         $menuItems['parent'] = $temp['parent'];
 
         foreach ($menuItems['section'] as $outerIndex => $sections) {
