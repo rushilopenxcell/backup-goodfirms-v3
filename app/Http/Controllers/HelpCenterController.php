@@ -87,7 +87,10 @@ class HelpCenterController extends Controller
             $helpCenterRequest = $partialHelpCenterRequest;
 
         if ($helpCenter = HelpCenter::create($helpCenterRequest)) {
-
+            $sponsorType = CompanyProfile::where('id', $request->get('company_profile_id'))->where('sponsor_type', '>',0)->first();
+            if (!empty($sponsorType)){
+                $helpCenter->sponsorType = true;
+            }
             $response = $this->sendMail($request->get('type'), $helpCenter);
             if ($response)
                 return redirect()->route('help-center')->with('success', trans('messages.THANKS_FOR_SUBMITTING_THE_FORM'));
@@ -213,72 +216,123 @@ class HelpCenterController extends Controller
 
         $response = '';
         if ($slug == 'sponsorship-become-a-sponsor') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.SPONSORSHIP-BECOME-A-SPONSOR'))
-                ->send(new SponsorshipRequest($helpCenter, $organizationName, $organizationSlug, $sponsorshipCategory));
+            $toMail = config('global.mail_addresses.HelpCenters.SPONSORSHIP-BECOME-A-SPONSOR');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new SponsorshipRequest($helpCenter, $organizationName, $organizationSlug, $sponsorshipCategory));
 
         } elseif ($slug == 'sponsorship-cancellation-request') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.SPONSORSHIP-CANCELLATION-REQUEST'))
-                ->send(new SponsorshipCancellationRequest($helpCenter, $organizationName, $organizationSlug, $sponsorshipCategory));
+            $toMail = config('global.mail_addresses.HelpCenters.SPONSORSHIP-CANCELLATION-REQUEST');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new SponsorshipCancellationRequest($helpCenter, $organizationName, $organizationSlug, $sponsorshipCategory));
 
         } elseif ($slug == 'sponsorship-upgrade-request') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.SPONSORSHIP-UPGRADE-REQUEST'))
-                ->send(new UpgradeSponsorshipPlan($helpCenter, $organizationName, $organizationSlug, $sponsorshipCategory));
+            $toMail = config('global.mail_addresses.HelpCenters.SPONSORSHIP-UPGRADE-REQUEST');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new UpgradeSponsorshipPlan($helpCenter, $organizationName, $organizationSlug, $sponsorshipCategory));
 
         } elseif ($slug == 'featured-badge') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.FEATURED-BADGE'))
-                ->send(new FeaturedBadge($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.FEATURED-BADGE');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new FeaturedBadge($helpCenter, $organizationName, $organizationSlug));
 
         }elseif ($slug == 'request-custom-badge') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.REQUEST-CUSTOM-BADGE'))
-                ->send(new RequestCustomBadge($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.REQUEST-CUSTOM-BADGE');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new RequestCustomBadge($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'featured-goodbox') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.FEATURED-GOODBOX'))
-                ->send(new FeaturedGoodbox($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.FEATURED-GOODBOX');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new FeaturedGoodbox($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'reviews-activation-status') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.REVIEWS-ACTIVATION-STATUS'))
-                ->send(new ReviewActivationStatus($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.REVIEWS-ACTIVATION-STATUS');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new ReviewActivationStatus($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'reviews-edit-request') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.REVIEWS-EDIT-REQUEST'))
-                ->send(new ReviewEditRequest($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.REVIEWS-EDIT-REQUEST');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new ReviewEditRequest($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'listing-edit-profile') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.LISTING-EDIT-PROFILE'))
-                ->send(new EditCompanyProfile($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.LISTING-EDIT-PROFILE');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new EditCompanyProfile($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'software-edit-profile') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.SOFTWARE-EDIT-PROFILE'))
-                ->send(new EditSoftwareProfile($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.SOFTWARE-EDIT-PROFILE');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new EditSoftwareProfile($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'change-company-services') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.CHANGE-COMPANY-SERVICES'))
-                ->send(new ChangeServicesAndOfferings($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.CHANGE-COMPANY-SERVICES');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new ChangeServicesAndOfferings($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'listing-claim-profile') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.LISTING-CLAIM-PROFILE'))
-                ->send(new ClaimProfile($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.LISTING-CLAIM-PROFILE');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new ClaimProfile($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'software-listing-claim-profile') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.SOFTWARE-LISTING-CLAIM-PROFILE'))
-                ->send(new ClaimSoftwareProfile($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.SOFTWARE-LISTING-CLAIM-PROFILE');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new ClaimSoftwareProfile($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'listing-activation-status') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.LISTING-ACTIVATION-STATUS'))
-                ->send(new CompanyActivationStatus($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.LISTING-ACTIVATION-STATUS');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new CompanyActivationStatus($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'software-listing-activation-status') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.SOFTWARE-LISTING-ACTIVATION-STATUS'))
-                ->send(new SoftwareActivationStatus($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.SOFTWARE-LISTING-ACTIVATION-STATUS');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new SoftwareActivationStatus($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'listing-change-username') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.LISTING-CHANGE-USERNAME'))
-                ->send(new ChangeLoginEmail($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.LISTING-CHANGE-USERNAME');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new ChangeLoginEmail($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'software-listing-change-username') {
-            $response = Mail::to(config('global.mail_addresses.HelpCenters.SOFTWARE-LISTING-CHANGE-USERNAME'))
-                ->send(new ChangeSoftwareLoginEmail($helpCenter, $organizationName, $organizationSlug));
+            $toMail = config('global.mail_addresses.HelpCenters.SOFTWARE-LISTING-CHANGE-USERNAME');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new ChangeSoftwareLoginEmail($helpCenter, $organizationName, $organizationSlug));
         }
 
         if (isset($helpCenter->email))

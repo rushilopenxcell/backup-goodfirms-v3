@@ -102,7 +102,8 @@ return [
             'LISTING-CLAIM-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'SOFTWARE-LISTING-CLAIM-PROFILE'        => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'LISTING-CHANGE-USERNAME'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
-            'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com'
+            'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'SPONSOR-EMAIL'                         => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co'
         ]
     ],
 
