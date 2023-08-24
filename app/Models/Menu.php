@@ -76,10 +76,13 @@ class Menu extends App
 
     public static function checkPlatform($sectionSlug, $categorySlug, $menuSlug, $childSlug, $tab = 'directory')
     {
-        if (!Cache::get('categoryLists'))
+        if (!Cache::get('categoryLists') || !Cache::get('leadersMatrixCategoryLists'))
             static::menuCache();
 
         $categoryLists = Cache::get('categoryLists');
+        if($tab != 'directory')
+            $categoryLists = Cache::get('leadersMatrixCategoryLists');
+
         $allSectionIdSlugList = Cache::get('allSectionIdSlugList');
         $categoryViseSectionLists = Cache::get('categoryViseSectionLists');
         $level3CategoryViseSectionLists = Cache::get('level3CategoryViseSectionLists');
@@ -177,19 +180,35 @@ class Menu extends App
     public static function menuCache()
     {
         $level2ChildMenuItemList = $level3ChildMenuItemList = [];
-        $allCategory = Category::where('is_active', 1)->get(['id', 'slug', 'slug2', 'slug3', 'slug4']);
-        $allCategorySlug = Arr::pluck($allCategory, 'id', 'slug');
-        $allCategorySlug2 = Arr::pluck($allCategory, 'id', 'slug2');
-        $allCategorySlug3 = Arr::pluck($allCategory, 'id', 'slug3');
-        $allCategorySlug4 = Arr::pluck($allCategory, 'id', 'slug4');
-        $categoryLists = array_merge($allCategorySlug, $allCategorySlug2, $allCategorySlug3, $allCategorySlug4);
+        $allCategory = Category::where('is_active', 1)->get(['id', 'slug']);
+        $allDirectoryCategorySlug = Arr::pluck($allCategory, 'id', 'slug');
 
-        foreach ($categoryLists as $key => $link) {
-            if ($key === '')
-                unset($categoryLists[$key]);
-        }
+        /* leaders matrix slug2 column listing */
+        $allLMSlug2CategoryList = Category::where('is_active', 1)->whereColumn('slug2','<>','slug')->where('slug2','<>','')->get(['id', 'slug2']);
+        $lmSlug2CategoryList = Arr::pluck($allLMSlug2CategoryList, 'id', 'slug2');
 
-        Cache::put('categoryLists', $categoryLists);
+        /* leaders matrix slug column listing */
+        $allLMSlugCategoryList = Category::where('is_active', 1)
+            ->where(function ($query) {
+                $query->where('slug2',null)->orWhere('slug2','')->orwhereColumn('slug2','=','slug');
+            })->get(['id', 'slug']);
+
+        $lmSlugCategoryList = Arr::pluck($allLMSlugCategoryList, 'id', 'slug');
+
+       // $allCategorySlug2 = Arr::pluck($allCategory, 'id', 'slug2');
+//        $allCategorySlug3 = Arr::pluck($allCategory, 'id', 'slug3');
+//        $allCategorySlug4 = Arr::pluck($allCategory, 'id', 'slug4');
+        //$categoryLists = array_merge($allCategorySlug, $allCategorySlug2, $allCategorySlug3, $allCategorySlug4);
+
+        $leadersMatrixCategoryLists = array_merge($lmSlug2CategoryList, $lmSlugCategoryList);
+
+//        foreach ($categoryLists as $key => $link) {
+//            if ($key === '')
+//                unset($categoryLists[$key]);
+//        }
+
+        Cache::put('categoryLists', $allDirectoryCategorySlug);
+        Cache::put('leadersMatrixCategoryLists', $leadersMatrixCategoryLists);
 
         $allSectionIdSlugList = Section::get(['id', 'slug']);
         $allSectionIdSlugList = Arr::pluck($allSectionIdSlugList, 'slug', 'id');
