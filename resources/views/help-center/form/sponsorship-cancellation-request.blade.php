@@ -182,6 +182,16 @@
                 placeholder: 'Select category'
             });
 
+            function formatRepo (repo) {
+                if (repo.loading) return repo.text;
+                console.log(repo);
+                var markup = "<div class='select2-result-repository clearfix'>" +
+                    "<div class='select2-result-repository__avatar'><img src='" + repo.logo + "' /></div>" +
+                    "<div class='select2-result-repository__meta'>" +
+                    "<div class='select2-result-repository__title'>" + repo.text + "</div></div></div>";
+                return markup;
+            }
+
             $('#company_profile_id').select2({
                 ajax: {
                     delay: 250,
@@ -199,7 +209,8 @@
                                 return {
                                     text: item.company_name,
                                     id: item.id,
-                                    slug: item.slug
+                                    slug: item.slug,
+                                    logo: item.company_pic
                                 }
                             })
                         };
@@ -212,7 +223,9 @@
                 },
                 minimumInputLength: 3,
                 placeholder: 'Select Company',
-                allowClear: true
+                allowClear: true,
+                templateResult: formatRepo,
+                escapeMarkup: function (markup) { return markup; }
             }).on('change', function () {
                 $(this).valid();
             });
@@ -232,7 +245,8 @@
                                 return {
                                     text: item.name,
                                     id: item._id,
-                                    slug: item.slug
+                                    slug: item.slug,
+                                    logo: item.logo,
                                 }
                             })
                         };
@@ -245,7 +259,9 @@
                 },
                 minimumInputLength: 3,
                 placeholder: 'Select Software',
-                allowClear: true
+                allowClear: true,
+                templateResult: formatRepo,
+                escapeMarkup: function (markup) { return markup; }
             }).on('change', function () {
                 $(this).valid();
             });
