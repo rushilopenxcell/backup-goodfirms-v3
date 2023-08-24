@@ -185,7 +185,8 @@ class UsersFocus extends App
                                 ['company_sponsor_categories.global', 0],
                                 ['company_sponsor_categories.section_id', $sectionId],
                                 ['company_sponsor_categories.focus_id', $focusId],
-                                ['company_sponsor_categories.is_child', 0]
+                                ['company_sponsor_categories.is_child', 0],
+                                ['company_sponsor_categories.industry_id', 0]
                             ]);
                     });
             })
@@ -246,7 +247,8 @@ class UsersFocus extends App
                                 ['company_sponsor_categories.section_id', $sectionId],
                                 ['company_sponsor_categories.focus_id', $focusId],
                                 ['company_sponsor_categories.parent_focus_id', $parentFocusId],
-                                ['company_sponsor_categories.is_child', 1]
+                                ['company_sponsor_categories.is_child', 1],
+                                ['company_sponsor_categories.industry_id', 0]
                             ]);
                     });
             })
