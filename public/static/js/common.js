@@ -489,26 +489,5 @@ $(document).ready(function () {
                 ), 20)
         }
     };
-    window.addEventListener("DOMContentLoaded", e, !1),
-        window.addEventListener("DOMNodeInserted", e, !1);
-
-    e = ".custom_tooltip",
-        (n = $(".container")).off("mouseover"),
-        n.on("mouseover", "".concat(e), (function () {
-                var t = $(this).attr("data-tooltip-position")
-                    , e = document.createElement("div")
-                    , n = $(this).attr("data-props")
-                    , r = $(this).attr("data-content")
-                    , i = "";
-                n && (i = n),
-                    e.setAttribute("class", "custom_tooltip__container ".concat(i)),
-                    e.insertAdjacentHTML("beforeend", r),
-                    t ? $(this).find("".concat(t)).append(e) : $(this).append(e)
-            }
-        )),
-        n.off("mouseout"),
-        n.on("mouseout", "".concat(e), (function () {
-                $(this).find(".custom_tooltip__container").remove()
-            }
-        ));
+    const customTooltipSelector=".custom_tooltip",container=$(".container");container.on("mouseenter",customTooltipSelector,function(){let t=$(this).attr("data-tooltip-position"),o=$(this).attr("data-props"),n=$(this).attr("data-content"),e=document.createElement("div");e.classList.add("custom_tooltip__container",o),e.innerHTML=n,t?$(this).find(t).append(e):$(this).append(e)}),container.on("mouseleave",customTooltipSelector,function(){$(this).find(".custom_tooltip__container").remove()});
 }();
