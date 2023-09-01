@@ -41,9 +41,9 @@
                             <div class="leaders-matrix-firm firm-wrapper" data-item-id="{{ $company['company_profile']['id'] }}">
                                 <div class="firm-header">
                                     <div class="firm-header-wrapper">
-                                    <div class="firm-logo">
-                                        <img class="lazy" data-src="{{ $company['company_profile']['listing_logo'] }}" alt="{{ $company['company_profile']['company_name'] }}">
-                                    </div>
+                                        <a class="firm-logo {!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $company->company_profile->website }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
+                                            <img class="lazy" data-src="{{ $company['company_profile']['listing_logo'] }}" alt="{{ $company['company_profile']['company_name'] }}">
+                                        </a>
                                     <h3><a class="visit-website" rel="nofollow" href="{{ $company['company_profile']['website'] }}" target="_blank">{{ $company['company_profile']['company_name'] }}</a></h3>
                                     <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
                                     <div class="review-link-wrapper">
@@ -134,9 +134,9 @@
                             <div class="leaders-matrix-firm firm-wrapper" data-item-id="{{ $company['company_profile']['id'] }}">
                             <div class="firm-header">
                                 <div class="firm-header-wrapper">
-                                <div class="firm-logo">
-                                    <img class="lazy" data-src="{{ $company['company_profile']['listing_logo'] }}" alt="{{ $company['company_profile']['company_name'] }}">
-                                </div>
+                                    <a class="firm-logo {!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{  $company->company_profile->website }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
+                                        <img class="lazy" data-src="{{ $company['company_profile']['listing_logo'] }}" alt="{{ $company['company_profile']['company_name'] }}">
+                                    </a>
                                 <h3><a class="visit-website" rel="nofollow" href="{{ $company['company_profile']['website'] }}" target="_blank">{{ $company['company_profile']['company_name'] }}</a></h3>
                                 <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
                                 <div class="review-link-wrapper">

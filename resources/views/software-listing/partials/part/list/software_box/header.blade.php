@@ -4,7 +4,7 @@
     <div class="firm-header-wrapper">
     @if($software->is_featured == 2 || $software->is_sponsored == true)
         <a class="visit-website firm-logo" rel="nofollow"
-           href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}"
+           href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}"
            target="_blank">
             <img data-src="{{ $software->listing_logo }}" class="lazy" alt="{{ $software->name }}" width="65px" height="65px">
         </a>
@@ -16,7 +16,7 @@
     <h3>
         @if($software->is_featured == 2 || $software->is_sponsored == true)
             <a class="visit-website" rel="nofollow"
-               href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}"
+               href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}"
                target="_blank">{{ $software->name }}</a>
         @else
             <a class="visit-profile" href="{{ route('software.profile', $software->slug) }}"
@@ -41,11 +41,8 @@
         </div>
     @endif
     </div>
-    @if($software->is_featured == 2 || $software->is_sponsored == true)
-        <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ (isset($software->softwareUrl)) ? (!empty($software->softwareUrl->getUrlForCategory($softwareCategory->slug))) ? $software->softwareUrl->getUrlForCategory($softwareCategory->slug) : $software->website : $software->website }}">Visit
+
+    <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}">Visit
             website</a>
-    @else
-        <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $software->website }}">Visit
-            website</a>
-    @endif
+
 </div>
