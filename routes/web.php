@@ -89,7 +89,7 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
  */
 //Route::middleware('cache.headers.listing')->group(function () {
 
-    Route::get('/directory/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListing']);
+    Route::get('/directory/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListing'])->where('categorySlug', 'app-development|top-software-development-companies|top-website-development-companies|mobile-app-design-companies|top-web-design-companies|top-digital-marketing-companies|list-blockchain-technology-companies');
     Route::get('/{seoSlug}/{childSlug?}', [ServiceListingController::class, 'seoListing'])->where('seoSlug', 'seo-agencies');
     Route::get('/{serviceSlug}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'listing'])
         ->where('serviceSlug', 'ecommerce-development-companies|game-development-companies|implementation-services|devops-companies|bot-development|robotic-process-automation|supply-chain-logistics-companies|web-hosting-companies|progressive-web-app|hosting|cloud-computing-companies|software-testing-companies|business-services|translation-services-companies|it-services|bpo|rpo|admin|writing|law-firms|engineering|animation-multimedia|advertising-companies|big-data-analytics|artificial-intelligence|augmented-virtual-reality|internet-of-things|hosting|metaverse-development|real-estate-companies');
@@ -119,7 +119,7 @@ Route::post('/report/visit-website', [ReportController::class, 'visitWebsite'])-
  */
 Route::get('/research/{categorySlug}/{childSlug?}', [LeaderMatrixController::class, 'researchListing'])->where('categorySlug', 'seo-agencies');
 Route::get('/research/{serviceSlug}/{menuSlug?}/{childSlug?}', [LeaderMatrixController::class, 'research'])->where('serviceSlug', 'ecommerce-development-companies|game-development-companies|implementation-services|devops-companies|bot-development|robotic-process-automation|supply-chain-logistics-companies|web-hosting-companies|progressive-web-app|hosting|cloud-computing-companies|software-testing-companies|business-services|translation-services-companies|it-services|bpo|rpo|admin|writing|law-firms|engineering|animation-multimedia|advertising-companies|big-data-analytics|artificial-intelligence|augmented-virtual-reality|internet-of-things');
-Route::get('/research/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [LeaderMatrixController::class, 'oldResearchListing']);
+Route::get('/research/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [LeaderMatrixController::class, 'oldResearchListing'])->where('categorySlug', 'app-development|top-software-developers|top-web-developers|top-mobile-app-designers|top-web-designers|top-digital-marketing-agencies|list-blockchain-technology-companies');;
 
 /*
  * Company Listing Recommendation
