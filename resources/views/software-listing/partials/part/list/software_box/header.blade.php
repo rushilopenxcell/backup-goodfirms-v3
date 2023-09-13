@@ -6,11 +6,11 @@
         <a class="visit-website firm-logo" rel="nofollow"
            href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}"
            target="_blank">
-            <img data-src="{{ $software->listing_logo }}" class="lazy" alt="{{ $software->name }}" width="65px" height="65px">
+            <img data-src="{{ $software->listing_logo }}" class="lazy" alt="{{ $software->name }}" width="65" height="65">
         </a>
     @else
         <a class="visit-profile firm-logo" href="{{ route('software.profile', $software->slug) }}" target="_blank">
-            <img data-src="{{ $software->listing_logo }}" class="lazy" alt="{{ $software->name }}" width="65px" height="65px">
+            <img data-src="{{ $software->listing_logo }}" class="lazy" alt="{{ $software->name }}" width="65" height="65">
         </a>
     @endif
     <h3>
