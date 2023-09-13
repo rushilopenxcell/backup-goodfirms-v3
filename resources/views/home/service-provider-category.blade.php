@@ -18,7 +18,7 @@
                                     <li class="firm-provider-section">
                                         <div class="firm-provider">
                                             <div class="provider-logo">
-                                                <img property="image" loading="lazy" alt="{{ $company['company_name'] }}" data-src="{{ $company['listing_logo'] }}" class="lazy" width="65px" height="65px">
+                                                <img property="image" loading="lazy" alt="{{ $company['company_name'] }}" data-src="{{ $company['listing_logo'] }}" class="lazy" width="65" height="65">
                                             </div>
                                             <div class="provider-info">
                                                 <h3>
