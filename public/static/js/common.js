@@ -290,6 +290,7 @@ $(document).ready(function () {
         $(this).toggleClass("open", !k);
         $(".menu-wrapper li").removeClass('active active-menu');
         $('.backdrop-transparent').toggleClass('hide');
+        $('body').toggleClass('open-navbar');
         $(".menu-wrapper .section-entity").removeClass('open');
         $("#website-header").toggleClass("slide-active");
         var search_len = $(".live-search-input").val().length;
@@ -301,6 +302,7 @@ $(document).ready(function () {
 
     $(window).resize(function () {
         $('.backdrop-transparent').addClass('hide');
+        $('body').removeClass('open-navbar');
         $('#website-header').removeClass("slide-active r-slide-active");
         $('.nav-toggle').removeClass("open");
         $('.category-menu').removeClass('active-menu open');
