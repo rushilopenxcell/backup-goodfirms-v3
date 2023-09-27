@@ -6,5 +6,5 @@ return [
     'company_review_publish' => 'Your review for this company has already been published.',
     'company_review_reject' => 'Your review for this company was rejected. Kindly reach out to us at shirley@goodfirms.co to submit your review.',
     'software_review_publish' => 'Your review for this software has already been published.',
-    'software_review_reject' => 'Your review for this software was rejected. Kindly reach out to us at janice@goodfirms.co to submit your review.',
+    'software_review_reject' => 'Your review for this software was rejected. Kindly reach out to us at shirley@goodfirms.co to submit your review.',
 ];
