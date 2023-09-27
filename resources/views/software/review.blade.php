@@ -39,7 +39,7 @@
                         @endswitch
                     @else
                         @if($review['position'] && $review['client_company_name'] && $review['client_company_name'] != 'Anonymous' && $review['position'] != 'Anonymous')
-                            <div class="reviewer-name" itemprop="name">{{ $review['client_name'] }}, {{ $review['position'] . " at " . $review['client_company_name'] }}</div>
+                            <div class="reviewer-name"><span itemprop="name">{{ $review['client_name'] }}</span>, {{ $review['position'] . " at " . $review['client_company_name'] }}</div>
                         @else
                             <div class="reviewer-name" itemprop="name">{{ $review['client_name'] }}</div>
                         @endif
