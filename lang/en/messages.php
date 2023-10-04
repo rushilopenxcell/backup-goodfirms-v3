@@ -3,8 +3,8 @@
 return [
     'SOMETHING_WENT_WRONG'    => 'Something went wrong! Please try again later',
     'THANKS_FOR_SUBMITTING_THE_FORM' => 'Thanks for submitting the form',
-    'company_review_publish' => 'Your review for this company has already been published.',
-    'company_review_reject' => 'Your review for this company was rejected. Kindly reach out to us at shirley@goodfirms.co to submit your review.',
-    'software_review_publish' => 'Your review for this software has already been published.',
-    'software_review_reject' => 'Your review for this software was rejected. Kindly reach out to us at shirley@goodfirms.co to submit your review.',
+    'company_review_publish' => 'Your review for this company has already been published. Kindly reach out to us at shirley@goodfirms.co for assistance.',
+    'company_review_reject' => 'Your review for this company was rejected. Kindly reach out to us at shirley@goodfirms.co for assistance.',
+    'software_review_publish' => 'Your review for this software has already been published. Kindly reach out to us at shirley@goodfirms.co for assistance.',
+    'software_review_reject' => 'Your review for this software was rejected. Kindly reach out to us at shirley@goodfirms.co for assistance.',
 ];
