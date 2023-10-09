@@ -44,10 +44,10 @@
                             <span class="list-title">About</span>
                             <ul class="no-padding">
                                 <li><a href="{{ route('static.why-goodfirms') }}">Why GoodFirms</a></li>
-                                <li><a href="{{ route('help-center') }}">Help Center</a></li>
+                                <li><a href="{{ route('help-center') }}">Contact Us</a></li>
                                 <li><a href="{{ route('glossary') }}" target="_blank">Glossary</a></li>
                                 <li><a href="{{ route('blog') }}">Blogs</a></li>
-                                <li><a href="{{ route('static.faq') }}">FAQs</a></li>
+                                <li><a class="help-center-link" target="_blank" href="https://help.goodfirms.co/">Help Center</a></li>
                             </ul>
                         </div>
                     </div>
