@@ -26,7 +26,14 @@ class EventComposer
                 'event_category': 'Footer - Write a Review',
                 'event_label': 'Footer - Write a Review'
             });
-        });";
+        });
+        $(document).on('click', '.footer-menu a.help-center-link', function () {
+            gtag('event', 'Footer - Help Center', {
+                'event_category': 'Footer - Help Center',
+                'event_label': 'Footer - Help Center'
+            });
+        });
+        ";
 
         $globalSearchEvent = "
                                 $(document).on('click', '.live-search-result .company-result-section a', function () {
