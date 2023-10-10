@@ -16,6 +16,13 @@ class ResearchPartner extends App
      * @var array
      */
     protected $fillable = [
-        'email'
+        'email',
+        'is_registered',
+        'organization_type',
+        'company_profile_id',
+        'software_id',
+        'name',
+        'website',
+        'alternate_email'
     ];
 }

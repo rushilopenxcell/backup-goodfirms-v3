@@ -264,9 +264,16 @@ class ResearchesController extends Controller
         }
     }
 
+    public function becomePartner()
+    {
+        return view('help-center.form.research-partner')->with('slug', 'become-research-partner');
+    }
+
     public function partner(ResearchPartnerRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
-        if (ResearchPartner::create($request->only(['email']))) {
+        $data = $request->all();
+
+        if (ResearchPartner::create($data)) {
 
             if ($request->ajax())
                 return Response()->json([
@@ -274,7 +281,7 @@ class ResearchesController extends Controller
                     'message' => 'We’ve added you to our list and will be sending you upcoming research surveys.'
                 ]);
             else
-                return redirect(route('research'))->with(['success' => 'We’ve added you to our list and will be sending you upcoming research surveys.']);
+                return redirect(route('research.become.partner'))->with(['success' => 'We’ve added you to our list and will be sending you upcoming research surveys.']);
         } else {
 
             if ($request->ajax())
@@ -283,7 +290,7 @@ class ResearchesController extends Controller
                     'error' => 'Something went wrong! Please try again later.'
                 ], 500);
             else
-                return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
+                return redirect(route('research.become.partner'))->with(['error' => 'Something went wrong! Please try again later.']);
         }
     }
 }

@@ -64,6 +64,7 @@ Route::get('/resources/{slug}', [ResearchesController::class, 'view'])->name('re
 Route::post('/research/download', [ResearchesController::class, 'download'])->name('research.download');
 Route::post('/research/subscribe', [ResearchesController::class, 'subscribe'])->name('research.subscribe');
 Route::match(['GET','POST'],'/research/unsubscribe', [ResearchesController::class, 'unsubscribe'])->name('research.unsubscribe');
+Route::get('/research/become-a-partner', [ResearchesController::class, 'becomePartner'])->name('research.become.partner');
 Route::post('/research/become-a-partner', [ResearchesController::class, 'partner'])->name('research.partner');
 Route::post('/research/success-story-subscribe', [CommonController::class, 'successStorySubscribe'])->name('success.story.subscribe');
 Route::post('/research/podcast-subscribe', [CommonController::class, 'podcastSubscribe'])->name('podcast.subscribe');
