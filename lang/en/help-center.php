@@ -67,5 +67,9 @@ return [
     'software-listing-change-username' => [
         'title' => 'Change Login Email',
         'description' => 'Change the login email address for your registered software.'
+    ],
+    'become-research-partner' => [
+        'title' => 'Become Research Partner',
+        'description' => 'Join our research program to participate and be featured in industry-leading market research.'
     ]
 ];

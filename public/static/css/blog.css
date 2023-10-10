@@ -140,7 +140,7 @@ blockquote {background: #fff9f6;page-break-inside: avoid;padding: 12px 30px 13px
 .subscribe-wrapper input.subscribe-input{width:450px}
 .newsletter-svg{display: flex;position: absolute;right: 20px;top: 30px;}
 .inner-list-page .latest-articles-list{margin-top:10px}
-.call-to-action-slide{width:485px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:300px;flex-direction: column;color: var(--white);}
+.call-to-action-slide{width:450px;display: flex;padding:41px 0 0 43px;position: fixed;z-index:10;right: 0;bottom: 0;background:#1252CB url(https://assets.goodfirms.co/images/cta-bg.svg) no-repeat 0 0;height:240px;flex-direction: column;color: var(--white);}
 .call-to-action-slide h4{margin:0 0 15px 0;font-size:22px;line-height:normal;}
 .cta-spe-p{padding:25px 0}
 .cta-graphics{background: url(https://assets.goodfirms.co/images/cta-computer.svg);position: absolute;right: 25px;bottom: 55px;width: 208px;height: 178px;z-index: 0;}
@@ -205,7 +205,7 @@ blockquote {background: #fff9f6;page-break-inside: avoid;padding: 12px 30px 13px
 .participate-action:hover,.participate-action:focus,.download-action:hover,.download-action:focus{background: var(--orange-hover)}
 .download-action{width:105px;height:32px;align-self:flex-start}
 .participate-input{max-width:350px}
-.call-to-action-slide p{max-width:465px}
+.call-to-action-slide p{max-width:380px}
 #participate-form{padding-top:30px}
 #participate-form #email-error{width: fit-content;background: #ffe1d7;padding: 3px 5px;border-radius: 3px;}
 .participate-graphics{position: absolute;z-index: 0;width: 101px;height: 138px;right: 24px;bottom: 20px;}
