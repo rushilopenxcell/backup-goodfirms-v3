@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ResearchPartner extends FormRequest
 {
@@ -24,10 +25,45 @@ class ResearchPartner extends FormRequest
     public function rules(): array
     {
         return [
+            'is_registered' => [
+                'required',
+                'boolean'
+            ],
+            'organization_type' => [
+                'bail',
+                'required_if:is_registered,1',
+                Rule::when($this->input('is_registered') == 1, Rule::in(['company', 'software'])),
+                Rule::when($this->input('is_registered') == 0, Rule::in([null]))
+            ],
+            'company_profile_id' => [
+                'required_if:organization_type,company',
+                Rule::when($this->input('organization_type') !== 'company', Rule::in([null])),
+                Rule::when($this->input('organization_type') === 'company', 'exists:company_profiles,id')
+            ],
+            'software_id' => [
+                'required_if:organization_type,software',
+                Rule::when($this->input('organization_type') !== 'software', Rule::in([null])),
+                Rule::when($this->input('organization_type') === 'software', 'exists:mongodb.softwares,_id')
+            ],
+            'name' => [
+                'required',
+                'string',
+                'max:50'
+            ],
             'email' => [
                 'required',
                 'email',
-                'unique:research_partners'
+                'unique:research_partners,email'
+            ],
+            'website' => [
+                'required',
+                'url',
+                'max:150'
+            ],
+            'alternate_email' => [
+                'nullable',
+                'email',
+                'different:email'
             ]
         ];
     }
