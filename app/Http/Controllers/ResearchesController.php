@@ -278,10 +278,10 @@ class ResearchesController extends Controller
             if ($request->ajax())
                 return Response()->json([
                     'success' => true,
-                    'message' => 'We’ve added you to our list and will be sending you upcoming research surveys.'
+                    'message' => 'Thank you for signing up! We\'ll reach out to you soon with more details about our research program.'
                 ]);
             else
-                return redirect(route('research.become.partner'))->with(['success' => 'We’ve added you to our list and will be sending you upcoming research surveys.']);
+                return redirect(route('research.become.partner'))->with(['success' => 'Thank you for signing up! We\'ll reach out to you soon with more details about our research program.']);
         } else {
 
             if ($request->ajax())
