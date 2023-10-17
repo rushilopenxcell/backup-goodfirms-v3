@@ -194,6 +194,14 @@ if (!function_exists('get_user_profile_url')) {
     }
 }
 
+if (!function_exists('isAdminOrUserLoggedIn')) {
+
+    function isAdminOrUserLoggedIn(): string
+    {
+        return CheckSSO::activeGuard();
+    }
+}
+
 if (!function_exists('isGuestOrReviewerLoggedIn')) {
 
     function isGuestOrReviewerLoggedIn(): bool
