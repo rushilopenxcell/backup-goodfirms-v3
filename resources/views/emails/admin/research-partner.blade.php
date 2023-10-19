@@ -17,25 +17,75 @@
     <tr>
         <td>
             <p style="font-size: 15px; font-weight: 500; margin-bottom:15px;">Hi Admin,</p>
-            <p style="margin-bottom: 25px;">There is new entry in GoodFirms research partner list from <a href="mailto:{{ $researchPartner->email }}" style="color:#3A7AF3; text-decoration: none;">{{ $researchPartner->email }}</a></p>
-            <p style="margin-bottom: 0;">Thanks,</br>Team GoodFirms</p>
-        </td>
-    </tr>
-</table>
-<table cellspacing="0" align="center" style="width:500px; background-color:#F8FAFF; padding: 30px 50px; color:#00174A;">
-    <tr>
-        <td colspan="2">
-            <p style="color: #7F8BA5; font-size:14px; margin:0 0 20px 0 ;">205 E Harmon Ave, apt 904, Las Vegas, NV - 89169</p>
+            <h1 style="font-size: 20px; font-weight: 500; margin:0;">New Research Partner Sign-up</h1>
+            <p style="margin-bottom: 10px;">A new participant has signed up to become a Research Partner! The details are as follows:</p>
         </td>
     </tr>
     <tr>
         <td>
-            <p style="color: #7F8BA5; font-size:14px; margin:0px;">© {{ date("Y") }} GoodFirms</p>
+            <table style="background: #F8FAFF; padding: 30px; border:1px solid #E4E9EE; border-radius: 5px; min-width: 500px;">
+                <tbody><tr>
+                    <td style="min-width: 140px; color: #7F8BA5; vertical-align: top; ">
+                        <p style="margin-top: 0;">Name</p>
+                    </td>
+                    <td style="vertical-align: top;">
+                        <p href="#" style="margin-top: 0;">{{ $researchPartner->name }}</p>
+                    </td>
+                </tr>
+                @if($researchPartner->is_registered)
+                    @if($researchPartner->organization_type === 'company')
+                        <tr>
+                            <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                                <p style="margin-top: 0;">Organization</p>
+                            </td>
+                            <td>
+                                <p style="margin-top: 0;"><a href="{{ route('company.profile', ['slug' => $researchPartner->getCompany()->slug]) }}" style="text-decoration:none; color:#3A7AF3;">{{ $researchPartner->getCompany()->company_name }}</a></p>
+                            </td>
+                        </tr>
+                    @elseif($researchPartner->organization_type === 'software')
+                        <tr>
+                            <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                                <p style="margin-top: 0;">Organization</p>
+                            </td>
+                            <td>
+                                <p style="margin-top: 0;"><a href="{{ route('software.profile', ['slug' => $researchPartner->getSoftware()->slug  ]) }}" style="text-decoration:none; color:#3A7AF3;">{{ $researchPartner->getSoftware()->name }}</a></p>
+                            </td>
+                        </tr>
+                    @endif
+                @endif
+                <tr>
+                    <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                        <p style="margin-top: 0;">Email</p>
+                    </td>
+                    <td>
+                        <p style="margin-top: 0; "><a href="mailto:{{ $researchPartner->email }}" style="text-decoration:none; color:#3A7AF3;">{{ $researchPartner->email }}</a></p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                        <p style="margin-top: 0;">Website</p>
+                    </td>
+                    <td style="vertical-align: top;">
+                        <a href="{{ $researchPartner->website }}" style="margin-top: 0; text-decoration:none; color:#3A7AF3;">{{ $researchPartner->website }}</a>
+                    </td>
+                </tr>
+                @if(!empty($researchPartner->alternate_email))
+                <tr>
+                    <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                        <p style="margin-top: 0;">Alternate Email Address</p>
+                    </td>
+                    <td>
+                        <a href="mailto:{{ $researchPartner->alternate_email }}" style="margin-top: 0; text-decoration:none; color:#3A7AF3;">{{ $researchPartner->alternate_email }}</a>
+                    </td>
+                </tr>
+                @endif
+                </tbody></table>
         </td>
-        <td align="right">
-            <a href="https://www.linkedin.com/company/goodfirms" target="_blank"><img style="vertical-align: middle;" src="{{ asset_url('static/img/linkedin.png', true, true) }}" alt="linkedin" width="20px;"></a>
-            <a href="https://www.facebook.com/goodfirms" target="_blank"><img style="vertical-align: middle; margin-left: 10px;" src="{{ asset_url('static/img/facebook.png', true, true) }}" alt="facebook" width="20px;"></a>
-            <a href="https://twitter.com/goodfirms" target="_blank"><img style="vertical-align: middle; margin-left: 10px;" src="{{ asset_url('static/img/twitter.png', true, true) }}" alt="twitter" width="20px;"></a>
+    </tr>
+    <tr>
+        <td>
+            <p style="margin-top: 20px;">Kindly check the information above and do the needful</p>
+            <p style="margin-bottom: 0;">Thanks,<br>GoodFirms Admin</p>
         </td>
     </tr>
 </table>
