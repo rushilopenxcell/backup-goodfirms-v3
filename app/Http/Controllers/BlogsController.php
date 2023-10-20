@@ -210,7 +210,7 @@ class BlogsController extends Controller
             if (BlogView::create(['ip_address' => $ipAddress, 'blog_id' => $blog->id])) {
 
                 //Blog::find($blog->id)->increment('viewed');
-                $blog = Blog::find($blog->id);
+                //$blog = Blog::find($blog->id);
                 Blog::withoutTimestamps(
                     fn () => $blog->increment('viewed')
                 );
