@@ -46,6 +46,8 @@ class ServiceListingController extends Controller
 
         $menu = Menu::checkPlatform($sectionSlug, $categorySlug, $slug, $childSlug);
 
+        info($menu);
+
         if (!$menu)
             abort(404);
 
