@@ -7,6 +7,7 @@ use App\Models\UsersFocus;
 use Exception;
 use App\Models\Menu;
 use App\Models\Listing;
+use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 use Illuminate\Support\Arr;
 use Illuminate\Http\Request;
@@ -45,8 +46,12 @@ class ServiceListingController extends Controller
         }
 
         $menu = Menu::checkPlatform($sectionSlug, $categorySlug, $slug, $childSlug);
-
-        info($menu);
+        Log::channel('slack')->debug('debug', [
+            'sectionSlug' => $sectionSlug,
+            'categorySlug' => $categorySlug,
+            'slug' => $slug,
+            'childSlug' => $childSlug
+        ]);
 
         if (!$menu)
             abort(404);
