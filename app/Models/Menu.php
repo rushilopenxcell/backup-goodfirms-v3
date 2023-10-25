@@ -76,7 +76,7 @@ class Menu extends App
 
     public static function checkPlatform($sectionSlug, $categorySlug, $menuSlug, $childSlug, $tab = 'directory')
     {
-        //if (!Cache::get('categoryLists') || !Cache::get('leadersMatrixCategoryLists'))
+        if (!Cache::get('categoryLists') || !Cache::get('leadersMatrixCategoryLists'))
             static::menuCache();
 
         $categoryLists = Cache::get('categoryLists');
