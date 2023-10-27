@@ -44,10 +44,10 @@
                                     </div>
                                 @endif
 
-                                @if(!empty($portfolio->time_line))
+                                @if(!is_null($portfolio->time_line))
                                     <div class="portfolio-timeline custom_tooltip" data-content="<i>Timeline</i>" data-tooltip-position=".icon-wrapper">
                                         <span class="icon-wrapper"></span>
-                                        <div class="meta-text">{{ $portfolio->time_line }} weeks</div>
+                                        <div class="meta-text">{{ ($portfolio->time_line == 0)? 'Ongoing' : $portfolio->time_line . ' weeks'}}</div>
                                     </div>
                                 @endif
 
