@@ -74,7 +74,7 @@ class HelpCenterController extends Controller
         else if (in_array($request->get('type'), ['listing-edit-profile', 'software-edit-profile', 'change-company-services'])) {
 
             $profileChanges = $request->get('profile_changes');
-            if (!empty($request->get('other', ''))) {
+             if (!empty($request->get('other', ''))) {
 
                 $profileChanges = array_merge($profileChanges, [$request->get('other')]);
                 $profileChanges = array_flip($profileChanges);

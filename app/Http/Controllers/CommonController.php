@@ -23,7 +23,7 @@ class CommonController extends Controller
      */
     public function ceoInterviews(CEOInterviewRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
-        if (CEOInterview::create($request->only(['email']))) {
+        if (CEOInterview::create($request->all())) {
 
             if ($request->ajax())
                 return Response()->json([
@@ -52,7 +52,7 @@ class CommonController extends Controller
      */
     public function successStorySubscribe(SuccessStorySubscriptionsRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
-        if (SuccessStorySubscriptions::create($request->only(['email']))) {
+        if (SuccessStorySubscriptions::create($request->all())) {
 
             if ($request->ajax())
                 return Response()->json([
@@ -81,7 +81,7 @@ class CommonController extends Controller
      */
     public function podcastSubscribe(PodcastSubscriptionsRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
-        if (podcastSubscriptions::create($request->only(['email']))) {
+        if (podcastSubscriptions::create($request->all())) {
 
             if ($request->ajax())
                 return Response()->json([

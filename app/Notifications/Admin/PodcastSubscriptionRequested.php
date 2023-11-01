@@ -14,15 +14,19 @@ class PodcastSubscriptionRequested extends Notification implements ShouldQueue
     use Queueable;
 
     protected PodcastSubscriptions $PodcastSubscriptions;
+    public string $organizationName;
+    public string $organizationSlug;
 
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct(PodcastSubscriptions $PodcastSubscriptions)
+    public function __construct(PodcastSubscriptions $PodcastSubscriptions,string $organizationName = '', string $organizationSlug = '')
     {
         $this->PodcastSubscriptions = $PodcastSubscriptions;
+        $this->organizationName = $organizationName;
+        $this->organizationSlug = $organizationSlug;
     }
 
     /**
@@ -47,7 +51,7 @@ class PodcastSubscriptionRequested extends Notification implements ShouldQueue
         return (new MailMessage)
             ->from($this->PodcastSubscriptions->email, 'GoodFirms Podcast Subscription')
             ->subject('New Podcast Subscription Request Submitted')
-            ->view('emails.admin.podcast-subscription-requested', ['podcastSubscription' => $this->PodcastSubscriptions])
+            ->view('emails.admin.podcast-subscription-requested', ['podcastSubscription' => $this->PodcastSubscriptions,'organizationName' => $this->organizationName,'organizationSlug' => $this->organizationSlug])
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');
             });

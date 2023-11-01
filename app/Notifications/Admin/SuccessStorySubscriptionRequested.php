@@ -14,15 +14,19 @@ class SuccessStorySubscriptionRequested extends Notification implements ShouldQu
     use Queueable;
 
     protected SuccessStorySubscriptions $SuccessStorySubscriptions;
+    public string $organizationName;
+    public string $organizationSlug;
 
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct(SuccessStorySubscriptions $SuccessStorySubscriptions)
+    public function __construct(SuccessStorySubscriptions $SuccessStorySubscriptions,string $organizationName = '', string $organizationSlug = '')
     {
         $this->SuccessStorySubscriptions = $SuccessStorySubscriptions;
+        $this->organizationName = $organizationName;
+        $this->organizationSlug = $organizationSlug;
     }
 
     /**
@@ -47,7 +51,7 @@ class SuccessStorySubscriptionRequested extends Notification implements ShouldQu
         return (new MailMessage)
             ->from($this->SuccessStorySubscriptions->email, 'GoodFirms Success Story Subscription')
             ->subject('New Success Story Subscription Request Submitted')
-            ->view('emails.admin.success-story-subscription-requested', ['successStorySubscription' => $this->SuccessStorySubscriptions])
+            ->view('emails.admin.success-story-subscription-requested', ['successStorySubscription' => $this->SuccessStorySubscriptions,'organizationName' => $this->organizationName,'organizationSlug' => $this->organizationSlug])
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');
             });
