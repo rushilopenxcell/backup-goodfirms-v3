@@ -195,6 +195,21 @@ return [
                 'keywords' => '',
                 'description' => 'Send request to change your username'
             ],
+            'request-success-story' => [
+                'title' => 'Request a Success Story Article',
+                'keywords' => '',
+                'description' => 'Success stories articles are written by our team and published on your website, highlighting your firm’s achievements and partnership with GoodFirms.'
+            ],
+            'become-guest-in-leaders-roundtable' => [
+                'title' => 'Request to be the Guest on Our Podcast',
+                'keywords' => '',
+                'description' => 'GoodFirms Leader’s Roundtable is a great opportunity to showcase your brand’s insights on latest tech and trends.'
+            ],
+            'request-interview-article' => [
+                'title' => 'Request an Executive Interview',
+                'keywords' => '',
+                'description' => 'Executive interviews are featured on your GoodFirms profile, fill out the form to request one and our team will get back to you with more details.'
+            ],
         ]
     ],
 
@@ -236,6 +251,10 @@ return [
         'unsubscribe' => [
             'title' => 'Unsubscribe - GoodFirms Research',
             'description' => 'Unsubscribe page'
+        ],
+        'becomePartner' => [
+            'title' => 'Become Research Partner',
+            'description' => 'Join our research program to participate and be featured in industry-leading market research.'
         ]
     ],
 

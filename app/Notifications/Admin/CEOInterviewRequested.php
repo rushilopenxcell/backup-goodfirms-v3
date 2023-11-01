@@ -14,15 +14,19 @@ class CEOInterviewRequested extends Notification implements ShouldQueue
     use Queueable;
 
     protected CEOInterview $CEOInterview;
+    public string $organizationName;
+    public string $organizationSlug;
 
     /**
      * Create a new notification instance.
      *
      * @return void
      */
-    public function __construct(CEOInterview $CEOInterview)
+    public function __construct(CEOInterview $CEOInterview,string $organizationName = '', string $organizationSlug = '')
     {
         $this->CEOInterview = $CEOInterview;
+        $this->organizationName = $organizationName;
+        $this->organizationSlug = $organizationSlug;
     }
 
     /**
@@ -47,7 +51,7 @@ class CEOInterviewRequested extends Notification implements ShouldQueue
         return (new MailMessage)
             ->from($this->CEOInterview->email, 'Goodfirms CEO Interviews')
             ->subject('New CEO Interview Request Submitted')
-            ->view('emails.admin.ceo-interview-requested', ['CEOInterview' => $this->CEOInterview])
+            ->view('emails.admin.ceo-interview-requested', ['CEOInterview' => $this->CEOInterview,'organizationName' => $this->organizationName,'organizationSlug' => $this->organizationSlug])
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');
             });
