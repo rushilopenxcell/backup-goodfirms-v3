@@ -21,13 +21,13 @@ class PodcastSubscribeObserver
     {
         $PodcastSubscriptions->notify(new PodcastSubscriptionRequestSubmitted($PodcastSubscriptions));
 
-        if (isset($CEOInterview->company_profile_id) && $CEOInterview->organization == 'company') {
-            $company = CompanyProfile::where('id', $CEOInterview->company_profile_id)->first();
+        if (isset($PodcastSubscriptions->company_profile_id) && $PodcastSubscriptions->organization == 'company') {
+            $company = CompanyProfile::where('id', $PodcastSubscriptions->company_profile_id)->first();
             $organizationName = $company->company_name;
             $organizationSlug = $company->slug;
         }
-        if (isset($CEOInterview->software_id) && $CEOInterview->organization == 'software') {
-            $software = Software::where('_id', $CEOInterview->software_id)->first();
+        if (isset($PodcastSubscriptions->software_id) && $PodcastSubscriptions->organization == 'software') {
+            $software = Software::where('_id', $PodcastSubscriptions->software_id)->first();
             $organizationName = $software->name;
             $organizationSlug = $software->slug;
         }
