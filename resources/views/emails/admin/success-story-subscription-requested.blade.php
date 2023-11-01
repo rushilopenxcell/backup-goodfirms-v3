@@ -30,55 +30,55 @@
                             <p style="margin-top: 0;">Organisation</p>
                         </td>
                         <td style="vertical-align: top;">
-                            @if($CEOInterview->organization == 'company')
+                            @if($successStorySubscription->organization == 'company')
                                 <a href="{{ url('company/'.$organizationSlug) }}" style="text-decoration:none; color:#3A7AF3;">{{ $organizationName }}</a>
-                            @elseif($CEOInterview->organization == 'software')
+                            @elseif($successStorySubscription->organization == 'software')
                                 <a href="{{ url('software/'.$organizationSlug) }}" style="text-decoration:none; color:#3A7AF3;">{{ $organizationName }}</a>
                             @endif
                         </td>
                     </tr>
                 @endif
 
-                @if( isset($CEOInterview->fullName) && !empty($CEOInterview->fullName))
+                @if( isset($successStorySubscription->fullName) && !empty($successStorySubscription->fullName))
                     <tr>
                         <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
                             <p style="margin-top: 0;">Full Name</p>
                         </td>
                         <td>
-                            <p style="margin-top: 0;">{{ $CEOInterview->fullName }}</p>
+                            <p style="margin-top: 0;">{{ $successStorySubscription->fullName }}</p>
                         </td>
                     </tr>
                 @endif
 
-                @if( isset($CEOInterview->email) && !empty($CEOInterview->email))
+                @if( isset($successStorySubscription->email) && !empty($successStorySubscription->email))
                     <tr>
                         <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
                             <p style="margin-top: 0;">Email Address</p>
                         </td>
                         <td>
-                            <p style="margin-top: 0; color: #00174A;">{{ $CEOInterview->email }}</p>
+                            <p style="margin-top: 0; color: #00174A;">{{ $successStorySubscription->email }}</p>
                         </td>
                     </tr>
                 @endif
 
-                @if( isset($CEOInterview->website) && !empty($CEOInterview->website))
+                @if( isset($successStorySubscription->website) && !empty($successStorySubscription->website))
                     <tr>
                         <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
                             <p style="margin-top: 0;">Website</p>
                         </td>
                         <td style="vertical-align: top;">
-                            <a href="<?=$CEOInterview->website?>" style="text-decoration:none; color:#3A7AF3;">Visit Website</a>
+                            <a href="<?=$successStorySubscription->website?>" style="text-decoration:none; color:#3A7AF3;">Visit Website</a>
                         </td>
                     </tr>
                 @endif
 
-                @if( isset($CEOInterview->mail_message) && !empty($CEOInterview->mail_message))
+                @if( isset($successStorySubscription->mail_message) && !empty($successStorySubscription->mail_message))
                     <tr>
                         <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
                             <p style="margin: 0;">Message</p>
                         </td>
                         <td>
-                            <p style="margin: 0;"><?= $CEOInterview->mail_message ?></p>
+                            <p style="margin: 0;"><?= $successStorySubscription->mail_message ?></p>
                         </td>
                     </tr>
                 @endif
