@@ -24,11 +24,14 @@ class SuccessStorySubscriptions extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => [
-                'required',
-                'email',
-                'unique:success_story_subscriptions'
-            ]
+            'organization'         => 'required',
+            'company_profile_id'   => 'required_if:organization,==,company',
+            'software_id'          => 'required_if:organization,==,software',
+            'fullName'             => 'required',
+            'email'                => ['required', 'email', 'unique:success_story_subscriptions'],
+            'website'              => 'required|url',
+            'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
+            'message'              => 'required'
         ];
     }
 
@@ -40,9 +43,17 @@ class SuccessStorySubscriptions extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required' => 'Please enter your email address',
-            'email.email' => 'Please enter valid email address',
-            'email.unique' => 'You’ve already applied for a success story with GoodFirms.'
+            "company_profile_id.required_if"    => 'Please select company when organization is company.',
+            "software_id.required_if"           => 'Please select software when organization is software.',
+            "fullName.required"                 => 'Please enter full name',
+            "email.required"                    => 'Please enter your email address',
+            "email.email"                       => 'Please enter valid email address',
+            'email.unique'                      => 'You’ve already applied for a success story with GoodFirms.',
+            "email.regex"                       => 'Please enter valid email',
+            "website.required"                  => 'Please enter website',
+            "website.url"                       => 'Please enter a valid URL',
+            "phone.regex"                       => 'Please enter valid contact no',
+            "message.required"                  => 'Please enter message'
         ];
     }
 }

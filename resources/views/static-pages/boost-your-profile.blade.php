@@ -469,18 +469,8 @@
                             </svg>
                             <h3>Get an article that highlights your business' achievements and expertise</h3>
                             <p>Our experts will work closely with you to create an article that showcases your affiliation with GoodFirms and illustrates your company's growth and position within your industry.</p>
-                            <p>Sign-up with your emails below to request your personalized success story article. </p>
-                            <form id="success-stories-form" method="post" action="{{ route('success.story.subscribe') }}">
-                                @csrf
-                                @method('POST')
-                                <div class="form-group @error('email') has-error @enderror">
-                                    <input type="text" class="form-control" id="email" name="email" value="" placeholder="Enter your email address">
-                                    @error('email')
-                                        <label id="email-error" class="error" for="email">{{ $message }}</label>
-                                    @enderror
-                                </div>
-                                <button type="submit" class="link-button getlisted-link success-stories">Request an article</button>
-                            </form>
+                            <p>Fill up a request form to apply for your personalized success story article.</p>
+                            <a href="{{ route('help-center.view', ['contactSlug' => 'request-success-story']) }}" class="link-button getlisted-link success-stories">Request Article</a>
                         </div>
                         <div id="Podcast" class="tabContent hide">
                             <svg width="322px" height="256px" viewBox="0 0 322 256" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -560,17 +550,7 @@
                             <h3>Be the guest on our Leaders Roundtable Podcast</h3>
                             <p>Share your business' views and insights on the latest tech topics and industry trends.</p>
                             <p>Sign up now to be a part of the conversation.</p>
-                            <form id="podcast-subscribe-form" method="post" action="{{ route('podcast.subscribe') }}">
-                                @csrf
-                                @method('POST')
-                                <div class="form-group @error('email') has-error @enderror">
-                                    <input type="text" class="form-control participate-input" id="email" name="email" value="" placeholder="Enter your email address">
-                                    @error('email')
-                                        <label id="email-error" class="error" for="email">{{ $message }}</label>
-                                    @enderror
-                                </div>
-                                <button type="submit" class="link-button getlisted-link podcast-subscribe">Sign up</button>
-                            </form>
+                            <a href="{{ route('help-center.view', ['contactSlug' => 'become-guest-in-leaders-roundtable']) }}" class="link-button getlisted-link podcast-subscribe">Request Episode</a>
                         </div>
                     </div>
                 </div>

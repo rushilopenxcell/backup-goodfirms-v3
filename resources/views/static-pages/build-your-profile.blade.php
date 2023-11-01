@@ -734,23 +734,11 @@
 
                                 <h3>Share your company's story &amp; vision</h3>
                                 <p>You can apply for a C-level executive interview which can be featured on your company’s GoodFirms profile as well as your website. Executive interviews give a personal touch to your profile, helping service seekers learn more about your company’s culture, values, and vision.                                </p>
-                                <p> Submit your email below to request an executive interview and learn about our guidelines.</p>
-                                <form id="ceo-interview-form" action="{{ route('ceo-interview') }}" method="post">
-                                    @csrf
-                                    @method('POST')
-                                    <div class="form-group">
-                                        <div class="email-signup">
-                                            <input type="text" class="form-control" id="email" name="email" value="{{ old('email') }}" placeholder="Enter your email address">
-                                            @error('email')
-                                                <label id="email-error" class="error" for="email">{{ $message }}</label>
-                                            @enderror
-                                        </div>
-                                    </div>
-                                    <div class="block-cta">
-                                        <button type="submit" id="ceo-interview-action" class="ceo-interview-action link-button getlisted-link">Request Interview</button>
-                                        <a href="{{ route('static.faq') }}" class="faq-link">Read FAQs</a>
-                                    </div>
-                                </form>
+                                <p>Fill out the form to request an executive interview and learn about our guidelines.</p>
+                                <div class="block-cta">
+                                    <a href="{{ route('help-center.view', ['contactSlug' => 'request-interview-article']) }}" id="ceo-interview-action" class="ceo-interview-action link-button getlisted-link">Request Interview</a>
+                                    <a href="{{ route('static.faq') }}" class="faq-link">Read FAQs</a>
+                                </div>
                             </div>
                         </div>
                     </div>
