@@ -37,7 +37,7 @@ class SoftwareReviewController extends Controller
 
             if ($software) {
 
-                $reviewRecord =  SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
+                $reviewRecord =  SoftwareReview::where('user_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
                 if(!is_null($reviewRecord))
                 {
                     if($reviewRecord->is_active == 0)
@@ -69,7 +69,7 @@ class SoftwareReviewController extends Controller
 
             if (SoftwareReview::isValidObjectId($id)) {
 
-                $review = SoftwareReview::where('_id', $id)->where('reviewer_id', (string)CheckSSO::user()->id)->where('is_active', 0)->first();
+                $review = SoftwareReview::where('_id', $id)->where('user_id', (string)CheckSSO::user()->id)->where('is_active', 0)->first();
                 if (is_null($review))
                     return redirect()->route('software.reviewForm', ['softwareId' => $softwareId])->with('error', 'Invalid ID');
                 else    {
@@ -87,7 +87,7 @@ class SoftwareReviewController extends Controller
 
                 if ($token = SoftwareReviewRequest::where('software_review_id', '0')->where('token', (string)base64_decode($id))->first()) {
 
-                    $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('reviewer_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
+                    $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('user_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
                     if (isset($review->id)) {
 
                         $token = SoftwareReviewRequest::where('software_review_id', '0')->where('token', base64_decode($id))->first();
@@ -105,7 +105,7 @@ class SoftwareReviewController extends Controller
 
             if ($software) {
 
-                $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('reviewer_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
+                $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('user_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
                 if (isset($review->_id))
                     return redirect()->route('software.review.updateForm', ['id' => $review->_id]);
             }
@@ -136,7 +136,7 @@ class SoftwareReviewController extends Controller
 
             if (SoftwareReview::isValidObjectId($id)) {
 
-                $review = SoftwareReview::where('_id', $id)->where('is_active', 0)->where('reviewer_id', (string)$current_userId)->first();
+                $review = SoftwareReview::where('_id', $id)->where('is_active', 0)->where('user_id', (string)$current_userId)->first();
                 if (is_null($review))
                     return redirect()->route('software.reviewForm', ['softwareId', $softwareId])->with('error', 'Invalid Id');
             } else {
@@ -172,7 +172,7 @@ class SoftwareReviewController extends Controller
         if ($review == null)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
-        if ($review['reviewer_id'] != $current_userId)
+        if ($review['user_id'] != $current_userId)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
         $softwareId = $review['software_id'];
@@ -199,7 +199,7 @@ class SoftwareReviewController extends Controller
         if ($review == null)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
-        if ($review['reviewer_id'] != $current_userId)
+        if ($review['user_id'] != $current_userId)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
         if ($review['software_id']) {
@@ -225,7 +225,7 @@ class SoftwareReviewController extends Controller
         if (is_null($review))
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
-        if ($review['reviewer_id'] != $user->id)
+        if ($review['user_id'] != $user->id)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
         if (isset($review['integrate_software']) && !empty($review['integrate_software']))

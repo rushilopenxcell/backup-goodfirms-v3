@@ -71,7 +71,8 @@ class SoftwareReview extends MongoApp
 
     public function addOrUpdate(array $data, $user = null, $software = null)
     {
-        $this->reviewer_id = $this->reviewer_id ?? (string)$user->id;
+        //$this->reviewer_id = $this->reviewer_id ?? (string)$user->id;
+        $this->user_id = $this->user_id ?? (string)$user->id;
         $this->features = array_key_exists('category_id', $data) ? ['category' => $data['category_id']] : ($this->features ?? []);
         $this->use_in_time = array_key_exists('use_in_time', $data) ? $data['use_in_time'] : ($this->use_in_time ?? "");
         $this->use_time_format = array_key_exists('use_time_format', $data) ? $data['use_time_format'] : ($this->use_time_format ?? "");

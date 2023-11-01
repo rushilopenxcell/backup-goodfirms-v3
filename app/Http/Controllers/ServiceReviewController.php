@@ -55,7 +55,7 @@ class ServiceReviewController extends Controller
                 $software = Software::where('is_active', true)->where('_id', $id)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average']);
                 if ($software && $current_userId) {
 
-                    $reviewRecord =  SoftwareReview::where('reviewer_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
+                    $reviewRecord =  SoftwareReview::where('user_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
                     if(!is_null($reviewRecord))
                     {
                         if($reviewRecord->is_active == 0)
@@ -135,7 +135,7 @@ class ServiceReviewController extends Controller
 
         if ($id) {
 
-            $review = Review::where('id', $id)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
+            $review = Review::where('id', $id)->where('user_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
             if (is_null($review)) {
 
                 if (!ctype_digit($id) && CompanyReviewerEmail::where('review_id', 0)->where('token', base64_decode($id))->doesntExist())
@@ -144,7 +144,7 @@ class ServiceReviewController extends Controller
                     return redirect()->route('company.review.add', ['companyId' => $company->id])->with('error', 'Invalid ID');
                 else {
 
-                    $review = Review::where('company_profile_id', $companyId)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->orderByDesc('updated')->first() ?? null;
+                    $review = Review::where('company_profile_id', $companyId)->where('user_id', CheckSSO::user()->id)->where('publish_status', 0)->orderByDesc('updated')->first() ?? null;
                     if (isset($review->id)) {
 
                         $token = CompanyReviewerEmail::where('review_id', 0)->where('token', base64_decode($id))->first();
@@ -164,7 +164,7 @@ class ServiceReviewController extends Controller
 
             if ($company) {
 
-                $review = Review::where('company_profile_id', $companyId)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->orderByDesc('updated')->first() ?? null;
+                $review = Review::where('company_profile_id', $companyId)->where('user_id', CheckSSO::user()->id)->where('publish_status', 0)->orderByDesc('updated')->first() ?? null;
                 if (isset($review->id))
                     return redirect()->route('company.review.updateForm', ['id' => $review->id]);
             }
@@ -178,7 +178,7 @@ class ServiceReviewController extends Controller
     public function companyRatingForm($reviewId): Factory|View|Redirector|RedirectResponse|Application
     {
         $user = CheckSSO::user();
-        $review = Review::where('id', $reviewId)->where('reviewer_id', $user->id)->where('publish_status', 0)->with('categories:id')->first();
+        $review = Review::where('id', $reviewId)->where('user_id', $user->id)->where('publish_status', 0)->with('categories:id')->first();
 
         if ($review == null)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
@@ -200,7 +200,7 @@ class ServiceReviewController extends Controller
 
     public function companyRating(ServiceRatingForm $request, $reviewId): RedirectResponse
     {
-        $review = Review::where('id', $reviewId)->where('reviewer_id', CheckSSO::user()->id)->first();
+        $review = Review::where('id', $reviewId)->where('user_id', CheckSSO::user()->id)->first();
 
         if(empty($review))
             return redirect()->route('writeReview')->with('error', 'Invalid review');
@@ -227,7 +227,7 @@ class ServiceReviewController extends Controller
 
         if (ctype_digit($id)) {
 
-            $review = Review::where('id', $id)->where('reviewer_id', $current_userId)->where('publish_status', 0)->first();
+            $review = Review::where('id', $id)->where('user_id', $current_userId)->where('publish_status', 0)->first();
             if ($review == null)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
 
@@ -243,7 +243,7 @@ class ServiceReviewController extends Controller
             if ($review == null)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
 
-            if ($review['reviewer_id'] != $current_userId)
+            if ($review['user_id'] != $current_userId)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
 
             $softwareId = $review->software_id;
@@ -279,14 +279,14 @@ class ServiceReviewController extends Controller
         if ($user)
         {
             $user->company_name = $user->company_name ?? $data['client_company_name'];
-            $user->headline = $user->position = $user->position ?? $data['position'];
-            $user->country = $user->country ?? $data['location'];
+            $user->position = $user->position ?? $data['position'];
+            $user->location = $user->country ?? $data['location'];
             $user->save();
         }
 
         if (ctype_digit($id)) {
 
-            $review = Review::where('id', $id)->where('reviewer_id', $current_userId)->where('publish_status', 0)->first();
+            $review = Review::where('id', $id)->where('user_id', $current_userId)->where('publish_status', 0)->first();
             if ($review == null)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
 
@@ -301,7 +301,7 @@ class ServiceReviewController extends Controller
             if ($review == null)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
 
-            if ($review['reviewer_id'] != $current_userId)
+            if ($review['user_id'] != $current_userId)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
 
             $softwareId = $review->software_id;
@@ -345,7 +345,7 @@ class ServiceReviewController extends Controller
 
         if (ctype_digit($id)) {
 
-            $review = Review::where('id', $id)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
+            $review = Review::where('id', $id)->where('user_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
             if (is_null($review))
                 return redirect()->route('company.review.add', ['companyId' => $companyProfile->id]);
 
@@ -375,7 +375,7 @@ class ServiceReviewController extends Controller
 
     public function updateProjectForm($id): Factory|View|Application|RedirectResponse
     {
-        $review = Review::where('id', $id)->where('reviewer_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
+        $review = Review::where('id', $id)->where('user_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
         if (is_null($review))
             return redirect(route('writeReview'))->with('error', 'Invalid review Id');
 

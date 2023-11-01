@@ -19,7 +19,7 @@ class GuestORReviewerAuthenticated
     public function handle(Request $request, Closure $next, ...$guards): mixed
     {
         $guard = CheckSSO::activeGuard();
-        if ($guard == 'reviewer' || is_null($guard))
+        if ($guard == 'web' || is_null($guard))
             return $next($request);
         else
             return redirect(route('home'))->with(['error' => trans('auth.unauthorised')]);
