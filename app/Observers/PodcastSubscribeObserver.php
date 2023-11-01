@@ -2,6 +2,8 @@
 
 namespace App\Observers;
 
+use App\Models\CompanyProfile;
+use App\Models\Software;
 use App\Notifications\Admin\PodcastSubscriptionRequested;
 use App\Notifications\User\PodcastSubscriptionRequestSubmitted;
 use Illuminate\Support\Facades\Notification;
@@ -19,7 +21,17 @@ class PodcastSubscribeObserver
     {
         $PodcastSubscriptions->notify(new PodcastSubscriptionRequestSubmitted($PodcastSubscriptions));
 
+        if (isset($CEOInterview->company_profile_id) && $CEOInterview->organization == 'company') {
+            $company = CompanyProfile::where('id', $CEOInterview->company_profile_id)->first();
+            $organizationName = $company->company_name;
+            $organizationSlug = $company->slug;
+        }
+        if (isset($CEOInterview->software_id) && $CEOInterview->organization == 'software') {
+            $software = Software::where('_id', $CEOInterview->software_id)->first();
+            $organizationName = $software->name;
+            $organizationSlug = $software->slug;
+        }
         Notification::route('mail', config('global.mail_addresses.PodcastSubscription', 'info@goodfirms.co'))
-            ->notify(new PodcastSubscriptionRequested($PodcastSubscriptions));
+            ->notify(new PodcastSubscriptionRequested($PodcastSubscriptions,$organizationName, $organizationSlug));
     }
 }
