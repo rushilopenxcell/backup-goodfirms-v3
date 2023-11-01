@@ -21,13 +21,13 @@ class SuccessStorySubscribeObserver
     {
         $SuccessStorySubscriptions->notify(new SuccessStorySubscriptionRequestSubmitted($SuccessStorySubscriptions));
 
-        if (isset($CEOInterview->company_profile_id) && $CEOInterview->organization == 'company') {
-            $company = CompanyProfile::where('id', $CEOInterview->company_profile_id)->first();
+        if (isset($SuccessStorySubscriptions->company_profile_id) && $SuccessStorySubscriptions->organization == 'company') {
+            $company = CompanyProfile::where('id', $SuccessStorySubscriptions->company_profile_id)->first();
             $organizationName = $company->company_name;
             $organizationSlug = $company->slug;
         }
-        if (isset($CEOInterview->software_id) && $CEOInterview->organization == 'software') {
-            $software = Software::where('_id', $CEOInterview->software_id)->first();
+        if (isset($SuccessStorySubscriptions->software_id) && $SuccessStorySubscriptions->organization == 'software') {
+            $software = Software::where('_id', $SuccessStorySubscriptions->software_id)->first();
             $organizationName = $software->name;
             $organizationSlug = $software->slug;
         }
