@@ -207,7 +207,7 @@ if (!function_exists('isGuestOrReviewerLoggedIn')) {
     function isGuestOrReviewerLoggedIn(): bool
     {
         $guard = CheckSSO::activeGuard();
-        return $guard === null || $guard === 'reviewer';
+        return $guard === null || $guard === 'web';
     }
 }
 

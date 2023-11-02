@@ -161,7 +161,7 @@ Route::middleware(['sso.guest-reviewer'])->prefix('/review')->group(function () 
     Route::get('/findSoftwareFirms', [SoftwareReviewController::class, 'findSoftwareFirms'])->name('review.search.software');
     Route::get('/{id?}', [ServiceReviewController::class, 'index'])->name('writeReview');
 
-    Route::middleware(['sso.reviewer'])->group(function () {
+    Route::middleware(['sso.user'])->group(function () {
 
         /*
          * Company Review

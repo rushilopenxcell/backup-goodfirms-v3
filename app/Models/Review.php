@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property boolean project_status
  * @property string project_summary
  * @property int reviewer_id
+ * @property int user_id
  * @property int company_profile_id
  * @property string client_name
  * @property int category_id
@@ -70,7 +71,8 @@ class Review extends App
 
     public function addOrUpdate(array $data, $user = null, $company = null)
     {
-        $this->reviewer_id = $this->reviewer_id ?? ($user->id ?? 0);
+        //$this->reviewer_id = $this->reviewer_id ?? ($user->id ?? 0);
+        $this->user_id = $this->user_id ?? ($user->id ?? 0); //ReviewerMerge
         $this->project_name = array_key_exists('project_name', $data)? $data['project_name'] : ($this->project_name ?? "");
         $this->cost = array_key_exists('cost', $data)? $data['cost'] : ($this->cost ?? "");
         $this->industry_id = array_key_exists('industry_id', $data)? $data['industry_id'] : ($this->industry_id ?? "");
