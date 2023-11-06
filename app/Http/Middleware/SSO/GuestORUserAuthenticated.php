@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use App\Http\Middleware\CheckSSO;
 
-class GuestORReviewerAuthenticated
+class GuestORUserAuthenticated
 {
     /**
      * Handle an incoming request.

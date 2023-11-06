@@ -68,9 +68,9 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'sso' => \App\Http\Middleware\SSO\Authenticated::class,
         'sso.admin' => \App\Http\Middleware\SSO\AdminAuthenticated::class,
-        'sso.reviewer' => \App\Http\Middleware\SSO\ReviewerAuthenticated::class,
+        //'sso.reviewer' => \App\Http\Middleware\SSO\ReviewerAuthenticated::class,
         'sso.user' => \App\Http\Middleware\SSO\UserAuthenticated::class,
-        'sso.reviewer-user' => \App\Http\Middleware\SSO\ReviewerOrUserAuthenticated::class,
-        'sso.guest-reviewer' => \App\Http\Middleware\SSO\GuestORReviewerAuthenticated::class
+        //'sso.reviewer-user' => \App\Http\Middleware\SSO\ReviewerOrUserAuthenticated::class,
+        'sso.guest-user' => \App\Http\Middleware\SSO\GuestORUserAuthenticated::class
     ];
 }
