@@ -26,7 +26,7 @@
                     <a href="{{$software->website}}" class="visit-website blue-link" target="_blank" rel="nofollow">Visit website</a>
                 </div>
                 <div class="profile-review-and-verified">
-                    @if(isGuestOrReviewerLoggedIn())
+                    @if(isGuestOrUserLoggedIn())
                         <a href="{{ route('software.reviewForm', ['softwareId' => $software['_id'] ]) }}"
                            class="review-link">Write a Review</a>
                     @endif

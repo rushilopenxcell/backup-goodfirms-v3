@@ -70,7 +70,7 @@
                             </ul>
                         </div>
                     </div>
-                    @if(isGuestOrReviewerLoggedIn())
+                    @if(isGuestOrUserLoggedIn())
                         <a href="{{ route('company.review.add', ['companyId' => $company->id]) }}"
                            class="write-review blue-link">Write a Review</a>
                     @endif

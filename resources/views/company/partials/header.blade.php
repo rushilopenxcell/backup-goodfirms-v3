@@ -32,7 +32,7 @@
                     </a>
                 </div>
                 <div class="profile-review-and-verified">
-                    @if(isGuestOrReviewerLoggedIn())
+                    @if(isGuestOrUserLoggedIn())
                         <a href="{{ route('company.review.add', ['companyId' => $company->id]) }}"
                            class="review-link">Write a Review</a>
                     @endif
