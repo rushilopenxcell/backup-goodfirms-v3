@@ -74,7 +74,7 @@ h1{font-size:24px;}
 .profile-key-client-wrapper{padding-bottom:15px}
 .entity-certificate{border:1px solid var(--border-color);border-radius: var(--border-radius);height:75px;width:75px;display: flex;align-items: center;justify-content: center;overflow: hidden;}
 .profile-overview-section p{margin-bottom:10px}
-.profile-overview-section ul {
+.profile-overview-section ul, .portfolio-summary  ul{
     margin: 0;
     list-style: disc;
 }
@@ -511,9 +511,9 @@ ul.plan-package-feature-lists li::before {background: url(https://assets.goodfir
 .errorMsg{color: #E75454;background: #ffeaea;display: flex;width: 500px;margin-top: 15px;height: 52px;align-items: center;
 background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgeG1sbnM6dj0iaHR0cHM6Ly92ZWN0YS5pby9uYW5vIj48cGF0aCBkPSJNMTIgMGM2LjYyNyAwIDEyIDUuMzczIDEyIDEycy01LjM3MyAxMi0xMiAxMlMwIDE4LjYyNyAwIDEyIDUuMzczIDAgMTIgMHptNC43ODkgNy40MDRhLjgzLjgzIDAgMCAwLTEuMTcgMGwtMy40MjYgMy40MjUtMy40MjYtMy40MjVhLjgzLjgzIDAgMCAwLTEuMTcgMCAuODMuODMgMCAwIDAgMCAxLjE3TDExLjAyMSAxMmwtMy40MjUgMy40MjZhLjgzLjgzIDAgMCAwIDAgMS4xNy44My44MyAwIDAgMCAxLjE3IDBsMy40MjYtMy40MjUgMy40MjYgMy40MjVhLjgzLjgzIDAgMCAwIDEuMTcgMCAuODMuODMgMCAwIDAgMC0xLjE3TDEzLjM2MyAxMmwzLjQyNS0zLjQyNmEuODMuODMgMCAwIDAgMC0xLjE3eiIgZmlsbD0iI2U3NTQ1NCIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+);
 background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;border: 1px solid #FBD0D0;border-radius: var(--border-radius);}
-
-.profile-key-client ul li,.profile-key-client ol li,.profile-summary ul li,.profile-summary ol li{position:relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
-.profile-key-client ul li::before,.profile-key-client ol li::before,.profile-summary ul li::before,.profile-summary ol li::before{background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg)  0 1px no-repeat;height: 14px;
+.portfolio-summary ul{margin-top: 5px;}
+.profile-key-client ul li,.profile-key-client ol li,.profile-summary ul li,.profile-summary ol li, .portfolio-summary ul li{position:relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
+.profile-key-client ul li::before,.profile-key-client ol li::before,.profile-summary ul li::before,.profile-summary ol li::before, .portfolio-summary ul li::before{background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg)  0 1px no-repeat;height: 14px;
     width: 10px;position: absolute;left:0;content: "";top: 5px}
 .call-to-action-slide{width:364px;height:220px}
 .call-to-action-slide h4{margin-bottom: 20px;}
