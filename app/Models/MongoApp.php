@@ -54,7 +54,7 @@ class MongoApp extends Model
         }
     }
 
-    static protected function validate_with_prefix(array $data, array $rules, string $error_prefix = '', array $messages = [], array $customAttributes = []): array
+    protected static function validate_with_prefix(array $data, array $rules, string $error_prefix = '', array $messages = [], array $customAttributes = []): array
     {
         $validator = Validator::make($data, $rules, $messages, $customAttributes);
         if ($validator->fails()) {

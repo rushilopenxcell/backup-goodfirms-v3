@@ -92,7 +92,7 @@ class App extends Model
         return static::where('is_active', 1);
     }
 
-    static protected function validate_with_prefix(array $data, array $rules, string $error_prefix = '', array $messages = [], array $customAttributes = []): array
+    protected static function validate_with_prefix(array $data, array $rules, string $error_prefix = '', array $messages = [], array $customAttributes = []): array
     {
         $validator = Validator::make($data, $rules, $messages, $customAttributes);
         if ($validator->fails()) {
