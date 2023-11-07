@@ -47,6 +47,9 @@ class ServiceListingController extends Controller
         $menu = Menu::checkPlatform($sectionSlug, $categorySlug, $slug, $childSlug);
 
         if (!$menu) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => 'Menu Not Found'
+            ]);
             abort(404);
         }
 
@@ -77,8 +80,13 @@ class ServiceListingController extends Controller
                 $relatedCategories = json_encode(Arr::where(json_decode($menu['related_categories'], false, 512, JSON_THROW_ON_ERROR), static function ($value) use ($menu) {
                     return ($value !== $menu['id']);
                 }), JSON_THROW_ON_ERROR);
-            } catch (Exception) {
+            } catch (Exception $e) {
                 $relatedCategories = [];
+                $this->sendSlackNotification('Service Listing', [
+                    'message' => $e->getMessage(),
+                    'line' => $e->getLine(),
+                    'code' => 200
+                ]);
             }
 
             $relatedCategories = Menu::relatedCategories($relatedCategories);
@@ -160,6 +168,9 @@ class ServiceListingController extends Controller
             return $this->oldListing($sectionSlug, $categorySlug, $slug, $childSlug);
         }
 
+        $this->sendSlackNotification('Service Listing', [
+            'message' => 'Menu Not Found'
+        ]);
         abort(404);
     }
 
@@ -241,6 +252,9 @@ class ServiceListingController extends Controller
             ->first();
 
         if (empty($industryMenu)) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => 'Menu Not Found'
+            ]);
             abort(404);
         }
         else {
@@ -269,7 +283,11 @@ class ServiceListingController extends Controller
                         return $isRedirect;
                     }
                 }
-            } catch (Exception) {
+            } catch (Exception $e) {
+                $this->sendSlackNotification('Service Listing', [
+                    'message' => $e->getMessage(),
+                    'code' => 200
+                ]);
             }
 
             if (!empty($industryMenu['related_categories'])) {
@@ -278,7 +296,12 @@ class ServiceListingController extends Controller
                     $relatedCategories = json_encode(Arr::where(json_decode($industryMenu['related_categories'], false, 512, JSON_THROW_ON_ERROR), static function ($value) use ($industryMenu) {
                         return ($value !== $industryMenu['id']);
                     }), JSON_THROW_ON_ERROR);
-                } catch (Exception) {
+                } catch (Exception $e) {
+                    $this->sendSlackNotification('Service Listing', [
+                        'message' => $e->getMessage(),
+                        'line' => $e->getLine(),
+                        'code' => 200
+                    ]);
                 }
 
                 $relatedCategories = IndustryMenu::relatedCategories($relatedCategories);
@@ -320,7 +343,11 @@ class ServiceListingController extends Controller
                     return $isRedirect;
                 }
             }
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => $e->getMessage(),
+                'code' => 200
+            ]);
         }
 
         $this->set('companiesList', $companiesList);
@@ -349,7 +376,11 @@ class ServiceListingController extends Controller
                     return $isRedirect;
                 }
             }
-        } catch (Exception) {
+        } catch (Exception $e) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => $e->getMessage(),
+                'code' => 200
+            ]);
         }
 
         $this->set('companiesList', $companiesList);
