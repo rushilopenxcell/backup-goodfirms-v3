@@ -114,7 +114,7 @@ class Review extends App
 
     function reviewReminderLog(): Model|ReviewReminderLog|null
     {
-        return ReviewReminderLog::where('review_id', $this->id)->where('reviewer_id', $this->reviewer_id)->first();
+        return ReviewReminderLog::where('review_id', $this->id) ->first();
     }
 
     function company(): BelongsTo
