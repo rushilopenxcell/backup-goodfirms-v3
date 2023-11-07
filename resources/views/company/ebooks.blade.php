@@ -17,7 +17,7 @@
                             <div class="ebooks-downloads-container">
                                 <form action="" method="post">
                                     @csrf
-                                    @if(!isReviewerOrUserLoggedIn())
+                                    @if(!isUserLoggedIn())
                                         <div class="form-group">
                                             <input class="form-control" type="email" name="email" id="email" placeholder="Email Address" required>
                                         </div>

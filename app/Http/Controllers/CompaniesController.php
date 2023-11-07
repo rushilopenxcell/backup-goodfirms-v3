@@ -115,9 +115,7 @@ class CompaniesController extends Controller
                     $downloadLog->resource_id = $resource->_id;
 
                     if (CheckSSO::checkAnyGuardLogin()) {
-                        if (CheckSSO::activeGuard() == 'reviewer')
-                            $downloadLog->reviewer_id = $user->id;
-                        else
+                        if (CheckSSO::activeGuard() == 'web')
                             $downloadLog->user_id = $user->id;
                     }
 

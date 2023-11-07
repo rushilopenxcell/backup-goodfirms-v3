@@ -155,7 +155,7 @@ Route::get('/software-filter/filterList/{categorySlug}', [SoftwareListingControl
  * 2). Find Company
  * 3). Find Software
  */
-Route::middleware(['sso.guest-reviewer'])->prefix('/review')->group(function () {
+Route::middleware(['sso.guest-user'])->prefix('/review')->group(function () {
 
     Route::get('/find/business', [ServiceReviewController::class, 'findFirms'])->name('review.search.company');
     Route::get('/findSoftwareFirms', [SoftwareReviewController::class, 'findSoftwareFirms'])->name('review.search.software');

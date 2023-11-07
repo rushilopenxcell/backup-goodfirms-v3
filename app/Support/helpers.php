@@ -146,7 +146,7 @@ if (!function_exists('get_user_signup_url')) {
         else {
 
             $guard = CheckSSO::activeGuard();
-            if ($guard == 'reviewer' || $guard == 'admin')
+            if ($guard == 'admin')
                 return 'javascript:;';
             else
                 return env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'manage/dashboard';
@@ -163,7 +163,7 @@ if (!function_exists('get_user_login_url')) {
         else {
 
             $guard = CheckSSO::activeGuard();
-            if ($guard == 'reviewer' || $guard == 'admin')
+            if ($guard == 'admin')
                 return 'javascript:;';
             else
                 return env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'manage/dashboard';
@@ -182,9 +182,7 @@ if (!function_exists('get_user_profile_url')) {
             $guard = CheckSSO::activeGuard();
             $url = env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/');
 
-            if ($guard == 'reviewer')
-                $url .= 'reviewers/profile';
-            elseif ($guard == 'admin')
+            if ($guard == 'admin')
                 $url .= 'administrator';
             else
                 $url .= 'manage/dashboard';
@@ -202,21 +200,21 @@ if (!function_exists('isAdminOrUserLoggedIn')) {
     }
 }
 
-if (!function_exists('isGuestOrReviewerLoggedIn')) {
+if (!function_exists('isGuestOrUserLoggedIn')) {
 
-    function isGuestOrReviewerLoggedIn(): bool
+    function isGuestOrUserLoggedIn(): bool
     {
         $guard = CheckSSO::activeGuard();
         return $guard === null || $guard === 'web';
     }
 }
 
-if (!function_exists('isReviewerOrUserLoggedIn')) {
+if (!function_exists('isUserLoggedIn')) {
 
-    function isReviewerOrUserLoggedIn(): bool
+    function isUserLoggedIn(): bool
     {
         $guard = CheckSSO::activeGuard();
-        return $guard === 'web' || $guard === 'reviewer';
+        return $guard === 'web';
     }
 }
 

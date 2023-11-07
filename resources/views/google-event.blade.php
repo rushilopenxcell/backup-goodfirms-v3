@@ -1,4 +1,4 @@
-@if(isGuestOrReviewerLoggedIn())
+@if(isGuestOrUserLoggedIn())
     @push('inline_js')
         {!! $menuWriteReviewEvent !!}
         {!! $footerWriteReviewEvent !!}
