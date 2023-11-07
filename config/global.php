@@ -49,6 +49,10 @@ return [
         'Hailey Stewart' => [
             'img' => 'images/hailey-stewart.png',
             'position' => 'Content Writer at GoodFirms'
+        ],
+        'Darren Mathew' => [
+            'img' => 'images/darren-mathew.jpg',
+            'position' => 'Content Writer at GoodFirms'
         ]
     ],
 
