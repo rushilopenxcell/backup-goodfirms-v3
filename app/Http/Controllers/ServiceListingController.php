@@ -110,7 +110,7 @@ class ServiceListingController extends Controller
             $slug = strtolower($slug);
 
             if (in_array($slug, $specialCountries)) {
-                $slug = array_search($slug, $specialCountries);
+                $slug = (string) array_search($slug, $specialCountries);
             }
 
             $this->set('country_slug', strtolower($slug));
