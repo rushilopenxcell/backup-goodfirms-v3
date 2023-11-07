@@ -1,35 +1,94 @@
 <!doctype html>
 <html lang="en">
-
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Inquiry</title>
+</head>
 <body style="background-color: #F1F4FA; font-family: sans-serif; font-size: 15px; line-height: 1.7; border-top: 1px solid #E4E8F2; border-bottom: 1px solid #E4E8F2;">
-<table align="center" cellspacing="0" border="0" style="max-width:500px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
+<table align="center" style="max-width:600px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
     <tr>
         <td style="margin-bottom: 25px;">
-            <a href="http://www.goodfirms.co" target="_blank"><img src="https://assets.goodfirms.co/static/img/logo.png" alt="logo" width="150px;"></a>
+            <a href="https://www.goodfirms.co" target="_blank"><img src="https://assets.goodfirms.co/static/img/logo.png" alt="logo" width="150px;"></a>
         </td>
     </tr>
     <tr>
         <td>
-            <p style="font-size: 15px; font-weight: 500; margin-bottom:15px;">Hi Admin,</p>
-            <p style="margin-bottom: 25px;">New request for <strong>Executive Interview</strong> has been received from  <a href="mailto:{{ $CEOInterview->email }}" style="color:#3A7AF3; text-decoration: none;">{{ $CEOInterview->email }}</a></p>
-            <p style="margin-bottom: 0;">Thanks,</br>Team GoodFirms</p>
-        </td>
-    </tr>
-</table>
-<table cellspacing="0" align="center" style="width:500px; background-color:#F8FAFF; padding: 30px 50px; color:#00174A;">
-    <tr>
-        <td colspan="2">
-            <p style="color: #7F8BA5; font-size:14px; margin:0 0 20px 0 ;">205 E Harmon Ave, apt 904, Las Vegas, NV - 89169</p>
+            <p style="font-size: 15px; margin-bottom:15px;">Hi Jin,</p>
+            <h1 style="font-size: 20px; font-weight: 500; margin:0;">Help Center : New Interview Request</h1>
+            <p style="margin-bottom: 25px;">Received a new Interview request form the help center. Details are as follows:</p>
         </td>
     </tr>
     <tr>
         <td>
-            <p style="color: #7F8BA5; font-size:14px; margin:0px;">© {{ date("Y") }} GoodFirms</p>
+            <table style="background: #F8FAFF; padding: 30px; border:1px solid #E4E9EE; border-radius: 5px; min-width: 500px;">
+
+                @if( isset($organizationName) && !empty($organizationSlug))
+                    <tr>
+                        <td style="min-width: 140px; color: #7F8BA5; vertical-align: top; ">
+                            <p style="margin-top: 0;">Organisation</p>
+                        </td>
+                        <td style="vertical-align: top;">
+                            @if($CEOInterview->organization == 'company')
+                                <a href="{{ url('company/'.$organizationSlug) }}" style="text-decoration:none; color:#3A7AF3;">{{ $organizationName }}</a>
+                            @elseif($CEOInterview->organization == 'software')
+                                <a href="{{ url('software/'.$organizationSlug) }}" style="text-decoration:none; color:#3A7AF3;">{{ $organizationName }}</a>
+                            @endif
+                        </td>
+                    </tr>
+                @endif
+
+                @if( isset($CEOInterview->fullName) && !empty($CEOInterview->fullName))
+                    <tr>
+                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                            <p style="margin-top: 0;">Full Name</p>
+                        </td>
+                        <td>
+                            <p style="margin-top: 0;">{{ $CEOInterview->fullName }}</p>
+                        </td>
+                    </tr>
+                @endif
+
+                @if( isset($CEOInterview->email) && !empty($CEOInterview->email))
+                    <tr>
+                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                            <p style="margin-top: 0;">Email Address</p>
+                        </td>
+                        <td>
+                            <p style="margin-top: 0; color: #00174A;">{{ $CEOInterview->email }}</p>
+                        </td>
+                    </tr>
+                @endif
+
+                @if( isset($CEOInterview->website) && !empty($CEOInterview->website))
+                    <tr>
+                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                            <p style="margin-top: 0;">Website</p>
+                        </td>
+                        <td style="vertical-align: top;">
+                            <a href="<?=$CEOInterview->website?>" style="text-decoration:none; color:#3A7AF3;">Visit Website</a>
+                        </td>
+                    </tr>
+                @endif
+
+                @if( isset($CEOInterview->mail_message) && !empty($CEOInterview->mail_message))
+                    <tr>
+                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                            <p style="margin: 0;">Message</p>
+                        </td>
+                        <td>
+                            <p style="margin: 0;"><?= $CEOInterview->mail_message ?></p>
+                        </td>
+                    </tr>
+                @endif
+            </table>
         </td>
-        <td align="right">
-            <a href="https://www.linkedin.com/company/goodfirms" target="_blank"><img style="vertical-align: middle;" src="{{ asset_url('static/img/linkedin.png', true, true) }}" alt="linkedin" width="20px;"></a>
-            <a href="https://www.facebook.com/goodfirms" target="_blank"><img style="vertical-align: middle; margin-left: 10px;" src="{{ asset_url('static/img/facebook.png', true, true) }}" alt="facebook" width="20px;"></a>
-            <a href="https://twitter.com/goodfirms" target="_blank"><img style="vertical-align: middle; margin-left: 10px;" src="{{ asset_url('static/img/twitter.png', true, true) }}" alt="twitter" width="20px;"></a>
+    </tr>
+    <tr>
+        <td>
+            <p style="margin-top: 20px;">Kindly check the information above and do the needful </p>
+            <p style="margin-bottom: 0;">Thanks,<br>GoodFirms Admin</p>
         </td>
     </tr>
 </table>
