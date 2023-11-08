@@ -2,10 +2,10 @@
 
 namespace App\Exceptions;
 
+use Throwable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
-use Throwable;
 
 class Handler extends ExceptionHandler
 {
@@ -43,7 +43,7 @@ class Handler extends ExceptionHandler
      *
      * @return void
      */
-    public function register()
+    public function register(): void
     {
         $this->reportable(function (Throwable $e) {
 
@@ -63,12 +63,12 @@ class Handler extends ExceptionHandler
                     'request' => [
                         'dev-url' => http_build_url($parsedUrl),
                         'url' => url()->full(),
-                        'referral-url' => request()->header('referer', ''),
-                        'method' => request()->getMethod(),
-                        'query' => request()->query(),
-                        'body' => request()->input(),
-                        'user-agent' => request()->header('user-agent'),
-                        'ip-address' => request()->ip()
+                        'referral-url' => request()?->header('referer', ''),
+                        'method' => request()?->getMethod(),
+                        'query' => request()?->query(),
+                        'body' => request()?->input(),
+                        'user-agent' => request()?->header('user-agent'),
+                        'ip-address' => request()?->ip()
                     ]
                 ]);
             }
@@ -77,9 +77,10 @@ class Handler extends ExceptionHandler
 
     protected function getHttpExceptionView(HttpExceptionInterface $e): ?string
     {
-        if (config('app.debug') && !app()->isDownForMaintenance())
+        if (config('app.debug') && !app()->isDownForMaintenance()) {
             return null;
-        else
-            return parent::getHttpExceptionView($e);
+        }
+
+        return parent::getHttpExceptionView($e);
     }
 }

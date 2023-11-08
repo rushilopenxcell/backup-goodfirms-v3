@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\TopService;
-use App\Models\UsersFocus;
 use Exception;
 use App\Models\Menu;
 use App\Models\Listing;
@@ -31,23 +29,29 @@ class ServiceListingController extends Controller
      * @param string $childSlug
      * @return Application|Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse
      */
-    public function oldListing($sectionSlug = '', $categorySlug = '', $slug = '', $childSlug = ''): \Illuminate\Contracts\View\View|Factory|Application|Redirector|RedirectResponse
+    public function oldListing(string $sectionSlug = '', string $categorySlug = '', string $slug = '', string $childSlug = ''): \Illuminate\Contracts\View\View|Factory|Application|Redirector|RedirectResponse
     {
         if (str_starts_with($childSlug, 'page:') || str_starts_with($slug, 'page:')) {
 
-            if(($page = (int) str_replace('page:', '', $childSlug)) > 1)
+            if(($page = (int) str_replace('page:', '', $childSlug)) > 1) {
                 return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page, 301);
+            }
 
-            if(($page = (int) str_replace('page:', '', $slug)) > 1)
+            if(($page = (int) str_replace('page:', '', $slug)) > 1) {
                 return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page, 301);
+            }
 
             return redirect(substr(url()->current(), 0, strrpos( url()->current(), '/page:')), 301);
         }
 
         $menu = Menu::checkPlatform($sectionSlug, $categorySlug, $slug, $childSlug);
 
-        if (!$menu)
+        if (!$menu) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => 'Menu Not Found'
+            ]);
             abort(404);
+        }
 
         $this->set('menu', $menu);
         $this->set('type', $sectionSlug);
@@ -66,38 +70,50 @@ class ServiceListingController extends Controller
         $this->set('metaDescription', $menu['meta_description']);
         $this->set('metaKeywords', $menu['meta_keywords']);
 
-        if ($childSlug)
+        if ($childSlug) {
             $this->set('child_slug', $childSlug);
+        }
 
-        if (isset($menu['related_categories']) && !empty($menu['related_categories'])) {
+        if (!empty($menu['related_categories'])) {
 
-            $relatedCategories = json_encode(Arr::where(json_decode($menu['related_categories']), function ($value) use ($menu) {
-                return ($value != $menu['id']);
-            }));
+            try {
+                $relatedCategories = json_encode(Arr::where(json_decode($menu['related_categories'], false, 512, JSON_THROW_ON_ERROR), static function ($value) use ($menu) {
+                    return ($value !== $menu['id']);
+                }), JSON_THROW_ON_ERROR);
+            } catch (Exception $e) {
+                $relatedCategories = [];
+                $this->sendSlackNotification('Service Listing', [
+                    'message' => $e->getMessage(),
+                    'line' => $e->getLine(),
+                    'code' => 200
+                ]);
+            }
+
             $relatedCategories = Menu::relatedCategories($relatedCategories);
             $this->set('relatedCategories', $relatedCategories);
         }
 
-        if (!empty($childSlug))
+        if (!empty($childSlug)) {
             $result = $this->_childDirectoryList($menu, $sectionSlug, $slug, $childSlug);
-        else
+        }
+        else {
             $result = $this->_directoryList($menu, $sectionSlug, $slug);
+        }
 
-        if ($result instanceof RedirectResponse)
+        if ($result instanceof RedirectResponse) {
             return $result;
+        }
 
-        if (!empty($slug)) {
-            if ($sectionSlug == 'country') {
+        if (!empty($slug) && $sectionSlug === 'country') {
 
-                $specialCountries = array('ae' => 'uae', 'gb' => 'uk', 'us' => 'usa','in'=>'india');
-                $slug = strtolower($slug);
+            $specialCountries = array('ae' => 'uae', 'gb' => 'uk', 'us' => 'usa','in'=>'india');
+            $slug = strtolower($slug);
 
-                if (in_array($slug, $specialCountries))
-                    $slug = array_search($slug, $specialCountries);
-
-                $this->set('country_slug', strtolower($slug));
+            if (in_array($slug, $specialCountries)) {
+                $slug = (string) array_search($slug, $specialCountries);
             }
 
+            $this->set('country_slug', strtolower($slug));
         }
 
         return view('service-listing.index');
@@ -112,7 +128,7 @@ class ServiceListingController extends Controller
      * @param string $childSlug
      * @return Application|Factory|\Illuminate\Contracts\View\View|Redirector|RedirectResponse|null
      */
-    public function seoListing(string $slug, $childSlug = ''): Factory|\Illuminate\Contracts\View\View|Application|Redirector|RedirectResponse|null
+    public function seoListing(string $slug, string $childSlug = ''): Factory|\Illuminate\Contracts\View\View|Application|Redirector|RedirectResponse|null
     {
         $condition = [
             ['slug', $slug],
@@ -120,7 +136,7 @@ class ServiceListingController extends Controller
             ['is_active', true]
         ];
 
-        if ($childSlug)
+        if ($childSlug) {
             $condition = [
                 ['slug', $childSlug],
                 ['parent_focus_slug', $slug],
@@ -128,6 +144,7 @@ class ServiceListingController extends Controller
                 ['is_active', true],
                 ['is_hide', false]
             ];
+        }
 
         $menu = Menu::with('section:id,slug')
             ->where($condition)
@@ -149,10 +166,12 @@ class ServiceListingController extends Controller
             $this->set('listingType', 'seoListing');
 
             return $this->oldListing($sectionSlug, $categorySlug, $slug, $childSlug);
-        } else
-            abort(404);
+        }
 
-        return null;
+        $this->sendSlackNotification('Service Listing', [
+            'message' => 'Menu Not Found'
+        ]);
+        abort(404);
     }
 
     /**
@@ -165,14 +184,16 @@ class ServiceListingController extends Controller
      * @param string $childSlug
      * @return Factory|\Illuminate\Contracts\View\View|View|Application|Redirector|RedirectResponse|null
      */
-    public function listing(string $categorySlug, $slug = '', $childSlug = ''): Factory|\Illuminate\Contracts\View\View|View|Application|Redirector|RedirectResponse|null
+    public function listing(string $categorySlug, string $slug = '', string $childSlug = ''): Factory|\Illuminate\Contracts\View\View|View|Application|Redirector|RedirectResponse|null
     {
         $condition = [['slug', $categorySlug], ['tab', 'directory'], ['is_active', true], ['is_hide', false]];
 
-        if ($childSlug)
+        if ($childSlug) {
             $condition = [['slug', $childSlug], ['category_slug', $categorySlug], ['parent_focus_slug', $slug], ['tab', 'directory'], ['is_active', true], ['is_hide', false]];
-        elseif ($slug)
+        }
+        elseif ($slug) {
             $condition = [['slug', $slug], ['category_slug', $categorySlug], ['tab', 'directory'], ['is_active', true], ['is_hide', false]];
+        }
 
         $menu = Menu::with('section:id,slug')->where($condition)->first();
 
@@ -189,30 +210,28 @@ class ServiceListingController extends Controller
                 $slug = $menu['parent_focus_slug'];
                 $childSlug = $menu['slug'];
                 return $this->oldListing($sectionSlug, $categorySlug, $slug, $childSlug);
-            } else {
-
-                if ($slug)
-                    $slug = $menu['slug'];
-                return $this->oldListing($sectionSlug, $categorySlug, $slug);
             }
 
-        } else {
-
-            $menu = IndustryMenu::where([
-                ['category_slug', $categorySlug],
-                ['slug', $slug]
-            ])->first();
-
-            if (!$menu)
-                return redirect()->intended('/', 301);
-            else {
-
-                $menu = $menu->toArray();
-                $categorySlug = $menu['category_slug'];
-                $industrySlug = $menu['slug'];
-                return $this->industryListing($categorySlug, $industrySlug);
+            if ($slug) {
+                $slug = $menu['slug'];
             }
+            return $this->oldListing($sectionSlug, $categorySlug, $slug);
+
         }
+
+        $menu = IndustryMenu::where([
+            ['category_slug', $categorySlug],
+            ['slug', $slug]
+        ])->first();
+
+        if (!$menu) {
+            return redirect()->intended('/', 301);
+        }
+
+        $menu = $menu->toArray();
+        $categorySlug = $menu['category_slug'];
+        $industrySlug = $menu['slug'];
+        return $this->industryListing($categorySlug, $industrySlug);
     }
 
     /**
@@ -222,7 +241,7 @@ class ServiceListingController extends Controller
      * @param string $industrySlug
      * @return Application|Factory|\Illuminate\Contracts\View\View|RedirectResponse|Redirector|null
      */
-    public function industryListing(string $categorySlug, $industrySlug = ''): Application|Factory|\Illuminate\Contracts\View\View|RedirectResponse|Redirector|null
+    public function industryListing(string $categorySlug, string $industrySlug = ''): Application|Factory|\Illuminate\Contracts\View\View|RedirectResponse|Redirector|null
     {
         $companiesList = $relatedCategories = [];
 
@@ -232,8 +251,12 @@ class ServiceListingController extends Controller
         ])
             ->first();
 
-        if (is_null($industryMenu) || empty($industryMenu))
+        if (empty($industryMenu)) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => 'Menu Not Found'
+            ]);
             abort(404);
+        }
         else {
 
             $industryMenu = $industryMenu->toArray();
@@ -249,23 +272,38 @@ class ServiceListingController extends Controller
                     $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($industryMenu) {
                         return Listing::industryListSearch($industryMenu);
                     });
-                } else
+                } else {
                     $companiesList = Listing::industryListSearch($industryMenu);
+                }
 
-                if (!isset($companiesList['data']) || empty($companiesList['data'])) {
+                if (empty($companiesList['data'])) {
 
                     $isRedirect = $this->_emptyPageRedirect(true);
-                    if ($isRedirect instanceof RedirectResponse)
+                    if ($isRedirect instanceof RedirectResponse) {
                         return $isRedirect;
+                    }
                 }
-            } catch (Exception) {
+            } catch (Exception $e) {
+                $this->sendSlackNotification('Service Listing', [
+                    'message' => $e->getMessage(),
+                    'code' => 200
+                ]);
             }
 
-            if (isset($industryMenu['related_categories']) && !empty($industryMenu['related_categories'])) {
+            if (!empty($industryMenu['related_categories'])) {
 
-                $relatedCategories = json_encode(Arr::where(json_decode($industryMenu['related_categories']), function ($value) use ($industryMenu) {
-                    return ($value != $industryMenu['id']);
-                }));
+                try {
+                    $relatedCategories = json_encode(Arr::where(json_decode($industryMenu['related_categories'], false, 512, JSON_THROW_ON_ERROR), static function ($value) use ($industryMenu) {
+                        return ($value !== $industryMenu['id']);
+                    }), JSON_THROW_ON_ERROR);
+                } catch (Exception $e) {
+                    $this->sendSlackNotification('Service Listing', [
+                        'message' => $e->getMessage(),
+                        'line' => $e->getLine(),
+                        'code' => 200
+                    ]);
+                }
+
                 $relatedCategories = IndustryMenu::relatedCategories($relatedCategories);
             }
 
@@ -283,8 +321,6 @@ class ServiceListingController extends Controller
 
             return view('service-listing.index');
         }
-
-        return null;
     }
 
     protected function _childDirectoryList($menu, $sectionSlug, $slug, $childSlug): Redirector|RedirectResponse|Application|null
@@ -296,16 +332,22 @@ class ServiceListingController extends Controller
                 $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($menu, $sectionSlug, $slug, $childSlug) {
                     return Listing::childListSearch($menu, $sectionSlug, $slug, $childSlug);
                 });
-            } else
+            } else {
                 $companiesList = Listing::childListSearch($menu, $sectionSlug, $slug, $childSlug);
-
-            if (!isset($companiesList['data']) || empty($companiesList['data'])) {
-
-                $isRedirect = $this->_emptyPageRedirect(!($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city'));
-                if ($isRedirect instanceof RedirectResponse)
-                    return $isRedirect;
             }
-        } catch (Exception) {
+
+            if (empty($companiesList['data'])) {
+
+                $isRedirect = $this->_emptyPageRedirect(!($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city'));
+                if ($isRedirect instanceof RedirectResponse) {
+                    return $isRedirect;
+                }
+            }
+        } catch (Exception $e) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => $e->getMessage(),
+                'code' => 200
+            ]);
         }
 
         $this->set('companiesList', $companiesList);
@@ -323,16 +365,22 @@ class ServiceListingController extends Controller
                 $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($menu, $sectionSlug, $slug) {
                     return Listing::regularListSearch($menu, $sectionSlug, $slug);
                 });
-            } else
+            } else {
                 $companiesList = Listing::regularListSearch($menu, $sectionSlug, $slug);
-
-            if (!isset($companiesList['data']) || empty($companiesList['data'])) {
-
-                $isRedirect = $this->_emptyPageRedirect(!($sectionSlug == 'country' || $sectionSlug == 'state' || $sectionSlug == 'city'));
-                if ($isRedirect instanceof RedirectResponse)
-                    return $isRedirect;
             }
-        } catch (Exception) {
+
+            if (empty($companiesList['data'])) {
+
+                $isRedirect = $this->_emptyPageRedirect(!($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city'));
+                if ($isRedirect instanceof RedirectResponse) {
+                    return $isRedirect;
+                }
+            }
+        } catch (Exception $e) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => $e->getMessage(),
+                'code' => 200
+            ]);
         }
 
         $this->set('companiesList', $companiesList);
@@ -342,25 +390,31 @@ class ServiceListingController extends Controller
 
     protected function _emptyPageRedirect($isLocationPage = false): Redirector|Application|RedirectResponse|null
     {
-        if($isLocationPage)
+        if($isLocationPage) {
             $selectedFilters = ServiceFilters::getSelectedFilters();
-        else
+        }
+        else {
             $selectedFilters = ServiceFilters::getSelectedFilters(null, ['locations']);
+        }
 
         $totalSelectedFilters = ServiceFilters::getTotalSelectedFilters($selectedFilters);
 
-        if ( !$totalSelectedFilters && request()->query('page'))
+        if (!$totalSelectedFilters && request()?->query('page')) {
             return redirect(url()->current());
-        elseif ($totalSelectedFilters && ((int) request()->query('page')  > 1)) {
+        }
 
-            if((int) request()->query('sort_by') == 1)
+        if ($totalSelectedFilters && ((int) request()?->query('page')  > 1)) {
+
+            if((int) request()?->query('sort_by') === 1) {
                 $selectedFilters['sort_by'] = 1;
+            }
 
-            $queryStrings = http_build_query(Arr::only(request()->query(), array_keys($selectedFilters)));
-            if (!empty($queryStrings))
+            $queryStrings = http_build_query(Arr::only(request()?->query(), array_keys($selectedFilters)));
+            if (!empty($queryStrings)) {
                 return redirect(url()->current() . '?' . $queryStrings);
-            else
-                return redirect(url()->current());
+            }
+
+            return redirect(url()->current());
         }
 
         return null;
@@ -374,7 +428,8 @@ class ServiceListingController extends Controller
             $this->set('type', $request->query('type', ''));
             return view('service-listing.partials.filterList');
 
-        } else
-            abort(404);
+        }
+
+        abort(404);
     }
 }

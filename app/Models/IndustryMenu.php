@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Exception;
 use App\Support\ArrayUtility;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\URL;
@@ -11,8 +12,15 @@ class IndustryMenu extends App
     public static function relatedCategories($relatedCategories): array
     {
         $relatedCategoriesMenu = [];
-        $relatedMenus = IndustryMenu::whereIn('id', json_decode($relatedCategories))
-            ->orderByRaw('FIELD(id,' . implode(', ', json_decode($relatedCategories)) . ')')
+
+        try {
+            $relatedCategories = json_decode($relatedCategories, false, 512, JSON_THROW_ON_ERROR);
+        } catch (Exception) {
+            return $relatedCategoriesMenu;
+        }
+
+        $relatedMenus = self::whereIn('id', $relatedCategories)
+            ->orderByRaw('FIELD(id,' . implode(', ', $relatedCategories) . ')')
             ->get(['id', 'h1', 'slug', 'category_slug'])
             ->toArray();
 
@@ -33,13 +41,14 @@ class IndustryMenu extends App
     {
         if (!Cache::get('industryMenuItems')) {
 
-            $industryMenu = IndustryMenu::getActive()->get()->toArray();
+            $industryMenu = self::getActive()->get()->toArray();
             $industryMenu = ArrayUtility::combine($industryMenu, '{n}.id', '{n}', '{n}.category_id');
 
             Cache::put('industryMenuItems', $industryMenu);
             return $industryMenu;
-        } else
-            return Cache::get('industryMenuItems');
+        }
+
+        return Cache::get('industryMenuItems');
 
     }
 }
