@@ -334,9 +334,14 @@ class ServiceReviewController extends Controller
         $review->step = 3;
         $review->save();
 
-        return view('service-review.review-submit', compact('company', 'companyId', 'software', 'softwareId', 'id'));
+        return $this->reviewSubmitted($id, $company, $companyId, $software, $softwareId);
+
     }
 
+    public function reviewSubmitted($id = null, $company = null, $companyId = null, $software = null, $softwareId = null): Factory|View|Application
+    {
+        return view('service-review.review-submit', compact('company', 'companyId', 'software', 'softwareId', 'id'));
+    }
     public function companyReviewManage(ServiceProjectForm $request, $companyId, $id = ''): RedirectResponse
     {
         $companyProfile = CompanyProfile::find($companyId);
