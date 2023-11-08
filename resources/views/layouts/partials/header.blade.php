@@ -1,6 +1,5 @@
 @include('layouts.partials.menu')
 @include('layouts.partials.search')
-@include('layouts.partials.profile-menu')
 @section('header')
     <header id="website-header">
         <div class="logo-search-wrapper">
@@ -28,12 +27,17 @@
                                     </svg>
                                 </a>
                             @else
+                                @if(isAdminOrUserLoggedIn() == 'admin')
                                 <a href="{{ get_user_profile_url() }}" class="logged-in-button flex justify-center align-center">
                                     <svg width="15px" height="15px" viewBox="0 0 15 15" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                                         <path d="M8.684 8.684a5.53 5.53 0 0 1 5.526 5.526V15h-1.579l-.001-.001H1.578L0 15v-.789a5.53 5.53 0 0 1 5.526-5.526zm0 1.579H5.526a3.95 3.95 0 0 0-3.868 3.158h10.895a3.95 3.95 0 0 0-3.868-3.158zM7.105 0a3.95 3.95 0 0 1 3.947 3.947 3.95 3.95 0 0 1-3.947 3.947 3.95 3.95 0 0 1-3.947-3.947A3.95 3.95 0 0 1 7.105 0zm0 1.579a2.37 2.37 0 0 0-2.368 2.368 2.37 2.37 0 0 0 2.368 2.368 2.37 2.37 0 0 0 2.368-2.368 2.37 2.37 0 0 0-2.368-2.368z" fill="#7f8ba5"/>
                                     </svg>
                                 </a>
-                                {{--@yield('profile-menu')--}}
+                                @else
+                                    @include('layouts.partials.profile-menu')
+                                    <button type="button" class="logged-in-button flex justify-center align-center profile-access"><svg width="15px" height="15px" viewBox="0 0 15 15" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M8.684 8.684a5.53 5.53 0 0 1 5.526 5.526V15h-1.579l-.001-.001H1.578L0 15v-.789a5.53 5.53 0 0 1 5.526-5.526zm0 1.579H5.526a3.95 3.95 0 0 0-3.868 3.158h10.895a3.95 3.95 0 0 0-3.868-3.158zM7.105 0a3.95 3.95 0 0 1 3.947 3.947 3.95 3.95 0 0 1-3.947 3.947 3.95 3.95 0 0 1-3.947-3.947A3.95 3.95 0 0 1 7.105 0zm0 1.579a2.37 2.37 0 0 0-2.368 2.368 2.37 2.37 0 0 0 2.368 2.368 2.37 2.37 0 0 0 2.368-2.368 2.37 2.37 0 0 0-2.368-2.368z" fill="#7f8ba5"/></svg></button>
+                                    @yield('profile-menu')
+                                @endif
                             @endif
                         </div>
                     </div>
