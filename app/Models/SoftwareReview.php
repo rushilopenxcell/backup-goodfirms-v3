@@ -132,7 +132,7 @@ class SoftwareReview extends MongoApp
 
     function reviewReminderLog()
     {
-        return ReviewReminderLog::where('review_id', $this->_id)->where('reviewer_id', (int)$this->reviewer_id)->first();
+        return ReviewReminderLog::where('review_id', $this->_id)->first();
     }
 
     public static function checkSoftware($id, $current_userId): Model|Builder|null
@@ -143,6 +143,6 @@ class SoftwareReview extends MongoApp
 
     public function reviewer(): BelongsTo
     {
-        return $this->belongsTo(Reviewer::class, 'reviewer_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

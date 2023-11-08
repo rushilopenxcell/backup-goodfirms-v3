@@ -567,7 +567,7 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
     li.category-menu.open .section-entity.open ul{display: block;padding-bottom: 10px;}
     .section-entity.open ul li{padding-bottom:10px}
     .section-entity.open ul li a{display: block}
-    .profile-menu.active{right:-20px;top:46px;width:250px;border-radius:0}
+    .profile-menu.active{right:-15px;top:46px;width:250px;border-radius:0}
     .profile-menu::before,.profile-menu::after{display:none}
     .r-slide-active .logged-in-button{border:none;border-radius:0}
     .r-slide-active .logged-in-button:before, .r-slide-active .logged-in-button:after {position: absolute;left: 15px;content: ' ';height: 20px;width: 2px;background-color: var(--primary);}

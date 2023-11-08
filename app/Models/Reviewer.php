@@ -88,7 +88,7 @@ class Reviewer extends Authenticatable implements MustWelcomeEmail
 
     public function companyReviews(): HasMany
     {
-        return $this->hasMany(Review::class, 'reviewer_id');
+        return $this->hasMany(Review::class, 'user_id');
     }
 
     public function companyReview($companyId): HasMany
