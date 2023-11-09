@@ -409,7 +409,7 @@ class ServiceListingController extends Controller
 
         if ($totalSelectedFilters && ((int) request()?->query('page')  > 1)) {
 
-            if((int) request()?->query('sort_by') == 1) {
+            if((int) request()?->query('sort_by') === 1) {
                 $selectedFilters['sort_by'] = 1;
             }
 
