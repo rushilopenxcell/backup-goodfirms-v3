@@ -44,9 +44,9 @@ class Controller extends BaseController
         $parsedUrl['host'] = 'goodfirms.local';
 
         $parameters = [
-            'message' => '',
             'dev-url' => http_build_url($parsedUrl),
             'url' => url()->full(),
+            'message' => '',
             'referral-url' => request()?->header('referer', ''),
             'method' => request()?->getMethod(),
             'code' => 404,
