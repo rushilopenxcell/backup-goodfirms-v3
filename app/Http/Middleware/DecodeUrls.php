@@ -11,7 +11,7 @@ class DecodeUrls
     {
         if ($request->path() !== $request->decodedPath())
         {
-            return redirect($request->decodedPath());
+            return redirect($request->decodedPath(), 301);
         }
 
         return $next($request);
