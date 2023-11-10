@@ -130,6 +130,10 @@ class ServiceListingController extends Controller
      */
     public function seoListing(string $slug, string $childSlug = ''): Factory|\Illuminate\Contracts\View\View|Application|Redirector|RedirectResponse|null
     {
+        if(($page = (int) str_replace('page:', '', $childSlug)) > 1) {
+            return redirect(substr(urldecode(url()->current()), 0, strrpos(urldecode(url()->current()), '/page:')) . '?page=' . $page, 301);
+        }
+
         $condition = [
             ['slug', $slug],
             ['tab', 'directory'],
@@ -405,7 +409,7 @@ class ServiceListingController extends Controller
 
         if ($totalSelectedFilters && ((int) request()?->query('page')  > 1)) {
 
-            if((int) request()?->query('sort_by') == 1) {
+            if((int) request()?->query('sort_by') === 1) {
                 $selectedFilters['sort_by'] = 1;
             }
 
