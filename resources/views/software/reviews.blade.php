@@ -44,8 +44,11 @@
                         </ul>
                     </div>
                 </div>
-                @if(isGuestOrUserLoggedIn())
+                @if(isUserLoggedIn())
                     <a href="{{ route('software.reviewForm', ['softwareId' => $software['_id'] ]) }}"
+                       class="write-review blue-link">Write a Review</a>
+                @else
+                    <a href="{{ route('writeReview', ['id' => $software['_id']]) }}"
                        class="write-review blue-link">Write a Review</a>
                 @endif
             </div>
