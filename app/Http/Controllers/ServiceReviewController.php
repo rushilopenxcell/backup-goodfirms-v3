@@ -110,9 +110,12 @@ class ServiceReviewController extends Controller
 
         if (ctype_digit($companyId)) {
 
-            $company = Review::checkCompany($companyId, $current_userId);
+            $company = CompanyProfile::where('is_active', true)->where('id', $companyId)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating', 'user_id']);
             if ($company == null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
+
+            if ($company->user_id == $current_userId)
+                return redirect()->route('writeReview')->with('error', trans('messages.reviewing_own_company'));
 
             $reviewRecord = $user->companyReview($companyId)->first(['id','publish_status']);
             if(!is_null($reviewRecord))
