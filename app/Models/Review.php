@@ -59,7 +59,7 @@ class Review extends App
     {
         return CompanyProfile::where([
             'id' => $id
-        ])
+        ])->where('user_id', '!=', $current_userId)
             ->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating']);
     }
 
