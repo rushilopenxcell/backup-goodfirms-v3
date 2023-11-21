@@ -58,7 +58,6 @@ class SoftwareReviewController extends Controller
             }
 
             $softwareCategory = SoftwareCategory::whereIn('slug', $categories)->pluck('name', '_id')->toArray();
-            dd($softwareCategory);
             $categories = [];
 
             foreach ($softwareCategory as $key => $element) {
