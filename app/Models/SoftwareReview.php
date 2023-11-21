@@ -137,7 +137,7 @@ class SoftwareReview extends MongoApp
 
     public static function checkSoftware($id, $current_userId): Model|Builder|null
     {
-        return Software::where('_id', $id)
+        return Software::where('_id', $id)->where('user_id', '!=', $current_userId)
             ->first(['id', 'name', 'tagline', 'slug', 'logo', 'total_reviews', 'average', 'categories']);
     }
 

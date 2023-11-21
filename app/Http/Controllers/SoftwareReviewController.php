@@ -31,11 +31,14 @@ class SoftwareReviewController extends Controller
 
         if ($softwareId) {
 
-            $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
+            $software = Software::where('_id', $softwareId)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average', 'user_id']);
+
             if ($software == null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
 
             if ($software) {
+                if ($software->user_id == $current_userId)
+                    return redirect()->route('writeReview')->with('error', trans('messages.reviewing_own_software'));
 
                 $reviewRecord =  SoftwareReview::where('user_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
                 if(!is_null($reviewRecord))
