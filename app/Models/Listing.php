@@ -537,7 +537,7 @@ class Listing extends App
                     $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
                 }
 
-            $companyReviews = $companyReviews->get(['id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
 
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
             $companyReviews = Arr::map($companyReviews, static function ($review) {
@@ -606,7 +606,7 @@ class Listing extends App
                 $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
             }
 
-            $companyReviews = $companyReviews->get(['id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
 
             if ($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city') {
@@ -680,7 +680,7 @@ class Listing extends App
                 $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
             }
 
-            $companyReviews = $companyReviews->get(['id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
 
             $companyReviews = Arr::map($companyReviews, static function ($review) {
