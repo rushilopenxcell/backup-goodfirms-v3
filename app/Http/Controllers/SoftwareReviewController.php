@@ -31,7 +31,7 @@ class SoftwareReviewController extends Controller
 
         if ($softwareId) {
 
-            $software = Software::where('_id', $softwareId)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average', 'user_id']);
+            $software = Software::where('_id', $softwareId)->first(['id', 'name', 'tagline', 'slug', 'logo', 'total_reviews', 'average', 'categories', 'user_id']);
 
             if ($software == null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
