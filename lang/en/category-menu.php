@@ -936,6 +936,7 @@ return [
             'Services' => [
                 'Creative Agencies' => url('advertising-companies/creative'),
                 'Programmatic Advertising Agencies' => url('advertising-companies/programmatic'),
+                'Naming' => url('advertising-companies/naming'),
                 'Branding' => url('directory/marketing-services/top-digital-marketing-companies/branding')
             ],
             'Countries' => [
