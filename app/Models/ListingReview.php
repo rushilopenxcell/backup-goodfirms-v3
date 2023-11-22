@@ -15,7 +15,6 @@ class ListingReview extends App
     protected $hidden = [
         'id',
         'company_profile_id',
-        'reviewer_id',
         'position',
         'client_company_name'
     ];

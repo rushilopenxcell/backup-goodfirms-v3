@@ -5,8 +5,8 @@
                     {{--<img alt="Lisa Bailey" class="lazy" data-src="{{ (!empty(rawurlencode( $review['client_img'] ))) ? config('global.S3_ASSETS_BASE_URL') . 'software/reviews/' . rawurlencode( $review['client_img'] ) : '' }}">--}}
                     @if($review->hidden_identity <= 2 && $review->client_img && $review->client_img !== 'default.jpg')
                         @php
-                            if ($review->reviewer_id)
-                                $reviewerImage = asset_url('reviewers/' . rawurlencode( $review['client_img'] ), true);
+                            if ($review->user_id)
+                                $reviewerImage = asset_url('profile/thumb/' . rawurlencode( $review['client_img'] ), true);
                             else
                                 $reviewerImage = asset_url('software/reviews/' . rawurlencode( $review['client_img'] ), true);
                         @endphp
@@ -138,16 +138,16 @@
                     @endif
                     @php
                         $img = $review->client_img;
-                        if( $review->reviewer_id > 0 ) {
+                        if( $review->user_id > 0 ) {
 
                             $image = !empty( $img ) ? $img : 'default.jpg';
-                            $src = asset_url('reviewers/' . rawurlencode( $image ), true);
+                            $src = asset_url('reviewers/' . rawurlencode( $image ), true); //TODO:
                         } else {
 
                             if( isset( $img ) && ( $img != 'default.jpg' ) )
                                 $src = asset_url('software/reviews/' . rawurlencode( $img ), true);
                             else
-                                $src = asset_url('reviewers/' . rawurlencode( 'default.jpg' ), true);
+                                $src = asset_url('profile/thumb/' . rawurlencode( 'default.jpg' ), true);
                         }
 
                         if( $review->summary )

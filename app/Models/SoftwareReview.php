@@ -71,7 +71,8 @@ class SoftwareReview extends MongoApp
 
     public function addOrUpdate(array $data, $user = null, $software = null)
     {
-        $this->reviewer_id = $this->reviewer_id ?? (string)$user->id;
+        //$this->reviewer_id = $this->reviewer_id ?? (string)$user->id;
+        $this->user_id = $this->user_id ?? (string)$user->id;
         $this->features = array_key_exists('category_id', $data) ? ['category' => $data['category_id']] : ($this->features ?? []);
         $this->use_in_time = array_key_exists('use_in_time', $data) ? $data['use_in_time'] : ($this->use_in_time ?? "");
         $this->use_time_format = array_key_exists('use_time_format', $data) ? $data['use_time_format'] : ($this->use_time_format ?? "");
@@ -131,17 +132,17 @@ class SoftwareReview extends MongoApp
 
     function reviewReminderLog()
     {
-        return ReviewReminderLog::where('review_id', $this->_id)->where('reviewer_id', (int)$this->reviewer_id)->first();
+        return ReviewReminderLog::where('review_id', $this->_id)->first();
     }
 
     public static function checkSoftware($id, $current_userId): Model|Builder|null
     {
-        return Software::where('_id', $id)
+        return Software::where('_id', $id)->where('user_id', '!=', $current_userId)
             ->first(['id', 'name', 'tagline', 'slug', 'logo', 'total_reviews', 'average', 'categories']);
     }
 
     public function reviewer(): BelongsTo
     {
-        return $this->belongsTo(Reviewer::class, 'reviewer_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

@@ -18,6 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
  * @property boolean project_status
  * @property string project_summary
  * @property int reviewer_id
+ * @property int user_id
  * @property int company_profile_id
  * @property string client_name
  * @property int category_id
@@ -46,12 +47,8 @@ class Review extends App
      *
      * @return Attribute
      */
-    protected function clientImg(): Attribute
-    {
-        return Attribute::make(
-            get: fn($value, $attributes) => ($attributes['reviewer_id'] > 0) ? asset_url((!empty($value) && $value != 'default.jpg') ? 'reviewers/' . rawurlencode($value) : 'assets/img/default-reviewer.svg', true) : asset_url((!empty($value) && $value != 'default.jpg') ? $attributes['company_profile_id'] . '/reviews/' . rawurlencode($value) : 'assets/img/default-reviewer.svg', true),
-        );
-    }
+
+
 
     function categories(): BelongsToMany
     {
@@ -62,7 +59,7 @@ class Review extends App
     {
         return CompanyProfile::where([
             'id' => $id
-        ])
+        ])->where('user_id', '!=', $current_userId)
             ->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating']);
     }
 
@@ -70,7 +67,8 @@ class Review extends App
 
     public function addOrUpdate(array $data, $user = null, $company = null)
     {
-        $this->reviewer_id = $this->reviewer_id ?? ($user->id ?? 0);
+        //$this->reviewer_id = $this->reviewer_id ?? ($user->id ?? 0);
+        $this->user_id = $this->user_id ?? ($user->id ?? 0); //ReviewerMerge
         $this->project_name = array_key_exists('project_name', $data)? $data['project_name'] : ($this->project_name ?? "");
         $this->cost = array_key_exists('cost', $data)? $data['cost'] : ($this->cost ?? "");
         $this->industry_id = array_key_exists('industry_id', $data)? $data['industry_id'] : ($this->industry_id ?? "");
@@ -116,7 +114,7 @@ class Review extends App
 
     function reviewReminderLog(): Model|ReviewReminderLog|null
     {
-        return ReviewReminderLog::where('review_id', $this->id)->where('reviewer_id', $this->reviewer_id)->first();
+        return ReviewReminderLog::where('review_id', $this->id) ->first();
     }
 
     function company(): BelongsTo
