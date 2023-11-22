@@ -6,7 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use App\Http\Middleware\CheckSSO;
 
-class GuestORReviewerAuthenticated
+class GuestORUserAuthenticated
 {
     /**
      * Handle an incoming request.
@@ -19,7 +19,7 @@ class GuestORReviewerAuthenticated
     public function handle(Request $request, Closure $next, ...$guards): mixed
     {
         $guard = CheckSSO::activeGuard();
-        if ($guard == 'reviewer' || is_null($guard))
+        if ($guard == 'web' || is_null($guard))
             return $next($request);
         else
             return redirect(route('home'))->with(['error' => trans('auth.unauthorised')]);

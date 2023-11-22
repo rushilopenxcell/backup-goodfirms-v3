@@ -19,7 +19,7 @@ class ReviewerAuthenticated
     public function handle(Request $request, Closure $next, ...$guards): mixed
     {
         $guard = CheckSSO::activeGuard();
-        if ($guard == 'reviewer')
+        if ($guard == 'web')
             return $next($request);
         else {
             if (is_null($guard))

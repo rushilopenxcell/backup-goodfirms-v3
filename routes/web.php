@@ -155,13 +155,13 @@ Route::get('/software-filter/filterList/{categorySlug}', [SoftwareListingControl
  * 2). Find Company
  * 3). Find Software
  */
-Route::middleware(['sso.guest-reviewer'])->prefix('/review')->group(function () {
+Route::middleware(['sso.guest-user'])->prefix('/review')->group(function () {
 
     Route::get('/find/business', [ServiceReviewController::class, 'findFirms'])->name('review.search.company');
     Route::get('/findSoftwareFirms', [SoftwareReviewController::class, 'findSoftwareFirms'])->name('review.search.software');
     Route::get('/{id?}', [ServiceReviewController::class, 'index'])->name('writeReview');
 
-    Route::middleware(['sso.reviewer'])->group(function () {
+    Route::middleware(['sso.user'])->group(function () {
 
         /*
          * Company Review
@@ -172,6 +172,7 @@ Route::middleware(['sso.guest-reviewer'])->prefix('/review')->group(function () 
         Route::post('/company/rating/{id}', [ServiceReviewController::class, 'companyRating'])->name('company.review.rating');
         Route::get('/reviewer/{id}', [ServiceReviewController::class, 'reviewer'])->name('review.reviewer');
         Route::post('/submit/{id}', [ServiceReviewController::class, 'reviewSubmit'])->name('review.submit');
+        Route::get('/submit/{id}', [ServiceReviewController::class, 'reviewSubmitted'])->name('review.submitted');
         Route::post('/company/store/{companyId}/{id?}', [ServiceReviewController::class, 'companyReviewManage'])->name('companyReviewForm');
 
         /*
