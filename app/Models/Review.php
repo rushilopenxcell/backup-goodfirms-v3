@@ -47,12 +47,12 @@ class Review extends App
      *
      * @return Attribute
      */
-    protected function clientImg(): Attribute
+    /*protected function clientImg(): Attribute
     {
         return Attribute::make(
             get: fn($value, $attributes) => ($attributes['user_id'] > 0) ? asset_url((!empty($value) && $value !== 'default.jpg') ? 'profile/thumb/' . rawurlencode($value) : 'assets/img/default-reviewer.svg', true) : asset_url((!empty($value) && $value !== 'default.jpg') ? $attributes['company_profile_id'] . '/reviews/' . rawurlencode($value) : 'assets/img/default-reviewer.svg', true),
         );
-    }
+    }*/
 
     function categories(): BelongsToMany
     {
