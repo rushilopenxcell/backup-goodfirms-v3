@@ -26,6 +26,7 @@ class ResearchPartner extends App
         'company_profile_id',
         'software_id',
         'name',
+        'designation',
         'website',
         'alternate_email'
     ];
