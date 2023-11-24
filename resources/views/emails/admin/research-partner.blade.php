@@ -24,12 +24,21 @@
     <tr>
         <td>
             <table style="background: #F8FAFF; padding: 30px; border:1px solid #E4E9EE; border-radius: 5px; min-width: 500px;">
-                <tbody><tr>
+                <tbody>
+                <tr>
                     <td style="min-width: 140px; color: #7F8BA5; vertical-align: top; ">
                         <p style="margin-top: 0;">Name</p>
                     </td>
                     <td style="vertical-align: top;">
                         <p href="#" style="margin-top: 0;">{{ $researchPartner->name }}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="min-width: 140px; color: #7F8BA5; vertical-align: top; ">
+                        <p style="margin-top: 0;">Designation</p>
+                    </td>
+                    <td style="vertical-align: top;">
+                        <p href="#" style="margin-top: 0;">{{ $researchPartner->designation }}</p>
                     </td>
                 </tr>
                 @if($researchPartner->is_registered)
