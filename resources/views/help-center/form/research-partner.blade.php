@@ -72,6 +72,14 @@
                         </div>
 
                         <div class="form-group">
+                            <label for="name" class="required">Designation</label>
+                            <input type="text" class="form-control" autofocus id="designation" maxlength="60" name="designation" placeholder="Enter your designation" value="{{ old('designation') }}">
+                            @error('name')
+                            <label for="name" class="error">{{ $message }}</label>
+                            @enderror
+                        </div>
+
+                        <div class="form-group">
                             <label for="email" class="required">Email address</label>
                             <input type="email" class="form-control" autofocus id="email" maxlength="60" name="email" placeholder="Enter your email address" value="{{ old('email') }}">
                             @error('email')
@@ -319,6 +327,10 @@
                         required: true,
                         regex: /^[a-z ]+$/i
                     },
+                    designation: {
+                        required: true,
+                        regex: /^[a-z ]+$/i
+                    },
                     email: {
                         required: true,
                         email: true,
@@ -354,6 +366,10 @@
                     },
                     name: {
                         required: 'Please enter full name',
+                        regex: 'Only characters and spaces allowed'
+                    },
+                    designation: {
+                        required: 'Please enter designation',
                         regex: 'Only characters and spaces allowed'
                     },
                     email: {
