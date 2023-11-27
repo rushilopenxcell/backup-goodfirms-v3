@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "845cd14c235862b836eed192f2d6f36d",
+    "content-hash": "4fe9201a6984fce201f2ee9740deb0d0",
     "packages": [
         {
             "name": "algolia/algoliasearch-client-php",
@@ -9949,7 +9949,8 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.1"
+        "php": "^8.1",
+        "ext-mongodb": "^1.15"
     },
     "platform-dev": [],
     "plugin-api-version": "2.2.0"
