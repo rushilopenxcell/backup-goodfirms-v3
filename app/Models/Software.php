@@ -72,11 +72,15 @@ class Software extends MongoApp
             'is_active' => true
         ])->orderByDesc('updated')->first(['updated']);
 
-        if (isset($updated_date->updated) && $updated_date->updated instanceof Carbon) {
-            $updatedDate = $updated_date->updated->timestamp;
+        if (($updated_date->updated ?? null) instanceof Carbon) {
+            $updatedDate = $updated_date?->updated->timestamp;
+        }
+
+        if (($updated_date->updated ?? null) instanceof Carbon) {
+            $updatedDate = $updated_date?->updated->timestamp;
         }
         else {
-            $updatedDate = $updated_date->updated;
+            $updatedDate = $updated_date?->updated;
         }
 
         if (isset($category->updated) && $category->updated instanceof Carbon) {
