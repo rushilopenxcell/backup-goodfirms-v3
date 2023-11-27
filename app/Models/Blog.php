@@ -6,10 +6,9 @@ use App\Support\ArrayUtility;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
-use Jenssegers\Mongodb\Eloquent\HybridRelations;
+use MongoDB\Laravel\Eloquent\HybridRelations;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Symfony\Component\VarDumper\VarDumper;
 
 class Blog extends App
 {
@@ -21,15 +20,19 @@ class Blog extends App
      */
     protected function getListingDescriptionAttribute(): string
     {
-        if (isset($this->intro) && !empty($this->intro))
+        if (!empty($this->intro)) {
             $description = strip_tags($this->intro);
-        elseif (isset($this->description) && !empty($this->description))
+        }
+        elseif (!empty($this->description)) {
             $description = strip_tags($this->description);
-        else
+        }
+        else {
             $description = '';
+        }
 
-        if (strlen($description) > 160)
+        if (strlen($description) > 160) {
             $description = substr($description, 0, 160);
+        }
 
         return $description;
     }
@@ -40,7 +43,7 @@ class Blog extends App
      */
     protected function getDetailDescriptionAttribute(): string
     {
-        if (isset($this->description) && !empty($this->description)) {
+        if (!empty($this->description)) {
 
             $dom = get_dom_document(clean_html($this->description,false));
             $images = $dom->getElementsByTagName('img');
@@ -58,11 +61,14 @@ class Blog extends App
                     $pattern = '~([a-z-]+)\s*:\s*([^;$]+)~si';
                     if (preg_match_all($pattern, $image->getAttribute('style'), $match)) {
 
-                        $style = Arr::whereNotNull(Arr::map($match[0], function ($val) {
+                        $style = Arr::whereNotNull(Arr::map($match[0], static function ($val) {
 
                             $splicedValue = Str::of(Str::lower($val))->explode(':');
-                            if(!empty($splicedValue) && !empty(trim($splicedValue->last(), '"\' ')) && ($splicedValue->first() == 'height' || $splicedValue->first() == 'width'))
+                            if($splicedValue !== null && !empty(trim($splicedValue->last(), '"\' ')) && ($splicedValue->first() === 'height' || $splicedValue->first() === 'width')) {
                                 return $splicedValue;
+                            }
+
+                            return null;
                         }));
 
                         foreach ($style as $properties) {
@@ -75,8 +81,9 @@ class Blog extends App
             }
 
             return extract_dom_html($dom);
-        } else
-            return '';
+        }
+
+        return '';
     }
 
     /**
@@ -85,7 +92,7 @@ class Blog extends App
      */
     protected function getAmpDetailDescriptionAttribute(): string
     {
-        if (isset($this->description) && !empty($this->description)) {
+        if (!empty($this->description)) {
 
             $dom = get_dom_document(clean_html($this->description, true, false));
             $images = $dom->getElementsByTagName('img');
@@ -100,32 +107,36 @@ class Blog extends App
                     if ($size) {
                         $image->setAttribute('width', $size[0]);
                         $image->setAttribute('height', $size[1]);
-                        $width = intval($size[0]) . 'px';
+                        $width = (int)$size[0] . 'px';
 
-                        if (intval($size[0]) < 651)
+                        if ((int)$size[0] < 651) {
                             $image->setAttribute('sizes', '(min-width: ' . $width . ') ' . $width . ', 100vw');
-                    } else
-                        array_push($exceptImages, $image);
+                        }
+                    } else {
+                        $exceptImages[] = $image;
+                    }
                 } else {
 
                     $pattern = '~([a-z-]+)\s*:\s*([^;$]+)~si';
                     if (preg_match_all($pattern, $image->getAttribute('style'), $match)) {
                         $style[] = array_combine(
                             array_map('strtolower', $match[1]),
-                            array_map(function ($val) {
+                            array_map(static function ($val) {
                                 return trim($val, '"\' ');
                             }, $match[2])
                         );
                     }
 
-                    if (!$image->hasAttribute('alt'))
+                    if (!$image->hasAttribute('alt')) {
                         $image->setAttribute('alt', 'abc');
+                    }
 
                     $image->setAttribute('width', $style[0]['width']);
                     $image->setAttribute('height', $style[0]['height']);
-                    $width = intval($style[0]['width']) . 'px';
-                    if (intval($style[0]['width']) < 651)
+                    $width = (int)$style[0]['width'] . 'px';
+                    if ((int)$style[0]['width'] < 651) {
                         $image->setAttribute('sizes', '(min-width: ' . $width . ') ' . $width . ', 100vw');
+                    }
                 }
             }
 
@@ -136,34 +147,34 @@ class Blog extends App
             }
 
             return extract_amp_dom_html($dom);
-        } else
-            return '';
+        }
+
+        return '';
     }
 
     protected function getPictureAttribute(): string
     {
-        if (isset($this->image) && !empty($this->image)) {
-            $userAgent = request()->header('User-Agent');
+        if (!empty($this->image)) {
+            $userAgent = request()?->header('User-Agent');
             $imageInfo = pathinfo($this->image);
             $isWebpSupport = true;
 
-            if (stripos($userAgent, 'Chrome') !== false)
-                $isWebpSupport = true;
-            elseif (stripos($userAgent, 'Safari') !== false)
+            if (false !== stripos($userAgent, 'Safari') || false !== stripos($userAgent, "Opera")) {
                 $isWebpSupport = false;
+            }
 
-            if (preg_match('/Opera/i', $userAgent))
-                $isWebpSupport = false;
-
-            if ($imageInfo['extension'] == 'webp') {
-                if ($isWebpSupport)
+            if ($imageInfo['extension'] === 'webp') {
+                if ($isWebpSupport) {
                     return $this->image;
-                else
-                    return $imageInfo['filename'] . '.jpg';
-            } else
-                return $this->image;
-        } else
-            return '';
+                }
+
+                return $imageInfo['filename'] . '.jpg';
+            }
+
+            return $this->image;
+        }
+
+        return '';
     }
 
     public function getTopic(): HasOne
@@ -188,7 +199,7 @@ class Blog extends App
 
     public static function listing(array $conditions = [], array $except = []): LengthAwarePaginator
     {
-        return Blog::where($conditions)
+        return self::where($conditions)
             ->when($except, function ($query) use ($except) {
                 $query->whereNotIn('id', $except);
             })
@@ -213,7 +224,7 @@ class Blog extends App
 
     public static function popularBlogs(bool $isResearch = false, $topicId = null): Collection|array
     {
-        $popularBlog = Blog::where(['is_active' => 1, 'is_research' => (int)$isResearch, 'is_popular' => 1])
+        $popularBlog = self::where(['is_active' => 1, 'is_research' => (int)$isResearch, 'is_popular' => 1])
             ->when($topicId, function ($query) use ($topicId) {
                 $query->where('blog_topic_id', $topicId);
             })
@@ -240,7 +251,7 @@ class Blog extends App
 
         if ($remainingBlog > 0) {
 
-            $remainingPopularBlog = Blog::where(['is_active' => 1, 'is_research' => (int)$isResearch])
+            $remainingPopularBlog = self::where(['is_active' => 1, 'is_research' => (int)$isResearch])
                 ->whereNotIn('id', $popularBlogsIds)
                 ->when($topicId, function ($query) use ($topicId) {
                     $query->where('blog_topic_id', $topicId);
@@ -265,13 +276,14 @@ class Blog extends App
                 ->get(['id', 'category_id', 'software_category_id', 'blog_topic_id', 'blog_type_id', 'title', 'description', 'image', 'banner', 'slug', 'viewed']);
 
             return $popularBlog->merge($remainingPopularBlog);
-        } else
-            return $popularBlog;
+        }
+
+        return $popularBlog;
     }
 
     public static function similarBlog(Blog $blog): Collection|array
     {
-        $blogs = Blog::where([
+        $blogs = self::where([
             'category_id' => $blog->category_id,
             'is_active' => 1,
             'is_research' => 0
@@ -300,7 +312,7 @@ class Blog extends App
 
         if ($remainingBlog > 0) {
 
-            $remainingBlogs = Blog::where([
+            $remainingBlogs = self::where([
                 'category_id' => 1,
                 'is_active' => 1,
                 'is_research' => 0
@@ -326,13 +338,14 @@ class Blog extends App
                 ->get(['id', 'category_id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
 
             return $blogs->merge($remainingBlogs);
-        } else
-            return $blogs;
+        }
+
+        return $blogs;
     }
 
     public static function similarSoftwareBlog(Blog $blog): Collection|array
     {
-        $blogs = Blog::where([
+        $blogs = self::where([
             'software_category_id' => $blog->software_category_id,
             'is_active' => 1,
             'is_research' => 0
@@ -360,12 +373,12 @@ class Blog extends App
                 ->get(['related_categories'])
                 ->first();
 
-            if (isset($relatedCategories->related_categories) && !empty($relatedCategories->related_categories)) {
+            if (!empty($relatedCategories->related_categories)) {
 
                 $relatedCategories = SoftwareCategory::whereIn('slug', $relatedCategories->related_categories)->get(['_id'])->toArray();
                 $relatedCategoryIds = ArrayUtility::extract($relatedCategories, '{n}._id');
 
-                $remainingBlogs = Blog::where([
+                $remainingBlogs = self::where([
                     'is_active' => 1,
                     'is_research' => 0
                 ])
@@ -392,7 +405,7 @@ class Blog extends App
                 if ($remainingBlog > 0) {
 
                     $similarBlogIds = ArrayUtility::extract($similarBlogs, '{n}.id');
-                    $similarRemainingBlogs = Blog::where([
+                    $similarRemainingBlogs = self::where([
                         'is_active' => 1,
                         'is_research' => 0
                     ])
@@ -416,36 +429,37 @@ class Blog extends App
                         ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
 
                     return $similarBlogs->merge($similarRemainingBlogs);
-                } else
-                    return $similarBlogs;
-            } else {
+                }
 
-                $remainingBlogs = Blog::where([
-                    'is_active' => 1,
-                    'is_research' => 0
-                ])
-                    ->where('slug', '!=', $blog->slug)
-                    ->whereNotIn('id', $similarBlogIds)
-                    ->where(function ($query) {
-                        return $query->orWhere('category_id', '<', 0)
-                            ->orWhere('category_id', null);
-                    })
-                    ->with([
-                        'type' => function ($query) {
-                            $query->select(['id', 'name', 'slug'])
-                                ->where('is_active', 1);
-                        },
-                        'softwareCategory' => function ($query) {
-                            $query->select(['name', 'slug']);
-                        }
-                    ])
-                    ->orderBy('publish_date', 'desc')
-                    ->take($remainingBlog)
-                    ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
-
-                return $blogs->merge($remainingBlogs);
+                return $similarBlogs;
             }
-        } else
-            return $blogs;
+
+            $remainingBlogs = self::where([
+                'is_active' => 1,
+                'is_research' => 0
+            ])
+                ->where('slug', '!=', $blog->slug)
+                ->whereNotIn('id', $similarBlogIds)
+                ->where(function ($query) {
+                    return $query->orWhere('category_id', '<', 0)
+                        ->orWhere('category_id', null);
+                })
+                ->with([
+                    'type' => function ($query) {
+                        $query->select(['id', 'name', 'slug'])
+                            ->where('is_active', 1);
+                    },
+                    'softwareCategory' => function ($query) {
+                        $query->select(['name', 'slug']);
+                    }
+                ])
+                ->orderBy('publish_date', 'desc')
+                ->take($remainingBlog)
+                ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
+
+            return $blogs->merge($remainingBlogs);
+        }
+
+        return $blogs;
     }
 }
