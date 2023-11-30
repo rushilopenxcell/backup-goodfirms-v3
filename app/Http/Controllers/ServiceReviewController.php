@@ -105,6 +105,10 @@ class ServiceReviewController extends Controller
     {
         $metaTitle = 'Submit review about services of company';
         $user = CheckSSO::user();
+        if(is_null($user))
+        {
+            return redirect(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'reviewers/systemauth' . '?next=' . urlencode(url()->current()));
+        }
         $current_userId = CheckSSO::user()->id;
         $review = NULL;
 
