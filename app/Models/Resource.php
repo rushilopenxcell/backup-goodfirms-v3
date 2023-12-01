@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Jenssegers\Mongodb\Relations\HasMany;
+use MongoDB\Laravel\Relations\HasMany;
 
 /**
  * Class Resource

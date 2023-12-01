@@ -199,7 +199,7 @@ return [
         App\Providers\CakeHasherServiceProvider::class,
         App\Providers\ValidatorServiceProvider::class,
         Intervention\Image\ImageServiceProvider::class,
-        Jenssegers\Mongodb\MongodbServiceProvider::class,
+        MongoDB\Laravel\MongodbServiceProvider::class,
 
     ],
 
