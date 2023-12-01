@@ -33,6 +33,7 @@ class ServiceReviewController extends Controller
         $current_userId = 0;
         $company = $software = [];
 
+        $next = \request()->next ?? url()->current();
         if (CheckSSO::user())
             $current_userId = CheckSSO::user()->id;
 
@@ -75,7 +76,7 @@ class ServiceReviewController extends Controller
                 return redirect(route('writeReview'))->with('error', 'Profile not found.');
         }
 
-        return view('service-review.index', compact('software', 'company'));
+        return view('service-review.index', compact('software', 'company', 'next'));
     }
 
     public function findFirms(Request $request): JsonResponse|Redirector|RedirectResponse|Application
@@ -107,7 +108,8 @@ class ServiceReviewController extends Controller
         $user = CheckSSO::user();
         if(is_null($user))
         {
-            return redirect(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'reviewers/systemauth' . '?next=' . urlencode(url()->current()));
+           //return redirect(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'reviewers/systemauth' . '?next=' . urlencode(url()->current()));
+            return redirect(route('writeReview', ['id' => $companyId]).'?next=' . urlencode(url()->current()));
         }
         $current_userId = CheckSSO::user()->id;
         $review = NULL;
