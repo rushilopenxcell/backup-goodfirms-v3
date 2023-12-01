@@ -29,7 +29,7 @@ class SoftwareReviewController extends Controller
         if (CheckSSO::user())
             $current_userId = CheckSSO::user()->id;
         else
-            return redirect(env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'reviewers/systemauth' . '?next=' . urlencode(url()->current()));
+            return redirect(route('writeReview', ['id' => $softwareId]).'?next=' . urlencode(url()->current()));
 
 
         if ($softwareId) {
