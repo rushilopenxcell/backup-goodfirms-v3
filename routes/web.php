@@ -161,13 +161,14 @@ Route::middleware(['sso.guest-user'])->prefix('/review')->group(function () {
     Route::get('/findSoftwareFirms', [SoftwareReviewController::class, 'findSoftwareFirms'])->name('review.search.software');
     Route::get('/{id?}', [ServiceReviewController::class, 'index'])->name('writeReview');
 
+    Route::get('/company/add/{companyId}/{id?}', [ServiceReviewController::class, 'companyReview'])->name('company.review.add');
+    Route::get('/software/add/{softwareId}/{id?}', [SoftwareReviewController::class, 'softwareReviewForm'])->name('software.reviewForm');
     Route::middleware(['sso.user'])->group(function () {
 
         /*
          * Company Review
          * 1).
          */
-        Route::get('/company/add/{companyId}/{id?}', [ServiceReviewController::class, 'companyReview'])->name('company.review.add');
         Route::get('/company/rating/{id}', [ServiceReviewController::class, 'companyRatingForm'])->name('companyRatingForm');
         Route::post('/company/rating/{id}', [ServiceReviewController::class, 'companyRating'])->name('company.review.rating');
         Route::get('/reviewer/{id}', [ServiceReviewController::class, 'reviewer'])->name('review.reviewer');
@@ -179,7 +180,7 @@ Route::middleware(['sso.guest-user'])->prefix('/review')->group(function () {
          * Software Review
          * 1).
          */
-        Route::get('/software/add/{softwareId}/{id?}', [SoftwareReviewController::class, 'softwareReviewForm'])->name('software.reviewForm');
+
         Route::post('/software/add/{softwareId}/{id?}', [SoftwareReviewController::class, 'softwareUsage'])->name('software.review.add');
         Route::get('/software/rating/{id}', [SoftwareReviewController::class, 'softwareRatingForm'])->name('software.review.ratingForm');
         Route::post('/software/rating/{id}', [SoftwareReviewController::class, 'softwareRating'])->name('software.review.rating');
