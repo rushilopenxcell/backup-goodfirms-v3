@@ -6,8 +6,8 @@ use Exception;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use MongoDB\BSON\ObjectID;
-use Jenssegers\Mongodb\Eloquent\Model;
-use Jenssegers\Mongodb\Eloquent\Builder as JenssegersEloquentBuilder;
+use MongoDB\Laravel\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Builder as MongoDBEloquentBuilder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
@@ -19,7 +19,7 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
  * @method static EloquentBuilder find($value)
  * @method static EloquentBuilder where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
  * @method static QueryBuilder whereIn($column, $values)
- * @method static JenssegersEloquentBuilder raw($expression)
+ * @method static MongoDBEloquentBuilder raw($expression)
  */
 class MongoApp extends Model
 {
@@ -43,17 +43,21 @@ class MongoApp extends Model
 
     public static function isValidObjectId($id): bool
     {
-        if ($id instanceof ObjectID)
+        if ($id instanceof ObjectID) {
             return true;
+        }
 
         try {
             new ObjectID($id);
             return true;
-        } catch (Exception $e) {
+        } catch (Exception) {
             return false;
         }
     }
 
+    /**
+     * @throws ValidationException
+     */
     protected static function validate_with_prefix(array $data, array $rules, string $error_prefix = '', array $messages = [], array $customAttributes = []): array
     {
         $validator = Validator::make($data, $rules, $messages, $customAttributes);

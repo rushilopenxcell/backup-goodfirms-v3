@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Arr;
 
-class podcastSubscriptions extends App
+class PodcastSubscriptions extends App
 {
     use Notifiable;
 
@@ -29,7 +29,7 @@ class podcastSubscriptions extends App
     protected function message(): Attribute
     {
         return Attribute::make(
-            set: fn ($message) => (!empty($message)) ? preg_replace('#<script(.*?)>(.*?)</script>#is', '', strip_tags($message)) : '',
+            set: static fn ($message) => (!empty($message)) ? preg_replace('#<script(.*?)>(.*?)</script>#is', '', strip_tags($message)) : '',
         );
     }
 

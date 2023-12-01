@@ -19,6 +19,6 @@ class DecodeUrls
 
     protected function decodedRequestUri(string $requestUri = ''): string
     {
-        return rawurldecode($requestUri);
+        return str_replace(' ', '+', rawurldecode($requestUri));
     }
 }
