@@ -40,7 +40,7 @@ class Software extends MongoApp
     public function getReviewAttribute($review): array|null
     {
         if (!empty($review)) {
-            if (!empty($review['client_img'] && $review['client_img'] !== 'default.jpg')) {
+            if (isset($review['client_img']) && !empty($review['client_img'] && $review['client_img'] !== 'default.jpg')) {
                 $review['client_img'] = asset_url('software/reviews/' . rawurlencode($review['client_img']), true);
             }
             else {
