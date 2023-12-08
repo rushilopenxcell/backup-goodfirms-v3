@@ -268,4 +268,6 @@ Route::get('/software_reviews/add/{softwareSlug}/{id?}', [SoftwareReviewControll
 
 Route::middleware(['sso.admin'])->group(function () {
     Route::get('/clear-cache', [StaticPagesController::class, 'clearCache']);
+    Route::get('/export/feature-software', [SoftwareListingController::class, 'exportFeatureSoftware'])->name('exportFeatureSoftware');
+    Route::get('/export/custom-rank', [SoftwareListingController::class, 'exportCustomRankSoftware'])->name('exportCustomRankSoftware');
 });
