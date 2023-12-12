@@ -78,7 +78,7 @@ return [
         'SuccessStorySubscriptions' => 'jin@goodfirms.co',
         'ResearchPartner' => 'survey@goodfirms.co',
         'ResearchSubscription' => 'survey@goodfirms.co',
-        'BlogSubscription' => 'info@goodfirms.co',
+        'BlogSubscription' => 'survey@goodfirms.co',
         'ReviewSubmission' => [
             'service' => 'geet@goodfirms.com',
             'software' => 'eric@goodfirms.com'
