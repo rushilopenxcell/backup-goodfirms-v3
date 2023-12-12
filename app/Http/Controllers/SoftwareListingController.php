@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Software;
-use App\Models\SoftwareCategory;
 use Illuminate\Http\Request;
+use App\Models\SoftwareCategory;
 use Illuminate\Routing\Redirector;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -15,8 +15,9 @@ class SoftwareListingController extends Controller
 {
     public function index(string $categorySlug = '', string $extra = ''): View|Factory|Redirector|RedirectResponse|Application
     {
-        if( $extra )
+        if( $extra ) {
             return redirect('/software/' . $extra);
+        }
 
         $softwareCategory = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
         $software = Software::where([
@@ -28,10 +29,12 @@ class SoftwareListingController extends Controller
             ->with('softwareUrl')
             ->paginate(34);
 
-        if ($softwareCategory->related_categories)
+        if ($softwareCategory->related_categories) {
             $relatedCategories = SoftwareCategory::whereIn('slug', $softwareCategory->related_categories)->get();
-        else
+        }
+        else {
             $relatedCategories = null;
+        }
 
         $last_update = Software::getLatestUpdatedRecord($softwareCategory);
 
@@ -46,7 +49,7 @@ class SoftwareListingController extends Controller
         return view('software-listing.index');
     }
 
-    public function filterList(Request $request,$categorySlug)
+    public function filterList(Request $request,$categorySlug): \Illuminate\Foundation\Application|View|Factory|Redirector|Application|RedirectResponse
     {
         if ($request->ajax()) {
 
@@ -54,8 +57,8 @@ class SoftwareListingController extends Controller
             $this->set('softwareCategory', $softwareCategory);
             return view('software-listing.partials.filterList');
 
-        } else
-            return redirect(route('home'));
-    }
+        }
 
+        return redirect(route('home'));
+    }
 }
