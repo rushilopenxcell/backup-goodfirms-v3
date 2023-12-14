@@ -253,7 +253,7 @@ h3 a:hover,h3 a:focus,h3:hover span,h3:focus span,h3:hover a,h3:focus a,h3 span:
 summary.pointer{cursor:pointer}
 .faq-questions-header {display: flex;padding: 25px 15px 25px 0;justify-content: space-between;}
 .faq-questions-group .faq-question:first-child .faq-questions-header{padding-top:15px}
-.faq-questions-title{font-size:22px;padding-right: 20px;}
+.faq-questions-title{font-size:22px;padding-right: 20px;font-weight: 400;margin: 0;}
 details > summary::-webkit-details-marker, details > summary::marker {display: none;content: "";}
 
 .faq-chevron {width: 16px;height: 16px;margin-top:8px;}
