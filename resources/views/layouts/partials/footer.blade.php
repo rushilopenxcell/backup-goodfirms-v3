@@ -41,7 +41,7 @@
                     </div>
                     <div class="footer-menu footer-about-wrapper">
                         <div class="footer-lists">
-                            <span class="list-title">About</span>
+                            <h5 class="list-title">About</h5>
                             <ul class="no-padding">
                                 <li><a href="{{ route('static.why-goodfirms') }}">Why GoodFirms</a></li>
                                 <li><a href="{{ route('help-center') }}">Contact Us</a></li>
@@ -53,7 +53,7 @@
                     </div>
                     <div class="footer-menu flex footer-business-wrapper">
                         <div class="footer-lists">
-                            <span class="list-title">For User</span>
+                            <h5 class="list-title">For User</h5>
                             <ul class="no-padding">
                                 <li><a href="{{ route('static.research-methodology') }}">Research Methodology</a></li>
                                 <li><a href="{{ route('serviceDirectory') }}">Find Services</a></li>
@@ -65,7 +65,7 @@
                             </ul>
                         </div>
                         <div class="footer-lists">
-                            <span class="list-title">For Business</span>
+                            <h5 class="list-title">For Business</h5>
                             <ul class="no-padding">
                                 @php
                                     $userSignupUrl = get_user_signup_url();

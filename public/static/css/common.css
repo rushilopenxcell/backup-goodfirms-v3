@@ -235,7 +235,7 @@ footer{background:#00174A;padding-top:80px;content-visibility: auto;contain-intr
 .goodfirms-address{width:248px}
 .footer-menu{text-transform:uppercase}
 .footer-lists{margin-left:130px}
-.list-title {opacity: 0.3;font-size: 20px;color: #FFFFFF;padding-bottom:33px;font-weight: 600;line-height:normal;display:block}
+.list-title {opacity: 0.3;font-size: 20px;color: #FFFFFF;padding-bottom:33px;font-weight: 600;line-height:normal;display:block;margin:0}
 .footer-lists li{line-height:36px}
 .footer-lists li a{color:var(--white);}
 .footer-lists li a:hover{color:#a3c0f3}
