@@ -87,7 +87,7 @@
                                     <details class="faq-expandable-details" {{ ( $counter == 0 ) ? 'open' : '' }}>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">{!! $question !!}</span>
+                                                <h3 class="faq-questions-title" itemprop="name">{!! $question !!}</h3>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
