@@ -72,7 +72,7 @@
                                         @enderror
                                     </div>
                                     <div class="form-group">
-                                        <label for="position">What is your position in your company?</label>
+                                        <label for="position" class="required">What is your position in your company?</label>
                                         <input type="text" class="form-control" id="position" maxlength="100" name="position" value="{{ ($review->position ?? $reviewer->position) ?? "" }}" placeholder="Enter your job position">
                                         @error('position')
                                         <label for="position" class="error">{{ $message }}</label>
