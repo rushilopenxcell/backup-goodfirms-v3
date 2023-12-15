@@ -53,7 +53,7 @@ $("#review-product").validate({
             maxlength: 150,
         },
         "position": {
-            required: false,
+            required: true,
             maxlength: 100,
         },
         "location": {
@@ -93,6 +93,7 @@ $("#review-product").validate({
             maxlength: "Please enter max. 150 characters",
         },
         "position": {
+            required: "Please write your position in your company",
             maxlength: "Please enter max. 100 characters",
         },
         "location": {
