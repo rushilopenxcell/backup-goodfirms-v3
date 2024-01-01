@@ -93,7 +93,7 @@ class Listing extends App
 
     public static function regularListSearch($menu, $sectionSlug, $slug): array
     {
-        $limit = 49;
+        $limit = 51;
         $companiesList = [];
         $focusId = $menu['focus_id'];
         $parentFocusId = $focusId; // for main category, country, state and city it should be 0
@@ -217,7 +217,7 @@ class Listing extends App
 
     public static function childListSearch($menu, $sectionSlug, $slug, $childSlug): array
     {
-        $limit = 49;
+        $limit = 51;
         $companiesList = $condition = [];
         $focusId = $menu['focus_id'];
         $parentFocusId = $menu['parent_focus_id'];
@@ -338,7 +338,7 @@ class Listing extends App
 
     public static function industryListSearch($industryMenu): array
     {
-        $limit = 49;
+        $limit = 51;
         $categoryId = $industryMenu['category_id'];
         $industryId = $industryMenu['industry_id'];
         $condition  = [
