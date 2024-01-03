@@ -63,14 +63,20 @@ class Listing extends App
         );
     }
 
-    public static function localOrderBYField(): array
+    public static function localOrderBYField($isFeatureCategoryShortEnable = false): array
     {
         if (request()?->query('sort_by') === '1') {
             $local['orderBy'] = '`average_review_categories`.`total` desc, `average_review_categories`.`final_average_rating` desc, `average_review_categories`.`total_reviews` desc, ';
             $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
         }
         else {
-            $local['orderBy'] = '`company_sponsor_categories`.`is_sponsor` desc, `company_sponsor_categories`.`rank` asc, `company_sponsor_categories`.`global` asc, `company_feature_categories`.`featured` desc, case when `custom_research_score` > `users_foci`.`research_score` then `custom_research_score` else `users_foci`.`research_score` end desc, ';
+
+            if ($isFeatureCategoryShortEnable) {
+                $local['orderBy'] = '`company_sponsor_categories`.`is_sponsor` desc, `company_sponsor_categories`.`rank` asc, `company_sponsor_categories`.`global` asc, `company_feature_categories`.`featured` desc, case when `custom_research_score` > `users_foci`.`research_score` then `custom_research_score` else `users_foci`.`research_score` end desc, ';
+            } else {
+                $local['orderBy'] = '`company_sponsor_categories`.`is_sponsor` desc, `company_sponsor_categories`.`rank` asc, `company_sponsor_categories`.`global` asc, case when `custom_research_score` > `users_foci`.`research_score` then `custom_research_score` else `users_foci`.`research_score` end desc, ';
+            }
+
             $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage', 'users_foci.research_score', 'company_custom_research_scores.research_score as custom_research_score');
         }
 
@@ -101,8 +107,13 @@ class Listing extends App
         $sectionId = $menu['section_id'];
         $locationQuery = ''; //use this variable for country,state and city join condition
         $stateId = $cityId = 0;
+        $isFeatureCategoryShortEnable = false;
 
-        ['fields' => $fields, 'orderBy' => $orderBy] = self::localOrderBYField();
+        if (!empty($slug) && ($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city')) {
+            $isFeatureCategoryShortEnable = true;
+        }
+
+        ['fields' => $fields, 'orderBy' => $orderBy] = self::localOrderBYField($isFeatureCategoryShortEnable);
 
         $joinParent = 1;
         if (!empty($slug)) {
@@ -227,8 +238,13 @@ class Listing extends App
         $stateId = $cityId = 0;
         $locationQuery = $sectionSlug; //use this variable for country,state and city join condition
         $countrySlug = '';
+        $isFeatureCategoryShortEnable = false;
 
-        ['fields' => $fields, 'orderBy' => $orderBy] = self::localOrderBYField();
+        if ($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city') {
+            $isFeatureCategoryShortEnable = true;
+        }
+
+        ['fields' => $fields, 'orderBy' => $orderBy] = self::localOrderBYField($isFeatureCategoryShortEnable);
 
         if ($sectionSlug === 'country') {
 
