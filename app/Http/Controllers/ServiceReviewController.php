@@ -9,6 +9,7 @@ use App\Models\Review;
 use App\Models\Country;
 use App\Models\Industry;
 use App\Models\Software;
+use App\Models\UsersFocus;
 use Illuminate\Http\Request;
 use App\Models\CompanyProfile;
 use App\Models\SoftwareReview;
@@ -25,6 +26,7 @@ use Illuminate\Contracts\Foundation\Application;
 use App\Notifications\User\ReviewSubmitted as UserReviewNotification;
 use App\Notifications\Admin\ReviewSubmitted as AdminReviewNotification;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\DB;
 
 class ServiceReviewController extends Controller
 {
@@ -213,6 +215,10 @@ class ServiceReviewController extends Controller
     public function companyRating(ServiceRatingForm $request, $reviewId): RedirectResponse
     {
         $review = Review::where('id', $reviewId)->where('user_id', CheckSSO::user()->id)->first();
+        $usersFocus = UsersFocus::select(['category_id','focus_id',DB::raw("'$review->id' as review_id")])->whereIn('category_id',$request->get('category_id'))->where('company_profile_id', $review->company_profile_id)->where('is_parent',0)->get()->toArray();
+
+        DB::table('review_foci')->where('review_id', $review->id)->delete();
+        DB::table('review_foci')->insert($usersFocus);
 
         if(empty($review))
             return redirect()->route('writeReview')->with('error', 'Invalid review');
