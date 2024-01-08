@@ -111,7 +111,8 @@ class HelpCenterController extends Controller
 
         if(!empty($type) && $type == 'platform')
             $companyProfiles = $companyProfiles->whereHas('user', function($query) {
-                $query->whereIn('user_address', config('global.LOCAL_IP_ADDRESSES', []));
+//                $query->whereIn('user_address', config('global.LOCAL_IP_ADDRESSES', []));
+                $query->where('is_goodfirms_registered', '=', 1);
             });
 
         $data['hits'] = $companyProfiles->orderBy('company_name', 'asc')
