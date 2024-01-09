@@ -118,9 +118,9 @@ Route::post('/report/visit-website', [ReportController::class, 'visitWebsite'])-
 /*
  * LeaderMatrix
  */
-Route::get('/research/{categorySlug}/{childSlug?}', [LeaderMatrixController::class, 'researchListing'])->where('categorySlug', 'seo-agencies');
-Route::get('/research/{serviceSlug}/{menuSlug?}/{childSlug?}', [LeaderMatrixController::class, 'research'])->where('serviceSlug', 'ecommerce-development-companies|game-development-companies|implementation-services|devops-companies|bot-development|robotic-process-automation|supply-chain-logistics-companies|web-hosting-companies|progressive-web-app|hosting|cloud-computing-companies|software-testing-companies|business-services|translation-services-companies|it-services|bpo|rpo|admin|writing|law-firms|engineering|animation-multimedia|advertising-companies|big-data-analytics|artificial-intelligence|augmented-virtual-reality|internet-of-things|web3-development-companies');
-Route::get('/research/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [LeaderMatrixController::class, 'oldResearchListing'])->where('categorySlug', 'app-development|top-software-developers|top-web-developers|top-mobile-app-designers|top-web-designers|top-digital-marketing-agencies|list-blockchain-technology-companies');;
+Route::get('/research/{categorySlug}/{childSlug?}', [LeaderMatrixController::class, 'researchListing'])->where('categorySlug', 'seo-agencies')->name('leaderMatrix.researchListing');
+Route::get('/research/{serviceSlug}/{menuSlug?}/{childSlug?}', [LeaderMatrixController::class, 'research'])->where('serviceSlug', 'ecommerce-development-companies|game-development-companies|implementation-services|devops-companies|bot-development|robotic-process-automation|supply-chain-logistics-companies|web-hosting-companies|progressive-web-app|hosting|cloud-computing-companies|software-testing-companies|business-services|translation-services-companies|it-services|bpo|rpo|admin|writing|law-firms|engineering|animation-multimedia|advertising-companies|big-data-analytics|artificial-intelligence|augmented-virtual-reality|internet-of-things|web3-development-companies')->name('leaderMatrix.research');
+Route::get('/research/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [LeaderMatrixController::class, 'oldResearchListing'])->where('categorySlug', 'app-development|top-software-developers|top-web-developers|top-mobile-app-designers|top-web-designers|top-digital-marketing-agencies|list-blockchain-technology-companies')->name('leaderMatrix.oldResearchListing');
 
 /*
  * Company Listing Recommendation
