@@ -969,6 +969,10 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
 
 .icon-wrapper{position:relative}
 
+
+.introduction-text ul li{position:relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
+.introduction-text ul li::before{background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg)  0 1px no-repeat;height: 14px;width: 10px;position: absolute;left:0;content: "";top: 5px}
+
 @media (max-width:1079px) {
     .lm-companies-detail-wrapper .lm-item-core-type {
         gap:12px
