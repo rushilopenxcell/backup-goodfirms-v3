@@ -17,14 +17,11 @@ class NoIndexComposer
     {
         $isNoFollow = false;
 
-        if(!is_null(request()->route())) {
+        if(!is_null(request()?->route())) {
 
-            $routeNameList = ['blog.service.category', 'blog.software.category', 'software.compare', 'software.compare.search', 'service.filter', 'software.filter', 'research.service.category', 'research.software.category'];
-            if(in_array(request()->route()->getName(), $routeNameList)) {
-
-                $viewData = $view->gatherData();
-                $isPopularComparisons = Arr::get($viewData, 'isPopularComparisons', false);
-                $isNoFollow = ($isPopularComparisons) ? false : true;
+            $routeNameList = ['blog.service.category', 'blog.software.category', 'software.compare', 'software.compare.search', 'service.filter', 'software.filter', 'research.service.category', 'research.software.category', 'leaderMatrix.researchListing', 'leaderMatrix.research', 'leaderMatrix.oldResearchListing'];
+            if(in_array(request()?->route()?->getName(), $routeNameList, true)) {
+                $isNoFollow = !Arr::get($view->gatherData(), 'isPopularComparisons', false);
             }
         }
 

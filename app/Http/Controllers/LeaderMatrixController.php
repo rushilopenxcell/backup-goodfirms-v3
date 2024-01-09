@@ -33,17 +33,19 @@ class LeaderMatrixController extends Controller
                 'slug' => $serviceSlug
             ];
 
-            if ($childSlug)
+            if ($childSlug) {
                 $conditions = [
                     'slug' => $childSlug,
                     'category_slug' => $serviceSlug,
                     'parent_focus_slug' => $menuSlug
                 ];
-            else if ($menuSlug)
+            }
+            else if ($menuSlug) {
                 $conditions = [
                     'slug' => $menuSlug,
                     'category_slug' => $serviceSlug
                 ];
+            }
         }
 
         $menu = $menu->where($conditions)->first();
@@ -60,18 +62,17 @@ class LeaderMatrixController extends Controller
                 $slug = $menu->parent_focus_slug;
                 $subSlug = $menu->slug;
                 return $this->_mobileFocusResearch($sectionSlug, $categorySlug, $slug, $subSlug);
-            } else {
-
-                $slug = '';
-                if ($menuSlug)
-                    $slug = $menu->slug;
-
-                return $this->_mobileFocusResearch($sectionSlug, $categorySlug, $slug);
             }
-        } else
-            abort(404);
 
-        return null;
+            $slug = '';
+            if ($menuSlug) {
+                $slug = $menu->slug;
+            }
+
+            return $this->_mobileFocusResearch($sectionSlug, $categorySlug, $slug);
+        }
+
+        abort(404);
     }
 
     //for seo urls
@@ -89,11 +90,12 @@ class LeaderMatrixController extends Controller
                 'slug' => $categorySlug
             ];
 
-            if ($childSlug)
+            if ($childSlug) {
                 $conditions = [
                     'slug' => $childSlug,
                     'parent_focus_slug' => $categorySlug
                 ];
+            }
 
             $menu = $menu->where($conditions)->first();
 
@@ -112,10 +114,12 @@ class LeaderMatrixController extends Controller
                 $this->set('listingType', 'researchListing');
 
                 return $this->_mobileFocusResearch($sectionSlug, $categorySlug, $slug, $subSlug);
-            } else
-                return redirect()->back();
-        } else
+            }
+
             return redirect()->back();
+        }
+
+        return redirect()->back();
     }
 
     public function oldResearchListing($sectionSlug = '', $categorySlug = '', $slug = '', $childSlug = ''): Factory|View|Application|null
