@@ -35,13 +35,16 @@ return [
             'description' => 'Here is a page dedicated to the frequently asked questions of GoodFirms\' clients and visitors. Get to know the quick answers related to routine queries received.'
         ],
         'pricing' => [
-            'title' => 'Pricing - GoodFirms',
+            'title' => 'Pricing | GoodFirms',
             'keywords' => '',
             'description' => 'Here is the sponsor pricing list for your suitable sponsorship package.'
         ],
         'privacy' => [
             'title' => 'Privacy Policy of GoodFirms',
             'description' => 'At GoodFirms your privacy is important. It is committed to respecting your privacy and protecting your personally-identifiable information.'
+        ],
+        'terms' => [
+            'title' => 'Terms of Service | GoodFirms',
         ],
         'vendors' => [
             'title' => 'Get listed on GoodFirms',
