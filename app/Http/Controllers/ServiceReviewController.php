@@ -215,11 +215,6 @@ class ServiceReviewController extends Controller
     public function companyRating(ServiceRatingForm $request, $reviewId): RedirectResponse
     {
         $review = Review::where('id', $reviewId)->where('user_id', CheckSSO::user()->id)->first();
-        $usersFocus = UsersFocus::select(['category_id','focus_id',DB::raw("'$review->id' as review_id")])->whereIn('category_id',$request->get('category_id'))->where('company_profile_id', $review->company_profile_id)->where('is_parent',0)->get()->toArray();
-
-        DB::table('review_foci')->where('review_id', $review->id)->delete();
-        DB::table('review_foci')->insert($usersFocus);
-
         if(empty($review))
             return redirect()->route('writeReview')->with('error', 'Invalid review');
         else {
@@ -229,6 +224,12 @@ class ServiceReviewController extends Controller
             elseif ($review->publish_status == 2)
                 return redirect()->route('writeReview')->with('error', trans('messages.company_review_reject'));
         }
+
+        $usersFocus = UsersFocus::select(['category_id','focus_id',DB::raw("'$review->id' as review_id")])->whereIn('category_id',$request->get('category_id'))->where('company_profile_id', $review->company_profile_id)->where('is_parent',0)->get()->toArray();
+
+        DB::table('review_foci')->where('review_id', $review->id)->delete();
+        DB::table('review_foci')->insert($usersFocus);
+
 
         $review->addOrUpdate($request->all(), CheckSSO::user());
 
