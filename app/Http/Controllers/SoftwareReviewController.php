@@ -77,7 +77,7 @@ class SoftwareReviewController extends Controller
 
                 $review = SoftwareReview::where('_id', $id)->where('user_id', (string)CheckSSO::user()->id)->where('is_active', 0)->first();
                 if (is_null($review))
-                    return redirect()->route('software.reviewForm', ['softwareId' => $softwareId])->with('error', 'Invalid ID');
+                    return redirect()->route('software.reviewForm', ['softwareId' => $softwareId])->with('error', 'Invalid review');
                 else    {
 
                     if (isset($review['integrate_software']) && !empty($review['integrate_software']))
@@ -144,7 +144,7 @@ class SoftwareReviewController extends Controller
 
                 $review = SoftwareReview::where('_id', $id)->where('is_active', 0)->where('user_id', (string)$current_userId)->first();
                 if (is_null($review))
-                    return redirect()->route('software.reviewForm', ['softwareId', $softwareId])->with('error', 'Invalid Id');
+                    return redirect()->route('software.reviewForm', ['softwareId', $softwareId])->with('error', 'Invalid Review');
             } else {
 
                 if (SoftwareReviewRequest::where('software_review_id', '0')->where('token', (string)base64_decode($id))->exists()) {
@@ -263,6 +263,10 @@ class SoftwareReviewController extends Controller
     public function updateUsage(SoftwareUsageForm $request, $id): RedirectResponse
     {
         $review = SoftwareReview::where('_id', new ObjectId($id))->first();
+
+        if (is_null($review))
+            return redirect(route('writeReview'))->with('error', 'Invalid review');
+
         $review->addOrUpdate($request->all(), CheckSSO::user());
 
         return redirect()->route('software.review.ratingForm', ['id' => $review->_id]);
