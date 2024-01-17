@@ -123,7 +123,7 @@
                 </tr>
                 <tr>
                     <td style="text-align:center; font-size:12px; color: #23496d; padding: 0 25px 25px;">
-                        GoodFirms, 205 E Harmon Ave, apt 904, Las Vegas, NV - 89169, United States
+                        GoodFirms, 304 S. Jones Blvd #520 Las Vegas, NV 89107, United States
                     </td>
                 </tr>
                 </tfoot>
