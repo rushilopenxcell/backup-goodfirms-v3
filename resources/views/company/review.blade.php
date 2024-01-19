@@ -104,17 +104,13 @@
                 @endif
 
                 @php
-                    if( $review->user_id > 0 ) {
+                    if( $review->hidden_identity <= 2 ) {
                         $img = $review->client_img;
-                        $image = !empty( $img ) ? $img : 'default.jpg';
-                        $src = asset_url('reviewers/' . rawurlencode( $image ), true); //TODO:
                     } else {
-
-                        if( isset( $img ) && ( $img != 'default.jpg' ) )
-                            $src = asset_url('software/reviews/' . rawurlencode( $img ), true);
-                        else
-                            $src = asset_url('profile/thumb/' . rawurlencode( 'default.jpg' ), true);
+                        //https://assets.goodfirms.co/assets/img/default-reviewer.svg
+                        $img = asset_url('assets/img/' . rawurlencode( 'default-reviewer.svg' ), true);
                     }
+
                     if( $review->project_summary )
                         $description = nl2br( $review->project_summary );
                     else
@@ -131,7 +127,7 @@
                     <div class="social-share-wrapper"
                          data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
                          data-url="{{ 'https://www.goodfirms.co/company/' . $company->slug }}"
-                         data-img="{{ $src }}"
+                         data-img="{{ $img }}"
                          data-desc="{{ $temp }}">
                         <button type="button" id="fbShareBtn" class="facebook-share-btn custom_tooltip" data-content="<i>Facebook</i>"></button>
                         <button type="button" id="lnShareBtn" class="linkedin-share-btn custom_tooltip" data-content="<i>Linkedin</i>"></button>
