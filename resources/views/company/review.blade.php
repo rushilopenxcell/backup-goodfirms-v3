@@ -104,6 +104,17 @@
                 @endif
 
                 @php
+                    if( $review->user_id > 0 ) {
+                        $img = $review->client_img;
+                        $image = !empty( $img ) ? $img : 'default.jpg';
+                        $src = asset_url('reviewers/' . rawurlencode( $image ), true); //TODO:
+                    } else {
+
+                        if( isset( $img ) && ( $img != 'default.jpg' ) )
+                            $src = asset_url('software/reviews/' . rawurlencode( $img ), true);
+                        else
+                            $src = asset_url('profile/thumb/' . rawurlencode( 'default.jpg' ), true);
+                    }
                     if( $review->project_summary )
                         $description = nl2br( $review->project_summary );
                     else
@@ -118,14 +129,14 @@
                 <div class="review-share">
                     <h3>Share it on</h3>
                     <div class="social-share-wrapper"
-                         data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->client_name) . " for " . $company->company_name }}"
+                         data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
                          data-url="{{ 'https://www.goodfirms.co/company/' . $company->slug }}"
-                         data-img="{{ $review->client_img }}"
+                         data-img="{{ $src }}"
                          data-desc="{{ $temp }}">
                         <button type="button" id="fbShareBtn" class="facebook-share-btn custom_tooltip" data-content="<i>Facebook</i>"></button>
                         <button type="button" id="lnShareBtn" class="linkedin-share-btn custom_tooltip" data-content="<i>Linkedin</i>"></button>
                         <a rel="nofollow reference external" class="twitter-share-btn custom_tooltip" data-content="<i>Twitter</i>"
-                           href="https://twitter.com/intent/tweet?url={{ route('company.profile', ['slug' => $company->slug]) }}&text={{ urlencode( addslashes( $review->conclusion ) ) }} - Reviewed by {{ $review->client_name }}"></a>
+                           href="https://twitter.com/intent/tweet?url={{ route('company.profile', ['slug' => $company->slug]) }}&text={{ urlencode( addslashes( $review->conclusion ) ) }} - Reviewed by {{ $review->hidden_identity <= 2?  $review->client_name : 'Anonymous' }}"></a>
                     </div>
                 </div>
             </div>
@@ -149,10 +160,10 @@
                             <p>{{ $review->project_name }}</p>
                         </div>
                     @endif
-                    @if($review->category)
+                    @if($review->categories()->exists())
                         <div class="project-info">
                             <h3>What service was provided as part of the project?</h3>
-                            <p>{{ $review->category->name }}</p>
+                            <p>{{ implode(', ', $review->categories()->pluck('name')->toArray()) }}</p>
                         </div>
                     @endif
                     @if($review->project_summary)
@@ -202,8 +213,10 @@
                             <p class="company-response">{{ $review->response }}</p>
                         </div>
                     </div>
+                    @if($review->response_date)
                     <div
-                        class="response-date">{{ \Carbon\Carbon::parse($review->publish_date)->diffInYears() < 1 ? 'Posted ' . \Carbon\Carbon::parse($review->publish_date)->diffForHumans() : 'Posted on ' . \Carbon\Carbon::parse($review->publish_date)->format('M d, Y') }}</div>
+                        class="response-date">{{ \Carbon\Carbon::parse($review->response_date)->diffInYears() < 1 ? 'Posted ' . \Carbon\Carbon::parse($review->response_date)->diffForHumans() : 'Posted on ' . \Carbon\Carbon::parse($review->response_date)->format('M d, Y') }}</div>
+                    @endif
                 </div>
             @endif
         </div>

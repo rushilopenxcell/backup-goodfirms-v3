@@ -125,4 +125,9 @@ class Review extends App
     {
         return $this->belongsTo(CompanyProfile::class, 'company_profile_id');
     }
+
+    function industry(): BelongsTo
+    {
+        return $this->belongsTo(Industry::class, 'industry_id');
+    }
 }
