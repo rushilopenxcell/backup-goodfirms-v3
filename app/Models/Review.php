@@ -71,6 +71,7 @@ class Review extends App
 
     public function addOrUpdate(array $data, $user = null, $company = null)
     {
+        dd($data);
         //$this->reviewer_id = $this->reviewer_id ?? ($user->id ?? 0);
         $this->user_id = $this->user_id ?? ($user->id ?? 0); //ReviewerMerge
         $this->project_name = array_key_exists('project_name', $data)? $data['project_name'] : ($this->project_name ?? "");
