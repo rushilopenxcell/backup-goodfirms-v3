@@ -7,6 +7,6 @@ class Industry extends App
 
     function reviews()
     {
-        return $this->hasMany(Review::class, 'interview_id');
+        return $this->hasMany(Review::class, 'industry_id');
     }
 }
