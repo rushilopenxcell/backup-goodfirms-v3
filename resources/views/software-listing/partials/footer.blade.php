@@ -11,7 +11,7 @@
         $buyersQuestions = $buyersAnswers = $faqQuestions = $faqAnswers = [];
         $isBuyresGuide = $isFaqs = $isRelatedCategories = false;
         $buyersBG = $faqsBG = $relatedBG = 'system-bg';
-        if(!in_array($softwareCategory->slug, array('workflow-management-software', 'data-visualization-software', 'accounting-software','app-development-software', 'school-management-software',  'learning-management-system-software', 'email-marketing-software', 'live-chat-software',  'video-making-software', 'video-conferencing-software', 'rental-software', 'call-tracking-software', 'mind-mapping-software', 'reservation-software', 'training-software', 'appointment-scheduling-software', 'scheduling-software', 'collaboration-software', 'applicant-tracking-software', 'warehouse-management-software','erp-software','marketing-automation-software', 'point-of-sale-software', 'business-intelligence-software','project-management-software','artificial-intelligence-software','crm-software','shipping-software','ecommerce-software')))
+        if(!in_array($softwareCategory->slug, array('workflow-management-software', 'data-visualization-software', 'accounting-software','app-development-software', 'school-management-software',  'learning-management-system-software', 'email-marketing-software', 'live-chat-software',  'video-making-software', 'video-conferencing-software', 'rental-software', 'call-tracking-software', 'mind-mapping-software', 'reservation-software', 'training-software', 'appointment-scheduling-software', 'scheduling-software', 'collaboration-software', 'applicant-tracking-software', 'warehouse-management-software','erp-software', 'point-of-sale-software', 'business-intelligence-software','project-management-software','artificial-intelligence-software','shipping-software','ecommerce-software')))
         {
             if((isset($softwareCategory->question) && !empty($softwareCategory->question)) && (isset($softwareCategory->answer) && !empty($softwareCategory->answer)))
             {
@@ -21,7 +21,7 @@
                      $isBuyresGuide = true;
             }
         }
-        if(!in_array($softwareCategory->slug, array('workflow-management-software', 'marketing-automation-software', 'learning-management-system-software', 'email-marketing-software', 'live-chat-software', 'business-intelligence-software', 'collaboration-software','project-management-software','crm-software','shipping-software','ecommerce-software')))
+        if(!in_array($softwareCategory->slug, array('workflow-management-software', 'learning-management-system-software', 'email-marketing-software', 'live-chat-software', 'business-intelligence-software', 'collaboration-software','project-management-software','crm-software','shipping-software','ecommerce-software')))
         {
             if(isset($softwareCategory->faq_question) && !empty($softwareCategory->faq_question) && isset($softwareCategory->faq_answer) && !empty($softwareCategory->faq_answer))
             {
