@@ -21,7 +21,7 @@
                      $isBuyresGuide = true;
             }
         }
-        if(!in_array($softwareCategory->slug, array('workflow-management-software', 'learning-management-system-software', 'email-marketing-software', 'live-chat-software', 'business-intelligence-software', 'collaboration-software','project-management-software','crm-software','shipping-software','ecommerce-software')))
+        if(!in_array($softwareCategory->slug, array('workflow-management-software', 'learning-management-system-software', 'email-marketing-software', 'live-chat-software', 'business-intelligence-software', 'collaboration-software','project-management-software','shipping-software','ecommerce-software')))
         {
             if(isset($softwareCategory->faq_question) && !empty($softwareCategory->faq_question) && isset($softwareCategory->faq_answer) && !empty($softwareCategory->faq_answer))
             {
