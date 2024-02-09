@@ -156,10 +156,10 @@
                             <p>{{ $review->project_name }}</p>
                         </div>
                     @endif
-                    @if($review->categories()->exists())
+                    @if(isset($review->categories) && count($review->categories))
                         <div class="project-info">
                             <h3>What service was provided as part of the project?</h3>
-                            <p>{{ implode(', ', $review->categories()->pluck('name')->toArray()) }}</p>
+                            <p>{{ implode(', ', $review->categories->pluck('name')->toArray()) }}</p>
                         </div>
                     @endif
                     @if($review->project_summary)

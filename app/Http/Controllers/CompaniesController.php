@@ -47,7 +47,11 @@ class CompaniesController extends Controller
         }
 
         $featuredReview = $company->featured_review() ?? null;
-        $nonFeaturedReviews = $company->reviews() ?? null;
+        if($featuredReview)
+            $featuredReview = $featuredReview->with('categories:id,name');
+        $nonFeaturedReviews = $company->reviews()->with('categories:id,name') ?? null;
+
+        $reviewsCategoryIds = array_unique($nonFeaturedReviews->pluck('category_id')->toArray()) ?? [];
 
         if ((request()->has('sort_by') && !empty(request('sort_by')) || (request()->has('filter_by_service') && !empty(request('filter_by_service'))))) {
 
@@ -87,9 +91,9 @@ class CompaniesController extends Controller
         list('metaTitle' => $metaTitle, 'metaDescription' => $metaDescription) = CompanyProfile::getCompanyMetaDetails($company, $featuredReview, $nonFeaturedReviews);
 
         if (request()->ajax())
-            return view('company.reviews', compact('company', 'userFoci', 'nonFeaturedReviews'));
+            return view('company.reviews', compact('company', 'userFoci', 'nonFeaturedReviews', 'reviewsCategoryIds'));
         else
-            return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'keyClients', 'certificates', 'companyPortfolio', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
+            return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'keyClients', 'certificates', 'companyPortfolio', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
     }
 
     public function resourceDownload(string $slug = ''): Response|StreamedResponse|Application|RedirectResponse|ResponseFactory
