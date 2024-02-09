@@ -161,7 +161,7 @@ class CompanyProfile extends App
 
     function featured_review(): Model|HasMany|null
     {
-        return $this->text_reviews()->where('is_featured', 1)->first();
+        return $this->text_reviews()->where('is_featured', 1);
     }
 
     function non_featured_reviews(): HasMany

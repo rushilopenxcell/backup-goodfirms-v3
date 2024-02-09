@@ -48,9 +48,8 @@ class CompaniesController extends Controller
 
         $featuredReview = $company->featured_review() ?? null;
         if($featuredReview)
-            $featuredReview = $featuredReview->with('categories:id,name');
+            $featuredReview = $featuredReview->with('categories:id,name')->first();
         $nonFeaturedReviews = $company->reviews()->with('categories:id,name') ?? null;
-
         $reviewsCategoryIds = array_unique($nonFeaturedReviews->pluck('category_id')->toArray()) ?? [];
 
         if ((request()->has('sort_by') && !empty(request('sort_by')) || (request()->has('filter_by_service') && !empty(request('filter_by_service'))))) {
