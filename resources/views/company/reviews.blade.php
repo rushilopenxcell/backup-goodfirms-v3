@@ -32,7 +32,7 @@
                                     Services
                                 </li>
                                 @foreach($userFoci as $userFocus)
-                                    @if($userFocus->category->reviews()->where('publish_status', 1)->where('company_profile_id', $company->id)->exists())
+                                    @if(in_array($userFocus->category->id, $reviewsCategoryIds))
                                         <li data-filter="{{ $userFocus->category->id }}"
                                             class="{{ request()->query->has('filter_by_service') && request()->query('filter_by_service') == $userFocus->category->id ? "checked" : "" }}">{{ $userFocus->category->name }}</li>
                                     @endif
