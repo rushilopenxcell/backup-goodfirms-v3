@@ -6,11 +6,30 @@ use Illuminate\Support\Arr;
 use App\Support\ArrayUtility;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Symfony\Component\VarDumper\VarDumper;
 
 class Menu extends App
 {
+    protected function breadcrumbs(): Attribute
+    {
+        return Attribute::make(
+            get: static function($value) {
+
+                if(!empty($value)) {
+
+                    try {
+                        return json_decode($value, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\Exception) {
+                        return [];
+                    }
+                }
+
+                return [];
+            },
+        );
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'category_id');
@@ -45,30 +64,38 @@ class Menu extends App
                 'is_parent',
                 'is_child',
                 'category_slug',
-                'section_id'
+                'section_id',
+                'url'
             ])
             ->toArray();
 
         foreach ($relatedMenus as $rMenu) :
 
-            if (in_array($rMenu['focus_id'], config('global.SEO_SHORT_MENU_URL_ID')) ||
-                in_array($rMenu['parent_focus_id'], config('global.SEO_SHORT_MENU_URL_ID'))
-            )
-                $url = URL::to('/');
-            else if (in_array($rMenu['category_id'], config('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
-                $url = URL::to('/') . '/' . $rMenu['tab'] . '/' . $rMenu['section']['slug'] . '/' . $rMenu['category_slug'];
-            else
-                $url = URL::to('/') . '/' . $rMenu['category_slug'];
+            if(!is_null($rMenu['url'])) {
+                $relatedCategoriesMenu[$rMenu['id']] = [
+                    'heading_text' => $rMenu['heading_text'],
+                    'url' => URL::to($rMenu['url'])
+                ];
+            } else {
+                if (in_array($rMenu['focus_id'], config('global.SEO_SHORT_MENU_URL_ID')) ||
+                    in_array($rMenu['parent_focus_id'], config('global.SEO_SHORT_MENU_URL_ID'))
+                )
+                    $url = URL::to('/');
+                else if (in_array($rMenu['category_id'], config('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
+                    $url = URL::to('/') . '/' . $rMenu['tab'] . '/' . $rMenu['section']['slug'] . '/' . $rMenu['category_slug'];
+                else
+                    $url = URL::to('/') . '/' . $rMenu['category_slug'];
 
-            if ($rMenu['is_child'])
-                $url .= '/' . $rMenu['parent_focus_slug'] . '/' . $rMenu['slug'];
-            else if (!$rMenu['is_parent'])
-                $url .= '/' . $rMenu['slug'];
+                if ($rMenu['is_child'])
+                    $url .= '/' . $rMenu['parent_focus_slug'] . '/' . $rMenu['slug'];
+                else if (!$rMenu['is_parent'])
+                    $url .= '/' . $rMenu['slug'];
 
-            $relatedCategoriesMenu[$rMenu['id']] = [
-                'heading_text' => $rMenu['heading_text'],
-                'url' => $url
-            ];
+                $relatedCategoriesMenu[$rMenu['id']] = [
+                    'heading_text' => $rMenu['heading_text'],
+                    'url' => $url
+                ];
+            }
         endforeach;
 
         return $relatedCategoriesMenu;
@@ -279,7 +306,7 @@ class Menu extends App
 
     public static function getParentMenuList(string $focus = 'directory', array $categoriesId = []): array
     {
-        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'tab', 'is_hide', 'is_active'])
+        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'url', 'tab', 'is_hide', 'is_active'])
             ->where([
                 ['menus.is_active', 1],
                 ['menus.is_parent', 1],
@@ -299,7 +326,7 @@ class Menu extends App
 
     public static function getChildMenuList(string $focus = 'directory', array $categoriesId = []): array
     {
-        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'tab', 'is_hide', 'is_active'])
+        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'url', 'tab', 'is_hide', 'is_active'])
             ->where([
                 ['is_active', 1],
                 ['is_parent', 0],
@@ -320,7 +347,7 @@ class Menu extends App
 
     public static function getThirdLevelMenuList(string $focus = 'directory', array $categoriesId = []): array
     {
-        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'tab', 'is_hide', 'is_active'])
+        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'url', 'tab', 'is_hide', 'is_active'])
             ->where([
                 ['is_active', 1],
                 ['is_parent', 0],
@@ -341,7 +368,7 @@ class Menu extends App
 
     public static function getSEOChildMenuList(): array
     {
-        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'tab', 'is_hide', 'is_active'])
+        return Menu::select(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'category_slug', 'url', 'tab', 'is_hide', 'is_active'])
             ->where([
                 ['is_active', 1],
                 ['is_child', 1],

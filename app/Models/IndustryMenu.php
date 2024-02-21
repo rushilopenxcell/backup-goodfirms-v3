@@ -4,11 +4,31 @@ namespace App\Models;
 
 use Exception;
 use App\Support\ArrayUtility;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\URL;
 
 class IndustryMenu extends App
 {
+    protected function breadcrumbs(): Attribute
+    {
+        return Attribute::make(
+            get: static function($value) {
+
+                if(!empty($value)) {
+
+                    try {
+                        return json_decode($value, false, 512, JSON_THROW_ON_ERROR);
+                    } catch (\Exception) {
+                        return [];
+                    }
+                }
+
+                return [];
+            },
+        );
+    }
+
     public static function relatedCategories($relatedCategories): array
     {
         $relatedCategoriesMenu = [];
