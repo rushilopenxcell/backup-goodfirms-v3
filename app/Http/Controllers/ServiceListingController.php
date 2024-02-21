@@ -383,6 +383,8 @@ class ServiceListingController extends Controller
             return $result;
         }
 
+        $this->set('metaTitle', $menu->meta_title);
+        $this->set('metaDescription', $menu->meta_description);
         return view('service-listing.index', ['menu' => $menu, 'type' => $sectionSlug, 'category_id' => $menu->category_id]);
     }
 
