@@ -10,7 +10,6 @@ use App\Models\Menu;
 use App\Models\Software;
 use App\Models\SoftwareCategory;
 use App\Models\SoftwareMenu;
-use Carbon\Carbon;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -94,7 +93,7 @@ class SitemapController extends Controller
 
         $categoryIds = Category::getActive()->where('id', '!=', 4)->pluck('id')->toArray();
         $serviceMenus = Menu::getActive()
-            ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'tab', 'category_slug', 'updated'])
+            ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'url', 'tab', 'category_slug', 'updated'])
             ->whereIn('category_id', $categoryIds)
             ->whereNotIn('tab', array('review', 'questions'))
             ->orderBy('category_id')

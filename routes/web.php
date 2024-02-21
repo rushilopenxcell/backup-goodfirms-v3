@@ -90,6 +90,9 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
  */
 //Route::middleware('cache.headers.listing')->group(function () {
 
+    Route::get('/companies/{url}', [ServiceListingController::class, 'newListing'])
+        ->where('url', '.+')
+    ->name('serviceListing');
     Route::get('/directory/{sectionSlug?}/{categorySlug?}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'oldListing'])->where('categorySlug', 'app-development|top-software-development-companies|top-website-development-companies|mobile-app-design-companies|top-web-design-companies|top-digital-marketing-companies|list-blockchain-technology-companies');
     Route::get('/{seoSlug}/{childSlug?}', [ServiceListingController::class, 'seoListing'])->where('seoSlug', 'seo-agencies');
     Route::get('/{serviceSlug}/{menuSlug?}/{childSlug?}', [ServiceListingController::class, 'listing'])
