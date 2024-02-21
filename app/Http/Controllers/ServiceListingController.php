@@ -327,6 +327,141 @@ class ServiceListingController extends Controller
         }
     }
 
+    public function newListing(Request $request): Factory|\Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|Redirector|RedirectResponse|Application|null
+    {
+        $url = ltrim($request->getPathInfo(), '/');
+        $sectionSlug = $slug = $childSlug = '';
+        $menu = Menu::where('url', $url)
+            ->where('tab', 'directory')
+            ->with('section:id,slug')
+            ->first();
+
+        if (!$menu) {
+            return $this->newIndustryListing($url);
+        }
+
+        if(!empty($menu->section)) {
+            $sectionSlug = $menu->section->slug;
+        }
+
+        if($menu->is_parent === 0) {
+            $slug = $menu->slug;
+        }
+
+        if(!is_null($menu->parent_focus_slug) && $menu->is_child === 1) {
+            $slug = $menu->parent_focus_slug;
+            $childSlug = $menu->slug;
+        }
+
+        if (!empty($menu->related_categories)) {
+
+            try {
+                $relatedCategories = json_encode(Arr::where(json_decode($menu['related_categories'], false, 512, JSON_THROW_ON_ERROR), static function ($value) use ($menu) {
+                    return ($value !== $menu['id']);
+                }), JSON_THROW_ON_ERROR);
+            } catch (Exception $e) {
+                $relatedCategories = [];
+                $this->sendSlackNotification('Service Listing', [
+                    'message' => $e->getMessage(),
+                    'line' => $e->getLine(),
+                    'code' => 200
+                ]);
+            }
+
+            $relatedCategories = Menu::relatedCategories($relatedCategories);
+            $this->set('relatedCategories', $relatedCategories);
+        }
+
+        if (!empty($childSlug)) {
+            $result = $this->_childDirectoryList($menu, $sectionSlug, $slug, $childSlug);
+        }
+        else {
+            $result = $this->_directoryList($menu, $sectionSlug, $slug);
+        }
+
+        if ($result instanceof RedirectResponse) {
+            return $result;
+        }
+
+        return view('service-listing.index', ['menu' => $menu, 'type' => $sectionSlug, 'category_id' => $menu->category_id]);
+    }
+
+    public function newIndustryListing(string $url = ''): Application|Factory|\Illuminate\Contracts\View\View|RedirectResponse|Redirector|null
+    {
+        $companiesList = $relatedCategories = [];
+
+        $industryMenu = IndustryMenu::where('url', $url)->first();
+        if (empty($industryMenu)) {
+            $this->sendSlackNotification('Service Listing', [
+                'message' => 'Menu Not Found'
+            ]);
+            abort(404);
+        }
+        else {
+
+            $categoryId = $industryMenu->category_id;
+
+            $this->set('listingType', 'industryListing');
+            $this->set('category_id', $categoryId);
+            $this->set('type', 'industry');
+
+            try {
+
+                if( is_cacheable_url() ) {
+                    $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($industryMenu) {
+                        return Listing::industryListSearch($industryMenu);
+                    });
+                } else {
+                    $companiesList = Listing::industryListSearch($industryMenu);
+                }
+
+                if (empty($companiesList['data'])) {
+
+                    $isRedirect = $this->_emptyPageRedirect(true);
+                    if ($isRedirect instanceof RedirectResponse) {
+                        return $isRedirect;
+                    }
+                }
+            } catch (Exception $e) {
+                $this->sendSlackNotification('Service Listing', [
+                    'message' => $e->getMessage(),
+                    'code' => 200
+                ]);
+            }
+
+            if (!empty($industryMenu['related_categories'])) {
+
+                try {
+                    $relatedCategories = json_encode(Arr::where(json_decode($industryMenu['related_categories'], false, 512, JSON_THROW_ON_ERROR), static function ($value) use ($industryMenu) {
+                        return ($value !== $industryMenu['id']);
+                    }), JSON_THROW_ON_ERROR);
+                } catch (Exception $e) {
+                    $this->sendSlackNotification('Service Listing', [
+                        'message' => $e->getMessage(),
+                        'line' => $e->getLine(),
+                        'code' => 200
+                    ]);
+                }
+
+                $relatedCategories = IndustryMenu::relatedCategories($relatedCategories);
+            }
+
+            $menuItems = Menu::menuList();
+
+            $this->set('menu', $industryMenu);
+            $this->set('companiesList', $companiesList);
+            $this->set('relatedCategories', $relatedCategories);
+            $this->set('childMenuList', $menuItems['child']);
+            $this->set('parentMenuList', $menuItems['parent']);
+            $this->set('sectionMenuList', $menuItems['section']);
+            $this->set('metaTitle', $industryMenu['meta_title']);
+            $this->set('metaDescription', $industryMenu['meta_description']);
+            $this->set('metaKeywords', $industryMenu['meta_keywords']);
+
+            return view('service-listing.index');
+        }
+    }
+
     protected function _childDirectoryList($menu, $sectionSlug, $slug, $childSlug): Redirector|RedirectResponse|Application|null
     {
         $companiesList = [];

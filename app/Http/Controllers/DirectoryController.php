@@ -40,7 +40,7 @@ class DirectoryController extends Controller
             }])
             ->where('is_child', 1)
             ->where('tab', 'directory')
-            ->get(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'tab', 'category_slug'])
+            ->get(['id', 'category_id', 'section_id', 'focus_id', 'is_parent', 'is_child', 'parent_focus_id', 'parent_focus_slug', 'name', 'slug', 'url', 'tab', 'category_slug'])
             ->toArray();
 
         if ($level3ChildMenu) {
