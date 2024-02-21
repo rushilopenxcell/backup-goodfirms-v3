@@ -4,7 +4,7 @@
         <div class="mega-sub-menu">
             <ul>
                 <li><a href="{{ url('directory/languages/top-software-development-companies') }}">Custom Software Developers</a></li>
-                <li><a href="{{ url('directory/services/list-blockchain-technology-companies') }}">Blockchain Development</a></li>
+                <li><a href="{{ url('companies/blockchain-development') }}">Blockchain Development</a></li>
                 <li><a href="{{ url('directory/languages/top-software-development-companies/java') }}">Java Development</a></li>
                 <li><a href="{{ url('directory/languages/top-software-development-companies/php') }}">PHP Development</a></li>
                 <li><a href="{{ url('directory/languages/top-software-development-companies/python') }}">Python Development</a></li>
