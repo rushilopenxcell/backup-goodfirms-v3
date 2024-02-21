@@ -579,7 +579,7 @@ return [
             'Services' => [
                 'Hyperledger' => url('companies/blockchain-development/hyperledger'),
                 'Ethereum' => url('companies/blockchain-development/ethereum'),
-                'Smart Contract' => url('companies/blockchain-development/sto-development'),
+                'Smart Contract' => url('companies/blockchain-development/smart-contract-development'),
                 'Crypto Wallet' => url('companies/blockchain-development/cryptocurrency-wallet'),
                 'Private Blockchain' => url('companies/blockchain-development/private-blockchain-development'),
                 'Crypto Exchange' => url('companies/blockchain-development/cryptocurrency-exchange'),
