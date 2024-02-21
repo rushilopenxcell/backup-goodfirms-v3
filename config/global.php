@@ -281,7 +281,7 @@ return [
         'top-software-development-companies' =>  ['name'=>'Software Development','url'=>'directory/languages/top-software-development-companies'],
         'top-website-development-companies' =>  ['name'=>'Web Development','url'=>'directory/cms/top-website-development-companies'],
         'ecommerce-development-companies' =>  ['name'=>'E-commerce Development','url'=>'ecommerce-development-companies'],
-        'list-blockchain-technology-companies' =>  ['name'=>'Blockchain Technology','url'=>'directory/services/list-blockchain-technology-companies'],
+        'list-blockchain-technology-companies' =>  ['name'=>'Blockchain Technology','url'=>'companies/blockchain-development'],
         'top-digital-marketing-companies' =>  ['name'=>'Digital Marketing','url'=>'directory/marketing-services/top-digital-marketing-companies'],
         'seo-agencies' =>  ['name'=>'SEO','url'=>'seo-agencies'],
         'top-web-design-companies' =>  ['name'=>'Web Designing (UI/UX)','url'=>'directory/platforms/top-web-design-companies'],

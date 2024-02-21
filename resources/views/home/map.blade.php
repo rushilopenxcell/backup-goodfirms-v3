@@ -36,7 +36,7 @@
                         <li><a class="c-sof" href="{{ url('directory/languages/top-software-development-companies') }}">Software Developers</a></li>
                         <li><a class="c-web" href="{{ url('directory/cms/top-website-development-companies') }}">Web Developers</a></li>
                         <li><a class="c-eco" href="{{ url('ecommerce-development-companies') }}">eCommerce Developers</a></li>
-                        <li><a class="c-blo" href="{{ url('directory/services/list-blockchain-technology-companies') }}">Blockchain Developers</a></li>
+                        <li><a class="c-blo" href="{{ url('companies/blockchain-development') }}">Blockchain Developers</a></li>
                         <li><a class="c-des" href="{{ url('directory/platforms/top-web-design-companies') }}">Web Designers</a></li>
                         <li><a class="c-dig" href="{{ url('directory/marketing-services/top-digital-marketing-companies') }}">Digital Marketing</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies') }}">SEO Experts</a></li>
@@ -53,7 +53,7 @@
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/in') }}">Software Developers</a></li>
                         <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/in') }}">Web Developers</a></li>
                         <li><a class="c-eco" href="{{ url('ecommerce-development-companies/in') }}">eCommerce Developers</a></li>
-                        <li><a class="c-blo" href="{{ url('directory/country/list-blockchain-technology-companies/india') }}">Blockchain Developers</a></li>
+                        <li><a class="c-blo" href="{{ url('companies/blockchain-development/india') }}">Blockchain Developers</a></li>
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/in') }}">Web Designers</a></li>
                         <li><a class="c-dig" href="{{ url('directory/country/top-digital-marketing-companies/in') }}">Digital Marketing</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/india') }}">SEO Experts</a></li>
@@ -72,7 +72,7 @@
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/gb') }}">Software Developers</a></li>
                         <li><a class="c-dig" href="{{ url('directory/country/top-digital-marketing-companies/gb') }}">Digital Marketing</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/uk') }}">SEO Specialist</a></li>
-                        <li><a class="c-blo" href="{{ url('directory/country/list-blockchain-technology-companies/uk') }}">Blockchain Developers</a></li>
+                        <li><a class="c-blo" href="{{ url('companies/blockchain-development/uk') }}">Blockchain Developers</a></li>
                         <li><a class="c-ai" href="{{ url('artificial-intelligence/uk') }}">Artificial Intelligence</a></li>
                         <li><a class="c-gam" href="{{ url('game-development-companies/uk') }}">Game Developers</a></li>
                         <li><a class="c-aug" href="{{ url('augmented-virtual-reality/uk') }}">AR/VR Developers</a></li>
@@ -104,7 +104,7 @@
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/ca') }}">Web Designers</a></li>
                         <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/ca') }}">Web Developers</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/ca') }}">Software Developers</a></li>
-                        <li><a class="c-blo" href="{{ url('directory/country/list-blockchain-technology-companies/canada') }}">Blockchain Developers</a></li>
+                        <li><a class="c-blo" href="{{ url('companies/blockchain-development/canada') }}">Blockchain Developers</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/canada') }}">SEO Specialist</a></li>
                         <li><a class="c-dig" href="{{ url('directory/country/top-digital-marketing-companies/ca') }}">Digital Marketing</a></li>
                         <li><a class="c-ai" href="{{ url('artificial-intelligence/canada') }}">AI Developers</a></li>
