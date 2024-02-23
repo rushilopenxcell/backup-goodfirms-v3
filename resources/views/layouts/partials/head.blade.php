@@ -6,7 +6,6 @@
 <meta name="google-site-verification" content="JgcnRyITkSpI2nybSFAS9fsfuXKjPRgV3OwH3bOc8Lc"/>
 <meta name="google-site-verification" content="aui_FkeHhAVB0KLeztk5m8PrItoysFkbueKS-EfPpeM"/>
 <meta name="theme-color" content="#4385f4"/>
-<meta name="referrer" content="always"/>
 
 @if ( isset($metaTitle) && !empty( $metaTitle ) )
     <title>{{ $metaTitle }}</title>

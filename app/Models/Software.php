@@ -19,14 +19,14 @@ class Software extends MongoApp
     protected function logo(): Attribute
     {
         return Attribute::make(
-            get: static fn($value) => ($value === 'software.png' || $value === '') ? asset_url('software/general/software.png', true) : asset_url('software/general/' . rawurlencode($value), true),
+            get: static fn($value) => ($value === 'software.png' || $value === '') ? asset_url('software/general/software.png', true, true) : asset_url('software/general/' . rawurlencode($value), true, true),
         );
     }
 
     protected function listingLogo(): Attribute
     {
         return Attribute::make(
-            get: static fn($value, $attributes) => (!isset($attributes['logo']) || ($attributes['logo'] === 'software.png' || $attributes['logo'] == '')) ? asset_url('software/small/software.png', true) : asset_url('software/small/' . rawurlencode($attributes['logo']), true),
+            get: static fn($value, $attributes) => (!isset($attributes['logo']) || ($attributes['logo'] === 'software.png' || $attributes['logo'] == '')) ? asset_url('software/small/software.png', true, true) : asset_url('software/small/' . rawurlencode($attributes['logo']), true, true),
         );
     }
 

@@ -13,7 +13,7 @@
                                     <div class="compare-drawer-logo-wrapper">
                                         <img class="compare-drawer-logo-image" style="height:auto;width:inherit"
                                              alt="compare software image" height="62" width="62"
-                                             src="{{ asset_url('assets/img/goodfirms-loader-logo.svg', true) }}">
+                                             src="{{ asset_url('assets/img/goodfirms-loader-logo.svg', true, true) }}">
                                     </div>
                                 </div>
                                 <div class="compare-drawer-thumbnail-column"></div>
