@@ -329,7 +329,7 @@ class ServiceListingController extends Controller
 
     public function newListing(Request $request): Factory|\Illuminate\Contracts\View\View|\Illuminate\Foundation\Application|Redirector|RedirectResponse|Application|null
     {
-        $url = ltrim($request->getPathInfo(), '/');
+        $url = trim($request->getPathInfo(), '/');
         $sectionSlug = $slug = $childSlug = '';
         $menu = Menu::where('url', $url)
             ->where('tab', 'directory')

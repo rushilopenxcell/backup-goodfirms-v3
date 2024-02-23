@@ -1,6 +1,6 @@
 <div class="firm-services ">
     <div class="firm-entry-level-pricing software-firm-service">
-        <label class="service-label">Entry Level Price</label>
+        <span class="service-label">Entry Level Price</span>
         <div class="firm-entry-level-pricing-answer">
             @if($software->pricing_plan == "free")
                 {{ "Free version" }}
@@ -14,7 +14,7 @@
         </div>
     </div>
     <div class="firm-trial software-firm-service">
-        <label class="service-label">Free Trial</label>
+        <span class="service-label">Free Trial</span>
         <div class="firm-trial-answer">
             @if($software->pricing_plan == 'free')
                 Available
@@ -38,7 +38,7 @@
         </div>
     </div>
     <div class="firm-category-focus software-firm-service">
-        <label class="service-label">Category Focus</label>
+        <span class="service-label">Category Focus</span>
         <div class="focus-percentage">
                 @if(isset($software->category_focus))
                     @foreach($software->category_focus as $software_id_key => $category_focus)
