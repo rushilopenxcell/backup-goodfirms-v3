@@ -23,10 +23,6 @@ class SoftwareController extends Controller
         if( !request()->ajax() ) {
             if($details)
                 return redirect()->route('software.profile', ['slug' => $slug], 301);
-
-            $redirectOld = Software::movesoftware($slug);
-            if($redirectOld)
-                return redirect($redirectOld,301);
         }
 
         $software = Software::where('slug', $slug)->first();
