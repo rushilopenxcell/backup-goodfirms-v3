@@ -90,6 +90,7 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
  */
 //Route::middleware('cache.headers.listing')->group(function () {
 
+    Route::get('/companies/unsubscribe/{email}',[CompaniesController::class, 'unsubscribe'])->name('company.unsubscribe');
     Route::get('/companies/{url}', [ServiceListingController::class, 'newListing'])
         ->where('url', '.+')
     ->name('serviceListing');
@@ -106,7 +107,7 @@ Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile
 Route::get('/company/{slug}', [CompaniesController::class, 'view'])->name('company.profile');
 Route::get('/company/{slug}/{section?}', [CompaniesController::class, 'view'])->name('company.profile.full')->where('section', 'reviews|rank|services|focus|portfolio|questions|team|resources');
 Route::get('/directories/', [DirectoryController::class, 'serviceDirectory'])->name('serviceDirectory');
-Route::get('/companies/unsubscribe/{email}',[CompaniesController::class, 'unsubscribe'])->name('company.unsubscribe');
+
 Route::post('/company_resources/download/{resourceSlug}', [CompaniesController::class, 'resourceDownload']);
 Route::get('/service-filter/filterList', [ServiceListingController::class, 'filterList'])->name('service.filter');
 
