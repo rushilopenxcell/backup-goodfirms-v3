@@ -121,6 +121,9 @@
                         <p>Discuss your sponsorship related issues in detail with our experts.</p>
                         <a class="link-button" rel="nofollow" href="https://calendly.com/goodfirms-sponsorship">Schedule a Call</a>
                     </div>
+                    @error('hiddenRecaptcha')
+                    <label for="hiddenRecaptcha" class="error">{{ $message }}</label>
+                    @enderror
                 </div>
             </div>
         </section>
