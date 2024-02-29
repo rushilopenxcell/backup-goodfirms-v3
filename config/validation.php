@@ -18,7 +18,8 @@ return [
             'category_id'          => 'required_if:organization,==,company',
             'software_category_id' => 'required_if:organization,==,software',
             'plan'                 => 'required',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company',
@@ -31,7 +32,8 @@ return [
             "category_id.required_if"           => 'Please select sponsorship',
             "software_category_id.required_if"  => 'Please select sponsorship',
             "plan.required"                     => 'Please enter monthly budget',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -50,7 +52,8 @@ return [
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'category_id'          => 'required_if:organization,==,company',
             'software_category_id' => 'required_if:organization,==,software',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company when organization is company.',
@@ -62,7 +65,8 @@ return [
             "phone.regex"                       => 'Please enter valid contact no',
             "category_id.required_if"           => 'Please select sponsorship',
             "software_category_id.required_if"  => 'Please select sponsorship',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -82,7 +86,8 @@ return [
             'category_id'          => 'required_if:organization,==,company',
             'software_category_id' => 'required_if:organization,==,software',
             'plan'                 => 'required',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company when organization is company.',
@@ -95,7 +100,8 @@ return [
             "category_id.required_if"           => 'Please select sponsorship',
             "software_category_id.required_if"  => 'Please select sponsorship',
             "plan.required"                     => 'Please enter monthly budget',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -113,7 +119,8 @@ return [
             'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company when organization is company.',
@@ -125,7 +132,8 @@ return [
             "website.required"                  => 'Please enter website',
             "website.url"                       => 'Please enter a valid URL',
             "phone.regex"                       => 'Please enter valid contact no',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -143,7 +151,8 @@ return [
             'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company when organization is company.',
@@ -155,7 +164,8 @@ return [
             "website.required"                  => 'Please enter website',
             "website.url"                       => 'Please enter a valid URL',
             "phone.regex"                       => 'Please enter valid contact no',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -174,7 +184,8 @@ return [
             'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company when organization is company.',
@@ -186,7 +197,8 @@ return [
             "website.required"                  => 'Please enter website',
             "website.url"                       => 'Please enter a valid URL',
             "phone.regex"                       => 'Please enter valid contact no',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -204,7 +216,8 @@ return [
             'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'linkedin'             => 'nullable|url',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company when organization is company.',
@@ -215,7 +228,8 @@ return [
             "email.regex"                       => 'Please enter valid email',
             "phone.regex"                       => 'Please enter valid contact no',
             "linkedin.url"                       => 'Please enter a valid URL',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -232,7 +246,8 @@ return [
             'fullName'             => 'required',
             'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company when organization is company.',
@@ -242,7 +257,8 @@ return [
             "email.email"                       => 'Please enter valid email',
             "email.regex"                       => 'Please enter valid email',
             "phone.regex"                       => 'Please enter valid contact no',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -259,7 +275,8 @@ return [
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'profile_changes'      => 'required',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required"       => 'Please select company',
@@ -271,7 +288,8 @@ return [
             "website.url"                       => 'Please enter a valid URL',
             "phone.regex"                       => 'Please enter valid contact no',
             "profile_changes.required"          => 'Please select at least one option',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -288,7 +306,8 @@ return [
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'profile_changes'      => 'required',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "software_id.required"              => 'Please select software',
@@ -300,7 +319,8 @@ return [
             "website.url"                       => 'Please enter a valid URL',
             "phone.regex"                       => 'Please enter valid contact no',
             "profile_changes.required"          => 'Please select at least one option.',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -316,7 +336,8 @@ return [
             'email'                => 'required|email',
             'website'              => ['required','regex:/\b(?:(?:https?|ftp):\/\/|www\.)[-a-z0-9+&@#\/%?=~_|!:,.;]*[-a-z0-9+&@#\/%=~_|]/i'],
             'profile_changes'      => 'required',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required_if"    => 'Please select company when organization is company.',
@@ -331,7 +352,8 @@ return [
             "category_id.required_if"           => 'Please select sponsorship',
             "software_category_id.required_if"  => 'Please select sponsorship',
             "plan.required"                     => 'Please enter monthly budget',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -348,7 +370,8 @@ return [
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'business_email'       => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required"       => 'Please select company',
@@ -362,7 +385,8 @@ return [
             "business_email.required"           => 'Please enter business email',
             "business_email.email"              => 'Please enter valid  business email',
             "business_email.regex"              => 'Please enter valid  business email',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -379,7 +403,8 @@ return [
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'business_email'       => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "software_id.required"              => 'Please select software',
@@ -393,7 +418,8 @@ return [
             "business_email.required"           => 'Please enter business email',
             "business_email.email"              => 'Please enter valid  business email',
             "business_email.regex"              => 'Please enter valid  business email',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -409,7 +435,8 @@ return [
             'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required"       => 'Please select company',
@@ -420,7 +447,8 @@ return [
             "website.required"                  => 'Please enter website',
             "website.url"                       => 'Please enter a valid URL',
             "phone.regex"                       => 'Please enter valid contact no',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -436,7 +464,8 @@ return [
             'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "software_id.required"              => 'Please select software',
@@ -447,7 +476,8 @@ return [
             "website.required"                  => 'Please enter website',
             "website.url"                       => 'Please enter a valid URL',
             "phone.regex"                       => 'Please enter valid contact no',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -464,7 +494,8 @@ return [
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'business_email'       => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "company_profile_id.required"       => 'Please select company',
@@ -478,7 +509,8 @@ return [
             "business_email.required"           => 'Please enter business email',
             "business_email.email"              => 'Please enter valid business email',
             "business_email.regex"              => 'Please enter valid business email',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ],
 
@@ -495,7 +527,8 @@ return [
             'website'              => 'required|url',
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'business_email'       => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
-            'message'              => 'required'
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
         ],
         'message' => [
             "software_id.required"              => 'Please select software',
@@ -509,7 +542,8 @@ return [
             "business_email.required"           => 'Please enter business email',
             "business_email.email"              => 'Please enter valid business email',
             "business_email.regex"              => 'Please enter valid business email',
-            "message.required"                  => 'Please enter message'
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
         ]
     ]
 ];
