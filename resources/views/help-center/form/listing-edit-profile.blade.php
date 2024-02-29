@@ -101,6 +101,9 @@
                         <div id="gc_element" data-callback="recaptchaCallback" data-expired-callback="recaptchaExpired"></div>
                         <button type="submit" class="submit-button link-button">Submit Request</button>
                     </div>
+                    @error('hiddenRecaptcha')
+                    <label for="hiddenRecaptcha" class="error">{{ $message }}</label>
+                    @enderror
                 </form>
                 </div>
             </div>
