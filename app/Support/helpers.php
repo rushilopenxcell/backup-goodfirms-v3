@@ -62,6 +62,9 @@ if (!function_exists('sponsor_company_url')) {
         else if (isset($sponsorCompanyUrls[$companyId][0]))
             $websiteUrl = $sponsorCompanyUrls[$companyId][0];
 
+        if(!empty($websiteUrl) && empty(parse_url($websiteUrl, PHP_URL_QUERY))) {
+            return $websiteUrl . '?utm_source=GoodFirms&utm_medium=referral';
+        }
         return $websiteUrl;
     }
 }
