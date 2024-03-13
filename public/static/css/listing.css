@@ -970,6 +970,8 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
 .introduction-text ul li h2,.introduction-text ol li h2{font-size:15px;color: var(--gray)}
 .introduction-text ol li{list-style: decimal !important;padding-left: 10px;}
 .introduction-text ol{padding-left: 25px;}
+#service-providers .listing-firm{cursor: pointer}
+.listing-firm .rating-star-container-base,.listing-firm .review-rating,.listing-firm img{pointer-events: none}
 @media (max-width:1079px) {
     .lm-companies-detail-wrapper .lm-item-core-type {
         gap:12px

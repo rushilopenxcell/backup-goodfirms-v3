@@ -181,4 +181,36 @@ class CompaniesController extends Controller
         } else
             return false;
     }
+
+    public function ajaxView($slug)
+    {
+        if (request()->ajax()){
+
+            if (!$slug)
+                return false;
+
+            $slug = 'openxcell';
+            $company = CompanyProfile::where('slug', $slug)
+                ->where('is_active',1)
+                ->first(['id', 'user_id', 'sponsor_type', 'company_name', 'tagline', 'company_pic', 'final_average_rating', 'total_reviews', 'website', 'twitter', 'linkedin', 'facebook', 'is_claimed', 'hourly_rate', 'total_employees', 'founded_year', 'key_clients', 'new_key_clients', 'certifications', 'company_summary', 'slug', 'is_active']);
+
+            if (empty($company))
+                return false;
+
+
+            $reviews = $company->reviews() ?? null;
+
+            list('locations' => $locations,
+                'userFoci' => $userFoci,
+                'serviceFoci' => $serviceFoci,
+                'clientFocus' => $clientFocus,
+                'industryFoci' => $industryFoci,
+                'keyClients' => $keyClients,
+                'companyPortfolio' => $companyPortfolio) = CompanyProfile::getCompanyDetailInformation($company);
+
+            return view('company.ajax.profile', compact('company', 'locations', 'userFoci','serviceFoci', 'clientFocus', 'industryFoci',  'reviews', 'keyClients',  'companyPortfolio'));
+        }
+        else
+            return false;
+    }
 }
