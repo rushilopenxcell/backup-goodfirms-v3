@@ -356,6 +356,12 @@ $(document).on('click', '.js-firm-row', function (e) {
     if($(e.target).is("a:not(.js-modal-overlay-open)")) {
         return true;
     } else {
+
+        gtag('event', 'Service Listing - Popup Company Detail', {
+            'event_category': 'Service Listing - Popup Company Detail',
+            'event_label': $(this).attr('entity-name')
+        });
+
         e.stopPropagation();
         let modalTab = '';
         if($(e.target).is("a.js-modal-reviews"))
