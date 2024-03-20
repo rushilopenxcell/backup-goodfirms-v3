@@ -52,7 +52,7 @@
             });
         });
     @endpush
-    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}"></script>
+    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/css/listing.css')}}"></script>
 @endsection
 
 
