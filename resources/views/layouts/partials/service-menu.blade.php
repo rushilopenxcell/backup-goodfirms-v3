@@ -21,7 +21,7 @@
         <div class="mega-sub-menu">
             <ul>
                 <li><a href="{{ url('directory/platform/app-development') }}">Mobile App Development</a></li>
-                <li><a href="{{ url('directory/cms/top-website-development-companies') }}">Web Development</a></li>
+                <li><a href="{{ url('companies/web-development-agency') }}">Web Development</a></li>
                 <li><a href="{{ url('ecommerce-development-companies') }}">E-Commerce Development</a></li>
                 <li><a href="{{ url('directory/platform/app-development/android') }}">Android App Development</a></li>
                 <li><a href="{{ url('directory/platform/app-development/iphone') }}">iPhone App Development</a></li>

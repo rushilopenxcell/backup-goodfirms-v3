@@ -87,7 +87,7 @@ if (!function_exists('listing_company_description')) {
             $description = strip_tags($company['company_summary']);
 
         if (strlen($description) > config('global.listing_company_description_length', 320))
-            return substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
+            return substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
         else
             return $description;
     }

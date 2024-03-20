@@ -9,6 +9,7 @@ class ListingCompany extends App
         'final_average_rating',
         'id',
         'company_name',
+        'slug',
         'total_employees',
         'hourly_rate',
         'company_pic',
