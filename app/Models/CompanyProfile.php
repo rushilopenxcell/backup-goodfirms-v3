@@ -215,6 +215,35 @@ class CompanyProfile extends App
         ];
     }
 
+    public static function getAjaxCompanyDetailInformation(CompanyProfile $companyProfile): array
+    {
+        $locations = Location::getCompanyDetailLocations($companyProfile);
+        $userFoci = $companyProfile->user_foci()->where('is_parent', 1)->with('category:id,name');
+        $serviceFoci = $userFoci->orderByDesc('percentage')->get();
+        $foci = $companyProfile->user_foci()->where('is_parent', 0)->with(['focus:id,name', 'category:id,name'])->get();
+        $reviews = $companyProfile->reviews()->with('categories:id,name')->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id')->paginate(5);
+        $keyClients = self::getCompanyKeyClients($companyProfile);
+        $companyPortfolio = CompanyPortfolio::getCompanyPortfolio($companyProfile);
+
+        if($foci->isNotEmpty()) {
+            $foci = $foci->mapToGroups(function ($item) {
+                if($item->percentage >= 15) {
+                    return [$item->category->name => $item->focus->name];
+                }
+                return [];
+            })->except(['']);
+        }
+
+        return [
+            'locations' => $locations,
+            'serviceFoci' => $serviceFoci,
+            'reviews' => $reviews,
+            'keyClients' => $keyClients,
+            'foci' => $foci,
+            'companyPortfolio' => $companyPortfolio
+        ];
+    }
+
     private static function getCompanyKeyClients(CompanyProfile $companyProfile): Collection
     {
         $keyClients = [];

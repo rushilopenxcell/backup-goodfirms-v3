@@ -24,7 +24,7 @@
                         <h3 class="segment-title">Web & App Development</h3>
                         <ul class="navigation-links">
                             <li><a href="{{url('directory/platform/app-development')}}">Mobile App Development Companies</a></li>
-                            <li><a href="{{url('directory/cms/top-website-development-companies')}}">Web Development Companies</a></li>
+                            <li><a href="{{url('companies/web-development-agency')}}">Web Development Companies</a></li>
                             <li><a href="{{url('ecommerce-development-companies')}}">eCommerce Development Companies</a></li>
                             <li><a href="{{url('directory/platform/app-development/android')}}">Android App Developers</a></li>
                             <li><a href="{{url('directory/platform/app-development/iphone')}}">iPhone App Developers</a></li>

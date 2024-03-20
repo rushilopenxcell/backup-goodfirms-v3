@@ -34,7 +34,7 @@
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/platform/app-development') }}">App Developers</a></li>
                         <li><a class="c-sof" href="{{ url('directory/languages/top-software-development-companies') }}">Software Developers</a></li>
-                        <li><a class="c-web" href="{{ url('directory/cms/top-website-development-companies') }}">Web Developers</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency') }}">Web Developers</a></li>
                         <li><a class="c-eco" href="{{ url('ecommerce-development-companies') }}">eCommerce Developers</a></li>
                         <li><a class="c-blo" href="{{ url('companies/blockchain-development') }}">Blockchain Developers</a></li>
                         <li><a class="c-des" href="{{ url('directory/platforms/top-web-design-companies') }}">Web Designers</a></li>
@@ -51,7 +51,7 @@
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/in') }}">App Developers</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/in') }}">Software Developers</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/in') }}">Web Developers</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/in') }}">Web Developers</a></li>
                         <li><a class="c-eco" href="{{ url('ecommerce-development-companies/in') }}">eCommerce Developers</a></li>
                         <li><a class="c-blo" href="{{ url('companies/blockchain-development/india') }}">Blockchain Developers</a></li>
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/in') }}">Web Designers</a></li>
@@ -68,7 +68,7 @@
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/gb') }}">App Developers</a></li>
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/gb') }}">Web Designers</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/gb') }}">Web Developers</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/gb') }}">Web Developers</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/gb') }}">Software Developers</a></li>
                         <li><a class="c-dig" href="{{ url('directory/country/top-digital-marketing-companies/gb') }}">Digital Marketing</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/uk') }}">SEO Specialist</a></li>
@@ -84,7 +84,7 @@
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/au') }}">App Developers</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/au') }}">Web Developers</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/au') }}">Web Developers</a></li>
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/au') }}">Web Designers</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/au') }}">Software Developers</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/australia') }}">SEO Experts</a></li>
@@ -102,7 +102,7 @@
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/ca') }}">App Developers</a></li>
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/ca') }}">Web Designers</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/ca') }}">Web Developers</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/ca') }}">Web Developers</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/ca') }}">Software Developers</a></li>
                         <li><a class="c-blo" href="{{ url('companies/blockchain-development/canada') }}">Blockchain Developers</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/canada') }}">SEO Specialist</a></li>
@@ -120,7 +120,7 @@
                         <li><a class="c-app" href="{{ url('directory/country/app-development/ae') }}">Mobile App Development</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/ae') }}">Software Development</a></li>
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/ae') }}">Web Design</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/ae') }}">Web Development</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/ae') }}">Web Development</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/uae') }}">SEO Specialist</a></li>
                         <li><a class="c-dig" href="{{ url('directory/country/top-digital-marketing-companies/ae') }}">Digital Marketing</a></li>
                         <li><a class="c-ai" href="{{ url('artificial-intelligence/uae') }}">Artificial Intelligence</a></li>
@@ -136,7 +136,7 @@
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/de') }}">App Development</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/de') }}">Software Development</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/de') }}">web Development</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/de') }}">web Development</a></li>
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/de') }}">web Design</a></li>
                         <li><a class="c-adv" href="{{ url('advertising-companies/germany') }}">Advertising</a></li>
                         <li><a class="c-dig" href="{{ url('directory/country/top-digital-marketing-companies/de') }}">Digital Marketing</a></li>
@@ -152,7 +152,7 @@
                     </div>
                     <ul class="country-list">
                         <li><a class="c-app" href="{{ url('directory/country/app-development/saudi-arabia') }}">App Development</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/saudi-arabia') }}">Web Development</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/saudi-arabia') }}">Web Development</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/saudi-arabia') }}">Software Development</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies/saudi-arabia') }}">SEO</a></li>
                         <li><a class="c-adv" href="{{ url('advertising-companies/saudi-arabia') }}">Advertising</a></li>
@@ -169,7 +169,7 @@
                     </div>
                     <ul class="country-list">
                         <li><a class="c-des" href="{{ url('directory/country/top-web-design-companies/fr') }}">Web Design</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/fr') }}">Web Development</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/fr') }}">Web Development</a></li>
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/fr') }}">Software development</a></li>
                         <li><a class="c-app" href="{{ url('directory/country/app-development/fr') }}">Mobile App Development</a></li>
                         <li><a class="c-gam" href="{{ url('game-development-companies/france') }}">Game development</a></li>
@@ -186,7 +186,7 @@
                     </div>
                     <ul class="country-list">
                         <li><a class="c-sof" href="{{ url('directory/country/top-software-development-companies/egypt') }}">Software development</a></li>
-                        <li><a class="c-web" href="{{ url('directory/country/top-website-development-companies/egypt') }}">Web Development</a></li>
+                        <li><a class="c-web" href="{{ url('companies/web-development-agency/egypt') }}">Web Development</a></li>
                         <li><a class="c-app" href="{{ url('directory/country/app-development/egypt') }}">Mobile App Development</a></li>
                         <li><a class="c-aug" href="{{ url('augmented-virtual-reality/egypt') }}">AR & VR Development</a></li>
                         <li><a class="c-it" href="{{ url('it-services/egypt') }}">IT Service</a></li>
