@@ -184,33 +184,28 @@ class CompaniesController extends Controller
 
     public function ajaxView($slug)
     {
-        if (request()->ajax()){
+        if (!empty($slug) && request()?->ajax()) {
 
-            if (!$slug)
-                return false;
-
-            $slug = 'openxcell';
             $company = CompanyProfile::where('slug', $slug)
                 ->where('is_active',1)
                 ->first(['id', 'user_id', 'sponsor_type', 'company_name', 'tagline', 'company_pic', 'final_average_rating', 'total_reviews', 'website', 'twitter', 'linkedin', 'facebook', 'is_claimed', 'hourly_rate', 'total_employees', 'founded_year', 'key_clients', 'new_key_clients', 'certifications', 'company_summary', 'slug', 'is_active']);
 
-            if (empty($company))
-                return false;
+            if (empty($company)) {
+                abort(404);
+            }
 
-
-            $reviews = $company->reviews() ?? null;
-
-            list('locations' => $locations,
-                'userFoci' => $userFoci,
+            [
+                'locations' => $locations,
                 'serviceFoci' => $serviceFoci,
-                'clientFocus' => $clientFocus,
-                'industryFoci' => $industryFoci,
+                'reviews' => $reviews,
                 'keyClients' => $keyClients,
-                'companyPortfolio' => $companyPortfolio) = CompanyProfile::getCompanyDetailInformation($company);
+                'foci' => $foci,
+                'companyPortfolio' => $companyPortfolio
+            ] = CompanyProfile::getAjaxCompanyDetailInformation($company);
 
-            return view('company.ajax.profile', compact('company', 'locations', 'userFoci','serviceFoci', 'clientFocus', 'industryFoci',  'reviews', 'keyClients',  'companyPortfolio'));
+            return view('company.ajax.profile', compact('company', 'locations','serviceFoci', 'reviews', 'keyClients', 'foci', 'companyPortfolio'));
         }
-        else
-            return false;
+
+        abort(404);
     }
 }

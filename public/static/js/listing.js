@@ -351,42 +351,35 @@ $(document).on('click', '.firm-layer-nav-tabs .tabLinks', function (e) {
     $('.selected-profile-tab').text($(this).text());
 });
 
-$(document).on('click', '.listing-firm', function (e) {
+$(document).on('click', '.js-firm-row', function (e) {
 
-    if($(e.target).is("a") && !$(e.target).is("a.popup-profile") && !$(e.target).is("a.popup-profile-review")) {
+    if($(e.target).is("a:not(.js-modal-overlay-open)")) {
         return true;
-    }
-    else
-    {
+    } else {
         e.stopPropagation();
-
-        let oTab = '';
-        if($(e.target).is("a.popup-profile-review"))
-            oTab = 'reviews-tab';
+        let modalTab = '';
+        if($(e.target).is("a.js-modal-reviews"))
+            modalTab = 'reviews-tab';
 
         let currentFirm = $(this).attr("entity-id");
-        if(window.currentPopupFirm === currentFirm)
-        {
+        if(window.currentPopupFirm === currentFirm) {
             setTimeout( function(){
                 $('.modal').addClass('in');
-                if(oTab == 'reviews-tab')
-                        $('.'+oTab).find('button').click();
+                if(modalTab === 'reviews-tab')
+                    $('.'+modalTab).find('button').click();
                 else
                     $('.focus-tab').find('button').click();
 
             },20);
             $('.modal').css("display", "flex");
             $('.backdrop-overlay').removeClass('hide');
-            $('body').addClass('modal-open');
-        }
-        else
-        {
-            if(!window.currentPopupFirm)
-            {
-                let jscript = document.createElement("script");
+            //$('body').addClass('modal-open');
+        } else {
+            if(!window.currentPopupFirm) {
+                /*let jscript = document.createElement("script");
                 jscript.type = "text/javascript";
                 jscript.src = APP_URL+'/static/js/carousel.js';
-                document.head.append(jscript);
+                document.head.append(jscript);*/
 
                 let jkScript = document.createElement("script");
                 jkScript.type = "text/javascript";
@@ -394,7 +387,6 @@ $(document).on('click', '.listing-firm', function (e) {
                 document.head.append(jkScript);
 
                 $('head').append('<link rel="stylesheet" href="'+APP_URL + '/static/css/listingpopup.css?v='+POPUPCSS+'">');
-
             }
             let ajaxUrl = $(this).data('wrap-url');
             $.ajax({
@@ -406,19 +398,20 @@ $(document).on('click', '.listing-firm', function (e) {
 
                     setTimeout( function(){
                         $('.modal').addClass('in');
-                        $('.carousel').carousel();
+                        //$('.carousel').carousel();
                         window.currentPopupFirm = currentFirm;
-                        if(oTab == 'reviews-tab')
-                            $('.'+oTab).find('button').click();
+                        if(modalTab === 'reviews-tab')
+                            $('.'+modalTab).find('button').click();
                     },10);
 
                     $('.modal').css("display", "flex");
                     $('.backdrop-overlay').removeClass('hide');
-                    $('body').addClass('modal-open');
+                    //$('body').addClass('modal-open');
                 },
                 error: function(xhr, status, error) {
                 }
             });
         }
+        return false;
     }
 });
