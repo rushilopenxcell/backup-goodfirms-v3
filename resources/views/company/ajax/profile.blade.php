@@ -281,7 +281,7 @@
                         @foreach($locations as $location)
                             <div class="profile-location">
                                 <div class="profile-location-country">
-                                    <img src="https://assets.goodfirms.co/countires/us.svg" alt="{{ country_code_to_country($location->country_name) }}">{{ country_code_to_country($location->country_name) }}
+                                    <img src="https://assets.goodfirms.co/countires/{{ $location->country_name }}.svg" alt="{{ country_code_to_country($location->country_name) }}">{{ country_code_to_country($location->country_name) }}
                                 </div>
                                 <div class="profile-location-address">
                                     <span>{{ $location->street }}</span>,

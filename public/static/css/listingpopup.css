@@ -40,7 +40,7 @@ body.modal-open{overflow: hidden}
     width: 100%;font-size: 14px;font-weight: 600;height: 40px;line-height: 40px;display: flex;align-items: center;cursor: pointer}
 .blue-link::after {content: "";background: url(https://assets.goodfirms.co/images/icon-visit-website.svg) no-repeat no-repeat 0 0;height: 10px;width: 10px;margin-left: 9px;}
 .profile-header-info .blue-link::after {content: "";background: url(https://assets.goodfirms.co/images/icon-visit-website.svg) no-repeat no-repeat 0 0;height: 10px;width: 10px;margin-left: 9px;}
-.firm-layer-header-left h3 {margin: 0 0 10px 0;line-height: normal;font-size:24px;}
+.firm-layer-header-left h3 {margin: 0 0 10px 0;line-height: normal;font-size:24px;max-width: max-content;}
 .firm-layer-header-left h3 a{overflow: hidden;text-overflow: ellipsis;white-space: nowrap;}
 .blue-link:hover, .blue-link:focus {background-color: var(--hover-color);color: var(--white);}
 .firm-layer-header{display: flex;gap:25px;padding: 25px; border-bottom: 1px solid var(--border-color);}
