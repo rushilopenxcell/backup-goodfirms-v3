@@ -50,7 +50,7 @@ return [
     ],
     'company-profile-access-request' => [
         'title' => 'Company Profile - Access Request',
-        'description' => 'Send a request to claim unclaimed GoodFirms profile.'
+        'description' => 'Fill the form to request access to your company profile.'
     ],
     'software-listing-claim-profile' => [
         'title' => 'Claim Profile',
