@@ -45,8 +45,12 @@ return [
         'description' => 'Fill the form to request changes to your services and offerings.'
     ],
     'listing-claim-profile' => [
-        'title' => 'Claim Profile',
-        'description' => 'Send a request to claim your GoodFirms profile.'
+        'title' => 'Unclaimed Profile',
+        'description' => 'Send a request to claim an unclaimed GoodFirms profile.'
+    ],
+    'company-profile-access-request' => [
+        'title' => 'Company Profile - Access Request',
+        'description' => 'Send a request to claim unclaimed GoodFirms profile.'
     ],
     'software-listing-claim-profile' => [
         'title' => 'Claim Profile',
