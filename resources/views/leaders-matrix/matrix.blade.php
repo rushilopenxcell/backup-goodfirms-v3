@@ -38,19 +38,32 @@
                     <div class="top-industry-leaders-list">
 
                         @foreach($industryLeaders as $index => $company)
+                            @php
+                                if(($company->sponsor_type > 0) && (!empty($company->company_profile->website) && empty(parse_url($company->company_profile->website, PHP_URL_QUERY)))) {
+                                    $companyWebsiteURL = $company->company_profile->website . '?utm_source=GoodFirms&utm_medium=referral';
+                                } else {
+                                    $companyWebsiteURL = $company->company_profile->website;
+                                }
+
+                                if($company->sponsor_type > 0) {
+                                    $companyWebsite = $companyWebsiteURL;
+                                } else {
+                                    $companyWebsite = route('company.profile', ['slug' => $company['company_profile']['slug']]);
+                                }
+                            @endphp
                             <div class="leaders-matrix-firm firm-wrapper" data-item-id="{{ $company['company_profile']['id'] }}">
                                 <div class="firm-header">
                                     <div class="firm-header-wrapper">
-                                        <a class="firm-logo {!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $company->company_profile->website }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
+                                        <a class="firm-logo {!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $companyWebsite }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
                                             <img class="lazy" data-src="{{ $company['company_profile']['listing_logo'] }}" alt="{{ $company['company_profile']['company_name'] }}">
                                         </a>
-                                    <h3><a class="visit-website" rel="nofollow" href="{{ $company['company_profile']['website'] }}" target="_blank">{{ $company['company_profile']['company_name'] }}</a></h3>
+                                    <h3><a class="{!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $companyWebsite }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>{{ $company['company_profile']['company_name'] }}</a></h3>
                                     <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
                                     <div class="review-link-wrapper">
                                         <a target="_blank" href="{{ route('company.profile', ['slug' => $company['company_profile']['slug']]) }}" title="{{ $company['company_profile']['company_name'] }}" class="visit-profile"><span class="review-count">Visit Profile</span></a>
                                     </div>
                                     </div>
-                                    <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $company['company_profile']['website'] }}">Visit website</a>
+                                    <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $companyWebsiteURL }}">Visit website</a>
                                     <button type="button" class="lm-item-close-container">
                                         <svg class="lm-item-close" width="25" height="25" viewBox="0 0 25 25" fill="none" ><rect width="25" height="25" fill="white" fill-opacity="0.01"/><path d="M7.25 7.25L17.25 17.25" stroke="#757982" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.25 17.25L17.25 7.25" stroke="#757982" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                     </button>
@@ -130,20 +143,32 @@
                     <div class="top-industry-leaders-list">
 
                         @foreach($industryContenders as $index => $company)
+                            @php
+                                if(($company->sponsor_type > 0) && (!empty($company->company_profile->website) && empty(parse_url($company->company_profile->website, PHP_URL_QUERY)))) {
+                                    $companyWebsiteURL = $company->company_profile->website . '?utm_source=GoodFirms&utm_medium=referral';
+                                } else {
+                                    $companyWebsiteURL = $company->company_profile->website;
+                                }
 
+                                if($company->sponsor_type > 0) {
+                                    $companyWebsite = $companyWebsiteURL;
+                                } else {
+                                    $companyWebsite = route('company.profile', ['slug' => $company['company_profile']['slug']]);
+                                }
+                            @endphp
                             <div class="leaders-matrix-firm firm-wrapper" data-item-id="{{ $company['company_profile']['id'] }}">
                             <div class="firm-header">
                                 <div class="firm-header-wrapper">
-                                    <a class="firm-logo {!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{  $company->company_profile->website }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
+                                    <a class="firm-logo {!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $companyWebsite }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
                                         <img class="lazy" data-src="{{ $company['company_profile']['listing_logo'] }}" alt="{{ $company['company_profile']['company_name'] }}">
                                     </a>
-                                <h3><a class="visit-website" rel="nofollow" href="{{ $company['company_profile']['website'] }}" target="_blank">{{ $company['company_profile']['company_name'] }}</a></h3>
+                                <h3><a class="{!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ $companyWebsite }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>{{ $company['company_profile']['company_name'] }}</a></h3>
                                 <div class="tagline">{{ $company['company_profile']['tagline'] }}</div>
                                 <div class="review-link-wrapper">
                                     <a target="_blank" href="{{ route('company.profile', ['slug' => $company['company_profile']['slug']]) }}" title="{{ $company['company_profile']['company_name'] }}" class="visit-profile"><span class="review-count">Visit Profile</span></a>
                                 </div>
                                 </div>
-                                <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $company['company_profile']['website'] }}">Visit website</a>
+                                <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ $companyWebsiteURL }}">Visit website</a>
                                 <button type="button" class="lm-item-close-container">
                                     <svg class="lm-item-close" width="25" height="25" viewBox="0 0 25 25" fill="none" ><rect width="25" height="25" fill="white" fill-opacity="0.01"/><path d="M7.25 7.25L17.25 17.25" stroke="#757982" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.25 17.25L17.25 7.25" stroke="#757982" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 </button>

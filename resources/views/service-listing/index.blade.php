@@ -11,6 +11,16 @@
         @yield('serviceList')
         @yield('serviceFooter')
     </main>
+
+    <div id="overlayModal" class="modal fade" style="display: none;">
+        <div class="backdrop-overlay hide"></div>
+        <div class="modal-dialog modal-confirm">
+            <button type="button" class="model-close"></button>
+            <div class="modal-content">
+
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('css')
@@ -42,7 +52,7 @@
             });
         });
     @endpush
-    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}"></script>
+    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/css/listing.css')}}"></script>
 @endsection
 
 

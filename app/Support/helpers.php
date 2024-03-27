@@ -62,6 +62,9 @@ if (!function_exists('sponsor_company_url')) {
         else if (isset($sponsorCompanyUrls[$companyId][0]))
             $websiteUrl = $sponsorCompanyUrls[$companyId][0];
 
+        if(!empty($websiteUrl) && empty(parse_url($websiteUrl, PHP_URL_QUERY))) {
+            return $websiteUrl . '?utm_source=GoodFirms&utm_medium=referral';
+        }
         return $websiteUrl;
     }
 }
@@ -84,7 +87,7 @@ if (!function_exists('listing_company_description')) {
             $description = strip_tags($company['company_summary']);
 
         if (strlen($description) > config('global.listing_company_description_length', 320))
-            return substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
+            return substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
         else
             return $description;
     }

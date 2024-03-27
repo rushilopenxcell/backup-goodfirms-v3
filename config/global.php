@@ -280,7 +280,7 @@ return [
     'static_categories_url' => [
         'app-development' =>  ['name'=>'Mobile App Development','url'=>'directory/platform/app-development'],
         'top-software-development-companies' =>  ['name'=>'Software Development','url'=>'directory/languages/top-software-development-companies'],
-        'top-website-development-companies' =>  ['name'=>'Web Development','url'=>'directory/cms/top-website-development-companies'],
+        'top-website-development-companies' =>  ['name'=>'Web Development','url'=>'companies/web-development-agency'],
         'ecommerce-development-companies' =>  ['name'=>'E-commerce Development','url'=>'ecommerce-development-companies'],
         'list-blockchain-technology-companies' =>  ['name'=>'Blockchain Technology','url'=>'companies/blockchain-development'],
         'top-digital-marketing-companies' =>  ['name'=>'Digital Marketing','url'=>'directory/marketing-services/top-digital-marketing-companies'],
