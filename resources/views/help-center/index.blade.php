@@ -112,7 +112,7 @@
                                     <a href="{{ route('help-center.view', ['contactSlug' => 'company-profile-access-request']) }}">I need help accessing my company's GoodFirms profile</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('help-center.view', ['contactSlug' => 'listing-activation-status']) }}">I want to know activation status of company I that have registered</a>
+                                    <a href="{{ route('help-center.view', ['contactSlug' => 'listing-activation-status']) }}">I want to know activation status of company that I have registered</a>
                                 </li>
                                 <li>
                                     <a href="{{ route('help-center.view', ['contactSlug' => 'listing-change-username']) }}">I want to change my login email</a>
