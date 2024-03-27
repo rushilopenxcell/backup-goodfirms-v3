@@ -392,6 +392,38 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Claim Unclaimed Profile
+    |--------------------------------------------------------------------------
+    */
+    'company-profile-access-request' => [
+        'rules' => [
+            'company_profile_id'   => 'required',
+            'fullName'             => 'required',
+            'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
+            'website'              => 'required|url',
+            'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
+            'goodfirms_profile_url'=> 'required|regex:/^(' . preg_quote(env('APP_URL').'/company/', '/') . '.+)$/',
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
+        ],
+        'message' => [
+            "company_profile_id.required"       => 'Please select company',
+            "fullName.required"                 => 'Please enter full name',
+            "email.required"                    => 'Please enter email',
+            "email.email"                       => 'Please enter valid email',
+            "email.regex"                       => 'Please enter valid email',
+            "website.required"                  => 'Please enter website',
+            "website.url"                       => 'Please enter a valid URL',
+            "phone.regex"                       => 'Please enter valid contact no',
+            "goodfirms_profile_url.required"    => 'Please enter goodfirms profile url',
+            "goodfirms_profile_url.regex"       => 'Please enter valid goodfirms profile url',
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
+        ]
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Software - Claim Profile
     |--------------------------------------------------------------------------
     */

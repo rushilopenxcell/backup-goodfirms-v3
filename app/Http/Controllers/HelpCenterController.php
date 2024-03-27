@@ -35,6 +35,7 @@ use App\Mail\HelpCenter\FeaturedPartners\RequestCustomBadge;
 use App\Mail\HelpCenter\Sponsorship\SponsorshipCancellationRequest;
 use App\Mail\HelpCenter\Software\ClaimProfile as ClaimSoftwareProfile;
 use App\Mail\HelpCenter\Software\ChangeLoginEmail as ChangeSoftwareLoginEmail;
+use App\Mail\HelpCenter\Company\CompanyProfileAccessRequest;
 
 class HelpCenterController extends Controller
 {
@@ -71,6 +72,8 @@ class HelpCenterController extends Controller
             $helpCenterRequest = array_merge($partialHelpCenterRequest, $request->only(['category_id', 'software_category_id', 'plan']));
         else if (in_array($request->get('type'), ['reviews-activation-status', 'listing-claim-profile', 'software-listing-claim-profile', 'listing-activation-status', 'software-listing-activation-status', 'listing-change-username', 'software-listing-change-username']))
             $helpCenterRequest = array_merge($partialHelpCenterRequest, $request->only(['linkedin', 'business_email']));
+        else if (in_array($request->get('type'), ['company-profile-access-request']))
+            $helpCenterRequest = array_merge($partialHelpCenterRequest, $request->only(['goodfirms_profile_url']));
         else if (in_array($request->get('type'), ['listing-edit-profile', 'software-edit-profile', 'change-company-services'])) {
 
             $profileChanges = $request->get('profile_changes');
@@ -109,11 +112,22 @@ class HelpCenterController extends Controller
             ->where('is_active', 1)
             ->where('company_name', 'LIKE', "{$search}%");
 
-        if(!empty($type) && $type == 'platform')
-            $companyProfiles = $companyProfiles->whereHas('user', function($query) {
+
+        if(!empty($type))
+        {
+            if ($type == 'platform')
+                $companyProfiles = $companyProfiles->whereHas('user', function($query) {
 //                $query->whereIn('user_address', config('global.LOCAL_IP_ADDRESSES', []));
-                $query->where('is_goodfirms_registered', '=', 1);
-            });
+                    $query->where('is_goodfirms_registered', '=', 1);
+                });
+            else if ($type == 'company-profile-access-request')
+                $companyProfiles = $companyProfiles->whereHas('user', function($query) {
+//                $query->whereIn('user_address', config('global.LOCAL_IP_ADDRESSES', []));
+                    $query->where('is_goodfirms_registered', '=', 0);
+                });
+
+        }
+
 
         $data['hits'] = $companyProfiles->orderBy('company_name', 'asc')
             ->limit(5)
@@ -299,6 +313,14 @@ class HelpCenterController extends Controller
                 $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
                 $response = Mail::to($toMail)
                     ->send(new ClaimProfile($helpCenter, $organizationName, $organizationSlug));
+
+        }
+        elseif ($slug == 'company-profile-access-request') {
+            $toMail = config('global.mail_addresses.HelpCenters.COMPANY-PROFILE-ACCESS-REQUEST');
+            if (!empty($helpCenter->sponsorType))
+                $toMail = config('global.mail_addresses.HelpCenters.SPONSOR-EMAIL');
+                $response = Mail::to($toMail)
+                    ->send(new CompanyProfileAccessRequest($helpCenter, $organizationName, $organizationSlug));
 
         } elseif ($slug == 'software-listing-claim-profile') {
             $toMail = config('global.mail_addresses.HelpCenters.SOFTWARE-LISTING-CLAIM-PROFILE');
