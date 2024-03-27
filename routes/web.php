@@ -232,7 +232,7 @@ Route::get('export-menu', [ExportController::class, 'menu']);
  */
 Route::get('/contact-us', [HelpCenterController::class, 'index'])->name('help-center');
 Route::get('/{contactSlug}', [HelpCenterController::class, 'view'])
-    ->where('contactSlug', 'sponsorship-become-a-sponsor|sponsorship-cancellation-request|sponsorship-upgrade-request|featured-badge|featured-goodbox|request-custom-badge|reviews-activation-status|reviews-edit-request|listing-activation-status|change-company-services|listing-claim-profile|listing-edit-profile|listing-change-username|listing-activation-status|software-listing-claim-profile|software-listing-activation-status|software-edit-profile|software-listing-change-username|become-guest-in-leaders-roundtable|request-interview-article|request-success-story')
+    ->where('contactSlug', 'sponsorship-become-a-sponsor|sponsorship-cancellation-request|sponsorship-upgrade-request|featured-badge|featured-goodbox|request-custom-badge|reviews-activation-status|reviews-edit-request|listing-activation-status|change-company-services|listing-claim-profile|company-profile-access-request|listing-edit-profile|listing-change-username|listing-activation-status|software-listing-claim-profile|software-listing-activation-status|software-edit-profile|software-listing-change-username|become-guest-in-leaders-roundtable|request-interview-article|request-success-story')
     ->name('help-center.view');
 Route::post('/{contactSlug}', [HelpCenterController::class, 'save'])->name('help-center.save');
 Route::get('/contact-us/firms/company', [HelpCenterController::class, 'findCompany'])->name('help-center.find.company');

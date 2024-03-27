@@ -104,6 +104,7 @@ return [
             'LISTING-EDIT-PROFILE'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'SOFTWARE-EDIT-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'LISTING-CLAIM-PROFILE'                 => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
+            'COMPANY-PROFILE-ACCESS-REQUEST'        => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'SOFTWARE-LISTING-CLAIM-PROFILE'        => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'LISTING-CHANGE-USERNAME'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',

@@ -72,7 +72,7 @@
 
                     <div class="form-group">
                         <label for="message" class="required">Describe your request in detail</label>
-                        <textarea class="form-control" id="details" maxlength="1000" rows="4" name="message" placeholder="Enter request details">{{ old('fullName') }}</textarea>
+                        <textarea class="form-control" id="details" maxlength="1000" rows="4" name="message" placeholder="Enter request details">{{ old('message') }}</textarea>
                         @error('message')
                             <label for="message" class="error">{{ $message }}</label>
                         @enderror

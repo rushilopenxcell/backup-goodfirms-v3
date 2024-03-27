@@ -106,7 +106,10 @@
                                     <a href="{{ route('help-center.view', ['contactSlug' => 'change-company-services']) }}">I want to change Services & Offerings of my company</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('help-center.view', ['contactSlug' => 'listing-claim-profile']) }}">I want to claim ownership of company profile</a>
+                                    <a href="{{ route('help-center.view', ['contactSlug' => 'listing-claim-profile']) }}">I want to claim ownership of an unclaimed company profile</a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('help-center.view', ['contactSlug' => 'company-profile-access-request']) }}">I need help accessing my company's GoodFirms profile</a>
                                 </li>
                                 <li>
                                     <a href="{{ route('help-center.view', ['contactSlug' => 'listing-activation-status']) }}">I want to know activation status of company I that have registered</a>
