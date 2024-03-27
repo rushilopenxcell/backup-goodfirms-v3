@@ -146,7 +146,7 @@
                             <video class="video-player" src="{{ env('AWS_REVIEW_VIDEO_URL') . $review->video }}" controls="true"
                                    playsinline="playsinline"></video>
                         @endif
-                        {!! $review->new == 0? nl2br($review->project_summary) : nl2br($review->feedback_summary) !!}
+                        {!! $review->new === 0 ? nl2br($review->project_summary) : nl2br($review->feedback_summary) !!}
                     </div>
                 </div>
                 <div class="project-all-information">
@@ -162,10 +162,10 @@
                             <p>{{ implode(', ', $review->categories->pluck('name')->toArray()) }}</p>
                         </div>
                     @endif
-                    @if($review->project_summary)
+                    @if($review->new !== 0 && $review->project_summary)
                         <div class="project-info">
                             <h3>Describe your project in brief</h3>
-                            <p>{{ $review->project_summary }}</p>
+                            <p>{!! nl2br($review->project_summary) !!}</p>
                         </div>
                     @endif
                     @if($review->strength)
