@@ -441,6 +441,11 @@ class Listing extends App
 
                     if (!empty($companiesLocations[$company['id']]['city_id']) && isset($cities[$companiesLocations[$company['id']]['city_id']])) {
                         if (!empty($companiesLocations[$company['id']]['country_name'])) {
+
+                            if(($companiesLocations[$company['id']]['country_name'] === 'us') && !empty($companiesLocations[$company['id']]['state'])) {
+                                return $companiesLocations[$company['id']]['city'] . ", " . $companiesLocations[$company['id']]['state'];
+                            }
+
                             return $cities[$companiesLocations[$company['id']]['city_id']] . ", " . country_code_to_country($companiesLocations[$company['id']]['country_name']);
                         }
 
@@ -462,28 +467,22 @@ class Listing extends App
             }
             else {
 
-                $tmpcountry = 1;
-                $location = '';
+                if (!empty($companiesLocations[$company['id']]['city'])) {
+                    if (!empty($companiesLocations[$company['id']]['country_name'])) {
 
-                foreach ($companiesLocations[$company['id']] as $lvalue) {
-
-                    if ($lvalue['country_name'] && $tmpcountry <= 2) {
-
-                        if ($tmpcountry === 2) {
-                            $location .= ", ";
+                        if(($companiesLocations[$company['id']]['country_name'] === 'us') && !empty($companiesLocations[$company['id']]['state'])) {
+                            return $companiesLocations[$company['id']]['city'] . ", " . $companiesLocations[$company['id']]['state'];
                         }
 
-                        $location .= country_code_to_country($lvalue['country_name']);
-
-                        $tmpcountry++;
-
-                        if ($company['id'] === 816) {
-                            break;
-                        }
+                        return $companiesLocations[$company['id']]['city'] . ", " . country_code_to_country($companiesLocations[$company['id']]['country_name']);
                     }
+
+                    return $companiesLocations[$company['id']]['city'];
                 }
 
-                return $location;
+                if (!empty($companiesLocations[$company['id']]['country_name'])) {
+                    return country_code_to_country($companiesLocations[$company['id']]['country_name']);
+                }
             }
         }
         else {
@@ -495,26 +494,24 @@ class Listing extends App
 
     protected static function getIndustryListingCompanyLocation($companiesLocations, $company): string
     {
-        $location = '';
+        if (!empty($companiesLocations[$company['id']]['city'])) {
+            if (!empty($companiesLocations[$company['id']]['country_name'])) {
 
-        if( !empty( $companiesLocations[ $company['id'] ] ) ) {
-
-            $index = 1;
-            foreach( $companiesLocations[ $company['id'] ] as $companiesLocation ) {
-
-                if( $companiesLocation['country_name'] && $index <= 2 ) {
-
-                    if( $index === 2 ) {
-                        $location .= ", ";
-                    }
-
-                    $location .= country_code_to_country($companiesLocation['country_name']);
-                    $index++;
+                if(($companiesLocations[$company['id']]['country_name'] === 'us') && !empty($companiesLocations[$company['id']]['state'])) {
+                    return $companiesLocations[$company['id']]['city'] . ", " . $companiesLocations[$company['id']]['state'];
                 }
+
+                return $companiesLocations[$company['id']]['city'] . ", " . country_code_to_country($companiesLocations[$company['id']]['country_name']);
             }
+
+            return $companiesLocations[$company['id']]['city'];
         }
 
-        return $location;
+        if (!empty($companiesLocations[$company['id']]['country_name'])) {
+            return country_code_to_country($companiesLocations[$company['id']]['country_name']);
+        }
+
+        return '';
     }
 
     protected static function optimizeRegularListCompaniesList($menu, $sectionSlug, $slug, array $companiesList = []): array

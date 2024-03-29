@@ -254,28 +254,34 @@ class Location extends App
                 if ($countrySlug)
                     $countryName = $countrySlug;
 
-                $companiesLocations = Location::whereIn('company_profile_id', $companiesListIds)
+                $companiesLocations = self::whereIn('locations.company_profile_id', $companiesListIds)
                     ->where([
-                        ['country_name', strtolower($countryName)],
-                        ['is_primary', 1],
-                        ['city_id', '>', 0]
+                        ['locations.country_name', strtolower($countryName)],
+                        ['locations.is_primary', 1],
+                        ['locations.city_id', '>', 0]
                     ])
+                    ->leftJoin('cities', function($join) {
+                        return $join->on('cities.id', '=', 'locations.city_id');
+                    })
                     ->orderBy('postal_code')
-                    ->get(['state_id', 'city_id', 'country_name', 'company_profile_id'])
+                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'company_profile_id', 'cities.city', 'cities.state'])
                     ->toArray();
             } else if ($sectionSlug == 'state') {
 
                 $state = State::getState($slug);
                 $stateId = (!empty($state) && (isset($state['id']) && !empty($state['id']))) ? $state['id'] : 0;
 
-                $companiesLocations = Location::whereIn('company_profile_id', $companiesListIds)
+                $companiesLocations = self::whereIn('locations.company_profile_id', $companiesListIds)
                     ->where([
-                        ['state_id', $stateId],
-                        ['is_primary', 1],
-                        ['city_id', '>', 0]
+                        ['locations.state_id', $stateId],
+                        ['locations.is_primary', 1],
+                        ['locations.city_id', '>', 0]
                     ])
+                    ->leftJoin('cities', function($join) {
+                        return $join->on('cities.id', '=', 'locations.city_id');
+                    })
                     ->orderBy('postal_code')
-                    ->get(['state_id', 'city_id', 'country_name', 'company_profile_id'])
+                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'locations.company_profile_id', 'cities.city', 'cities.state'])
                     ->toArray();
 
             } else if ($sectionSlug == 'city') {
@@ -302,12 +308,15 @@ class Location extends App
                     $cityId = static::getCityId($newSlug);
                 }
 
-                $companiesLocations = Location::whereIn('company_profile_id', $companiesListIds)
+                $companiesLocations = self::whereIn('locations.company_profile_id', $companiesListIds)
                     ->where([
-                        ['is_primary', 1],
-                        ['city_id', $cityId['id']]
+                        ['locations.is_primary', 1],
+                        ['locations.city_id', $cityId['id']]
                     ])
-                    ->get(['state_id', 'city_id', 'country_name', 'company_profile_id'])
+                    ->leftJoin('cities', function($join) {
+                        return $join->on('cities.id', '=', 'locations.city_id');
+                    })
+                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'locations.company_profile_id', 'cities.city', 'cities.state'])
                     ->toArray();
             }
 
@@ -315,17 +324,26 @@ class Location extends App
         } else {
 
             $finalLocations = [];
-            $companiesLocations = Location::whereIn('company_profile_id', $companiesListIds)
+            $companiesLocations = self::whereIn('company_profile_id', $companiesListIds)
                 ->where([
                     ['is_primary', 1],
                     ['city_id', '>', 0]
                 ])
-                ->distinct('country_name')
-                ->get(['country_name', 'company_profile_id'])
+                ->leftJoin('cities', function($join) {
+                    return $join->on('cities.id', '=', 'locations.city_id');
+                })
+                ->orderByRaw('FIELD(position,1,2,3,4,0)')
+                ->orderByDesc('postal_code')
+                ->get(['locations.company_profile_id', 'locations.country_name', 'cities.city', 'cities.state'])
                 ->toArray();
 
-            foreach ($companiesLocations as $proId => $lValue)
-                $finalLocations[$lValue['company_profile_id']][] = $lValue;
+            foreach($companiesLocations as $location) {
+                if(empty($finalLocations[$location['company_profile_id']])) {
+                    $finalLocations[$location['company_profile_id']] = $location;
+                } else if($finalLocations[$location['company_profile_id']]['country_name'] !== 'us' && $location['country_name'] === 'us') {
+                    $finalLocations[$location['company_profile_id']] = $location;
+                }
+            }
 
             $companiesLocations = $finalLocations;
         }
@@ -346,17 +364,25 @@ class Location extends App
     public static function getIndustryCompanyLocation($companiesId = []): array
     {
         $finalLocations = [];
-        $locations = Location::selectRaw('DISTINCT(country_name), company_profile_id')
+        $companiesLocations = self::whereIn('locations.company_profile_id', $companiesId)
             ->where([
-                ['is_primary', 1],
-                ['city_id', '>', 0]
+                ['locations.is_primary', 1],
+                ['locations.city_id', '>', 0]
             ])
-            ->whereIn('company_profile_id', $companiesId)
-            ->get()
+            ->leftJoin('cities', function($join) {
+                return $join->on('cities.id', '=', 'locations.city_id');
+            })
+            ->orderByRaw('FIELD(locations.position,1,2,3,4,0)')
+            ->orderByDesc('locations.postal_code')
+            ->get(['locations.company_profile_id', 'locations.country_name', 'cities.city', 'cities.state'])
             ->toArray();
 
-        foreach ($locations as $location) {
-            $finalLocations[$location['company_profile_id']][] = $location;
+        foreach($companiesLocations as $location) {
+            if(empty($finalLocations[$location['company_profile_id']])) {
+                $finalLocations[$location['company_profile_id']] = $location;
+            } else if($finalLocations[$location['company_profile_id']]['country_name'] !== 'us' && $location['country_name'] === 'us') {
+                $finalLocations[$location['company_profile_id']] = $location;
+            }
         }
 
         return $finalLocations;
