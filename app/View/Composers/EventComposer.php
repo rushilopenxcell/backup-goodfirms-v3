@@ -228,7 +228,7 @@ class EventComposer
 
                                 ";
             }
-            else if ($controller == 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing'])) {
+            else if ($controller == 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'newListing'])) {
 
                 $pageViseEvent = "
                                     $(document).on('click', '.listing-tabs a', function () {
@@ -341,7 +341,7 @@ class EventComposer
 
                                 ";
             }
-            else if ($controller == 'ServiceListingController' && $action == 'industryListing') {
+            else if ($controller == 'ServiceListingController' && in_array($action, ['industryListing', 'newIndustryListing'])) {
                 $pageViseEvent = "
                                     $(document).on('click', '.show-filter', function () {
                                         gtag('event', 'Industries Listing - Filter', {
