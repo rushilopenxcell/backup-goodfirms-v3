@@ -285,7 +285,13 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
-                                    $(document).on('click', '.firm-wrapper .firm-top-review a', function () {
+                                    $(document).on('click', '.firm-wrapper .firm-top-review a.review-profile-link', function () {
+                                        gtag('event', 'Service Listing - View Full Reviews', {
+                                            'event_category': 'Service Listing - View Full Reviews',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-top-review a.review-write-link', function () {
                                         gtag('event', 'Service Listing - Add First Review', {
                                             'event_category': 'Service Listing - Add First Review',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
@@ -391,7 +397,13 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
-                                    $(document).on('click', '.firm-wrapper .firm-top-review a', function () {
+                                    $(document).on('click', '.firm-wrapper .firm-top-review a.review-profile-link', function () {
+                                        gtag('event', 'Service Listing - View Full Reviews', {
+                                            'event_category': 'Service Listing - View Full Reviews',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-top-review a.review-write-link', function () {
                                         gtag('event', 'Industries Listing - Add First Review', {
                                             'event_category': 'Industries Listing - Add First Review',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')

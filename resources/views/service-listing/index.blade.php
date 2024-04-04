@@ -16,9 +16,7 @@
         <div class="backdrop-overlay hide"></div>
         <div class="modal-dialog modal-confirm">
             <button type="button" class="model-close"></button>
-            <div class="modal-content">
-
-            </div>
+            <div class="modal-content"></div>
         </div>
     </div>
 @endsection
@@ -52,6 +50,9 @@
             });
         });
     @endpush
+    @if(isset($companiesList) && !empty($companiesList['schema']))
+        <script type="application/ld+json">{!! json_encode($companiesList['schema'], JSON_THROW_ON_ERROR) !!}</script>
+    @endif
     <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/css/listing.css')}}"></script>
 @endsection
 
