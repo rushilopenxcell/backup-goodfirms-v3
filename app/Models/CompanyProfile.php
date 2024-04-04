@@ -227,7 +227,7 @@ class CompanyProfile extends App
 
         if($foci->isNotEmpty()) {
             $foci = $foci->mapToGroups(function ($item) {
-                if($item->percentage >= 15) {
+                if($item->percentage >= 15 && (!is_null($item->category) && !is_null($item->focus))) {
                     return [$item->category->name => $item->focus->name];
                 }
                 return [];

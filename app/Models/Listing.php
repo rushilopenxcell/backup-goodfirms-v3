@@ -7,6 +7,7 @@ use App\Support\ArrayUtility;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Symfony\Component\VarDumper\VarDumper;
 
 class Listing extends App
 {
@@ -546,16 +547,13 @@ class Listing extends App
 
             $companyReviews = Review::whereIn('id', $reviewIds);
 
-                if(!empty($selectedReviewId)) {
-                    $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
-                }
+            if(!empty($selectedReviewId)) {
+                $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
+            }
 
-            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
-
+            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position', 'new', 'project_summary', 'feedback_summary'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
-            $companyReviews = Arr::map($companyReviews, static function ($review) {
-                return (new ListingReview($review))->toArray();
-            });
+            $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
 
             $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $topServices, $companyReviews, $companiesLocations, $cities) {
 
@@ -582,6 +580,9 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
+            if(!empty($markupSchema = self::makeSchemaJson($companiesList['data'], $menu, $companiesLocations))) {
+                $companiesList['schema'] = $markupSchema;
+            }
         } else {
             $companiesList['last_update'] = today();
         }
@@ -619,7 +620,7 @@ class Listing extends App
                 $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
             }
 
-            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position', 'new', 'project_summary', 'feedback_summary'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
 
             if ($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city') {
@@ -628,10 +629,7 @@ class Listing extends App
                 $cities = City::whereIn('id', $citiesIds)->pluck('city', 'id')->toArray();
             }
 
-            $companyReviews = Arr::map($companyReviews, static function ($review) {
-                return (new ListingReview($review))->toArray();
-            });
-
+            $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
             $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $topServices, $companyReviews, $companiesLocations, $cities) {
 
                 $position += $index;
@@ -657,7 +655,9 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-
+            if(!empty($markupSchema = self::makeSchemaJson($companiesList['data'], $menu, $companiesLocations))) {
+                $companiesList['schema'] = $markupSchema;
+            }
         } else {
             $companiesList['last_update'] = today();
         }
@@ -693,12 +693,9 @@ class Listing extends App
                 $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
             }
 
-            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position'])->toArray();
+            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'client_company_name', 'position', 'new', 'project_summary', 'feedback_summary'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
-
-            $companyReviews = Arr::map($companyReviews, static function ($review) {
-                return (new ListingReview($review))->toArray();
-            });
+            $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
 
             $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($position, $sponsorCompanyUrls, $directoryContent, $topServices, $companyReviews, $companiesLocations) {
 
@@ -725,11 +722,32 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
+            if(!empty($markupSchema = self::makeSchemaJson($companiesList['data'], $industryMenu, $companiesLocations))) {
+                $companiesList['schema'] = $markupSchema;
+            }
         } else {
             $companiesList['last_update'] = today();
         }
 
         return $companiesList;
+    }
+
+    protected static function appendCompanyInfoInReview($companyReviews, $companiesList): array
+    {
+        return Arr::map($companyReviews, static function ($review) use($companiesList) {
+
+            $companyId = $review['company_profile_id'];
+            $company = collect(array_filter($companiesList['data'], static function($company) use($companyId) {
+                return $company['id'] === $companyId;
+            }));
+
+            if($company->isNotEmpty()) {
+                $company = $company->first();
+                $review['slug'] = $company['slug'];
+            }
+
+            return (new ListingReview($review))->toArray();
+        });
     }
 
     protected static function mergedCompanyData(array &$companiesList = []): array
@@ -798,5 +816,106 @@ class Listing extends App
             'companiesListIds' => $companiesListIds,
             'topReviewId' => $topReviewId
         ];
+    }
+
+    public static function makeSchemaJson($companiesList, $menu, $companiesLocations): array
+    {
+        $companyListJson = $serviceJsonList = [];
+        $counterNo = 1;
+
+        foreach ($companiesList as $company) {
+
+            $jsonElement = [
+                "@type" => "ListItem",
+                "position" => $counterNo,
+                "item" => [
+                    "@type" => "Organization",
+                    "name" => $company->company_name,
+                    "url" => url('/company/' . $company->slug),
+                    "image" => $company->company_pic,
+                    "disambiguatingDescription" => $company->tagline
+                ]
+            ];
+
+            if(!empty($addressJsonElement = self::makeLocationSchemaJson($company, $companiesLocations))) {
+                $jsonElement['item'] = array_merge($jsonElement['item'], $addressJsonElement);
+            }
+
+            if(!empty($aggregateRatingJsonElement = self::makeAggregateRatingSchemaJson($company))) {
+                $jsonElement['item'] = array_merge($jsonElement['item'], $aggregateRatingJsonElement);
+            }
+
+            array_walk_recursive($jsonElement, static fn(&$value) => $value = is_string($value) ? utf8_encode($value) : $value);
+            $companyListJson[] = $jsonElement;
+            $counterNo++;
+        }
+
+        if (!empty($companyListJson)) {
+
+            $serviceJsonList = [
+                "@context" => "https://schema.org",
+                "@type" => "ItemList",
+                "itemListOrder" => "https://schema.org/ItemListOrderDescending",
+                "numberOfItems" => count($companiesList),
+                "name" => trim((!empty($menu['heading_text'])) ? $menu['heading_text'] : ($menu['h1'] ?: '')),
+                "alternateName" => trim((!empty($menu['subtitle_text'])) ? $menu['subtitle_text'] : ($menu['h2'] ?: '')),
+                "description" => (!empty($menu['heading_description'])) ? strip_tags($menu['heading_description']) : (!empty($menu['description']) ? strip_tags($menu['description']) : strip_tags($menu['meta_description'])),
+                "url" => url()->current(),
+                "itemListElement" => $companyListJson
+            ];
+        }
+
+        return $serviceJsonList;
+    }
+
+    public static function makeLocationSchemaJson($company, $companiesLocations): array
+    {
+        $addressJsonElement = [];
+        if (!empty($companiesLocations[$company['id']])) {
+            $addressJsonElement = [
+                'address' => [
+                    "@type" => "PostalAddress",
+                ]
+            ];
+
+            if (!empty($companiesLocations[$company['id']]['country_name'])) {
+                $addressJsonElement['address']['addressCountry'] = strtoupper($companiesLocations[$company['id']]['country_name']);
+            }
+
+            if (!empty($companiesLocations[$company['id']]['state'])) {
+                $addressJsonElement['address']['addressRegion'] = $companiesLocations[$company['id']]['state'];
+            }
+
+            if (!empty($companiesLocations[$company['id']]['city'])) {
+                $addressJsonElement['address']['addressLocality'] = $companiesLocations[$company['id']]['city'];
+            }
+
+            if (!empty($companiesLocations[$company['id']]['postal_code'])) {
+                $addressJsonElement['address']['postalCode'] = $companiesLocations[$company['id']]['postal_code'];
+            }
+
+            if (!empty($companiesLocations[$company['id']]['street'])) {
+                $addressJsonElement['address']['streetAddress'] = $companiesLocations[$company['id']]['street'];
+            }
+        }
+
+        return $addressJsonElement;
+    }
+
+    public static function makeAggregateRatingSchemaJson($company): array
+    {
+        if($company->total_reviews > 0) {
+            return [
+                "aggregateRating" => [
+                    "@type" => "AggregateRating",
+                    "reviewCount" => $company->total_reviews,
+                    "bestRating" => 5,
+                    "worstRating" => 1,
+                    "ratingValue" => $company->final_average_rating
+                ]
+            ];
+        }
+
+        return [];
     }
 }
