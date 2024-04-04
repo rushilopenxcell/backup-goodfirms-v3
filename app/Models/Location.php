@@ -264,7 +264,7 @@ class Location extends App
                         return $join->on('cities.id', '=', 'locations.city_id');
                     })
                     ->orderBy('postal_code')
-                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'company_profile_id', 'cities.city', 'cities.state'])
+                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'locations.postal_code', 'locations.street', 'company_profile_id', 'cities.city', 'cities.state'])
                     ->toArray();
             } else if ($sectionSlug == 'state') {
 
@@ -281,7 +281,7 @@ class Location extends App
                         return $join->on('cities.id', '=', 'locations.city_id');
                     })
                     ->orderBy('postal_code')
-                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'locations.company_profile_id', 'cities.city', 'cities.state'])
+                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'locations.company_profile_id', 'locations.postal_code', 'locations.street', 'cities.city', 'cities.state'])
                     ->toArray();
 
             } else if ($sectionSlug == 'city') {
@@ -316,7 +316,7 @@ class Location extends App
                     ->leftJoin('cities', function($join) {
                         return $join->on('cities.id', '=', 'locations.city_id');
                     })
-                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'locations.company_profile_id', 'cities.city', 'cities.state'])
+                    ->get(['locations.state_id', 'locations.city_id', 'locations.country_name', 'locations.company_profile_id', 'locations.postal_code', 'locations.street', 'cities.city', 'cities.state'])
                     ->toArray();
             }
 
@@ -334,7 +334,7 @@ class Location extends App
                 })
                 ->orderByRaw('FIELD(position,1,2,3,4,0)')
                 ->orderByDesc('postal_code')
-                ->get(['locations.company_profile_id', 'locations.country_name', 'cities.city', 'cities.state'])
+                ->get(['locations.company_profile_id', 'locations.country_name', 'locations.postal_code', 'locations.street', 'cities.city', 'cities.state'])
                 ->toArray();
 
             foreach($companiesLocations as $location) {
