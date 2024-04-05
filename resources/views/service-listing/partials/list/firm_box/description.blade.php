@@ -4,9 +4,13 @@
         @if (!empty($company->review))
             <div class="review-information">
                 <div class="review-conclusion">"{{ $company->review['conclusion'] }}"</div>
-                @if(!empty($company->review['description']))
-                    <blockquote class="review-summary">{!! $company->review['description'] !!}</blockquote>
-                @endif
+                <?php
+                    /*
+                        @if(!empty($company->review['description']))
+                            <blockquote class="review-summary">{!! $company->review['description'] !!}</blockquote>
+                        @endif
+                    */
+                ?>
                 <div class="reviewer-info">
                     <div class="reviewer-about">{{ $company->review['title'] }}</div>
                     <span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span>
