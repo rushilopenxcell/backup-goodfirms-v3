@@ -71,7 +71,7 @@ class Menu extends App
 
         foreach ($relatedMenus as $rMenu) :
 
-            if(!is_null($rMenu['url'])) {
+            if(!is_null($rMenu['url']) && !empty(trim($rMenu['url']))) {
                 $relatedCategoriesMenu[$rMenu['id']] = [
                     'heading_text' => $rMenu['heading_text'],
                     'url' => URL::to($rMenu['url'])
