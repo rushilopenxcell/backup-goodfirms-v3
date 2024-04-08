@@ -1,4 +1,5 @@
-<div class="firm-services">
+<div class="firm-services less-space">
+<?php /*<div class="firm-services {{ (empty($company->review) || ( !empty($company->review) && empty($company->review['description']))) ? 'less-space' : '' }}"> */ ?>
     @if(!empty($company->hourly_rate))
         <div class="firm-pricing custom_tooltip" data-content="<i>Hourly Rate</i>" data-tooltip-position=".icon-wrapper">
             <div class="icon-wrapper"><i class="price-icon"></i></div>

@@ -15,12 +15,14 @@
                     </div>
                     @if($company->total_reviews > 0)
                         <div class="entity-review-wrapper" itemprop="AggregateRating" itemscope="" itemtype="https://schema.org/AggregateRating">
-                            <span class="rating-star-container-base"><span class="rating-star-container" style="width:{{ (number_format(!is_null($company->average_review) ? $company->final_average_rating : 0, 1, '.', '') * 100) / 5 }}%"></span></span>
-                                <meta itemprop="worstRating" content="0.5">
-                                <span class="review-rating" itemprop="ratingValue">{{ number_format(!is_null($company->average_review) ? $company->final_average_rating : 0, 1, '.', '') }}</span>
-                                <meta itemprop="bestRating" content="5">
-                                <span class="review-count">
-                                <span itemprop="reviewCount">{{ $company->total_reviews }}</span> Reviews
+                            <span class="rating-star-container-base">
+                                <span class="rating-star-container" style="width:{{ (number_format(!is_null($company->average_review) ? $company->final_average_rating : 0, 1, '.', '') * 100) / 5 }}%"></span>
+                            </span>
+                            <meta itemprop="worstRating" content="0.5">
+                            <span class="review-rating" itemprop="ratingValue">{{ number_format(!is_null($company->average_review) ? $company->final_average_rating : 0, 1, '.', '') }}</span>
+                            <meta itemprop="bestRating" content="5">
+                            <span class="review-count">
+                                <span itemprop="reviewCount">{{ $company->total_reviews }}</span> {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }}
                             </span>
                         </div>
                     @endif
