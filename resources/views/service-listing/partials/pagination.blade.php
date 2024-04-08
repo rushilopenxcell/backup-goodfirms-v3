@@ -10,13 +10,15 @@
 
     if (!empty($queryString) && sizeof($queryString) > 0) {
 
+        // If query string contains only page as query parameter
         if (strpos($fullUrl, 'page=') !== false && sizeof($queryString) == 1) {
 
-            $site = preg_replace('{/$}', '', $currentUrl);
+            $site = preg_replace('{/$}', '', $currentUrl); //remove trailing slash
             $targetPage = $site . "?";
-        } else {
+        } else { //If url consists of other parameters
+            //$link = preg_replace('~page=[^&]*~', '$1', $fullUrl);
+            $link = preg_replace('~[&]?page=[^&]*[&]?~', '$1', $fullUrl); //Matches pages parameter with preceding or trailing & and removes it from the-+ url
 
-            $link = preg_replace('~&page=[^&]*~', '$1', $fullUrl);
             $currentUrl = $link;
             $targetPage = $link . "&";
         }
