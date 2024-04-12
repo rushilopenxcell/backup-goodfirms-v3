@@ -487,7 +487,9 @@ class ServiceListingController extends Controller
         } catch (Exception $e) {
             $this->sendSlackNotification('Service Listing', [
                 'message' => $e->getMessage(),
-                'code' => 200
+                'code' => 200,
+                'file' => $e->getFile(),
+                'line' => $e->getLine()
             ]);
         }
 
@@ -520,7 +522,9 @@ class ServiceListingController extends Controller
         } catch (Exception $e) {
             $this->sendSlackNotification('Service Listing', [
                 'message' => $e->getMessage(),
-                'code' => 200
+                'code' => 200,
+                'file' => $e->getFile(),
+                'line' => $e->getLine()
             ]);
         }
 
