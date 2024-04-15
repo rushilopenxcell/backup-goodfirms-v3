@@ -60,7 +60,7 @@ class CommonController extends Controller
                     'message' => 'We’ve added you to our list and will reach out to you for a success story article.'
                 ]);
             else
-                return redirect(route('research'))->with(['success' => 'We’ve added you to our list and will reach out to you for a success story article.']);
+                return redirect(route('static.boost-your-profile'))->with(['success' => 'We’ve added you to our list and will reach out to you for a success story article.']);
         } else {
 
             if ($request->ajax())
@@ -69,7 +69,7 @@ class CommonController extends Controller
                     'error' => 'Something went wrong! Please try again later.'
                 ], 500);
             else
-                return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
+                return redirect(route('static.boost-your-profile'))->with(['error' => 'Something went wrong! Please try again later.']);
         }
 
     }
@@ -89,7 +89,7 @@ class CommonController extends Controller
                     'message' => 'We’ve added you to our list and will reach out to you for future podcast opportunities.'
                 ]);
             else
-                return redirect(route('research'))->with(['success' => 'We’ve added you to our list and will reach out to you for future podcast opportunities.']);
+                return redirect(route('static.boost-your-profile'))->with(['success' => 'We’ve added you to our list and will reach out to you for future podcast opportunities.']);
         } else {
 
             if ($request->ajax())
@@ -98,7 +98,7 @@ class CommonController extends Controller
                     'error' => 'Something went wrong! Please try again later.'
                 ], 500);
             else
-                return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
+                return redirect(route('static.boost-your-profile'))->with(['error' => 'Something went wrong! Please try again later.']);
         }
     }
 }
