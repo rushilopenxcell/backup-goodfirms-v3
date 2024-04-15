@@ -1,5 +1,4 @@
 @extends('layouts.default')
-
 @section('content')
     <main class="helpCenter">
         <section class="formHeader">
@@ -16,6 +15,9 @@
                         @method('POST')
                         @if (isset($slug))
                             <input name="type" type="hidden" value="{{ $slug }}">
+                        @endif
+                        @if (isset($redirect))
+                            <input name="redirect" type="hidden" value="{{ $redirect }}">
                         @endif
                         <div class="form-group">
                             <label class="required">Is your organization registered on GoodFirms?</label>

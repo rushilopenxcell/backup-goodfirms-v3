@@ -266,12 +266,27 @@ class ResearchesController extends Controller
 
     public function becomePartner()
     {
-        return view('help-center.form.research-partner')->with('slug', 'become-research-partner');
+        $redirect = 0;
+        $referer = request()->header('referer');
+
+        if ($referer == route('static.boost-your-profile'))
+            $redirect = 1;
+        elseif ($referer == route('research'))
+            $redirect = 2;
+
+        return view('help-center.form.research-partner')->with('slug', 'become-research-partner')->with('redirect', $redirect);
+
     }
 
     public function partner(ResearchPartnerRequest $request): JsonResponse|Redirector|RedirectResponse|Application
     {
         $data = $request->all();
+        $route = 'research.become.partner';
+        if ($data['redirect'] == 1)
+            $route = 'static.boost-your-profile';
+        elseif ($data['redirect'] == 2)
+            $route = 'research';
+
 
         if (ResearchPartner::create($data)) {
 
@@ -281,7 +296,7 @@ class ResearchesController extends Controller
                     'message' => 'Thank you for signing up! We\'ll reach out to you soon with more details about our research program.'
                 ]);
             else
-                return redirect(route('research.become.partner'))->with(['success' => 'Thank you for signing up! We\'ll reach out to you soon with more details about our research program.']);
+                return redirect(route($route))->with(['success' => 'Thank you for signing up! We\'ll reach out to you soon with more details about our research program.']);
         } else {
 
             if ($request->ajax())
@@ -290,7 +305,7 @@ class ResearchesController extends Controller
                     'error' => 'Something went wrong! Please try again later.'
                 ], 500);
             else
-                return redirect(route('research.become.partner'))->with(['error' => 'Something went wrong! Please try again later.']);
+                return redirect(route($route))->with(['error' => 'Something went wrong! Please try again later.']);
         }
     }
 }
