@@ -22,13 +22,13 @@
                         @switch($review->hidden_identity)
                             @case(0)
                             @case(1)
-                                <div class="reviewer-name"><span itemprop="name">{{ $review['client_name'] }}</span>{{ !empty($review['position']) ? ', ' . $review['position'] : '' }}{{ !empty($review['client_company_name']) ? ' at ' . $review['client_company_name'] : '' }}</div>
+                                <div class="reviewer-name"><span itemprop="name">{{ $review['client_name'] }}</span>{{ !empty($review['position']) ? ', ' . $review['position'] : '' }}{{ !empty($review['client_company_name'])  && !strripos($review['position'], ' at ') ? ' at ' . $review['client_company_name'] : '' }}</div>
                                 @break
                             @case(2)
                                 <div class="reviewer-name" itemprop="name">{{ $review['client_name'] }}</div>
                                 @break
                             @case(3)
-                                <div class="reviewer-name"><meta itemprop="name" content="Anonymous"/>{{ !empty($review['position']) ? $review['position'] : '' }}{{ !empty($review['client_company_name']) ? ' at ' . $review['client_company_name'] : '' }}</div>
+                                <div class="reviewer-name"><meta itemprop="name" content="Anonymous"/>{{ !empty($review['position']) ? $review['position'] : '' }}{{ !empty($review['client_company_name'])  && !strripos($review['position'], ' at ') ? ' at ' . $review['client_company_name'] : '' }}</div>
                                 @break
                             @case(4)
                                 <div class="reviewer-name" itemprop="name">Anonymous</div>
@@ -39,7 +39,7 @@
                         @endswitch
                     @else
                         @if($review['position'] && $review['client_company_name'] && $review['client_company_name'] != 'Anonymous' && $review['position'] != 'Anonymous')
-                            <div class="reviewer-name"><span itemprop="name">{{ $review['client_name'] }}</span>, {{ $review['position'] . " at " . $review['client_company_name'] }}</div>
+                            <div class="reviewer-name"><span itemprop="name">{{ $review['client_name'] }}</span>, {{ $review['position'] . (!empty($review['client_company_name'])  && !strripos($review['position'], ' at ')) ?  " at " . $review['client_company_name'] : '' }}</div>
                         @else
                             <div class="reviewer-name" itemprop="name">{{ $review['client_name'] }}</div>
                         @endif
