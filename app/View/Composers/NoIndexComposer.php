@@ -23,6 +23,19 @@ class NoIndexComposer
             if(in_array(request()?->route()?->getName(), $routeNameList, true)) {
                 $isNoFollow = !Arr::get($view->gatherData(), 'isPopularComparisons', false);
             }
+
+            if (!is_null(request()?->route()->controller) && $controllerClass = request()?->route()?->getControllerClass()) {
+                $controller = implode('.', explode('\\', str_replace("App\\Http\\Controllers\\", "", $controllerClass)));
+                $action = request()?->route()?->getActionMethod();
+
+                if (
+                    in_array($controller, ['ServiceListingController', 'SoftwareListingController']) &&
+                    in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']) &&
+                    !is_null(request()?->getQueryString())
+                ) {
+                    $isNoFollow = true;
+                }
+            }
         }
 
         $view->with('isNoFollow', $isNoFollow);
