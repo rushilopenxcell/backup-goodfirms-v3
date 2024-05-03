@@ -580,7 +580,7 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-            if(!empty($markupSchema = self::makeSchemaJson($companiesList['data'], $menu, $companiesLocations))) {
+            if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
             }
         } else {
@@ -655,7 +655,7 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-            if(!empty($markupSchema = self::makeSchemaJson($companiesList['data'], $menu, $companiesLocations))) {
+            if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
             }
         } else {
@@ -722,7 +722,7 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-            if(!empty($markupSchema = self::makeSchemaJson($companiesList['data'], $industryMenu, $companiesLocations))) {
+            if(!empty($markupSchema = self::makeSchemaJson($companiesList, $industryMenu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
             }
         } else {
@@ -823,31 +823,36 @@ class Listing extends App
         $companyListJson = $serviceJsonList = [];
         $counterNo = 1;
 
-        foreach ($companiesList as $company) {
+        if(!empty($companiesList['data'])) {
+            foreach ($companiesList['data'] as $company) {
 
-            $jsonElement = [
-                "@type" => "ListItem",
-                "position" => $counterNo,
-                "item" => [
-                    "@type" => "Organization",
-                    "name" => $company->company_name,
+                $jsonElement = [
+                    "@type" => "ListItem",
+                    "position" => $counterNo,
                     "url" => url('/company/' . $company->slug),
+                    "name" => $company->company_name,
                     "image" => $company->company_pic,
-                    "disambiguatingDescription" => $company->tagline
-                ]
-            ];
+                    /*"item" => [
+                        "@type" => "Organization",
+                        "name" => $company->company_name,
+                        "url" => url('/company/' . $company->slug),
+                        "image" => $company->company_pic,
+                        "disambiguatingDescription" => $company->tagline
+                    ]*/
+                ];
 
-            if(!empty($addressJsonElement = self::makeLocationSchemaJson($company, $companiesLocations))) {
-                $jsonElement['item'] = array_merge($jsonElement['item'], $addressJsonElement);
+                /*if(!empty($addressJsonElement = self::makeLocationSchemaJson($company, $companiesLocations))) {
+                    $jsonElement['item'] = array_merge($jsonElement['item'], $addressJsonElement);
+                }
+
+                if(!empty($aggregateRatingJsonElement = self::makeAggregateRatingSchemaJson($company))) {
+                    $jsonElement['item'] = array_merge($jsonElement['item'], $aggregateRatingJsonElement);
+                }*/
+
+                array_walk_recursive($jsonElement, static fn(&$value) => $value = is_string($value) ? utf8_encode($value) : $value);
+                $companyListJson[] = $jsonElement;
+                $counterNo++;
             }
-
-            if(!empty($aggregateRatingJsonElement = self::makeAggregateRatingSchemaJson($company))) {
-                $jsonElement['item'] = array_merge($jsonElement['item'], $aggregateRatingJsonElement);
-            }
-
-            array_walk_recursive($jsonElement, static fn(&$value) => $value = is_string($value) ? utf8_encode($value) : $value);
-            $companyListJson[] = $jsonElement;
-            $counterNo++;
         }
 
         if (!empty($companyListJson)) {
@@ -856,10 +861,10 @@ class Listing extends App
                 "@context" => "https://schema.org",
                 "@type" => "ItemList",
                 "itemListOrder" => "https://schema.org/ItemListOrderDescending",
-                "numberOfItems" => count($companiesList),
+                "numberOfItems" => !empty($companiesList['total']) ? $companiesList['total'] : 0,
                 "name" => trim((!empty($menu['heading_text'])) ? $menu['heading_text'] : ($menu['h1'] ?: '')),
-                "alternateName" => trim((!empty($menu['subtitle_text'])) ? $menu['subtitle_text'] : ($menu['h2'] ?: '')),
-                "description" => (!empty($menu['heading_description'])) ? strip_tags($menu['heading_description']) : (!empty($menu['description']) ? strip_tags($menu['description']) : strip_tags($menu['meta_description'])),
+                //"alternateName" => trim((!empty($menu['subtitle_text'])) ? $menu['subtitle_text'] : ($menu['h2'] ?: '')),
+                //"description" => (!empty($menu['heading_description'])) ? strip_tags($menu['heading_description']) : (!empty($menu['description']) ? strip_tags($menu['description']) : strip_tags($menu['meta_description'])),
                 "url" => url()->current(),
                 "itemListElement" => $companyListJson
             ];
