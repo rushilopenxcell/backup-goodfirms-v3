@@ -6,11 +6,13 @@
 @include('service-listing.partials.list.header')
 
 @section('serviceList')
-    <section id="service-providers" class="firms-wrapper">
+    <section id="service-providers" class="firms-wrapper" itemscope itemtype="https://schema.org/ItemList">
         <div class="container">
             @yield('serviceListHeader')
             <div class="directory-list">
                 @if(isset($companiesList) && !empty($companiesList['data']))
+                    <link itemprop="itemListOrder" href="https://schema.org/ItemListOrderDescending" />
+                    <meta content="{{ $companiesList['total'] }}" itemprop="numberOfItems" />
                     <ul class="firm-directory-list">
                         @foreach ($companiesList['data'] as $company)
 
