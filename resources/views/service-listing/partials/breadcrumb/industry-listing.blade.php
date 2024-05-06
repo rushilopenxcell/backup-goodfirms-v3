@@ -2,8 +2,6 @@
 
 use Carbon\Carbon;
 
-    $total_firms = (isset($companiesList) && isset($companiesList['total'])) ? $companiesList['total'] : 0;
-    $total_firms = $total_firms ? '<strong>' . $total_firms . '</strong> Companies' : "No company available";
     $parentMenuList = (isset($parentMenuList)) ? $parentMenuList : [];
     $menu = (isset($menu)) ? $menu : [];
     $parentMenu = [];
@@ -42,9 +40,6 @@ use Carbon\Carbon;
                 <meta itemprop="item" content="{{ url()->current() }}" />
                 <meta itemprop="name" content="{{ ucwords( $menu['name'] ) }}" />
                 <meta itemprop="position" content="3" />
-            </li>
-            <li class="last_update" >
-                <div>{!! $total_firms !!}&nbsp;&nbsp;|&nbsp;&nbsp;Last updated: {{ Carbon::parse(isset($companiesList['last_update']) ? $companiesList['last_update'] : now())->format('M j, Y') }}</div>
             </li>
         </ul>
     </div>

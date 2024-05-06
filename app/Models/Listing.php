@@ -580,9 +580,9 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-            if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
+            /*if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
-            }
+            }*/
         } else {
             $companiesList['last_update'] = today();
         }
@@ -655,9 +655,9 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-            if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
+            /*if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
-            }
+            }*/
         } else {
             $companiesList['last_update'] = today();
         }
@@ -722,9 +722,9 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-            if(!empty($markupSchema = self::makeSchemaJson($companiesList, $industryMenu, $companiesLocations))) {
+            /*if(!empty($markupSchema = self::makeSchemaJson($companiesList, $industryMenu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
-            }
+            }*/
         } else {
             $companiesList['last_update'] = today();
         }

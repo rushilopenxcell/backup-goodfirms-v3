@@ -256,8 +256,8 @@ footer{background:#00174A;padding-top:80px;content-visibility: auto;contain-intr
 /* End Pagination CSs */
 h1{font-size:36px;line-height: normal;}
 .breadcrumb{padding:20px 0;overflow:hidden;font-size:14px;line-height: normal;}
-.breadcrumb ul{display: flex}
-.breadcrumb ul li{display:inline-block;color: var(--gray)}
+.breadcrumb ul{display: flex;flex-wrap:wrap;align-items:center}
+.breadcrumb ul li{display:flex;color: var(--gray)}
 .breadcrumb ul li a{font-weight:600;}
 .breadcrumb ul li a::after{content:"›";margin:0 8px}
 
