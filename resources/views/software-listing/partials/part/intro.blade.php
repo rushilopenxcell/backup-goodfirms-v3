@@ -1,3 +1,8 @@
+<?php
+
+use Carbon\Carbon;
+
+?>
 @section('softwareIntroduction')
     <div class="page-introduction">
         <div class="page-intro-text">
@@ -17,6 +22,12 @@
                     </button>
                 @endif
             @endif
+        </div>
+    </div>
+    <div class="page-header-meta">
+        <div class="last_update">
+            {!! trans_choice('listing.total_software', $softwares->total(), ['total' => $softwares->total()]) !!}
+            &nbsp;&nbsp;|&nbsp;&nbsp;{!! __('listing.last_updated', ['date' => Carbon::parse($last_update)->format('M j, Y')]) !!}
         </div>
     </div>
 @endsection
