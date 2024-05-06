@@ -53,7 +53,7 @@
     {{-- @if(isset($companiesList) && !empty($companiesList['schema']))
         <script type="application/ld+json">{!! json_encode($companiesList['schema'], JSON_THROW_ON_ERROR) !!}</script>
     @endif --}}
-    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/css/listing.css')}}"></script>
+    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/js/listing.js')}}"></script>
 @endsection
 
 
