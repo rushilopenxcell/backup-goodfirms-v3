@@ -22,10 +22,11 @@
     </main>
 @endsection
 
-@section('css')
+{{-- @section('css')
     <link rel="stylesheet" href="{{ url('static/css/listing.css') }}?v={{filemtime('static/css/listing.css')}}">
-@endsection
+@endsection --}}
 
 @section('js')
-    <script type="text/javascript" src="{{ url('static/js/listing.js') }}"></script>
+    {{-- <script type="text/javascript" src="{{ url('static/js/listing.js') }}"></script> --}}
+    @include('layouts.partials.js.listing')
 @endsection
