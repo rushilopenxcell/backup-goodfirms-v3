@@ -21,9 +21,9 @@
     </div>
 @endsection
 
-@section('css')
+{{-- @section('css')
     <link rel="stylesheet" href="{{ url('static/css/listing.css') }}?v={{filemtime('static/css/listing.css')}}">
-@endsection
+@endsection --}}
 
 @section('js')
     @push('inline_js')

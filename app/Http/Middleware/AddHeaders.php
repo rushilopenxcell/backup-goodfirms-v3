@@ -26,7 +26,7 @@ class AddHeaders
 
                 if (in_array($controller, ['ServiceListingController', 'SoftwareListingController']) && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing'])) {
 
-                    $preloadAssets .= ' </static/css/listing.css?v='.filemtime('static/css/listing.css').'>; rel=preload; as=style, </static/js/listing.js?v='.filemtime('static/js/listing.js').'>; rel=preload; as=script';
+                    $preloadAssets .= ' </static/js/listing.js?v='.filemtime('static/js/listing.js').'>; rel=preload; as=script';
                     //dd($request->route()->getController());
 
                     /*if ($controller != 'SoftwareListingController' && !empty($image = extract_first_image($response)))
