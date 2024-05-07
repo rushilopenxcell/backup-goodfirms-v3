@@ -60,12 +60,14 @@
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-167x167.png') }}" type="application/octet-stream" sizes="167x167">
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-180x180.png') }}" type="application/octet-stream" sizes="180x180">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
-@include('layouts.partials.css.common')
-@if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
-    @if (in_array($controller, ['ServiceListingController', 'SoftwareListingController']) && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))
-        @include('layouts.partials.css.listing')
+<style>
+    @include('layouts.partials.css.common')
+    @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
+        @if (in_array($controller, ['ServiceListingController', 'SoftwareListingController']) && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))
+            @include('layouts.partials.css.listing')
+        @endif
     @endif
-@endif
+</style>
 {{-- <link rel="stylesheet" href="{{ url('static/css/common.css') }}?v={{filemtime('static/css/common.css')}}"> --}}
 
 @yield('head_css')
