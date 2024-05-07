@@ -592,6 +592,11 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
 }
 
 @media (max-width:767px){
+    .breadcrumb ul::-webkit-scrollbar {
+        height:8px
+    }
+    .breadcrumb ul{overflow: auto;white-space: nowrap;flex-flow: row nowrap;padding-bottom: 8px;}
+    .breadcrumb{padding-bottom:12px}
     .container{padding:0 20px}
     h1{font-size:24px;line-height: 1.5;}
     .slide-active .menu-insights-wrapper{width:100%;content-visibility: visible;}
