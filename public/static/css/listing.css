@@ -968,7 +968,7 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
 }
 .icon-wrapper{position:relative}
 .introduction-text ul li,.introduction-text ol li{position:relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
-.introduction-text ul li::before{background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg)  0 1px no-repeat;height: 14px;width: 10px;position: absolute;left:0;content: "";top: 5px}
+.introduction-text ul li::before{background: url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iN3B4IiBoZWlnaHQ9IjEwcHgiIHZpZXdCb3g9IjAgMCA3IDEwIiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPlBhdGg8L3RpdGxlPgogICAgPGcgaWQ9IkRlc2lnbiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+CiAgICAgICAgPGcgaWQ9IkNvbXBhbnktTGlzdGluZy1wYWdlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNDM4LjAwMDAwMCwgLTMwMDIuMDAwMDAwKSIgZmlsbD0iIzNBN0FGMyIgZmlsbC1ydWxlPSJub256ZXJvIj4KICAgICAgICAgICAgPHBvbHlnb24gaWQ9IlBhdGgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0MS4zODM4MDAsIDMwMDYuNTg2MDAwKSByb3RhdGUoLTkwLjAwMDAwMCkgdHJhbnNsYXRlKC00NDEuMzgzODAwLCAtMzAwNi41ODYwMDApICIgcG9pbnRzPSI0MzYuNzk3OCAzMDAzLjI5MzEgNDQxLjM4MzggMzAwOS44Nzg5IDQ0NS45Njk4IDMwMDMuMjkzMSA0NDEuMzgzOCAzMDA1LjY5NzEiPjwvcG9seWdvbj4KICAgICAgICA8L2c+CiAgICA8L2c+Cjwvc3ZnPg==")  0 1px no-repeat;height: 14px;width: 10px;position: absolute;left:0;content: "";top: 5px}
 .introduction-text ul li h2,.introduction-text ol li h2{font-size:15px;color: var(--gray)}
 .introduction-text ol li{list-style: decimal !important;padding-left: 10px;}
 .introduction-text ol{padding-left: 25px;}
