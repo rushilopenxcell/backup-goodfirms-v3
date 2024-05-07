@@ -592,9 +592,11 @@ textarea{border:1px solid var(--border-color);border-radius: var(--border-radius
 }
 
 @media (max-width:767px){
-    .breadcrumb ul::-webkit-scrollbar {
-        height:8px
+    .breadcrumb ul::-webkit-scrollbar {height:4px}
+    .breadcrumb ul::-webkit-scrollbar-track {
+        background: transparent;
     }
+    .breadcrumb ul::-webkit-scrollbar-thumb{border:0}
     .breadcrumb ul{overflow: auto;white-space: nowrap;flex-flow: row nowrap;padding-bottom: 8px;}
     .breadcrumb{padding-bottom:12px}
     .container{padding:0 20px}
