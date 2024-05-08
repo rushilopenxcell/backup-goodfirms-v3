@@ -20,9 +20,9 @@ class AddHeaders
 
         if ($request->isMethod('GET') && !$request->isXmlHttpRequest() && method_exists($response,'header')) {
 
-            $preloadAssets = '<https://assets.goodfirms.co>; rel=preconnect, <https://www.googletagmanager.com>; rel=preconnect, <https://www.google-analytics.com>; rel=preconnect, <https://static.cloudflareinsights.com>; rel=preconnect, </static/font/roboto-latin-regular.woff2>; rel=preload; as=font; crossorigin, </static/font/roboto-latin-medium.woff2>; rel=preload; as=font; crossorigin,';
+            $preloadAssets = '<https://assets.goodfirms.co>; rel=preconnect, <https://www.googletagmanager.com>; rel=preconnect, <https://www.google-analytics.com>; rel=preconnect, <https://static.cloudflareinsights.com>; rel=preconnect, </static/font/roboto-latin-regular.woff2>; rel=preload; as=font; crossorigin, </static/font/roboto-latin-medium.woff2>; rel=preload; as=font; crossorigin, <https://www.googletagmanager.com/gtag/js?id=G-Y4LXXPPS4N>; rel=preload; as=script';
 
-            if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod()))) {
+            if ((!is_null(request()?->route()) && !is_null(request()?->route()->controller)) && (!empty($controller = class_basename(request()?->route()?->getControllerClass())) && !empty($action = request()?->route()?->getActionMethod()))) {
 
                 if (in_array($controller, ['ServiceListingController', 'SoftwareListingController']) && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing'])) {
 
@@ -33,31 +33,38 @@ class AddHeaders
                         $preloadAssets .= ' <' . $image . '>; rel=preload; as=image';*/
 
                 } elseif (
-                    ($controller == 'ResearchesController' && in_array($action, ['index', 'resourceByCategory', 'resourceBySoftwareCategory', 'view'])) ||
-                    ($controller == 'BlogsController' && in_array($action, ['index', 'blogTopic', 'blogCategory', 'blogSoftwareCategory', 'view']))
+                    ($controller === 'ResearchesController' && in_array($action, ['index', 'resourceByCategory', 'resourceBySoftwareCategory', 'view'])) ||
+                    ($controller === 'BlogsController' && in_array($action, ['index', 'blogTopic', 'blogCategory', 'blogSoftwareCategory', 'view']))
                 ) {
-                    if (!is_null($request->route()->parameter('amp')))
+                    if (!is_null($request->route()?->parameter('amp'))) {
                         $preloadAssets = '<https://cdn.ampproject.org>; rel=preconnect, <https://assets.goodfirms.co>; rel=preconnect, </static/font/roboto-latin-medium-italic.woff2>; rel=preload; as=font; crossorigin';
-                    else
-                        $preloadAssets .= ' </static/css/blog.css?v='.filemtime('static/css/blog.css').'>; rel=preload; as=style';
-                } elseif ($controller == 'HomeController' && $action == 'index')
-                    $preloadAssets .= ' </static/css/home.css?v='.filemtime('static/css/home.css').'>; rel=preload; as=style, </static/js/home.js>; rel=preload; as=script';
-                elseif ($controller == 'StaticPagesController' && in_array($action, ['privacy', 'terms', 'whyGoodfirms', 'FAQs', 'researchMethodology', 'vendors', 'buildYourProfile', 'boostYourProfile'])) {
+                    }
+                    else {
+                        $preloadAssets .= ' </static/css/blog.css?v=' . filemtime('static/css/blog.css') . '>; rel=preload; as=style';
+                    }
+                } elseif ($controller === 'HomeController' && $action === 'index') {
+                    $preloadAssets .= ' </static/css/home.css?v=' . filemtime('static/css/home.css') . '>; rel=preload; as=style, </static/js/home.js>; rel=preload; as=script';
+                }
+                elseif ($controller === 'StaticPagesController' && in_array($action, ['privacy', 'terms', 'whyGoodfirms', 'FAQs', 'researchMethodology', 'vendors', 'buildYourProfile', 'boostYourProfile'])) {
                     $preloadAssets .= ' </static/css/static.css?v='.filemtime('static/css/static.css').'>; rel=preload; as=style';
-                    if (in_array($action, ['buildYourProfile', 'boostYourProfile']))
-                        $preloadAssets .= ', </static/css/boost.css?v='.filemtime('static/css/boost.css').'>; rel=preload; as=style';
-                    if (in_array($action, ['whyGoodfirms', 'buildYourProfile']))
+                    if (in_array($action, ['buildYourProfile', 'boostYourProfile'])) {
+                        $preloadAssets .= ', </static/css/boost.css?v=' . filemtime('static/css/boost.css') . '>; rel=preload; as=style';
+                    }
+                    if (in_array($action, ['whyGoodfirms', 'buildYourProfile'])) {
                         $preloadAssets .= ', </static/js/carousel.js>; rel=preload; as=script';
-                } elseif ($controller == 'GlossariesController'){
+                    }
+                } elseif ($controller === 'GlossariesController'){
                     $preloadAssets .= ', </static/css/glossary.css?v='.filemtime('static/css/glossary.css').'>; rel=preload; as=style';
-                } elseif ($controller == 'HelpCenterController')
-                    $preloadAssets .= ', </static/css/contact.css?v='.filemtime('static/css/contact.css').'>; rel=preload; as=style';
+                } elseif ($controller === 'HelpCenterController') {
+                    $preloadAssets .= ', </static/css/contact.css?v=' . filemtime('static/css/contact.css') . '>; rel=preload; as=style';
+                }
 
             }
 
             $links = rtrim($preloadAssets, ',');
-            if(!empty($links))
+            if(!empty($links)) {
                 $response->header('Link', $links);
+            }
         }
 
         return $response;
