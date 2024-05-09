@@ -20,7 +20,7 @@ class AddHeaders
 
         if ($request->isMethod('GET') && !$request->isXmlHttpRequest() && method_exists($response,'header')) {
 
-            $preloadAssets = '<https://assets.goodfirms.co>; rel=preconnect, <https://www.googletagmanager.com>; rel=preconnect, <https://www.google-analytics.com>; rel=preconnect, <https://static.cloudflareinsights.com>; rel=preconnect, </static/font/roboto-latin-regular.woff2>; rel=preload; as=font; crossorigin, </static/font/roboto-latin-medium.woff2>; rel=preload; as=font; crossorigin, <https://www.googletagmanager.com/gtag/js?id=G-Y4LXXPPS4N>; rel=preload; as=script';
+            $preloadAssets = '<https://assets.goodfirms.co>; rel=preconnect, <https://www.googletagmanager.com>; rel=preconnect, <https://www.google-analytics.com>; rel=preconnect, <https://static.cloudflareinsights.com>; rel=preconnect, </static/font/roboto-latin-regular.woff2>; rel=preload; as=font; crossorigin, </static/font/roboto-latin-medium.woff2>; rel=preload; as=font; crossorigin, <https://www.googletagmanager.com/gtag/js?id=G-Y4LXXPPS4N>; rel=preload; as=script,';
 
             if ((!is_null(request()?->route()) && !is_null(request()?->route()->controller)) && (!empty($controller = class_basename(request()?->route()?->getControllerClass())) && !empty($action = request()?->route()?->getActionMethod()))) {
 
