@@ -21,9 +21,9 @@
     </div>
 @endsection
 
-@section('css')
+{{-- @section('css')
     <link rel="stylesheet" href="{{ url('static/css/listing.css') }}?v={{filemtime('static/css/listing.css')}}">
-@endsection
+@endsection --}}
 
 @section('js')
     @push('inline_js')
@@ -50,10 +50,11 @@
             });
         });
     @endpush
-    @if(isset($companiesList) && !empty($companiesList['schema']))
+    {{-- @if(isset($companiesList) && !empty($companiesList['schema']))
         <script type="application/ld+json">{!! json_encode($companiesList['schema'], JSON_THROW_ON_ERROR) !!}</script>
     @endif
-    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/css/listing.css')}}"></script>
+    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/js/listing.js')}}"></script> --}}
+    @include('layouts.partials.js.listing')
 @endsection
 
 

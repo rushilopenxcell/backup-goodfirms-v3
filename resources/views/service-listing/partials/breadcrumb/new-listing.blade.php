@@ -1,10 +1,3 @@
-<?php
-
-use Carbon\Carbon;
-
-    $total_firms = (isset($companiesList) && isset($companiesList['total'])) ? $companiesList['total'] : 0;
-    $total_firms = $total_firms ? '<strong>' . $total_firms . '</strong> Companies' : "No company available";
-?>
 @section('breadcrumb')
     <div class="breadcrumb">
         <ul itemscope itemtype="https://schema.org/BreadcrumbList">
@@ -35,9 +28,6 @@ use Carbon\Carbon;
                     @endif
                 @endif
             @endforeach
-            <li class="last_update">
-                <div>{!! $total_firms !!}&nbsp;&nbsp;|&nbsp;&nbsp;Last updated: {{ Carbon::parse(isset($companiesList['last_update']) ? $companiesList['last_update'] : now())->format('M j, Y') }}</div>
-            </li>
         </ul>
     </div>
 @endsection

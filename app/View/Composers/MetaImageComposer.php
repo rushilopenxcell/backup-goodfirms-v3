@@ -44,7 +44,7 @@ class MetaImageComposer
                     $ogImageWidth = '700';
                     $ogImageHeight = '390';
                 }
-            } else if ($controller == 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing'])) {
+            } else if ($controller == 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing'])) {
 
                 $isEnableCategoryMenu = true;
                 $menu = Arr::get($view->gatherData(), 'menu', []);
