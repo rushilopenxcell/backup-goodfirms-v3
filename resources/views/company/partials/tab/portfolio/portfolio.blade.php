@@ -47,7 +47,15 @@
                                 @if(!is_null($portfolio->time_line))
                                     <div class="portfolio-timeline custom_tooltip" data-content="<i>Timeline</i>" data-tooltip-position=".icon-wrapper">
                                         <span class="icon-wrapper"></span>
-                                        <div class="meta-text">{{ ($portfolio->time_line == 0)? 'Ongoing' : $portfolio->time_line . ' weeks'}}</div>
+{{--                                        <div class="meta-text">{{ ($portfolio->time_line == 0)? 'Ongoing' : $portfolio->time_line . ' weeks'}}</div>--}}
+                                        <div class="meta-text">
+                                            @switch($portfolio->time_line)
+                                                @case('Not Disclosed') : {{ $portfolio->time_line }} @break
+                                                @case('0') : {{ "Ongoing" }} @break
+                                                @case('1') : {{ $portfolio->time_line . " week" }} @break
+                                                @default : {{ $portfolio->time_line . " weeks" }} @break
+                                            @endswitch
+                                        </div>
                                     </div>
                                 @endif
 
