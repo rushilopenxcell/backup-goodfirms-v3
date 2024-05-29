@@ -52,9 +52,14 @@
     @endpush
     {{-- @if(isset($companiesList) && !empty($companiesList['schema']))
         <script type="application/ld+json">{!! json_encode($companiesList['schema'], JSON_THROW_ON_ERROR) !!}</script>
+    @endif--}}
+    {{-- <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/js/listing.js')}}"></script> --}}
+{{--    @include('layouts.partials.js.listing') keep for old design --}}
+    @if(in_array($menu['category_id'],[19,5]) || isset($menu['focus_id']) && (($menu['focus_id'] == 99) ||  ($menu['parent_focus_id'] == 99)))
+        @include('layouts.partials.js.newListing')
+    @else
+        @include('layouts.partials.js.listing')
     @endif
-    <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/js/listing.js')}}"></script> --}}
-    @include('layouts.partials.js.listing')
 @endsection
 
 

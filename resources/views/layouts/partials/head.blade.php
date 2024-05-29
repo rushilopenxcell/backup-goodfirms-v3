@@ -62,12 +62,20 @@
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
 <style>
     @include('layouts.partials.css.common')
+</style>
     @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
-        @if (in_array($controller, ['ServiceListingController', 'SoftwareListingController']) && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']))
-            @include('layouts.partials.css.listing')
+        @if (in_array($controller, ['SoftwareListingController']) && in_array($action, ['index']))
+            <style>@include('layouts.partials.css.listing')</style>
+        @elseif(in_array($controller, ['ServiceListingController']) && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']))
+
+            @if(in_array($menu['category_id'],[19,5]) || isset($menu['focus_id']) && (($menu['focus_id'] == 99) ||  ($menu['parent_focus_id'] == 99)))
+                @include('layouts.partials.css.newlisting')
+            @else
+                <style>@include('layouts.partials.css.listing')</style>
+            @endif
         @endif
     @endif
-</style>
+
 {{-- <link rel="stylesheet" href="{{ url('static/css/common.css') }}?v={{filemtime('static/css/common.css')}}"> --}}
 
 @yield('head_css')

@@ -1,0 +1,63 @@
+<div class="firm-information-wrapper">
+    <div class="firm-information">
+        <div class="firm-services ">
+            @if(!empty($company->hourly_rate))
+                <div class="firm-pricing custom_tooltip" data-content="<i>Hourly Rate</i>" data-tooltip-position=".icon-wrapper">
+                    <div class="icon-wrapper"><i class="price-icon"></i></div>
+                    <span>{!! $company->hourly_rate !!}</span>
+                </div>
+            @endif
+            @if(!empty($company->total_employees))
+                <div class="firm-employees custom_tooltip" data-content="<i>Employees</i>" data-tooltip-position=".icon-wrapper">
+                    <div class="icon-wrapper"><i class="employee-icon"></i></div>
+                    <span>{{ $company->total_employees }}</span>
+                </div>
+            @endif
+            @if(!empty($company->founded_year))
+                <div class="firm-founded custom_tooltip" data-content="<i>Founded</i>" data-tooltip-position=".icon-wrapper">
+                    <div class="icon-wrapper"><i class="founded-icon"></i></div>
+                    <span>{{ $company->founded_year }}</span>
+                </div>
+            @endif
+            @if(!empty($company->location))
+                <div class="firm-location custom_tooltip" data-content="<i>Location</i>" data-tooltip-position=".icon-wrapper">
+                    <div class="icon-wrapper"><i class="location-icon"></i></div>
+                    <span>{{ $company->location }}</span>
+                </div>
+            @endif
+        </div>
+        <div class="firm-focus-area">
+            <div class="firm-focus-area-wrapper">
+                <div class="firm-focus-chart" >
+                    <span class="firm-focus-item" style="width:60%" ></span>
+                </div>
+                <div class="firm-focus-item-name">60% Software Development</div>
+            </div>
+            <div class="firm-focus-area-wrapper">
+                <div class="firm-focus-chart" >
+                    <span class="firm-focus-item" style="width:10%" ></span>
+                </div>
+                <div class="firm-focus-item-name">100% Application Security Testing</div>
+            </div>
+        </div>
+    </div>
+    @if ($company->total_reviews > 0)
+        <div class="review-highlight-information">
+            <div class="review-highlight-wrapper"><strong>Review Highlight</strong> -
+                <span class="review-highlight">
+                                @if($company->total_reviews == 1)
+                        {{ $company->company_name }} has 1 review and {{ $company->final_average_rating }} rating
+                    @else
+                        {{ $company->company_name }} has {{$company->total_reviews}} reviews and {{ $company->final_average_rating }} ratings
+                    @endif
+                            </span>
+            </div>
+            <div class="review-highlight-text">
+                @if(isset($company->review['conclusion']))
+                    <span class="review-highlight-rating">5</span> - "{{ $company->review['conclusion'] }}" <span class="review-provider">reviewed by: {{ $company->review['title'] }}<span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></span>
+                @endif
+            </div>
+        </div>
+    @endif
+</div>
+<button class="firm-less-more-button m-show-review-highlight" aria-label="View More Info">view more +</button>
