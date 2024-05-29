@@ -48,6 +48,7 @@
                                 <li><a href="{{ route('glossary') }}" target="_blank">Glossary</a></li>
                                 <li><a href="{{ route('blog') }}">Blogs</a></li>
                                 <li><a class="help-center-link" target="_blank" href="https://help.goodfirms.co/">Help Center</a></li>
+                                {{--<li><a href="{{ route('pressRelease') }}">Press Releases</a></li>--}}
                             </ul>
                         </div>
                     </div>
