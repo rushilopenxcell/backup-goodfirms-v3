@@ -23,6 +23,7 @@ use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\ServiceListingController;
 use App\Http\Controllers\SoftwareListingController;
 use App\Http\Controllers\SoftwareCompareController;
+use App\Http\Controllers\PressReleasesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -68,6 +69,16 @@ Route::get('/research/become-a-partner', [ResearchesController::class, 'becomePa
 Route::post('/research/become-a-partner', [ResearchesController::class, 'partner'])->name('research.partner');
 Route::post('/research/success-story-subscribe', [CommonController::class, 'successStorySubscribe'])->name('success.story.subscribe');
 Route::post('/research/podcast-subscribe', [CommonController::class, 'podcastSubscribe'])->name('podcast.subscribe');
+
+
+/*
+ * Press Releases & News
+ * 1). Listing
+ * 2). View
+ */
+
+Route::get('/press-releases', [PressReleasesController::class, 'index'])->name('pressRelease');
+Route::get('/press-releases/{slug}', [PressReleasesController::class, 'view'])->name('pressRelease.view');
 
 /*
  * Blog
