@@ -1,6 +1,5 @@
 @extends('layouts.default')
 @include('press-release.partials.detail-header')
-@include('press-release.partials.author')
 
 @section('content')
     <div itemscope itemtype="https://schema.org/Article">
@@ -9,14 +8,29 @@
             <div class="container">
                 <div class="article-content nofollow" itemprop="description">
                     {!! $prNews->description !!}
-                    <div class="content-bottom-share">
-                        Share this press release
-                        <button type="button" class="sharing-button">Share</button>
+
+                    <div class="prNews-author">
+                        <div class="author-image-name">
+                            <div class="author-name">About GoodFirms</div>
+                        </div>
+                        <div class="author-information">
+                            <div class="author-position">{!! !empty($prNews->about_goodfirms)? $prNews->about_goodfirms : 'GoodFirms is a B2B reviews and ratings platform that helps buyers make informed decisions by providing detailed insights into IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility. GoodFirms presently feature 130,000+ companies & software, 60,000+ verified reviews, and 2500+ validated surveys and resources.' !!}</div>
+                        </div>
                     </div>
+                    @if(!empty($prNews->contact))
+                    <div class="prNews-author-contact">
+                        <div class="author-image-name">
+                            <div class="author-name">Contact</div>
+                        </div>
+                        <div class="author-information">
+                            <div class="author-position">{!! $prNews->contact !!}</div>
+                        </div>
+                    </div>
+                    @endif
                 </div>
             </div>
         </main>
-        @yield('author')
+    {{--    @yield('author')--}}
     </div>
     @include('press-release.partials.similar-prNews')
     @yield('similarPrNews')
@@ -74,7 +88,7 @@
                 let fbUrl = 'https://www.facebook.com/sharer/sharer.php?u='+url+'&amp;description='+title+'s%20%7C%20GoodFirms.co';
                 let twUrl = 'https://twitter.com/intent/tweet?text='+title+'s%20%7C%20GoodFirms.co&amp;url='+url;
                 let mailTo = 'subject='+title+' | GoodFirms.co&amp;body='+url
-                let sharePopUp =  '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Share this article</h4><p class="model-title">'+title+'</p><div class="input-wrapper"><input type="text" value="'+url+'" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share GoodFirms review via email or social media</p><div class="sharing-modal-social-buttons"><a href="'+lnkUrl+'" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="'+fbUrl+'" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="'+twUrl+'" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?'+mailTo+'" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
+                let sharePopUp =  '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Share this {{ $prNews->is_pr ? "press release" : "news" }}</h4><p class="model-title">'+title+'</p><div class="input-wrapper"><input type="text" value="'+url+'" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share GoodFirms review via email or social media</p><div class="sharing-modal-social-buttons"><a href="'+lnkUrl+'" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="'+fbUrl+'" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="'+twUrl+'" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?'+mailTo+'" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
                 document.body.innerHTML += sharePopUp;
                 $('.backdrop-transparent').removeClass('hide');
             });

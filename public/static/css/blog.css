@@ -42,8 +42,10 @@ a.view-all-services:hover{color: var(--orange-hover)}
 .top-companies-list li a{font-size:16px;color: var(--secondary);display: flex;padding:0 19px;gap:18px;height:60px;align-items: center}
 
 #latest-blogs-wrapper,#similar-blogs-wrapper,#latest-articles-wrapper,#similar-articles-wrapper{background: var(--white);padding:30px 0 50px 0;content-visibility:auto;contain-intrinsic-size: auto 500px;}
+.similar-prNews{background: var(--background) !important;}
 #similar-blogs-wrapper .container,#similar-articles-wrapper .container{max-width:1054px}
 #latest-blogs-wrapper h2,#similar-blogs-wrapper h2,#latest-articles-wrapper h2,#similar-articles-wrapper h2{margin-bottom: 0;border-bottom: 1px solid var(--border-color);padding-bottom: 24px;}
+.similar-prNews h2 {border-bottom: none !important; padding-bottom: 0px !important;}
 .latest-blogs-list,.similar-blogs-list,.latest-articles-list{display: flex;flex-wrap: wrap;gap:50px 32px;margin-top: 30px;}
 .latest-blog-wrapper,.similar-blog-wrapper,.latest-article-wrapper{width:320px}
 .latest-blogs-list .blog-information,.similar-blogs-list .blog-information,.latest-articles-list .article-information{padding-top:20px}
@@ -169,7 +171,7 @@ button:disabled,button[disabled]{opacity: 0.7;cursor: default;}
 .author-image{height:56px;width:56px;border:1px solid var(--border-color);border-radius:56px;display: flex;justify-content: center;align-items: center;overflow: hidden;}
 .author-image img{max-height:56px;max-width:56px;overflow: hidden;}
 .author-name{font-size:18px;font-weight:600}
-.author-position{color:var(--gray)}
+.author-position{color:var(--secondary)}
 .author-description{margin-top: 15px;color: var(--gray);font-size: 16px;line-height: 30px;}
 .blog-content blockquote p,.article-content blockquote p{font-size:15px;margin:0}
 blockquote {background: #fff9f6;page-break-inside: avoid;padding: 12px 30px 13px 25px;margin: 0 0 20px;font-size: 15px;line-height: 30px;border-left: 4px solid  #FF7042;font-style: italic}
@@ -379,7 +381,8 @@ th {
 label.error#participate-email-error{color: #FF7B7B;}
 .prNewsList{display:flex;gap:24px;flex-wrap:wrap;padding-top:10px;}
 .prNewsElement{width:calc(50% - 12px);gap: 20px;display:flex;flex-direction:column;background:var(--background);padding:25px;border-radius: var(--border-radius)}
-.press-label,.news-label{padding:2px 8px;font-size:12px;width:fit-content;line-height:normal;background:var(--primary);color:var(--white);border-radius:var(--border-radius)}
+.similar-prNews .prNewsElement{background:var(--white);}
+.press-label,.news-label{padding:5px 8px;font-size:12px;width:fit-content;line-height:normal;background:var(--primary);color:var(--white);border-radius:var(--border-radius)}
 .news-label{background:var(--orange)}
 .prNewsElement h2{font-size:20px;margin-bottom:0 !important;}
 .prNewsElement h2 a{color:var(--secondary);display:block}
@@ -388,6 +391,7 @@ label.error#participate-email-error{color: #FF7B7B;}
 .pressDate::before{background:url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2215%22%20height%3D%2215%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%237F8BA5%22%20d%3D%22M11.25%200a.47.47%200%200%201%20.469.469v.938h2.032A1.25%201.25%200%200%201%2015%202.656V13.75A1.25%201.25%200%200%201%2013.75%2015H1.25A1.25%201.25%200%200%201%200%2013.75V2.656a1.25%201.25%200%200%201%201.25-1.25h2.031V.469a.47.47%200%200%201%20.938%200v.938h2.813V.469a.47.47%200%200%201%20.8-.331.47.47%200%200%201%20.137.331v.938h2.813V.469A.47.47%200%200%201%2011.25%200ZM3.281%202.344H1.25a.313.313%200%200%200-.313.312V13.75c0%20.172.14.313.313.313h12.5c.172%200%20.312-.14.312-.313V2.656a.312.312%200%200%200-.312-.312h-2.032v.938a.47.47%200%200%201-.938%200v-.937H7.969v.938a.47.47%200%200%201-.938%200v-.937H4.219v.938a.47.47%200%200%201-.938%200V2.344Zm1.875%207.969v1.406H3.281v-1.406h1.875Zm3.281%200v1.406H6.563v-1.406h1.874Zm3.281%200v1.406H9.844v-1.406h1.874ZM5.156%207.969v1.406H3.281V7.969h1.875Zm3.281%200v1.406H6.563V7.969h1.874Zm3.281%200v1.406H9.844V7.969h1.874ZM5.156%205.625v1.406H3.281V5.625h1.875Zm3.281%200v1.406H6.563V5.625h1.874Zm3.281%200v1.406H9.844V5.625h1.874Z%22%2F%3E%3C%2Fsvg%3E');content:"";height:15px;width:15px;display:inline-block;}
 .prNews-author .author-image{border:none}
 .prNews-author{display: flex;flex-direction: column;gap: 20px;}
+.prNews-author-contact{display: flex;flex-direction: column;gap: 10px;}
 .content-bottom-share{border-top: 1px solid var(--border-color);padding-top:15px;display: flex;justify-content: space-between;margin-top: 25px;align-items: center;}
 .sharing-button{color: var(--gray);display: flex;align-items: center;gap:10px;cursor: pointer;}
 .sharing-button::before{
@@ -397,7 +401,7 @@ label.error#participate-email-error{color: #FF7B7B;}
 .modal-title{font-size:18px;margin:0;text-align: center;}
 .modal {  position: fixed;top: 0;right: 0;bottom: 0;left: 0;z-index: 1053;display: flex;overflow: hidden;-webkit-overflow-scrolling: touch;outline: 0; align-items: center;justify-content: center;}
 .modal-dialog{background: var(--white);padding: 30px;border-radius: var(--border-radius);max-width: 530px;}
-.modal-content{display: flex;flex-direction: column;align-items: center;gap:26px;line-height: normal;color: var(--gray)}
+.modal-content{display: flex;flex-direction: column;align-items: center;gap:26px;color: var(--gray)}
 .modal-content h4{font-size:18px;margin:0;color: var(--secondary)}
 .modal-content .input-wrapper{display: flex;flex-direction: row;width: 100%;gap: 20px;align-items: center;}
 .sharing-input{height: 34px;border: 1px solid var(--border-color) !important;border-radius: var(--border-radius);padding:0px 12px;width: calc(100% - 114px);color: var(--gray);cursor: pointer}
