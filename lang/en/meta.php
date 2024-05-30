@@ -316,5 +316,11 @@ return [
             'description' => 'Share your experience with companies you’ve worked with, and Your review will help others to choose better vendors. Add a review now!'
         ],
     ],
+    'PressReleasesController' => [
+        'index' => [
+            'title' => 'Press Releases | GoodFirms',
+            'description' => 'Stay updated on the latest announcements with GoodFirms Press Releases. Discover industry insights and top company news from leading businesses.'
+        ]
+    ]
 
 ];
