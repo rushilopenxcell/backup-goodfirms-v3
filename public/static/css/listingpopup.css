@@ -75,7 +75,11 @@ body.modal-open{overflow: hidden}
 .firm-layer-section{display: none;padding:25px 10px 0 10px;overflow: auto;height: calc(100vh - 388px);flex-direction: column;}
 .active.firm-layer-section{display: flex}
 .overview-wrapper{display:flex;flex-direction:column;gap:25px}
-.profile-summary *{display:inline}
+.profile-summary p {margin-bottom: 10px;}
+.profile-summary {word-break: break-word;}
+.profile-summary ul {margin: 0;list-style: disc;}
+.profile-summary ul li, .profile-summary ol li {position: relative;padding-left: 20px;margin-bottom: 10px;list-style: none !important;}
+.profile-summary ul li::before, .profile-summary ol li::before {background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg) 0 1px no-repeat;height: 14px;width: 10px;position: absolute;left: 0;content: "";top: 5px;}
 .focus-container{display: flex;flex-direction: column;border: 1px solid #E4E8F2;border-radius: 4px}
 .focus-container h3 {font-size: 22px;line-height: 26px;font-weight: 400;margin: 0}
 .service-wrapper{display: flex;flex-direction: column;gap: 20px;padding: 25px;border-bottom: 1px solid #E4E8F2}
