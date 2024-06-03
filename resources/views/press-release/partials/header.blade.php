@@ -19,7 +19,7 @@
             </div>
             <div class="page-introduction">
                 <h1 itemprop="name">Press Releases & News</h1>
-                <p>Find the latest news on the Digital Sector, the best professional agencies, trends, innovation and more.</p>
+                <p>Explore Press Releases & the Latest News Stories From GoodFirms</p>
             </div>
         </div>
     </section>
