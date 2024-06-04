@@ -14,19 +14,19 @@
                             <div class="author-name">About GoodFirms</div>
                         </div>
                         <div class="author-information">
-                            <div class="author-position">{!! !empty($prNews->about_goodfirms)? $prNews->about_goodfirms : 'GoodFirms is a B2B reviews and ratings platform that helps buyers make informed decisions by providing detailed insights into IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility. GoodFirms presently feature 130,000+ companies & software, 60,000+ verified reviews, and 2500+ validated surveys and resources.' !!}</div>
+                            <div class="author-position">{!! !empty($prNews->about_goodfirms)? $prNews->about_goodfirms : '<p>GoodFirms is a B2B reviews and ratings platform that helps buyers make informed decisions by providing detailed insights into IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility. GoodFirms presently feature 130,000+ companies & software, 60,000+ verified reviews, and 2500+ validated surveys and resources.</p>' !!}</div>
                         </div>
                     </div>
-                    @if(!empty($prNews->contact))
+
                     <div class="prNews-author-contact">
                         <div class="author-image-name">
                             <div class="author-name">Contact</div>
                         </div>
                         <div class="author-information">
-                            <div class="author-position">{!! $prNews->contact !!}</div>
+                            <div class="author-position">{{ $prNews->author ?? "Sophia Jayden" }}</div>
+                            <div class="author-position"><a href="mailto:{{ $prNews->author_email ?? "sophia@goodfirms.co" }}">{{ $prNews->author_email ?? "sophia@goodfirms.co" }}</a></div>
                         </div>
                     </div>
-                    @endif
                 </div>
             </div>
         </main>
@@ -124,5 +124,28 @@
             });
 
         });
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "{{ route('pressRelease.view', ['slug' => $prNews->slug]) }}"
+        },
+        "headline": "{{ $prNews->title }}",
+        "datePublished": "{{ $prNews->created }}",
+        "dateModified": "{{ $prNews->updated }}",
+        "keywords": "",
+        "author": {
+            "@type": "Person",
+            "name": "{{ $prNews->author ?? "Sophia Jayden" }}"
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "GoodFirms"
+        },
+        "description": "{{ strip_tags($prNews->meta_description) }}"
+    }
     </script>
 @endsection

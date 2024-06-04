@@ -41,7 +41,8 @@ class SitemapController extends Controller
             ['url' => 'vendors', 'name' => 'static.vendors'],
             ['url' => 'build-your-profile', 'name' => 'static.build-your-profile'],
             ['url' => 'boost-your-profile', 'name' => 'static.boost-your-profile'],
-            ['url' => 'company-recommendation', 'name' => 'companyRecommendation']
+            ['url' => 'company-recommendation', 'name' => 'companyRecommendation'],
+            ['url' => 'press-releases', 'name' => 'pressRelease']
         ];
     }
 
