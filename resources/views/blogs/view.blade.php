@@ -122,17 +122,25 @@
                 if (!container.is(e.target) && container.has(e.target).length === 0)
                 {
 
-                    $('.share-modal').remove();
-                    $('body').removeClass('modal-open');
-                    $('.backdrop-transparent').addClass('hide');
+                    if ($('.share-modal').length > 0)
+                    {
+                        $('.share-modal').remove();
+                        $('body').removeClass('modal-open');
+                        $('.backdrop-transparent').addClass('hide');
+                    }
+
                 }
             });
             $(document).on('keydown', function(event) {
                 if (event.key == "Escape") {
 
-                    $('.share-modal').remove();
-                    $('body').removeClass('modal-open');
-                    $('.backdrop-transparent').addClass('hide');
+                    if ($('.share-modal').length > 0)
+                    {
+                        $('.share-modal').remove();
+                        $('body').removeClass('modal-open');
+                        $('.backdrop-transparent').addClass('hide');
+                    }
+
                 }
             });
 
