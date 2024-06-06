@@ -48,6 +48,7 @@
                     <div class="blog-publish-info">
                         <div class="blog-publish"><span>Updated on :</span>{{ date('F d, Y', strtotime($blog->updated))  }}</div>
                         @if(!empty($blog->author))<span class="separator"></span><div class="blog-author-name"><span>By :</span>{{ $blog->author }}</div>@endif
+                            <button type="button" class="sharing-button float-right">Share</button>
                     </div>
                 </div>
             </div>
