@@ -7,7 +7,6 @@
                 <div class="prNewsElement">
                     <div class="{{ $pressRelease->is_pr ? "press" : "news" }}-label">{{ $pressRelease->is_pr ? "Press Release" : "News" }}</div>
                     <h2><a href="{{ route('pressRelease.view', ['slug' => $pressRelease->slug]) }}">{{ $pressRelease->title }}</a></h2>
-                    <div class="pressDate">{{ date('F d, Y', strtotime($pressRelease->created)) }}</div>
                 </div>
                 @endforeach
                 {{--<div class="prNewsElement">
