@@ -34,6 +34,7 @@
                         <div class="article-author-name">
                             <span>By :</span>{{ $research->author }}
                         </div>
+                        <button type="button" class="sharing-button">Share</button>
                     </div>
                 </div>
                 <meta itemprop="publisher" content="{{ $research->author }}"/>
