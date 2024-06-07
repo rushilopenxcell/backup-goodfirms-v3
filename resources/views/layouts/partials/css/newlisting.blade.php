@@ -930,8 +930,8 @@
         .firm-content{padding-bottom:15px}
         .review-highlight-information{display: none}
         .show.review-highlight-information{display: flex}
-        .firm-less-more-button,.firm-less-button{display: block}
-        .firm-urls{position:relative;top:0;right:0;gap:15px;width:100%}
+        .firm-less-more-button,.firm-less-button{display: block;margin:0}
+        .firm-urls{position:relative;top:0;right:0;gap:15px;width:100%;margin-top:10px}
         .list-blue-link,.visit-profile.transBG-link{font-size:14px;width: 50%;}
         .verified-tag{width: 17px;;color: transparent}
         .no-directory-list h3 {height: auto;}
@@ -951,6 +951,7 @@
             content-visibility: auto;
             contain-intrinsic-size: auto 630px;
         }
+        .firm-information-wrapper{margin-bottom:10px}
     }
     @media (max-width:480px) {
         .firm-focus-area-wrapper{width:100%}
