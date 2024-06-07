@@ -194,7 +194,7 @@
 
     $(document).on('click', '.firm-less-button', function () {
         $(this).parents('.firm-wrapper').find('.review-highlight-information').removeClass('show');
-        $(this).html('view less +');
+        $(this).html('view more +');
         $(this).addClass('firm-less-more-button').removeClass('firm-less-button');
     });
     $(document).on('click', '.more-inputs.show-less', function() {
