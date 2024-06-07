@@ -110,6 +110,11 @@ return [
                 'Toronto' => url('companies/web-development-agency/toronto'),
                 'Melbourne' => url('companies/web-development-agency/melbourne'),
                 'Browse all' => route('serviceDirectory') . '#top-website-development-companies&cities'
+            ],
+            'Industries' => [
+                'Real Estate' => url('companies/web-development-agency/real-estate'),
+                'Healthcare' => url('companies/web-development-agency/healthcare'),
+                'Browse all' => route('serviceDirectory') . '#top-website-development-companies&industries'
             ]
         ]
     ],
@@ -169,6 +174,16 @@ return [
                 'London' => url('directory/city/top-software-development-companies/london'),
                 'Sydney' => url('directory/city/top-software-development-companies/sydney'),
                 'Browse all' => route('serviceDirectory') . '#top-software-development-companies&cities'
+            ],
+            'Industries' => [
+                'Manufacturing' => url('top-software-development-companies/manufacturing'),
+                'Real Estate' => url('top-software-development-companies/real-estate'),
+                'Healthcare' => url('top-software-development-companies/healthcare'),
+                'Supply Chain' => url('top-software-development-companies/supply-chain'),
+                'Automotive' => url('top-software-development-companies/automotive'),
+                'Hospitality' => url('top-software-development-companies/hospitality'),
+                'Banking' => url('top-software-development-companies/banking'),
+                'Browse all' => route('serviceDirectory') . '#top-software-development-companies&industries'
             ]
         ]
     ],
@@ -221,6 +236,13 @@ return [
                 'Toronto' => url('directory/city/top-web-design-companies/toronto'),
                 'Leeds' => url('directory/city/top-web-design-companies/leeds'),
                 'Browse all' => route('serviceDirectory') . '#top-web-design-companies&cities'
+            ],
+            'Industries' => [
+                'Healthcare' => url('top-web-design-companies/healthcare'),
+                'Real Estate' => url('top-web-design-companies/real-estate'),
+                'Automotive' => url('top-web-design-companies/automotive'),
+                'Manufacturing' => url('top-web-design-companies/manufacturing'),
+                'Browse all' => url('#top-web-design-companies&industries')
             ]
         ]
     ],
@@ -378,6 +400,8 @@ return [
                 'Accounting' => url('it-services/accounting'),
                 'Insurance' => url('it-services/insurance'),
                 'Retail' => url('it-services/retail'),
+                'Startups' => url('it-services/startups'),
+                'Hospitality' => url('it-services/hospitality'),
                 'Browse all' => route('serviceDirectory') . '#it-services&industries'
             ]
         ]
@@ -528,12 +552,15 @@ return [
                 'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&cities'
             ],
             'Industries' => [
+                'Automotive' => url('digital-marketing-companies/automotive'),
                 'E-commerce' => url('digital-marketing-companies/ecommerce'),
                 'Law Firms' => url('digital-marketing-companies/law-firms'),
                 'Travel & Tourism' => url('digital-marketing-companies/travel-tourism'),
                 'Healthcare' => url('digital-marketing-companies/healthcare'),
                 'Real Estate' => url('digital-marketing-companies/real-estate'),
                 'Retail' => url('digital-marketing-companies/retail'),
+                'Fashion' => url('digital-marketing-companies/fashion'),
+                'Food' => url('digital-marketing-companies/food'),
                 'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&industries'
             ]
         ]
@@ -620,6 +647,15 @@ return [
                 'Melbourne' => url('companies/blockchain-development/melbourne'),
                 'Vancouver' => url('companies/blockchain-development/vancouver'),
                 'Browse all' => route('serviceDirectory') . '#list-blockchain-technology-companies&cities'
+            ],
+            'Industries' => [
+                'Banking & Financial' => url('companies/blockchain-development/banking-financial'),
+                'Healthcare' => url('companies/blockchain-development/healthcare'),
+                'Insurance' => url('companies/blockchain-development/insurance'),
+                'Supply Chain & Logistics' => url('companies/blockchain-development/supply-chain-logistics'),
+                'Government & Public Sector' => url('companies/blockchain-development/government-public-sector'),
+                'Real Estate' => url('companies/blockchain-development/real-estate'),
+                'Retail' => url('companies/blockchain-development/retail')
             ]
         ]
     ],
@@ -662,11 +698,15 @@ return [
                 'Browse all' => route('serviceDirectory') . '#augmented-virtual-reality&cities'
             ],
             'Industries' => [
+                'Education' => url('augmented-virtual-reality/education'),
                 'Gaming' => url('augmented-virtual-reality/gaming'),
                 'Entertainment' => url('augmented-virtual-reality/entertainment'),
                 'Healthcare' => url('augmented-virtual-reality/healthcare'),
+                'Tourism' => url('augmented-virtual-reality/tourism'),
                 'Real Estate' => url('augmented-virtual-reality/real-estate'),
-                'Education' => url('augmented-virtual-reality/education'),
+                'Manufacturing' => url('augmented-virtual-reality/manufacturing'),
+                'Sports' => url('augmented-virtual-reality/sports'),
+                'Marketing' => url('augmented-virtual-reality/marketing'),
                 'Browse all' => route('serviceDirectory') . '#augmented-virtual-reality&industries'
             ]
         ]
@@ -760,13 +800,13 @@ return [
                 'Browse all' => route('serviceDirectory') . '#artificial-intelligence&cities'
             ],
             'Industries' => [
+                'Insurance' => url('artificial-intelligence/insurance'),
                 'Healthcare' => url('artificial-intelligence/healthcare'),
                 'Finance' => url('artificial-intelligence/finance'),
                 'Retail & E-commerce' => url('artificial-intelligence/retail-ecommerce'),
                 'Manufacturing' => url('artificial-intelligence/manufacturing'),
                 'Transportation' => url('artificial-intelligence/transportation'),
-                'Marketing' => url('artificial-intelligence/marketing'),
-                'Browse all' => route('serviceDirectory') . '#artificial-intelligence&industries'
+                'Marketing' => url('artificial-intelligence/marketing')
             ]
         ]
     ],
@@ -980,6 +1020,7 @@ return [
                 'Travel & Tourism' => url('advertising-companies/hospitality'),
                 'Finance' => url('advertising-companies/finance'),
                 'Real Estate' => url('advertising-companies/real-estate'),
+                'B2B' => url('advertising-companies/b2b'),
                 'Browse all' => route('serviceDirectory') . '#advertising-companies&industries'
             ]
         ]
@@ -1033,12 +1074,14 @@ return [
                 'Browse all' => route('serviceDirectory') . '#supply-chain-logistics-companies&cities'
             ],
             'Industries' => [
+                'Government' => url('supply-chain-logistics-companies/government'),
                 'E-commerce' => url('supply-chain-logistics-companies/ecommerce'),
                 'Healthcare' => url('supply-chain-logistics-companies/healthcare'),
                 'Defense & Aerospace' => url('supply-chain-logistics-companies/defense-aerospace'),
                 'Industrial' => url('supply-chain-logistics-companies/industrial'),
                 'Automotive' => url('supply-chain-logistics-companies/automotive'),
-                'Browse all' => route('serviceDirectory') . '#supply-chain-logistics-companies&industries'
+                'Retail' => url('supply-chain-logistics-companies/retail'),
+                'Energy' => url('supply-chain-logistics-companies/energy')
             ]
         ]
     ],
