@@ -75,21 +75,34 @@ if (!function_exists('listing_company_description')) {
      *
      * @param array $directoryContent
      * @param array|Listing $company
+     * @param array $menu
      * @return string
      */
-    function listing_company_description(array $directoryContent, array|Listing $company): string
+    function listing_company_description(array $directoryContent, array|Listing $company, array $menu): string
     {
-        if ((isset($directoryContent) && isset($directoryContent['child_directory_content'])) && isset($directoryContent['child_directory_content'][$company['id']]))
+        if (isset($directoryContent['child_directory_content'][$company['id']])) {
             $description = strip_tags($directoryContent['child_directory_content'][$company['id']]);
-        else if ((isset($directoryContent) && isset($directoryContent['parent_directory_content'])) && isset($directoryContent['parent_directory_content'][$company['id']]))
+        }
+        else if (isset($directoryContent['parent_directory_content'][$company['id']])) {
             $description = strip_tags($directoryContent['parent_directory_content'][$company['id']]);
-        else
+        }
+        else {
             $description = strip_tags($company['company_summary']);
+        }
 
-        if (strlen($description) > config('global.listing_company_description_length', 320))
-            return substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
-        else
+        if((isset($menu['focus_id']) && (($menu['focus_id'] === 99) || ($menu['parent_focus_id'] === 99))) || in_array($menu['category_id'], [19,5], true)) {
+            if (Str::wordCount($description) > config('global.new_listing_company_description_length', 35)) {
+                return Str::words($description, config('global.new_listing_company_description_length', 35), ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>');
+            }
+
             return $description;
+        }
+
+        if (Str::length($description) > config('global.listing_company_description_length', 320)) {
+            return Str::substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
+        }
+
+        return $description;
     }
 }
 

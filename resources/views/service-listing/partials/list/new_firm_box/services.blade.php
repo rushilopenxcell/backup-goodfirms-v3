@@ -26,38 +26,38 @@
                 </div>
             @endif
         </div>
-        <div class="firm-focus-area">
-            <div class="firm-focus-area-wrapper">
-                <div class="firm-focus-chart" >
-                    <span class="firm-focus-item" style="width:60%" ></span>
-                </div>
-                <div class="firm-focus-item-name">60% Software Development</div>
+        @if (is_array($company->service_focus) && !empty($company->service_focus))
+            <div class="firm-focus-area">
+                @foreach($company->service_focus as $serviceFocus)
+                    <div class="firm-focus-area-wrapper">
+                        <div class="firm-focus-chart" >
+                            <span class="firm-focus-item" style="width:{{ $serviceFocus['percentage'] }}%"></span>
+                        </div>
+                        <div class="firm-focus-item-name">{{ $serviceFocus['percentage'] }}% {{ $serviceFocus['name'] }}</div>
+                    </div>
+                @endforeach
             </div>
-            <div class="firm-focus-area-wrapper">
-                <div class="firm-focus-chart" >
-                    <span class="firm-focus-item" style="width:10%" ></span>
-                </div>
-                <div class="firm-focus-item-name">100% Application Security Testing</div>
-            </div>
-        </div>
+        @endif
     </div>
     @if ($company->total_reviews > 0)
         <div class="review-highlight-information">
             <div class="review-highlight-wrapper"><strong>Review Highlight</strong> -
                 <span class="review-highlight">
-                                @if($company->total_reviews == 1)
+                    @if($company->total_reviews === 1)
                         {{ $company->company_name }} has 1 review and {{ $company->final_average_rating }} rating
                     @else
                         {{ $company->company_name }} has {{$company->total_reviews}} reviews and {{ $company->final_average_rating }} ratings
                     @endif
-                            </span>
+                </span>
             </div>
             <div class="review-highlight-text">
                 @if(isset($company->review['conclusion']))
-                    <span class="review-highlight-rating">5</span> - "{{ $company->review['conclusion'] }}" <span class="review-provider">reviewed by: {{ $company->review['title'] }}<span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></span>
+                    <span class="review-highlight-rating">{{ $company->review['overall'] ?? '0' }}</span> - "{{ $company->review['conclusion'] }}" <span class="review-provider">reviewed by: {{ $company->review['title'] }}<span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></span>
                 @endif
             </div>
         </div>
     @endif
 </div>
-<button class="firm-less-more-button m-show-review-highlight" aria-label="View More Info">view more +</button>
+@if ($company->total_reviews > 0)
+    <button class="firm-less-more-button m-show-review-highlight" aria-label="View More Info">view more +</button>
+@endif

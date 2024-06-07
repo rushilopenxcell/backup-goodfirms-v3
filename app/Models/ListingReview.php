@@ -29,7 +29,14 @@ class ListingReview extends App
     protected function title(): Attribute
     {
         return Attribute::make(
-            get: fn () => ($this->position) ? $this->client_name . ', ' . $this->position . ' at ' . $this->client_company_name : $this->client_name,
+            get: static function ($value, $attributes) {
+                return match ($attributes['hidden_identity']) {
+                    0, 1 => $attributes['client_name'] . ((!empty($attributes['position']) ? ', ' . $attributes['position'] : '') . (!empty($attributes['client_company_name']) && !strripos($attributes['position'], ' at ') ? ' at ' . $attributes['client_company_name'] : '')),
+                    2 => $attributes['client_name'],
+                    3 => (!empty($attributes['position']) ? $attributes['position'] : '') . (!empty($attributes['client_company_name']) && !strripos($attributes['position'], ' at ') ? ' at ' . $attributes['client_company_name'] : ''),
+                    default => 'Anonymous',
+                };
+            }
         );
     }
 
