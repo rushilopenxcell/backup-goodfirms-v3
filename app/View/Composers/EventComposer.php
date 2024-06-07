@@ -73,10 +73,10 @@ class EventComposer
                                 });";
 
         $pageViseEvent = '';
-        if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && $controllerClass = request()->route()->getControllerClass()) {
+        if ((!is_null(request()?->route()) && !is_null(request()?->route()->controller)) && $controllerClass = request()?->route()?->getControllerClass()) {
 
             $controller = implode('.', explode('\\', str_replace("App\\Http\\Controllers\\", "", $controllerClass)));
-            $action = request()->route()->getActionMethod();
+            $action = request()?->route()?->getActionMethod();
 
             if ($controller == 'BlogsController' && $action == 'view') {
 
@@ -273,6 +273,12 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
+                                    $(document).on('click', '.firm-urls a.visit-profile', function () {
+                                        gtag('event', 'Service Listing - View Profile', {
+                                            'event_category': 'Service Listing - View Profile',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
                                     $(document).on('click', '.firm-wrapper a.web-url', function () {
                                         gtag('event', 'Service Listing - Visit Website', {
                                             'event_category': 'Service Listing - Visit Website',
@@ -294,6 +300,12 @@ class EventComposer
                                     $(document).on('click', '.firm-wrapper .firm-top-review a.review-write-link', function () {
                                         gtag('event', 'Service Listing - Add First Review', {
                                             'event_category': 'Service Listing - Add First Review',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-less-more-button', function () {
+                                        gtag('event', 'Service Listing - View More in Mobile', {
+                                            'event_category': 'Service Listing - View More in Mobile',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
@@ -385,6 +397,12 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
+                                    $(document).on('click', '.firm-urls a.visit-profile', function () {
+                                        gtag('event', 'Service Listing - View Profile', {
+                                            'event_category': 'Service Listing - View Profile',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
                                     $(document).on('click', '.firm-wrapper a.web-url', function () {
                                         gtag('event', 'Industries Listing - Visit Website', {
                                             'event_category': 'Industries Listing - Visit Website',
@@ -406,6 +424,12 @@ class EventComposer
                                     $(document).on('click', '.firm-wrapper .firm-top-review a.review-write-link', function () {
                                         gtag('event', 'Industries Listing - Add First Review', {
                                             'event_category': 'Industries Listing - Add First Review',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-less-more-button', function () {
+                                        gtag('event', 'Service Listing - View More in Mobile', {
+                                            'event_category': 'Service Listing - View More in Mobile',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });

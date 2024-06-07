@@ -33,10 +33,11 @@
 @endif
 
 @if ( isset($isNoFollow) && !empty( $isNoFollow ) )
-    <meta name="robots" content="noindex, follow" />
+    <meta name="robots" content="noindex, follow"/>
 @endif
 
-<meta property="og:url" content="{{ ( isset($canonicalUrl) && !empty( $canonicalUrl ) ) ? $canonicalUrl : url()->current() }}"/>
+<meta property="og:url"
+      content="{{ ( isset($canonicalUrl) && !empty( $canonicalUrl ) ) ? $canonicalUrl : url()->current() }}"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:type" content="website"/>
 
@@ -55,19 +56,30 @@
 <meta property="fb:app_id" content="208589359595574"/>
 
 <link rel="shortcut icon" href="{{ url('static/icons/favicon.png') }}" type="image/png">
-<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-120x120.png') }}" type="application/octet-stream" sizes="120x120">
-<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-152x152.png') }}" type="application/octet-stream" sizes="152x152">
-<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-167x167.png') }}" type="application/octet-stream" sizes="167x167">
-<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-180x180.png') }}" type="application/octet-stream" sizes="180x180">
+<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-120x120.png') }}" type="application/octet-stream"
+      sizes="120x120">
+<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-152x152.png') }}" type="application/octet-stream"
+      sizes="152x152">
+<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-167x167.png') }}" type="application/octet-stream"
+      sizes="167x167">
+<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-180x180.png') }}" type="application/octet-stream"
+      sizes="180x180">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
 <style>
     @include('layouts.partials.css.common')
     @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
-        @if (in_array($controller, ['ServiceListingController', 'SoftwareListingController']) && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']))
+        @if ($controller === 'SoftwareListingController' && $action === 'index')
             @include('layouts.partials.css.listing')
+        @elseif($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']))
+            @if((isset($menu['focus_id']) && (($menu['focus_id'] === 99) || ($menu['parent_focus_id'] === 99))) || in_array($menu['category_id'], [19,5], true))
+                @include('layouts.partials.css.newlisting')
+            @else
+                @include('layouts.partials.css.listing')
+           @endif
         @endif
     @endif
 </style>
+
 {{-- <link rel="stylesheet" href="{{ url('static/css/common.css') }}?v={{filemtime('static/css/common.css')}}"> --}}
 
 @yield('head_css')

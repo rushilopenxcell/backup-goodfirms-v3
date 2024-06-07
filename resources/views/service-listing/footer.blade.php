@@ -61,7 +61,7 @@
                             @foreach($answers as $key => $answer)
                                 <div class="buyers-guide-scope">
                                     <h3 class="buyers-guide-question">{!! $questions[$key] !!}</h3>
-                                    <div class="buyers-guide-answer">{!! clean_html($answer) !!}</div>
+                                    <div class="buyers-guide-answer">{!! clean_html($answer,false) !!}</div>
                                 </div>
                             @endforeach
                         </div>

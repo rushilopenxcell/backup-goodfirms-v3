@@ -8,22 +8,22 @@ class State extends App
     {
         $state = static::getState($slug);
 
-        if (isset($state['id']))
-            return $state['id'];
-
-        return false;
+        return $state['id'] ?? false;
     }
 
-    public static function getState($slug)
+    public static function getState($slug): ?array
     {
         $slug = trim(str_replace('-', ' ', $slug));
 
-        if ($slug == 'ontario')
-            $state = State::where([['state', $slug], ['iso2', 'CA']])->first()->toArray();
-        else if ($slug == 'montana')
-            $state = State::where([['state', $slug], ['iso2', 'US']])->first()->toArray();
-        else
-            $state = State::where('state', $slug)->first()->toArray();
+        if ($slug === 'ontario') {
+            $state = self::where([['state', $slug], ['iso2', 'CA']])->first()?->toArray();
+        }
+        else if ($slug === 'montana') {
+            $state = self::where([['state', $slug], ['iso2', 'US']])->first()?->toArray();
+        }
+        else {
+            $state = self::where('state', $slug)->first()?->toArray();
+        }
 
         return $state;
     }
