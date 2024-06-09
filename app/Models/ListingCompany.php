@@ -28,7 +28,7 @@ class ListingCompany extends App
         'service_focus'
     ];
 
-    public static function getServiceAndFocusPercentage(array $companiesListIds = [], array $menu = [], string $sectionSlug = ''): array
+    public static function getServiceAndFocusPercentage(array $companiesListIds = [], $menu = [], string $sectionSlug = ''): array
     {
         if((isset($menu['focus_id']) && (($menu['focus_id'] === 99) || ($menu['parent_focus_id'] === 99))) || in_array($menu['category_id'], [19,5], true)) {
 

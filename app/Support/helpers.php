@@ -78,7 +78,7 @@ if (!function_exists('listing_company_description')) {
      * @param array $menu
      * @return string
      */
-    function listing_company_description(array $directoryContent, array|Listing $company, array $menu): string
+    function listing_company_description(array $directoryContent, array|Listing $company,  $menu): string
     {
         if (isset($directoryContent['child_directory_content'][$company['id']])) {
             $description = strip_tags($directoryContent['child_directory_content'][$company['id']]);
