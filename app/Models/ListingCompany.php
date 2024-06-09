@@ -88,7 +88,7 @@ class ListingCompany extends App
         return [];
     }
 
-    public static function getIndustryServiceAndFocusPercentage(array $companiesListIds = [], array $menu = []): array
+    public static function getIndustryServiceAndFocusPercentage(array $companiesListIds = [], $menu = []): array
     {
         $percentage = UsersFocus::select([
             'users_foci.company_profile_id',
