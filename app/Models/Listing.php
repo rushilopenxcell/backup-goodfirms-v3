@@ -562,6 +562,9 @@ class Listing extends App
                 if ($company['sponsor_type'] > 0) {
                     $sponsorProfileUrl = sponsor_company_url($company['id'], $menu['focus_id'], $menu['parent_focus_id'], $sponsorCompanyUrls, $company['website']);
                 }
+                else if((isset($menu['focus_id']) && (($menu['focus_id'] === 99) || ($menu['parent_focus_id'] === 99))) || in_array($menu['category_id'], [19,5], true)) {
+                    $sponsorProfileUrl = $company['website'];
+                }
                 else {
                     $sponsorProfileUrl = $profileUrl;
                 }
@@ -637,6 +640,9 @@ class Listing extends App
                 if ($company['sponsor_type'] > 0) {
                     $sponsorProfileUrl = sponsor_company_url($company['id'], $menu['focus_id'], $menu['parent_focus_id'], $sponsorCompanyUrls, $company['website']);
                 }
+                else if((isset($menu['focus_id']) && (($menu['focus_id'] === 99) || ($menu['parent_focus_id'] === 99))) || in_array($menu['category_id'], [19,5], true)) {
+                    $sponsorProfileUrl = $company['website'];
+                }
                 else {
                     $sponsorProfileUrl = $profileUrl;
                 }
@@ -704,7 +710,11 @@ class Listing extends App
                 if ($company['sponsor_type'] > 0) {
 
                     $sponsorProfileUrl = $sponsorCompanyUrls[$company['id']] ?? $company['website'];
-                } else {
+                }
+                else if((isset($industryMenu['focus_id']) && (($industryMenu['focus_id'] === 99) || ($industryMenu['parent_focus_id'] === 99))) || in_array($industryMenu['category_id'], [19,5], true)) {
+                    $sponsorProfileUrl = $company['website'];
+                }
+                else {
                     $sponsorProfileUrl = $profileUrl;
                 }
 
