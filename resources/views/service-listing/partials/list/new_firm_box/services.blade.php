@@ -43,16 +43,16 @@
         <div class="review-highlight-information">
             <div class="review-highlight-wrapper"><strong>Review Highlight</strong> -
                 <span class="review-highlight">
-                    @if($company->total_reviews === 1)
-                        {{ $company->company_name }} has 1 review and {{ $company->final_average_rating }} rating
+                    @if($company->total_reviews <= 1)
+                        {{ $company->company_name }} has 1 review and {{ \Illuminate\Support\Number::format($company->final_average_rating, 1) }} ratings
                     @else
-                        {{ $company->company_name }} has {{$company->total_reviews}} reviews and {{ $company->final_average_rating }} ratings
+                        {{ $company->company_name }} has {{$company->total_reviews}} reviews and {{ \Illuminate\Support\Number::format($company->final_average_rating, 1) }} ratings
                     @endif
                 </span>
             </div>
             <div class="review-highlight-text">
                 @if(isset($company->review['conclusion']))
-                    <span class="review-highlight-rating">{{ $company->review['overall'] ?? '0' }}</span> - "{{ $company->review['conclusion'] }}" <span class="review-provider">reviewed by: {{ $company->review['title'] }}<span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></span>
+                    <span class="review-highlight-rating">{{ $company->review['overall'] ? \Illuminate\Support\Number::format($company->review['overall'], 1) : '0' }}</span> - "{{ $company->review['conclusion'] }}" <span class="review-provider">reviewed by: {{ $company->review['title'] }}<span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></span>
                 @endif
             </div>
         </div>
