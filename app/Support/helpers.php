@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\IndustryMenu;
 use App\Models\Listing;
+use App\Models\Menu;
 use App\Models\TopServiceKeyword;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -75,10 +77,10 @@ if (!function_exists('listing_company_description')) {
      *
      * @param array $directoryContent
      * @param array|Listing $company
-     * @param array $menu
+     * @param array|Menu|IndustryMenu $menu
      * @return string
      */
-    function listing_company_description(array $directoryContent, array|Listing $company,  $menu): string
+    function listing_company_description(array $directoryContent, array|Listing $company,  array|Menu|IndustryMenu $menu = []): string
     {
         if (isset($directoryContent['child_directory_content'][$company['id']])) {
             $description = strip_tags($directoryContent['child_directory_content'][$company['id']]);
