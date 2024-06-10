@@ -17,8 +17,8 @@
     @if ($company->total_reviews > 0)
         <div class="firm-rating">
             <span class="rating-number">{{ $company->final_average_rating }}</span>
-            <span class="rating-star-container-base"><span class="rating-star-container"  style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span></span>
+            <span class="rating-star-container-base"><span class="rating-star-container"  style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span></span><span class="bar"></span>
             <a href="{{ ($menu['category_id'] === 6) ? 'javascript:' : $company->profile_url . '#reviews' }}" {{ ($menu['category_id'] === 6) ? '' : 'target="_blank" class=visit-profile' }}>
-                {{ $company->total_reviews }} {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }}</a>
+                {{ $company->total_reviews }} {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }}</a><span class="bar"></span>
         </div><span class="verified-tag">Verified</span>@endif
 </div>
