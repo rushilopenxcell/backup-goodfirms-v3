@@ -4,6 +4,7 @@
 .last_update{font-size:16px}
 .page-introduction{display: flex;}
 .listing-tabs{display:flex}
+.service-leaders-matrix .listing-tabs{padding-bottom:20px}
 .listing-tabs a{display: flex;justify-content: center;align-items: center;font-weight: 600;gap: 10px;}
 .listing-tabs a:after{content:"";background-color:var(--primary);width:17px;height:17px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="17px" height="17px"><path d="M8.5 0a8.5 8.5 0 1 1 0 17 8.5 8.5 0 1 1 0-17zm.429 5.172c-.229-.229-.6-.229-.828 0s-.229.6 0 .828l1.857 1.857H4.586c-.324 0-.586.262-.586.586s.262.586.586.586h5.455L8.1 10.971c-.229.229-.229.6 0 .828s.6.229.828 0L11.827 8.9c.229-.229.229-.6 0-.828z"/></svg>');mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="17px" height="17px"><path d="M8.5 0a8.5 8.5 0 1 1 0 17 8.5 8.5 0 1 1 0-17zm.429 5.172c-.229-.229-.6-.229-.828 0s-.229.6 0 .828l1.857 1.857H4.586c-.324 0-.586.262-.586.586s.262.586.586.586h5.455L8.1 10.971c-.229.229-.229.6 0 .828s.6.229.828 0L11.827 8.9c.229-.229.229-.6 0-.828z"/></svg>')}
 .listing-tabs a:hover:after{background-color:var(--hover-color)}
