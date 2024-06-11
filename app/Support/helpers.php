@@ -92,16 +92,8 @@ if (!function_exists('listing_company_description')) {
             $description = strip_tags($company['company_summary']);
         }
 
-        if((isset($menu['focus_id']) && (($menu['focus_id'] === 99) || ($menu['parent_focus_id'] === 99))) || in_array($menu['category_id'], [19,5], true)) {
-            if (Str::wordCount($description) > config('global.new_listing_company_description_length', 35)) {
-                return Str::words($description, config('global.new_listing_company_description_length', 35), ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>');
-            }
-
-            return $description;
-        }
-
-        if (Str::length($description) > config('global.listing_company_description_length', 320)) {
-            return Str::substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
+        if (Str::wordCount($description) > config('global.new_listing_company_description_length', 35)) {
+            return Str::words($description, config('global.new_listing_company_description_length', 35), ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>');
         }
 
         return $description;

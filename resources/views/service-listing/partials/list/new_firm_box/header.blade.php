@@ -8,7 +8,7 @@
             <img property="image" alt="{{ $company->company_name }}" data-src="{{ $company->company_pic }}" loading="lazy" class="lazy" width="55" height="55"/>
         @endif
     </a>
-    <!-- if no review and no verified tag then add class name-center in H3 to display name in center-->
+
     <h3 class="{{ ($company->total_reviews > 0) ? '' : 'name-center' }}">
         <a class="{{ ($company->sponsor_type > 0) ? 'visit-website js-no-modal-overlay' : 'visit-profile js-modal-overlay-open' }}" href="{{ ($company->sponsor_type > 0) ? $company->sponsor_profile_url : $company->profile_url }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
             {{ $company->company_name }}
@@ -21,7 +21,7 @@
                 <span class="rating-star-container" style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span>
             </span>
             <span class="bar"></span>
-            <a href="{{ ($menu['category_id'] === 6) ? 'javascript:' : $company->profile_url . '#reviews' }}" {{ ($menu['category_id'] === 6) ? '' : 'target="_blank" class=visit-profile' }}>
+            <a href="{{ ($menu['category_id'] === 6) ? 'javascript:' : $company->profile_url . '#reviews' }}" {!! ($menu['category_id'] === 6) ? 'class="js-modal-overlay-open"' : 'target="_blank" class="visit-profile"' !!}>
                 {{ $company->total_reviews }} {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }}</a>
             <span class="bar"></span>
         </div>
