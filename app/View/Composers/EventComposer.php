@@ -261,7 +261,7 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
-                                    $(document).on('click', '.firm-wrapper H3 a.visit-profile', function () {
+                                    $(document).on('click', '.firm-wrapper h3 a.visit-profile', function () {
                                         gtag('event', 'Service Listing - Company Name To Profile', {
                                             'event_category': 'Service Listing - Company Name',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
@@ -285,7 +285,7 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
-                                    $(document).on('click', '.firm-wrapper .review-link-wrapper a', function () {
+                                    $(document).on('click', '.firm-wrapper .firm-rating a', function () {
                                         gtag('event', 'Service Listing - Company Reviews', {
                                             'event_category': 'Service Listing - Company Reviews',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
@@ -385,7 +385,7 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
-                                    $(document).on('click', '.firm-wrapper H3 a.visit-profile', function () {
+                                    $(document).on('click', '.firm-wrapper h3 a.visit-profile', function () {
                                         gtag('event', 'Industries Listing - Company Name To Profile', {
                                             'event_category': 'Industries Listing - Company Name',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
@@ -409,7 +409,7 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
-                                    $(document).on('click', '.firm-wrapper .review-link-wrapper a', function () {
+                                    $(document).on('click', '.firm-wrapper .firm-rating a', function () {
                                         gtag('event', 'Industries Listing - Company Reviews', {
                                             'event_category': 'Industries Listing - Company Reviews',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')

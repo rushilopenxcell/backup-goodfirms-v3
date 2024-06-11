@@ -70,12 +70,8 @@
     @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
         @if ($controller === 'SoftwareListingController' && $action === 'index')
             @include('layouts.partials.css.listing')
-        @elseif($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']))
-            @if(isset($menu) && ((isset($menu['focus_id']) && (($menu['focus_id'] === 99) || ($menu['parent_focus_id'] === 99))) || in_array($menu['category_id'], [19,5], true)))
-                @include('layouts.partials.css.newlisting')
-            @else
-                @include('layouts.partials.css.listing')
-           @endif
+        @elseif($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))
+            @include('layouts.partials.css.newlisting')
         @endif
     @endif
 </style>
