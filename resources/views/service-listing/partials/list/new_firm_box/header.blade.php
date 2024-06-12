@@ -1,19 +1,37 @@
 <meta itemprop="name" content="{{ $company->company_name }}"/>
 <meta itemprop="url" content="{{ $company->profile_url }}"/>
 <div class="firm-header-wrapper">
-    <a class="firm-logo {!! ($company->sponsor_type > 0) ? 'visit-website js-no-modal-overlay' : 'visit-profile js-modal-overlay-open' !!}" href="{{ ($company->sponsor_type > 0) ? $company->sponsor_profile_url : $company->profile_url }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!} title="See {{ $company->company_name }} Profile" aria-label="See {{ $company->company_name }} Profile">
-        @if($loop->iteration <= 1)
-            <img property="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="55" height="55" fetchpriority="high"/>
-        @else
-            <img property="image" alt="{{ $company->company_name }}" data-src="{{ $company->company_pic }}" loading="lazy" class="lazy" width="55" height="55"/>
-        @endif
-    </a>
-
-    <h3 class="{{ ($company->total_reviews > 0) ? 'firm-name' : 'firm-name name-center' }}">
-        <a class="{{ ($company->sponsor_type > 0) ? 'visit-website js-no-modal-overlay' : 'visit-profile js-modal-overlay-open' }}" href="{{ ($company->sponsor_type > 0) ? $company->sponsor_profile_url : $company->profile_url }}" title="See {{ $company->company_name }} Profile" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
-            {{ $company->company_name }}
+    @if($company->sponsor_type > 0)
+        <a class="firm-logo visit-website js-no-modal-overlay" href="{{ $company->sponsor_profile_url }}" target="_blank" rel="nofollow" title="See {{ $company->company_name }} Website" aria-label="See {{ $company->company_name }} Website">
+            @if($loop->iteration <= 1)
+                <img property="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="55" height="55" fetchpriority="high"/>
+            @else
+                <img property="image" alt="{{ $company->company_name }}" data-src="{{ $company->company_pic }}" loading="lazy" class="lazy" width="55" height="55"/>
+            @endif
         </a>
-    </h3>
+
+        <h3 class="{{ ($company->total_reviews > 0) ? 'firm-name' : 'firm-name name-center' }}">
+            <a class="visit-website js-no-modal-overlay" href="{{ $company->sponsor_profile_url }}" target="_blank" rel="nofollow" title="See {{ $company->company_name }} Website">
+                {{ $company->company_name }}
+            </a>
+        </h3>
+    @else
+        <a class="firm-logo visit-profile js-modal-overlay-open" href="{{ $company->profile_url }}" target="_blank" title="See {{ $company->company_name }} Profile" aria-label="See {{ $company->company_name }} Profile">
+            @if($loop->iteration <= 1)
+                <img property="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="55" height="55" fetchpriority="high"/>
+            @else
+                <img property="image" alt="{{ $company->company_name }}" data-src="{{ $company->company_pic }}" loading="lazy" class="lazy" width="55" height="55"/>
+            @endif
+        </a>
+
+        <h3 class="{{ ($company->total_reviews > 0) ? 'firm-name' : 'firm-name name-center' }}">
+            <a class="visit-profile js-modal-overlay-open" href="{{ $company->profile_url }}" target="_blank" title="See {{ $company->company_name }} Profile">
+                {{ $company->company_name }}
+            </a>
+        </h3>
+    @endif
+
+
     @if ($company->total_reviews > 0)
         <div class="firm-rating">
             <span class="rating-number">{!! \Illuminate\Support\Number::format($company->final_average_rating, 1) !!}</span>
