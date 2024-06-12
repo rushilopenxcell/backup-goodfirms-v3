@@ -10,6 +10,8 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 
 class Listing extends App
 {
+    protected $appends = ['is_verified'];
+
     protected $fillable = ['*'];
 
     protected $hidden = [
@@ -60,6 +62,15 @@ class Listing extends App
     {
         return Attribute::make(
             set: static fn ($value) => ($value !== 'NA') ? $value . '/hr' : $value,
+        );
+    }
+
+    protected function isVerified(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                return $attributes['sponsor_type'] > 0 || $attributes['is_sponsered'] === 1 || $attributes['total_reviews'] >= 3;
+            }
         );
     }
 

@@ -17,6 +17,7 @@ class ListingCompany extends App
         'company_pic',
         'tagline',
         'sponsor_type',
+        'is_verified',
         'website',
         'founded_year',
         'position',
