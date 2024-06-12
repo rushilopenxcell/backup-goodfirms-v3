@@ -50,10 +50,10 @@
 {{--                                        <div class="meta-text">{{ ($portfolio->time_line == 0)? 'Ongoing' : $portfolio->time_line . ' weeks'}}</div>--}}
                                         <div class="meta-text">
                                             @switch($portfolio->time_line)
-                                                @case('Not Disclosed') : {{ $portfolio->time_line }} @break
-                                                @case('0') : {{ "Ongoing" }} @break
-                                                @case('1') : {{ $portfolio->time_line . " week" }} @break
-                                                @default : {{ $portfolio->time_line . " weeks" }} @break
+                                                @case('Not Disclosed') {{ $portfolio->time_line }} @break
+                                                @case('0') {{ "Ongoing" }} @break
+                                                @case('1') {{ $portfolio->time_line . " week" }} @break
+                                                @default {{ $portfolio->time_line . " weeks" }} @break
                                             @endswitch
                                         </div>
                                     </div>
