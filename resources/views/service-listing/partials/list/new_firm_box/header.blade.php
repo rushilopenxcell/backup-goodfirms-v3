@@ -40,8 +40,12 @@
             </span>
             <a href="{{ ($menu['category_id'] === 6) ? 'javascript:' : $company->profile_url . '#reviews' }}" {!! ($menu['category_id'] === 6) ? 'class="js-modal-overlay-open"' : 'target="_blank" class="visit-profile"' !!} title="See {{ $company->company_name }} Reviews" aria-label="See {{ $company->company_name }} Reviews">
                 ({{ $company->total_reviews }} {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }})</a>
-            <span class="bar"></span>
+            @if($company->is_verified)
+                <span class="bar"></span>
+            @endif
         </div>
-        <span class="verified-tag">Verified</span>
+        @if($company->is_verified)
+            <span class="verified-tag">Verified</span>
+        @endif
     @endif
 </div>
