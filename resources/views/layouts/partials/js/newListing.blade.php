@@ -307,13 +307,7 @@
         }
         e.stopPropagation()
     });
-    $(document).on('click', '.firm-layer-nav-tabs .tabLinks', function(e) {
-        $('.firm-layer-section').removeClass('active');
-        $('#' + $(this).data('tab')).addClass('active');
-        $('.firm-layer-nav-tabs li').removeClass('active');
-        $(this).parents('li').addClass('active');
-        $('.selected-profile-tab').text($(this).text());
-    });
+
     $(document).on('click', '.js-firm-row', function(e) {
         if ($(e.target).is("a:not(.js-modal-overlay-open)") || $(e.target).is("button.m-show-review-highlight")) {
             return true;
@@ -330,6 +324,7 @@
             if (window.currentPopupFirm === currentFirm) {
                 setTimeout(function() {
                     $('.modal').addClass('in');
+                    $('.modal-content').scrollTop(0);
                     if (modalTab === 'reviews-tab')
                         $('.' + modalTab).find('button').click();
                     else
@@ -354,6 +349,7 @@
                         $('.modal-content').html(response);
                         setTimeout(function() {
                             $('.modal').addClass('in');
+                            $('.modal-content').scrollTop(0);
                             window.currentPopupFirm = currentFirm;
                             if (modalTab === 'reviews-tab')
                                 $('.' + modalTab).find('button').click();

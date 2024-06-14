@@ -200,10 +200,16 @@ class CompaniesController extends Controller
                 'reviews' => $reviews,
                 'keyClients' => $keyClients,
                 'foci' => $foci,
-                'companyPortfolio' => $companyPortfolio
+                'categoryFocus' => $categoryFocus,
+                'companyPortfolio' => $companyPortfolio,
+                'companyClient' => $companyClient,
+                'companyIndustries' => $companyIndustries,
+                'strengthWeaknessReviews' =>$strengthWeaknessReviews,
+                'ratingBreakdown'=>$ratingBreakdown,
+                'projectAnalytics'=>$projectAnalytics
             ] = CompanyProfile::getAjaxCompanyDetailInformation($company);
 
-            return view('company.ajax.profile', compact('company', 'locations','serviceFoci', 'reviews', 'keyClients', 'foci', 'companyPortfolio'));
+            return view('company.ajax.profile', compact('company', 'locations','serviceFoci', 'reviews', 'keyClients', 'foci','categoryFocus','companyPortfolio','companyClient','companyIndustries','strengthWeaknessReviews','ratingBreakdown','projectAnalytics'));
         }
 
         abort(404);
