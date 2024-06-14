@@ -198,7 +198,7 @@
                                         else
                                             $weburl = 'blog/'.$blog['slug'];
 
-                                        $description = strip_tags($blog['description']);
+                                        $description = strip_tags($blog['description'] ?? '');
                                         $highlightResult = $blog['_highlightResult'];
                                         $title = $highlightResult['title']['value'];
                                     @endphp
@@ -210,14 +210,16 @@
                                                 {!! $title !!}
                                             </a>
                                         </h3>
-                                        <p>
-                                            {!! (strlen(nl2br(strip_tags($description))) > 250) ? substr($description, 0, 250) . "..." : $description !!}
-                                            <a target="_blank"
-                                               class="read_more_article"
-                                               title="{{ $blog['title'] }}"
-                                               href="{{ url($weburl) }}">Read more
-                                            </a>
-                                        </p>
+                                        @if(!empty($description))
+                                            <p>
+                                                {!! (strlen(nl2br(strip_tags($description))) > 250) ? substr($description, 0, 250) . "..." : $description !!}
+                                                <a target="_blank"
+                                                   class="read_more_article"
+                                                   title="{{ $blog['title'] }}"
+                                                   href="{{ url($weburl) }}">Read more
+                                                </a>
+                                            </p>
+                                        @endif
                                     </div>
                                 @endforeach
                             </div>
