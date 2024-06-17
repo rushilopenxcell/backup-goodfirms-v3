@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Menu;
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\SoftwareCategory;
 use Illuminate\Http\JsonResponse;
@@ -13,7 +12,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use Algolia\AlgoliaSearch\SearchClient;
 use Illuminate\Contracts\Foundation\Application;
-use Symfony\Component\VarDumper\VarDumper;
 
 class SearchController extends Controller
 {
@@ -26,9 +24,9 @@ class SearchController extends Controller
         $companyResult = $softwareResult = $menuResult = $blogResult = $researchResult = array();
         $allCount = $companyCount = $softwareCount = $menuCount = $blogCount = $researchCount = 0;
 
-        if ($query != '') {
+        if ($query !== '') {
 
-            list($companyIndex, $softwareIndex, $blogIndex, $researchIndex, $menuIndex, $companyResult, $softwareResult, $blogResult, $researchResult, $menuResult) = self::initAlgolia($query, 5);
+            [$companyIndex, $softwareIndex, $blogIndex, $researchIndex, $menuIndex, $companyResult, $softwareResult, $blogResult, $researchResult, $menuResult] = self::initAlgolia($query, 5);
 
             $companyCount = $companyResult['nbHits'];
             $softwareCount = $softwareResult['nbHits'];
@@ -37,58 +35,36 @@ class SearchController extends Controller
             $researchCount = $researchResult['nbHits'];
             $allCount = $companyCount + $softwareCount + $menuCount + $blogCount + $researchCount;
 
-            if ($searchIn != 'all') {
+            if ($searchIn !== 'all') {
 
                 $indexes = array('companies', 'software', 'categories', 'blog', 'research');
-                if (in_array($searchIn, $indexes)) {
-                    $fullUrl = url()->current();
-                    if ($query)
-                        $fullUrl = url()->current() . "?query=" . $query;
+                if (in_array($searchIn, $indexes, true)) {
 
+                    $query = truncateToMaxSize($query, 512);
                     $companyResult = $softwareResult = $menuResult = $blogResult = $researchResult = array();
-                    if ($searchIn == 'research') {
+                    if ($searchIn === 'research') {
                         $researchResult = $researchIndex->search($query, ['facets' => '*', 'page' => $queryForPage, 'hitsPerPage' => 20]);
-                        if ($queryForPage >= $researchResult['nbPages'] && $queryForPage > 0) {
-                            /*$this->Session->setFlash('Invalid search page', 'default', array(), 'danger');
-                            $this->redirect($fullurl);*/
-                        }
                         $companyCount = $softwareCount = $menuCount = $blogCount = 0;
                         $allCount = $researchCount;
                     }
-                    if ($searchIn == 'companies') {
+                    if ($searchIn === 'companies') {
 
                         $companyResult = $companyIndex->search($query, ['facets' => '*', 'page' => $queryForPage, 'hitsPerPage' => 20]);
-                        if ($queryForPage >= $companyResult['nbPages'] && $queryForPage > 0) {
-                            /*$this->Session->setFlash('Invalid search page', 'default', array(), 'danger');
-                            $this->redirect($fullurl);*/
-                        }
                         $allCount = $companyCount;
                         $softwareCount = $menuCount = $blogCount = $researchCount = 0;
                     }
-                    if ($searchIn == 'software') {
+                    if ($searchIn === 'software') {
                         $softwareResult = $softwareIndex->search($query, ['facets' => '*', 'page' => $queryForPage, 'hitsPerPage' => 20]);
-                        if ($queryForPage >= $softwareResult['nbPages'] && $queryForPage > 0) {
-//                            $this->Session->setFlash('Invalid search page', 'default', array(), 'danger');
-//                            $this->redirect($fullurl);
-                        }
                         $allCount = $softwareCount;
                         $companyCount = $menuCount = $blogCount = $researchCount = 0;
                     }
-                    if ($searchIn == 'categories') {
+                    if ($searchIn === 'categories') {
                         $menuResult = $menuIndex->search($query, ['facets' => '*', 'page' => $queryForPage, 'hitsPerPage' => 20]);
-                        if ($queryForPage >= $menuResult['nbPages'] && $queryForPage > 0) {
-//                            $this->Session->setFlash('Invalid search page', 'default', array(), 'danger');
-//                            $this->redirect($fullurl);
-                        }
                         $companyCount = $softwareCount = $blogCount = $researchCount = 0;
                         $allCount = $menuCount;
                     }
-                    if ($searchIn == 'blog') {
+                    if ($searchIn === 'blog') {
                         $blogResult = $blogIndex->search($query, ['facets' => '*', 'page' => $queryForPage, 'hitsPerPage' => 20]);
-                        if ($queryForPage >= $blogResult['nbPages'] && $queryForPage > 0) {
-//                            $this->Session->setFlash('Invalid search page', 'default', array(), 'danger');
-//                            $this->redirect($fullurl);
-                        }
                         $companyCount = $softwareCount = $menuCount = $researchCount = 0;
                         $allCount = $blogCount;
                     }
@@ -100,10 +76,11 @@ class SearchController extends Controller
         if ($blogResult) {
 
             $software_category_id = [];
-            foreach ($blogResult['hits'] as $key => $blog) {
+            foreach ($blogResult['hits'] as $blog) {
 
-                if ($blog['software_category_id'])
+                if ($blog['software_category_id']) {
                     $software_category_id[] = $blog['software_category_id'];
+                }
             }
 
             $software_category_id = array_unique($software_category_id);
@@ -115,18 +92,18 @@ class SearchController extends Controller
 
     public function live(Request $request): JsonResponse|Redirector|RedirectResponse|Application
     {
-        //if ($request->ajax()) {
+        if ($request->ajax()) {
 
             $curlResponse = [];
             $query = strip_tags($request->query('query', ''));
 
-            if ($query != '') {
+            if ($query !== '') {
 
                 [$companyIndex, $softwareIndex, $blogIndex, $researchIndex, $menuIndex, $companyResult, $softwareResult, $blogResult, $researchResult, $menuResult] = self::initAlgolia($query);
 
                 if ($blogResult) {
                     $software_category_id = [];
-                    foreach ($blogResult['hits'] as $key => $blog) {
+                    foreach ($blogResult['hits'] as $blog) {
                         if ($blog['software_category_id']) {
                             $software_category_id[] = $blog['software_category_id'];
                         }
@@ -152,8 +129,9 @@ class SearchController extends Controller
                 $curlResponse['research']['data'] = $researchResult['hits'];
             }
             return response()->json($curlResponse);
-        //} else
-            //return redirect(route('home'));
+        }
+
+        return redirect(route('home'));
     }
 
     public function category(Request $request): JsonResponse
@@ -163,19 +141,21 @@ class SearchController extends Controller
             $curlResponse = [];
             $query = strip_tags($request->query('query', ''));
 
-            if ($query != '') {
+            if ($query !== '') {
 
                 $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
                 $categoryIndex = $client->initIndex('menu');
                 $filters = 'type:company AND location:false';
 
+                $query = truncateToMaxSize($query, 512);
                 $categoryResult = $categoryIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 6]);
                 $curlResponse['category']['total_records'] = $categoryResult['nbHits'];
                 $curlResponse['category']['data'] = $categoryResult['hits'];
             }
             return response()->json($curlResponse);
-        } else
-            return response()->json([]);
+        }
+
+        return response()->json();
     }
 
     public function location(Request $request): JsonResponse
@@ -185,9 +165,9 @@ class SearchController extends Controller
             $curlResponse = [];
             $query = strip_tags($request->query('query', ''));
             $menuId = $request->query('id', 0);
-            $menu = Menu::where('id', $menuId)->first(['category_id', 'focus_id'])->toArray();
+            $menu = Menu::where('id', $menuId)->first(['category_id', 'focus_id'])?->toArray();
 
-            if ($query != '' && !empty($menu)) {
+            if ($query !== '' && !empty($menu)) {
 
                 $category_id = $menu['category_id'];
                 $focus_id = $menu['focus_id'];
@@ -196,14 +176,16 @@ class SearchController extends Controller
 
                 $filters = 'type:company AND location:true AND category_id:' . $category_id . ' AND parent_focus_id:' . $focus_id;
 
+                $query = truncateToMaxSize($query, 512);
                 $categoryResult = $categoryIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 8]);
                 $curlResponse['category']['total_records'] = $categoryResult['nbHits'];
                 $curlResponse['category']['data'] = $categoryResult['hits'];
             }
 
             return response()->json($curlResponse);
-        } else
-            return response()->json([]);
+        }
+
+        return response()->json();
     }
 
     private static function initAlgolia($query, $perPage = 2): array
