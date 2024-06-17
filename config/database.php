@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Str;
 
-return [
+$databaseConfig = [
 
     /*
     |--------------------------------------------------------------------------
@@ -167,3 +167,9 @@ return [
     ],
 
 ];
+
+if(empty(env('DB_CHARSET', '')) || empty(env('DB_COLLATION', ''))) {
+    unset($databaseConfig['connections']['mysql']['charset'], $databaseConfig['connections']['mysql']['collation']);
+}
+
+return $databaseConfig;
