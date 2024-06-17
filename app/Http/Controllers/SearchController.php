@@ -41,6 +41,7 @@ class SearchController extends Controller
                 if (in_array($searchIn, $indexes, true)) {
 
                     $query = truncateToMaxSize($query, 512);
+                    $query = mb_convert_encoding($query, 'UTF-8', 'UTF-8');
                     $companyResult = $softwareResult = $menuResult = $blogResult = $researchResult = array();
                     if ($searchIn === 'research') {
                         $researchResult = $researchIndex->search($query, ['facets' => '*', 'page' => $queryForPage, 'hitsPerPage' => 20]);
@@ -148,6 +149,7 @@ class SearchController extends Controller
                 $filters = 'type:company AND location:false';
 
                 $query = truncateToMaxSize($query, 512);
+                $query = mb_convert_encoding($query, 'UTF-8', 'UTF-8');
                 $categoryResult = $categoryIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 6]);
                 $curlResponse['category']['total_records'] = $categoryResult['nbHits'];
                 $curlResponse['category']['data'] = $categoryResult['hits'];
@@ -177,6 +179,7 @@ class SearchController extends Controller
                 $filters = 'type:company AND location:true AND category_id:' . $category_id . ' AND parent_focus_id:' . $focus_id;
 
                 $query = truncateToMaxSize($query, 512);
+                $query = mb_convert_encoding($query, 'UTF-8', 'UTF-8');
                 $categoryResult = $categoryIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 8]);
                 $curlResponse['category']['total_records'] = $categoryResult['nbHits'];
                 $curlResponse['category']['data'] = $categoryResult['hits'];
@@ -191,6 +194,7 @@ class SearchController extends Controller
     private static function initAlgolia($query, $perPage = 2): array
     {
         $query = truncateToMaxSize($query, 512);
+        $query = mb_convert_encoding($query, 'UTF-8', 'UTF-8');
 
         $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
 
