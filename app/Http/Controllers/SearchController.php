@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Menu;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\SoftwareCategory;
 use Illuminate\Http\JsonResponse;
@@ -12,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use Algolia\AlgoliaSearch\SearchClient;
 use Illuminate\Contracts\Foundation\Application;
+use Symfony\Component\VarDumper\VarDumper;
 
 class SearchController extends Controller
 {
@@ -113,14 +115,14 @@ class SearchController extends Controller
 
     public function live(Request $request): JsonResponse|Redirector|RedirectResponse|Application
     {
-        if ($request->ajax()) {
+        //if ($request->ajax()) {
 
             $curlResponse = [];
             $query = strip_tags($request->query('query', ''));
 
             if ($query != '') {
 
-                list($companyIndex, $softwareIndex, $blogIndex, $researchIndex, $menuIndex, $companyResult, $softwareResult, $blogResult, $researchResult, $menuResult) = self::initAlgolia($query);
+                [$companyIndex, $softwareIndex, $blogIndex, $researchIndex, $menuIndex, $companyResult, $softwareResult, $blogResult, $researchResult, $menuResult] = self::initAlgolia($query);
 
                 if ($blogResult) {
                     $software_category_id = [];
@@ -150,8 +152,8 @@ class SearchController extends Controller
                 $curlResponse['research']['data'] = $researchResult['hits'];
             }
             return response()->json($curlResponse);
-        } else
-            return redirect(route('home'));
+        //} else
+            //return redirect(route('home'));
     }
 
     public function category(Request $request): JsonResponse
@@ -206,6 +208,8 @@ class SearchController extends Controller
 
     private static function initAlgolia($query, $perPage = 2): array
     {
+        $query = truncateToMaxSize($query, 512);
+
         $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
 
         $companyIndex = $client->initIndex('companies');
