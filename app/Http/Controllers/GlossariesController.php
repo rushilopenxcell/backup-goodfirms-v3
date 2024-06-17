@@ -10,6 +10,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\Str;
+use Symfony\Component\VarDumper\VarDumper;
 
 class GlossariesController extends Controller
 {
@@ -22,7 +24,7 @@ class GlossariesController extends Controller
         }
 
         if (!empty($search)) {
-            $glossaries = Glossary::where('is_active', 1)->where('title', 'LIKE', "%". utf8_encode($search) . "%")->get();
+            $glossaries = Glossary::where('is_active', 1)->where('title', 'LIKE', "%". $search . "%")->get();
         }
         else {
 
