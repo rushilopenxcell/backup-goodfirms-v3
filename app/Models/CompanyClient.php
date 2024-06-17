@@ -36,4 +36,35 @@ class CompanyClient extends App
 
         return $focus->sortByDesc('percentage');
     }
+
+    public static function geCompanyClientFocusGraph(CompanyProfile $companyProfile): Collection
+    {
+        $focus = collect();
+        $clientFocus = $companyProfile->company_clients()->first();
+        if((!is_null($clientFocus) && !empty($clientFocus)) && (($clientFocus->small + $clientFocus->midmarket + $clientFocus->enterprise) > 0)) {
+
+            if ($clientFocus->enterprise > 0)
+                $focus->push([
+                    'name' => 'Large Business(> $1B)'.' - '.$clientFocus->enterprise.'%',
+                    'y' => $clientFocus->enterprise,
+                    'color' => '#2630A6',
+                ]);
+
+            if ($clientFocus->midmarket > 0)
+                $focus->push([
+                    'name' => 'Medium Business($10M - $1B)'.' - '.$clientFocus->midmarket.'%',
+                    'y' => $clientFocus->midmarket,
+                    'color' => '#1262E0',
+                ]);
+
+            if ($clientFocus->small > 0)
+                $focus->push([
+                    'name' => 'Small Business(< $10M)'.' - '.$clientFocus->small.'%',
+                    'y' => $clientFocus->small,
+                    'color' => '#2BA5B2',
+                ]);
+        }
+
+        return $focus;
+    }
 }

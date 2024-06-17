@@ -1,3 +1,8 @@
+let scriptEle = document.createElement("script");
+scriptEle.setAttribute("src", 'https://code.highcharts.com/highcharts.js');
+scriptEle.setAttribute("type", "text/javascript");
+document.body.appendChild(scriptEle);
+
 
 $(document).on("click",".model-close", function(e) {
     $('.modal').removeClass("in");
@@ -13,6 +18,12 @@ $(document).mouseup(function(e)  {
         $('.modal').css("display", "none");
         $('.backdrop-overlay').addClass('hide');
         $('body').removeClass('modal-open');
+
+    }
+    container = $(".service-selection-btn");
+    if (!container.is(e.target) && container.has(e.target).length === 0)
+    {
+        $('.service-list-wrapper').removeClass('open');
     }
 });
 $(document).on('click', '.show-all-location', function () {
@@ -36,6 +47,37 @@ $(document).on("click", ".firm-layer-tab .collapse", function (k) {
         }
         return false
     }
+});
+
+$(document).on("click", ".services-list .service-tab-btn", function (k) {
+    $('.service-tab-btn').removeClass('active');
+    $(this).addClass('active');
+    let targetId = $(this).attr('data-target');
+    $('.focus-graph-wrapper').removeClass('active');
+    $('#'+targetId).parents('.focus-graph-wrapper').addClass('active');
+    $('.service-selection-btn').find('.selection-label').text($(this).text());
+});
+
+$(document).on('click', '.firm-layer-nav-tabs .tabLinks', function(e) {
+    $('.firm-layer-section').removeClass('active');
+    $('#' + $(this).data('tab')).addClass('active');
+    $('.firm-layer-nav-tabs li').removeClass('active');
+    $(this).parents('li').addClass('active');
+    $('.selected-profile-tab').text($(this).text());
+});
+
+$(document).on('click', '.tab-right.tab-controls', function () {
+    $(this).parents('.firm-layer-tab').find('ul').animate({scrollLeft: "+=110px"}, "slow");
+});
+$(document).on('click', '.tab-left.tab-controls', function () {
+    $(this).parents('.firm-layer-tab').find('ul').animate({scrollLeft: "-=110px"}, "slow");
+});
+
+$(document).on('click', '.service-selection-btn', function () {
+    if($('.service-list-wrapper').hasClass('open'))
+        $('.service-list-wrapper').removeClass('open');
+    else
+        $('.service-list-wrapper').addClass('open');
 });
 
 $(document).on('click', '.firm-layer .visit-website.blue-link', function () {
@@ -96,3 +138,6 @@ $(document).on('click', '.firm-layer .portfolio-wrapper a', function () {
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header-left h3 a').text()
     });
 });
+
+
+

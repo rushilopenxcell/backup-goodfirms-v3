@@ -408,6 +408,7 @@ $(document).on('click', '.js-firm-row', function (e) {
                         window.currentPopupFirm = currentFirm;
                         if(modalTab === 'reviews-tab')
                             $('.'+modalTab).find('button').click();
+                        $('.modal-content').scrollTop(0);
                     },10);
 
                     $('.modal').css("display", "flex");

@@ -222,9 +222,132 @@ class CompanyProfile extends App
         $serviceFoci = $userFoci->orderByDesc('percentage')->get();
         $foci = $companyProfile->user_foci()->where('is_parent', 0)->with(['focus:id,name', 'category:id,name'])->get();
         $reviews = $companyProfile->reviews()->with('categories:id,name')->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id')->paginate(5);
+        $strengthWeaknessReviews = [];
+        $ratingBreakdown = [];
+        if($reviews->count()>=3)
+        {
+            $strengthWeaknessReviews =  $companyProfile->reviews()->orderByDesc('strength')->orderByDesc('weakness')->get(['quality', 'reliability', 'ability','overall','strength','weakness']);
+            $basePercentage = ($strengthWeaknessReviews->count() * 5);
+            $ratingBreakdown['qualityRating'] = ($strengthWeaknessReviews->sum( 'quality' )*100)/$basePercentage;
+            $ratingBreakdown['timingRating'] = ($strengthWeaknessReviews->sum( 'reliability' )*100)/$basePercentage;
+            $ratingBreakdown['communicationRating'] = ($strengthWeaknessReviews->sum( 'ability' )*100)/$basePercentage;
+            $ratingBreakdown['overallsRating'] = ($strengthWeaknessReviews->sum( 'overall' )*100)/$basePercentage;
+        }
+
         $keyClients = self::getCompanyKeyClients($companyProfile);
         $companyPortfolio = CompanyPortfolio::getCompanyPortfolio($companyProfile);
+        $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
+        $companyClient = CompanyClient::geCompanyClientFocusGraph($companyProfile);
+        $companyIndustries = CompanyIndustry::getCompanyIndustryFocusGraph($companyProfile);
+        $projectAnalytics = [];
+        $colors = [1 =>'#2BA5B2',2 =>'#2698BB',3 =>'#1C7DCE',4 =>'#1262E0',5 =>'#1C5CC7',6 =>'#2630A6',7 =>'#4426A6',8 =>'#2630A6',9 =>'#1C5CC7',10 =>'#1262E0',11 =>'#1C7DCE',12 =>'#2698BB',13 =>'#2BA5B2',14 =>'#2698BB',15 =>'#1C7DCE',16 =>'#1262E0',17 =>'#1C5CC7',18 =>'#2630A6',19 =>'#4426A6',20 =>'#2630A6',21 =>'#1C5CC7',22 =>'#1262E0',23 =>'#1C7DCE',24 =>'#2698BB',25 =>'#2BA5B2',26 =>'#2698BB',27 =>'#1C7DCE',28 =>'#1262E0',29 =>'#1C5CC7',30 =>'#2630A6',31 =>'#4426A6',32 =>'#2630A6',33 =>'#1C5CC7',34 =>'#1C7DCE',35 =>'#2698BB',36 =>'#2630A6',37 =>'#4426A6',38 =>'#2630A6',39 =>'#1C5CC7',40 =>'#1262E0',41 =>'#1C7DCE',42 =>'#2698BB'];
 
+        if($companyPortfolio->isNotEmpty()) {
+
+            $projectAnalyticsByGroups = [];
+            $notDisclosed = $onGoing = $weeks1To25 = $weeks25To50 = $weeks50To100 = $weeks100plus = 0;
+            foreach ($companyPortfolio as $key => $portfolio) {
+                if(isset($projectAnalyticsByGroups['industry'][$portfolio['industry']]))
+                    $projectAnalyticsByGroups['industry'][$portfolio['industry']] +=1;
+                else
+                    $projectAnalyticsByGroups['industry'][$portfolio['industry']] = 1;
+
+                if(isset($projectAnalyticsByGroups['cost'][$portfolio['cost']]))
+                    $projectAnalyticsByGroups['cost'][$portfolio['cost']] +=1;
+                else
+                    $projectAnalyticsByGroups['cost'][$portfolio['cost']] = 1;
+
+                if($portfolio['time_line'] == 'Not Disclosed')
+                    $notDisclosed++;
+                else if($portfolio['time_line'] == 0)
+                    $onGoing++;
+                else if($portfolio['time_line']>0 && $portfolio['time_line']<=25)
+                    $weeks1To25++;
+                else if($portfolio['time_line']>25 && $portfolio['time_line']<=50)
+                    $weeks25To50++;
+                else if($portfolio['time_line']>50 && $portfolio['time_line']<=100)
+                    $weeks50To100++;
+                else if($portfolio['time_line'] == '100+')
+                    $weeks100plus++;
+                else
+                    $notDisclosed++;
+            }
+
+            foreach ($projectAnalyticsByGroups as $pkey => $innerGroups)
+            {
+                if($pkey == 'industry')
+                {
+                    $colorIndex = 1;
+                    foreach ($innerGroups as $groupKeyId => $count) {
+                        $percentage = ($count * 100) / $companyPortfolio->count();
+                        $percentage = number_format($percentage, 1, '.', '');
+                        $projectAnalytics[$pkey][] = ['name' => $industries[$groupKeyId] . ' - ' . $percentage . '%', 'y' => $percentage, 'color' => $colors[$colorIndex]];
+                        $colorIndex++;
+                    }
+                }
+                else
+                {
+                    $colorIndex = 1;
+                    foreach ($innerGroups as $groupKeyId => $count) {
+                        $percentage = ($count * 100) / $companyPortfolio->count();
+                        $percentage = number_format($percentage, 1, '.', '');
+                        $projectAnalytics[$pkey][] = ['name' => $groupKeyId . ' - ' . $percentage . '%', 'y' => $percentage, 'color' => $colors[$colorIndex]];
+                        $colorIndex++;
+                    }
+                }
+            }
+            if($notDisclosed > 0) {
+                $percentage = ($notDisclosed * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed - ' . $percentage . '%', 'y' => $percentage, 'color' => $colors[1]];
+            }if($onGoing > 0) {
+            $percentage = ($onGoing * 100) / $companyPortfolio->count();
+            $percentage = number_format($percentage, 1, '.', '');
+            $projectAnalytics['timeline'][] = ['name' => 'Ongoing - ' . $percentage . '%', 'y' => $percentage, 'color' => $colors[2]];
+            }if($weeks1To25 > 0) {
+            $percentage = ($weeks1To25 * 100) / $companyPortfolio->count();
+            $percentage = number_format($percentage, 1, '.', '');
+            $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => $colors[3]];
+            }if($weeks25To50 > 0) {
+            $percentage = ($weeks25To50 * 100) / $companyPortfolio->count();
+            $percentage = number_format($percentage, 1, '.', '');
+            $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => $colors[4]];
+            }if($weeks50To100 > 0) {
+            $percentage = ($weeks50To100 * 100) / $companyPortfolio->count();
+            $percentage = number_format($percentage, 1, '.', '');
+            $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => $colors[5]];
+            }if($weeks100plus > 0) {
+                $percentage = ($weeks100plus * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => $colors[6]];
+            }
+        }
+        //dd($companyIndustries);
+
+//        if($foci->isNotEmpty()) {
+//            $foci = $foci->mapToGroups(function ($item) {
+//                if($item->percentage >= 15 && (!is_null($item->category) && !is_null($item->focus))) {
+//                    return [$item->category->name => $item->focus->name];
+//                }
+//                return [];
+//            })->except(['']);
+//        }
+
+        $categoryFocus = [];
+        if($foci->isNotEmpty()) {
+            $allFoci = $foci->mapToGroups(function ($item) {
+                return [$item->category->id => $item];
+            })->except(['']);
+            foreach ($allFoci as $categoryId => $focy)
+            {
+                $colorIndex=1;
+                foreach ($focy as $key => $focus)
+                {
+                    $categoryFocus[$categoryId][] = ['name'=>$focus->focus->name.' - '.$focus->percentage.'%','y'=>$focus->percentage,'color'=>$colors[$colorIndex]];
+                    $colorIndex++;
+                }
+            }
+        }
         if($foci->isNotEmpty()) {
             $foci = $foci->mapToGroups(function ($item) {
                 if($item->percentage >= 15 && (!is_null($item->category) && !is_null($item->focus))) {
@@ -240,7 +363,13 @@ class CompanyProfile extends App
             'reviews' => $reviews,
             'keyClients' => $keyClients,
             'foci' => $foci,
-            'companyPortfolio' => $companyPortfolio
+            'categoryFocus' => json_encode($categoryFocus,JSON_NUMERIC_CHECK),
+            'companyPortfolio' => $companyPortfolio,
+            'companyClient' => $companyClient,
+            'companyIndustries' => $companyIndustries,
+            'strengthWeaknessReviews' =>$strengthWeaknessReviews,
+            'ratingBreakdown'=>$ratingBreakdown,
+            'projectAnalytics'=>$projectAnalytics,
         ];
     }
 
