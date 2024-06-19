@@ -449,7 +449,7 @@ if (!function_exists('get_cache_key')) {
 
     function get_cache_key($prefix = ''): string
     {
-        return hash('sha256', $prefix . request()->getPathInfo());
+        return hash('sha256', $prefix . request()?->getPathInfo());
     }
 }
 
@@ -586,5 +586,24 @@ if(!function_exists('http_build_url'))
             .((isset($url['query'])) ? '?' . $url['query'] : '')
             .((isset($url['fragment'])) ? '#' . $url['fragment'] : '')
             ;
+    }
+}
+
+if(!function_exists('truncateToMaxSize')) {
+    function truncateToMaxSize(string $inputString, int $maxSizeInBytes, string $encoding = 'UTF-8'): string
+    {
+        if (strlen($inputString) <= $maxSizeInBytes) {
+            return $inputString;
+        }
+
+        $truncatedString = substr($inputString, 0, $maxSizeInBytes);
+
+        // To ensure that you don't cut off a multibyte character at the end
+        return mb_substr(
+            $truncatedString,
+            0,
+            mb_strlen($truncatedString, $encoding),
+            $encoding,
+        );
     }
 }

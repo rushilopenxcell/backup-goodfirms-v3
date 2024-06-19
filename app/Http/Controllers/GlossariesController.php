@@ -22,7 +22,7 @@ class GlossariesController extends Controller
         }
 
         if (!empty($search)) {
-            $glossaries = Glossary::where('is_active', 1)->where('title', 'LIKE', "%". utf8_encode($search) . "%")->get();
+            $glossaries = Glossary::where('is_active', 1)->where('title', 'LIKE', "%". $search . "%")->get();
         }
         else {
 
