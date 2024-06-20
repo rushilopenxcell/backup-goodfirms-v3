@@ -10,7 +10,7 @@
         <a class="{!! ($company->sponsor_type > 0) ? 'profile-logo visit-website' : 'profile-logo visit-profile' !!}" href="{{ ($company->sponsor_type > 0) ? (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY))) ? $company->website . '?utm_source=GoodFirms&utm_medium=referral' : $company->website : route('company.profile', ['slug' => $company->slug]) }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
             <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="65" height="65">
         </a>
-        <h3>
+        <h3 class="{{ ($company->total_reviews > 0) ? '' : 'firm-layer-name-center' }}">
             <a class="{!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ ($company->sponsor_type > 0) ? (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY))) ? $company->website . '?utm_source=GoodFirms&utm_medium=referral' : $company->website : route('company.profile', ['slug' => $company->slug]) }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>{{ $company->company_name }}</a>
         </h3>
 
