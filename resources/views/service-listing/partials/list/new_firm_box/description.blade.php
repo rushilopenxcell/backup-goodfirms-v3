@@ -1,6 +1,4 @@
 <div class="firm-content">
-    @if($menu['category_id'] === 5)
-        <div class="tagline">{{ $company->tagline }}</div>
-    @endif
+    <div class="tagline">{{ $company->tagline }}</div>
     <p class="firm-short-description">{!! $company->description !!}</p>
 </div>

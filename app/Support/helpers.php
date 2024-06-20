@@ -92,16 +92,8 @@ if (!function_exists('listing_company_description')) {
             $description = strip_tags($company['company_summary']);
         }
 
-        if((isset($menu['focus_id']) && (($menu['focus_id'] === 99) || ($menu['parent_focus_id'] === 99))) || in_array($menu['category_id'], [19,5], true)) {
-            if (Str::wordCount($description) > config('global.new_listing_company_description_length', 35)) {
-                return Str::words($description, config('global.new_listing_company_description_length', 35), ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>');
-            }
-
-            return $description;
-        }
-
-        if (Str::length($description) > config('global.listing_company_description_length', 320)) {
-            return Str::substr($description, 0, config('global.listing_company_description_length', 320)) . ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank">read more about ' . $company['company_name'] . '</a>';
+        if (Str::wordCount($description) > config('global.new_listing_company_description_length', 35)) {
+            return Str::words($description, config('global.new_listing_company_description_length', 35), ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank" title="read more about ' . $company['company_name'] . '" aria-label="read more about ' . $company['company_name'] . '">read more about ' . $company['company_name'] . '</a>');
         }
 
         return $description;
@@ -457,7 +449,7 @@ if (!function_exists('get_cache_key')) {
 
     function get_cache_key($prefix = ''): string
     {
-        return hash('sha256', $prefix . request()->getPathInfo());
+        return hash('sha256', $prefix . request()?->getPathInfo());
     }
 }
 
@@ -594,5 +586,24 @@ if(!function_exists('http_build_url'))
             .((isset($url['query'])) ? '?' . $url['query'] : '')
             .((isset($url['fragment'])) ? '#' . $url['fragment'] : '')
             ;
+    }
+}
+
+if(!function_exists('truncateToMaxSize')) {
+    function truncateToMaxSize(string $inputString, int $maxSizeInBytes, string $encoding = 'UTF-8'): string
+    {
+        if (strlen($inputString) <= $maxSizeInBytes) {
+            return $inputString;
+        }
+
+        $truncatedString = substr($inputString, 0, $maxSizeInBytes);
+
+        // To ensure that you don't cut off a multibyte character at the end
+        return mb_substr(
+            $truncatedString,
+            0,
+            mb_strlen($truncatedString, $encoding),
+            $encoding,
+        );
     }
 }

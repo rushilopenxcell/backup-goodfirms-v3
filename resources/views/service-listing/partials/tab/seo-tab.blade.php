@@ -9,7 +9,7 @@
             $researchLink = url('research' . $slug_exist);
         @endphp
         <div class="listing-tabs">
-            <a href="{{ $researchLink }}" >Leaders Matrix</a>
+            <a href="{{ $researchLink }}" title="Go to the Leaders Matrix Page" aria-label="Go to the Leaders Matrix Page">Leaders Matrix</a>
         </div>
     @endif
 @endsection

@@ -17,11 +17,13 @@ class GlossariesController extends Controller
     {
         $search = $categorySlug = '';
 
-        if ($request->input('s'))
+        if ($request->input('s')) {
             $search = $request->input('s');
+        }
 
-        if (isset($search) && !empty($search))
-            $glossaries = Glossary::where('is_active', 1)->where('title', 'LIKE', "%$search%")->get();
+        if (!empty($search)) {
+            $glossaries = Glossary::where('is_active', 1)->where('title', 'LIKE', "%". $search . "%")->get();
+        }
         else {
 
             $glossaries = Glossary::where('is_active', 1)->where('category_id', 1)->get();
@@ -33,16 +35,18 @@ class GlossariesController extends Controller
 
     public function view($slug): Factory|View|Redirector|RedirectResponse|Application
     {
-        if (empty($slug))
+        if (empty($slug)) {
             return redirect(session()->pull('from', "/"))->with('error', config('global.INVALID_URL'));
+        }
 
         $glossaryDetail = Glossary::where(['slug' => $slug])->where('is_active', 1)->first();
 
-        if (empty($glossaryDetail))
+        if (empty($glossaryDetail)) {
             abort(404);
+        }
 
         $metaKeywords = '';
-        $metaTitle = isset($glossaryDetail->question) ? $glossaryDetail->question : 'Glossary';
+        $metaTitle = $glossaryDetail->question ?? 'Glossary';
         $metaDescription = $glossaryDetail->content;
 
         return view('glossary.view', compact('glossaryDetail', 'metaKeywords', 'metaTitle', 'metaDescription'));
@@ -50,21 +54,24 @@ class GlossariesController extends Controller
 
     public function category($categorySlug): Factory|View|Application
     {
-        if (empty($categorySlug))
+        if (empty($categorySlug)) {
             abort(404);
+        }
 
         $glossaryCategory = GlossaryCategory::where(['slug' => $categorySlug])
             ->first();
 
-        if (empty($glossaryCategory))
+        if (empty($glossaryCategory)) {
             abort(404);
+        }
 
         $glossaries = Glossary::where('is_active', 1)
             ->where('category_id', $glossaryCategory->id)
             ->get();
 
-        if ($glossaries->isEmpty())
+        if ($glossaries->isEmpty()) {
             abort(404);
+        }
 
         return view('glossary.index', compact('glossaries', 'glossaryCategory'));
     }
