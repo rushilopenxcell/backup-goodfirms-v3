@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -32,7 +33,7 @@ class CheckSSO
                 $decodedSessionContent = [];
             }
 
-            if (!empty($decodedSessionContent) && is_array($decodedSessionContent)) {
+            if (!empty($decodedSessionContent)) {
 
                 if ((
                         array_key_exists('Auth', $decodedSessionContent) &&
@@ -48,24 +49,53 @@ class CheckSSO
 
                     $user = $decodedSessionContent['Auth']['User'];
 
-                    if (isset($user['is_admin']) && $user['is_admin'] === true)
+                    if(!array_key_exists('id', $user)) {
+
+                        $parsedUrl = parse_url(url()->full());
+                        $parsedUrl['scheme'] = 'http';
+                        $parsedUrl['host'] = 'goodfirms.local';
+
+                        Log::channel('slack')->debug('User Login Error', [
+                            'request' => [
+                                'dev-url' => http_build_url($parsedUrl),
+                                'url' => url()->full(),
+                                'referral-url' => request()?->header('referer', ''),
+                                'method' => request()?->getMethod(),
+                                'query' => request()?->query(),
+                                'body' => request()?->input(),
+                                'user-agent' => request()?->header('user-agent'),
+                                'ip-address' => request()?->ip(),
+                                'user' => $user
+                            ]
+                        ]);
+
+                        $user['id'] = 0;
+                    }
+
+                    if (isset($user['is_admin']) && $user['is_admin'] === true) {
                         self::loginUsingSessionUserId('admin', (int)$user['id']);
-                    elseif (isset($user['is_reviewer']) && $user['is_reviewer'] === true)
+                    }
+                    elseif (isset($user['is_reviewer']) && $user['is_reviewer'] === true) {
                         self::loginUsingSessionUserId('reviewer', (int)$user['id']);
-                    else
+                    }
+                    else {
                         self::loginUsingSessionUserId('web', (int)$user['id']);
+                    }
 
                 } else {
-                    if (self::checkAnyGuardLogin())
+                    if (self::checkAnyGuardLogin()) {
                         self::logoutFromAllGuard();
+                    }
                 }
             } else {
-                if (self::checkAnyGuardLogin())
+                if (self::checkAnyGuardLogin()) {
                     self::logoutFromAllGuard();
+                }
             }
         } else {
-            if (self::checkAnyGuardLogin())
+            if (self::checkAnyGuardLogin()) {
                 self::logoutFromAllGuard();
+            }
         }
 
         return $next($request);
@@ -75,7 +105,7 @@ class CheckSSO
      * @param string $guard
      * @param int $userId
      */
-    public static function loginUsingSessionUserId(string $guard, int $userId)
+    public static function loginUsingSessionUserId(string $guard, int $userId): void
     {
         if ($user = Auth::guard($guard)->user()) {
 
@@ -91,13 +121,13 @@ class CheckSSO
         }
     }
 
-    public static function logoutFromAllGuard()
+    public static function logoutFromAllGuard(): void
     {
         collect(config('auth.guards'))->except(['sanctum'])->each(function ($guard, $index) {
 
             Auth::guard($index)->logout();
-            request()->session()->invalidate();
-            request()->session()->regenerateToken();
+            request()?->session()->invalidate();
+            request()?->session()->regenerateToken();
         });
     }
 
@@ -110,7 +140,7 @@ class CheckSSO
             return auth()->guard($index)->check();
         });
 
-        return (is_null($isLoggedIn)) ? false : true;
+        return !is_null($isLoggedIn);
     }
 
     /**
@@ -119,8 +149,9 @@ class CheckSSO
     public static function activeGuard(): ?string
     {
         foreach (array_keys(config('auth.guards')) as $guard) {
-            if (auth()->guard($guard)->check())
+            if (auth()->guard($guard)->check()) {
                 return $guard;
+            }
         }
 
         return null;
@@ -198,7 +229,7 @@ class CheckSSO
             while ($offset < strlen($session_data)) {
 
                 $num = ord($session_data[$offset]);
-                $offset += 1;
+                ++$offset;
                 $varName = substr($session_data, $offset, $num);
                 $offset += $num;
                 $data = unserialize(substr($session_data, $offset));
