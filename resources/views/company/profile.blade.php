@@ -245,10 +245,10 @@
                 var title = $(this).attr( 'data-title' ),
                     url = $(this).attr( 'data-url' );
 
-                let lnkUrl = 'https://linkedin.com/shareArticle?mini=true&amp;url='+url+'&amp;title='+title+'%20%7C%20GoodFirms.co';
-                let fbUrl = 'https://www.facebook.com/sharer/sharer.php?u='+url+'&amp;description='+title+'s%20%7C%20GoodFirms.co';
-                let twUrl = 'https://twitter.com/intent/tweet?text='+title+'s%20%7C%20GoodFirms.co&amp;url='+url;
-                let mailTo = 'subject='+title+' | GoodFirms.co&amp;body='+url;
+                let lnkUrl = 'https://linkedin.com/shareArticle?mini=true&amp;url='+encodeURIComponent(url)+'&amp;title='+title+'%20%7C%20GoodFirms.co';
+                let fbUrl = 'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'&amp;description='+title+'s%20%7C%20GoodFirms.co';
+                let twUrl = 'https://twitter.com/intent/tweet?text='+title+'s%20%7C%20GoodFirms.co&amp;url='+encodeURIComponent(url);
+                let mailTo = 'subject='+title+' | GoodFirms.co&amp;body='+encodeURIComponent(url);
                 let sharePopUp =  '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Copy {{ $company->company_name }} review link below</h4><div class="input-wrapper"><input type="text" value="'+url+'" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share GoodFirms review via email or social media</p><div class="sharing-modal-social-buttons"><a href="'+lnkUrl+'" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="'+fbUrl+'" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="'+twUrl+'" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?'+mailTo+'" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
                 // document.body.innerHTML += sharePopUp;
                 $(sharePopUp).appendTo('body');

@@ -546,7 +546,7 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
 .review-header-left {
     display: flex;
     gap: 10px;
-    max-width: 75%
+    max-width: 65%
 }
 
 .review-header-right {
@@ -806,6 +806,10 @@ background-repeat: no-repeat;padding-left: 52px;background-position: 15px 14px;b
 
     .modal-dialog{padding: 20px;margin: 0 10px;}
     .modal-content{gap:20px}
+
+    .review-header-left {
+        max-width: calc(100% - 50px);
+    }
 }
 @media (max-width:630px) {
     .short .ebook-card:nth-child(5), .short .ebook-card:nth-child(6){display: none}
