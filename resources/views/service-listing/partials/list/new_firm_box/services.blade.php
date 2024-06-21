@@ -33,7 +33,7 @@
                         <div class="firm-focus-chart" >
                             <span class="firm-focus-item" style="width:{{ $serviceFocus['percentage'] }}%"></span>
                         </div>
-                        <div class="firm-focus-item-name">{{ $serviceFocus['percentage'] }}% {{ $serviceFocus['name'] }}</div>
+                        <div class="firm-focus-item-name"><span class="firm-focus-item-percentage">{{ $serviceFocus['percentage'] }}%</span> {{ $serviceFocus['name'] }}</div>
                     </div>
                 @endforeach
             </div>
