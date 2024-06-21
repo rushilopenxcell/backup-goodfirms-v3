@@ -54,7 +54,7 @@
             </div>
             <div class="all-reviews-container">
                 @foreach($reviews as $review)
-                    @include('software.review', ['review' => $review])
+                    @include('software.review', ['review' => $review, 'enableFeaturedTag' => false])
                 @endforeach
                 {{ $reviews->withQueryString()->links('software.pagination', ['onEachSide' => 2]) }}
             </div>
