@@ -113,6 +113,8 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
         ->where('categorySlug', 'app-development|top-software-development-companies|top-website-development-companies|top-web-design-companies|blockchain-technology-companies|digital-marketing-companies')
         ->name('service.listing.industry');
 //});
+Route::get('/modal/company/{slug}', [CompaniesController::class, 'modalServices'])->name('modal.company.profile');
+Route::get('/modal/company/{slug}/review', [CompaniesController::class, 'modalReviews'])->name('modal.company.review');
 Route::get('/ajax/company/{slug}', [CompaniesController::class, 'ajaxView'])->name('ajax.company.profile');
 Route::post('/company/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('company.claimProfile');
 Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
