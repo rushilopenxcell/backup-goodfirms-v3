@@ -81,7 +81,7 @@
             </div>
             <div class="all-reviews-container">
                 @foreach($nonFeaturedReviews as $review)
-                    @include('company.review', ['review' => $review])
+                    @include('company.review', ['review' => $review, 'enableFeaturedTag' => false])
                 @endforeach
                 {{ $nonFeaturedReviews->withQueryString()->links('company.pagination', ['onEachSide' => 2]) }}
             </div>
