@@ -28,7 +28,7 @@
                     <h1 itemprop="name">{{ $prNews->title }}</h1>
                     <div class="prNews-publish-info">
                         <div class="article-publish">
-                            <span>Updated on : </span>{{ date('F d, Y', strtotime($prNews->updated)) }}
+                            <span>Published on : </span>{{ date('F d, Y', strtotime($prNews->updated)) }}
                         </div>
                         <button type="button" class="sharing-button">Share</button>
                     </div>
