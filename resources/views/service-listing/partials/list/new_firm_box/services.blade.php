@@ -29,11 +29,14 @@
         @if (is_array($company->service_focus) && !empty($company->service_focus))
             <div class="firm-focus-area">
                 @foreach($company->service_focus as $serviceFocus)
+                    @php
+                        $percentage = ($company->sponsor_type > 0) ? (($serviceFocus['percentage'] < 30) ? $serviceFocus['percentage'] + 20 : $serviceFocus['percentage']) : $serviceFocus['percentage'];
+                    @endphp
                     <div class="firm-focus-area-wrapper">
                         <div class="firm-focus-chart" >
-                            <span class="firm-focus-item" style="width:{{ $serviceFocus['percentage'] }}%"></span>
+                            <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
                         </div>
-                        <div class="firm-focus-item-name"><span class="firm-focus-item-percentage">{{ $serviceFocus['percentage'] }}%</span> {{ $serviceFocus['name'] }}</div>
+                        <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}</div>
                     </div>
                 @endforeach
             </div>
