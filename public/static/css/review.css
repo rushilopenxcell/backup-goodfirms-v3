@@ -33,7 +33,7 @@ input.live-firm-input {border-radius: var(--border-radius);border: 1px solid var
 .schedule-call-link{height:52px;justify-content: center;margin:25px auto 0 auto;max-width:300px}
 .social-review-information{padding:25px;height: calc(100% - 60px);display: flex;flex-direction: column;align-content: center;justify-content: center;}
 .signin_social{max-width:300px;margin:0 auto;width:100%}
-.google_btn{margin-top:30px}
+.google_btn{margin-top:30px;max-width: 300px;}
 .linkedin_btn{margin-top: 25px;max-width: 300px;}
 .signin_social a{ position: relative; padding:13px 0 13px 66px; display: inline-block; vertical-align: top; width: 100%;font-size: 14px; line-height: 19px; border-radius: var(--border-radius);color: var(--white); }
 .signin_social a .icon { position: absolute; top: 50%; transform: translateY(-50%); left: 15px; }
