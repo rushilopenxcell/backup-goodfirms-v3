@@ -30,7 +30,7 @@
                                     @enderror
                                 </div>
                                 <div class="form-group">
-                                    <label for="conclusion" class="required">Give a title to your review</label>
+                                    <label for="conclusion" class="required">Describe your experience in one sentence</label>
                                     <div class="count-number-wrapper">
                                         <input type="text" value="{{ old('conclusion', $review->conclusion ?? "") }}" autocomplete="off" maxlength="100" class="form-control"  id="conclusion" name="conclusion" onkeyup="countChar(this,'#conclusion_count',100)" placeholder="Describe your experience in one sentence"><span id="conclusion_count" class="count-number">0</span>
                                     </div>
