@@ -1,5 +1,6 @@
 <meta itemprop="name" content="{{ $company->company_name }}"/>
 <meta itemprop="url" content="{{ $company->profile_url }}"/>
+<meta itemprop="logo" content="{{ $company->company_pic }}"/>
 <div class="firm-header-wrapper">
     @if($company->sponsor_type > 0)
         <a class="firm-logo visit-website js-no-modal-overlay" href="{{ $company->sponsor_profile_url }}" target="_blank" rel="nofollow" title="See {{ $company->company_name }} Website" aria-label="See {{ $company->company_name }} Website">
@@ -33,8 +34,11 @@
 
 
     @if ($company->total_reviews > 0)
-        <div class="firm-rating">
-            <span class="rating-number">{!! \Illuminate\Support\Number::format($company->final_average_rating, 1) !!}</span>
+        <div class="firm-rating js-modal-reviews" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <span class="rating-number" itemprop="ratingValue">{!! \Illuminate\Support\Number::format($company->final_average_rating, 1) !!}</span>
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <meta itemprop="reviewCount" content="{{ $company->total_reviews }}" />
             <span class="rating-star-container-base">
                 <span class="rating-star-container" style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span>
             </span>

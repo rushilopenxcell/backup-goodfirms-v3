@@ -2,9 +2,10 @@
 
 namespace App\Models;
 
-use DOMElement;
+use JsonException;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -20,46 +21,29 @@ class CompanyProfile extends App
     protected function companyPic(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => ($value == 'service.png' || $value == '') ? asset_url('services/service.png', true) : asset_url('services/general/' . rawurlencode($value), true),
+            get: static fn($value) => ($value === 'service.png' || $value === '') ? asset_url('services/service.png', true) : asset_url('services/general/' . rawurlencode($value), true),
         );
     }
 
     protected function listingLogo(): Attribute
     {
         return Attribute::make(
-            get: fn($value,$attributes) => ($attributes['company_pic'] == 'service.png' || $attributes['company_pic'] == '') ? asset_url('services/service.png', true) : asset_url('services/medium/' . rawurlencode($attributes['company_pic']), true),
+            get: static fn($value,$attributes) => ($attributes['company_pic'] === 'service.png' || $attributes['company_pic'] === '') ? asset_url('services/service.png', true) : asset_url('services/medium/' . rawurlencode($attributes['company_pic']), true),
         );
     }
 
     protected function getCompanySummaryAttribute($companySummary = ''): array|bool|string|null
     {
-        if (!empty($companySummary)) {
+        return get_short_company_summary($companySummary);
+    }
 
-            $html = clean_html($companySummary);
-            if (strlen(strip_tags($html)) > 480) {
-
-                $dom = get_dom_document($html);
-                $nodes = $dom->getElementsByTagName('*');
-                $firstTag = true;
-
-                foreach ($nodes as $node) {
-
-                    if ($node instanceof DomElement) {
-                        if ($firstTag) {
-                            if (!in_array($node->nodeName, ['html', 'body']))
-                                $firstTag = false;
-                        } else {
-                            if ($node->parentNode instanceof DOMElement && $node->parentNode->nodeName == 'body')
-                                $node->setAttribute('class', 'hide');
-                        }
-                    }
-                }
-
-                return extract_dom_html($dom);
-            } else
-                return $html;
-        } else
-            return '';
+    protected function isReadMoreSummary(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                return is_read_more_company_summary($attributes['company_summary']);
+            }
+        );
     }
 
     public function user(): BelongsTo
@@ -144,27 +128,27 @@ class CompanyProfile extends App
         return $this->hasOne(Interview::class, 'company_profile_id')->where('is_active', 1);
     }
 
-    function reviews(): HasMany
+    public function reviews(): HasMany
     {
         return $this->hasMany(Review::class, 'company_profile_id')->where('publish_status', 1);
     }
 
-    function video_reviews(): HasMany
+    public function video_reviews(): HasMany
     {
         return $this->reviews()->whereNotNull('video')->orWhereNotNull('youtube_video_id');
     }
 
-    function text_reviews(): HasMany
+    public function text_reviews(): HasMany
     {
         return $this->reviews()->whereNull('video')->whereNull('youtube_video_id');
     }
 
-    function featured_review(): Model|HasMany|null
+    public function featured_review(): Model|HasMany|null
     {
         return $this->text_reviews()->where('is_featured', 1);
     }
 
-    function non_featured_reviews(): HasMany
+    public function non_featured_reviews(): HasMany
     {
         return $this->reviews()->where('is_featured', 0);
     }
@@ -174,8 +158,9 @@ class CompanyProfile extends App
         $locations = $this->locations;
         $countries = [];
         foreach ($locations as $location) {
-            if ($location->country_name)
+            if ($location->country_name) {
                 $countries[$location->country_name] = Country::getCountryNameByISO2($location->country_name);
+            }
         }
 
         if ($countrySlug) {
@@ -183,11 +168,12 @@ class CompanyProfile extends App
             $diff = array_diff($countries, $temp);
             $slice = array_slice($diff, 0, 1);
             return array_merge($temp, $slice);
-        } else
-            return array_slice($countries, 0, 2);
+        }
+
+        return array_slice($countries, 0, 2);
     }
 
-    public static function getCompanyDetailInformation(CompanyProfile $companyProfile): array
+    public static function getCompanyDetailInformation(CompanyProfile|Builder|Model $companyProfile): array
     {
         $certificates = CompanyCertificate::getCompanyCertificates($companyProfile);
         $locations = Location::getCompanyDetailLocations($companyProfile);
@@ -215,61 +201,39 @@ class CompanyProfile extends App
         ];
     }
 
-    public static function getAjaxCompanyDetailInformation(CompanyProfile $companyProfile): array
-    {
-        $locations = Location::getCompanyDetailLocations($companyProfile);
-        $userFoci = $companyProfile->user_foci()->where('is_parent', 1)->with('category:id,name');
-        $serviceFoci = $userFoci->orderByDesc('percentage')->get();
-        $foci = $companyProfile->user_foci()->where('is_parent', 0)->with(['focus:id,name', 'category:id,name'])->get();
-        $reviews = $companyProfile->reviews()->with('categories:id,name')->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id')->paginate(5);
-        $keyClients = self::getCompanyKeyClients($companyProfile);
-        $companyPortfolio = CompanyPortfolio::getCompanyPortfolio($companyProfile);
-
-        if($foci->isNotEmpty()) {
-            $foci = $foci->mapToGroups(function ($item) {
-                if($item->percentage >= 15 && (!is_null($item->category) && !is_null($item->focus))) {
-                    return [$item->category->name => $item->focus->name];
-                }
-                return [];
-            })->except(['']);
-        }
-
-        return [
-            'locations' => $locations,
-            'serviceFoci' => $serviceFoci,
-            'reviews' => $reviews,
-            'keyClients' => $keyClients,
-            'foci' => $foci,
-            'companyPortfolio' => $companyPortfolio
-        ];
-    }
-
-    private static function getCompanyKeyClients(CompanyProfile $companyProfile): Collection
+    public static function getCompanyKeyClients(CompanyProfile|CompanyProfileModal $companyProfile): Collection
     {
         $keyClients = [];
-        if (isset($companyProfile->new_key_clients) && !empty($companyProfile->new_key_clients)) {
+        if (!empty($companyProfile->new_key_clients)) {
 
-            $keyClients = array_map(function ($item) {
-                return $item['value'];
-            }, array_filter(!empty(json_decode($companyProfile->new_key_clients, true)) ? json_decode($companyProfile->new_key_clients, true) : [], function ($item) {
-                return (!empty(array_filter($item)) && isset($item['value'])) ? $item['value'] : '';
-            }));
+            try {
+                $decodedClients = json_decode($companyProfile->new_key_clients, true, 512, JSON_THROW_ON_ERROR) ?? [];
+                $keyClients = array_map(
+                    static fn($item) => $item['value'],
+                    array_filter($decodedClients, static fn($item) => !empty($item['value']))
+                );
+            } catch (JsonException) {
+            }
         }
 
         return collect($keyClients);
     }
 
-    public static function getCompanyMetaDetails(CompanyProfile $companyProfile, $featuredReview, $nonFeaturedReviews): array
+    public static function getCompanyMetaDetails(CompanyProfile|Builder|Model $companyProfile, $featuredReview, $nonFeaturedReviews): array
     {
-        if (strlen($companyProfile->company_name . ' Reviews & Company Profile') <= 55)
+        if (strlen($companyProfile->company_name . ' Reviews & Company Profile') <= 55) {
             $metaTitle = $companyProfile->company_name . ' Reviews & Company Profile | GoodFirms';
-        else
+        }
+        else {
             $metaTitle = $companyProfile->company_name . ' Reviews';
+        }
 
-        if ($nonFeaturedReviews->isEmpty() && !$featuredReview)
+        if (!$featuredReview && $nonFeaturedReviews->isEmpty()) {
             $metaDescription = 'Discover more about the ' . $companyProfile->company_name . ' company details with trusted reviews on GoodFirms.';
-        else
+        }
+        else {
             $metaDescription = 'Discover more about the ' . $companyProfile->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
+        }
 
         return [
             'metaTitle' => $metaTitle,

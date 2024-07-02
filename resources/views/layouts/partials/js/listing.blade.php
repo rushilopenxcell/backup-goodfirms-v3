@@ -39,6 +39,6 @@
         modalTab='reviews-tab';let currentFirm=$(this).attr("entity-id");if(window.currentPopupFirm===currentFirm){setTimeout(function(){$('.modal').addClass('in');if(modalTab==='reviews-tab')
         $('.'+modalTab).find('button').click();else
         $('.focus-tab').find('button').click();},20);$('.modal').css("display","flex");$('.backdrop-overlay').removeClass('hide');}else{if(!window.currentPopupFirm){let jkScript=document.createElement("script");jkScript.type="text/javascript";jkScript.src=APP_URL+'/static/js/listingPopup.js';document.head.append(jkScript);$('head').append('<link rel="stylesheet" href="'+APP_URL+'/static/css/listingpopup.css?v='+POPUPCSS+'">');}
-        let ajaxUrl=$(this).data('wrap-url');$.ajax({url:ajaxUrl,type:'GET',datatype:'html',success:function(response){$('.modal-content').html(response);setTimeout(function(){$('.modal').addClass('in');window.currentPopupFirm=currentFirm;if(modalTab==='reviews-tab')
+        let ajaxUrl=$(this).data('wrap-url');$.ajax({url:ajaxUrl,type:'GET',datatype:'html',success:function(response){$('.modal-content').html(response);setTimeout(function(){$('.modal').addClass('in');$('.modal-content').scrollTop(0);window.currentPopupFirm=currentFirm;if(modalTab==='reviews-tab')
                 $('.'+modalTab).find('button').click();},10);$('.modal').css("display","flex");$('.backdrop-overlay').removeClass('hide');},error:function(xhr,status,error){}});}
         return false;}});</script>

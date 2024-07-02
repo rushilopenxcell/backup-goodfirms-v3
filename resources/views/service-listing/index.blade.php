@@ -1,3 +1,7 @@
+@php
+    use Carbon\Carbon;
+@endphp
+
 @extends('layouts.listing-default')
 @include('service-listing.header')
 @include('service-listing.filter')
@@ -5,8 +9,24 @@
 @include('service-listing.footer')
 
 @section('content')
-    @yield('serviceHeader')
-    <main class="directory service-directory">
+    <main class="directory service-directory" itemscope itemtype="https://schema.org/CollectionPage">
+        <meta content="{{ url()->current() }}" itemprop="url">
+
+        @if(isset($listingType) && $listingType === 'industryListing')
+            <meta content="{{ trim( $menu['h1'] ) }}" itemprop="name">
+        @else
+            <meta content="{{ trim( $menu['heading_text'] ) }}" itemprop="name">
+        @endif
+
+        @php
+            $lastUpdated = isset($companiesList['last_update']) ? $companiesList['last_update'] : now();
+        @endphp
+        <meta content="{{ trim( $menu['meta_description'] ) }}" itemprop="description">
+        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="dateModified">
+        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="lastReviewed">
+        <meta content="en" itemprop="inLanguage">
+
+        @yield('serviceHeader')
         @yield('serviceFilter')
         @yield('serviceList')
         @yield('serviceFooter')

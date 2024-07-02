@@ -113,7 +113,11 @@ Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blo
         ->where('categorySlug', 'app-development|top-software-development-companies|top-website-development-companies|top-web-design-companies|blockchain-technology-companies|digital-marketing-companies')
         ->name('service.listing.industry');
 //});
-Route::get('/ajax/company/{slug}', [CompaniesController::class, 'ajaxView'])->name('ajax.company.profile');
+Route::get('/modal/company/{slug}/services', [CompaniesController::class, 'modalServices'])->name('modal.company.profile');
+Route::get('/modal/company/{slug}/review', [CompaniesController::class, 'modalReviews'])->name('modal.company.review');
+Route::get('/modal/company/{slug}/portfolio', [CompaniesController::class, 'modalPortfolio'])->name('modal.company.portfolio');
+Route::get('/modal/company/{slug}/overview', [CompaniesController::class, 'modalOverview'])->name('modal.company.overview');
+
 Route::post('/company/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('company.claimProfile');
 Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
 Route::get('/company/{slug}', [CompaniesController::class, 'view'])->name('company.profile');
