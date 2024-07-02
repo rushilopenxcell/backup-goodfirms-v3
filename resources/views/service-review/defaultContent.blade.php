@@ -26,6 +26,16 @@
                                             <div class="txt">Sign in with LinkedIn</div>
                                         </a>
                                     </div>
+                                    <div class="google_btn">
+                                        <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'reviewers/systemauth/google' . '?next=' . urlencode($next) }}">
+                                            <div class="icon">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M10 8v4h5.658c-.826 2.328-3.05 4-5.658 4a6.01 6.01 0 0 1-6-6 6.01 6.01 0 0 1 6-6 5.91 5.91 0 0 1 3.886 1.448l2.628-3.016A9.91 9.91 0 0 0 10 0C4.486 0 0 4.486 0 10s4.486 10 10 10 10-4.486 10-10V8H10z" fill="#fff"></path></svg>
+                                            </div>
+                                            <div class="txt">
+                                                Sign in with Google
+                                            </div>
+                                        </a>
+                                    </div>
                                 </div>
                                 <div class="signin_bottom_txt">
                                     <p>By signing in you agree to our <a href="{{ route('static.terms') }}">Terms of Use</a> and <a href="{{ route('static.privacy') }}">Privacy Policy.</a></p>
