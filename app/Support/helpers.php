@@ -5,6 +5,7 @@ use App\Models\Listing;
 use App\Models\Menu;
 use App\Models\TopServiceKeyword;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use App\Support\ServiceFilters;
 use App\Http\Middleware\CheckSSO;
@@ -151,16 +152,16 @@ if (!function_exists('get_user_signup_url')) {
 
     function get_user_signup_url(): string
     {
-        if (!CheckSSO::checkAnyGuardLogin())
+        if (!CheckSSO::checkAnyGuardLogin()) {
             return config('global.USER_SIGNUP_URL', 'http://account.goodfirms.local/users/signup') . '?next=' . urlencode(url()->current());
-        else {
-
-            $guard = CheckSSO::activeGuard();
-            if ($guard == 'admin')
-                return 'javascript:;';
-            else
-                return env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'manage/dashboard';
         }
+
+        $guard = CheckSSO::activeGuard();
+        if ($guard === 'admin') {
+            return 'javascript:;';
+        }
+
+        return env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'manage/dashboard';
     }
 }
 
@@ -168,16 +169,16 @@ if (!function_exists('get_user_login_url')) {
 
     function get_user_login_url(): string
     {
-        if (!CheckSSO::checkAnyGuardLogin())
+        if (!CheckSSO::checkAnyGuardLogin()) {
             return config('global.USER_LOGIN_URL', env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'users/login') . '?next=' . urlencode(url()->current());
-        else {
-
-            $guard = CheckSSO::activeGuard();
-            if ($guard == 'admin')
-                return 'javascript:;';
-            else
-                return env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'manage/dashboard';
         }
+
+        $guard = CheckSSO::activeGuard();
+        if ($guard === 'admin') {
+            return 'javascript:;';
+        }
+
+        return env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . 'manage/dashboard';
     }
 }
 
@@ -185,20 +186,21 @@ if (!function_exists('get_user_profile_url')) {
 
     function get_user_profile_url(): string
     {
-        if (!CheckSSO::checkAnyGuardLogin())
+        if (!CheckSSO::checkAnyGuardLogin()) {
             return 'javascript:;';
-        else {
-
-            $guard = CheckSSO::activeGuard();
-            $url = env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/');
-
-            if ($guard == 'admin')
-                $url .= 'administrator';
-            else
-                $url .= 'manage/dashboard';
-
-            return $url;
         }
+
+        $guard = CheckSSO::activeGuard();
+        $url = env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/');
+
+        if ($guard === 'admin') {
+            $url .= 'administrator';
+        }
+        else {
+            $url .= 'manage/dashboard';
+        }
+
+        return $url;
     }
 }
 
@@ -272,17 +274,20 @@ if (!function_exists('close_tags')) {
         $closedTags = $result[1];
 
         $len_opened = count($openedTags);
-        if (count($closedTags) == $len_opened)
+        if (count($closedTags) === $len_opened) {
             return $html;
+        }
 
         $openedTags = array_reverse($openedTags);
 
         for ($i = 0; $i < $len_opened; $i++) {
 
-            if (!in_array($openedTags[$i], $closedTags))
+            if (!in_array($openedTags[$i], $closedTags)) {
                 $html .= '</' . $openedTags[$i] . '>';
-            else
+            }
+            else {
                 unset($closedTags[array_search($openedTags[$i], $closedTags)]);
+            }
         }
 
         return $html;
@@ -325,8 +330,9 @@ if (!function_exists('clean_html')) {
         $html = str_replace(PHP_EOL, '', $html);
         $html = str_replace("\t", '', $html);
 
-        if ($isExcludeStyle)
+        if ($isExcludeStyle) {
             $html = preg_replace('/(<(?!img)[^>]+) style=".*?"/i', '$1', $html);
+        }
 
         if ($isExcludeClasses) {
             $html = preg_replace('/(<[^>]+) class=".*?"/i', '$1', $html);
@@ -417,13 +423,66 @@ if (!function_exists('extract_first_image')) {
         $dom = get_dom_document($content);
         $images = $dom->getElementsByTagName('img');
 
-        if ($images instanceof DOMNodeList)
+        if ($images instanceof DOMNodeList) {
             $image = $images->item(0);
+        }
 
-        if (isset($image) && $image instanceof DOMElement)
+        if (isset($image) && $image instanceof DOMElement) {
             return $image->getAttribute('src');
-        else
-            return '';
+        }
+
+        return '';
+    }
+}
+
+if (!function_exists('get_short_company_summary')) {
+    function get_short_company_summary(string $companySummary = ''): string
+    {
+        if (!empty($companySummary)) {
+
+            $html = clean_html($companySummary);
+            if (strlen(strip_tags($html)) > 480) {
+
+                $dom = get_dom_document($html);
+                $nodes = $dom->getElementsByTagName('*');
+                $textLimit = 0;
+
+                foreach ($nodes as $node) {
+
+                    if ($node instanceof DomElement) {
+                        if ($textLimit <= 480) {
+                            if (!in_array($node->nodeName, ['html', 'body'])) {
+                                $textLimit += !empty($node->textContent) ? strlen(html_entity_decode($node->textContent)) : 0;
+                            }
+                        } else if ($node->parentNode instanceof DOMElement && $node->parentNode->nodeName === 'body') {
+                            $node->setAttribute('class', 'hide');
+                        }
+                    }
+                }
+
+                return extract_dom_html($dom);
+            }
+
+            return $html;
+        }
+
+        return '';
+    }
+}
+
+if (!function_exists('is_read_more_company_summary')) {
+    function is_read_more_company_summary(string $companySummary = ''): bool|int
+    {
+        if (!empty($companySummary)) {
+            $companySummary = get_short_company_summary($companySummary);
+            $dom = get_dom_document($companySummary);
+            $finder = new DomXPath($dom);
+            $classname="hide";
+            $nodes = $finder->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' $classname ')]");
+            return $nodes->count();
+        }
+
+        return false;
     }
 }
 
@@ -431,17 +490,15 @@ if (!function_exists('is_cacheable_url')) {
 
     function is_cacheable_url(): bool
     {
-        if (empty( request()->getQueryString()))
+        if (empty( request()?->getQueryString())) {
             return true;
-        else {
-            if(!empty(request()->query('page', []))) {
-                if( ( count( request()->query() ) == count( array_intersect_key( request()->query(), [ 'page' => 0 ] ) ) ) && request()->query('page', 0) == 1 )
-                    return true;
-                else
-                    return false;
-            } else
-                return false;
         }
+
+        if(!empty(request()?->query('page', []))) {
+            return ((count(request()?->query()) === count(array_intersect_key(request()?->query(), ['page' => 0]))) && request()?->query('page', 0) === 1);
+        }
+
+        return false;
     }
 }
 
@@ -605,5 +662,12 @@ if(!function_exists('truncateToMaxSize')) {
             mb_strlen($truncatedString, $encoding),
             $encoding,
         );
+    }
+}
+
+if(!function_exists('is_collection')) {
+    function is_collection($param): bool
+    {
+        return ($param instanceof Collection);
     }
 }

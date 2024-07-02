@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
-use Exception;
+use JsonException;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use JsonException;
 
 class CompanyProfileModal extends App
 {
@@ -94,6 +95,20 @@ class CompanyProfileModal extends App
         );
     }
 
+    protected function getCompanySummaryAttribute($companySummary = ''): array|bool|string|null
+    {
+        return get_short_company_summary($companySummary);
+    }
+
+    protected function isReadMoreSummary(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                return is_read_more_company_summary($attributes['company_summary']);
+            }
+        );
+    }
+
     public function userFoci(): HasMany
     {
         return $this->hasMany(UsersFocus::class, 'company_profile_id');
@@ -118,6 +133,17 @@ class CompanyProfileModal extends App
     public function companyPortfolios(): HasMany
     {
         return $this->hasMany(CompanyPortfolio::class, 'company_profile_id');
+    }
+
+    public function locations(): HasMany
+    {
+        return $this->hasMany(Location::class, 'company_profile_id')
+            ->orderByRaw('FIELD(position,"1") DESC,FIELD(position,"2") DESC,FIELD(position,"3") DESC,FIELD(position,"4") DESC,FIELD(position,"0") DESC,id asc');
+    }
+
+    public function company_certificates(): HasMany
+    {
+        return $this->hasMany(CompanyCertificate::class, 'company_profile_id');
     }
 
     public static function getServicesAndFoci(CompanyProfileModal $company): array
@@ -172,5 +198,158 @@ class CompanyProfileModal extends App
         $company->setAttribute('totalPortfolios', $totalPortfolios);
 
         return $company;
+    }
+
+    public static function getCompanyPortfolioAndAnalytics(CompanyProfileModal|Builder|Model $companyProfile): array
+    {
+        $projectAnalytics = [];
+        $companyPortfolio = $companyProfile->companyPortfolios()
+            ->where('is_active', true)
+            ->orderBy('position')
+            ->orderBy('id', 'desc')
+            ->with('portfolio_images')
+            ->get();
+
+        if($companyPortfolio->isNotEmpty()) {
+
+            $projectAnalyticsByGroups = [];
+            $notDisclosed = $onGoing = $weeks1To25 = $weeks25To50 = $weeks50To100 = $weeks100plus = 0;
+            $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
+
+            foreach ($companyPortfolio as $portfolio) {
+
+                if(isset($projectAnalyticsByGroups['industry'][$portfolio['industry']])) {
+                    $projectAnalyticsByGroups['industry'][$portfolio['industry']] += 1;
+                }
+                else {
+                    $projectAnalyticsByGroups['industry'][$portfolio['industry']] = 1;
+                }
+
+                if(isset($projectAnalyticsByGroups['cost'][$portfolio['cost']])) {
+                    $projectAnalyticsByGroups['cost'][$portfolio['cost']] += 1;
+                }
+                else {
+                    $projectAnalyticsByGroups['cost'][$portfolio['cost']] = 1;
+                }
+
+                $timeLine = $portfolio['time_line'];
+                match (true) {
+                    $timeLine === 0 => $onGoing++,
+                    $timeLine === '100+' => $weeks100plus++,
+                    is_numeric($timeLine) && $timeLine > 0 && $timeLine <= 25 => $weeks1To25++,
+                    is_numeric($timeLine) && $timeLine > 25 && $timeLine <= 50 => $weeks25To50++,
+                    is_numeric($timeLine) && $timeLine > 50 && $timeLine <= 100 => $weeks50To100++,
+                    default => $notDisclosed++
+                };
+            }
+
+            foreach ($projectAnalyticsByGroups as $pkey => $innerGroups)
+            {
+                if($pkey === 'industry')
+                {
+                    $colorIndex = 1;
+                    foreach ($innerGroups as $groupKeyId => $count) {
+                        $percentage = ($count * 100) / $companyPortfolio->count();
+                        $percentage = number_format($percentage, 1, '.', '');
+                        $projectAnalytics[$pkey][] = [
+                            'name' => $industries[$groupKeyId] . ' - ' . $percentage . '%',
+                            'y' => $percentage,
+                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                        ];
+                        $colorIndex++;
+                    }
+                }
+                else
+                {
+                    $colorIndex = 1;
+                    foreach ($innerGroups as $groupKeyId => $count) {
+                        $percentage = ($count * 100) / $companyPortfolio->count();
+                        $percentage = number_format($percentage, 1, '.', '');
+                        $projectAnalytics[$pkey][] = [
+                            'name' => $groupKeyId . ' - ' . $percentage . '%',
+                            'y' => $percentage,
+                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                        ];
+                        $colorIndex++;
+                    }
+                }
+            }
+
+            if($notDisclosed > 0) {
+                $percentage = ($notDisclosed * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.1', '#2BA5B2')];
+            }
+            if($onGoing > 0) {
+                $percentage = ($onGoing * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => 'Ongoing - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.2', '#2698BB')];
+            }
+            if($weeks1To25 > 0) {
+                $percentage = ($weeks1To25 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.3', '#1C7DCE')];
+            }
+            if($weeks25To50 > 0) {
+                $percentage = ($weeks25To50 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.4', '#1262E0')];
+            }
+            if($weeks50To100 > 0) {
+                $percentage = ($weeks50To100 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.5', '#1C5CC7')];
+            }
+            if($weeks100plus > 0) {
+                $percentage = ($weeks100plus * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.6', '#2630A6')];
+            }
+        }
+
+        if(!empty($projectAnalytics['industry'])) {
+            $projectAnalytics['industry'] = array_values(Arr::sortDesc($projectAnalytics['industry'], static function (array $value) {
+                return $value['y'];
+            }));
+            $projectAnalytics['top_industry'] = Str::before(Arr::get(Arr::first($projectAnalytics['industry']), 'name', ''), ' - ');
+            $projectAnalytics['top_industry'] = 'The company has served the needs of several industries, with major focus on ' . $projectAnalytics['top_industry'] . '.';
+        } else {
+            $projectAnalytics['top_industry'] = '';
+        }
+
+        if(!empty($projectAnalytics['cost'])) {
+            $projectAnalytics['cost'] = array_values(Arr::sortDesc($projectAnalytics['cost'], static function (array $value) {
+                return $value['y'];
+            }));
+            $projectAnalytics['top_cost'] = Str::before(Arr::get(Arr::first($projectAnalytics['cost']), 'name', ''), ' - ');
+            if(!empty($projectAnalytics['top_cost']) && $projectAnalytics['top_cost'] !== 'Not Disclosed') {
+                $projectAnalytics['top_cost'] = 'According to GoodFirms the company has done maximum projects in the ' . $projectAnalytics['top_cost'] . ' price range.';
+            } else {
+                $projectAnalytics['top_cost'] = 'The company has adopted a policy to not disclose their cost on majority of their projects';
+            }
+        } else {
+            $projectAnalytics['top_cost'] = '';
+        }
+
+        if(!empty($projectAnalytics['timeline'])) {
+            $projectAnalytics['timeline'] = array_values(Arr::sortDesc($projectAnalytics['timeline'], static function (array $value) {
+                return $value['y'];
+            }));
+
+            $projectAnalytics['top_timeline'] = Str::before(Arr::get(Arr::first($projectAnalytics['timeline']), 'name', ''), ' - ');
+            if(!empty($projectAnalytics['top_timeline'])) {
+                $projectAnalytics['top_timeline'] = 'The company’s average project completion time is ' . $projectAnalytics['top_timeline'] . ' as per GoodFirms data.';
+            } else {
+                $projectAnalytics['top_timeline'] = '';
+            }
+        } else {
+            $projectAnalytics['top_timeline'] = '';
+        }
+
+        return [
+            'keyClients' => CompanyProfile::getCompanyKeyClients($companyProfile),
+            'companyPortfolio' => $companyPortfolio,
+            'projectAnalytics' => $projectAnalytics
+        ];
     }
 }

@@ -10,11 +10,11 @@
             <div class="page-intro-text">
         @endif
             @if( !empty( trim( $menu['heading_text'] ) ))
-                <h1 itemprop="name">{{ trim( $menu['heading_text'] ) }}</h1>
+                <h1>{{ trim( $menu['heading_text'] ) }}</h1>
             @endif
 
             @if ($menu['heading_description'])
-                <div itemprop="description" @class(['introduction-text', 'mini-content' => (strlen($description) > 650)])>{!! $menu['heading_description'] !!}</div>
+                <div @class(['introduction-text', 'mini-content' => (strlen($description) > 650)])>{!! $menu['heading_description'] !!}</div>
                 @if(strlen($description) > 145)
                     <button type="button" class="read-more-intro" aria-label="Toggle expanded description" aria-expanded="false">Read more
                         <svg width="10px" height="6px" viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">

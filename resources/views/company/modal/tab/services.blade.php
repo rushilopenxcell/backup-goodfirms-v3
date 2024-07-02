@@ -463,7 +463,7 @@
         if($.isFunction($.fn.highcharts)) {
             loadChart();
         } else {
-            $.getScript('https://code.highcharts.com/highcharts.js').done(function() {
+            $.getScript(STATIC_ASSET_URL + '/assets/js/highcharts.js').done(function() {
                 loadChart();
             });
         }
