@@ -6,18 +6,17 @@
 @include('service-listing.partials.list.header')
 
 @section('serviceList')
-    <section id="service-providers" class="firms-wrapper" itemscope itemtype="https://schema.org/ItemList">
+    <section id="service-providers" class="firms-wrapper" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
         <div class="container">
             @yield('serviceListHeader')
             <div class="directory-list">
                 @if(isset($companiesList) && !empty($companiesList['data']))
-                    <link itemprop="itemListOrder" href="https://schema.org/ItemListOrderDescending" />
                     <meta content="{{ $companiesList['total'] }}" itemprop="numberOfItems" />
                     <ul class="firm-directory-list">
                         @foreach ($companiesList['data'] as $company)
 
                             @if(isset($companiesList['isSponsorCompanyExists']) && $companiesList['isSponsorCompanyExists'])
-                                @if ((!$loop->last && !$loop->first) && $company->sponsor_type <= 0 && (($pageNo == 1 && $sponsorEnd == 0) && request()->query('sort_by') != '1' ))
+                                @if ((!$loop->last && !$loop->first) && $company->sponsor_type <= 0 && (($pageNo === 1 && $sponsorEnd === 0) && request()->query('sort_by') != '1' ))
                                     <li class="call-to-action-banner">
                                         <div class="cta-wrapper firm-wrapper">
                                             <div class="cta-information">

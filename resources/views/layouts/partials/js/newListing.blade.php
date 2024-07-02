@@ -75,6 +75,88 @@
             '(\\#[-a-z\\d_]*)?$', 'i');
         return !!pattern.test(str);
     }
+
+    function loadScripts(desiredSource = '') {
+        let scripts       = document.getElementsByTagName('script'),
+            alreadyLoaded = false;
+
+        if(scripts.length) {
+            for(let scriptIndex in scripts) {
+                if(!alreadyLoaded && desiredSource === scripts[scriptIndex].src) {
+                    alreadyLoaded = true;
+                }
+            }
+        }
+
+        if(!alreadyLoaded && desiredSource) {
+
+            let script = document.createElement("script");
+            script.type = "text/javascript";
+            script.src = desiredSource;
+            script.async    = false;
+            document.head.append(script);
+        }
+    }
+
+    function getReviewModalTabs(slug) {
+        let ajaxUrl = APP_URL + '/modal/company/' + slug + '/review';
+        $.ajax({
+            url: ajaxUrl,
+            type: 'GET',
+            datatype: 'html',
+            success: function(response) {
+                $('.modal-content #reviews').html(response);
+            },
+            error: function() {
+                console.log('Send Notification and stop loader in Review');
+            }
+        });
+    }
+
+    function getPortfolioModalTabs(slug) {
+        let ajaxUrl = APP_URL + '/modal/company/' + slug + '/portfolio';
+        $.ajax({
+            url: ajaxUrl,
+            type: 'GET',
+            datatype: 'html',
+            success: function(response) {
+                if(typeof response == "object") {
+                    if(response.projectAnalytics) {
+                        $('.modal-content #project').html(response.projectAnalytics);
+                    } else {
+                        console.log('Send Notification and stop loader in Project Analytics');
+                    }
+
+                    if(response.portfolio) {
+                        $('.modal-content #portfolio').html(response.portfolio);
+                    } else {
+                        console.log('Send Notification and stop loader in Portfolio');
+                    }
+                } else {
+                    console.log('Send Notification and stop loader in Portfolio & Project Analytics');
+                }
+            },
+            error: function() {
+                console.log('Send Notification and stop loader in Portfolio & Project Analytics');
+            }
+        });
+    }
+
+    function getOverviewModalTabs(slug) {
+        let ajaxUrl = APP_URL + '/modal/company/' + slug + '/overview';
+        $.ajax({
+            url: ajaxUrl,
+            type: 'GET',
+            datatype: 'html',
+            success: function(response) {
+                $('.modal-content #overview').html(response);
+            },
+            error: function() {
+                console.log('Send Notification and stop loader in Overview');
+            }
+        });
+    }
+
     $(".nofollow a").each(function() {
         if (validURL($(this).attr('href'))) {
             let href = new URL($(this).attr('href')).hostname;
@@ -307,64 +389,95 @@
         }
         e.stopPropagation()
     });
-    $(document).on('click', '.firm-layer-nav-tabs .tabLinks', function(e) {
-        $('.firm-layer-section').removeClass('active');
-        $('#' + $(this).data('tab')).addClass('active');
-        $('.firm-layer-nav-tabs li').removeClass('active');
-        $(this).parents('li').addClass('active');
-        $('.selected-profile-tab').text($(this).text());
-    });
+
     $(document).on('click', '.js-firm-row', function(e) {
         if ($(e.target).is("a:not(.js-modal-overlay-open)") || $(e.target).is("button.m-show-review-highlight")) {
             return true;
         } else {
-            gtag('event', 'Service Listing - Popup Company Detail', {
-                'event_category': 'Service Listing - Popup Company Detail',
-                'event_label': $(this).attr('entity-name')
-            });
-            e.stopPropagation();
-            let modalTab = '';
-            if ($(e.target).is("a.js-modal-reviews"))
-                modalTab = 'reviews-tab';
-            let currentFirm = $(this).attr("entity-id");
-            if (window.currentPopupFirm === currentFirm) {
-                setTimeout(function() {
+            let that = $(this);
+            if(!that.hasClass('enable-loader')) {
+                e.stopPropagation();
+
+                gtag('event', 'Service Listing - Popup Company Detail', {
+                    'event_category': 'Service Listing - Popup Company Detail',
+                    'event_label': $(this).attr('entity-name')
+                });
+
+                let modalTab = '',
+                    currentFirm = $(this).attr("entity-id"),
+                    currentFirmParam = $(this).attr("data-param");
+
+                if ($(e.target).is(".js-modal-reviews"))
+                    modalTab = 'reviews-tab';
+
+                if (window.currentPopupFirm === currentFirm) {
                     $('.modal').addClass('in');
+                    $('.modal-content').scrollTop(0);
+
                     if (modalTab === 'reviews-tab')
                         $('.' + modalTab).find('button').click();
                     else
-                        $('.focus-tab').find('button').click();
-                }, 20);
-                $('.modal').css("display", "flex");
-                $('.backdrop-overlay').removeClass('hide');
-            } else {
-                if (!window.currentPopupFirm) {
-                    let jkScript = document.createElement("script");
-                    jkScript.type = "text/javascript";
-                    jkScript.src = APP_URL + '/static/js/listingPopup.js';
-                    document.head.append(jkScript);
-                    $('head').append('<link rel="stylesheet" href="' + APP_URL + '/static/css/listingpopup.css?v=' + POPUPCSS + '">');
+                        $('.service-tab').find('button').click();
+
+                    $('.modal').css("display", "flex");
+                    $('.backdrop-overlay').removeClass('hide');
+                } else {
+                    if (!window.currentPopupFirm) {
+
+                        loadScripts(STATIC_ASSET_URL + '/assets/js/highcharts.js');
+                        loadScripts(APP_URL + '/static/js/listingPopup.js');
+
+                        $('head').append('<link rel="stylesheet" href="' + APP_URL + '/static/css/listingpopup.css?v=' + POPUPCSS + '">');
+                    }
+                    let ajaxUrl = $(this).data('wrap-url');
+                    $.ajax({
+                        url: ajaxUrl,
+                        type: 'GET',
+                        datatype: 'html',
+                        beforeSend: function() {
+                            that.addClass('enable-loader');
+                        },
+                        success: function (response) {
+
+                            if (typeof response == "object" && response.services) {
+                                $('.modal-content').html(response.services);
+
+                                $('.modal').addClass('in');
+                                $('.modal-content').scrollTop(0);
+                                window.currentPopupFirm = currentFirm;
+
+                                if (modalTab === 'reviews-tab')
+                                    $('.' + modalTab).find('button').click();
+
+                                $('.modal').css("display", "flex");
+                                $('.backdrop-overlay').removeClass('hide');
+
+                                if (response.is_review_tab_enable) {
+                                    getReviewModalTabs(currentFirmParam);
+                                }
+
+                                if (response.is_portfolio_tab_enable) {
+                                    getPortfolioModalTabs(currentFirmParam);
+                                }
+
+                                getOverviewModalTabs(currentFirmParam);
+                            } else {
+                                console.log('Send Notification and stop loader');
+                            }
+
+                            that.removeClass('enable-loader');
+                        },
+                        error: function () {
+                            console.log('Send Notification and stop loader');
+                            that.removeClass('enable-loader');
+                        }
+                    });
                 }
-                let ajaxUrl = $(this).data('wrap-url');
-                $.ajax({
-                    url: ajaxUrl,
-                    type: 'GET',
-                    datatype: 'html',
-                    success: function(response) {
-                        $('.modal-content').html(response);
-                        setTimeout(function() {
-                            $('.modal').addClass('in');
-                            window.currentPopupFirm = currentFirm;
-                            if (modalTab === 'reviews-tab')
-                                $('.' + modalTab).find('button').click();
-                        }, 10);
-                        $('.modal').css("display", "flex");
-                        $('.backdrop-overlay').removeClass('hide');
-                    },
-                    error: function(xhr, status, error) {}
-                });
+                return false;
+            } else {
+                console.log('already Clicked');
+                return false;
             }
-            return false;
         }
     });
 </script>

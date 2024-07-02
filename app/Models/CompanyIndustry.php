@@ -25,19 +25,43 @@ class CompanyIndustry extends App
         $topIndustryFoci = $industryFoci->where('percentage', '>', 6);
         $otherIndustryFoci = $industryFoci->where('percentage', '<=', 6);
 
-        if($topIndustryFoci->isNotEmpty()) {
+        if($topIndustryFoci->isNotEmpty() && $otherIndustryFoci->isNotEmpty()) {
+            $otherFoci = (object) [
+                'percentage' => $otherIndustryFoci->sum('percentage'),
+                'industry' => (object)['name' => 'Other']
+            ];
 
-            if($otherIndustryFoci->isNotEmpty()) {
-                $otherFoci = (object) [
-                    'percentage' => $otherIndustryFoci->sum('percentage'),
-                    'industry' => (object)['name' => 'Other']
-                ];
-
-                $topIndustryFoci->push($otherFoci);
-            }
+            $topIndustryFoci->push($otherFoci);
         }
 
         return $topIndustryFoci;
+    }
+
+    public static function getCompanyIndustryFocusGraph(CompanyProfile|CompanyProfileModal $companyProfile): \Illuminate\Support\Collection
+    {
+        $industry = collect();
+        $industryFoci = $companyProfile
+            ->company_industries()
+            ->select(['percentage', 'industry_id'])
+            ->orderByDesc('percentage')
+            ->groupBy('industry_id')
+            ->with('industry:id,name')
+            ->get();
+
+        if($industryFoci->isNotEmpty()) {
+
+            foreach ($industryFoci as $index => $focusElement) {
+                $industry->push([
+                    'name' => $focusElement->industry->name . ' - ' . $focusElement->percentage . '%',
+                    'y' => $focusElement->percentage,
+                    'color' => config('colors.' . $index, '#2BA5B2')
+                ]);
+            }
+
+            $industry = $industry->sortByDesc('y');
+        }
+
+        return $industry;
     }
 
 }
