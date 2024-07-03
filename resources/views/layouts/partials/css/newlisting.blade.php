@@ -1132,6 +1132,8 @@
     ul.firm-list-tabs button{padding:0 25px;color: var(--gray);font-size:16px;border-bottom:2px solid var(--white);height: 46px;cursor: pointer}
     ul.firm-list-tabs li.active button{border-bottom-color: var(--orange);}
 .listTabContent{display: none;width: 100%;padding: 20px 20px 0 20px;}
+    .listTabContainer{width:100%;display: flex;}
+    .reviewInsights .listTabContainer{gap:15px}
 .listTabContent.active{display:flex;}
 .coreFeatureList{display: flex;flex-wrap: wrap;align-items: center;gap:20px 0;width:100%}
 .coreFeatureList li{width:33.33%;color: var(--gray)}
@@ -1158,7 +1160,7 @@
     .breakdownChart {width: 240px;background: var(--border-color);height:3px;border-radius: var(--border-radius);overflow: hidden;}
     .breakdownPercentage {background: var(--orange);height:3px;display: flex;border-radius: var(--border-radius);}
     .breakdownWrapper{display: flex;flex-direction: column;gap: 5px;}
-    .packages.listTabContent{flex-wrap: wrap}
+    .packages.listTabContent .listTabContainer{flex-wrap: wrap}
     .pricing-area-section,.plan-package-area-wrapper{width:100%}
     .pricing-page-trial-wrapper{display: flex;align-items: center;gap: 20px;margin-top:20px;}
     .pricing-page-trial-wrapper a{font-weight: bold;gap:10px;height: 36px;padding: 0 22px;border: 1px solid var(--primary);display: flex;align-items: center;border-radius: var(--border-radius);font-size: 14px;}
@@ -1175,7 +1177,7 @@
     .plan-package-price {color: var(--secondary);font-size: 22px;}
     .plan-package-price-unitby {font-size: 15px;font-weight: normal;}
     .free-trial-credit-card{font-size:12px}
-    .integration.listTabContent{flex-direction: column;gap: 15px;}
+    .integration.listTabContent .listTabContainer{flex-direction: column;gap: 15px;}
     .integration.listTabContent ul{display: flex;gap: 25px;align-items: flex-start;flex-wrap: wrap;}
     .integration.listTabContent ul li{display: flex;flex-direction: column;gap: 20px;color: var(--gray);align-items: center;width: 138px;}
     .integrate-image{height: 57px;width:57px;border: 1px solid var(--border-color);border-radius: 6px;overflow: hidden;}
@@ -1608,7 +1610,7 @@
         .coreFeatureList li{width:50%}
         .licensing-support-wrapper{flex-wrap: wrap;}
         .licensing-support-container{width: calc(50% - 15px)}
-        .reviewInsights{gap:20px;flex-wrap: wrap}
+        .reviewInsights .listTabContainer{gap:20px;flex-wrap: wrap}
         .insightsContainer{width:100%}
         .pricing-page-trial-wrapper{flex-wrap: wrap}
 
@@ -1796,8 +1798,10 @@
             background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17' fill='none'%3E%3Cpath fill='%23FF7042' d='M3.124 4.677 1.602 6.199l6.4 6.4 6.4-6.4-1.523-1.522-4.877 4.877-4.878-4.877Z'/%3E%3C/svg%3E") no-repeat  calc(100% - 15px) 50%;cursor: pointer;
         }
         .mListTabHead.active {background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='17' fill='none'%3E%3Cpath fill='%23FF7042' d='m12.876 12.322 1.522-1.522-6.4-6.4-6.4 6.4 1.523 1.522 4.877-4.877 4.878 4.877Z'/%3E%3C/svg%3E");}
-        .listTabContent.active{display: none;}
-        .listTabContent.mActive{display: flex;border-bottom: 1px solid var(--border-color);padding:15px;}
+        .listTabContent{display:flex;padding:0;flex-direction: column;}
+    .listTabContent .listTabContainer{display:none}
+        .listTabContent.mActive{display: flex;border-bottom: 1px solid var(--border-color);}
+        .listTabContent.mActive .listTabContainer{display: flex;padding:15px;padding:15px;}
         .coreFeatureList li,.licensing-support-container,.pricing-entity,.plan-package-name{width:100%}
         .plan-package-legend{flex-wrap: wrap}
         .plan-package-price{font-size:14px}

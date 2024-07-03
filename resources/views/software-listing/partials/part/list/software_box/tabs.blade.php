@@ -34,22 +34,25 @@
         @endif
     </ul>
     @if(!empty($categoryFeaturesOptions))
-        <button class="mListTabHead featuresTab active" data-tab="features">Features</button>
         <div class="features listTabContent mActive active">
-            <ul class="coreFeatureList">
+            <button class="mListTabHead featuresTab active" data-tab="features">Features</button>
+            <div class="listTabContainer">
+                <ul class="coreFeatureList">
+                        <?php
+                    foreach ($categoryFeaturesOptions as $service) :
+                        ?>
+                    <li class="listArrow"><?= $service ?></li>
                     <?php
-                foreach ($categoryFeaturesOptions as $service) :
-                    ?>
-                <li class="listArrow"><?= $service ?></li>
-                <?php
-                endforeach;
-                    ?>
-            </ul>
+                    endforeach;
+                        ?>
+                </ul>
+            </div>
         </div>
     @endif
-    <button class="mListTabHead keyDetailsTab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}" data-tab="keyDetails">Key Details</button>
     <div class="keyDetails listTabContent {{ empty($categoryFeaturesOptions) ? 'mActive active' : '' }}">
-        <div class="licensing-support-wrapper">
+        <button class="mListTabHead keyDetailsTab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}" data-tab="keyDetails">Key Details</button>
+        <div class="listTabContainer">
+            <div class="licensing-support-wrapper">
             @if( !empty( $software['target_industries'] ) )
                 <div class="industries-wrapper licensing-support-container">
                     <h4>INDUSTRIES</h4>
@@ -258,288 +261,295 @@
             }
             ?>
         </div>
+        </div>
     </div>
-    <button class="mListTabHead reviewInsightsTab" data-tab="reviewInsights">Reviews</button>
     <div class="reviewInsights listTabContent">
-        <div class="ratingsBreakdownContainer insightsContainer">
-            <h4>Ratings Breakdown</h4>
-            <div class="ratingsBreakdownWrapper">
-                <div class="qualityRating breakdownWrapper">
-                    <div class="ratingTitle">95.0% - Quality</div>
-                    <div class="breakdownChart"><span class="breakdownPercentage" style="width:95.0%"></span></div>
-                    <p>The challenge was to create an infrastructure of public and dedicated nodes, as well as develop a
-                        conductor for the data.</p>
-                </div>
-                <div class="scheduleRating breakdownWrapper">
-                    <div class="ratingTitle">95.6% - Schedule &amp; Timing</div>
-                    <div class="breakdownChart"><span class="breakdownPercentage" style="width:95.6%"></span></div>
-                    <p>All agreed together with the team. We used Telegram and meetings in Zoom for communication.</p>
-                </div>
-                <div class="communicationRating breakdownWrapper">
-                    <div class="ratingTitle">96.7% - Communication</div>
-                    <div class="breakdownChart"><span class="breakdownPercentage" style="width:96.7%"></span></div>
-                    <p>The team has excellent knowledge and vast experience in blockchain development, which was a
-                        pleasant surprise.</p>
-                </div>
-                <div class="overallRating breakdownWrapper">
-                    <div class="ratingTitle">95.0% - Overall Rating</div>
-                    <div class="breakdownChart"><span class="breakdownPercentage" style="width:95.0%"></span></div>
-                    <p>The guys are very professional and talented, and every stage of development is thought to the
-                        smallest detail.</p>
+        <button class="mListTabHead reviewInsightsTab" data-tab="reviewInsights">Reviews</button>
+        <div class="listTabContainer">
+            <div class="ratingsBreakdownContainer insightsContainer">
+                <h4>Ratings Breakdown</h4>
+                <div class="ratingsBreakdownWrapper">
+                    <div class="qualityRating breakdownWrapper">
+                        <div class="ratingTitle">95.0% - Quality</div>
+                        <div class="breakdownChart"><span class="breakdownPercentage" style="width:95.0%"></span></div>
+                        <p>The challenge was to create an infrastructure of public and dedicated nodes, as well as develop a
+                            conductor for the data.</p>
+                    </div>
+                    <div class="scheduleRating breakdownWrapper">
+                        <div class="ratingTitle">95.6% - Schedule &amp; Timing</div>
+                        <div class="breakdownChart"><span class="breakdownPercentage" style="width:95.6%"></span></div>
+                        <p>All agreed together with the team. We used Telegram and meetings in Zoom for communication.</p>
+                    </div>
+                    <div class="communicationRating breakdownWrapper">
+                        <div class="ratingTitle">96.7% - Communication</div>
+                        <div class="breakdownChart"><span class="breakdownPercentage" style="width:96.7%"></span></div>
+                        <p>The team has excellent knowledge and vast experience in blockchain development, which was a
+                            pleasant surprise.</p>
+                    </div>
+                    <div class="overallRating breakdownWrapper">
+                        <div class="ratingTitle">95.0% - Overall Rating</div>
+                        <div class="breakdownChart"><span class="breakdownPercentage" style="width:95.0%"></span></div>
+                        <p>The guys are very professional and talented, and every stage of development is thought to the
+                            smallest detail.</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="keyInsightsContainer insightsContainer">
-            <h4>KEY INSIGHTS</h4>
-            <ul class="keyInsightsList">
-                <li class="listArrow">
-                    Banana Accounting is a flexible and comprehensive solution.
-                </li>
-                <li class="listArrow">
-                    The software includes standard financial reporting features like balance sheets and income
-                    statements.
-                </li>
-                <li class="listArrow">
-                    Banana Accounting includes standard financial reporting features like balance sheets and income
-                    statements.
-                </li>
-                <li class="listArrow">
-                    A collection of Banana Accounting includes standard financial reporting features like balance sheets
-                    and income statements.
-                </li>
-                <li class="listArrow">
-                    Banana Accounting is a flexible and comprehensive solution.
-                </li>
-            </ul>
-        </div>
-        <div class="reviewSummaryContainer insightsContainer">
-            <h4>REVIEW SUMMARY</h4>
-            <p>The software typically includes standard financial reporting features, allowing users to generate balance
-                sheets, income statements, and other financial reports.Some versions of Banana Accounting may offer
-                features for creating invoices and managing billing processes, which can be essential for
-                businesses.</p>
+            <div class="keyInsightsContainer insightsContainer">
+                <h4>KEY INSIGHTS</h4>
+                <ul class="keyInsightsList">
+                    <li class="listArrow">
+                        Banana Accounting is a flexible and comprehensive solution.
+                    </li>
+                    <li class="listArrow">
+                        The software includes standard financial reporting features like balance sheets and income
+                        statements.
+                    </li>
+                    <li class="listArrow">
+                        Banana Accounting includes standard financial reporting features like balance sheets and income
+                        statements.
+                    </li>
+                    <li class="listArrow">
+                        A collection of Banana Accounting includes standard financial reporting features like balance sheets
+                        and income statements.
+                    </li>
+                    <li class="listArrow">
+                        Banana Accounting is a flexible and comprehensive solution.
+                    </li>
+                </ul>
+            </div>
+            <div class="reviewSummaryContainer insightsContainer">
+                <h4>REVIEW SUMMARY</h4>
+                <p>The software typically includes standard financial reporting features, allowing users to generate balance
+                    sheets, income statements, and other financial reports.Some versions of Banana Accounting may offer
+                    features for creating invoices and managing billing processes, which can be essential for
+                    businesses.</p>
+            </div>
         </div>
     </div>
-    <button class="mListTabHead packagesTab active" data-tab="packages">Packages</button>
     <div class="packages listTabContent">
-        <?php
-        $free_version_available = 0;
-        if (!empty($software['pricing_plan']) && $software['pricing_plan'] === 'free') {
-            $free_version_available = 1;
-        }
-        ?>
-        <div class="pricing-area-section">
-            <div class="pricing-top-wrapper">
-                <?php
-                if ((!empty($software['pricing_plan'])) || !empty($software['preferred_currency']))
-                {
-                    ?>
-                <div class="pricing-entity">
-                        <?php
-                    if (!empty($software['pricing_plan']))
-                    {
-                        ?>
-                    <div class="pricing-type-section pricing-column">
-                        <h4>Pricing Type</h4>
-                        <ul>
-                            <li>
-                                <div
-                                    class="title"><?= config('global.pricing_type')[$software['pricing_plan']]; ?></div>
-                            </li>
-                        </ul>
-                    </div>
-                        <?php
-                    }
-                    if (!empty($software['preferred_currency']))
-                    {
-                        ?>
-                    <div class="currency-section pricing-column">
-                        <h4>Preferred Currency</h4>
-                        <ul>
-                            <li>
-                                <div
-                                    class="title"><?= config('global.preferred_currency')[$software['preferred_currency']]; ?></div>
-                            </li>
-                        </ul>
-                    </div>
-                        <?php
-                    }
-                        ?>
-                </div>
+        <button class="mListTabHead packagesTab active" data-tab="packages">Packages</button>
+        <div class="listTabContainer">
+            <?php
+            $free_version_available = 0;
+            if (!empty($software['pricing_plan']) && $software['pricing_plan'] === 'free') {
+                $free_version_available = 1;
+            }
+            ?>
+            <div class="pricing-area-section">
+                <div class="pricing-top-wrapper">
                     <?php
-                }
-                if ((!empty($software['free_version']) && $free_version_available === 0) || (isset($software['trial']) && ($software['trial'] === 'yes') && $free_version_available === 0))
-                {
-                    ?>
-                <div class="pricing-entity">
-                        <?php
-                    if (!empty($software['free_version']))
-                    {
-                    if ($free_version_available === 0)
+                    if ((!empty($software['pricing_plan'])) || !empty($software['preferred_currency']))
                     {
                         ?>
-                    <div class="free-version-section pricing-column">
-                        <h4>Free Version</h4>
-                        <ul>
-                            <li>
-                                <div class="title"><?= $software['free_version'] == 'yes' ? 'Yes' : 'No'; ?></div>
-                            </li>
-                        </ul>
+                    <div class="pricing-entity">
+                            <?php
+                        if (!empty($software['pricing_plan']))
+                        {
+                            ?>
+                        <div class="pricing-type-section pricing-column">
+                            <h4>Pricing Type</h4>
+                            <ul>
+                                <li>
+                                    <div
+                                        class="title"><?= config('global.pricing_type')[$software['pricing_plan']]; ?></div>
+                                </li>
+                            </ul>
+                        </div>
+                            <?php
+                        }
+                        if (!empty($software['preferred_currency']))
+                        {
+                            ?>
+                        <div class="currency-section pricing-column">
+                            <h4>Preferred Currency</h4>
+                            <ul>
+                                <li>
+                                    <div
+                                        class="title"><?= config('global.preferred_currency')[$software['preferred_currency']]; ?></div>
+                                </li>
+                            </ul>
+                        </div>
+                            <?php
+                        }
+                            ?>
                     </div>
                         <?php
                     }
+                    if ((!empty($software['free_version']) && $free_version_available === 0) || (isset($software['trial']) && ($software['trial'] === 'yes') && $free_version_available === 0))
+                    {
+                        ?>
+                    <div class="pricing-entity">
+                            <?php
+                        if (!empty($software['free_version']))
+                        {
+                        if ($free_version_available === 0)
+                        {
+                            ?>
+                        <div class="free-version-section pricing-column">
+                            <h4>Free Version</h4>
+                            <ul>
+                                <li>
+                                    <div class="title"><?= $software['free_version'] == 'yes' ? 'Yes' : 'No'; ?></div>
+                                </li>
+                            </ul>
+                        </div>
+                            <?php
+                        }
+                        }
+                        if (isset($software['trial']) && ($software['trial'] == 'yes') && $free_version_available == 0)
+                        {
+                        if (isset($software['trial_period']) && !empty($software['trial_period']))
+                        {
+                            if (!isset(config('global.trial_period_duration')[$software['trial_period']])) {
+                                if ($software['trial_period'] > 30)
+                                    $software['trial_period'] = '30plus';
+                                else if ($software['trial_period'])
+                                    $software['trial_period'] = 'available';
+                            }
+                            ?>
+                        <div class="free-trial-section pricing-column">
+                            <h4>FREE TRIAL</h4>
+                            <ul>
+                                <li>
+                                    <div class="title">
+                                            <?= config('global.trial_period_duration')[$software['trial_period']]; ?> Trial
+                                        @if(isset($software['provide_credit_detail']) && ($software['provide_credit_detail'] == 'yes'))
+                                            <div class="free-trial-credit-card">(Credit card required)</div>
+                                        @endif
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                            <?php
+                        }
+                        }
+                            ?>
+                    </div>
+                        <?php
                     }
-                    if (isset($software['trial']) && ($software['trial'] == 'yes') && $free_version_available == 0)
+                    if (isset($software['Pricing Model']) && !empty($software['Pricing Model']))
                     {
-                    if (isset($software['trial_period']) && !empty($software['trial_period']))
-                    {
-                        if (!isset(config('global.trial_period_duration')[$software['trial_period']])) {
-                            if ($software['trial_period'] > 30)
-                                $software['trial_period'] = '30plus';
-                            else if ($software['trial_period'])
-                                $software['trial_period'] = 'available';
+                        $pricing_model = '';
+                        foreach ($software['Pricing Model'] as $pm_key => $pm) {
+                            if ($pm_key > 0)
+                                $pricing_model = $pricing_model . ", ";
+                            $pricing_model = $pricing_model . $pm;
                         }
                         ?>
-                    <div class="free-trial-section pricing-column">
-                        <h4>FREE TRIAL</h4>
+                    <div class="payment-frequency-section pricing-entity">
+                        <h4>Payment Frequency</h4>
                         <ul>
-                            <li>
-                                <div class="title">
-                                        <?= config('global.trial_period_duration')[$software['trial_period']]; ?> Trial
-                                    @if(isset($software['provide_credit_detail']) && ($software['provide_credit_detail'] == 'yes'))
-                                        <div class="free-trial-credit-card">(Credit card required)</div>
-                                    @endif
-                                </div>
-                            </li>
+                            @foreach ($software['Pricing Model'] as $pm_key => $pm)
+                                <li>
+                                    <div class="title">{{$pm}}</div>
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
                         <?php
                     }
+                    ?>
+                </div>
+                <?php
+                if ((isset($software['vendor_price_link']) && !empty($software['vendor_price_link'])) || (isset($software['demo_url']) && !empty($software['demo_url'])) || (isset($software['trial_page_url']) && !empty($software['trial_page_url'])) || (isset($software['trial']) && !empty($software['trial']) && $free_version_available == 0) || (isset($software['pricing_pdf']) && $software['pricing_pdf']))
+                {
+                    ?>
+                <div class="pricing-page-trial-wrapper">
+                        <?php
+                    if (isset($software['vendor_price_link']) && !empty($software['vendor_price_link']))
+                    {
+                        ?>
+                    <a href="<?= $software['vendor_price_link']; ?>" target="_blank" rel="nofollow"
+                       class="inverted-link vendor-pricing-link">Vendor pricing page</a>
+                        <?php
+                    }
+                    if (isset($software['demo_url']) && !empty($software['demo_url']))
+                    {
+                        ?>
+                    <a class="visit-demo-website" href="<?= $software['demo_url'];?>" target="_blank" rel="nofollow">Try
+                        Software Demo</a>
+                        <?php
+                    }
+                    if (isset($software['trial_page_url']) && !empty($software['trial_page_url']))
+                    {
+                        ?>
+                    <a href="<?= $software['trial_page_url']; ?>" target="_blank" rel="nofollow"
+                       class="inverted-link free-trial-link">Get Free Trial</a>
+                        <?php
+                    }
+                    if (isset($software['pricing_pdf']) && $software['pricing_pdf'])
+                    {
+                        ?>
+                    <a href="<?= asset_url('software_files/' . $software['_id'].'/'.$software['pricing_pdf'], true) ?>"
+                       target="_blank" class="pricing_pdf_document">Download Pricing Document
+                    </a>
+                        <?php
                     }
                         ?>
-                </div>
-                    <?php
-                }
-                if (isset($software['Pricing Model']) && !empty($software['Pricing Model']))
-                {
-                    $pricing_model = '';
-                    foreach ($software['Pricing Model'] as $pm_key => $pm) {
-                        if ($pm_key > 0)
-                            $pricing_model = $pricing_model . ", ";
-                        $pricing_model = $pricing_model . $pm;
-                    }
-                    ?>
-                <div class="payment-frequency-section pricing-entity">
-                    <h4>Payment Frequency</h4>
-                    <ul>
-                        @foreach ($software['Pricing Model'] as $pm_key => $pm)
-                            <li>
-                                <div class="title">{{$pm}}</div>
-                            </li>
-                        @endforeach
-                    </ul>
                 </div>
                     <?php
                 }
                 ?>
             </div>
             <?php
-            if ((isset($software['vendor_price_link']) && !empty($software['vendor_price_link'])) || (isset($software['demo_url']) && !empty($software['demo_url'])) || (isset($software['trial_page_url']) && !empty($software['trial_page_url'])) || (isset($software['trial']) && !empty($software['trial']) && $free_version_available == 0) || (isset($software['pricing_pdf']) && $software['pricing_pdf']))
+            if (isset($software['pricing_plan_package']) && $software['pricing_plan_package'] == 'yes')
+            {
+            if (isset($software['package']) && !empty($software['package']))
+            {
+                $software['package'] = json_decode(json_encode($software['package']), true);
+                $software['package'] = \Illuminate\Support\Arr::where($software['package'], function ($package) {
+                    return (is_array($package) && (!empty($package['name']) && !empty($package['price'])));
+                });
+            if (isset($software['package']) && !empty($software['package']))
             {
                 ?>
-            <div class="pricing-page-trial-wrapper">
-                    <?php
-                if (isset($software['vendor_price_link']) && !empty($software['vendor_price_link']))
-                {
-                    ?>
-                <a href="<?= $software['vendor_price_link']; ?>" target="_blank" rel="nofollow"
-                   class="inverted-link vendor-pricing-link">Vendor pricing page</a>
-                    <?php
-                }
-                if (isset($software['demo_url']) && !empty($software['demo_url']))
-                {
-                    ?>
-                <a class="visit-demo-website" href="<?= $software['demo_url'];?>" target="_blank" rel="nofollow">Try
-                    Software Demo</a>
-                    <?php
-                }
-                if (isset($software['trial_page_url']) && !empty($software['trial_page_url']))
-                {
-                    ?>
-                <a href="<?= $software['trial_page_url']; ?>" target="_blank" rel="nofollow"
-                   class="inverted-link free-trial-link">Get Free Trial</a>
-                    <?php
-                }
-                if (isset($software['pricing_pdf']) && $software['pricing_pdf'])
-                {
-                    ?>
-                <a href="<?= asset_url('software_files/' . $software['_id'].'/'.$software['pricing_pdf'], true) ?>"
-                   target="_blank" class="pricing_pdf_document">Download Pricing Document
-                </a>
-                    <?php
-                }
-                    ?>
+            <div class="plan-package-area-wrapper">
+                <h4>AVAILABLE PACKAGES</h4>
+                <div class="plan-package-area-section">
+                        <?php
+                    foreach ($software['package'] as $pkg_k => $package)
+                    {
+                        ?>
+                    <div class="plan-package-area-legends">
+                        <div class="plan-package-legend">
+                            <div class="plan-package-name"><?= $package['name']; ?></div>
+                            <div class="plan-package-price">
+                                $<?= $package['price']; ?>
+                                <span
+                                    class="plan-package-price-unitby"><?= config('global.SoftwarePriceBy')[$package['units']]; ?></span>
+                            </div>
+                        </div>
+                    </div>
+                        <?php
+                    }
+                        ?>
+                </div>
             </div>
                 <?php
             }
+            }
+            }
             ?>
         </div>
-        <?php
-        if (isset($software['pricing_plan_package']) && $software['pricing_plan_package'] == 'yes')
-        {
-        if (isset($software['package']) && !empty($software['package']))
-        {
-            $software['package'] = json_decode(json_encode($software['package']), true);
-            $software['package'] = \Illuminate\Support\Arr::where($software['package'], function ($package) {
-                return (is_array($package) && (!empty($package['name']) && !empty($package['price'])));
-            });
-        if (isset($software['package']) && !empty($software['package']))
-        {
-            ?>
-        <div class="plan-package-area-wrapper">
-            <h4>AVAILABLE PACKAGES</h4>
-            <div class="plan-package-area-section">
-                    <?php
-                foreach ($software['package'] as $pkg_k => $package)
-                {
-                    ?>
-                <div class="plan-package-area-legends">
-                    <div class="plan-package-legend">
-                        <div class="plan-package-name"><?= $package['name']; ?></div>
-                        <div class="plan-package-price">
-                            $<?= $package['price']; ?>
-                            <span
-                                class="plan-package-price-unitby"><?= config('global.SoftwarePriceBy')[$package['units']]; ?></span>
-                        </div>
-                    </div>
-                </div>
-                    <?php
-                }
-                    ?>
-            </div>
-        </div>
-            <?php
-        }
-        }
-        }
-        ?>
     </div>
 
     @if(!empty($software['integrate_software']))
-        <button class="mListTabHead integrationTab" data-tab="integration">Integration</button>
         <div class="integration listTabContent">
-            <h4>INTEGRATED WITH</h4>
-            <ul>
-                    <?php
-                    foreach ($software['integrate_software'] as $integrateSoftware) {
-                        if (is_array($integrateSoftware))
-                            echo '<li><div class="integrate-image"><img src="https://goodfirms-prod.s3.amazonaws.com/categories/new-software-add-reivew.svg" alt="Not in System"></div><div class="integrate-name">Not in system</div></li>';
-                        else
-                            echo '<li><div class="integrate-image"><img src="https://goodfirms-prod.s3.amazonaws.com/categories/new-software-add-reivew.svg" alt="In System"></div><div class="integrate-name">In system</div></li>';
+            <button class="mListTabHead integrationTab" data-tab="integration">Integration</button>
+            <div class="listTabContainer">
+                <h4>INTEGRATED WITH</h4>
+                <ul>
+                     <?php
+                        foreach ($software['integrate_software'] as $integrateSoftware) {
+                            if (is_array($integrateSoftware))
+                                echo '<li><div class="integrate-image"><img src="https://goodfirms-prod.s3.amazonaws.com/categories/new-software-add-reivew.svg" alt="Not in System"></div><div class="integrate-name">Not in system</div></li>';
+                            else
+                                echo '<li><div class="integrate-image"><img src="https://goodfirms-prod.s3.amazonaws.com/categories/new-software-add-reivew.svg" alt="In System"></div><div class="integrate-name">In system</div></li>';
 
-                    }
-                    ?>
-            </ul>
+                        }
+                     ?>
+                </ul>
+            </div>
         </div>
     @endif
 </div>
