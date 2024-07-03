@@ -1,4 +1,4 @@
-<div class="firm-services ">
+<div class="software-firm-service-wrapper">
     <div class="firm-entry-level-pricing software-firm-service">
         <span class="service-label">Entry Level Price</span>
         <div class="firm-entry-level-pricing-answer">
@@ -38,26 +38,35 @@
         </div>
     </div>
     <div class="firm-category-focus software-firm-service">
-        <span class="service-label">Category Focus</span>
+        @php
+            $focusPercentage = 0;
+            if(isset($software->category_focus))
+            {
+                foreach($software->category_focus as $software_id_key => $category_focus)
+                {
+                    if($softwareCategory->_id == $software_id_key)
+                    {
+                        $focusPercentage = (int)$category_focus;
+                        break;
+                    }
+               }
+            }
+            else
+            {
+                if( !empty( $software->categories ) )
+                    $focusPercentage = (int) ( 100 / count($software->categories));
+                else
+                    $focusPercentage = 100;
+
+            }
+        @endphp
+        <div class="firm-focus-chart"><span class="firm-focus-item" style="width:{{$focusPercentage}}%"></span></div>
         <div class="focus-percentage">
-                @if(isset($software->category_focus))
-                    @foreach($software->category_focus as $software_id_key => $category_focus)
-                        @if($softwareCategory->_id == $software_id_key)
-                            <span>{{ (int)$category_focus }}%</span> in
-                            @break;
-                        @endif
-                    @endforeach
-                @else
-                    @if( !empty( $software->categories ) )
-                        <span>{{ (int) ( 100 / count($software->categories)) }}%</span> in
-                    @else
-                        <span>{{ 100 }}%</span> in
-                    @endif
-                @endif
-                {{ $softwareCategory->name }}
-            </div>
+            {{ $focusPercentage }}% in {{ $softwareCategory->name }}
+        </div>
     </div>
     <div class="addToCompareContainer software-firm-service">
         <label><input name="addToCompare[{{ $software->_id }}]" type="checkbox" value="true">Add to Compare</label>
     </div>
+    <button type="button" class="software-more-info list-show-more" aria-label="showMoreSoftwareInformation">Show More</button>
 </div>

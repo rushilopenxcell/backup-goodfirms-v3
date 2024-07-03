@@ -11,12 +11,11 @@
 @include('software-listing.partials.part.list.header')
 
 @section('softwareList')
-    <section id="software-providers" class="firms-wrapper" itemscope itemtype="https://schema.org/ItemList">
+    <section id="software-providers" class="firms-wrapper" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
         <div class="container">
             @yield('softwareListHeader')
             <div class="directory-list">
                 @if(isset($softwares) && !$softwares->isEmpty())
-                    <link itemprop="itemListOrder" href="https://schema.org/ItemListOrderDescending" />
                     <meta content="<?= $softwares->total() ?>" itemprop="numberOfItems" />
                     <ul class="firm-directory-list">
                         @foreach($softwares as $software)

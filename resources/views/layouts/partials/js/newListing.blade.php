@@ -324,12 +324,12 @@
         if (checkedCheckboxes.length >= 3) {
             $('.addToCompareContainer label input[type=checkbox]:not(:checked)').each(function() {
                 $(this).attr('disabled', 'disabled');
-                $(this).parents('label').attr('disabled', 'disabled');
+                $(this).parents('label').addClass('disabled');
             });
         } else {
             $('.addToCompareContainer label input[type=checkbox]:not(:checked)').each(function() {
                 $(this).removeAttr('disabled');
-                $(this).parents('label').removeAttr('disabled');
+                $(this).parents('label').removeClass('disabled');
             });
         }
         if (checkedCheckboxes.length >= 2)
@@ -344,14 +344,14 @@
     });
     $(document).on('click', '.compare-drawer-thumbnail-remove-button', function() {
         let productId = $(this).parents('.compare-drawer-thumbnail-column').attr('product-id');
-        $('.software-firm[entity-id="' + productId + '"]').find('.addToCompareContainer label').removeClass('checked');
+        $('.software-firm[entity-id="' + productId + '"]').find('.addToCompareContainer label').removeClass('disabled');
         $('.software-firm[entity-id="' + productId + '"]').find('.addToCompareContainer label input[type=checkbox]').prop('checked', false).change();
     });
     $(document).on('click', '.compare-drawer-remove-button', function() {
         $('.compare-bottom-tray .compare-drawer').removeClass('show-compare-drawer').addClass('hide-compare-drawer');
         $('.software-firm .addToCompareContainer label input[type=checkbox]').each(function() {
             $(this).prop('checked', false).removeAttr('disabled');
-            $(this).parents('label').removeClass('checked').removeAttr('disabled');
+            $(this).parents('label').removeClass('checked').removeClass('disabled');
         });
         $('.compare-drawer-compare-button').attr('href', 'javascript:;').addClass('hide');
         $('.compare-drawer-thumbnail-row .compare-drawer-thumbnail-column').removeClass('filled').removeAttr('product-id').html('');
@@ -359,7 +359,7 @@
     $(document).on('click', '.compare-drawer-compare-button', function() {
         $('.software-firm .addToCompareContainer label input[type=checkbox]').each(function() {
             $(this).prop('checked', false).removeAttr('disabled');
-            $(this).parents('label').removeClass('checked').removeAttr('disabled');
+            $(this).parents('label').removeClass('checked').removeClass('disabled');
         });
     });
     $(window).on("scroll.detectScrollToRequiredPosition", (t = .60 * $(document).height(), function() {
@@ -479,5 +479,51 @@
                 return false;
             }
         }
+    });
+
+    $(document).on('click', '.open.list-show-more', function () {
+        $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper').removeClass('show');
+        $(this).html('Show More');
+        $(this).removeClass('open');
+    });
+    $(document).on('click', '.list-show-more:not(.open)', function () {
+        $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper').addClass('show');
+        $(this).html('Show Less');
+        $(this).addClass('open');
+    });
+    $(document).on('click', '.firm-list-tabs .tabLinks', function(e) {
+        $(this).parents('li.firm-wrapper').find('.listTabContent').removeClass('active').removeClass('mActive');
+        $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('active');
+        $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('mActive');
+        $(this).parents('li.firm-wrapper').find('.mListTabHead').removeClass('active');
+        $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')+'Tab').addClass('active');
+        $(this).parents('li.firm-wrapper').find('.firm-list-tabs li').removeClass('active');
+        $(this).parents('li').addClass('active');
+    });
+    $(document).on('click', '.mListTabHead', function(e) {
+        if ($(window).width() < 768) {
+            $(this).parents('li.firm-wrapper').find('.listTabContent').removeClass('active');
+            $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('active');
+            $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).toggleClass('mActive');
+            //$(this).parents('li.firm-wrapper').find('.mListTabHead').removeClass('active');
+            $(this).toggleClass('active');
+            $(this).parents('li.firm-wrapper').find('.firm-list-tabs li').removeClass('active');
+            $(this).parents('li.firm-wrapper').find('.firm-list-tabs button[data-tab = '+$(this).data('tab')+']').parent('li').addClass('active');
+        }
+    });
+    $(".popoverContainer").hover(function () {
+        $(this).toggleClass("show");
+    });
+    $(document).on({
+        mouseenter: function () {
+            $(this).addClass("show");
+        },
+        mouseleave: function () {
+            $(this).remvoeClass("show");
+        }
+    }, ".popoverContainer");
+    $(document).on('click', '.viewAllIndustries', function () {
+        $(this).parents('ul').find('li.hide').removeClass('hide');
+        $(this).addClass('hide');
     });
 </script>

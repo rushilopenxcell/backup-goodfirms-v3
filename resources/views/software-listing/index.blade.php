@@ -11,9 +11,13 @@
 
 @section('content')
 
-    <main class="directory software-directory" itemscope itemtype="https://schema.org/WebPage">
-        <meta content="{{ Carbon::parse($last_update)->format('M j, Y') }}" itemprop="dateModified">
+    <main class="directory software-directory" itemscope itemtype="https://schema.org/CollectionPage">
         <meta content="{{ url()->current() }}" itemprop="url">
+        <meta content="{{ trim( $softwareCategory->h1 ) }}" itemprop="name">
+        <meta content="{{ trim( $softwareCategory->meta_description ) }}" itemprop="description">
+        <meta content="{{ Carbon::parse($last_update)->format('M j, Y') }}" itemprop="dateModified">
+        <meta content="{{ Carbon::parse($last_update)->format('M j, Y') }}" itemprop="lastReviewed">
+        <meta content="en" itemprop="inLanguage">
         @yield('softwareHeader')
         @yield('softwareFilter')
         @yield('softwareList')
@@ -28,5 +32,6 @@
 
 @section('js')
     {{-- <script type="text/javascript" src="{{ url('static/js/listing.js') }}"></script> --}}
-    @include('layouts.partials.js.listing')
+    {{--    @include('layouts.partials.js.listing') keep for old design --}}
+    @include('layouts.partials.js.newListing')
 @endsection
