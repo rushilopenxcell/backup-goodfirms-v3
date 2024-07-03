@@ -11,7 +11,7 @@
                                 <div class="mega-sub-menu">
                                     <ul>
                                         @foreach($sections as $name => $section)
-                                            @if($name == 'Browse all')
+                                            @if($name === 'Browse all')
                                                 <li class="browse-all-menu-link"><a href="{{ $section }}">{{ $name . ' ' . strtolower($sectionName) }}</a></li>
                                             @else
                                                 <li><a href="{{ $section }}">{{ $name }}</a></li>
