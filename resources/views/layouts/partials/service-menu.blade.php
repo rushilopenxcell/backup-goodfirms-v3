@@ -26,7 +26,7 @@
                 <li><a href="{{ url('directory/platform/app-development/android') }}">Android App Development</a></li>
                 <li><a href="{{ url('directory/platform/app-development/iphone') }}">iPhone App Development</a></li>
                 <li><a href="{{ url('directory/frameworks/app-development/flutter') }}">Flutter App Development</a></li>
-                <li><a href="{{ url('directory/cms/top-website-development-companies/wordpress') }}">WordPress Development</a></li>
+                <li><a href="{{ url('companies/web-development-agency/wordpress') }}">WordPress Development</a></li>
                 <li><a href="{{ url('ecommerce-development-companies/magento') }}">Magento Development</a></li>
                 <li><a href="{{ url('ecommerce-development-companies/shopify') }}">Shopify Development</a></li>
                 <li><a href="{{ url('ecommerce-development-companies/woocommerce') }}">WooCommerce Development</a></li>
