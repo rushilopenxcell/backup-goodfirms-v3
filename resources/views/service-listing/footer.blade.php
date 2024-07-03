@@ -59,9 +59,11 @@
                     <div class="buyers-guide-container">
                         <div class="nofollow buyers-guide">
                             @foreach($answers as $key => $answer)
-                                <div class="buyers-guide-scope">
-                                    <h3 class="buyers-guide-question">{!! $questions[$key] !!}</h3>
-                                    <div class="buyers-guide-answer">{!! clean_html($answer,false) !!}</div>
+                                <div class="buyers-guide-scope" itemscope itemtype="https://schema.org/Question">
+                                    <h3 class="buyers-guide-question" itemprop="name">{!! $questions[$key] !!}</h3>
+                                    <div class="buyers-guide-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                                        <div itemprop="text">{!! clean_html($answer,false) !!}</div>
+                                    </div>
                                 </div>
                             @endforeach
                         </div>
@@ -120,7 +122,6 @@
                     <h2>Related Services</h2>
                     <div class="related-services-list">
                         @foreach($relatedCategories as $relatedCategory)
-                            <meta content="{{ $relatedCategory['url'] }}" itemprop="relatedLink">
                             <div class="related-service">
                                 <a href="{{ $relatedCategory['url'] }}">{{ $relatedCategory['heading_text'] }}</a>
                             </div>

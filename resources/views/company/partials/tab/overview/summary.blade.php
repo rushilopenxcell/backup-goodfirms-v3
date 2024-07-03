@@ -28,7 +28,7 @@
         @endif
     </div>
 
-    @if((strlen(strip_tags( $company->company_summary )) > 480) || (isset($certificates) && !$certificates->isEmpty()) || (empty( $keyClients ) && ( isset( $company->key_clients ) && !empty( $company->key_clients ) )))
+    @if(($company->is_read_more_summary) || (isset($certificates) && !$certificates->isEmpty()) || (empty( $keyClients ) && ( isset( $company->key_clients ) && !empty( $company->key_clients ) )))
         <button type="button" class="read-more-summary">Read more</button>
     @endif
 @endsection

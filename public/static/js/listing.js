@@ -379,20 +379,20 @@ $(document).on('click', '.js-firm-row', function (e) {
             },20);
             $('.modal').css("display", "flex");
             $('.backdrop-overlay').removeClass('hide');
-            //$('body').addClass('modal-open');
         } else {
             if(!window.currentPopupFirm) {
-                /*let jscript = document.createElement("script");
-                jscript.type = "text/javascript";
-                jscript.src = APP_URL+'/static/js/carousel.js';
-                document.head.append(jscript);*/
 
-                let jkScript = document.createElement("script");
-                jkScript.type = "text/javascript";
-                jkScript.src = APP_URL + '/static/js/listingPopup.js';
-                document.head.append(jkScript);
+                let modalScript = document.createElement("script");
+                modalScript.type = "text/javascript";
+                modalScript.src = APP_URL + '/static/js/listingPopup.js';
+                document.head.append(modalScript);
 
-                $('head').append('<link rel="stylesheet" href="'+APP_URL + '/static/css/listingpopup.css?v='+POPUPCSS+'">');
+                let highChartScript = document.createElement("script");
+                highChartScript.type = "text/javascript";
+                highChartScript.src = 'https://code.highcharts.com/highcharts.js';
+                document.head.append(modalScript);
+
+                $('head').append('<link rel="stylesheet" href="' + APP_URL + '/static/css/listingpopup.css?v=' + POPUPCSS + '">');
             }
             let ajaxUrl = $(this).data('wrap-url');
             $.ajax({
@@ -404,7 +404,6 @@ $(document).on('click', '.js-firm-row', function (e) {
 
                     setTimeout( function(){
                         $('.modal').addClass('in');
-                        //$('.carousel').carousel();
                         window.currentPopupFirm = currentFirm;
                         if(modalTab === 'reviews-tab')
                             $('.'+modalTab).find('button').click();
@@ -413,7 +412,6 @@ $(document).on('click', '.js-firm-row', function (e) {
 
                     $('.modal').css("display", "flex");
                     $('.backdrop-overlay').removeClass('hide');
-                    //$('body').addClass('modal-open');
                 },
                 error: function(xhr, status, error) {
                 }
