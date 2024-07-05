@@ -486,8 +486,35 @@
         $(this).html('Show More');
         $(this).removeClass('open');
     });
+    function makeUlLi(currentEle,targetDiv,targetClass,targetTab,targetText)
+    {
+        let e = currentEle.parents('li.firm-wrapper').find('.firm-list-tabs-wrapper');
+        let i = '';
+        if(e.find(targetDiv).hasClass('active'))
+            return i += '<li class="'+targetClass+' active"><button class="tabLinks" data-tab="'+targetTab+'">'+targetText+'</button></li>'
+        else
+            return i += '<li class="'+targetClass+'"><button class="tabLinks" data-tab="'+targetTab+'">'+targetText+'</button></li>'
+    }
     $(document).on('click', '.list-show-more:not(.open)', function () {
-        $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper').addClass('show');
+        let targetShowElement = $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper');
+        if(targetShowElement.find('ul.firm-list-tabs').length == 0)
+        {
+            let firmTabUlLi ='';
+            let firmTabUl = '';
+            if(targetShowElement.find('.features.listTabContent').length)
+                firmTabUlLi += makeUlLi($(this),'.features.listTabContent','featuresTab','features','Features');
+            if(targetShowElement.find('.keyDetails.listTabContent').length)
+                firmTabUlLi += makeUlLi($(this),'.keyDetails.listTabContent','keyDetailsTab','keyDetails','Key Details');
+            if(targetShowElement.find('.reviewInsights.listTabContent').length)
+                firmTabUlLi += makeUlLi($(this),'.reviewInsights.listTabContent','reviewsTab','reviewInsights','Reviews');
+            if(targetShowElement.find('.packages.listTabContent').length)
+                firmTabUlLi += makeUlLi($(this),'.packages.listTabContent','packagesTab','packages','Packages');
+            if(targetShowElement.find('.integration.listTabContent').length)
+                firmTabUlLi += makeUlLi($(this),'.integration.listTabContent','integrationTab','integration','Integration');
+            firmTabUl = '<ul class="firm-list-tabs">'+firmTabUlLi+'</ul>';
+            targetShowElement.prepend(firmTabUl);
+        }
+        targetShowElement.addClass('show');
         $(this).html('Show Less');
         $(this).addClass('open');
     });
