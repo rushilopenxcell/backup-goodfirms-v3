@@ -868,7 +868,7 @@
         padding-bottom: 0;
     }
     .buyers-guide-container,
-    .related-services-list-container {
+    .related-services-list-container,.system-bg .faqs-container {
         background: var(--white);
         padding: 20px;
         border-radius: 6px;
