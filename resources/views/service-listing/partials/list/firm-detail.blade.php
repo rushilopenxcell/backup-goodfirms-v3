@@ -7,7 +7,7 @@
         entity-name="{{ $company->company_name }}" entity-id="{{ $company->id }}">
 @endif
         <meta itemprop="position" content="{{ $company->position }}"/>
-        <div itemprop="item" itemscope itemtype="https://schema.org/Organization">
+        <div class="firm-wrapper-item" itemprop="item" itemscope itemtype="https://schema.org/Organization">
             @include('service-listing.partials.list.new_firm_box.header')
             @include('service-listing.partials.list.new_firm_box.description')
             @include('service-listing.partials.list.new_firm_box.services')
