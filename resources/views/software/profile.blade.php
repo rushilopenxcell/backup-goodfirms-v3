@@ -354,10 +354,6 @@
 
             $(document).on("click",".sharing-button", function(e) {
                 let reviewId = $(this).parents('.review-container').attr('id');
-                /*let title = $('#'+reviewId).find('h2').text();
-                console.log(title);
-                let url = $(location).attr('href');*/
-
                 var title = $(this).attr( 'data-title' ),
                     url = $(this).attr( 'data-url' );
 
@@ -656,7 +652,6 @@
         });
 
         $( document ).on( 'click', '.linkedin-share-btn', function() {
-            console.log($( this ).parents( '.social-share-wrapper' ).attr('data-title'));
             var title = $( this ).parents( '.social-share-wrapper' ).attr( 'data-title' ),
                 url = $( this ).parents( '.social-share-wrapper' ).attr( 'data-url' ),
                 furl = url + '&title=' + title;

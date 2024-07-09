@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Exception;
+use JsonException;
 use App\Support\ArrayUtility;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Facades\Cache;
@@ -19,7 +19,7 @@ class IndustryMenu extends App
 
                     try {
                         return json_decode($value, false, 512, JSON_THROW_ON_ERROR);
-                    } catch (\Exception) {
+                    } catch (JsonException) {
                         return [];
                     }
                 }
@@ -35,7 +35,7 @@ class IndustryMenu extends App
 
         try {
             $relatedCategories = json_decode($relatedCategories, false, 512, JSON_THROW_ON_ERROR);
-        } catch (Exception) {
+        } catch (JsonException) {
             return $relatedCategoriesMenu;
         }
 

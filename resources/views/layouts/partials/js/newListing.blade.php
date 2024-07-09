@@ -108,7 +108,6 @@
                 $('.modal-content #reviews').html(response);
             },
             error: function() {
-                console.log('Send Notification and stop loader in Review');
             }
         });
     }
@@ -124,20 +123,16 @@
                     if(response.projectAnalytics) {
                         $('.modal-content #project').html(response.projectAnalytics);
                     } else {
-                        console.log('Send Notification and stop loader in Project Analytics');
                     }
 
                     if(response.portfolio) {
                         $('.modal-content #portfolio').html(response.portfolio);
                     } else {
-                        console.log('Send Notification and stop loader in Portfolio');
                     }
                 } else {
-                    console.log('Send Notification and stop loader in Portfolio & Project Analytics');
                 }
             },
             error: function() {
-                console.log('Send Notification and stop loader in Portfolio & Project Analytics');
             }
         });
     }
@@ -152,7 +147,6 @@
                 $('.modal-content #overview').html(response);
             },
             error: function() {
-                console.log('Send Notification and stop loader in Overview');
             }
         });
     }
@@ -462,20 +456,17 @@
 
                                 getOverviewModalTabs(currentFirmParam);
                             } else {
-                                console.log('Send Notification and stop loader');
                             }
 
                             that.removeClass('enable-loader');
                         },
                         error: function () {
-                            console.log('Send Notification and stop loader');
                             that.removeClass('enable-loader');
                         }
                     });
                 }
                 return false;
             } else {
-                console.log('already Clicked');
                 return false;
             }
         }

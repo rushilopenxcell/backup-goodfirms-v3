@@ -68,7 +68,6 @@ $('.rating-layout   input[type=hidden]').each(function (i) {
     if (tempval > 0) {
         var index = tempval - 1;
         var newRateClass = getRateClassName(index);
-        console.log(index + " : " + newRateClass);
 
         $(this).parents('.rating-wrapper').find('.rating-star-wrapper').attr('class', newRateClass + ' rating-star-wrapper');
     }

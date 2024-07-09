@@ -238,10 +238,6 @@
 
             $(document).on("click",".sharing-button", function(e) {
                 let reviewId = $(this).parents('.review-container').attr('id');
-                /*let title = $('#'+reviewId).find('h2').text();
-                console.log(title);
-                let url = $(location).attr('href');*/
-
                 var title = $(this).attr( 'data-title' ),
                     url = $(this).attr( 'data-url' );
 
@@ -292,7 +288,6 @@
                             $('.sharing-button-copy').text('Copy');
                             $('.sharing-button-copy').removeClass('sharing-button-copied')
                         }, 3000);
-                        console.log(event.clipboardData.getData("text"))
                     }
                     document.copyButton = false;
                 }

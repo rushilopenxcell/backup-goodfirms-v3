@@ -1,0 +1,21 @@
+<div class="firm-list-tabs-wrapper">
+    @php
+        $categoryFeaturesOptions = [];
+    @endphp
+
+    @if(isset($software['categories']))
+        @foreach ($software['categories'] as $val)
+            @if(isset($softwareCategory, $val['type'], $val['options']) && ($val['type'] === $softwareCategory->slug))
+                @php
+                    $categoryFeaturesOptions = $val['options'];
+                @endphp
+            @endif
+        @endforeach
+    @endif
+
+    @include('software-listing.partials.part.list.tabs.features')
+    @include('software-listing.partials.part.list.tabs.key-details')
+    @include('software-listing.partials.part.list.tabs.review')
+    @include('software-listing.partials.part.list.tabs.packages')
+    @include('software-listing.partials.part.list.tabs.integration')
+</div>

@@ -121,7 +121,6 @@ $(document).on('click', '.review-pricing input[type=radio]', function () {
     }
 });
 $(document).on('click', 'input[name=is_integrated][type=radio]', function () {
-    console.log('here ' + $(this).val());
     $(this).parents('ul').find('li').removeClass('checked');
     if ($(this).is(":checked")) {
         $(this).parents('li').addClass('checked');
@@ -176,7 +175,6 @@ $(document).on('click', 'input[name=is_integrated][type=radio]', function () {
 
 
 $(document).on('click', 'input[name=switched_from][type=radio]', function () {
-    console.log('here ' + $(this).val());
     $(this).parents('ul').find('li').removeClass('checked');
     if ($(this).is(":checked")) {
         $(this).parents('li').addClass('checked');

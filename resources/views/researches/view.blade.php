@@ -169,7 +169,6 @@
                         $('.sharing-button-copy').text('Copied!');
                         $('.sharing-button-copy').addClass('sharing-button-copied');
                         setTimeout(function() { $('.sharing-button-copy').text('Copy');$('.sharing-button-copy').removeClass('sharing-button-copied')}, 3000);
-                        console.log(event.clipboardData.getData("text"))
                     }
 
                     document.copyButton = false;

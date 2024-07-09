@@ -554,7 +554,6 @@ class EventComposer
                                                wH = $(window).height(),
                                                wS = $(this).scrollTop();
                                            if (wS > (hT+hH-wH) && scrollCount == 0){
-                                                console.log('Software Listing - Scroll Upto BG');
                                                 gtag('event', 'Software Listing - Scroll Upto BG', {
                                                     'event_category': 'Software Listing - Scroll Upto BG',
                                                     'event_label': 'Software Listing - Scroll Upto BG'
