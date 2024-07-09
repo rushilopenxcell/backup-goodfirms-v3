@@ -161,11 +161,13 @@ class CompanyProfileModal extends App
 
             foreach ($allFoci as $categoryId => $fociGroup) {
                 foreach ($fociGroup as $index => $focus) {
-                    $categoryFoci[$categoryId][] = [
-                        'name' => $focus->focus->name . ' - ' . $focus->percentage . '%',
-                        'y' => $focus->percentage,
-                        'color' => config('colors.' . $index, '#2BA5B2')
-                    ];
+                    if(!empty($focus->focus)) {
+                        $categoryFoci[$categoryId][] = [
+                            'name' => $focus->focus->name . ' - ' . $focus->percentage . '%',
+                            'y' => $focus->percentage,
+                            'color' => config('colors.' . $index, '#2BA5B2')
+                        ];
+                    }
                 }
             }
         }
