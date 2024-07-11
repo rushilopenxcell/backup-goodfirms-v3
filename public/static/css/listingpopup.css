@@ -155,8 +155,8 @@ body.modal-open{overflow: hidden}
 .user-information{display: flex;gap: 10px;align-items: center;}
 .user-says-wrapper{display: flex;flex-direction: column;gap:15px}
 .ratings-breakdown-wrapper{display: flex;gap: 20px;flex-wrap: wrap;}
-.breakdown-chart{background: var(--border-color);height: 8px;border-radius: var(--border-radius);margin-bottom: 5px;}
-.breakdown-percentage{height: 8px; border-radius: var(--border-radius);background: var(--orange);display: flex;}
+.breakdown-chart{background: var(--border-color);height: 4px;border-radius: var(--border-radius);margin-bottom: 5px;}
+.breakdown-percentage{height: 4px; border-radius: var(--border-radius);background: var(--orange);display: flex;}
 .breakdown-wrapper p{color: var(--gray)}
 .breakdown-wrapper{display: flex;flex-direction: column;gap:5px;flex: 0 0 calc(25% - 15px);}
 .strength-weakness-reviews-container{padding: 0 20px 30px 20px;display: flex;gap: 30px;}
