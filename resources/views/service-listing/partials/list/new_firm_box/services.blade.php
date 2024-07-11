@@ -66,7 +66,7 @@
                     <span class="review-highlight-rating">
                         {{ $company->review['overall'] ? Number::format($company->review['overall'], 1) : '0' }}
                     </span>
-                    - "{{ $company->review['conclusion'] }}"
+                    - <q>{{ $company->review['conclusion'] }}</q>
                     <span class="review-provider">
                         reviewed by: {{ $company->review['title'] }}
                         <span class="custom_tooltip" data-content="<i>Verified</i>">

@@ -1083,8 +1083,8 @@ line-height: 30px;
 border-left: 4px solid #ff7042;
 }
 
-blockquote.blockquote-review-highlight{display: inline;padding:0;background: no-repeat;border: none;font-weight: bold;font-style: normal;line-height: 1.5;margin: 0;font-size:16px}
-.latest-review-highlight{}
+q.blockquote-review-highlight{display: inline;font-weight: bold;font-size: 16px;}
+
 .latest-review-highlight .reviewer-info{font-size: 12px;color: var(--gray);margin-left: 5px;}
 .latest-review-highlight .reviewer-info .custom_tooltip{display: inline-flex;margin-left:8px;top: 2px;}
 .software-firm-service-wrapper{display: flex;width: 100%;gap: 15px;align-items: flex-start;}
@@ -1618,7 +1618,7 @@ line-height: 26px;
 .pricing-page-trial-wrapper{flex-wrap: wrap}
 
 .list-arrow::before{top:3px}
-
+    q.blockquote-review-highlight{font-size:14px}
 }
 @media (max-width: 850px) {
 .provider-helper {

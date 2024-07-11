@@ -25,6 +25,6 @@
 
 @if($review_counter > 0 && isset($software->review['title']))
     <div class="latest-review-highlight">
-        <blockquote class="blockquote-review-highlight">"{{$software->review['title']}}"</blockquote><span class="reviewer-info">reviewed by: {{$software->review['client_name']}}{{ !empty($software->review['position']) ? ', ' . $software->review['position'] : '' }}{{ !empty($software->review['client_company_name'])  && !strripos($software->review['position'], ' at ') ? ' at ' . $software->review['client_company_name'] : '' }}<span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></span>
+        <q class="blockquote-review-highlight">{{$software->review['title']}}</q><span class="reviewer-info">reviewed by: {{$software->review['client_name']}}{{ !empty($software->review['position']) ? ', ' . $software->review['position'] : '' }}{{ !empty($software->review['client_company_name'])  && !strripos($software->review['position'], ' at ') ? ' at ' . $software->review['client_company_name'] : '' }}<span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></span>
     </div>
 @endif
