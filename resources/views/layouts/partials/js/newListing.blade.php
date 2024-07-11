@@ -474,7 +474,7 @@
 
     $(document).on('click', '.open.list-show-more', function () {
         $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper').removeClass('show');
-        $(this).html('Show More');
+        $(this).html('View More +');
         $(this).removeClass('open');
     });
     function makeUlLi(currentEle,targetDiv,targetClass,targetTab,targetText)
@@ -482,9 +482,9 @@
         let e = currentEle.parents('li.firm-wrapper').find('.firm-list-tabs-wrapper');
         let i = '';
         if(e.find(targetDiv).hasClass('active'))
-            return i += '<li class="'+targetClass+' active"><button class="tabLinks" data-tab="'+targetTab+'">'+targetText+'</button></li>'
+            return i += '<li class="'+targetClass+' active"><button class="tab-links" data-tab="'+targetTab+'">'+targetText+'</button></li>'
         else
-            return i += '<li class="'+targetClass+'"><button class="tabLinks" data-tab="'+targetTab+'">'+targetText+'</button></li>'
+            return i += '<li class="'+targetClass+'"><button class="tab-links" data-tab="'+targetTab+'">'+targetText+'</button></li>'
     }
     $(document).on('click', '.list-show-more:not(.open)', function () {
         let targetShowElement = $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper');
@@ -492,38 +492,38 @@
         {
             let firmTabUlLi ='';
             let firmTabUl = '';
-            if(targetShowElement.find('.features.listTabContent').length)
-                firmTabUlLi += makeUlLi($(this),'.features.listTabContent','featuresTab','features','Features');
-            if(targetShowElement.find('.keyDetails.listTabContent').length)
-                firmTabUlLi += makeUlLi($(this),'.keyDetails.listTabContent','keyDetailsTab','keyDetails','Key Details');
-            if(targetShowElement.find('.reviewInsights.listTabContent').length)
-                firmTabUlLi += makeUlLi($(this),'.reviewInsights.listTabContent','reviewsTab','reviewInsights','Reviews');
-            if(targetShowElement.find('.packages.listTabContent').length)
-                firmTabUlLi += makeUlLi($(this),'.packages.listTabContent','packagesTab','packages','Packages');
-            if(targetShowElement.find('.integration.listTabContent').length)
-                firmTabUlLi += makeUlLi($(this),'.integration.listTabContent','integrationTab','integration','Integration');
+            if(targetShowElement.find('.features.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.features.list-tab-content','features-tab','features','Features');
+            if(targetShowElement.find('.key-details.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.key-details.list-tab-content','key-details-tab','key-details','Key Details');
+            if(targetShowElement.find('.review-insights.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.review-insights.list-tab-content','reviewsTab','review-insights','Reviews');
+            if(targetShowElement.find('.packages.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.packages.list-tab-content','packages-tab','packages','Packages');
+            if(targetShowElement.find('.integration.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.integration.list-tab-content','integration-tab','integration','Integration');
             firmTabUl = '<ul class="firm-list-tabs">'+firmTabUlLi+'</ul>';
             targetShowElement.prepend(firmTabUl);
         }
         targetShowElement.addClass('show');
-        $(this).html('Show Less');
+        $(this).html('View Less -');
         $(this).addClass('open');
     });
-    $(document).on('click', '.firm-list-tabs .tabLinks', function(e) {
-        $(this).parents('li.firm-wrapper').find('.listTabContent').removeClass('active').removeClass('mActive');
+    $(document).on('click', '.firm-list-tabs .tab-links', function(e) {
+        $(this).parents('li.firm-wrapper').find('.list-tab-content').removeClass('active').removeClass('m-active');
         $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('active');
-        $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('mActive');
-        $(this).parents('li.firm-wrapper').find('.mListTabHead').removeClass('active');
+        $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('m-active');
+        $(this).parents('li.firm-wrapper').find('.m-list-tab-head').removeClass('active');
         $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')+'Tab').addClass('active');
         $(this).parents('li.firm-wrapper').find('.firm-list-tabs li').removeClass('active');
         $(this).parents('li').addClass('active');
     });
-    $(document).on('click', '.mListTabHead', function(e) {
+    $(document).on('click', '.m-list-tab-head', function(e) {
         if ($(window).width() < 768) {
-            $(this).parents('li.firm-wrapper').find('.listTabContent').removeClass('active');
+            $(this).parents('li.firm-wrapper').find('.list-tab-content').removeClass('active');
             $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('active');
-            $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).toggleClass('mActive');
-            //$(this).parents('li.firm-wrapper').find('.mListTabHead').removeClass('active');
+            $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).toggleClass('m-active');
+            //$(this).parents('li.firm-wrapper').find('.m-list-tab-head').removeClass('active');
             $(this).toggleClass('active');
             $(this).parents('li.firm-wrapper').find('.firm-list-tabs li').removeClass('active');
             $(this).parents('li.firm-wrapper').find('.firm-list-tabs button[data-tab = '+$(this).data('tab')+']').parent('li').addClass('active');
@@ -537,10 +537,10 @@
             $(this).addClass("show");
         },
         mouseleave: function () {
-            $(this).remvoeClass("show");
+            $(this).removeClass("show");
         }
     }, ".popoverContainer");
-    $(document).on('click', '.viewAllIndustries', function () {
+    $(document).on('click', '.view-all-industries', function () {
         $(this).parents('ul').find('li.hide').removeClass('hide');
         $(this).addClass('hide');
     });

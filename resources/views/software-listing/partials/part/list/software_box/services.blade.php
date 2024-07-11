@@ -68,5 +68,5 @@
     <div class="addToCompareContainer software-firm-service">
         <label><input name="addToCompare[{{ $software->_id }}]" type="checkbox" value="true">Add to Compare</label>
     </div>
-    <button type="button" class="software-more-info list-show-more" aria-label="showMoreSoftwareInformation">Show More</button>
+    <button type="button" class="software-more-info list-show-more" aria-label="more-software-info">View More +</button>
 </div>

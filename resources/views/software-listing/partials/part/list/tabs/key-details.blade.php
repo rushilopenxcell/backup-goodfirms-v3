@@ -1,8 +1,8 @@
-<div class="keyDetails listTabContent {{ empty($categoryFeaturesOptions) ? 'mActive active' : '' }}">
-    <button class="mListTabHead keyDetailsTab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}"
-            data-tab="keyDetails">Key Details
+<div class="key-details list-tab-content {{ empty($categoryFeaturesOptions) ? 'm-active active' : '' }}">
+    <button class="m-list-tab-head key-details-tab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}"
+            data-tab="key-details">Key Details
     </button>
-    <div class="listTabContainer">
+    <div class="list-tab-container">
         <div class="licensing-support-wrapper">
             @if(!empty($software['target_industries']))
                 <div class="industries-wrapper licensing-support-container">
@@ -13,7 +13,7 @@
                                 <div class="title">
                                     {{ Str::ucfirst($industry) }}
                                     @if($loop->iteration === 8 && count($software['target_industries']) > 8)
-                                        <button type="button" aria-label="viewAllIndustries" class="viewAllIndustries">
+                                        <button type="button" aria-label="view-all-industries" class="view-all-industries">
                                             +{{ (count($software['target_industries']) - 8) }} {{ Str::plural('Industry', (count($software['target_industries']) - 8)) }}
                                         </button>
                                     @endif

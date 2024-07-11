@@ -1,11 +1,11 @@
 @if(!empty($software['integrate_software']))
-    <div class="integration listTabContent">
-        <button class="mListTabHead integrationTab" data-tab="integration">Integration</button>
-        <div class="listTabContainer">
+    <div class="integration list-tab-content">
+        <button class="m-list-tab-head integration-tab" data-tab="integration">Integration</button>
+        <div class="list-tab-container">
             <h4>INTEGRATED WITH</h4>
-            <ul class="coreFeatureList">
+            <ul class="core-feature-list">
                 @foreach($software['integrate_software'] as $integrateSoftware)
-                    <li class="listArrow">{{ $integrateSoftware }}</li>
+                    <li class="list-arrow">{{ $integrateSoftware }}</li>
                 @endforeach
             </ul>
         </div>

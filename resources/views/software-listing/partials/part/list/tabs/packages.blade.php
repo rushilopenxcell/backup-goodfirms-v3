@@ -1,6 +1,6 @@
-<div class="packages listTabContent">
-    <button class="mListTabHead packagesTab" data-tab="packages">Packages</button>
-    <div class="listTabContainer">
+<div class="packages list-tab-content">
+    <button class="m-list-tab-head packages-tab" data-tab="packages">Packages</button>
+    <div class="list-tab-container">
         @php
             $freeVersionAvailable = 0;
         @endphp
@@ -135,7 +135,7 @@
 
                     @if(!empty($software['pricing_pdf']))
                         <a href="{{ asset_url('software_files/' . $software['_id'] . '/' . $software['pricing_pdf'], true) }}"
-                           target="_blank" class="pricing_pdf_document">Download Pricing Document
+                           target="_blank" class="pricing-pdf-document">Download Pricing Document
                         </a>
                     @endif
                 </div>
