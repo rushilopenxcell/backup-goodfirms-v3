@@ -1179,9 +1179,8 @@ background: url('https://assets.goodfirms.co/images/lvgreenbgtrue.svg');content:
 .free-trial-credit-card{font-size:12px}
 .integration.listTabContent .listTabContainer{flex-direction: column;gap: 15px;}
 .integration.listTabContent ul{display: flex;gap: 25px;align-items: flex-start;flex-wrap: wrap;}
-.integration.listTabContent ul li{display: flex;flex-direction: column;gap: 20px;color: var(--gray);align-items: center;width: 138px;}
-.integrate-image{height: 57px;width:57px;border: 1px solid var(--border-color);border-radius: 6px;overflow: hidden;}
-.integrate-image img{max-width: 55px;max-height: 55px;height: inherit;}
+.integration.listTabContent ul li{display: flex;flex-direction: column;gap: 20px;color: var(--gray);align-items: flex-start;width:210px;}
+
 .mListTabHead{display: none}
 /*#software-providers  .addToCompareContainer{line-height: normal;padding: 24px 0 24px 24px;margin: 0 ;width: 205px}*/
 .addToCompareContainer label{padding:0;cursor: pointer;position:relative;word-break: break-all;overflow: hidden;display:flex;gap: 12px;align-items: center;line-height: normal;cursor: pointer}
@@ -1191,7 +1190,6 @@ background: url('https://assets.goodfirms.co/images/lvgreenbgtrue.svg');content:
 .addToCompareContainer label.checked::before {border-color: var(--primary);background: var(--primary);
 mask-image:url('data:image/svg+xml;charset=utf-8,<svg width="20px" height="20px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M14,0 C15.1045695,0 16,0.8954305 16,2 L16,14 C16,15.1045695 15.1045695,16 14,16 L2,16 C0.8954305,16 0,15.1045695 0,14 L0,2 C0,0.8954305 0.8954305,0 2,0 L14,0 Z M12.081,4 L6.586,9.4949 L4.091,7 L3,8.0909 L6.586,11.6767 L13.172,5.0909 L12.081,4 Z"></path></svg>');-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg width="20px" height="20px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M14,0 C15.1045695,0 16,0.8954305 16,2 L16,14 C16,15.1045695 15.1045695,16 14,16 L2,16 C0.8954305,16 0,15.1045695 0,14 L0,2 C0,0.8954305 0.8954305,0 2,0 L14,0 Z M12.081,4 L6.586,9.4949 L4.091,7 L3,8.0909 L6.586,11.6767 L13.172,5.0909 L12.081,4 Z"></path></svg>');mask-position:bottom;-webkit-mask-position:bottom;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;}
 .addToCompareContainer label.checked{border-radius: 2px}
-.integrate-name{overflow: hidden;text-overflow: ellipsis;display: -webkit-box;-webkit-line-clamp: 2;-webkit-box-orient: vertical;text-align: center;}
 .compare-drawer {
 position:fixed;
 bottom:0;
@@ -1825,9 +1823,6 @@ background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 .compare-drawer-thumbnail-row{margin:0;gap:20px}
 .compare-drawer-thumbnail-column{margin-right:0}
 .plan-package-area-legends{width:100%}
-.integration.listTabContent ul li{flex-direction: row;;width: 100%;}
-.integrate-image{flex: 0 0 auto;}
-.integrate-name{text-align: left}
 }
 
 @media (max-width: 480px) {
