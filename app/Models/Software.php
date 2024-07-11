@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
-use App\Support\SoftwareFilters;
 use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Arr;
+use App\Support\SoftwareFilters;
 use MongoDB\Laravel\Relations\HasOne;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class Software extends MongoApp
 {
@@ -37,6 +40,20 @@ class Software extends MongoApp
         );
     }
 
+    protected function isVerified(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+
+                if($attributes['is_featured'] === 1 || (isset($attributes['is_sponsored']) && $attributes['is_sponsored'] === true)) {
+                    return ($attributes['total_reviews'] >= 1);
+                }
+
+                return ($attributes['total_reviews'] >= 3);
+            }
+        );
+    }
+
     public function getReviewAttribute($review): array|null
     {
         if (!empty($review)) {
@@ -51,7 +68,7 @@ class Software extends MongoApp
         return $review;
     }
 
-    public static function getLatestUpdatedRecord(SoftwareCategory $category)
+    public static function getLatestUpdatedRecord(SoftwareCategory|Builder|Model $category)
     {
         $updatedDate = $categoryUpdatedDate = '';
         $updated_date = self::where([
@@ -158,5 +175,87 @@ class Software extends MongoApp
     public function featuredReview(): HasOne
     {
         return $this->hasOne(SoftwareReview::class, 'str_software_id')->where('is_featured', 1);
+    }
+
+    public static function getIntegrateSoftware(LengthAwarePaginator $softwares): LengthAwarePaginator|array
+    {
+        $allInHouseSoftware = $allExternalSoftware = [];
+        if($softwares->isNotEmpty()) {
+            $supportedIntegration = [];
+            foreach($softwares as $software) {
+                if(!empty($software->integrate_software)) {
+                    Arr::map($software->integrate_software, static function ($integrationSoftware, $index) use ($software, &$supportedIntegration) {
+                        if(is_string($integrationSoftware)) {
+                            $supportedIntegration[$software->id]['inhouse'][$index] = $integrationSoftware;
+                        }
+                        elseif (is_array($integrationSoftware)) {
+                            if(!empty($integrationSoftware['future'])) {
+                                $supportedIntegration[$software->id]['external'][$index] = $integrationSoftware['future'];
+                            }
+                        }
+                    });
+                }
+            }
+
+            if(!empty($supportedIntegration)) {
+                $allInHouseSoftware = array_unique(data_get($supportedIntegration, '*.inhouse.*'));
+                $allExternalSoftware = array_unique(data_get($supportedIntegration, '*.external.*'));
+                if(!empty($allInHouseSoftware)) {
+                    $allInHouseSoftware = self::whereIn('_id', $allInHouseSoftware)
+                        ->select([
+                            'name'
+                        ])
+                        ->where([
+                            'is_active' => true
+                        ])
+                        ->get();
+                }
+
+                if(!empty($allExternalSoftware)) {
+                    $allExternalSoftware = FutureSoftware::whereIn('_id', $allExternalSoftware)
+                        ->select([
+                            'name'
+                        ])
+                        ->get();
+                }
+            }
+
+            foreach($softwares as $index => $software) {
+                $allIntegrationSoftware = [];
+                if (!empty($software->integrate_software)) {
+                    foreach($software->integrate_software as $integrateSoftware) {
+                        if(is_array($integrateSoftware)) {
+                            if($allExternalSoftware->isNotEmpty()) {
+                                if(!empty($integrateSoftware['future'])) {
+                                    $filteredSoftware = $allExternalSoftware->where('_id', $integrateSoftware['future']);
+                                } else {
+                                    $filteredSoftware = collect();
+                                }
+
+                                if($filteredSoftware->isNotEmpty()) {
+                                    foreach($filteredSoftware as $filtered) {
+                                        $allIntegrationSoftware[] =$filtered->name;
+                                    }
+                                }
+                            }
+                        }
+                        else {
+                            if($allInHouseSoftware->isNotEmpty()) {
+                                $filteredSoftware = $allInHouseSoftware->where('_id', $integrateSoftware);
+                                if($filteredSoftware->isNotEmpty()) {
+                                    foreach($filteredSoftware as $filtered) {
+                                        $allIntegrationSoftware[] =$filtered->name;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                $softwares[$index]['integrate_software'] = $allIntegrationSoftware;
+            }
+        }
+
+        return $softwares;
     }
 }

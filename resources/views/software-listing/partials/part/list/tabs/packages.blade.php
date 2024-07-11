@@ -1,5 +1,5 @@
 <div class="packages listTabContent">
-    <button class="mListTabHead packagesTab active" data-tab="packages">Packages</button>
+    <button class="mListTabHead packagesTab" data-tab="packages">Packages</button>
     <div class="listTabContainer">
         @php
             $freeVersionAvailable = 0;

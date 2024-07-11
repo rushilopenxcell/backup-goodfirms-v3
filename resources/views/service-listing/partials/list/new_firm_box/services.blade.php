@@ -1,26 +1,31 @@
+@php use Illuminate\Support\Number; @endphp
 <div class="firm-information-wrapper">
     <div class="firm-information">
         <div class="firm-services ">
             @if(!empty($company->hourly_rate))
-                <div class="firm-pricing custom_tooltip" data-content="<i>Hourly Rate</i>" data-tooltip-position=".icon-wrapper">
+                <div class="firm-pricing custom_tooltip" data-content="<i>Hourly Rate</i>"
+                     data-tooltip-position=".icon-wrapper">
                     <div class="icon-wrapper"><i class="price-icon"></i></div>
                     <span>{!! $company->hourly_rate !!}</span>
                 </div>
             @endif
             @if(!empty($company->total_employees))
-                <div class="firm-employees custom_tooltip" data-content="<i>Employees</i>" data-tooltip-position=".icon-wrapper">
+                <div class="firm-employees custom_tooltip" data-content="<i>Employees</i>"
+                     data-tooltip-position=".icon-wrapper">
                     <div class="icon-wrapper"><i class="employee-icon"></i></div>
                     <span>{{ $company->total_employees }}</span>
                 </div>
             @endif
             @if(!empty($company->founded_year))
-                <div class="firm-founded custom_tooltip" data-content="<i>Founded</i>" data-tooltip-position=".icon-wrapper">
+                <div class="firm-founded custom_tooltip" data-content="<i>Founded</i>"
+                     data-tooltip-position=".icon-wrapper">
                     <div class="icon-wrapper"><i class="founded-icon"></i></div>
                     <span>{{ $company->founded_year }}</span>
                 </div>
             @endif
             @if(!empty($company->location))
-                <div class="firm-location custom_tooltip" data-content="<i>Location</i>" data-tooltip-position=".icon-wrapper">
+                <div class="firm-location custom_tooltip" data-content="<i>Location</i>"
+                     data-tooltip-position=".icon-wrapper">
                     <div class="icon-wrapper"><i class="location-icon"></i></div>
                     <span>{{ $company->location }}</span>
                 </div>
@@ -33,10 +38,11 @@
                         $percentage = ($company->sponsor_type > 0) ? (($serviceFocus['percentage'] < 30) ? $serviceFocus['percentage'] + 20 : $serviceFocus['percentage']) : $serviceFocus['percentage'];
                     @endphp
                     <div class="firm-focus-area-wrapper">
-                        <div class="firm-focus-chart" >
+                        <div class="firm-focus-chart">
                             <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
                         </div>
-                        <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}</div>
+                        <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}
+                        </div>
                     </div>
                 @endforeach
             </div>
@@ -47,15 +53,26 @@
             <div class="review-highlight-wrapper"><strong>Review Highlight</strong> -
                 <span class="review-highlight">
                     @if($company->total_reviews <= 1)
-                        {{ $company->company_name }} has 1 review and {{ \Illuminate\Support\Number::format($company->final_average_rating, 1) }} ratings
+                        {{ $company->company_name }} has 1 review
+                        and {{ Number::format($company->final_average_rating, 1) }} ratings
                     @else
-                        {{ $company->company_name }} has {{$company->total_reviews}} reviews and {{ \Illuminate\Support\Number::format($company->final_average_rating, 1) }} ratings
+                        {{ $company->company_name }} has {{$company->total_reviews}} reviews
+                        and {{ Number::format($company->final_average_rating, 1) }} ratings
                     @endif
                 </span>
             </div>
             <div class="review-highlight-text">
                 @if(isset($company->review['conclusion']))
-                    <span class="review-highlight-rating">{{ $company->review['overall'] ? \Illuminate\Support\Number::format($company->review['overall'], 1) : '0' }}</span> - "{{ $company->review['conclusion'] }}" <span class="review-provider">reviewed by: {{ $company->review['title'] }}<span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></span>
+                    <span class="review-highlight-rating">
+                        {{ $company->review['overall'] ? Number::format($company->review['overall'], 1) : '0' }}
+                    </span>
+                    - "{{ $company->review['conclusion'] }}"
+                    <span class="review-provider">
+                        reviewed by: {{ $company->review['title'] }}
+                        <span class="custom_tooltip" data-content="<i>Verified</i>">
+                            <i class="icon-verified"></i>
+                        </span>
+                    </span>
                 @endif
             </div>
         </div>
