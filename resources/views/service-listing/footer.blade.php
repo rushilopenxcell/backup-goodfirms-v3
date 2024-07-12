@@ -1,47 +1,67 @@
 @section('serviceFooter')
 
     <?php
-        $isRelatedService = ( isset( $relatedCategories ) && !empty( $relatedCategories ) );
-        $isBuyersGuide = $isFaqs = false;
+    $isRelatedService = (!empty($relatedCategories) || !empty($relatedLocations) || !empty($relatedIndustries));
+    $isBuyersGuide = $isFaqs = false;
 
-        if(isset($menu['description']) && !empty( $menu['description'] ))
-            $isBuyersGuide = true;
-        elseif((isset($menu['question']) && isset($menu['answer'])) && (!empty($menu['question']) && !empty($menu['answer']))) {
+    if (!empty($menu['description']))
+        $isBuyersGuide = true;
+    elseif ((!empty($menu['question']) && !empty($menu['answer']))) {
 
-            $questions = json_decode($menu['question']);
-            $answers = json_decode($menu['answer']);
-            $isBuyersGuide = (!empty($questions) && !empty($answers));
+        try {
+            $questions = json_decode($menu['question'], false, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            $questions = [];
         }
 
-        if((isset($menu['faq_question']) && !empty($menu['faq_question']))  && (isset($menu['faq_answer']) && !empty($menu['faq_answer']))) {
-
-            $faqQuestions = json_decode($menu['faq_question']);
-            $faqAnswers = json_decode($menu['faq_answer']);
-            $isFaqs = (!empty( $faqQuestions ) && !empty( $faqAnswers ) );
+        try {
+            $answers = json_decode($menu['answer'], false, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            $answers = [];
         }
 
-        if($isRelatedService && $isBuyersGuide && $isFaqs) {
+        $isBuyersGuide = (!empty($questions) && !empty($answers));
+    }
 
-            $buyersGuideClass = $relatedServiceClass = 'system-bg';
-            $faqClass = 'system-white-bg';
+    if (!empty($menu['faq_question']) && !empty($menu['faq_answer'])) {
 
-        } else if($isBuyersGuide && ( $isRelatedService || $isFaqs)) {
+        try {
+            $faqQuestions = json_decode($menu['faq_question'], false, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            $faqQuestions = [];
+        }
 
-            $buyersGuideClass = 'system-bg';
-            $relatedServiceClass = $faqClass = 'system-white-bg';
+        try {
+            $faqAnswers = json_decode($menu['faq_answer'], false, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            $faqAnswers = [];
+        }
 
-        } else if($isRelatedService && $isFaqs) {
+        $isFaqs = (!empty($faqQuestions) && !empty($faqAnswers));
+    }
 
-            $faqClass = 'system-bg';
-            $relatedServiceClass = 'system-white-bg';
+    if ($isRelatedService && $isBuyersGuide && $isFaqs) {
 
-        } else if($isRelatedService || $isBuyersGuide || $isFaqs)
-            $relatedServiceClass = $buyersGuideClass = $faqClass = 'system-bg';
+        $buyersGuideClass = $relatedServiceClass = 'system-bg';
+        $faqClass = 'system-white-bg';
+
+    } else if ($isBuyersGuide && ($isRelatedService || $isFaqs)) {
+
+        $buyersGuideClass = 'system-bg';
+        $relatedServiceClass = $faqClass = 'system-white-bg';
+
+    } else if ($isRelatedService && $isFaqs) {
+
+        $faqClass = 'system-bg';
+        $relatedServiceClass = 'system-white-bg';
+
+    } else if ($isRelatedService || $isBuyersGuide || $isFaqs)
+        $relatedServiceClass = $buyersGuideClass = $faqClass = 'system-bg';
     ?>
 
 
 
-    @if(isset($menu['description']) && !empty( $menu['description'] ))
+    @if(!empty( $menu['description'] ))
         <section class="buyers-guide-wrapper {{ $buyersGuideClass }}">
             <div class="container">
                 <div class="nofollow buyers-guide-container">
@@ -51,7 +71,7 @@
                 </div>
             </div>
         </section>
-    @elseif((isset($menu['question']) && isset($menu['answer'])) && (!empty($menu['question']) && !empty($menu['answer'])))
+    @elseif((!empty($menu['question']) && !empty($menu['answer'])))
 
         @if(!empty($questions) && !empty($answers))
             <section class="buyers-guide-wrapper {{ $buyersGuideClass }}">
@@ -61,7 +81,8 @@
                             @foreach($answers as $key => $answer)
                                 <div class="buyers-guide-scope" itemscope itemtype="https://schema.org/Question">
                                     <h3 class="buyers-guide-question" itemprop="name">{!! $questions[$key] !!}</h3>
-                                    <div class="buyers-guide-answer" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                                    <div class="buyers-guide-answer" itemprop="acceptedAnswer" itemscope
+                                         itemtype="https://schema.org/Answer">
                                         <div itemprop="text">{!! clean_html($answer,false) !!}</div>
                                     </div>
                                 </div>
@@ -73,39 +94,39 @@
         @endif
     @endif
 
-    @if((isset($menu['faq_question']) && !empty($menu['faq_question']))  && (isset($menu['faq_answer']) && !empty($menu['faq_answer'])))
+    @if(!empty($menu['faq_question']) && !empty($menu['faq_answer']))
 
         @if(!empty( $faqQuestions ) && !empty( $faqAnswers ) )
             <section class="faqs-wrapper {{ $faqClass }}">
                 <div class="container">
                     <div class="faqs-container">
                         <h2>Frequently Asked Questions</h2>
-                        <div class="nofollow faq-questions-group" itemscope="" itemtype="http://schema.org/FAQPage">
+                        <div class="nofollow faq-questions-group" itemscope="" itemtype="https://schema.org/FAQPage">
 
                             @php($counter = 0)
 
                             @foreach( $faqQuestions as $key => $question )
-                                <div class="faq-question" itemprop="mainEntity" itemscope="" itemtype="http://schema.org/Question">
-                                    <details class="faq-expandable-details" {{ ( $counter == 0 ) ? 'open' : '' }}>
-                                        <summary class="pointer">
-                                            <div class="faq-questions-header">
-                                                <h3 class="faq-questions-title" itemprop="name">{!! $question !!}</h3>
-                                                <div class="faq-chevron-container">
-                                                    <svg class="faq-chevron" viewBox="0 0 100 100">
-                                                        <g class="faq-chevron-lines">
-                                                            <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
-                                                            <path class="faq-chevron-line faq-chevron-line-right" d="M90 50H50"></path>
-                                                        </g>
-                                                    </svg>
-                                                </div>
-                                            </div>
+                                <div class="faq-question" itemprop="mainEntity" itemscope=""
+                                     itemtype="https://schema.org/Question">
+                                    <details class="faq-expandable-details" {{ ( $counter === 0 ) ? 'open' : '' }}>
+                                        <summary class="faq-questions-header pointer">
+                                            <h3 class="faq-questions-title" itemprop="name">{!! $question !!}</h3>
+                                            <span class="faq-chevron-container">
+                                                <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                    <g class="faq-chevron-lines">
+                                                        <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                        <path class="faq-chevron-line faq-chevron-line-right" d="M90 50H50"></path>
+                                                    </g>
+                                                </svg>
+                                            </span>
                                         </summary>
-                                        <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
+                                        <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
+                                             itemtype="https://schema.org/Answer">
                                             <div itemprop="text">{!! clean_html($faqAnswers[ $key ]) !!}</div>
                                         </div>
                                     </details>
                                 </div>
-                                @php($counter = $counter + 1)
+                                @php(++$counter)
                             @endforeach
 
                         </div>
@@ -115,19 +136,48 @@
         @endif
     @endif
 
-    @if( isset( $relatedCategories ) && !empty( $relatedCategories ) )
+    @if( !empty( $relatedCategories ) || !empty( $relatedLocations ) || !empty( $relatedIndustries ) )
         <section class="related-services-wrapper {{ $relatedServiceClass }}">
             <div class="container">
-                <div class="related-services-list-container">
-                    <h2>Related Services</h2>
-                    <div class="related-services-list">
-                        @foreach($relatedCategories as $relatedCategory)
-                            <div class="related-service">
-                                <a href="{{ $relatedCategory['url'] }}">{{ $relatedCategory['heading_text'] }}</a>
-                            </div>
-                        @endforeach
+
+                @if(!empty( $relatedCategories ))
+                    <div class="related-services-list-container">
+                        <h2>Find a Related Service Providers</h2>
+                        <div class="related-services-list">
+                            @foreach($relatedCategories as $relatedCategory)
+                                <div class="related-service">
+                                    <a href="{{ $relatedCategory['url'] }}">{{ $relatedCategory['heading_text'] }}</a>
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
-                </div>
+                @endif
+
+                @if(!empty( $relatedLocations ))
+                    <div class="related-services-list-container">
+                        <h2>Find a Related Service Providers in Popular Locations</h2>
+                        <div class="related-services-list">
+                            @foreach($relatedLocations as $relatedLocation)
+                                <div class="related-service">
+                                    <a href="{{ $relatedLocation['url'] }}">{{ $relatedLocation['heading_text'] }}</a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                @if(!empty( $relatedIndustries ))
+                    <div class="related-services-list-container">
+                        <h2>Specialized Service Providers</h2>
+                        <div class="related-services-list">
+                            @foreach($relatedIndustries as $relatedIndustry)
+                                <div class="related-service">
+                                    <a href="{{ $relatedIndustry['url'] }}">{{ $relatedIndustry['heading_text'] }}</a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
         </section>
     @endif

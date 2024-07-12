@@ -177,8 +177,6 @@ $("#review-product").validate({
 });
 
 $("#review-product").on('submit', function (e) {
-    console.log('review-product');
-   // e.preventDefault();
     $(".rating-error").html('');
     let noRatingError = true;
     $('.rating-layout   input[type=hidden]').each(function (i) {

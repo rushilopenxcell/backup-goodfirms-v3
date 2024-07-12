@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FutureSoftware;
 use App\Models\Software;
+use App\Models\SoftwareReview;
 use Illuminate\Http\Request;
 use App\Models\SoftwareCategory;
 use Illuminate\Routing\Redirector;
@@ -10,6 +12,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\Foundation\Application;
+use Illuminate\Support\Arr;
+use Symfony\Component\VarDumper\VarDumper;
 
 class SoftwareListingController extends Controller
 {
@@ -20,7 +24,7 @@ class SoftwareListingController extends Controller
         }
 
         $softwareCategory = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
-        $software = Software::where([
+        $softwares = Software::where([
                 'categories.type' => $categorySlug,
                 'is_active' => true
             ])
@@ -28,6 +32,9 @@ class SoftwareListingController extends Controller
             ->listingOrderBy($categorySlug)
             ->with('softwareUrl')
             ->paginate(32);
+
+        $softwares = Software::getIntegrateSoftware($softwares);
+        $softwareReviews = SoftwareReview::getListingReviews($softwares);
 
         if ($softwareCategory->related_categories) {
             $relatedCategories = SoftwareCategory::whereIn('slug', $softwareCategory->related_categories)->get();
@@ -40,7 +47,8 @@ class SoftwareListingController extends Controller
 
         $this->set('softwareCategory', $softwareCategory);
         $this->set('relatedCategories', $relatedCategories);
-        $this->set('softwares', $software);
+        $this->set('softwares', $softwares);
+        $this->set('softwareReviews', $softwareReviews);
         $this->set('last_update', $last_update);
         $this->set('metaTitle', $softwareCategory['meta_title']);
         $this->set('metaDescription', $softwareCategory['meta_description']);

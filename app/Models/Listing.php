@@ -54,14 +54,14 @@ class Listing extends App
     protected function finalAverageRating(): Attribute
     {
         return Attribute::make(
-            set: static fn ($value) => (float) number_format($value, 1, '.', ''),
+            set: static fn ($value) => (float) number_format($value, 1, '.', '')
         );
     }
 
     protected function hourlyRate(): Attribute
     {
         return Attribute::make(
-            set: static fn ($value) => ($value !== 'NA') ? $value . '/hr' : $value,
+            set: static fn ($value) => ($value !== 'NA') ? $value . '/hr' : $value
         );
     }
 
@@ -69,7 +69,11 @@ class Listing extends App
     {
         return Attribute::make(
             get: static function ($value, $attributes) {
-                return $attributes['sponsor_type'] > 0 || $attributes['is_sponsered'] === 1 || $attributes['total_reviews'] >= 3;
+                if($attributes['sponsor_type'] > 0 || $attributes['is_sponsered'] === 1) {
+                    return ($attributes['total_reviews'] >= 1);
+                }
+
+                return ($attributes['total_reviews'] >= 3);
             }
         );
     }

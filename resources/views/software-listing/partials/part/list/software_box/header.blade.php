@@ -1,48 +1,48 @@
-<div class="firm-header">
-    <meta itemprop="name" content="{{ $software->name }}"/>
-    <meta itemprop="url" content="{{ route('software.profile', $software->slug) }}"/>
-    <div class="firm-header-wrapper">
-    @if($software->is_featured == 2 || $software->is_sponsored == true)
-        <a class="visit-website firm-logo" rel="nofollow"
-           href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}"
-           target="_blank">
-            <img data-src="{{ $software->listing_logo }}" class="lazy" alt="{{ $software->name }}" width="65" height="65">
-        </a>
-    @else
-        <a class="visit-profile firm-logo" href="{{ route('software.profile', $software->slug) }}" target="_blank">
-            <img data-src="{{ $software->listing_logo }}" class="lazy" alt="{{ $software->name }}" width="65" height="65">
-        </a>
-    @endif
-    <h3>
-        @if($software->is_featured == 2 || $software->is_sponsored == true)
-            <a class="visit-website" rel="nofollow"
-               href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}"
-               target="_blank">{{ $software->name }}</a>
-        @else
-            <a class="visit-profile" href="{{ route('software.profile', $software->slug) }}"
-               target="_blank">{{ $software->name }}</a>
-        @endif
-    </h3>
-    <div class="tagline">{{ $software->tagline }}</div>
+<meta itemprop="name" content="{{ $software->name }}"/>
+<meta itemprop="url" content="{{ route('software.profile', $software->slug) }}"/>
+<div class="firm-header-wrapper">
     @php
         $review_counter = (isset($software->total_reviews) && !empty($software->total_reviews)) ? $software->total_reviews : 0;
         $average_rating = number_format($software->average, 1, '.', '');
         $fraction = ($average_rating * 100) / 5;
     @endphp
+    <meta itemprop="logo" content="{{ $software->listing_logo }}"/>
+    @if($software->is_featured == 2 || $software->is_sponsored == true)
+        <a class="visit-website firm-logo" rel="nofollow" target="_blank" title="See {{ $software->name }} Website" aria-label="See {{ $software->name }} Website"
+           href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}"
+           >
+            <img data-src="{{ $software->listing_logo }}" class="lazy" loading="lazy" alt="{{ $software->name }}" width="55" height="55">
+        </a>
+        <h3 class="{{ ($review_counter > 0) ? 'firm-name' : 'firm-name name-center' }}">
+            <a class="visit-website" rel="nofollow" href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}" target="_blank" title="See {{ $software->name }} Website">{{ $software->name }}</a>
+        </h3>
+    @else
+        <a class="visit-profile firm-logo" href="{{ route('software.profile', $software->slug) }}" target="_blank" title="See {{ $software->name }} Website" aria-label="See {{ $software->name }} Website" >
+            <img data-src="{{ $software->listing_logo }}"  class="lazy" loading="lazy" alt="{{ $software->name }}" width="55" height="55">
+        </a>
+
+        <h3 class="{{ ($review_counter > 0) ? 'firm-name' : 'firm-name name-center' }}">
+            <a class="visit-profile" href="{{ route('software.profile', $software->slug) }}"
+               target="_blank">{{ $software->name }}</a>
+        </h3>
+    @endif
+
     @if($review_counter > 0)
-        <div class="review-link-wrapper">
-            <a target="_blank" href="{{ route('software.profile', $software->slug) }}#reviews"
-               title="Review count of {{ $software->name }}" class="review-visit-profile">
-                <span class="rating-star-container-base">
-                    <span class="rating-star-container"  style="width:{{ $fraction }}%"></span>
-                </span>
-                <span class="review-rating">{{ $average_rating }}<span class="review-count">{{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }}</span></span>
+        <div class="firm-rating" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+            <span class="rating-number" itemprop="ratingValue">{{ $average_rating }}</span>
+            <meta itemprop="bestRating" content="5" />
+            <meta itemprop="worstRating" content="1" />
+            <meta itemprop="reviewCount" content="{{ $review_counter }}" />
+            <span class="rating-star-container-base">
+                <span class="rating-star-container" style="width:{{ $fraction }}%"></span>
+            </span>
+            <a href="{{ route('software.profile', $software->slug) }}#reviews" class="review-visit-profile" target="_blank" title="Review count of {{ $software->name }}" aria-label="See {{ $software->name }} Reviews">
+                ({{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }})
             </a>
+            @if($software->is_verified)
+                <span class="bar"></span>
+                <span class="verified-tag">Verified</span>
+            @endif
         </div>
     @endif
-    </div>
-
-    <a target="_blank" class="visit-website web-url list-blue-link" rel="nofollow" href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}">Visit
-            website</a>
-
 </div>
