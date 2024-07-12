@@ -239,6 +239,7 @@ class SoftwareReview extends MongoApp
 
             $softwareReviews = self::whereIn('software_id', $softwareIdList)
                 ->where('is_active', 1)
+                ->where('summary', '!=', '')
                 ->orderBy('is_featured', 'DESC')
                 ->orderBy('publish_date', 'DESC')
                 ->orderBy('youtube_video_id', 'ASC')
