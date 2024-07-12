@@ -131,6 +131,7 @@ return [
     'listing_company_description_length' => 320,
     'new_listing_company_description_length' => 35,
     'new_listing_software_description_length' => 32,
+    'new_listing_software_review_description_length' => 35,
     'allowed_service_filters' => [
         'locations',
         'rate' => [
