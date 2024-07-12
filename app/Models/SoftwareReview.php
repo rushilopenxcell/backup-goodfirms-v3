@@ -2,11 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use MongoDB\BSON\ObjectId;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use MongoDB\Laravel\Eloquent\HybridRelations;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 /**
  * Class Software
@@ -69,6 +73,74 @@ class SoftwareReview extends MongoApp
             $model->created = strtotime(date("Y-m-d H:i:s"));
             $model->updated = strtotime(date("Y-m-d H:i:s"));
         });
+    }
+
+    protected function reviewerInfo(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+
+                if(isset($attributes['hidden_identity'])) {
+                    return match ($attributes['hidden_identity']) {
+                        0, 1, '0', '1' => $attributes['client_name'] . ((!empty($attributes['position']) ? ', ' . $attributes['position'] : '') . (!empty($attributes['client_company_name']) && !strripos($attributes['position'], ' at ') ? ' at ' . $attributes['client_company_name'] : '')),
+                        2, '2' => $attributes['client_name'],
+                        3, '3' => (!empty($attributes['position']) ? $attributes['position'] : '') . (!empty($attributes['client_company_name']) && !strripos($attributes['position'], ' at ') ? ' at ' . $attributes['client_company_name'] : ''),
+                        default => 'Anonymous',
+                    };
+                }
+
+                return $attributes['client_name'] . ((!empty($attributes['position']) ? ', ' . $attributes['position'] : '') . (!empty($attributes['client_company_name']) && !strripos($attributes['position'], ' at ') ? ' at ' . $attributes['client_company_name'] : ''));
+            }
+        );
+    }
+
+    protected function reviewerName(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                if(isset($attributes['hidden_identity'])) {
+                    return match ($attributes['hidden_identity']) {
+                        0, 1, 2, '0', '1', '2' => !empty($attributes['client_name']) ? $attributes['client_name'] : 'Anonymous',
+                        default => 'Anonymous'
+                    };
+                }
+
+                return !empty($attributes['client_name']) ? $attributes['client_name'] : 'Anonymous';
+            }
+        );
+    }
+
+    protected function reviewerProfileImage(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                if(isset($attributes['hidden_identity'])) {
+                    if($attributes['hidden_identity'] <= 2 && (!empty($attributes['client_img']) && $attributes['client_img'] !== 'default.jpg')) {
+                        if(!empty($attributes['user_id'])) {
+                            $reviewerImage = asset_url('profile/thumb/' . rawurlencode($attributes['client_img']), true);
+                        } else {
+                            $reviewerImage = asset_url('software/reviews/' . rawurlencode($attributes['client_img']), true);
+                        }
+
+                        return $reviewerImage;
+                    }
+
+                    return asset_url('assets/img/default-reviewer.svg');
+                }
+
+                if(!empty($attributes['client_img']) && $attributes['client_img'] !== 'default.jpg') {
+                    if (!empty($attributes['user_id'])) {
+                        $reviewerImage = asset_url('profile/thumb/' . rawurlencode($attributes['client_img']), true);
+                    } else {
+                        $reviewerImage = asset_url('software/reviews/' . rawurlencode($attributes['client_img']), true);
+                    }
+
+                    return $reviewerImage;
+                }
+
+                return asset_url('assets/img/default-reviewer.svg');
+            }
+        );
     }
 
     public function addOrUpdate(array $data, $user = null, $software = null): static
@@ -154,5 +226,28 @@ class SoftwareReview extends MongoApp
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public static function getListingReviews(LengthAwarePaginator $softwares): Collection
+    {
+        $softwareReviews = collect();
+        if($softwares->isNotEmpty()) {
+            $softwareList = $softwares->items();
+            $softwareIdList = Arr::map(data_get($softwareList, '*.id', []), static function ($id) {
+                return new ObjectId($id);
+            });
+
+            $softwareReviews = self::whereIn('software_id', $softwareIdList)
+                ->where('is_active', 1)
+                ->orderBy('is_featured', 'DESC')
+                ->orderBy('publish_date', 'DESC')
+                ->orderBy('youtube_video_id', 'ASC')
+                ->orderBy('video', 'ASC')
+                ->get();
+
+            $softwareReviews = $softwareReviews->groupBy('software_id');
+        }
+
+        return $softwareReviews;
     }
 }

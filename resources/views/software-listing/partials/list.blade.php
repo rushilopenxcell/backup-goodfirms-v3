@@ -31,4 +31,9 @@
             </div>
         </div>
     </section>
+    <style>
+        .review-summary-text p {
+            display: inline;
+        }
+    </style>
 @endsection
