@@ -1,5 +1,5 @@
 @section('serviceBreadcrumb')
-    @if(isset($menu, $menu->breadcrumbs) && !empty($menu->breadcrumbs) && is_array($menu->breadcrumbs))
+    @if(isset($menu) && !empty($menu->breadcrumbs) && is_array($menu->breadcrumbs))
         @include('service-listing.partials.breadcrumb.new-listing')
         @yield('breadcrumb')
     @else

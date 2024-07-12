@@ -54,7 +54,7 @@
     @endphp
 
     @if($isBuyresGuide == true)
-        <section class="buyers-guide-wrapper {{$buyersBG}}">
+        <section class="buyers-guide-wrapper {{$buyersBG}}" >
             <div class="container">
                 <div class="nofollow buyers-guide-container">
                     <h2>Buyer’s Guide</h2>
@@ -65,9 +65,11 @@
                         @endphp
                         @if(!empty($questions) && !empty($answers))
                             @foreach($questions as $key => $question)
-                                <div class="buyers-guide-scope">
-                                    <h3 class="buyers-guide-question">{{ $question }}</h3>
-                                    <div class="buyers-guide-answer nofollow">{!! clean_html($answers[$key]) !!}</div>
+                                <div class="buyers-guide-scope" itemscope itemtype="https://schema.org/Question">
+                                    <h3 class="buyers-guide-question" itemprop="name">{{ $question }}</h3>
+                                    <div class="buyers-guide-answer nofollow" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
+                                        <div itemprop="text">{!! clean_html($answers[$key],false) !!}</div>
+                                    </div>
                                 </div>
                             @endforeach
                         @endif
@@ -106,7 +108,7 @@
                                             </div>
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
-                                            <div itemprop="text">{!! clean_html($answers[$key]) !!}</div>
+                                            <div itemprop="text">{!! clean_html($answers[$key],false) !!}</div>
                                         </div>
                                     </details>
                                 </div>
@@ -127,7 +129,7 @@
                         @php $collectionPages=array() @endphp
                         @foreach($relatedCategories as $relatedCategory )
                             @php $collectionPages[] =  url($relatedCategory->slug) @endphp
-                            <div class="related-service"><meta content="{{ url($relatedCategory->slug) }}/" itemprop="relatedLink"><a href="{{ url($relatedCategory->slug) }}/" >{{ $relatedCategory->name }}</a></div>
+                            <div class="related-service"><a href="{{ url($relatedCategory->slug) }}/" >{{ $relatedCategory->name }}</a></div>
                         @endforeach
                     </div>
                 </div>

@@ -124,7 +124,6 @@
 
         function formatRepo (repo) {
             if (repo.loading) return repo.text;
-            console.log(repo);
             var markup = "<div class='select2-result-repository clearfix'>" +
                 "<div class='select2-result-repository__avatar'><img src='" + repo.logo + "' /></div>" +
                 "<div class='select2-result-repository__meta'>" +

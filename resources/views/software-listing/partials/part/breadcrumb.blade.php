@@ -1,6 +1,6 @@
 @section('softwareBreadcrumb')
     <div class="breadcrumb">
-        <ul itemscope itemtype="https://schema.org/BreadcrumbList">
+        <ul  itemprop="breadcrumb" itemscope itemtype="https://schema.org/BreadcrumbList">
             <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                 <a href="{{ url('/') }}"><span>Home</span></a>
                 <meta itemprop="item" content="{{ url('/') }}" />
