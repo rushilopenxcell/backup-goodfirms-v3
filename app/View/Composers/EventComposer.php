@@ -516,21 +516,57 @@ class EventComposer
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
+                                    $(document).on('click', '.firm-wrapper .firm-urls a.visit-profile', function () {
+                                        gtag('event', 'Software Listing - View Profile', {
+                                            'event_category': 'Software Listing - View Profile',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
                                     $(document).on('click', '.firm-wrapper a.web-url', function () {
                                         gtag('event', 'Software Listing - Visit Website', {
                                             'event_category': 'Software Listing - Visit Website',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
-                                    $(document).on('click', '.firm-wrapper .review-link-wrapper a', function () {
+                                    $(document).on('click', '.firm-wrapper .firm-rating a', function () {
                                         gtag('event', 'Software Listing - Software Reviews', {
                                             'event_category': 'Software Listing - Software Reviews',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });
-                                    $(document).on('click', '.firm-wrapper .firm-top-review a', function () {
-                                        gtag('event', 'Software Listing - Add First Review', {
-                                            'event_category': 'Software Listing - Add First Review',
+                                    $(document).on('click', '.firm-wrapper .list-show-more:not(.open)', function () {
+                                        gtag('event', 'Software Listing - View More', {
+                                            'event_category': 'Software Listing - View More',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-list-tabs .key-details-tab .tab-links, .firm-wrapper .key-details .key-details-tab', function () {
+                                        gtag('event', 'Software Listing - Key Details Tab', {
+                                            'event_category': 'Software Listing - Key Details Tab',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-list-tabs .reviewsTab .tab-links, .firm-wrapper .review-insights .review-insights-tab', function () {
+                                        gtag('event', 'Software Listing - Reviews Tab', {
+                                            'event_category': 'Software Listing - Reviews Tab',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-list-tabs .packages-tab .tab-links, .firm-wrapper .packages .packages-tab', function () {
+                                        gtag('event', 'Software Listing - Packages Tab', {
+                                            'event_category': 'Software Listing - Packages Tab',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .firm-list-tabs .integration-tab .tab-links, .firm-wrapper .integration .integration-tab', function () {
+                                        gtag('event', 'Software Listing - Integration Tab', {
+                                            'event_category': 'Software Listing - Integration Tab',
+                                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                                        });
+                                    });
+                                    $(document).on('click', '.firm-wrapper .pricing-page-trial-wrapper', function () {
+                                        gtag('event', 'Software Listing - Vendor Pricing Page', {
+                                            'event_category': 'Software Listing - Vendor Pricing Page',
                                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                                         });
                                     });

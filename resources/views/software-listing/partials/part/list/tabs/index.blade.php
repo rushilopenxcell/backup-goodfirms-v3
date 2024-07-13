@@ -15,7 +15,9 @@
 
     @include('software-listing.partials.part.list.tabs.features')
     @include('software-listing.partials.part.list.tabs.key-details')
-    @include('software-listing.partials.part.list.tabs.review')
+    @if(isset($softwareReviews) && ($reviews = $softwareReviews->get($software->id, collect())) && $reviews->count() >= 2)
+        @include('software-listing.partials.part.list.tabs.review')
+    @endif
     @include('software-listing.partials.part.list.tabs.packages')
     @include('software-listing.partials.part.list.tabs.integration')
 </div>

@@ -36,7 +36,7 @@
             <span class="rating-star-container-base">
                 <span class="rating-star-container" style="width:{{ $fraction }}%"></span>
             </span>
-            <a href="{{ route('software.profile', $software->slug) }}#reviews" class="review-visit-profile" title="Review count of {{ $software->name }}" aria-label="See {{ $software->name }} Reviews">
+            <a href="{{ route('software.profile', $software->slug) }}#reviews" class="review-visit-profile" target="_blank" title="Review count of {{ $software->name }}" aria-label="See {{ $software->name }} Reviews">
                 ({{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }})
             </a>
             @if($software->is_verified)

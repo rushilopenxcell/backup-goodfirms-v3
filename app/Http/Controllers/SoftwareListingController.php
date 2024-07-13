@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FutureSoftware;
 use App\Models\Software;
+use App\Models\SoftwareReview;
 use Illuminate\Http\Request;
 use App\Models\SoftwareCategory;
 use Illuminate\Routing\Redirector;
@@ -33,6 +34,7 @@ class SoftwareListingController extends Controller
             ->paginate(32);
 
         $softwares = Software::getIntegrateSoftware($softwares);
+        $softwareReviews = SoftwareReview::getListingReviews($softwares);
 
         if ($softwareCategory->related_categories) {
             $relatedCategories = SoftwareCategory::whereIn('slug', $softwareCategory->related_categories)->get();
@@ -46,6 +48,7 @@ class SoftwareListingController extends Controller
         $this->set('softwareCategory', $softwareCategory);
         $this->set('relatedCategories', $relatedCategories);
         $this->set('softwares', $softwares);
+        $this->set('softwareReviews', $softwareReviews);
         $this->set('last_update', $last_update);
         $this->set('metaTitle', $softwareCategory['meta_title']);
         $this->set('metaDescription', $softwareCategory['meta_description']);
