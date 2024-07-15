@@ -25,6 +25,7 @@ class ListingCompany extends App
         'sponsor_profile_url',
         'description',
         'review',
+        'review_summary',
         'location',
         'service_focus'
     ];
