@@ -1,5 +1,5 @@
 @php use Illuminate\Support\Number; @endphp
-<div class="firm-information-wrapper">
+<div class="firm-information-wrapper {{$company->total_reviews==0?'no-review-wrap':''}}">
     <div class="firm-information">
         <div class="firm-services ">
             @if(!empty($company->hourly_rate))
@@ -77,7 +77,8 @@
             </div>
         </div>
     @endif
+    @if ($menu['category_id'] !== 6)
+        <button class="firm-less-more-button m-show-review-highlight" aria-label="View-more-info">View More +</button>
+    @endif
 </div>
-@if ($company->total_reviews > 0)
-    <button class="firm-less-more-button m-show-review-highlight" aria-label="View More Info">view more +</button>
-@endif
+

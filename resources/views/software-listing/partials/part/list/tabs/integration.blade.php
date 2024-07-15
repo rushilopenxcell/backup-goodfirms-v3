@@ -1,6 +1,6 @@
 @if(!empty($software['integrate_software']))
-    <div class="integration list-tab-content">
-        <button class="m-list-tab-head integration-tab" data-tab="integration">Integration</button>
+    <details class="integration list-tab-content">
+        <summary class="m-list-tab-head integration-tab" data-tab="integration">Integration</summary>
         <div class="list-tab-container">
             <h4>INTEGRATED WITH</h4>
             <ul class="core-feature-list">
@@ -9,5 +9,5 @@
                 @endforeach
             </ul>
         </div>
-    </div>
+    </details>
 @endif
