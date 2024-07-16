@@ -1,8 +1,8 @@
 @php
     use Illuminate\Support\Str;
 @endphp
-<div class="review-insights list-tab-content">
-    <button class="m-list-tab-head review-insights-tab" data-tab="review-insights">Reviews</button>
+<details class="review-insights list-tab-content">
+    <summary class="m-list-tab-head review-insights-tab" data-tab="review-insights">Reviews</summary>
     <div class="list-tab-container">
         <div class="what-user-say-container">
             <h4>What User‘s Say</h4>
@@ -58,4 +58,4 @@
             </div>
         @endif
     </div>
-</div>
+</details>

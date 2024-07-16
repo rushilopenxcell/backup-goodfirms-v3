@@ -1,5 +1,5 @@
-<div class="packages list-tab-content">
-    <button class="m-list-tab-head packages-tab" data-tab="packages">Packages</button>
+<details class="packages list-tab-content">
+    <summary class="m-list-tab-head packages-tab" data-tab="packages">Packages</summary>
     <div class="list-tab-container">
         @php
             $freeVersionAvailable = 0;
@@ -177,4 +177,4 @@
             @endif
         @endif
     </div>
-</div>
+</details>

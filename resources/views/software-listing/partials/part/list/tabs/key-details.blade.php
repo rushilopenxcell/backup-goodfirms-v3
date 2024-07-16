@@ -1,7 +1,7 @@
-<div class="key-details list-tab-content {{ empty($categoryFeaturesOptions) ? 'm-active active' : '' }}">
-    <button class="m-list-tab-head key-details-tab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}"
+<details class="key-details list-tab-content {{ empty($categoryFeaturesOptions) ? 'm-active active' : '' }}">
+    <summary class="m-list-tab-head key-details-tab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}"
             data-tab="key-details">Key Details
-    </button>
+    </summary>
     <div class="list-tab-container">
         <div class="licensing-support-wrapper">
             @if(!empty($software['target_industries']))
@@ -219,4 +219,4 @@
             @endif
         </div>
     </div>
-</div>
+</details>

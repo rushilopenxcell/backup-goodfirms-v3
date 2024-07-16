@@ -11,6 +11,9 @@
             @include('service-listing.partials.list.new_firm_box.header')
             @include('service-listing.partials.list.new_firm_box.description')
             @include('service-listing.partials.list.new_firm_box.services')
+            @if ($menu['category_id'] !== 6)
+                @include('service-listing.partials.list.new_firm_box.tabs')
+            @endif
             @include('service-listing.partials.list.new_firm_box.urls')
         </div>
     </li>
