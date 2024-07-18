@@ -550,8 +550,7 @@ class Listing extends App
             $companiesLocations         = Location::getCompanyLocation($companiesListIds, $sectionSlug, $slug);
             $serviceAndFocusPercentage  = ListingCompany::getServiceAndFocusPercentage($companiesListIds, $menu, $sectionSlug);
             $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$menu['category_id'])->get()->toArray();
-            //$reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $menu['category_id']);
-            $reviewSummaries            = [];
+            $reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $menu['category_id']);
             $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
             $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
 
@@ -629,8 +628,7 @@ class Listing extends App
             $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $childSlug, $countrySlug);
             $serviceAndFocusPercentage  = ListingCompany::getServiceAndFocusPercentage($companiesListIds, $menu, $sectionSlug);
             $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$menu['category_id'])->get()->toArray();
-            //$reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $menu['category_id']);
-            $reviewSummaries            = [];
+            $reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $menu['category_id']);
             $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
             $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
             $companyReviews = Review::whereIn('id', $reviewIds);
@@ -705,8 +703,7 @@ class Listing extends App
             $companiesLocations = Location::getIndustryCompanyLocation($companiesListIds);
             $serviceAndFocusPercentage  = ListingCompany::getIndustryServiceAndFocusPercentage($companiesListIds, $industryMenu);
             $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$industryMenu['category_id'])->get()->toArray();
-            //$reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $industryMenu['category_id']);
-            $reviewSummaries            = [];
+            $reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $industryMenu['category_id']);
             $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
             $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
             $companyReviews = Review::whereIn('id', $reviewIds);
