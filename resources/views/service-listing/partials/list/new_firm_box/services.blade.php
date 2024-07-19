@@ -2,9 +2,9 @@
     use Illuminate\Support\Str;
     use Illuminate\Support\Number;
 @endphp
-<div class="firm-information-wrapper">
+<div class="firm-information-wrapper {{ $company->total_reviews === 0 ? 'no-review-wrap' : '' }}">
     <div class="firm-information">
-        <div class="firm-services ">
+        <div class="firm-services">
             @if(!empty($company->hourly_rate))
                 <div class="firm-pricing custom_tooltip" data-content="<i>Hourly Rate</i>"
                      data-tooltip-position=".icon-wrapper">
@@ -34,7 +34,7 @@
                 </div>
             @endif
         </div>
-        @if (is_array($company->service_focus) && !empty($company->service_focus))
+        @if(is_array($company->service_focus) && !empty($company->service_focus))
             <div class="firm-focus-area">
                 @foreach($company->service_focus as $serviceFocus)
                     @php
@@ -111,7 +111,8 @@
             </div>
         </div>
     @endif
+
+    @if(!in_array($menu['category_id'], [5, 6, 11, 19], true) && in_array($menu['category_id'], [1, 2], true))
+        <button class="firm-less-more-button m-show-review-highlight" aria-label="View-more-info">View More +</button>
+    @endif
 </div>
-@if ($company->total_reviews > 0 || !empty($company->review_summary))
-    <button class="firm-less-more-button m-show-review-highlight" aria-label="View More Info">view more +</button>
-@endif
