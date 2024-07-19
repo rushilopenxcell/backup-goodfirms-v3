@@ -3,7 +3,7 @@
         <summary class="m-list-tab-head key-details-tab active" data-tab="key-details">Services</summary>
         <div class="list-tab-container">
             <div class="services-list-wrap">
-                <h4>Service Focus</h4>
+                <div class="heading">Service Focus</div>
                 <div class="firm-services-wrap">
                     <button type="button" class="service-active-btn">Mobile App Development</button>
                     <div class="company-services">
@@ -114,7 +114,7 @@
 {{--                <div class="no-focus-data">--}}
 {{--                    <p>NMG Technologies's exceptional IoT Development services give clients a considerable advantage over the competition.</p>--}}
 {{--                </div>--}}
-                <h4>Industry</h4>
+                <div class="heading">Industry</div>
                 <ul>
                     <li><div class="title">Accounting</div></li>
                     <li><div class="title">Airlines-aviation</div></li>
@@ -133,7 +133,7 @@
                 <div class="no-focus-data">
                     <p>NMG Technologies's exceptional IoT Development services give clients a considerable advantage over the competition.</p>
                 </div>
-{{--                <h4>Client Focus</h4>--}}
+{{--                <div class="heading">Client Focus</div>--}}
 {{--                <div class="client-focus-details">--}}
 {{--                    <div class="item-wrap">--}}
 {{--                        <div class="firm-focus-chart"><span class="firm-focus-item" style="width:20%"></span></div>--}}
@@ -155,7 +155,7 @@
         <summary class="m-list-tab-head user-say-tab" data-tab="user-say">What User's Say</summary>
         <div class="list-tab-container">
             <div class="what-user-say-container">
-                <h4>What User's Say</h4>
+                <div class="heading">What User's Say</div>
                 <div class="user-says-wrapper">
                     <div class="user-quote-wrapper">
                         <q class="quote">Impressive Communication and Quality of Work.</q>
@@ -182,7 +182,7 @@
                 </div>
             </div>
             <div class="review-strength-container">
-                <h4>What User's Like The Most</h4>
+                <div class="heading">What User's Like The Most</div>
                 <ul class="arrow-list">
                     <li>
                         Willingness to put in extra time to complete a milestone on time. Drive to constantly work to improve project and communication processes.
@@ -201,7 +201,7 @@
         <summary class="m-list-tab-head project-analytics-tab" data-tab="project-analytics">Project Analytics</summary>
         <div class="list-tab-container">
             <div class="project-analytics-wrap industry-wrap">
-                <h4>Project Industry</h4>
+                <div class="heading">Project Industry</div>
                 <div class="project-item-wrap">
                     <q class="user-summary">I was pleasantly surprised by their work style. Nowadays it's rare to meet such competent and pleasant specialists in terms</q>
                     <div class="item-list">
@@ -241,7 +241,7 @@
                 </div>
             </div>
             <div class="project-analytics-wrap cost-wrap">
-                <h4>Project Cost</h4>
+                <div class="heading">Project Cost</div>
                 <div class="project-item-wrap">
                     <q class="user-summary">According to GoodFirms the company has done maximum projects in the $10001 to $50000 price range.</q>
                     <div class="item-list">
@@ -265,7 +265,7 @@
                 </div>
             </div>
             <div class="project-analytics-wrap timeline-wrap">
-                <h4>Project Timeline</h4>
+                <div class="heading">Project Timeline</div>
                 <div class="project-item-wrap">
                     <q class="user-summary">The company’s average project completion time is 1 to 25 Weeks as per GoodFirms data.</q>
                     <div class="item-list">
@@ -293,7 +293,7 @@
         <summary class="m-list-tab-head portfolios-tab" data-tab="portfolios">Portfolios</summary>
         <div class="list-tab-container">
             <div class="key-client-wrap">
-                <h4>Key Clients</h4>
+                <div class="heading">Key Clients</div>
                 <ul>
                     <li>Nikon</li>
                     <li>RGP</li>
@@ -304,7 +304,7 @@
                 </ul>
             </div>
             <div class="portfolio-cards-wrap">
-                <h4>Portfolios</h4>
+                <div class="heading">Portfolios</div>
                 <div class="portfolio-cards">
                     <div class="portfolio-item">
                         <div class="portfolio-item-wrapper">

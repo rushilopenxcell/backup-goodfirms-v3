@@ -52,7 +52,7 @@
         @endif
     </div>
     @if(!empty($company->review_summary))
-        <div class="review-highlight-information">
+        <div class="review-highlight-information {{$menu['category_id'] !== 1?"m-hidden":""}}">
             <div class="review-summary-wrapper"><strong>Review Summary</strong> -
                 <span class="review-highlight">
                     @if($company->total_reviews <= 1)
@@ -83,7 +83,7 @@
             </div>
         </div>
     @elseif($company->total_reviews > 0)
-        <div class="review-highlight-information">
+        <div class="review-highlight-information {{$menu['category_id'] !== 1?"m-hidden":""}}">
             <div class="review-highlight-wrapper"><strong>Review Highlight</strong> -
                 <span class="review-highlight">
                     @if($company->total_reviews <= 1)
@@ -111,7 +111,12 @@
             </div>
         </div>
     @endif
+    @if ($company->total_reviews > 0 || !empty($company->review_summary))
+        @if( $menu['category_id'] !== 1)
+            <button class="review-more-btn" data-view-more="View More +" data-view-less="View Less -" aria-label="View More Info"></button>
+        @else
+            <button class="firm-less-more-button m-show-review-highlight " data-view-more="View More +" data-view-less="View Less -" aria-label="View More Info"></button>
+        @endif
+    @endif
 </div>
-@if ($company->total_reviews > 0 || !empty($company->review_summary))
-    <button class="firm-less-more-button m-show-review-highlight" aria-label="View More Info">view more +</button>
-@endif
+

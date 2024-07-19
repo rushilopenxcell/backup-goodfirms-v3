@@ -801,6 +801,9 @@ height: 34px;
 margin: 0;
 background: var(--background);
 }
+.review-more-btn,.review-less-btn{display: none;font-size: 15px;color: var(--primary);cursor: pointer;}
+.firm-less-more-button::after{content: attr(data-view-more);}
+.firm-less-button::after{content: attr(data-view-less);}
 .firm-less-button:hover,
 .firm-less-more-button:hover{background: #D8EAFD}
 .cta-wrapper.firm-wrapper {
@@ -1128,6 +1131,8 @@ color: var(--gray);
 .focus-percentage{font-weight:bold}
 .list-show-more{flex: 0 0 auto;cursor: pointer;width: 200px;height:47px;margin:auto 0;background: var(--background);border-radius: var(--border-radius);font-size: 14px;font-weight: bold;display: flex;align-items: center;justify-content: center;gap: 10px;}
 .list-show-more:hover{background: #D8EAFD;}
+.list-show-more::after{content: attr(data-view-more)}
+.list-show-more.open::after{content: attr(data-view-less)}
 .software-firm-service .firm-focus-chart{width:240px}
 
 #software-providers .latest-review-highlight{padding:0 20px 20px 20px}
@@ -1153,7 +1158,7 @@ ul.firm-list-tabs button:hover{color:var(--orange)}
 .pricing-column{display: flex;flex-direction: column;gap:10px}
 .pricing-entity.payment-frequency-section{gap:10px}
 .licensing-support-container ul, .packages ul {display: flex;gap:0px;position: relative;flex-direction: column;color: var(--gray);}
-.list-tab-content h4 {font-size: 16px;margin: 0;text-transform: uppercase;color: var(--secondary);}
+.list-tab-content .heading {font-size: 16px;margin: 0;text-transform: uppercase;color: var(--secondary);font-weight:600}
 .licensing-support-container ul li .title, .packages ul li .title,.industry-list-wrap ul li .title {position: relative;padding:10px 0 10px 26px;gap: 10px;align-items: center; display: flex;line-height:normal;flex-wrap: wrap;}
 .licensing-support-container ul li .title::before, .packages ul li .title::before ,.industry-list-wrap ul li .title::before{
 background: url('https://assets.goodfirms.co/images/lvgreenbgtrue.svg');content: "";height: 18px;width: 18px;position: absolute;left: 0;top:10px;background-repeat: no-repeat;}
@@ -1198,6 +1203,7 @@ background: url('https://assets.goodfirms.co/images/lvgreenbgtrue.svg');content:
 .addToCompareContainer label.disabled{opacity:0.5;cursor: default}
 .addToCompareContainer label input {height: 0;width: 0;opacity: 0;position: absolute;left: 0;cursor: pointer;}
 .addToCompareContainer label::before {content: "";width:18px;height: 18px;display: inline-block;border-radius: 2px;border:1px solid var(--gray);background: var(--white)}
+.addToCompareContainer label::after{content:'Add to Compare'}
 .addToCompareContainer label.checked::before {border-color: var(--primary);background: var(--primary);
 mask-image:url('data:image/svg+xml;charset=utf-8,<svg width="20px" height="20px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M14,0 C15.1045695,0 16,0.8954305 16,2 L16,14 C16,15.1045695 15.1045695,16 14,16 L2,16 C0.8954305,16 0,15.1045695 0,14 L0,2 C0,0.8954305 0.8954305,0 2,0 L14,0 Z M12.081,4 L6.586,9.4949 L4.091,7 L3,8.0909 L6.586,11.6767 L13.172,5.0909 L12.081,4 Z"></path></svg>');-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg width="20px" height="20px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M14,0 C15.1045695,0 16,0.8954305 16,2 L16,14 C16,15.1045695 15.1045695,16 14,16 L2,16 C0.8954305,16 0,15.1045695 0,14 L0,2 C0,0.8954305 0.8954305,0 2,0 L14,0 Z M12.081,4 L6.586,9.4949 L4.091,7 L3,8.0909 L6.586,11.6767 L13.172,5.0909 L12.081,4 Z"></path></svg>');mask-position:bottom;-webkit-mask-position:bottom;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;}
 .addToCompareContainer label.checked{border-radius: 2px}
@@ -1805,8 +1811,11 @@ max-width: max-content;
 width: 300px;
 gap: 8px;
 }
-    .review-highlight-text{width:100%}
-.firm-less-button,.firm-less-more-button {display: block;background: none;position: relative;bottom: 0;margin: 0 auto;height:auto}
+.review-highlight-information.m-hidden{display:none}
+.review-highlight-text{width:100%}
+.review-more-btn,.review-less-btn,.firm-less-button,.firm-less-more-button {display: block;background: none;position: relative;bottom: 0;margin: 0 auto;height:auto}
+.review-more-btn::after{content:attr(data-view-more);}
+.review-less-btn::after{content:attr(data-view-less)}
 .firm-less-button:hover, .firm-less-more-button:hover{background: none}
 .firm-urls {
 position: relative;

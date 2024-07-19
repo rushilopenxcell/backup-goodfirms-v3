@@ -6,7 +6,7 @@
         <div class="licensing-support-wrapper">
             @if(!empty($software['target_industries']))
                 <div class="industries-wrapper licensing-support-container">
-                    <h4>INDUSTRIES</h4>
+                    <div class="heading">INDUSTRIES</div>
                     <ul>
                         @foreach($software['target_industries'] as $industry)
                             <li class="{{ ($loop->iteration > 8 && count($software['target_industries']) > 8) ? 'hide' : '' }}">
@@ -26,7 +26,7 @@
 
             @if(!empty($software['licensing-model']) || !empty($software['Deployment']) || !empty($software['Devices Supported']))
                 <div class="licensing-wrapper licensing-support-container">
-                    <h4>LICENSING & DEPLOYMENT</h4>
+                    <div class="heading">LICENSING & DEPLOYMENT</div>
                     <ul>
                         @if(!empty($software['licensing-model']))
                             @if($software['licensing-model'] === 'proprietary')
@@ -102,7 +102,7 @@
                     <div class="support-training-wrapper licensing-support-container">
                         @if ($give_support === 1)
                             <div class="only-support-wrapper">
-                                <h4>SUPPORT</h4>
+                                <div class="heading">SUPPORT</div>
                                 <ul>
                                     @foreach($supports as $index => $support)
                                         @if(in_array($index, $selectedSupport, true))
@@ -165,7 +165,7 @@
                             @endphp
                             @if (!empty($selected_training))
                                 <div class="training-wrapper">
-                                    <h4>Training</h4>
+                                    <div class="heading">Training</div>
                                     <ul>
                                         @foreach($trainings as $training_key => $training)
                                             @if(in_array($training_key, $selected_training, true))
@@ -204,7 +204,7 @@
 
                 @if ($showKnowledge === 1)
                     <div class="knowledge-wrapper licensing-support-container">
-                        <h4>Knowledge Base</h4>
+                        <div class="heading">Knowledge Base</div>
                         <ul>
                             @foreach($knowledge_bases as $key => $knowledge)
                                 @if(!empty($knowledge['type']))

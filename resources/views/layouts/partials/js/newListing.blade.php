@@ -469,7 +469,6 @@
 
     $(document).on('click', '.open.list-show-more', function () {
         $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper').removeClass('show');
-        $(this).html('View More +');
         $(this).removeClass('open');
     });
     function makeUlLi(currentEle,targetDiv,targetClass,targetTab,targetText)
@@ -502,7 +501,6 @@
             targetShowElement.prepend(firmTabUl);
         }
         targetShowElement.addClass('show');
-        $(this).html('View Less -');
         $(this).addClass('open');
     });
 
@@ -527,15 +525,24 @@
         }
         targetShowElement.addClass('show');
         $(this).parents('.firm-wrapper').find('.review-highlight-information').addClass('show');
-        $(this).html('View Less -');
         $(this).addClass('firm-less-button').removeClass('firm-less-more-button');
     });
 
     $(document).on('click', '.firm-less-button', function () {
         $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper').removeClass('show');
-        $(this).html('View More +');
         $(this).addClass('firm-less-more-button').removeClass('firm-less-button');
     });
+
+    $(document).on('click', '.review-more-btn', function () {
+        $(this).parents('.firm-wrapper').find('.review-highlight-information').removeClass('m-hidden');
+        $(this).addClass('review-less-btn').removeClass('review-more-btn');
+    });
+
+    $(document).on('click', '.review-less-btn', function () {
+        $(this).parents('.firm-wrapper').find('.review-highlight-information').addClass('m-hidden');
+        $(this).addClass('review-more-btn').removeClass('review-less-btn');
+    });
+
 
     $(document).on('click', '.firm-list-tabs .tab-links', function(e) {
         $(this).parents('li.firm-wrapper').find('.list-tab-content').removeClass('active').removeClass('m-active').removeAttr('open');
