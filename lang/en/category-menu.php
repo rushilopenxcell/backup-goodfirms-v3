@@ -1016,7 +1016,7 @@ return [
             ],
             'Industries' => [
                 'Healthcare' => url('advertising-companies/healthcare'),
-                'Retail' => url('advertising-companies/real-estate'),
+                'Retail' => url('advertising-companies/retail'),
                 'Travel & Tourism' => url('advertising-companies/hospitality'),
                 'Finance' => url('advertising-companies/finance'),
                 'Real Estate' => url('advertising-companies/real-estate'),
