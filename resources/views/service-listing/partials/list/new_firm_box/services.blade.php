@@ -1,5 +1,8 @@
-@php use Illuminate\Support\Number; @endphp
-<div class="firm-information-wrapper {{$company->total_reviews==0?'no-review-wrap':''}}">
+@php
+    use Illuminate\Support\Str;
+    use Illuminate\Support\Number;
+@endphp
+<div class="firm-information-wrapper">
     <div class="firm-information">
         <div class="firm-services ">
             @if(!empty($company->hourly_rate))
@@ -48,7 +51,38 @@
             </div>
         @endif
     </div>
-    @if ($company->total_reviews > 0)
+    @if(!empty($company->review_summary))
+        <div class="review-highlight-information">
+            <div class="review-summary-wrapper"><strong>Review Summary</strong> -
+                <span class="review-highlight">
+                    @if($company->total_reviews <= 1)
+                        {{ $company->company_name }} has 1 review
+                        and {{ Number::format($company->final_average_rating, 1) }} ratings
+                    @else
+                        {{ $company->company_name }} has {{$company->total_reviews}} reviews
+                        and {{ Number::format($company->final_average_rating, 1) }} ratings
+                    @endif
+                </span>
+            </div>
+            <div class="review-summary-text">
+                @if(Str::wordCount(($summary = preg_replace('#<a.*?>([^>]*)</a>#i', '$1', $company->review_summary))) > config('global.new_listing_software_review_description_length', 35))
+                    @php
+                        $shortSummary = Str::words($summary, config('global.new_listing_software_review_description_length', 35), '');
+                        $remainingSummary = Str::substr($summary, Str::length($shortSummary));
+                    @endphp
+                    {!! $shortSummary !!}
+                    <span class="more-summary-text">
+                        {!! $remainingSummary !!}
+                    </span>
+                    <button class="read-more-summary" title="Read full review summary of {{ $company->company_name }}"
+                            aria-label="Read full review summary of {{ $company->company_name }}">...read more
+                    </button>
+                @else
+                    {!! $summary !!}
+                @endif
+            </div>
+        </div>
+    @elseif($company->total_reviews > 0)
         <div class="review-highlight-information">
             <div class="review-highlight-wrapper"><strong>Review Highlight</strong> -
                 <span class="review-highlight">
@@ -77,8 +111,7 @@
             </div>
         </div>
     @endif
-    @if ($menu['category_id'] !== 6)
-        <button class="firm-less-more-button m-show-review-highlight" aria-label="View-more-info">View More +</button>
-    @endif
 </div>
-
+@if ($company->total_reviews > 0 || !empty($company->review_summary))
+    <button class="firm-less-more-button m-show-review-highlight" aria-label="View More Info">view more +</button>
+@endif

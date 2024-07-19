@@ -550,6 +550,8 @@ class Listing extends App
             $companiesLocations         = Location::getCompanyLocation($companiesListIds, $sectionSlug, $slug);
             $serviceAndFocusPercentage  = ListingCompany::getServiceAndFocusPercentage($companiesListIds, $menu, $sectionSlug);
             $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$menu['category_id'])->get()->toArray();
+            //$reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $menu['category_id']);
+            $reviewSummaries            = [];
             $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
             $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
 
@@ -569,7 +571,7 @@ class Listing extends App
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
             $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
 
-            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations, $cities, $serviceAndFocusPercentage) {
+            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $reviewSummaries, $companiesLocations, $cities, $serviceAndFocusPercentage) {
 
                 $position += $index;
                 $profileUrl = route('company.profile', ['slug' => $company['slug']]);
@@ -587,6 +589,7 @@ class Listing extends App
                     'sponsor_profile_url' => $sponsorProfileUrl,
                     'description' => listing_company_description($directoryContent, $company, $menu),
                     'review' => !empty($companyReviews[$company['id']]) ? $companyReviews[$company['id']] : [],
+                    'review_summary' => !empty($reviewSummaries[$company['id']]) ? $reviewSummaries[$company['id']] : '',
                     'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company),
                     'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : []
                 ];
@@ -626,6 +629,8 @@ class Listing extends App
             $companiesLocations = Location::getCompanyLocation($companiesListIds, $sectionSlug, $childSlug, $countrySlug);
             $serviceAndFocusPercentage  = ListingCompany::getServiceAndFocusPercentage($companiesListIds, $menu, $sectionSlug);
             $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$menu['category_id'])->get()->toArray();
+            //$reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $menu['category_id']);
+            $reviewSummaries            = [];
             $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
             $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
             $companyReviews = Review::whereIn('id', $reviewIds);
@@ -644,7 +649,7 @@ class Listing extends App
             }
 
             $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
-            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations, $cities, $serviceAndFocusPercentage) {
+            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $reviewSummaries, $companiesLocations, $cities, $serviceAndFocusPercentage) {
 
                 $position += $index;
                 $profileUrl = route('company.profile', ['slug' => $company['slug']]);
@@ -662,6 +667,7 @@ class Listing extends App
                     'sponsor_profile_url' => $sponsorProfileUrl,
                     'description' => listing_company_description($directoryContent, $company, $menu),
                     'review' => !empty($companyReviews[$company['id']]) ? $companyReviews[$company['id']] : [],
+                    'review_summary' => !empty($reviewSummaries[$company['id']]) ? $reviewSummaries[$company['id']] : '',
                     'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company),
                     'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : []
                 ];
@@ -699,6 +705,8 @@ class Listing extends App
             $companiesLocations = Location::getIndustryCompanyLocation($companiesListIds);
             $serviceAndFocusPercentage  = ListingCompany::getIndustryServiceAndFocusPercentage($companiesListIds, $industryMenu);
             $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$industryMenu['category_id'])->get()->toArray();
+            //$reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $industryMenu['category_id']);
+            $reviewSummaries            = [];
             $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
             $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
             $companyReviews = Review::whereIn('id', $reviewIds);
@@ -711,7 +719,7 @@ class Listing extends App
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
             $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
 
-            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $companiesLocations, $industryMenu, $serviceAndFocusPercentage) {
+            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $reviewSummaries, $companiesLocations, $industryMenu, $serviceAndFocusPercentage) {
 
                 $position += $index;
                 $profileUrl = route('company.profile', ['slug' => $company['slug']]);
@@ -730,6 +738,7 @@ class Listing extends App
                     'sponsor_profile_url' => $sponsorProfileUrl,
                     'description' => listing_company_description($directoryContent, $company, $industryMenu),
                     'review' => (!empty($companyReviews[$company['id']])) ? $companyReviews[$company['id']] : [],
+                    'review_summary' => !empty($reviewSummaries[$company['id']]) ? $reviewSummaries[$company['id']] : '',
                     'location' => self::getIndustryListingCompanyLocation($companiesLocations, $company),
                     'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : []
                 ];
