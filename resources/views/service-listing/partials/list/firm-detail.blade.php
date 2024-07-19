@@ -1,4 +1,4 @@
-@if(in_array($menu['category_id'], [5, 6, 11, 19], true))
+@if (in_array($menu['category_id'], [5, 6, 11, 19], true))
     <li class="firm-wrapper js-firm-row" itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem"
         data-wrap-url="{{ route('modal.company.profile', ['slug' => $company->slug]) }}"
         data-param="{{ $company->slug }}" entity-name="{{ $company->company_name }}" entity-id="{{ $company->id }}">
