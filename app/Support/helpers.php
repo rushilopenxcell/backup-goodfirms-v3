@@ -9,6 +9,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use App\Support\ServiceFilters;
 use App\Http\Middleware\CheckSSO;
+use MongoDB\BSON\ObjectID;
 
 if (!function_exists('asset_url')) {
     /**
@@ -669,5 +670,37 @@ if(!function_exists('is_collection')) {
     function is_collection($param): bool
     {
         return ($param instanceof Collection);
+    }
+}
+
+if (!function_exists('isValidSoftwareId')) {
+    function isValidSoftwareId($value): bool
+    {
+        if ($value instanceof ObjectID) {
+            return true;
+        }
+        try {
+            new ObjectID($value);
+            return true;
+        } catch (Exception) {
+            return false;
+        }
+    }
+}
+
+if (!function_exists('isPositiveInteger')){
+    function isPositiveInteger($value): bool
+    {
+        if (is_int($value) && $value > 0) {
+            return true;
+        }
+
+        // Check if the value is a string containing only digits
+        if (is_string($value) && ctype_digit($value)) {
+            return true;
+        }
+
+        // If neither condition is met, return false
+        return false;
     }
 }
