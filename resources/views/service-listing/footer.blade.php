@@ -4,7 +4,7 @@
     $isRelatedService = (!empty($relatedCategories) || !empty($relatedLocations) || !empty($relatedIndustries));
     $isBuyersGuide = $isFaqs = false;
 
-    if (!empty($menu['description']))
+    if (!empty($menu['description']) && (isset($listingType) && $listingType !== 'industryListing'))
         $isBuyersGuide = true;
     elseif ((!empty($menu['question']) && !empty($menu['answer']))) {
 
@@ -61,7 +61,7 @@
 
 
 
-    @if(!empty( $menu['description'] ))
+    @if(!empty( $menu['description'] ) && (isset($listingType) && $listingType !== 'industryListing'))
         <section class="buyers-guide-wrapper {{ $buyersGuideClass }}">
             <div class="container">
                 <div class="nofollow buyers-guide-container">
