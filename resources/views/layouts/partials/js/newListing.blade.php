@@ -586,7 +586,7 @@
         }
     }, ".popoverContainer");
     $(document).on('click', '.view-all-industries', function () {
-        $(this).parents('ul').find('li.hide').removeClass('hide');
+        $(this).parents('.industry-list-wrap').find('li.hide').removeClass('hide');
         $(this).addClass('hide');
     });
     $(document).on('click', '.all-project-industries', function () {

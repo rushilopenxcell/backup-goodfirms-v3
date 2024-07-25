@@ -802,7 +802,7 @@ margin: 0;
 background: var(--background);
 }
 .review-more-btn,.review-less-btn{display: none;font-size: 15px;color: var(--primary);cursor: pointer;}
-.firm-less-more-button::after{content: attr(data-view-more);}
+.firm-less-more-button::after,.view-all-industries:after,.all-project-industries:after{content: attr(data-view-more)}
 .firm-less-button::after{content: attr(data-view-less);}
 .firm-less-button:hover,
 .firm-less-more-button:hover{background: #D8EAFD}

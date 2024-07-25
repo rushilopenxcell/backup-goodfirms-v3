@@ -2,7 +2,7 @@
     <summary class="m-list-tab-head project-analytics-tab" data-tab="project-analytics">Project Analytics</summary>
     <div class="list-tab-container">
         <div class="project-analytics-wrap industry-wrap">
-            <h4>Project Industry</h4>
+            <div class="heading">Project Industry</div>
             <div class="project-item-wrap">
                 <q class="user-summary">I was pleasantly surprised by their work style. Nowadays it's rare to meet such competent and pleasant specialists in terms</q>
                 <div class="item-list">
@@ -24,7 +24,7 @@
                     </div>
                     <div class="item-wrap">
                         <div class="firm-focus-chart"><span class="firm-focus-item" style="width:30%"></span></div>
-                        <div class="focus-percentage">Healthcare & Medical - 16.9% <button type="button" aria-label="all-projects-ind" class="all-project-industries">+3 more</button></div>
+                        <div class="focus-percentage">Healthcare & Medical - 16.9% <button type="button" aria-label="all-projects-ind" class="all-project-industries" data-view-more="+3 more"></button></div>
                     </div>
                     <div class="item-wrap hide">
                         <div class="firm-focus-chart"><span class="firm-focus-item" style="width:30%"></span></div>
@@ -42,7 +42,7 @@
             </div>
         </div>
         <div class="project-analytics-wrap cost-wrap">
-            <h4>Project Cost</h4>
+            <div class="heading">Project Cost</div>
             <div class="project-item-wrap">
                 <q class="user-summary">According to GoodFirms the company has done maximum projects in the $10001 to $50000 price range.</q>
                 <div class="item-list">
@@ -66,7 +66,7 @@
             </div>
         </div>
         <div class="project-analytics-wrap timeline-wrap">
-            <h4>Project Timeline</h4>
+            <div class="heading">Project Timeline</div>
             <div class="project-item-wrap">
                 <q class="user-summary">The company’s average project completion time is 1 to 25 Weeks as per GoodFirms data.</q>
                 <div class="item-list">

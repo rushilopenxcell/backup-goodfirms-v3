@@ -4,6 +4,7 @@ use App\Models\IndustryMenu;
 use App\Models\Listing;
 use App\Models\Menu;
 use App\Models\TopServiceKeyword;
+use App\Support\ArrayUtility;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -145,6 +146,25 @@ if (!function_exists('listing_top_services')) {
         }
 
         return $services;
+    }
+}
+
+if(!function_exists('get_visible_services')) {
+
+    function get_visible_services($services): array
+    {
+        if (is_array($services) && !empty($services)) {
+            return ArrayUtility::extract($services, '{n}.{n}[is_show=true]');
+        }
+
+        return [];
+    }
+}
+
+if(!function_exists('is_listing_tab_enable')) {
+    function is_listing_tab_enable($menu, $company): bool
+    {
+        return ($company->sponsor_type > 0) && in_array($menu['category_id'], config('global.listing_tab_categories', []), true);
     }
 }
 

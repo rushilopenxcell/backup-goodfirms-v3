@@ -1,3 +1,4 @@
+@php use Illuminate\Support\Str; @endphp
 <details class="key-details list-tab-content {{ empty($categoryFeaturesOptions) ? 'm-active active' : '' }}">
     <summary class="m-list-tab-head key-details-tab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}"
             data-tab="key-details">Key Details</summary>
@@ -12,9 +13,10 @@
                                 <div class="title">
                                     {{ Str::ucfirst($industry) }}
                                     @if($loop->iteration === 8 && count($software['target_industries']) > 8)
-                                        <button type="button" aria-label="view-all-industries" class="view-all-industries">
-                                            +{{ (count($software['target_industries']) - 8) }} {{ Str::plural('Industry', (count($software['target_industries']) - 8)) }}
-                                        </button>
+                                        @php
+                                            $showMoreLabel = '+' . (count($software['target_industries']) - 8) . ' ' . Str::plural('Industry', (count($software['target_industries']) - 8));
+                                        @endphp
+                                        <button type="button" aria-label="{{ $showMoreLabel }}" class="view-all-industries" data-view-more="{{ $showMoreLabel }}"></button>
                                     @endif
                                 </div>
                             </li>

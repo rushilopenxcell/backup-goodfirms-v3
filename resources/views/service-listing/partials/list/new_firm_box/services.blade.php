@@ -34,25 +34,44 @@
                 </div>
             @endif
         </div>
-        @if(is_array($company->service_focus) && !empty($company->service_focus))
-            <div class="firm-focus-area">
-                @foreach($company->service_focus as $serviceFocus)
-                    @php
-                        $percentage = ($company->sponsor_type > 0) ? (($serviceFocus['percentage'] < 30) ? $serviceFocus['percentage'] + 20 : $serviceFocus['percentage']) : $serviceFocus['percentage'];
-                    @endphp
-                    <div class="firm-focus-area-wrapper">
-                        <div class="firm-focus-chart">
-                            <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
+        @if(!is_listing_tab_enable($menu, $company))
+            @if (is_array($company->service_focus) && !empty($company->service_focus))
+                <div class="firm-focus-area">
+                    @foreach($company->service_focus as $serviceFocus)
+                        @php
+                            $percentage = ($company->sponsor_type > 0) ? (($serviceFocus['percentage'] < 30) ? $serviceFocus['percentage'] + 20 : $serviceFocus['percentage']) : $serviceFocus['percentage'];
+                        @endphp
+                        <div class="firm-focus-area-wrapper">
+                            <div class="firm-focus-chart">
+                                <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
+                            </div>
+                            <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}
+                            </div>
                         </div>
-                        <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}
+                    @endforeach
+                </div>
+            @endif
+        @else
+            @if(!empty($companyServiceFocus = get_visible_services($company->service_focus)))
+                <div class="firm-focus-area">
+                    @foreach($companyServiceFocus as $serviceFocus)
+                        @php
+                            $percentage = ($company->sponsor_type > 0) ? (($serviceFocus['percentage'] < 30) ? $serviceFocus['percentage'] + 20 : $serviceFocus['percentage']) : $serviceFocus['percentage'];
+                        @endphp
+                        <div class="firm-focus-area-wrapper">
+                            <div class="firm-focus-chart">
+                                <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
+                            </div>
+                            <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}
+                            </div>
                         </div>
-                    </div>
-                @endforeach
-            </div>
+                    @endforeach
+                </div>
+            @endif
         @endif
     </div>
     @if(!empty($company->review_summary))
-        <div class="review-highlight-information {{$menu['category_id'] !== 1?"m-hidden":""}}">
+        <div class="review-highlight-information {{ !is_listing_tab_enable($menu, $company) ? "m-hidden" : "" }}">
             <div class="review-summary-wrapper"><strong>Review Summary</strong> -
                 <span class="review-highlight">
                     @if($company->total_reviews <= 1)
@@ -83,7 +102,7 @@
             </div>
         </div>
     @elseif($company->total_reviews > 0)
-        <div class="review-highlight-information {{$menu['category_id'] !== 1?"m-hidden":""}}">
+        <div class="review-highlight-information {{ !is_listing_tab_enable($menu, $company) ? "m-hidden" : "" }}">
             <div class="review-highlight-wrapper"><strong>Review Highlight</strong> -
                 <span class="review-highlight">
                     @if($company->total_reviews <= 1)
@@ -112,10 +131,14 @@
         </div>
     @endif
     @if ($company->total_reviews > 0 || !empty($company->review_summary))
-        @if( $menu['category_id'] !== 1)
+        @if(!is_listing_tab_enable($menu, $company))
             <button class="review-more-btn" data-view-more="View More +" data-view-less="View Less -" aria-label="View More Info"></button>
         @else
-            <button class="firm-less-more-button m-show-review-highlight " data-view-more="View More +" data-view-less="View Less -" aria-label="View More Info"></button>
+            <button class="firm-less-more-button m-show-review-highlight" data-view-more="View More +" data-view-less="View Less -" aria-label="View More Info"></button>
+        @endif
+    @else
+        @if(is_listing_tab_enable($menu, $company))
+            <button class="firm-less-more-button m-show-review-highlight" data-view-more="View More +" data-view-less="View Less -" aria-label="View More Info"></button>
         @endif
     @endif
 </div>

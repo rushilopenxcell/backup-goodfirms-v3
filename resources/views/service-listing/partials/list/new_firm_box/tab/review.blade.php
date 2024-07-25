@@ -2,7 +2,7 @@
     <summary class="m-list-tab-head user-say-tab" data-tab="user-say">What User's Say</summary>
     <div class="list-tab-container">
         <div class="what-user-say-container">
-            <h4>What User's Say</h4>
+            <div class="heading">What User's Say</div>
             <div class="user-says-wrapper">
                 <div class="user-quote-wrapper">
                     <q class="quote">Impressive Communication and Quality of Work.</q>
@@ -29,7 +29,7 @@
             </div>
         </div>
         <div class="review-strength-container">
-            <h4>What User's Like The Most</h4>
+            <div class="heading">What User's Like The Most</div>
             <ul class="arrow-list">
                 <li>
                     Willingness to put in extra time to complete a milestone on time. Drive to constantly work to improve project and communication processes.

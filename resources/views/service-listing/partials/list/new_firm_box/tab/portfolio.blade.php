@@ -2,7 +2,7 @@
     <summary class="m-list-tab-head portfolios-tab" data-tab="portfolios">Portfolios</summary>
     <div class="list-tab-container">
         <div class="key-client-wrap">
-            <h4>Key Clients</h4>
+            <div class="heading">Key Clients</div>
             <ul>
                 <li>Nikon</li>
                 <li>RGP</li>
@@ -13,7 +13,7 @@
             </ul>
         </div>
         <div class="portfolio-cards-wrap">
-            <h4>Portfolios</h4>
+            <div class="heading">Portfolios</div>
             <div class="portfolio-cards">
                 <div class="portfolio-item">
                     <div class="portfolio-item-wrapper">
