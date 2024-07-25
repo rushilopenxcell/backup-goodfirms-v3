@@ -27,6 +27,7 @@ use App\Notifications\User\ReviewSubmitted as UserReviewNotification;
 use App\Notifications\Admin\ReviewSubmitted as AdminReviewNotification;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\DB;
+use MongoDB\BSON\ObjectId;
 
 class ServiceReviewController extends Controller
 {
@@ -40,23 +41,7 @@ class ServiceReviewController extends Controller
             $current_userId = CheckSSO::user()->id;
 
         if ($id) {
-            if (ctype_digit($id)) {
-                $company = CompanyProfile::where('is_active', true)->where('id', $id)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating', 'user_id']);
-                if ($company && $current_userId) {
-                    if ($company->user_id == $current_userId)
-                        return redirect()->route('writeReview')->with('error', trans('messages.reviewing_own_company'));
-                    $reviewRecord = CheckSSO::user()->companyReview($company->id)->first(['id','publish_status']);
-                    if(!is_null($reviewRecord))
-                    {
-                        if($reviewRecord->publish_status == 0)
-                            return redirect()->route('company.review.updateForm', ['id' => $reviewRecord->id]);
-                        else if($reviewRecord->publish_status == 1)
-                            return redirect()->route('writeReview')->with('error', trans('messages.company_review_publish'));
-                        else
-                            return redirect()->route('writeReview')->with('error', trans('messages.company_review_reject'));
-                    }
-                }
-            } else {
+            if (isValidSoftwareId($id)) {
                 $software = Software::where('is_active', true)->where('_id', $id)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average', 'user_id']);
                 if ($software && $current_userId) {
                     if ($software->user_id == $current_userId)
@@ -73,6 +58,25 @@ class ServiceReviewController extends Controller
                     }
                 }
             }
+            else if (isPositiveInteger($id)) {
+                $company = CompanyProfile::where('is_active', true)->where('id', $id)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating', 'user_id']);
+                if ($company && $current_userId) {
+                    if ($company->user_id == $current_userId)
+                        return redirect()->route('writeReview')->with('error', trans('messages.reviewing_own_company'));
+                    $reviewRecord = CheckSSO::user()->companyReview($company->id)->first(['id','publish_status']);
+                    if(!is_null($reviewRecord))
+                    {
+                        if($reviewRecord->publish_status == 0)
+                            return redirect()->route('company.review.updateForm', ['id' => $reviewRecord->id]);
+                        else if($reviewRecord->publish_status == 1)
+                            return redirect()->route('writeReview')->with('error', trans('messages.company_review_publish'));
+                        else
+                            return redirect()->route('writeReview')->with('error', trans('messages.company_review_reject'));
+                    }
+                }
+            }
+            else
+                return redirect(route('writeReview'))->with('error', 'Profile not found.');
 
             if (empty($company) && empty($software))
                 return redirect(route('writeReview'))->with('error', 'Profile not found.');
@@ -116,7 +120,7 @@ class ServiceReviewController extends Controller
         $current_userId = CheckSSO::user()->id;
         $review = NULL;
 
-        if (ctype_digit($companyId)) {
+        if (isPositiveInteger($companyId)) {
 
             $company = CompanyProfile::where('is_active', true)->where('id', $companyId)->first(['id', 'company_name', 'tagline', 'slug', 'company_pic', 'total_reviews', 'final_average_rating', 'user_id']);
             if ($company == null)
@@ -152,9 +156,9 @@ class ServiceReviewController extends Controller
             $review = Review::where('id', $id)->where('user_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
             if (is_null($review)) {
 
-                if (!ctype_digit($id) && CompanyReviewerEmail::where('review_id', 0)->where('token', base64_decode($id))->doesntExist())
+                if (!isPositiveInteger($id) && CompanyReviewerEmail::where('review_id', 0)->where('token', base64_decode($id))->doesntExist())
                     return redirect()->route('company.review.add', ['companyId' => $company->id])->with('error', 'Invalid token');
-                else if (ctype_digit($id))
+                else if (isPositiveInteger($id))
                     return redirect()->route('company.review.add', ['companyId' => $company->id])->with('error', 'Invalid ID');
                 else {
 
@@ -198,7 +202,7 @@ class ServiceReviewController extends Controller
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
         $companyId = $review['company_profile_id'];
-        if (ctype_digit($companyId)) {
+        if (isPositiveInteger($companyId)) {
 
             $company = Review::checkCompany($companyId, $user->id);
             if ($company == null)
@@ -244,20 +248,7 @@ class ServiceReviewController extends Controller
         $company = $software = [];
         $softwareId = $companyId = '';
 
-        if (ctype_digit($id)) {
-
-            $review = Review::where('id', $id)->where('user_id', $current_userId)->where('publish_status', 0)->first();
-            if ($review == null)
-                return redirect(route('writeReview'))->with('error', 'Invalid review');
-
-            $companyId = $review['company_profile_id'];
-            $company = Review::checkCompany($companyId, $current_userId);
-
-            if ($company == null)
-                return redirect(route('writeReview'))->with('error', 'Profile not found');
-
-        } else {
-
+        if (isValidSoftwareId($id)){
             $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
             if ($review == null)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
@@ -271,9 +262,22 @@ class ServiceReviewController extends Controller
             if ($software == null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
         }
+        else if (isPositiveInteger($id)) {
+            $review = Review::where('id', $id)->where('user_id', $current_userId)->where('publish_status', 0)->first();
+            if ($review == null)
+                return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+            $companyId = $review['company_profile_id'];
+            $company = Review::checkCompany($companyId, $current_userId);
+
+            if ($company == null)
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
+        }
+        else
+            return redirect(route('writeReview'))->with('error', 'Profile not found.');
 
         if (empty($company) && empty($software))
-            return redirect(route('writeReview'))->with('error', 'Profile not found/software');
+            return redirect(route('writeReview'))->with('error', 'Profile not found');
 
         $countries = Country::all('iso2', 'short_name')->pluck('short_name', 'iso2')->toArray();
         $country_list = [];
@@ -303,19 +307,7 @@ class ServiceReviewController extends Controller
             $user->save();
         }
 
-        if (ctype_digit($id)) {
-
-            $review = Review::where('id', $id)->where('user_id', $current_userId)->where('publish_status', 0)->first();
-            if ($review == null)
-                return redirect(route('writeReview'))->with('error', 'Invalid review');
-
-            $companyId = $review['company_profile_id'];
-            $company = Review::checkCompany($companyId, $current_userId);
-
-            if ($company == null)
-                return redirect(route('writeReview'))->with('error', 'Profile not found');
-        } else {
-
+        if (isValidSoftwareId($id)) {
             $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
             if ($review == null)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
@@ -329,6 +321,20 @@ class ServiceReviewController extends Controller
             if ($software == null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
         }
+        else if (isPositiveInteger($id)) {
+            $review = Review::where('id', $id)->where('user_id', $current_userId)->where('publish_status', 0)->first();
+            if ($review == null)
+                return redirect(route('writeReview'))->with('error', 'Invalid review');
+
+            $companyId = $review['company_profile_id'];
+            $company = Review::checkCompany($companyId, $current_userId);
+
+            if ($company == null)
+                return redirect(route('writeReview'))->with('error', 'Profile not found');
+        }
+        else
+            return redirect(route('writeReview'))->with('error', 'Profile not found.');
+
 
         if (empty($company) && empty($software))
             return redirect(route('writeReview'))->with('error', 'Profile not found/software');
@@ -367,7 +373,7 @@ class ServiceReviewController extends Controller
         $token = null;
         $data = $request->all();
 
-        if (ctype_digit($id)) {
+        if (isPositiveInteger($id)) {
 
             $review = Review::where('id', $id)->where('user_id', CheckSSO::user()->id)->where('publish_status', 0)->first();
             if (is_null($review))
