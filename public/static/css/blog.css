@@ -262,6 +262,7 @@ blockquote {background: #fff9f6;page-break-inside: avoid;padding: 12px 30px 13px
 .openPopupModal .popup-body p{margin:0;line-height:normal}
 .openPopupModal .popup-body a{position:relative;line-height:normal}
 .openPopupModal .popup-body a:after{content: "|";color: var(--primary);position:absolute;right: -10px;;}
+.openPopupModal .popup-body li a:after{display:none;}
 .openPopupModal .popup-body p:last-child a:after{display: none}
 .openPopupModal.show{display:block}
 .openPopup{white-space: nowrap}
