@@ -163,9 +163,24 @@ if(!function_exists('get_visible_services')) {
 }
 
 if(!function_exists('is_listing_tab_enable')) {
-    function is_listing_tab_enable($menu, $company): bool
+    function is_listing_tab_enable($menu, $company, $disableTabs = false): bool
     {
-        return ($company->sponsor_type > 0) && in_array($menu['category_id'], config('global.listing_tab_categories', []), true);
+        if(is_object($company)) {
+            $company = $company->toArray();
+        }
+
+        return (
+                    (
+                        array_key_exists('sponsor_type', $company) && $company['sponsor_type'] > 0 &&
+                        (
+                            (
+                                array_key_exists('tabs', $company) && !empty($company['tabs'])
+                            ) ||
+                            $disableTabs
+                        )
+                    ) &&
+                    in_array($menu['category_id'], config('global.listing_tab_categories', []), true)
+            );
     }
 }
 

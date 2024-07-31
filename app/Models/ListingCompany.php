@@ -2,10 +2,8 @@
 
 namespace App\Models;
 
-use App\Support\ArrayUtility;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
-use Symfony\Component\VarDumper\VarDumper;
 
 class ListingCompany extends App
 {
@@ -30,12 +28,12 @@ class ListingCompany extends App
         'review',
         'review_summary',
         'location',
+        'new_key_clients',
         'service_focus',
-        'industries',
-        'clients'
+        'tabs'
     ];
 
-    public static function getNonSponsorCompaniesServiceAndFocusPercentage(array $companiesListIds = [], array|Menu $menu = [], bool $isOnlyParent = false): array
+    public static function getNonSponsorCompaniesServiceAndFocusPercentage(array $companiesListIds = [], array|Menu|IndustryMenu $menu = [], bool $isOnlyParent = false): array
     {
         if ($isOnlyParent) {
             $percentage = UsersFocus::select([
@@ -83,7 +81,7 @@ class ListingCompany extends App
         return $percentage->groupBy('company_profile_id')->toArray();
     }
 
-    public static function getSponsorCompaniesServiceAndFocusPercentage(array $sponsorCompaniesIds = [], array|Menu $menu = [], bool $isOnlyParent = false): array
+    public static function getSponsorCompaniesServiceAndFocusPercentage(array $sponsorCompaniesIds = [], array|Menu|IndustryMenu $menu = [], bool $isOnlyParent = false): array
     {
         $allCompaniesServiceAndFocus = UsersFocus::select([
                 'users_foci.company_profile_id',
@@ -99,8 +97,17 @@ class ListingCompany extends App
             ->leftJoin('foci', function ($join) {
                 $join->on('foci.id', '=', 'users_foci.focus_id');
             })
-            ->whereIn('users_foci.company_profile_id', $sponsorCompaniesIds)
-            ->orderByRaw('`users_foci`.`is_parent` DESC, FIELD(`users_foci`.`category_id`,' . $menu['category_id'] . ') DESC, FIELD(`users_foci`.`focus_id`,' . (($menu['is_child']) ? $menu['parent_focus_id'] : $menu['focus_id']) . ') DESC, `users_foci`.`percentage` DESC')
+            ->whereIn('users_foci.company_profile_id', $sponsorCompaniesIds);
+
+        if(is_object($menu) && class_basename($menu) === 'IndustryMenu') {
+            $allCompaniesServiceAndFocus = $allCompaniesServiceAndFocus
+                ->orderByRaw('`users_foci`.`is_parent` DESC, FIELD(`users_foci`.`category_id`,' . $menu['category_id'] . ') DESC, `users_foci`.`percentage` DESC');
+        } else {
+            $allCompaniesServiceAndFocus = $allCompaniesServiceAndFocus
+                ->orderByRaw('`users_foci`.`is_parent` DESC, FIELD(`users_foci`.`category_id`,' . $menu['category_id'] . ') DESC, FIELD(`users_foci`.`focus_id`,' . (($menu['is_child']) ? $menu['parent_focus_id'] : $menu['focus_id']) . ') DESC, `users_foci`.`percentage` DESC');
+        }
+
+        $allCompaniesServiceAndFocus = $allCompaniesServiceAndFocus
             ->get()
             ->groupBy(['company_profile_id', 'category_id'])
             ->toArray();
@@ -122,7 +129,7 @@ class ListingCompany extends App
         });
     }
 
-    public static function getServiceAndFocusPercentage(array $companiesListIds = [], array $sponsorCompaniesIds = [], array|Menu $menu = [], string $sectionSlug = ''): array
+    public static function getServiceAndFocusPercentage(array $companiesListIds = [], array $sponsorCompaniesIds = [], array|Menu|IndustryMenu $menu = [], string $sectionSlug = ''): array
     {
         $isOnlyParent = false;
         if (($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city') && $menu['is_child'] === 0) {
@@ -143,25 +150,5 @@ class ListingCompany extends App
         }
 
         return self::getNonSponsorCompaniesServiceAndFocusPercentage($companiesListIds, $menu, $isOnlyParent);
-    }
-
-    public static function getIndustryServiceAndFocusPercentage(array $companiesListIds = [], array|IndustryMenu $menu = []): array
-    {
-        $percentage = UsersFocus::select([
-            'users_foci.company_profile_id',
-            'categories.name as name',
-            'users_foci.percentage'
-        ])
-            ->leftJoin('categories', function ($join) {
-                $join->on('categories.id', '=', 'users_foci.category_id');
-            })
-            ->whereIn('users_foci.company_profile_id', $companiesListIds)
-            ->where([
-                'users_foci.category_id' => $menu['category_id'],
-                'users_foci.is_parent' => 1
-            ])
-            ->get();
-
-        return $percentage->groupBy('company_profile_id')->toArray();
     }
 }

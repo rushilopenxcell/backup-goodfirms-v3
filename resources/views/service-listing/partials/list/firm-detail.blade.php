@@ -11,7 +11,7 @@
             @include('service-listing.partials.list.new_firm_box.header')
             @include('service-listing.partials.list.new_firm_box.description')
             @include('service-listing.partials.list.new_firm_box.services')
-            @if(!in_array($menu['category_id'], config('global.listing_popup_categories', []), true) && in_array($menu['category_id'], config('global.listing_tab_categories', []), true))
+            @if(is_listing_tab_enable($menu, $company))
                 @include('service-listing.partials.list.new_firm_box.tab.index')
             @endif
             @include('service-listing.partials.list.new_firm_box.urls')

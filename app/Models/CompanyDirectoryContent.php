@@ -4,10 +4,10 @@ namespace App\Models;
 
 class CompanyDirectoryContent extends App
 {
-    public static function getParentChildDirectoryContent($companiesListIds, $categoryId, $slug, $focusId, $parentFocusId = 0)
+    public static function getParentChildDirectoryContent($companiesListIds, $categoryId, $slug, $focusId, $parentFocusId = 0): array
     {
         $directoryContent = [];
-        $parentDirectoryContent = CompanyDirectoryContent::whereIn('company_profile_id', $companiesListIds)
+        $parentDirectoryContent = self::whereIn('company_profile_id', $companiesListIds)
             ->where([
                 ['category_id', $categoryId],
                 ['is_parent', 1]
@@ -20,9 +20,9 @@ class CompanyDirectoryContent extends App
 
         if (!empty($slug)) {
 
-            if ($parentFocusId == 0) {
+            if ($parentFocusId === 0) {
 
-                $childDirectoryContent = CompanyDirectoryContent::whereIn('company_profile_id', $companiesListIds)
+                $childDirectoryContent = self::whereIn('company_profile_id', $companiesListIds)
                     ->where([
                         ['category_id', $categoryId],
                         ['is_parent', 0],
@@ -33,7 +33,7 @@ class CompanyDirectoryContent extends App
                     ->toArray();
             } else {
 
-                $childDirectoryContent = CompanyDirectoryContent::whereIn('company_profile_id', $companiesListIds)
+                $childDirectoryContent = self::whereIn('company_profile_id', $companiesListIds)
                     ->where([
                         ['category_id', $categoryId],
                         ['is_parent', 0],

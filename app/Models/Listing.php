@@ -7,6 +7,7 @@ use App\Support\ArrayUtility;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Symfony\Component\VarDumper\VarDumper;
 
 class Listing extends App
 {
@@ -234,7 +235,7 @@ class Listing extends App
                     ->simplePaginate($limit)
                     ->toArray();
 
-                return self::generateListingResponse(true, $companiesList, $menu, $sectionSlug, $slug);
+                return self::generateListingResponse('main', $companiesList, $menu, $sectionSlug, $slug);
             }
         }
 
@@ -360,7 +361,7 @@ class Listing extends App
                     ->simplePaginate($limit)
                     ->toArray();
 
-                return self::generateListingResponse(false, $companiesList, $menu, $sectionSlug, $slug, $childSlug);
+                return self::generateListingResponse('child', $companiesList, $menu, $sectionSlug, $slug, $childSlug);
             }
         }
 
@@ -411,7 +412,7 @@ class Listing extends App
                     ->simplePaginate($limit)
                     ->toArray();
 
-                return self::optimizeIndustryListCompaniesList($industryMenu, $companiesList);
+                return self::generateListingResponse('industry', $companiesList, $industryMenu);
             }
         }
 
@@ -529,21 +530,21 @@ class Listing extends App
         return '';
     }
 
-    protected static function generateListingResponse(bool $isParent, $companiesList, $menu, $sectionSlug, $slug, $childSlug = ''): array
+    protected static function generateListingResponse(string $menuType, $companiesList, $menu, $sectionSlug = '', $slug = '', $childSlug = ''): array
     {
         if (!empty($companiesList['data'])) {
 
             $pageNo = $companiesList['current_page'] ?? 0;
             $limitNo = $companiesList['per_page'] ?? 0;
             $position = ($pageNo * $limitNo) - $limitNo + 1;
-            $cities = [];
+            $cities = $tabs = [];
 
             [
                 'companiesList' => $companiesList,
                 'sponsorCompaniesIds' => $sponsorCompaniesIds,
                 'companiesListIds' => $companiesListIds,
                 'topReviewId' => $topReviewId
-            ] = self::optimizeAndExtractCompaniesList($companiesList);
+            ] = self::optimizeAndExtractCompaniesList($menu, $companiesList);
 
 
             $serviceAndFocusPercentage  = ListingCompany::getServiceAndFocusPercentage($companiesListIds, $sponsorCompaniesIds, $menu, $sectionSlug);
@@ -553,15 +554,22 @@ class Listing extends App
             $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
             $companyReviews             = Review::whereIn('id', $reviewIds);
 
-            if($isParent) {
+            if($menuType === 'main') {
                 $sponsorCompanyUrls     = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['focus_id']);
                 $directoryContent       = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id']);
                 $companiesLocations     = Location::getCompanyLocation($companiesListIds, $sectionSlug, $slug);
-            } else {
+            } elseif($menuType === 'child') {
                 $countrySlug            = $companiesList['countrySlug'] ?? '';
                 $sponsorCompanyUrls     = CompanyLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['focus_id'], $menu['parent_focus_id']);
                 $directoryContent       = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], $slug, $menu['focus_id'], $menu['parent_focus_id']);
                 $companiesLocations     = Location::getCompanyLocation($companiesListIds, $sectionSlug, $childSlug, $countrySlug);
+            } elseif($menuType === 'industry') {
+                $sponsorCompanyUrls         = IndustryLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $menu['category_id'], $menu['industry_id']);
+                $directoryContent           = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $menu['category_id'], '', 0);
+                $companiesLocations         = Location::getIndustryCompanyLocation($companiesListIds);
+
+            } else {
+                $sponsorCompanyUrls = $directoryContent = $companiesLocations = [];
             }
 
             if(!empty($selectedReviewId)) {
@@ -573,10 +581,12 @@ class Listing extends App
             $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
 
             if($companiesList['isSponsorCompanyExists'] === true && in_array($menu['category_id'], config('global.listing_tab_categories', []), true)) {
-                $industries = CompanyIndustry::getListingCompanyIndustries($sponsorCompaniesIds);
-                $clients    = CompanyClient::getListingCompanyClients($sponsorCompaniesIds);
-            } else {
-                $industries = $clients = [];
+                $tabs = [
+                    'industries' => CompanyIndustry::getListingCompanyIndustries($sponsorCompaniesIds),
+                    'clients' => CompanyClient::getListingCompanyClients($sponsorCompaniesIds),
+                    'portfolios' => CompanyPortfolio::getListingCompanyPortfolioAndAnalytics($sponsorCompaniesIds),
+                    'reviews' => Review::getListingCompanyReviews($sponsorCompaniesIds),
+                ];
             }
 
             if ($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city') {
@@ -585,16 +595,26 @@ class Listing extends App
                 $cities = City::whereIn('id', $citiesIds)->pluck('city', 'id')->toArray();
             }
 
-            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($companiesList, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $reviewSummaries, $companiesLocations, $cities, $serviceAndFocusPercentage, $industries, $clients) {
+            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($companiesList, $menuType, $menu, $sectionSlug, $position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $reviewSummaries, $companiesLocations, $cities, $serviceAndFocusPercentage, $tabs) {
 
                 $position += $index;
                 $profileUrl = route('company.profile', ['slug' => $company['slug']]);
 
                 if ($company['sponsor_type'] > 0) {
-                    $sponsorProfileUrl = sponsor_company_url($company['id'], $menu['focus_id'], $menu['parent_focus_id'], $sponsorCompanyUrls, $company['website']);
+                    if($menuType === 'industry') {
+                        $sponsorProfileUrl = $sponsorCompanyUrls[$company['id']] ?? $company['website'];
+                    } else {
+                        $sponsorProfileUrl = sponsor_company_url($company['id'], $menu['focus_id'], $menu['parent_focus_id'], $sponsorCompanyUrls, $company['website']);
+                    }
                 }
                 else {
                     $sponsorProfileUrl = $profileUrl;
+                }
+
+                if($menuType === 'industry') {
+                    $location = self::getIndustryListingCompanyLocation($companiesLocations, $company);
+                } else {
+                    $location = self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company);
                 }
 
                 $extraParameters = [
@@ -604,86 +624,27 @@ class Listing extends App
                     'description' => listing_company_description($directoryContent, $company, $menu),
                     'review' => !empty($companyReviews[$company['id']]) ? $companyReviews[$company['id']] : [],
                     'review_summary' => !empty($reviewSummaries[$company['id']]) ? $reviewSummaries[$company['id']] : '',
-                    'location' => self::getListingCompanyLocation($companiesLocations, $sectionSlug, $cities, $companiesList, $company),
-                    'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : [],
-                    'industries' => !empty($industries[$company['id']]) ? $industries[$company['id']] : [],
-                    'clients' => !empty($clients[$company['id']]) ? $clients[$company['id']] : []
+                    'location' => $location,
+                    'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : []
                 ];
+
+                if(!empty($tabs) && ($company['sponsor_type'] > 0)) {
+                    $tabs = [
+                        'tabs' => [
+                            'industries' => !empty($tabs['industries'][$company['id']]) ? $tabs['industries'][$company['id']] : [],
+                            'clients' => !empty($tabs['clients'][$company['id']]) ? $tabs['clients'][$company['id']] : [],
+                            'portfolios' => !empty($tabs['portfolios'][$company['id']]) ? $tabs['portfolios'][$company['id']] : [],
+                            'reviews' => !empty($tabs['reviews'][$company['id']]) ? $tabs['reviews'][$company['id']] : []
+                        ]
+                    ];
+
+                    $extraParameters += $tabs;
+                }
 
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
             /*if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
-                $companiesList['schema'] = $markupSchema;
-            }*/
-        } else {
-            $companiesList['last_update'] = today();
-        }
-
-        return $companiesList;
-    }
-
-    protected static function optimizeIndustryListCompaniesList($industryMenu, array $companiesList = []): array
-    {
-        if (!empty($companiesList['data'])) {
-
-            $pageNo = $companiesList['current_page'] ?? 0;
-            $limitNo = $companiesList['per_page'] ?? 0;
-            $position = ($pageNo * $limitNo) - $limitNo + 1;
-
-            [
-                'companiesList' => $companiesList,
-                'sponsorCompaniesIds' => $sponsorCompaniesIds,
-                'companiesListIds' => $companiesListIds,
-                'topReviewId' => $topReviewId
-            ] = self::optimizeAndExtractCompaniesList($companiesList);
-
-            $sponsorCompanyUrls         = IndustryLocationUrl::getSponsorCompanyUrls($sponsorCompaniesIds, $industryMenu['category_id'], $industryMenu['industry_id']);
-            $directoryContent           = CompanyDirectoryContent::getParentChildDirectoryContent($companiesListIds, $industryMenu['category_id'], '', 0);
-            $companiesLocations         = Location::getIndustryCompanyLocation($companiesListIds);
-            $serviceAndFocusPercentage  = ListingCompany::getIndustryServiceAndFocusPercentage($companiesListIds, $industryMenu);
-            $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$industryMenu['category_id'])->get()->toArray();
-            $reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $industryMenu['category_id']);
-            $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
-            $reviewIds                  = array_unique(array_merge($topReviewId,$selectedReviewId));
-            $companyReviews = Review::whereIn('id', $reviewIds);
-
-            if(!empty($selectedReviewId)) {
-                $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
-            }
-
-            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'overall', 'hidden_identity', 'client_company_name', 'position', 'new', 'project_summary', 'feedback_summary'])->toArray();
-            $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
-            $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
-
-            $companiesList['data'] = Arr::map($companiesList['data'], static function ($company, $index) use($position, $sponsorCompanyUrls, $directoryContent, $companyReviews, $reviewSummaries, $companiesLocations, $industryMenu, $serviceAndFocusPercentage) {
-
-                $position += $index;
-                $profileUrl = route('company.profile', ['slug' => $company['slug']]);
-
-                if ($company['sponsor_type'] > 0) {
-
-                    $sponsorProfileUrl = $sponsorCompanyUrls[$company['id']] ?? $company['website'];
-                }
-                else {
-                    $sponsorProfileUrl = $profileUrl;
-                }
-
-                $extraParameters = [
-                    'position' => $position,
-                    'profile_url' => $profileUrl,
-                    'sponsor_profile_url' => $sponsorProfileUrl,
-                    'description' => listing_company_description($directoryContent, $company, $industryMenu),
-                    'review' => (!empty($companyReviews[$company['id']])) ? $companyReviews[$company['id']] : [],
-                    'review_summary' => !empty($reviewSummaries[$company['id']]) ? $reviewSummaries[$company['id']] : '',
-                    'location' => self::getIndustryListingCompanyLocation($companiesLocations, $company),
-                    'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : []
-                ];
-
-                $company = Arr::collapse([$company, $extraParameters]);
-                return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
-            });
-            /*if(!empty($markupSchema = self::makeSchemaJson($companiesList, $industryMenu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
             }*/
         } else {
@@ -711,7 +672,7 @@ class Listing extends App
         });
     }
 
-    protected static function mergedCompanyData(array &$companiesList = []): array
+    protected static function mergedCompanyData($menu, array &$companiesList = []): array
     {
         if(!empty($companiesList['data']) && is_array($companiesList['data'])) {
 
@@ -736,6 +697,7 @@ class Listing extends App
                     'website',
                     'slug',
                     'founded_year',
+                    'new_key_clients',
                     'top_review_id'
                 ])
                     ->where('is_active', 1)
@@ -748,8 +710,15 @@ class Listing extends App
 
                 if (!empty($companies)) {
 
-                    $companiesList['data'] = Arr::map($companiesList['data'], static function ($company) use ($companies) {
+                    $companiesList['data'] = Arr::map($companiesList['data'], static function ($company) use ($companies, $menu) {
                         $company = Arr::collapse([$company, Arr::last(ArrayUtility::extract($companies, '{n}[id=' . $company['company_profile_id'] . ']'))]);
+
+                        if(is_listing_tab_enable($menu, $company, true)) {
+                            $company['new_key_clients'] = CompanyProfile::getCompanyKeyClients($company);
+                        } else {
+                            unset($company['new_key_clients']);
+                        }
+
                         unset($company['company_profile_id']);
                         return $company;
                     });
@@ -760,9 +729,9 @@ class Listing extends App
         return $companiesList;
     }
 
-    protected static function optimizeAndExtractCompaniesList(array $companiesList = []): array
+    protected static function optimizeAndExtractCompaniesList($menu, array $companiesList = []): array
     {
-        self::mergedCompanyData($companiesList);
+        self::mergedCompanyData($menu, $companiesList);
 
         $sponsorCompaniesIds = ArrayUtility::extract($companiesList['data'], '{n}[sponsor_type>0].id');
         $companiesListIds = ArrayUtility::extract($companiesList['data'], '{n}.id');

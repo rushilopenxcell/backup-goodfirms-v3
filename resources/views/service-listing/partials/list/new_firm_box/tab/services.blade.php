@@ -8,6 +8,7 @@
         @if(!empty($services = ArrayUtility::extract($company->service_focus, '{n}.{n}[is_parent=1]')) && !empty($currentService = Arr::first($services, null, [])))
             <div class="services-list-wrap">
                 <div class="heading">Service Focus</div>
+                <p class="sub-heading">Explore a few core services offered by {{ $company->company_name }} to its clients across the globe</p>
                 <div class="firm-services-wrap">
                     <button type="button"
                             class="service-active-btn">{{ (array_key_exists('name', $currentService)) ? $currentService['name'] : '' }}</button>
@@ -43,12 +44,12 @@
             </div>
         @endif
 
-        @if(!empty($company->industries) || !empty($company->clients))
-            @if(!empty($company->industries))
+        @if(!empty($company->tabs['industries']) || !empty($company->tabs['clients']))
+            @if(!empty($company->tabs['industries']))
                 <div class="industry-list-wrap">
                     <div class="heading">Industry</div>
                     <ul>
-                        @foreach($company->industries as $industry)
+                        @foreach($company->tabs['industries'] as $industry)
                             <li class="{{ ($loop->iteration > 8) ? 'hide' : '' }}">
                                 <div class="title">
                                     {{ $industry }}
@@ -69,11 +70,11 @@
                     </div> --}}
             @endif
 
-            @if(!empty($company->clients))
+            @if(!empty($company->tabs['clients']))
                 <div class="client-focus-wrap">
                     <div class="heading">Client Focus</div>
                     <div class="client-focus-details">
-                        @foreach($company->clients as $client => $percentage)
+                        @foreach($company->tabs['clients'] as $client => $percentage)
                             <div class="item-wrap">
                                 <div class="firm-focus-chart">
                                     <span class="firm-focus-item" style="width: {{ $percentage }}%"></span>

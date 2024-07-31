@@ -39,15 +39,34 @@
                 <div class="firm-focus-area">
                     @foreach($company->service_focus as $serviceFocus)
                         @php
-                            $percentage = ($company->sponsor_type > 0) ? (($serviceFocus['percentage'] < 30) ? $serviceFocus['percentage'] + 20 : $serviceFocus['percentage']) : $serviceFocus['percentage'];
+                            $percentage = 0;
                         @endphp
-                        <div class="firm-focus-area-wrapper">
-                            <div class="firm-focus-chart">
-                                <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
+
+                        @if($company->sponsor_type > 0)
+                            @if(array_key_exists('percentage', $serviceFocus) && $serviceFocus['percentage'] < 30)
+                                @php
+                                    $percentage = $serviceFocus['percentage'] + 20;
+                                @endphp
+                            @elseif(array_key_exists('percentage', $serviceFocus))
+                                @php
+                                    $percentage = $serviceFocus['percentage'];
+                                @endphp
+                            @endif
+                        @elseif(array_key_exists('percentage', $serviceFocus))
+                            @php
+                                $percentage = $serviceFocus['percentage'];
+                            @endphp
+                        @endif
+
+                        @if($percentage > 0)
+                            <div class="firm-focus-area-wrapper">
+                                <div class="firm-focus-chart">
+                                    <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
+                                </div>
+                                <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}
+                                </div>
                             </div>
-                            <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}
-                            </div>
-                        </div>
+                        @endif
                     @endforeach
                 </div>
             @endif
