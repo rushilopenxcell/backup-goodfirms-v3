@@ -1,5 +1,5 @@
-<div class="packages list-tab-content">
-    <button class="m-list-tab-head packages-tab" data-tab="packages">Packages</button>
+<details class="packages list-tab-content">
+    <summary class="m-list-tab-head packages-tab" data-tab="packages">Packages</summary>
     <div class="list-tab-container">
         @php
             $freeVersionAvailable = 0;
@@ -17,7 +17,7 @@
                     <div class="pricing-entity">
                         @if(!empty($software['pricing_plan']))
                             <div class="pricing-type-section pricing-column">
-                                <h4>Pricing Type</h4>
+                                <div class="heading">Pricing Type</div>
                                 <ul>
                                     <li>
                                         <div class="title">
@@ -29,7 +29,7 @@
                         @endif
                         @if(!empty($software['preferred_currency']))
                             <div class="currency-section pricing-column">
-                                <h4>Preferred Currency</h4>
+                                <div class="heading">Preferred Currency</div>
                                 <ul>
                                     <li>
                                         <div class="title">
@@ -47,7 +47,7 @@
                         @if(!empty($software['free_version']))
                             @if($freeVersionAvailable === 0)
                                 <div class="free-version-section pricing-column">
-                                    <h4>Free Version</h4>
+                                    <div class="heading">Free Version</div>
                                     <ul>
                                         <li>
                                             <div class="title">
@@ -73,7 +73,7 @@
                                     @endif
                                 @endif
                                 <div class="free-trial-section pricing-column">
-                                    <h4>FREE TRIAL</h4>
+                                    <div class="heading">FREE TRIAL</div>
                                     <ul>
                                         <li>
                                             <div class="title">
@@ -104,7 +104,7 @@
                         @endif
                     @endforeach
                     <div class="payment-frequency-section pricing-entity">
-                        <h4>Payment Frequency</h4>
+                        <div class="heading">Payment Frequency</div>
                         <ul>
                             @foreach ($software['Pricing Model'] as $pm)
                                 <li>
@@ -157,7 +157,7 @@
 
                 @if(!empty($software['package']))
                     <div class="plan-package-area-wrapper">
-                        <h4>AVAILABLE PACKAGES</h4>
+                        <div class="heading">AVAILABLE PACKAGES</div>
                         <div class="plan-package-area-section">
                             @foreach($software['package'] as $package)
                                 <div class="plan-package-area-legends">
@@ -177,4 +177,4 @@
             @endif
         @endif
     </div>
-</div>
+</details>

@@ -64,4 +64,34 @@ class CompanyIndustry extends App
         return $industry;
     }
 
+    public static function getListingCompanyIndustries(array $companyIds = []): array
+    {
+        if(!empty($companyIds)) {
+            $companyIndustries = self::select([
+                'company_industries.company_profile_id',
+                'industries.name'
+            ])
+                ->leftJoin('industries', function ($join) {
+                    $join->on('industries.id', '=', 'company_industries.industry_id');
+                })
+                ->whereIn('company_industries.company_profile_id', $companyIds)
+                ->groupBy(['company_industries.company_profile_id', 'company_industries.industry_id'])
+                ->get();
+
+            if ($companyIndustries->isNotEmpty()) {
+                $companyIndustries = $companyIndustries->groupBy('company_profile_id')->toArray();
+                return array_map(static function ($company) {
+                    return array_map(static function ($industry) {
+                        return $industry['name'];
+                    }, $company);
+                }, $companyIndustries);
+            }
+
+            return [];
+        }
+
+        return [];
+
+    }
+
 }
