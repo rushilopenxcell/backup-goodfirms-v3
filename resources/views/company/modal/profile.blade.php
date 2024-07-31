@@ -39,11 +39,9 @@
                 </a>
                 @if($company->is_verified)
                     <span class="bar"></span>
+                    <span class="verified-tag">Verified</span>
                 @endif
             </div>
-            @if($company->is_verified)
-                <span class="verified-tag">Verified</span>
-            @endif
         @endif
     </div>
     <div class="firm-layer-tab">

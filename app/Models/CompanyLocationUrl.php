@@ -10,7 +10,7 @@ class CompanyLocationUrl extends App
     {
         if ($parentFocusId > 0) {
 
-            $sponsorCompanyUrls = CompanyLocationUrl::whereIn('company_profile_id', $sponsorCompaniesIds)
+            $sponsorCompanyUrls = self::whereIn('company_profile_id', $sponsorCompaniesIds)
                 ->where('category_id', $categoryId)
                 ->where(function ($query) use ($focusId, $parentFocusId) {
                     $query->where('focus_id', 0)
@@ -21,22 +21,19 @@ class CompanyLocationUrl extends App
                 ->get(['company_profile_id', 'url', 'focus_id'])
                 ->toArray();
 
-            $sponsorCompanyUrls = ArrayUtility::combine($sponsorCompanyUrls, '{n}.focus_id', '{n}.url', '{n}.company_profile_id');
-            return $sponsorCompanyUrls;
-        } else {
-
-            $sponsorCompanyUrls = CompanyLocationUrl::whereIn('company_profile_id', $sponsorCompaniesIds)
-                ->where('category_id', $categoryId)
-                ->where(function ($query) use ($focusId) {
-                    $query->where('focus_id', 0)
-                        ->orWhere('focus_id', $focusId);
-                })
-                ->orderByRaw('focus_id desc,category_id desc')
-                ->get(['company_profile_id', 'url', 'focus_id'])
-                ->toArray();
-
-            $sponsorCompanyUrls = ArrayUtility::combine($sponsorCompanyUrls, '{n}.focus_id', '{n}.url', '{n}.company_profile_id');
-            return $sponsorCompanyUrls;
+            return ArrayUtility::combine($sponsorCompanyUrls, '{n}.focus_id', '{n}.url', '{n}.company_profile_id');
         }
+
+        $sponsorCompanyUrls = self::whereIn('company_profile_id', $sponsorCompaniesIds)
+            ->where('category_id', $categoryId)
+            ->where(function ($query) use ($focusId) {
+                $query->where('focus_id', 0)
+                    ->orWhere('focus_id', $focusId);
+            })
+            ->orderByRaw('focus_id desc,category_id desc')
+            ->get(['company_profile_id', 'url', 'focus_id'])
+            ->toArray();
+
+        return ArrayUtility::combine($sponsorCompanyUrls, '{n}.focus_id', '{n}.url', '{n}.company_profile_id');
     }
 }
