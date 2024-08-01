@@ -1,5 +1,5 @@
 <details class="packages list-tab-content">
-    <summary class="m-list-tab-head packages-tab" data-tab="packages">Packages</summary>
+    <summary class="m-list-tab-head packages-tab" data-tab="packages"><h4>Packages</h4></summary>
     <div class="list-tab-container">
         @php
             $freeVersionAvailable = 0;
