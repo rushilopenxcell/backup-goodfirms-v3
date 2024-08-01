@@ -19,8 +19,8 @@
                     <div class="filter-input">
                         <div class="filter-selection">
                             <span class="sort-by-label">{{ (request()->query('sort_by') == '1') ? 'Most Reviews' : 'Sponsored' }}</span>
-                            <svg width="10px" height="6px" viewBox="0 0 10 6" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                                <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#3a7af3"/>
+                            <svg width="10px" height="6px" viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#1B66F3"/>
                             </svg>
                         </div>
                         <ul>
