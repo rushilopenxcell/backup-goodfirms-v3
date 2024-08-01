@@ -5,7 +5,7 @@
     <summary class="m-list-tab-head review-insights-tab" data-tab="review-insights"><h4>Reviews</h4></summary>
     <div class="list-tab-container">
         <div class="what-user-say-container">
-            <div class="heading">What User‘s Say</div>
+            <h5 class="heading">What User‘s Say</h5>
             <div class="user-says-wrapper">
                 @foreach($reviews->take(3) as $review)
                     <div class="user-quote-wrapper">
@@ -21,7 +21,7 @@
         </div>
         @if(!empty($review = $reviews->first()))
             <div class="review-summary-container">
-                <div class="heading">REVIEW SUMMARY</div>
+                <h5 class="heading">Review Summary</h5>
                 <blockquote class="review-summary-text">
                     @if(Str::wordCount(($summary = preg_replace('#<a.*?>([^>]*)</a>#i', '$1', $review->summary))) > config('global.new_listing_software_review_description_length', 35))
                         @php
