@@ -1,12 +1,12 @@
 @php use Illuminate\Support\Str; @endphp
 <details class="key-details list-tab-content {{ empty($categoryFeaturesOptions) ? 'm-active active' : '' }}">
     <summary class="m-list-tab-head key-details-tab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}"
-            data-tab="key-details">Key Details</summary>
+            data-tab="key-details"><h4>Key Details</h4></summary>
     <div class="list-tab-container">
         <div class="licensing-support-wrapper">
             @if(!empty($software['target_industries']))
                 <div class="industries-wrapper licensing-support-container">
-                    <div class="heading">INDUSTRIES</div>
+                    <h5 class="heading">Industries</h5>
                     <ul>
                         @foreach($software['target_industries'] as $industry)
                             <li class="{{ ($loop->iteration > 8 && count($software['target_industries']) > 8) ? 'hide' : '' }}">
@@ -27,7 +27,7 @@
 
             @if(!empty($software['licensing-model']) || !empty($software['Deployment']) || !empty($software['Devices Supported']))
                 <div class="licensing-wrapper licensing-support-container">
-                    <div class="heading">LICENSING & DEPLOYMENT</div>
+                    <h5 class="heading">Licensing & Deployment</h5>
                     <ul>
                         @if(!empty($software['licensing-model']))
                             @if($software['licensing-model'] === 'proprietary')
@@ -103,7 +103,7 @@
                     <div class="support-training-wrapper licensing-support-container">
                         @if ($give_support === 1)
                             <div class="only-support-wrapper">
-                                <div class="heading">SUPPORT</div>
+                                <h5 class="heading">Support</h5>
                                 <ul>
                                     @foreach($supports as $index => $support)
                                         @if(in_array($index, $selectedSupport, true))
@@ -166,7 +166,7 @@
                             @endphp
                             @if (!empty($selected_training))
                                 <div class="training-wrapper">
-                                    <div class="heading">Training</div>
+                                    <h5 class="heading">Training</h5>
                                     <ul>
                                         @foreach($trainings as $training_key => $training)
                                             @if(in_array($training_key, $selected_training, true))
@@ -205,7 +205,7 @@
 
                 @if ($showKnowledge === 1)
                     <div class="knowledge-wrapper licensing-support-container">
-                        <div class="heading">Knowledge Base</div>
+                        <h5 class="heading">Knowledge Base</h5>
                         <ul>
                             @foreach($knowledge_bases as $key => $knowledge)
                                 @if(!empty($knowledge['type']))

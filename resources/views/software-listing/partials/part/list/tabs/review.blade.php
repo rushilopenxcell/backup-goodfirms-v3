@@ -2,7 +2,7 @@
     use Illuminate\Support\Str;
 @endphp
 <details class="review-insights list-tab-content">
-    <summary class="m-list-tab-head review-insights-tab" data-tab="review-insights">Reviews</summary>
+    <summary class="m-list-tab-head review-insights-tab" data-tab="review-insights"><h4>Reviews</h4></summary>
     <div class="list-tab-container">
         <div class="what-user-say-container">
             <div class="heading">What User‘s Say</div>
