@@ -1,4 +1,5 @@
 @php
+    use App\Models\SoftwareCategory;
     use App\Support\SoftwareFilters;
     /**
      * @var SoftwareCategory $softwareCategory
@@ -16,26 +17,32 @@
                     <div class="sort-by-title">Sort By:</div>
                     <div class="filter-input">
                         <div class="filter-selection">
-                            <span class="sort-by-label">{{ request()->exists('sort_by')? $sortBy[request()->query('sort_by')] : $sortBy['relevance'] }}</span>
+                            <span
+                                class="sort-by-label">{{ request()->exists('sort_by')? $sortBy[request()->query('sort_by')] : $sortBy['relevance'] }}</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="10" height="6">
-                                <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#1B66F3"/>
+                                <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z"
+                                      fill="#1B66F3"/>
                             </svg>
                         </div>
                         <ul>
                             <li>
-                                <a href="javascript:;" data-sort="relevance" class="{{ ((request()->query('sort_by') != 'rate') && (request()->query('sort_by') != 'reviews')) ? 'active' : '' }} mob_sort"><span>Sponsored</span></a>
+                                <a href="javascript:" data-sort="relevance"
+                                   class="{{ ((request()->query('sort_by') !== 'rate') && (request()->query('sort_by') !== 'reviews')) ? 'active' : '' }} mob_sort"><span>Sponsored</span></a>
                             </li>
                             <li>
-                                <a href="javascript:;" data-sort="reviews" class="{{ (request()->query('sort_by') == 'reviews') ? 'active' : '' }} mob_sort"><span>Most Reviews</span></a>
+                                <a href="javascript:" data-sort="reviews"
+                                   class="{{ (request()->query('sort_by') === 'reviews') ? 'active' : '' }} mob_sort"><span>Most Reviews</span></a>
                             </li>
                             <li>
-                                <a href="javascript:;" data-sort="rate" class="{{ (request()->query('sort_by') == 'rate') ? 'active' : '' }} mob_sort"><span>Highest Rated</span></a>
+                                <a href="javascript:" data-sort="rate"
+                                   class="{{ (request()->query('sort_by') === 'rate') ? 'active' : '' }} mob_sort"><span>Highest Rated</span></a>
                             </li>
                         </ul>
                     </div>
                 </div>
-                <button type="button" class="show-filter {{($totalSelectedFilters > 0)?"hide":"";}} ">Filter</button>
-                <button type="button" class="close-filter {{($totalSelectedFilters > 0)?"":"hide";}}">Close Filter</button>
+                <button type="button" class="show-filter {{ ($totalSelectedFilters > 0) ? 'hide' : '' }}">Filter</button>
+                <button type="button" class="close-filter {{ ($totalSelectedFilters > 0) ? '' : 'hide' }}">Close Filter
+                </button>
             </div>
             @if($totalSelectedFilters > 0)
                 @include('software-listing.partials.part.filter_inputs.feature')
@@ -71,23 +78,19 @@
     @if($totalSelectedFilters > 0)
         @push('inline_js')
             $(document).on('click', '.show-filter', function () {
-                 $('.filter-section,.filter-overlay').show();
-                 $(this).addClass('hide');
-                 $('.close-filter').removeClass('hide');
+                $('.filter-section,.filter-overlay').show();
+                $(this).addClass('hide');
+                $('.close-filter').removeClass('hide');
             });
         @endpush
     @else
         @push('inline_js')
-{{--            <script type="javascript">--}}
             $('.show-filter').on('click', function () {
-                if ($(".filter-section")[0])
-                {
-                     $('.filter-section,.filter-overlay').show();
-                     $(this).addClass('hide');
-                     $('.close-filter').removeClass('hide');
-                }
-                else
-                {
+                if ($(".filter-section")[0]) {
+                    $('.filter-section,.filter-overlay').show();
+                    $(this).addClass('hide');
+                    $('.close-filter').removeClass('hide');
+                } else {
                     $(this).prop('disabled', true);
                     var id = "";
                     $.ajax({
@@ -111,7 +114,6 @@
                     });
                 }
             });
-{{--             </script>--}}
         @endpush
     @endif
 @endsection
