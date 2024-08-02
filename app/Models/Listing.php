@@ -7,7 +7,6 @@ use App\Support\ArrayUtility;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Casts\Attribute;
-use Symfony\Component\VarDumper\VarDumper;
 
 class Listing extends App
 {
@@ -37,11 +36,14 @@ class Listing extends App
                 if ($value === 'service.png' || $value === '') {
                     $subdirectory = '';
                 }
-                elseif (!isset($attributes['index']) || $attributes['index'] > 2) {
+                /*elseif (!isset($attributes['index']) || $attributes['index'] > 2) {
                     $subdirectory = 'medium/';
                 }
                 else {
                     $subdirectory = 'general/';
+                }*/
+                else {
+                    $subdirectory = 'medium/';
                 }
 
                 return asset_url('services/' . $subdirectory . rawurlencode($value), true);
