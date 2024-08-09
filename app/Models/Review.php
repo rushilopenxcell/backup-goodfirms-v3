@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use JsonException;
 
 /**
  * Class Review
@@ -50,11 +51,11 @@ class Review extends App
     protected function clientImg(): Attribute
     {
         return Attribute::make(
-            get: fn($value, $attributes) => (isset($attributes['user_id']) && $attributes['user_id'] > 0) ? asset_url((!empty($value) && $value !== 'default.jpg') ? 'profile/thumb/' . rawurlencode($value) : 'assets/img/default-reviewer.svg', true) : asset_url((!empty($value) && $value !== 'default.jpg') ? $attributes['company_profile_id'] . '/reviews/' . rawurlencode($value) : 'assets/img/default-reviewer.svg', true),
+            get: static fn($value, $attributes) => (isset($attributes['user_id']) && $attributes['user_id'] > 0) ? asset_url((!empty($value) && $value !== 'default.jpg') ? 'profile/thumb/' . rawurlencode($value) : 'assets/img/default-reviewer.svg', true) : asset_url((!empty($value) && $value !== 'default.jpg') ? $attributes['company_profile_id'] . '/reviews/' . rawurlencode($value) : 'assets/img/default-reviewer.svg', true),
         );
     }
 
-    function categories(): BelongsToMany
+    public function categories(): BelongsToMany
     {
         return $this->belongsToMany(Category::class, 'review_details')->withTimestamps();
     }
@@ -116,18 +117,89 @@ class Review extends App
 
     }
 
-    function reviewReminderLog(): Model|ReviewReminderLog|null
+    public function reviewReminderLog(): Model|ReviewReminderLog|null
     {
         return ReviewReminderLog::where('review_id', $this->id) ->first();
     }
 
-    function company(): BelongsTo
+    public function company(): BelongsTo
     {
         return $this->belongsTo(CompanyProfile::class, 'company_profile_id');
     }
 
-    function industry(): BelongsTo
+    public function industry(): BelongsTo
     {
         return $this->belongsTo(Industry::class, 'industry_id');
+    }
+
+    public static function getListingCompanyReviews(array $companyProfileIds = [])
+    {
+        $reviewsData = [];
+        $companyReviews = self::select([
+                            'company_profile_id',
+                            'hidden_identity',
+                            'client_name',
+                            'client_company_name',
+                            'position',
+                            'conclusion',
+                            'strength'
+                        ])
+                        ->where('publish_status', 1)
+                        ->whereIn('company_profile_id', $companyProfileIds)
+                        ->orderBy('video')
+                        ->orderBy('youtube_video_id')
+                        ->orderByDesc('id')
+                        ->get();
+
+        $companyReviews = $companyReviews->groupBy('company_profile_id');
+
+        foreach ($companyReviews as $companyId => $reviews) {
+            $reviewsData[$companyId]['items'] = $reviews->take(5)->map(function ($item) {
+                $clientInfo = match($item['hidden_identity']) {
+                    0, 1 => $item['client_name'] . ((!empty($item['position']) ? ', ' . $item['position'] : '') . (!empty($item['client_company_name']) && !strripos($item['position'], ' at ') ? ' at ' . $item['client_company_name'] : '')),
+                    2 => $item['client_name'],
+                    3 => (!empty($item['position']) ? $item['position'] : '') . (!empty($item['client_company_name']) && !strripos($item['position'], ' at ') ? ' at ' . $item['client_company_name'] : ''),
+                    default => 'Anonymous',
+                };
+                return [
+                    'conclusion' => trim(strip_tags($item->conclusion)),
+                    'client_info' => $clientInfo
+                ];
+            })->toArray();
+        }
+
+        $companyReviews = $companyReviews->sortBy('strength');
+
+        foreach ($companyReviews as $companyId => $reviews) {
+            $iteration = 0;
+            $reviews = $reviews->take(5);
+
+            foreach($reviews as $review) {
+                if($review->strength) {
+
+                    try {
+                        $reviewStrength = json_decode($review->strength, true, 512, JSON_THROW_ON_ERROR);
+                    } catch (JsonException) {
+                        $reviewStrength = [];
+                    }
+
+                    if(!empty($reviewStrength) && is_array($reviewStrength)) {
+                        foreach($reviewStrength as $strength) {
+                            $reviewsData[$companyId]['strength'][] = trim(strip_tags($strength));
+                            $iteration++;
+                        }
+                    } else {
+                        $reviewsData[$companyId]['strength'][] = trim(strip_tags($review->strength));
+                        $iteration += 2;
+                    }
+
+                    if($iteration >= 5) {
+                        break;
+                    }
+                }
+            }
+        }
+
+        return $reviewsData;
     }
 }

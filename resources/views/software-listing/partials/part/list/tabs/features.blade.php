@@ -1,6 +1,6 @@
 @if(!empty($categoryFeaturesOptions))
-    <div class="features list-tab-content m-active active">
-        <button class="m-list-tab-head features-tab active" data-tab="features">Features</button>
+    <details class="features list-tab-content m-active active" open>
+        <summary class="m-list-tab-head features-tab active" data-tab="features"><h4>Features</h4></summary>
         <div class="list-tab-container">
             <ul class="core-feature-list">
                 @foreach($categoryFeaturesOptions as $service)
@@ -8,5 +8,5 @@
                 @endforeach
             </ul>
         </div>
-    </div>
+    </details>
 @endif

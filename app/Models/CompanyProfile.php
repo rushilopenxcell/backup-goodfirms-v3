@@ -201,13 +201,13 @@ class CompanyProfile extends App
         ];
     }
 
-    public static function getCompanyKeyClients(CompanyProfile|CompanyProfileModal $companyProfile): Collection
+    public static function getCompanyKeyClients(array|CompanyProfile|CompanyProfileModal $companyProfile): Collection
     {
         $keyClients = [];
-        if (!empty($companyProfile->new_key_clients)) {
+        if (!empty($companyProfile['new_key_clients'])) {
 
             try {
-                $decodedClients = json_decode($companyProfile->new_key_clients, true, 512, JSON_THROW_ON_ERROR) ?? [];
+                $decodedClients = json_decode($companyProfile['new_key_clients'], true, 512, JSON_THROW_ON_ERROR) ?? [];
                 $keyClients = array_map(
                     static fn($item) => $item['value'],
                     array_filter($decodedClients, static fn($item) => !empty($item['value']))

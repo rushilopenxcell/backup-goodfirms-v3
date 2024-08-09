@@ -191,6 +191,12 @@
         let container = $('.filter-input');
         if (!container.is(e.target) && container.has(e.target).length === 0)
             $('.filter-input').removeClass('open');
+
+        container = $(".service-active-btn");
+        if (!container.is(e.target) && container.has(e.target).length === 0)
+        {
+            $('.firm-services-wrap').removeClass('open');
+        }
     });
     $(document).on('change', '.filter-input input[type=checkbox]', function() {
         if ($(this).is(":checked"))
@@ -262,17 +268,6 @@
         $(this).addClass('read-more-summary').removeClass('read-less-summary');
     });
 
-    $(document).on('click', '.firm-less-more-button', function () {
-        $(this).parents('.firm-wrapper').find('.review-highlight-information').addClass('show');
-        $(this).html('view less -');
-        $(this).addClass('firm-less-button').removeClass('firm-less-more-button');
-    });
-
-    $(document).on('click', '.firm-less-button', function () {
-        $(this).parents('.firm-wrapper').find('.review-highlight-information').removeClass('show');
-        $(this).html('view more +');
-        $(this).addClass('firm-less-more-button').removeClass('firm-less-button');
-    });
     $(document).on('click', '.more-inputs.show-less', function() {
         $('.filter-selection-results .selected-input').removeClass('hide');
         $(this).html('show less').removeClass('show-less').addClass('show-more');
@@ -474,7 +469,6 @@
 
     $(document).on('click', '.open.list-show-more', function () {
         $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper').removeClass('show');
-        $(this).html('View More +');
         $(this).removeClass('open');
     });
     function makeUlLi(currentEle,targetDiv,targetClass,targetTab,targetText)
@@ -497,24 +491,68 @@
             if(targetShowElement.find('.key-details.list-tab-content').length)
                 firmTabUlLi += makeUlLi($(this),'.key-details.list-tab-content','key-details-tab','key-details','Key Details');
             if(targetShowElement.find('.review-insights.list-tab-content').length)
-                firmTabUlLi += makeUlLi($(this),'.review-insights.list-tab-content','reviewsTab','review-insights','Reviews');
+                firmTabUlLi += makeUlLi($(this),'.review-insights.list-tab-content','reviews-tab','review-insights','Reviews');
             if(targetShowElement.find('.packages.list-tab-content').length)
                 firmTabUlLi += makeUlLi($(this),'.packages.list-tab-content','packages-tab','packages','Packages');
             if(targetShowElement.find('.integration.list-tab-content').length)
                 firmTabUlLi += makeUlLi($(this),'.integration.list-tab-content','integration-tab','integration','Integration');
+
             firmTabUl = '<ul class="firm-list-tabs">'+firmTabUlLi+'</ul>';
             targetShowElement.prepend(firmTabUl);
         }
         targetShowElement.addClass('show');
-        $(this).html('View Less -');
         $(this).addClass('open');
     });
+
+
+    $(document).on('click', '.firm-less-more-button', function () {
+        let targetShowElement = $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper');
+        if(targetShowElement.find('ul.firm-list-tabs').length == 0)
+        {
+            let firmTabUlLi ='';
+            let firmTabUl = '';
+            if(targetShowElement.find('.key-details.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.key-details.list-tab-content','key-details-tab','key-details','Key Details');
+            if(targetShowElement.find('.user-say.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.user-say.list-tab-content','user-say-tab','user-say','What User\'s Say');
+            if(targetShowElement.find('.project-analytics.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.project-analytics.list-tab-content','project-analytics-tab','project-analytics','Project Analytics');
+            if(targetShowElement.find('.portfolios.list-tab-content').length)
+                firmTabUlLi += makeUlLi($(this),'.portfolios.list-tab-content','portfolios-tab','portfolios','Portfolios');
+
+            firmTabUl = '<ul class="firm-list-tabs">'+firmTabUlLi+'</ul>';
+            targetShowElement.prepend(firmTabUl);
+        }
+        targetShowElement.addClass('show');
+        $(this).parents('.firm-wrapper').find('.review-highlight-information').addClass('show');
+        $(this).addClass('firm-less-button').removeClass('firm-less-more-button');
+    });
+
+    $(document).on('click', '.firm-less-button', function () {
+        $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper').removeClass('show');
+        $(this).addClass('firm-less-more-button').removeClass('firm-less-button');
+    });
+
+    $(document).on('click', '.review-more-btn', function () {
+        $(this).parents('.firm-wrapper').find('.review-highlight-information').removeClass('m-hidden');
+        $(this).addClass('review-less-btn').removeClass('review-more-btn');
+    });
+
+    $(document).on('click', '.review-less-btn', function () {
+        $(this).parents('.firm-wrapper').find('.review-highlight-information').addClass('m-hidden');
+        $(this).addClass('review-more-btn').removeClass('review-less-btn');
+    });
+
+
     $(document).on('click', '.firm-list-tabs .tab-links', function(e) {
-        $(this).parents('li.firm-wrapper').find('.list-tab-content').removeClass('active').removeClass('m-active');
+        $(this).parents('li.firm-wrapper').find('.list-tab-content').removeClass('active').removeClass('m-active').removeAttr('open');
         $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('active');
         $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('m-active');
+        if($(this).parents('li.firm-wrapper').find('details.' + $(this).data('tab')).length) {
+            $(this).parents('li.firm-wrapper').find('details.' + $(this).data('tab')).attr('open', '');
+        }
         $(this).parents('li.firm-wrapper').find('.m-list-tab-head').removeClass('active');
-        $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')+'Tab').addClass('active');
+        $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')+'-tab').addClass('active');
         $(this).parents('li.firm-wrapper').find('.firm-list-tabs li').removeClass('active');
         $(this).parents('li').addClass('active');
     });
@@ -529,6 +567,13 @@
             $(this).parents('li.firm-wrapper').find('.firm-list-tabs button[data-tab = '+$(this).data('tab')+']').parent('li').addClass('active');
         }
     });
+
+    $(document).on('click', '.list-tab-content[open]', function(e) {
+        if ($(window).width() < 768) {
+            e.preventDefault();
+        }
+    });
+
     $(".popoverContainer").hover(function () {
         $(this).toggleClass("show");
     });
@@ -541,7 +586,30 @@
         }
     }, ".popoverContainer");
     $(document).on('click', '.view-all-industries', function () {
-        $(this).parents('ul').find('li.hide').removeClass('hide');
+        $(this).parents('.industry-list-wrap').find('li.hide').removeClass('hide');
         $(this).addClass('hide');
+    });
+    $(document).on('click', '.all-project-industries', function () {
+        $(this).parents('.item-list').find('.item-wrap.hide').removeClass('hide');
+        $(this).addClass('hide');
+    });
+
+
+
+    $(document).on('click', '.service-active-btn', function () {
+        if($(this).parents('.firm-services-wrap').hasClass('open'))
+            $(this).parents('.firm-services-wrap').removeClass('open');
+        else
+            $(this).parents('.firm-services-wrap').addClass('open');
+    });
+
+    $(document).on("click", ".company-services .service-tab-btn", function (k) {
+        let targetId = $(this).attr('data-target');
+        let parentDiv = $(this).parents('.services-list-wrap');
+        parentDiv.find('.service-tab-btn').removeClass('active');
+        $(this).addClass('active');
+        parentDiv.find('.focus-list-wrap').removeClass('active');
+        parentDiv.find('.'+targetId).addClass('active');
+        parentDiv.find('.service-active-btn').text($(this).text());
     });
 </script>

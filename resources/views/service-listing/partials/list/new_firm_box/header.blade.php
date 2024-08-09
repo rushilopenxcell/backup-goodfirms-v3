@@ -58,8 +58,8 @@
                 <span class="rating-star-container"
                       style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span>
             </span>
-            <a href="{{ (in_array($menu['category_id'], [5, 6, 11, 19], true)) ? 'javascript:' : $company->profile_url . '#reviews' }}"
-               {!! (in_array($menu['category_id'], [5, 6, 11, 19], true)) ? 'class="js-modal-overlay-open"' : 'target="_blank" class="visit-profile"' !!}
+            <a href="{{ (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'javascript:' : $company->profile_url . '#reviews' }}"
+               {!! (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'class="js-modal-overlay-open"' : 'target="_blank" class="visit-profile"' !!}
                title="See {{ $company->company_name }} Reviews"
                aria-label="See {{ $company->company_name }} Reviews">
                 ({{ $company->total_reviews }} {{ Str::plural('Review', $company->total_reviews) }})</a>
