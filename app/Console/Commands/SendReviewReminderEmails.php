@@ -2,11 +2,12 @@
 
 namespace App\Console\Commands;
 
-use App\Models\Review;
-use App\Models\ReviewReminderLog;
-use App\Models\SoftwareReview;
 use Carbon\Carbon;
+use App\Models\Review;
+use App\Models\SoftwareReview;
 use Illuminate\Console\Command;
+use App\Models\ReviewReminderLog;
+use Symfony\Component\Console\Command\Command as SymfonyCommand;
 
 class SendReviewReminderEmails extends Command
 {
@@ -29,9 +30,8 @@ class SendReviewReminderEmails extends Command
      *
      * @return int
      */
-    public function handle()
+    public function handle(): int
     {
-        //->where('updated',  '<', Carbon::now()->subWeek()->toDateTimeString())
         $serviceReviews = Review::where('step', '<', 2 )
             ->where('publish_status', 0)
             ->where('is_abandoned', 0)
@@ -80,6 +80,6 @@ class SendReviewReminderEmails extends Command
 
 
         }
-        return Command::SUCCESS;
+        return SymfonyCommand::SUCCESS;
     }
 }

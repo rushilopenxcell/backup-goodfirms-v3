@@ -199,6 +199,7 @@ return [
         App\Providers\CakeHasherServiceProvider::class,
         App\Providers\ValidatorServiceProvider::class,
         Intervention\Image\ImageServiceProvider::class,
+        App\Providers\QueryLogServiceProvider::class,
         MongoDB\Laravel\MongodbServiceProvider::class,
 
     ],

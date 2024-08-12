@@ -20,6 +20,7 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
  * @method static EloquentBuilder where($column, $operator = null, $value = null, $boolean = 'and') Add a basic where clause to the query.
  * @method static QueryBuilder whereIn($column, $values)
  * @method static MongoDBEloquentBuilder raw($expression)
+ * @method static EloquentBuilder|EloquentModel create(array $attributes = [])
  */
 class MongoApp extends Model
 {

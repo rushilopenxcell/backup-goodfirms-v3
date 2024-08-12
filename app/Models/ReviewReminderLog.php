@@ -2,10 +2,10 @@
 
 namespace App\Models;
 
-use App\Notifications\Admin\ReviewAbandoned;
-use App\Notifications\User\ReviewReminder;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Notifications\User\ReviewReminder;
+use App\Notifications\Admin\ReviewAbandoned;
 use Illuminate\Support\Facades\Notification;
 
 /**
@@ -23,20 +23,20 @@ class ReviewReminderLog extends MongoApp
         'reminder_count',
     ];
 
-    protected static function boot()
+    protected static function boot(): void
     {
         parent::boot();
 
-        static::saving(function ($model) {
+        static::saving(static function ($model) {
             $model->created = strtotime(date("Y-m-d H:i:s"));
             $model->updated = strtotime(date("Y-m-d H:i:s"));
         });
 
     }
 
-    public function manageReminders(Review|SoftwareReview $review)
+    public function manageReminders(Review|SoftwareReview $review): void
     {
-        if ($this->reminder_count == 0 || Carbon::parse($this->updated)->diffInWeeks(now()) == 1)
+        if ($this->reminder_count === 0 || Carbon::parse($this->updated)->diffInWeeks(now()) === 1)
         {
             $log = ['review_id' => $this->review_id, 'reminder_count' => $this->reminder_count+1];
             $adminEmail = $review instanceof Review? config('global.mail_addresses.ReviewAbandoned.service', 'info@goodfirms.co') : config('global.mail_addresses.ReviewAbandoned.software', 'info@goodfirms.co');
