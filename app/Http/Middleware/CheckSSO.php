@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Exception;
+use RuntimeException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
@@ -168,7 +169,7 @@ class CheckSSO
     /**
      * @param string|null $session_data
      * @return array
-     * @throws Exception
+     * @throws RuntimeException
      */
     public static function decodeSessionContent(?string $session_data): array
     {
@@ -177,7 +178,7 @@ class CheckSSO
             return match ($method) {
                 "php" => self::decodePhpSessionContent($session_data),
                 "php_binary" => self::decodePhpBinarySessionContent($session_data),
-                default => throw new Exception("Unsupported session.serialize_handler: " . $method . ". Supported: php, php_binary"),
+                default => throw new RuntimeException("Unsupported session.serialize_handler: " . $method . ". Supported: php, php_binary"),
             };
         } catch (Exception) {
             return [];
@@ -187,7 +188,7 @@ class CheckSSO
     /**
      * @param string|null $session_data
      * @return array
-     * @throws Exception
+     * @throws RuntimeException
      */
     private static function decodePhpSessionContent(?string $session_data): array
     {
@@ -198,15 +199,16 @@ class CheckSSO
 
             while ($offset < strlen($session_data)) {
 
-                if (!strstr(substr($session_data, $offset), "|")) {
-                    throw new Exception("invalid data, remaining: " . substr($session_data, $offset));
+                if (!str_contains(substr($session_data, $offset), "|")) {
+                    throw new RuntimeException("invalid data, remaining: " . substr($session_data, $offset));
                 }
 
                 $pos = strpos($session_data, "|", $offset);
                 $num = $pos - $offset;
                 $varName = substr($session_data, $offset, $num);
                 $offset += $num + 1;
-                $data = unserialize(substr($session_data, $offset));
+                $serializedData = substr($session_data, $offset);
+                $data = @unserialize($serializedData, ['allowed_classes' => true]);
                 $return_data[$varName] = $data;
                 $offset += strlen(serialize($data));
             }
@@ -232,7 +234,7 @@ class CheckSSO
                 ++$offset;
                 $varName = substr($session_data, $offset, $num);
                 $offset += $num;
-                $data = unserialize(substr($session_data, $offset));
+                $data = @unserialize(substr($session_data, $offset), ['allowed_classes' => true]);
                 $return_data[$varName] = $data;
                 $offset += strlen(serialize($data));
             }
