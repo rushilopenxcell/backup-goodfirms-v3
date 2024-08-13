@@ -4,10 +4,6 @@ $metaDescription = 'Server Error';
 ?>
 @extends('layouts.master')
 
-@section('head_css')
-    <link rel="stylesheet" href="{{ url('static/css/error.css') }}?v={{filemtime('static/css/error.css')}}">
-@stop
-
 @section('body')
     <main>
         <article>
@@ -98,4 +94,6 @@ $metaDescription = 'Server Error';
             </section>
         </article>
     </main>
+
+    <link rel="stylesheet" href="{{ url('static/css/error.css') }}">
 @endsection
