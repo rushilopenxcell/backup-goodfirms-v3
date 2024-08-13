@@ -83,20 +83,14 @@ class CheckSSO
                         self::loginUsingSessionUserId('web', (int)$user['id']);
                     }
 
-                } else {
-                    if (self::checkAnyGuardLogin()) {
-                        self::logoutFromAllGuard();
-                    }
-                }
-            } else {
-                if (self::checkAnyGuardLogin()) {
+                } else if (self::checkAnyGuardLogin()) {
                     self::logoutFromAllGuard();
                 }
-            }
-        } else {
-            if (self::checkAnyGuardLogin()) {
+            } else if (self::checkAnyGuardLogin()) {
                 self::logoutFromAllGuard();
             }
+        } else if (self::checkAnyGuardLogin()) {
+            self::logoutFromAllGuard();
         }
 
         return $next($request);
