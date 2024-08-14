@@ -9,12 +9,12 @@ interface MustWelcomeEmail
      *
      * @return bool
      */
-    public function hasWelcomedEmail();
+    public function hasWelcomedEmail(): bool;
 
     /**
      * Send the email verification notification.
      *
      * @return void
      */
-    public function sendWelcomeNotification();
+    public function sendWelcomeNotification(): void;
 }

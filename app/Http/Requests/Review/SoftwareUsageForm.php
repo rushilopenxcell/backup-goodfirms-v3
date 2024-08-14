@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Review;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class SoftwareUsageForm extends FormRequest
 {
@@ -24,7 +23,6 @@ class SoftwareUsageForm extends FormRequest
      */
     public function rules(): array
     {
-        $data = $this->request->all();
         return [
             'category_id' => 'required|array',
             'category_id.*' => 'required|exists:mongodb.software-category,_id',
