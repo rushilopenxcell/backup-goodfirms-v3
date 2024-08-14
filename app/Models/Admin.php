@@ -19,10 +19,10 @@ class Admin extends Authenticatable implements MustWelcomeEmail
 {
     use HasApiTokens, HasFactory, Notifiable, WelcomeEmail;
 
-    protected $guard = "admin";
+    protected string $guard = "admin";
 
-    const CREATED_AT = 'created';
-    const UPDATED_AT = 'updated';
+    const string CREATED_AT = 'created';
+    const string UPDATED_AT = 'updated';
 
     /**
      * The attributes that are mass assignable.
@@ -64,7 +64,7 @@ class Admin extends Authenticatable implements MustWelcomeEmail
     protected function profilePic(): Attribute
     {
         return Attribute::make(
-            get: fn ($value) => ( !empty($value) && $value != 'default.jpg' ) ? asset_url(config('global.user_picture_path.medium', '') . $value) : 'https://goodfirms-dev.s3.ap-south-1.amazonaws.com/avatars1/default.jpg',
+            get: fn ($value) => ( !empty($value) && $value !== 'default.jpg' ) ? asset_url(config('global.user_picture_path.medium', '') . $value) : 'https://goodfirms-dev.s3.ap-south-1.amazonaws.com/avatars1/default.jpg',
         );
     }
 
@@ -74,7 +74,7 @@ class Admin extends Authenticatable implements MustWelcomeEmail
      * @param string $token
      * @return void
      */
-    public function sendPasswordResetNotification($token)
+    public function sendPasswordResetNotification($token): void
     {
         $this->notify(new ResetPasswordNotification($token));
     }
