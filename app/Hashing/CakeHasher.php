@@ -4,6 +4,7 @@ namespace App\Hashing;
 
 use Illuminate\Contracts\Hashing\Hasher;
 use Illuminate\Hashing\AbstractHasher;
+use RuntimeException;
 
 class CakeHasher extends AbstractHasher implements Hasher
 {
@@ -12,14 +13,14 @@ class CakeHasher extends AbstractHasher implements Hasher
      *
      * @var string
      */
-    protected $securitySalt = '';
+    protected string $securitySalt = '';
 
     /**
      * Indicates whether to perform an algorithm check.
      *
      * @var string
      */
-    protected $hashType = 'sha1';
+    protected string $hashType = 'sha1';
 
     /**
      * Create a new hasher instance.
@@ -40,13 +41,13 @@ class CakeHasher extends AbstractHasher implements Hasher
      * @param  array  $options
      * @return string
      *
-     * @throws \RuntimeException
+     * @throws RuntimeException
      */
     public function make($value, array $options = []): string
     {
         $hash = hash($this->getHashType($options), $this->getSalt($options) . $value);
 
-        if ($hash === false) {
+        if (!$hash) {
             throw new RuntimeException('Cake hashing not supported.');
         }
 
@@ -84,7 +85,7 @@ class CakeHasher extends AbstractHasher implements Hasher
      * @param  array  $options
      * @return string
      */
-    protected function getSalt(array $options = [])
+    protected function getSalt(array $options = []): string
     {
         return $options['securitySalt'] ?? $this->securitySalt;
     }
@@ -95,7 +96,7 @@ class CakeHasher extends AbstractHasher implements Hasher
      * @param  array  $options
      * @return string
      */
-    protected function getHashType(array $options = [])
+    protected function getHashType(array $options = []): string
     {
         return $options['hashType'] ?? $this->hashType;
     }

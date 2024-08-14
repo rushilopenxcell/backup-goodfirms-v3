@@ -23,7 +23,7 @@ class WelcomeNotification
      * @param Registered $event
      * @return void
      */
-    public function handle(Registered $event)
+    public function handle(Registered $event): void
     {
         if ($event->user instanceof MustWelcomeEmail && ! $event->user->hasWelcomedEmail()) {
             $event->user->sendWelcomeNotification();

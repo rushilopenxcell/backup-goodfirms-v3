@@ -104,7 +104,7 @@ class CheckSSO
     {
         if ($user = Auth::guard($guard)->user()) {
 
-            if ($user->id !== $userId) {
+            if ($user->getAuthIdentifier() !== $userId) {
 
                 self::logoutFromAllGuard();
                 Auth::guard($guard)->loginUsingId($userId);
