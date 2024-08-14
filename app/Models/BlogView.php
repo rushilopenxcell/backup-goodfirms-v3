@@ -4,7 +4,7 @@ namespace App\Models;
 
 class BlogView extends App
 {
-    const UPDATED_AT = null;
+    const null UPDATED_AT = null;
 
     /**
      * The attributes that are mass assignable.
@@ -17,7 +17,7 @@ class BlogView extends App
 
     public static function getLastViewByIpAddress($ipAddress, $blogId): BlogView|null
     {
-        return BlogView::where([
+        return self::where([
                 'ip_address' => $ipAddress,
                 'blog_id' => $blogId
             ])
