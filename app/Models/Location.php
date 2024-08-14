@@ -439,7 +439,7 @@ class Location extends App
             foreach($companiesLocations as $location) {
                 if(empty($finalLocations[$location['company_profile_id']])) {
                     $finalLocations[$location['company_profile_id']] = $location;
-                } else if($finalLocations[$location['company_profile_id']]['country_name'] !== 'us' && $location['country_name'] === 'us') {
+                } else if(($finalLocations[$location['company_profile_id']]['country_name'] !== 'us' && $location['country_name'] === 'us') && !array_key_exists($location['company_profile_id'], config('display_primary_location', []))) {
                     $finalLocations[$location['company_profile_id']] = $location;
                 }
             }
@@ -479,7 +479,7 @@ class Location extends App
         foreach($companiesLocations as $location) {
             if(empty($finalLocations[$location['company_profile_id']])) {
                 $finalLocations[$location['company_profile_id']] = $location;
-            } else if($finalLocations[$location['company_profile_id']]['country_name'] !== 'us' && $location['country_name'] === 'us') {
+            } else if(($finalLocations[$location['company_profile_id']]['country_name'] !== 'us' && $location['country_name'] === 'us') && !array_key_exists($location['company_profile_id'], config('display_primary_location', []))) {
                 $finalLocations[$location['company_profile_id']] = $location;
             }
         }
