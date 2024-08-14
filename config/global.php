@@ -135,6 +135,7 @@ return [
     'listing_popup_categories' => [5, 6, 11, 19],
     'listing_tab_categories' => [],
     'listing_tagline_categories' => [5, 6, 20],
+    'display_primary_location' => [29060],
     'allowed_service_filters' => [
         'locations',
         'rate' => [
