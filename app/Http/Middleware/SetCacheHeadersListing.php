@@ -4,7 +4,6 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class SetCacheHeadersListing
@@ -24,7 +23,7 @@ class SetCacheHeadersListing
             return $response;
         }
 
-        $response->setPublic()->setMaxAge(300)->setStaleIfError(360)->setVary('Cookie, Accept-Encoding', true);
+        $response->setPublic()->setMaxAge(300)->setStaleIfError(360)->setVary('Cookie, Accept-Encoding');
 
         return $response;
     }

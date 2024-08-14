@@ -11,7 +11,7 @@ trait MustWelcomeEmail
      *
      * @return bool
      */
-    public function hasWelcomedEmail()
+    public function hasWelcomedEmail(): bool
     {
         return ! config('global.send_mail');
     }
@@ -21,7 +21,7 @@ trait MustWelcomeEmail
      *
      * @return void
      */
-    public function sendWelcomeNotification()
+    public function sendWelcomeNotification(): void
     {
         $this->notify(new WelcomeEmail( $this->name, $this->profile_pic ));
     }

@@ -11,7 +11,7 @@ class CEOInterview extends FormRequest
      *
      * @return bool
      */
-    public function authorize()
+    public function authorize(): bool
     {
         return true;
     }
@@ -21,7 +21,7 @@ class CEOInterview extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
+    public function rules(): array
     {
         return [
             'organization'         => 'required',
@@ -54,8 +54,6 @@ class CEOInterview extends FormRequest
             "website.url"                       => 'Please enter a valid URL',
             "phone.regex"                       => 'Please enter valid contact no',
             "message.required"                  => 'Please enter message'
-
-
         ];
     }
 }
