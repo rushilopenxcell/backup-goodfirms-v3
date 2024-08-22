@@ -64,7 +64,7 @@
 
                     <div class="form-group">
                         <label for="goodfirms_profile_url" class="required">Goodfirms profile url</label>
-                        <input type="text" class="form-control" id="goodfirms_profile_url" maxlength="60" name="goodfirms_profile_url" placeholder="Enter goodfirms profile url" value="{{ old('goodfirms_profile_url') }}">
+                        <input type="text" class="form-control" id="goodfirms_profile_url" name="goodfirms_profile_url" placeholder="Enter goodfirms profile url" value="{{ old('goodfirms_profile_url') }}">
                         @error('goodfirms_profile_url')
                             <label for="linkedin" class="error">{{ $message }}</label>
                         @enderror
@@ -124,11 +124,10 @@
 
         function formatRepo (repo) {
             if (repo.loading) return repo.text;
-            var markup = "<div class='select2-result-repository clearfix'>" +
-                "<div class='select2-result-repository__avatar'><img src='" + repo.logo + "' /></div>" +
+            return "<div class='select2-result-repository clearfix'>" +
+                "<div class='select2-result-repository__avatar'><img src='" + repo.logo + "' alt='" + repo.text + "' /></div>" +
                 "<div class='select2-result-repository__meta'>" +
                 "<div class='select2-result-repository__title'>" + repo.text + "</div></div></div>";
-            return markup;
         }
 
         $(document).ready(function () {
@@ -173,7 +172,7 @@
             });
 
             $.validator.addMethod('regex', function (value, element, regexp) {
-                    if (regexp && regexp.constructor != RegExp)
+                    if (regexp && regexp.constructor !== RegExp)
                         regexp = new RegExp(regexp);
                     else if (regexp.global)
                         regexp.lastIndex = 0;
@@ -219,7 +218,7 @@
                 errorPlacement: function (error, element) {
                     if (element.next('.select2-container').length)
                         error.insertAfter(element.next('.select2-container'));
-                    else if (element.attr('id') == 'hiddenRecaptcha')
+                    else if (element.attr('id') === 'hiddenRecaptcha')
                         element.next().append(error);
                     else
                         error.insertAfter(element);
