@@ -140,7 +140,7 @@ class ServiceListingController extends Controller
             ->where($condition)
             ->first();
 
-        if (!empty($menu)) {
+        if ($menu !== null) {
 
             $menu = $menu->toArray();
             $sectionSlug = $menu['section']['slug'];
@@ -187,7 +187,7 @@ class ServiceListingController extends Controller
 
         $menu = Menu::with('section:id,slug')->where($condition)->first();
 
-        if (!empty($menu)) {
+        if ($menu !== null) {
 
             $menu = $menu->toArray();
             $sectionSlug = $menu['section']['slug'];

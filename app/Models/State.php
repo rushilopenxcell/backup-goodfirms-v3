@@ -2,6 +2,10 @@
 
 namespace App\Models;
 
+/**
+ * @property string $state
+ */
+
 class State extends App
 {
     public static function getCompanyStateId($slug)
