@@ -8,12 +8,17 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property string $state
+ * @property string $city
+ */
+
 class Location extends App
 {
     public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class, 'country_name', 'iso2')
-            ->withDefault(function (Country $country) {
+            ->withDefault(static function (Country $country) {
                 $country->iso2 = '';
                 $country->short_name = '';
             });
@@ -22,7 +27,7 @@ class Location extends App
     public function province(): BelongsTo
     {
         return $this->belongsTo(State::class, 'state_id')
-            ->withDefault(function (State $state, Location $location) {
+            ->withDefault(static function (State $state, Location $location) {
                 $state->state = $location->state;
             });
     }
@@ -323,6 +328,16 @@ class Location extends App
         return $city['id'] ?? false;
     }
 
+    public static function getCompanyDetailLocations(CompanyProfile|CompanyProfileModal|Builder|Model $companyProfile): Collection
+    {
+        return $companyProfile
+            ->locations()
+            ->where('country_name', '!=', '')
+            ->where('street', '!=', '')
+            ->with(['province', 'town'])
+            ->get();
+    }
+
     public static function getCompanyLocation($companiesListIds, $sectionSlug, $slug, $countrySlug = ''): array
     {
         if ($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city') {
@@ -422,7 +437,6 @@ class Location extends App
             $companiesLocations = ArrayUtility::combine($companiesLocations, '{n}.company_profile_id', '{n}');
         } else {
 
-            $finalLocations = [];
             $companiesLocations = self::whereIn('company_profile_id', $companiesListIds)
                 ->where([
                     ['is_primary', 1],
@@ -436,33 +450,14 @@ class Location extends App
                 ->get(['locations.company_profile_id', 'locations.country_name', 'locations.postal_code', 'locations.street', 'cities.city', 'cities.state'])
                 ->toArray();
 
-            foreach($companiesLocations as $location) {
-                if(empty($finalLocations[$location['company_profile_id']])) {
-                    $finalLocations[$location['company_profile_id']] = $location;
-                } else if(($finalLocations[$location['company_profile_id']]['country_name'] !== 'us' && $location['country_name'] === 'us') && !in_array($location['company_profile_id'], config('global.display_primary_location', []), true)) {
-                    $finalLocations[$location['company_profile_id']] = $location;
-                }
-            }
-
-            $companiesLocations = $finalLocations;
+            $companiesLocations = self::optimizeCompaniesLocations($companiesLocations);
         }
 
         return $companiesLocations;
     }
 
-    public static function getCompanyDetailLocations(CompanyProfile|CompanyProfileModal|Builder|Model $companyProfile): Collection
-    {
-        return $companyProfile
-            ->locations()
-            ->where('country_name', '!=', '')
-            ->where('street', '!=', '')
-            ->with(['province', 'town'])
-            ->get();
-    }
-
     public static function getIndustryCompanyLocation($companiesId = []): array
     {
-        $finalLocations = [];
         $companiesLocations = self::whereIn('locations.company_profile_id', $companiesId)
             ->where([
                 ['locations.is_primary', 1],
@@ -476,6 +471,12 @@ class Location extends App
             ->get(['locations.company_profile_id', 'locations.country_name', 'cities.city', 'cities.state'])
             ->toArray();
 
+        return self::optimizeCompaniesLocations($companiesLocations);
+    }
+
+    protected static function optimizeCompaniesLocations(array $companiesLocations = []): array
+    {
+        $finalLocations = [];
         foreach($companiesLocations as $location) {
             if(empty($finalLocations[$location['company_profile_id']])) {
                 $finalLocations[$location['company_profile_id']] = $location;
@@ -485,14 +486,5 @@ class Location extends App
         }
 
         return $finalLocations;
-    }
-
-    public function getCityAndState(): Model|Builder|null
-    {
-        return City::where('id', $this->city_id)
-            ->orWhere('city', $this->city)
-            ->Where('state_id', $this->state_id)
-            ->orWhere('state', $this->state)
-            ->first(['city', 'state']);
     }
 }

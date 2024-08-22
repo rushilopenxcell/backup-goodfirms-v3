@@ -64,7 +64,7 @@
 
                     <div class="form-group">
                         <label for="goodfirms_profile_url" class="required">Goodfirms profile url</label>
-                        <input type="text" class="form-control" id="goodfirms_profile_url" maxlength="60" name="goodfirms_profile_url" placeholder="Enter goodfirms profile url" value="{{ old('goodfirms_profile_url') }}">
+                        <input type="text" class="form-control" id="goodfirms_profile_url" name="goodfirms_profile_url" placeholder="Enter goodfirms profile url" value="{{ old('goodfirms_profile_url') }}">
                         @error('goodfirms_profile_url')
                             <label for="linkedin" class="error">{{ $message }}</label>
                         @enderror

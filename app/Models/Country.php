@@ -4,6 +4,11 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
+/**
+ * @property string $iso2
+ * @property string $short_name
+ */
+
 class Country extends App
 {
     /**
@@ -14,7 +19,7 @@ class Country extends App
     protected function fullName(): Attribute
     {
         return Attribute::make(
-            get: fn($value) => @(config('country', []))[$value],
+            get: static fn($value) => @(config('country', []))[$value],
         );
     }
 
