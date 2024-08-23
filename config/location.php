@@ -74,7 +74,7 @@ return [
 
     'testing' => [
         'ip' => '180.211.110.146',
-        'enabled' => env('LOCATION_TESTING', true),
+        'enabled' => env('LOCATION_TESTING', false),
     ],
 
 ];
