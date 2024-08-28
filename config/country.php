@@ -248,7 +248,6 @@ return [
     "vi" => "Virgin Islands, US",
     "wf" => "Wallis and Futuna",
     "eh" => "Western Sahara",
-    "xk" => "Kosovo",
     "ye" => "Yemen",
     "zm" => "Zambia",
     "zw" => "Zimbabwe"
