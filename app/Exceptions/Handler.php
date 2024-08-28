@@ -3,6 +3,8 @@
 namespace App\Exceptions;
 
 use Throwable;
+use Illuminate\Support\Arr;
+use App\Location\Facades\Location;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
@@ -24,6 +26,18 @@ class Handler extends ExceptionHandler
                 $parsedUrl['scheme'] = 'http';
                 $parsedUrl['host'] = 'goodfirms.local';
 
+                $requestParameters = [
+                    'dev-url' => http_build_url($parsedUrl),
+                    'url' => url()->full(),
+                    'referral-url' => request()?->header('referer', ''),
+                    'method' => request()?->getMethod(),
+                    'query' => request()?->query(),
+                    'body' => request()?->input(),
+                    'user-agent' => request()?->header('user-agent')
+                ];
+
+                $requestParameters = Arr::collapse([$requestParameters, Location::info()]);
+
                 Log::channel('slack')->debug($this->isHttpException($e) ? $e->getMessage() : 'Server Error', [
                     'error' => [
                         'message' => $e->getMessage(),
@@ -31,16 +45,7 @@ class Handler extends ExceptionHandler
                         'file' => $e->getFile(),
                         'line' => $e->getLine()
                     ],
-                    'request' => [
-                        'dev-url' => http_build_url($parsedUrl),
-                        'url' => url()->full(),
-                        'referral-url' => request()?->header('referer', ''),
-                        'method' => request()?->getMethod(),
-                        'query' => request()?->query(),
-                        'body' => request()?->input(),
-                        'user-agent' => request()?->header('user-agent'),
-                        'ip-address' => request()?->ip()
-                    ]
+                    'request' => $requestParameters
                 ]);
             }
         });

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Arr;
+use App\Location\Facades\Location;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Bus\DispatchesJobs;
 use Illuminate\Routing\Controller as BaseController;
@@ -52,12 +53,10 @@ class Controller extends BaseController
             'code' => 404,
             'query' => request()?->query(),
             'body' => request()?->input(),
-            'user-agent' => request()?->header('user-agent'),
-            'ip-address' => request()?->ip()
+            'user-agent' => request()?->header('user-agent')
         ];
 
-        $parameters = Arr::collapse([$parameters, $context]);
-
+        $parameters = Arr::collapse([$parameters, Location::info(), $context]);
         Log::channel('slack')->debug($message, ['info' => $parameters]);
     }
 }

@@ -201,6 +201,7 @@ return [
         Intervention\Image\ImageServiceProvider::class,
         App\Providers\QueryLogServiceProvider::class,
         MongoDB\Laravel\MongodbServiceProvider::class,
+        App\Location\LocationServiceProvider::class,
 
     ],
 
@@ -216,7 +217,8 @@ return [
     */
 
     'aliases' => Facade::defaultAliases()->merge([
-        'Image' => Intervention\Image\Facades\Image::class
+        'Image' => Intervention\Image\Facades\Image::class,
+        'Location' => App\Location\Facades\Location::class,
     ])->toArray(),
 
 ];

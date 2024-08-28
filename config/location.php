@@ -11,7 +11,7 @@ return [
     |
     */
 
-    'driver' => Stevebauman\Location\Drivers\Cloudflare::class,
+    'driver' => App\Location\Drivers\Cloudflare::class,
 
     /*
     |--------------------------------------------------------------------------
@@ -26,9 +26,9 @@ return [
     */
 
     'fallbacks' => [
-        Stevebauman\Location\Drivers\IpApi::class,
-        Stevebauman\Location\Drivers\Ip2locationio::class,
-        Stevebauman\Location\Drivers\IpInfo::class,
+        App\Location\Drivers\IpApi::class,
+        App\Location\Drivers\IpInfo::class,
+        App\Location\Drivers\Ip2locationio::class
     ],
 
     /*
@@ -42,7 +42,7 @@ return [
     |
     */
 
-    'position' => Stevebauman\Location\Position::class,
+    'position' => App\Location\Position::class,
 
     /*
     |--------------------------------------------------------------------------
@@ -76,5 +76,9 @@ return [
         'ip' => '180.211.110.146',
         'enabled' => env('LOCATION_TESTING', false),
     ],
+
+    'info_fields' => [
+        'ip', 'location', 'device', 'platform', 'robot'
+    ]
 
 ];
