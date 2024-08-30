@@ -44,7 +44,7 @@
             {
                 foreach($software->category_focus as $software_id_key => $category_focus)
                 {
-                    if($softwareCategory->_id === $software_id_key)
+                    if(isset($softwareCategory) && $softwareCategory->_id === $software_id_key)
                     {
                         $focusPercentage = (int)$category_focus;
                         break;
