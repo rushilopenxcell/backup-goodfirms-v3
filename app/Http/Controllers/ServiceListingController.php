@@ -398,10 +398,10 @@ class ServiceListingController extends Controller
                 ]);
             }
 
-            if (!empty($industryMenu->related_categories)) {
+            if (!empty($industryMenu->related_menus)) {
 
                 try {
-                    $relatedCategories = json_encode(Arr::where(json_decode($industryMenu->related_categories, false, 512, JSON_THROW_ON_ERROR), static function ($value) use ($industryMenu) {
+                    $relatedCategories = json_encode(Arr::where(json_decode($industryMenu->related_menus, false, 512, JSON_THROW_ON_ERROR), static function ($value) use ($industryMenu) {
                         return ($value !== $industryMenu['id']);
                     }), JSON_THROW_ON_ERROR);
                 } catch (JsonException $e) {
