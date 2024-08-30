@@ -2,7 +2,7 @@
     <div class="firm-entry-level-pricing software-firm-service">
         <span class="service-label">Entry Level Price</span>
         <div class="firm-entry-level-pricing-answer">
-            @if($software->pricing_plan == "free")
+            @if($software->pricing_plan === "free")
                 {{ "Free version" }}
             @else
                 @if(isset($software->package['1']['price']))
@@ -16,12 +16,12 @@
     <div class="firm-trial software-firm-service">
         <span class="service-label">Free Trial</span>
         <div class="firm-trial-answer">
-            @if($software->pricing_plan == 'free')
+            @if($software->pricing_plan === 'free')
                 Available
             @else
-                @if($software->trial == 'yes')
+                @if($software->trial === 'yes')
                     @php
-                      $software_trial_period = $software->trial_period;
+                        $software_trial_period = $software->trial_period;
                     @endphp
                     @if(!isset(config('global.trial_period_duration', [])[$software->trial_period]))
                         @if($software->trial_period > 30)
@@ -44,7 +44,7 @@
             {
                 foreach($software->category_focus as $software_id_key => $category_focus)
                 {
-                    if($softwareCategory->_id == $software_id_key)
+                    if($softwareCategory->_id === $software_id_key)
                     {
                         $focusPercentage = (int)$category_focus;
                         break;
@@ -67,8 +67,10 @@
     </div>
     <div class="addToCompareContainer software-firm-service">
         <label for="add-to-compare-{{ $software->slug }}">
-            <input name="addToCompare[{{ $software->_id }}]" type="checkbox" id="add-to-compare-{{ $software->slug }}" value="true">
+            <input name="addToCompare[{{ $software->_id }}]" type="checkbox" id="add-to-compare-{{ $software->slug }}"
+                   value="true">
         </label>
     </div>
-    <button type="button" class="software-more-info list-show-more" data-view-more="View More +" data-view-less="View Less -" aria-label="more-software-info"></button>
+    <button type="button" class="software-more-info list-show-more" data-view-more="View More +"
+            data-view-less="View Less -" aria-label="more-software-info"></button>
 </div>
