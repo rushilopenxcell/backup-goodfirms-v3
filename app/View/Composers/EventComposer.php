@@ -339,6 +339,24 @@ class EventComposer
                                             'event_label': $(this).text()
                                         });
                                     });
+
+                                    const observer = new IntersectionObserver(entries => {
+                                        entries.forEach(entry => {
+                                            if (entry.isIntersecting) {
+                                                console.log(entry.target);
+                                                gtag('event', 'Impression', {
+                                                    'event_category': 'Service - Listing',
+                                                    'event_label': entry.target.getAttribute('entity-name')
+                                                });
+                                                observer.unobserve(entry.target);
+                                            }
+                                        });
+                                    });
+
+                                    document.querySelectorAll('.firm-directory-list .firm-wrapper').forEach(firm => {
+                                        observer.observe(firm);
+                                    });
+
                                     let scrollCount = 0;
                                     $(window).scroll(function() {
                                        if($('.pagination-wrapper').length) {
