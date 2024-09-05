@@ -229,7 +229,7 @@ class ServiceListingController extends Controller
         $url = trim($request->getPathInfo(), '/');
         $sectionSlug = $slug = $childSlug = '';
         $menu = Menu::where('url', $url)
-            ->where('tab', 'directory')
+            ->where([['tab', 'directory'], ['is_active', true], ['is_hide', false]])
             ->with('section:id,slug')
             ->first();
 
