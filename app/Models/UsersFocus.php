@@ -439,6 +439,13 @@ class UsersFocus extends App
                             ]);
                     });
             })
+            ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId) {
+                $join->on('company_custom_research_scores.company_profile_id', '=', 'users_foci.company_profile_id')
+                    ->where([
+                        ['company_custom_research_scores.category_id', $categoryId],
+                        ['company_custom_research_scores.is_parent', 1]
+                    ]);
+            })
             ->commonIndustryQuery($queryParameter);
     }
 
