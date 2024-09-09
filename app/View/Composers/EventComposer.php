@@ -359,7 +359,7 @@ class EventComposer
                                     'event_label': entry.target.getAttribute('entity-name'),
                                     'event_id': entry.target.getAttribute('entity-id')
                                 });
-                                observer.unobserve(entry.target);
+                                impressionObserver.unobserve(entry.target);
                             }
                         });
                     });
@@ -379,7 +379,7 @@ class EventComposer
                                 gtag('event', 'Service Listing - Scroll Upto BG', {
                                     'event_category': 'Service Listing - Scroll Upto BG',
                                     'event_label': 'Service Listing - Scroll Upto BG'
-                                });;
+                                });
                                scrollCount = 1;
                            }
                        }
