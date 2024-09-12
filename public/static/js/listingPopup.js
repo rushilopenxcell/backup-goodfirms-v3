@@ -76,82 +76,82 @@ $(document).on('click', '.service-selection-btn', function () {
 
 $(document).on('click', '.firm-layer .transBG-link', function () {
     gtag('event', 'Service Listing Popup - View Full Profile', {
-        'event_category': 'Service Listing Popup - View Full Profile',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer .visit-website.blue-link', function () {
     gtag('event', 'Service Listing Popup - Visit Website', {
-        'event_category': 'Service Listing Popup - Visit Website',
+        'event_category': 'Website_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer .profile-logo.visit-profile', function () {
     gtag('event', 'Service Listing Popup - Logo To Profile', {
-        'event_category': 'Service Listing Popup - Company Logo',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 $(document).on('click', '.firm-layer .profile-logo.visit-website', function () {
     gtag('event', 'Service Listing Popup - Logo To Website', {
-        'event_category': 'Service Listing Popup - Company Logo',
+        'event_category': 'Website_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer h3 a.visit-website', function () {
     gtag('event', 'Service Listing Popup - Company Name To Website', {
-        'event_category': 'Service Listing Popup - Company Name',
+        'event_category': 'Website_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 $(document).on('click', '.firm-layer h3 a.visit-profile', function () {
     gtag('event', 'Service Listing Popup - Company Name To Profile', {
-        'event_category': 'Service Listing Popup - Company Name',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer .firm-rating a', function () {
     gtag('event', 'Service Listing Popup - Company Reviews', {
-        'event_category': 'Service Listing Popup - Company Reviews',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer .all-reviews-wrapper .all-reviews-container a.down-arrow', function () {
     gtag('event', 'Service Listing Popup - Show Full Reviews', {
-        'event_category': 'Service Listing Popup - Show Full Reviews',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer .all-reviews-wrapper .all-reviews-container a.show-full-profile', function () {
     gtag('event', 'Service Listing Popup - View More Reviews', {
-        'event_category': 'Service Listing Popup - View More Reviews',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer .portfolio-wrapper .portfolio-image-overlay a', function () {
     gtag('event', 'Service Listing Popup - View Portfolio', {
-        'event_category': 'Service Listing Popup - View Portfolio',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer .portfolio-wrapper .portfolio-list a.btn-link.show-full-profile', function () {
     gtag('event', 'Service Listing Popup - Show All Portfolios', {
-        'event_category': 'Service Listing Popup - Show All Portfolios',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });
 
 $(document).on('click', '.firm-layer .profile-summary .profile-link', function () {
     gtag('event', 'Service Listing Popup - Company Read More', {
-        'event_category': 'Service Listing Popup - Company Read More',
+        'event_category': 'Profile_Visits',
         'event_label': $(this).parents('.firm-layer').find('.firm-layer-header h3.firm-layer-name a').text().trim()
     });
 });

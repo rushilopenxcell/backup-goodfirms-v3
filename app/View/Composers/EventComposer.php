@@ -41,7 +41,7 @@ class EventComposer
         $globalSearchEvent = "
             $(document).on('click', '.live-search-result .company-result-section a', function () {
                 gtag('event', 'Global Search - Company Name', {
-                    'event_category': 'Global Search - Company Name',
+                    'event_category': 'Profile_Visits',
                     'event_label': $(this).attr('title')
                 });
             });
@@ -162,62 +162,62 @@ class EventComposer
                     });
                     $(document).on('click', '.lm-graph-wrapper h3 a', function () {
                         gtag('event', 'Leader Matrix Chart - Company To Website ', {
-                            'event_category': 'Leader Matrix Chart - Company Name',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
                     $(document).on('click', '.lm-graph-wrapper .review-link-wrapper a', function () {
                         gtag('event', 'Leader Matrix Chart - Visit Profile', {
-                            'event_category': 'Leader Matrix Chart - Visit Profile',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
                     $(document).on('click', '.leaders-matrix-companies-list H3 a', function () {
                         gtag('event', 'Leader Matrix - Company To Website', {
-                            'event_category': 'Leader Matrix - Company Name',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
                     $(document).on('click', '.leaders-matrix-companies-list a.visit-profile', function () {
                         gtag('event', 'Leader Matrix - Visit Profile', {
-                            'event_category': 'Leader Matrix - Visit Profile',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
                     $(document).on('click', '.leaders-matrix-companies-list a.web-url', function () {
                         gtag('event', 'Leader Matrix - Visit Website', {
-                            'event_category': 'Leader Matrix - Visit Website',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
                     $(document).on('click', '.noteworthy-companies H3 a', function () {
                         gtag('event', 'Leader Matrix Noteworthy List - Company To Website', {
-                            'event_category': 'Leader Matrix Noteworthy List - Company Name',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
                     $(document).on('click', '.noteworthy-companies a.visit-profile', function () {
                         gtag('event', 'Leader Matrix Noteworthy List - Visit Profile', {
-                            'event_category': 'Leader Matrix Noteworthy List - Visit Profile',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
                     $(document).on('click', '.noteworthy-companies a.web-url', function () {
                         gtag('event', 'Leader Matrix Noteworthy List - Visit Website', {
-                            'event_category': 'Leader Matrix Noteworthy List - Visit Website',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
 
                     $(document).on('click', '.firm-research-list H3 a', function () {
                         gtag('event', 'Leader Matrix - Company To Profile', {
-                            'event_category': 'Leader Matrix - Company Name',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
                     $(document).on('click', '.firm-research-list .review-link-wrapper a', function () {
                         gtag('event', 'Leader Matrix - Company Reviews', {
-                            'event_category': 'Leader Matrix - Company Reviews',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-header').find('h3 a').text()
                         });
                     });
@@ -245,56 +245,56 @@ class EventComposer
                     });
                     $(document).on('click', '.firm-wrapper a.firm-logo.visit-profile', function () {
                         gtag('event', 'Service Listing - Logo To Profile', {
-                            'event_category': 'Service Listing - Company Logo',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name'),
                             'event_id': $(this).parents('.firm-wrapper').attr('entity-id')
                         });
                     });
                     $(document).on('click', '.firm-wrapper a.firm-logo.visit-website', function () {
                         gtag('event', 'Service Listing - Logo To Website', {
-                            'event_category': 'Service Listing - Company Logo',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name'),
                             'event_id': $(this).parents('.firm-wrapper').attr('entity-id')
                         });
                     });
                     $(document).on('click', '.firm-wrapper h3 a.visit-website', function () {
                         gtag('event', 'Service Listing - Company Name To Website', {
-                            'event_category': 'Service Listing - Company Name',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name'),
                             'event_id': $(this).parents('.firm-wrapper').attr('entity-id')
                         });
                     });
                     $(document).on('click', '.firm-wrapper h3 a.visit-profile', function () {
                         gtag('event', 'Service Listing - Company Name To Profile', {
-                            'event_category': 'Service Listing - Company Name',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name'),
                             'event_id': $(this).parents('.firm-wrapper').attr('entity-id')
                         });
                     });
                     $(document).on('click', '.firm-wrapper a.profile-link', function () {
                         gtag('event', 'Service Listing - Company Read More', {
-                            'event_category': 'Service Listing - Company Read More',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name'),
                             'event_id': $(this).parents('.firm-wrapper').attr('entity-id')
                         });
                     });
                     $(document).on('click', '.firm-urls a.visit-profile', function () {
                         gtag('event', 'Service Listing - View Profile', {
-                            'event_category': 'Service Listing - View Profile',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name'),
                             'event_id': $(this).parents('.firm-wrapper').attr('entity-id')
                         });
                     });
                     $(document).on('click', '.firm-wrapper a.web-url', function () {
                         gtag('event', 'Service Listing - Visit Website', {
-                            'event_category': 'Service Listing - Visit Website',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name'),
                             'event_id': $(this).parents('.firm-wrapper').attr('entity-id')
                         });
                     });
                     $(document).on('click', '.firm-wrapper .firm-rating a', function () {
                         gtag('event', 'Service Listing - Company Reviews', {
-                            'event_category': 'Service Listing - Company Reviews',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name'),
                             'event_id': $(this).parents('.firm-wrapper').attr('entity-id')
                         });
@@ -396,49 +396,49 @@ class EventComposer
                     });
                     $(document).on('click', '.firm-wrapper a.firm-logo.visit-profile', function () {
                         gtag('event', 'Industries Listing - Logo To Profile', {
-                            'event_category': 'Industries Listing - Company Logo',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
                     $(document).on('click', '.firm-wrapper a.firm-logo.visit-website', function () {
                         gtag('event', 'Industries Listing - Logo To Website', {
-                            'event_category': 'Industries Listing - Company Logo',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
                     $(document).on('click', '.firm-wrapper h3 a.visit-website', function () {
                         gtag('event', 'Industries Listing - Company Name To Website', {
-                            'event_category': 'Industries Listing - Company Name',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
                     $(document).on('click', '.firm-wrapper h3 a.visit-profile', function () {
                         gtag('event', 'Industries Listing - Company Name To Profile', {
-                            'event_category': 'Industries Listing - Company Name',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
                     $(document).on('click', '.firm-wrapper a.profile-link', function () {
                         gtag('event', 'Industries Listing - Company Read More', {
-                            'event_category': 'Industries Listing - Company Read More',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
                     $(document).on('click', '.firm-urls a.visit-profile', function () {
                         gtag('event', 'Service Listing - View Profile', {
-                            'event_category': 'Service Listing - View Profile',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
                     $(document).on('click', '.firm-wrapper a.web-url', function () {
                         gtag('event', 'Industries Listing - Visit Website', {
-                            'event_category': 'Industries Listing - Visit Website',
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
                     $(document).on('click', '.firm-wrapper .firm-rating a', function () {
                         gtag('event', 'Industries Listing - Company Reviews', {
-                            'event_category': 'Industries Listing - Company Reviews',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
@@ -629,13 +629,13 @@ class EventComposer
                 $pageViseEvent = "
                     $(document).on('click', '.company-search h3 a', function () {
                         gtag('event', 'Search - Company Name', {
-                            'event_category': 'Search - Company Name',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).attr('title')
                         });
                     });
                     $(document).on('click', '.company-search a.review-visit-profile', function () {
                         gtag('event', 'Search - Company Reviews', {
-                            'event_category': 'Search - Company Reviews',
+                            'event_category': 'Profile_Visits',
                             'event_label': $(this).attr('title')
                         });
                     });
