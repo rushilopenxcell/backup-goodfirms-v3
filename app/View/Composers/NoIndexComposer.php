@@ -27,8 +27,10 @@ class NoIndexComposer
             if (!is_null(request()?->route()->controller) && $controllerClass = request()?->route()?->getControllerClass()) {
                 $controller = implode('.', explode('\\', str_replace("App\\Http\\Controllers\\", "", $controllerClass)));
                 $action = request()?->route()?->getActionMethod();
+                $menu = Arr::get($view->gatherData(), 'menu', []);
 
                 if (
+                    (isset($menu['category_id']) && $menu['category_id'] !== 18) &&
                     in_array($controller, ['ServiceListingController', 'SoftwareListingController']) &&
                     in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']) &&
                     !is_null(request()?->getQueryString())
