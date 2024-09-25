@@ -8,6 +8,7 @@
         "php": "^8.3",
         "ext-mongodb": "^1.19",
         "algolia/algoliasearch-client-php": "^3.3",
+        "google/analytics-data": "^0.18.0",
         "guzzlehttp/guzzle": "^7.2",
         "intervention/image": "^2.7",
         "jenssegers/agent": "^2.6",

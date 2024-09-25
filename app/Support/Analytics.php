@@ -1,0 +1,300 @@
+<?php
+
+namespace App\Support;
+
+use App\Analytics\Period;
+use App\Analytics\OrderBy;
+use Illuminate\Support\Str;
+use Illuminate\Support\Carbon;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Collection;
+use Google\Analytics\Data\V1beta\Filter;
+use Illuminate\Support\Facades\Validator;
+use App\Analytics\Exceptions\InvalidPeriod;
+use Google\Analytics\Data\V1beta\FilterExpression;
+use Google\Analytics\Data\V1beta\Filter\InListFilter;
+use Google\Analytics\Data\V1beta\Filter\StringFilter;
+use Google\Analytics\Data\V1beta\FilterExpressionList;
+use Google\Analytics\Data\V1beta\Filter\StringFilter\MatchType;
+
+class Analytics
+{
+    public static function validateStatsRequest(): true|JsonResponse
+    {
+        $validator = Validator::make(request()->all(), [
+            'from_date' => 'date',
+            'to_date' => 'date|after_or_equal:from_date'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        return true;
+    }
+
+    public static function validateRequest(): true|JsonResponse
+    {
+        $validator = Validator::make(request()->all(), [
+            'from_date' => 'date',
+            'to_date' => 'date|after_or_equal:from_date'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        return true;
+    }
+
+    /**
+     * @throws InvalidPeriod
+     */
+    public static function getPeriod(): Period
+    {
+        $numberOfDays = 29;
+        $end = Carbon::today()->subDays(2)->endOfDay();
+        $start = $end->copy()->subDays($numberOfDays)->startOfDay();
+
+        if (!empty($startDate = request()?->query('from_date', $start)) && !empty($endDate = request()?->query('to_date', $end))) {
+
+            $start = Carbon::parse($startDate)->startOfDay();
+            $end = Carbon::parse($endDate)->endOfDay();
+
+        } else {
+
+            $end = Carbon::today()->subDays(2)->endOfDay();
+            $start = $end->copy()->subDays($numberOfDays)->startOfDay();
+        }
+
+        return new Period($start, $end);
+    }
+
+    public static function getStatsDimensions(): array
+    {
+        return ['customEvent:event_category'];
+    }
+
+    public static function getStatsDimensionFilter(): FilterExpression
+    {
+        return new FilterExpression([
+            'and_group' => new FilterExpressionList([
+                'expressions' => [
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_category',
+                            'in_list_filter' => new InListFilter([
+                                'values' => [
+                                    'Service - Listing',
+                                    'Impression',
+                                    'Website_Visits',
+                                    'Profile_Visits'
+                                ]
+                            ])
+                        ])
+                    ]),
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_id',
+                            'string_filter' => new StringFilter([
+                                'match_type' => MatchType::EXACT,
+                                'value' => getLoggedInVendorId(),
+                            ]),
+                        ])
+                    ])
+                ]
+            ])
+        ]);
+    }
+
+    public static function getProcessedStatsResults(Collection $analyticsData): Collection
+    {
+        if($analyticsData->get('count', 0) > 0) {
+
+            $result = collect();
+            $analyticsData->get('item', collect())->mapWithKeys(function ($item, $key) use ($result) {
+
+                $key = array_key_exists('customEvent:event_category', $item) ? $item['customEvent:event_category'] : $key;
+                $eventCount = array_key_exists('eventCount', $item) ? $item['eventCount'] : 0;
+
+                if ($key === 'Service - Listing' && $result->has('Impression')) {
+                    $eventCount += $result->get('Impression', 0);
+                }
+
+                $result->put(($key === 'Service - Listing') ? 'Impression' : $key, $eventCount);
+
+                return [$key => $eventCount];
+            });
+
+            return $result;
+        }
+
+        return collect([
+            'Impression' => 0,
+            'Website_Visits' => 0,
+            'Profile_Visits' => 0
+        ]);
+    }
+
+    public static function getImpressionDimensions(): array
+    {
+        $dimensions = ['date'];
+
+        if(!empty($format = request()?->query('period', ''))) {
+            if($format === 'week') {
+                $dimensions = ['isoYearIsoWeek'];
+            } elseif ($format === 'month') {
+                $dimensions = ['yearMonth'];
+            }
+        }
+
+        return $dimensions;
+    }
+
+    public static function getImpressionDimensionFilter(): FilterExpression
+    {
+        return new FilterExpression([
+            'and_group' => new FilterExpressionList([
+                'expressions' => [
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_category',
+                            'in_list_filter' => new InListFilter([
+                                'values' => [
+                                    'Service - Listing',
+                                    'Impression'
+                                ]
+                            ])
+                        ]),
+                    ]),
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_id',
+                            'string_filter' => new StringFilter([
+                                'match_type' => MatchType::EXACT,
+                                'value' => getLoggedInVendorId(),
+                            ]),
+                        ]),
+                    ]),
+                ]
+            ]),
+        ]);
+    }
+
+    public static function getImpressionOrderBy(): array
+    {
+        $orderBy = [
+            OrderBy::dimension('date'),
+        ];
+
+        if(!empty($format = request()?->query('period', ''))) {
+            if($format === 'week') {
+                $orderBy = [
+                    OrderBy::dimension('isoYearIsoWeek'),
+                ];
+            } elseif ($format === 'month') {
+                $orderBy = [
+                    OrderBy::dimension('yearMonth'),
+                ];
+            }
+        }
+
+        return $orderBy;
+    }
+
+    public static function getProcessedImpressionResults(Collection $analyticsData): Collection
+    {
+        if($analyticsData->get('count', 0) > 0) {
+            $item = $analyticsData->get('item', collect())->map(static function ($item) {
+
+                if (array_key_exists('date', $item)) {
+
+                    $item['date'] = $item['date']->toDateString();
+                } elseif (array_key_exists('isoYearIsoWeek', $item)) {
+
+                    $year = (int) Str::substr($item['isoYearIsoWeek'], 0, 4);
+                    $week = (int) Str::substr($item['isoYearIsoWeek'], 4, 2);
+
+                    $item['date'] = Carbon::now()->setISODate($year, $week)->startOfWeek()->toDateString();
+                    unset($item['isoYearIsoWeek']);
+                } elseif (array_key_exists('yearMonth', $item)) {
+
+                    $year = (int) Str::substr($item['yearMonth'], 0, 4);
+                    $month = (int) Str::substr($item['yearMonth'], 4, 2);
+
+                    $item['date'] = Carbon::now()->setMonth($month)->setYear($year)->startOfMonth()->toDateString();
+                    unset($item['yearMonth']);
+                }
+
+                if(array_key_exists('eventCount', $item)) { 
+                    $item['total'] = (int) $item['eventCount'];
+                    unset($item['eventCount']);
+                }
+
+                return $item;
+            });
+
+            return $analyticsData->replace(['item' => $item]);
+        }
+
+        return $analyticsData;
+    }
+
+    public static function getProcessedImpressionTableResults(Collection $analyticsData): Collection
+    {
+        if($analyticsData->get('count', 0) > 0) {
+            $item = $analyticsData->get('item', collect())->map(static function ($item) {
+
+                if(array_key_exists('fullPageUrl', $item)) {
+                    $item['page'] = $item['fullPageUrl'];
+                    unset($item['fullPageUrl']);
+                }
+
+                if(array_key_exists('deviceCategory', $item)) {
+                    $item['device'] = $item['deviceCategory'];
+                    unset($item['deviceCategory']);
+                }
+
+                if(array_key_exists('eventCount', $item)) {
+                    $item['total'] = (int) $item['eventCount'];
+                    unset($item['eventCount']);
+                }
+
+                return $item;
+            });
+
+            return $analyticsData->replace(['item' => $item]);
+        }
+
+        return $analyticsData;
+    }
+
+    public static function getImpressionTableDimensions(): array
+    {
+        if (empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
+            return ['fullPageUrl'];
+        } elseif (!empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
+            return ['fullPageUrl', 'country', 'countryId'];
+        } elseif (empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
+            return ['fullPageUrl', 'deviceCategory'];
+        } elseif (!empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
+            return ['fullPageUrl', 'country', 'countryId', 'deviceCategory'];
+        }
+
+        return ['fullPageUrl'];
+    }
+
+    public static function get(
+        Period $period,
+        array                    $metrics,
+        array                    $dimensions = [],
+        int                      $maxResults = 100000,
+        array                    $orderBy = [],
+        int                      $offset = 0,
+        ?FilterExpression        $dimensionFilter = null,
+        bool                     $keepEmptyRows = false,
+        ?FilterExpression        $metricFilter = null,
+    ): Collection {
+        return \App\Analytics\Facades\Analytics::get($period, $metrics, $dimensions, $maxResults, $orderBy, $offset, $dimensionFilter, $keepEmptyRows, $metricFilter);
+    }
+}

@@ -70,6 +70,7 @@ class Kernel extends HttpKernel
         'sso.admin' => \App\Http\Middleware\SSO\AdminAuthenticated::class,
         //'sso.reviewer' => \App\Http\Middleware\SSO\ReviewerAuthenticated::class,
         'sso.user' => \App\Http\Middleware\SSO\UserAuthenticated::class,
+        'sso.vendor' => \App\Http\Middleware\SSO\VendorAuthenticated::class,
         //'sso.reviewer-user' => \App\Http\Middleware\SSO\ReviewerOrUserAuthenticated::class,
         'sso.guest-user' => \App\Http\Middleware\SSO\GuestORUserAuthenticated::class
     ];

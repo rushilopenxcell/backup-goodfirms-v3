@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\CompanyProfile;
 use App\Models\IndustryMenu;
 use App\Models\Listing;
 use App\Models\Menu;
@@ -237,6 +238,28 @@ if (!function_exists('get_user_profile_url')) {
         }
 
         return $url;
+    }
+}
+
+if (!function_exists('getLoggedInVendorId')) {
+    function getLoggedInVendorId()
+    {
+        if ((CheckSSO::activeGuard() === 'web') && ((!is_null($user = CheckSSO::user()) && isset($user->type)) && ($user->type === 'company' || $user->type === 'software'))) {
+            if($user->type === 'company') {
+                return CompanyProfile::select(['id'])
+                            ->where([
+                            ['user_id', $user->id],
+                            ['is_active', 1],
+                            ['is_rejected', 0]
+                        ])
+                        ->pluck('id')
+                        ->first();
+            }
+
+            return null;
+        }
+
+        return null;
     }
 }
 
