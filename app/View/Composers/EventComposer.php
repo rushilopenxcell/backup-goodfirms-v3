@@ -355,7 +355,7 @@ class EventComposer
                         entries.forEach(entry => {
                             if (entry.isIntersecting) {
                                 gtag('event', 'Impression', {
-                                    'event_category': 'Service - Listing',
+                                    'event_category': 'Impression',
                                     'event_label': entry.target.getAttribute('entity-name'),
                                     'event_id': entry.target.getAttribute('entity-id')
                                 });
@@ -483,6 +483,23 @@ class EventComposer
                             'event_category': 'Industries Listing - Pagination',
                             'event_label': 'Industries Listing - Pagination'
                         });
+                    });
+
+                    const impressionObserver = new IntersectionObserver(entries => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                gtag('event', 'Impression', {
+                                    'event_category': 'Impression',
+                                    'event_label': entry.target.getAttribute('entity-name'),
+                                    'event_id': entry.target.getAttribute('entity-id')
+                                });
+                                impressionObserver.unobserve(entry.target);
+                            }
+                        });
+                    });
+
+                    document.querySelectorAll('.firm-directory-list .firm-wrapper').forEach(firm => {
+                        impressionObserver.observe(firm);
                     });
 
                     let scrollCount = 0;
