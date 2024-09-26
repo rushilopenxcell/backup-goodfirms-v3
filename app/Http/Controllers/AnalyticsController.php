@@ -56,7 +56,7 @@ class AnalyticsController extends Controller
         $impressionsChartData = Analytics::getProcessedImpressionResults($impressionsChartData);
 
         $chartResult->put('chart', $impressionsChartData->get('item', collect()));
-        $result->put('totalImpression', $impressionsChartData->get('item', collect())->sum('total'));
+        $result->put('totalImpression', $impressionsChartData->get('totalImpression', 0));
 
         if(!empty(request()?->query('period', ''))) {
 
@@ -87,9 +87,9 @@ class AnalyticsController extends Controller
             Analytics::getPeriod(),
             ['eventCount'],
             Analytics::getImpressionTableDimensions(),
-            10,
+            request()?->query('limit', 10),
             [],
-            0,
+            request()?->query('offset', 0),
             Analytics::getImpressionDimensionFilter()
         );
 

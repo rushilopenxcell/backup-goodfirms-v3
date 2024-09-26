@@ -4,6 +4,7 @@ namespace App\Support;
 
 use App\Analytics\Period;
 use App\Analytics\OrderBy;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
 use Illuminate\Http\JsonResponse;
@@ -22,6 +23,7 @@ class Analytics
     public static function validateStatsRequest(): true|JsonResponse
     {
         $validator = Validator::make(request()->all(), [
+            'id' => 'required|integer',
             'from_date' => 'date',
             'to_date' => 'date|after_or_equal:from_date'
         ]);
@@ -36,6 +38,7 @@ class Analytics
     public static function validateRequest(): true|JsonResponse
     {
         $validator = Validator::make(request()->all(), [
+            'id' => 'required|integer',
             'from_date' => 'date',
             'to_date' => 'date|after_or_equal:from_date'
         ]);
@@ -98,7 +101,7 @@ class Analytics
                             'field_name' => 'customEvent:event_id',
                             'string_filter' => new StringFilter([
                                 'match_type' => MatchType::EXACT,
-                                'value' => getLoggedInVendorId(),
+                                'value' => request()?->query('id', 0),
                             ]),
                         ])
                     ])
@@ -153,30 +156,74 @@ class Analytics
 
     public static function getImpressionDimensionFilter(): FilterExpression
     {
+        $filter = [
+            new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'customEvent:event_category',
+                    'in_list_filter' => new InListFilter([
+                        'values' => [
+                            'Service - Listing',
+                            'Impression'
+                        ]
+                    ])
+                ]),
+            ]),
+            new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'customEvent:event_id',
+                    'string_filter' => new StringFilter([
+                        'match_type' => MatchType::EXACT,
+                        'value' => request()?->query('id', 0),
+                    ]),
+                ]),
+            ])
+        ];
+
+        if(!empty($url = request()?->query('page', ''))) {
+            $urlFilter = new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'fullPageUrl',
+                    'string_filter' => new StringFilter([
+                        'match_type' => MatchType::CONTAINS,
+                        'value' => Str::lower($url),
+                    ]),
+                ]),
+            ]);
+
+            $filter[] = $urlFilter;
+        }
+
+        if(!empty($country = request()?->query('country', ''))) {
+            $countryFilter = new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'countryId',
+                    'string_filter' => new StringFilter([
+                        'match_type' => MatchType::EXACT,
+                        'value' => Str::upper($country),
+                    ]),
+                ]),
+            ]);
+
+            $filter[] = $countryFilter;
+        }
+
+        if(!empty($device = request()?->query('device', ''))) {
+            $deviceFilter = new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'deviceCategory',
+                    'string_filter' => new StringFilter([
+                        'match_type' => MatchType::EXACT,
+                        'value' => Str::lower($device),
+                    ]),
+                ]),
+            ]);
+
+            $filter[] = $deviceFilter;
+        }
+
         return new FilterExpression([
             'and_group' => new FilterExpressionList([
-                'expressions' => [
-                    new FilterExpression([
-                        'filter' => new Filter([
-                            'field_name' => 'customEvent:event_category',
-                            'in_list_filter' => new InListFilter([
-                                'values' => [
-                                    'Service - Listing',
-                                    'Impression'
-                                ]
-                            ])
-                        ]),
-                    ]),
-                    new FilterExpression([
-                        'filter' => new Filter([
-                            'field_name' => 'customEvent:event_id',
-                            'string_filter' => new StringFilter([
-                                'match_type' => MatchType::EXACT,
-                                'value' => getLoggedInVendorId(),
-                            ]),
-                        ]),
-                    ]),
-                ]
+                'expressions' => $filter
             ]),
         ]);
     }
@@ -204,37 +251,44 @@ class Analytics
 
     public static function getProcessedImpressionResults(Collection $analyticsData): Collection
     {
+        $totalImpression = 0;
         if($analyticsData->get('count', 0) > 0) {
-            $item = $analyticsData->get('item', collect())->map(static function ($item) {
+            $item = $analyticsData->get('item', collect())->map(static function ($item) use(&$totalImpression) {
 
                 if (array_key_exists('date', $item)) {
 
-                    $item['date'] = $item['date']->toDateString();
+                    $item['date'] = $item['date']->timestamp;
                 } elseif (array_key_exists('isoYearIsoWeek', $item)) {
 
                     $year = (int) Str::substr($item['isoYearIsoWeek'], 0, 4);
                     $week = (int) Str::substr($item['isoYearIsoWeek'], 4, 2);
 
-                    $item['date'] = Carbon::now()->setISODate($year, $week)->startOfWeek()->toDateString();
+                    $item['date'] = Carbon::now()->setISODate($year, $week)->startOfWeek()->timestamp;
                     unset($item['isoYearIsoWeek']);
                 } elseif (array_key_exists('yearMonth', $item)) {
 
                     $year = (int) Str::substr($item['yearMonth'], 0, 4);
                     $month = (int) Str::substr($item['yearMonth'], 4, 2);
 
-                    $item['date'] = Carbon::now()->setMonth($month)->setYear($year)->startOfMonth()->toDateString();
+                    $item['date'] = Carbon::now()->setMonth($month)->setYear($year)->startOfMonth()->timestamp;
                     unset($item['yearMonth']);
                 }
 
-                if(array_key_exists('eventCount', $item)) { 
-                    $item['total'] = (int) $item['eventCount'];
+                if(array_key_exists('eventCount', $item)) {
+
+                    $eventCount = (int) $item['eventCount'];
+                    $totalImpression += $eventCount;
+                    $item['total'] = $eventCount;
                     unset($item['eventCount']);
                 }
 
-                return $item;
+                return array_values($item);
             });
 
-            return $analyticsData->replace(['item' => $item]);
+            return $analyticsData->replace([
+                'totalImpression' => $totalImpression,
+                'item' => $item
+            ]);
         }
 
         return $analyticsData;
@@ -274,14 +328,14 @@ class Analytics
         if (empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
             return ['fullPageUrl'];
         } elseif (!empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
-            return ['fullPageUrl', 'country', 'countryId'];
+            return ['fullPageUrl', 'country'];
         } elseif (empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
             return ['fullPageUrl', 'deviceCategory'];
         } elseif (!empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
-            return ['fullPageUrl', 'country', 'countryId', 'deviceCategory'];
+            return ['fullPageUrl', 'country', 'deviceCategory'];
+        } else {
+            return ['fullPageUrl'];
         }
-
-        return ['fullPageUrl'];
     }
 
     public static function get(

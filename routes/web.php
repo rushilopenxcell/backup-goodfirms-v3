@@ -291,7 +291,7 @@ Route::middleware(['sso.admin'])->group(function () {
     Route::get('/clear-cache', [StaticPagesController::class, 'clearCache']);
 });
 
-Route::middleware(['sso.vendor'])->group(function () {
+//Route::middleware(['sso.vendor'])->group(function () {
     Route::get('analytics/stats', [AnalyticsController::class, 'stats'])->name('analytics.stats');
     Route::get('analytics/impressions', [AnalyticsController::class, 'impressions'])->name('analytics.impressions');
-});
+//});

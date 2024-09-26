@@ -241,28 +241,6 @@ if (!function_exists('get_user_profile_url')) {
     }
 }
 
-if (!function_exists('getLoggedInVendorId')) {
-    function getLoggedInVendorId()
-    {
-        if ((CheckSSO::activeGuard() === 'web') && ((!is_null($user = CheckSSO::user()) && isset($user->type)) && ($user->type === 'company' || $user->type === 'software'))) {
-            if($user->type === 'company') {
-                return CompanyProfile::select(['id'])
-                            ->where([
-                            ['user_id', $user->id],
-                            ['is_active', 1],
-                            ['is_rejected', 0]
-                        ])
-                        ->pluck('id')
-                        ->first();
-            }
-
-            return null;
-        }
-
-        return null;
-    }
-}
-
 if (!function_exists('isAdminOrUserLoggedIn')) {
 
     function isAdminOrUserLoggedIn(): string
@@ -446,7 +424,7 @@ if (!function_exists('extract_amp_dom_html')) {
         );
 
         $content = preg_replace('/<amp-img(.*?)>/', '<amp-img$1 layout="responsive"></amp-img>', $content);
-        $content = preg_replace('/<amp-iframe(.*?)>/', '<amp-iframe$1  sandbox="allow-scripts allow-same-origin" layout="responsive"></amp-iframe>', $content);
+        $content = preg_replace('/<amp-iframe(.*?)>/', '<amp-iframe$1  sandbox="allow-scripts allow-same-origin" layout="responsive">', $content);
         $content = preg_replace('/align=\\"[^\\"]*\\"/', '', $content);
 
         return strip_tags($content, '<h1><h2><h3><h4><h5><h6><a><p><ul><ol><li><blockquote><q><cite><ins><del><strong><em><code><pre><svg><table><thead><tbody><tfoot><th><tr><td><dl><dt><dd><article><section><header><footer><aside><figure><time><abbr><div><span><hr><small><br><amp-img><amp-iframe><amp-audio><amp-video><amp-ad><amp-anim><amp-carousel><amp-fit-rext><amp-image-lightbox><amp-instagram><amp-lightbox><amp-twitter><amp-youtube>');
