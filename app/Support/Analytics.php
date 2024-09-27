@@ -17,6 +17,7 @@ use Google\Analytics\Data\V1beta\Filter\InListFilter;
 use Google\Analytics\Data\V1beta\Filter\StringFilter;
 use Google\Analytics\Data\V1beta\FilterExpressionList;
 use Google\Analytics\Data\V1beta\Filter\StringFilter\MatchType;
+use Symfony\Component\VarDumper\VarDumper;
 
 class Analytics
 {
@@ -121,6 +122,10 @@ class Analytics
                 $eventCount = array_key_exists('eventCount', $item) ? $item['eventCount'] : 0;
 
                 if ($key === 'Service - Listing' && $result->has('Impression')) {
+                    $eventCount += $result->get('Impression', 0);
+                }
+
+                if ($key === 'Impression' && $result->has('Impression')) {
                     $eventCount += $result->get('Impression', 0);
                 }
 
@@ -257,20 +262,20 @@ class Analytics
 
                 if (array_key_exists('date', $item)) {
 
-                    $item['date'] = $item['date']->timestamp;
+                    $item['date'] = $item['date']->getTimestampMs();
                 } elseif (array_key_exists('isoYearIsoWeek', $item)) {
 
                     $year = (int) Str::substr($item['isoYearIsoWeek'], 0, 4);
                     $week = (int) Str::substr($item['isoYearIsoWeek'], 4, 2);
 
-                    $item['date'] = Carbon::now()->setISODate($year, $week)->startOfWeek()->timestamp;
+                    $item['date'] = Carbon::now()->setISODate($year, $week)->startOfWeek()->getTimestampMs();
                     unset($item['isoYearIsoWeek']);
                 } elseif (array_key_exists('yearMonth', $item)) {
 
                     $year = (int) Str::substr($item['yearMonth'], 0, 4);
                     $month = (int) Str::substr($item['yearMonth'], 4, 2);
 
-                    $item['date'] = Carbon::now()->setMonth($month)->setYear($year)->startOfMonth()->timestamp;
+                    $item['date'] = Carbon::now()->setMonth($month)->setYear($year)->startOfMonth()->getTimestampMs();
                     unset($item['yearMonth']);
                 }
 
