@@ -9,6 +9,7 @@ use App\Http\Controllers\ExportController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\SoftwareController;
+use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\CompaniesController;
 use App\Http\Controllers\DirectoryController;
 use App\Http\Controllers\ResearchesController;
@@ -17,13 +18,13 @@ use App\Http\Controllers\HelpCenterController;
 use App\Http\Controllers\StaticPagesController;
 use App\Http\Controllers\LeaderMatrixController;
 use App\Http\Controllers\RequestClaimsController;
+use App\Http\Controllers\PressReleasesController;
 use App\Http\Controllers\ServiceReviewController;
 use App\Http\Controllers\SoftwareReviewController;
 use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\ServiceListingController;
 use App\Http\Controllers\SoftwareListingController;
 use App\Http\Controllers\SoftwareCompareController;
-use App\Http\Controllers\PressReleasesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -289,3 +290,10 @@ Route::get('/software_reviews/add/{softwareSlug}/{id?}', [SoftwareReviewControll
 Route::middleware(['sso.admin'])->group(function () {
     Route::get('/clear-cache', [StaticPagesController::class, 'clearCache']);
 });
+
+//Route::middleware(['sso.vendor'])->group(function () {
+    Route::get('analytics/stats', [AnalyticsController::class, 'stats'])->name('analytics.stats');
+    Route::get('analytics/{slug}', [AnalyticsController::class, 'index'])
+        ->where('slug', 'impressions|website-visits|profile-views')
+        ->name('analytics.detail');
+//});

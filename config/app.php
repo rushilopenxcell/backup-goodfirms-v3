@@ -202,7 +202,7 @@ return [
         App\Providers\QueryLogServiceProvider::class,
         MongoDB\Laravel\MongodbServiceProvider::class,
         App\Location\LocationServiceProvider::class,
-
+        App\Providers\AnalyticsServiceProvider::class,
     ],
 
     /*
