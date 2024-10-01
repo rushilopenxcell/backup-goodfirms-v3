@@ -18,9 +18,10 @@ class AdminAuthenticated
      */
     public function handle(Request $request, Closure $next, ...$guards): mixed
     {
-        if (CheckSSO::activeGuard() === 'admin')
+        if (CheckSSO::activeGuard() === 'admin') {
             return $next($request);
-        else
-            return redirect(route('home'))->with(['error' => trans('auth.unauthorised')]);
+        }
+
+        return redirect(route('home'))->with(['error' => trans('auth.unauthorised')]);
     }
 }
