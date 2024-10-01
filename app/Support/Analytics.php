@@ -18,6 +18,7 @@ use Google\Analytics\Data\V1beta\Filter\StringFilter;
 use Google\Analytics\Data\V1beta\FilterExpressionList;
 use Google\Analytics\Data\V1beta\Filter\StringFilter\MatchType;
 use Illuminate\Validation\Rule;
+use Symfony\Component\VarDumper\VarDumper;
 
 class Analytics
 {
@@ -204,6 +205,13 @@ class Analytics
         ];
 
         if(!empty($url = request()?->query('page', ''))) {
+
+            if(preg_match("/^((?:https?:\/\/|www\.)(?:[-a-z0-9]+\.)*[-a-z0-9]+.*)$/i", $url)) {
+                $url = parse_url($url, PHP_URL_PATH);
+            } else {
+                $url = Str::slug($url);
+            }
+
             $urlFilter = new FilterExpression([
                 'filter' => new Filter([
                     'field_name' => 'fullPageUrl',
