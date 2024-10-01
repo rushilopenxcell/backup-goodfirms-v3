@@ -67,7 +67,7 @@ class AnalyticsClient
         $result = collect();
 
         $result->put('count', $response->getRows()->count());
-        $result->put('total', $response->getRowCount());
+        $result->put('total_item', $response->getRowCount());
 
         foreach ($response->getRows() as $row) {
             $rowResult = [];

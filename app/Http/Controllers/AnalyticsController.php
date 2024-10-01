@@ -6,7 +6,6 @@ use App\Analytics\Exceptions\InvalidPeriod;
 use App\Support\Analytics;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
-use Symfony\Component\VarDumper\VarDumper;
 
 class AnalyticsController extends Controller
 {
@@ -35,43 +34,32 @@ class AnalyticsController extends Controller
     /**
      * @throws InvalidPeriod
      */
-    public function impressions(): true|Collection|JsonResponse
+    public function index(string $slug = ''): true|Collection|JsonResponse
     {
-        if(($response = Analytics::validateRequest()) !== true) {
+        if(($response = Analytics::validateRequest($slug)) !== true) {
             return $response;
         }
 
         $result = collect();
-        $chartResult = collect();
+        $summaryResult = collect();
 
-        $impressionsChartData = Analytics::get(
-            Analytics::getPeriod(),
-            ['eventCount'],
-            Analytics::getImpressionDimensions(),
-             10000,
-            Analytics::getImpressionOrderBy(),
-            0,
-            Analytics::getImpressionDimensionFilter()
-        );
-        $impressionsChartData = Analytics::getProcessedImpressionResults($impressionsChartData);
-
-        $chartResult->put('chart', $impressionsChartData->get('item', collect()));
-        $result->put('totalImpression', $impressionsChartData->get('totalImpression', 0));
+        $summaryData = $this->getSummaryAnalytics($slug);
+        $summaryResult->put('summary', $summaryData->get('item', collect()));
+        $result->put('total', $summaryData->get('total', 0));
 
         if(!empty(request()?->query('period', ''))) {
 
-            $result->put('impressions', [
-                $chartResult
+            $result->put('data', [
+                $summaryResult
             ]);
         } else {
 
-            $detailedImpressionsData = $this->detailedImpressions();
+            $detailedData = $this->getDetailAnalytics($slug);
             $detailedResult = collect();
-            $detailedResult->put('detail', $detailedImpressionsData);
+            $detailedResult->put('detail', $detailedData);
 
-            $result->put('impressions', [
-                $chartResult,
-                $detailedResult
+            $result->put('data', [
+                $summaryResult->merge($detailedResult)
             ]);
         }
 
@@ -81,18 +69,36 @@ class AnalyticsController extends Controller
     /**
      * @throws InvalidPeriod
      */
-    public function detailedImpressions(): Collection
+    public function getSummaryAnalytics(string $slug = ''): Collection
     {
-        $detailedImpressionsData = Analytics::get(
+        $summaryData = Analytics::get(
             Analytics::getPeriod(),
             ['eventCount'],
-            Analytics::getImpressionTableDimensions(),
+            Analytics::getSummaryDimensions(),
+            10000,
+            Analytics::getSummaryOrderBy(),
+            0,
+            Analytics::getDimensionFilter($slug)
+        );
+
+        return Analytics::getProcessedSummaryResults($summaryData);
+    }
+
+    /**
+     * @throws InvalidPeriod
+     */
+    public function getDetailAnalytics(string $slug = ''): Collection
+    {
+        $detailedData = Analytics::get(
+            Analytics::getPeriod(),
+            ['eventCount'],
+            Analytics::getDetailDimensions(),
             request()?->query('limit', 10),
             [],
             request()?->query('offset', 0),
-            Analytics::getImpressionDimensionFilter()
+            Analytics::getDimensionFilter($slug)
         );
 
-        return Analytics::getProcessedImpressionTableResults($detailedImpressionsData);
+        return Analytics::getProcessedDetailResults($detailedData);
     }
 }

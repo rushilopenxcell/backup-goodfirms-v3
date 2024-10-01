@@ -17,7 +17,7 @@ use Google\Analytics\Data\V1beta\Filter\InListFilter;
 use Google\Analytics\Data\V1beta\Filter\StringFilter;
 use Google\Analytics\Data\V1beta\FilterExpressionList;
 use Google\Analytics\Data\V1beta\Filter\StringFilter\MatchType;
-use Symfony\Component\VarDumper\VarDumper;
+use Illuminate\Validation\Rule;
 
 class Analytics
 {
@@ -36,9 +36,14 @@ class Analytics
         return true;
     }
 
-    public static function validateRequest(): true|JsonResponse
+    public static function validateRequest(string $slug = ''): true|JsonResponse
     {
-        $validator = Validator::make(request()->all(), [
+        $requiredFields = Arr::add(request()->all(), 'slug', $slug);
+        $validator = Validator::make($requiredFields, [
+            'slug' => [
+                'required',
+                Rule::in(['impressions', 'website-visits', 'profile-views'])
+            ],
             'id' => 'required|integer',
             'from_date' => 'date',
             'to_date' => 'date|after_or_equal:from_date'
@@ -144,7 +149,7 @@ class Analytics
         ]);
     }
 
-    public static function getImpressionDimensions(): array
+    public static function getSummaryDimensions(): array
     {
         $dimensions = ['date'];
 
@@ -159,17 +164,31 @@ class Analytics
         return $dimensions;
     }
 
-    public static function getImpressionDimensionFilter(): FilterExpression
+    public static function getDimensionFilter(string $slug = ''): FilterExpression
     {
+        $categoryFilter = [];
+
+        if($slug === 'impressions') {
+            $categoryFilter = [
+                'Service - Listing',
+                'Impression'
+            ];
+        } elseif ($slug === 'website-visits') {
+            $categoryFilter = [
+                'Website_Visits'
+            ];
+        } elseif ($slug === 'profile-views') {
+            $categoryFilter = [
+                'Profile_Visits'
+            ];
+        }
+
         $filter = [
             new FilterExpression([
                 'filter' => new Filter([
                     'field_name' => 'customEvent:event_category',
                     'in_list_filter' => new InListFilter([
-                        'values' => [
-                            'Service - Listing',
-                            'Impression'
-                        ]
+                        'values' => $categoryFilter
                     ])
                 ]),
             ]),
@@ -233,7 +252,7 @@ class Analytics
         ]);
     }
 
-    public static function getImpressionOrderBy(): array
+    public static function getSummaryOrderBy(): array
     {
         $orderBy = [
             OrderBy::dimension('date'),
@@ -254,11 +273,11 @@ class Analytics
         return $orderBy;
     }
 
-    public static function getProcessedImpressionResults(Collection $analyticsData): Collection
+    public static function getProcessedSummaryResults(Collection $analyticsData): Collection
     {
-        $totalImpression = 0;
+        $total = 0;
         if($analyticsData->get('count', 0) > 0) {
-            $item = $analyticsData->get('item', collect())->map(static function ($item) use(&$totalImpression) {
+            $item = $analyticsData->get('item', collect())->map(static function ($item) use(&$total) {
 
                 if (array_key_exists('date', $item)) {
 
@@ -282,7 +301,7 @@ class Analytics
                 if(array_key_exists('eventCount', $item)) {
 
                     $eventCount = (int) $item['eventCount'];
-                    $totalImpression += $eventCount;
+                    $total += $eventCount;
                     $item['total'] = $eventCount;
                     unset($item['eventCount']);
                 }
@@ -291,7 +310,7 @@ class Analytics
             });
 
             return $analyticsData->replace([
-                'totalImpression' => $totalImpression,
+                'total' => $total,
                 'item' => $item
             ]);
         }
@@ -299,7 +318,7 @@ class Analytics
         return $analyticsData;
     }
 
-    public static function getProcessedImpressionTableResults(Collection $analyticsData): Collection
+    public static function getProcessedDetailResults(Collection $analyticsData): Collection
     {
         if($analyticsData->get('count', 0) > 0) {
             $item = $analyticsData->get('item', collect())->map(static function ($item) {
@@ -328,19 +347,25 @@ class Analytics
         return $analyticsData;
     }
 
-    public static function getImpressionTableDimensions(): array
+    public static function getDetailDimensions(): array
     {
         if (empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
             return ['fullPageUrl'];
-        } elseif (!empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
-            return ['fullPageUrl', 'country'];
-        } elseif (empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
-            return ['fullPageUrl', 'deviceCategory'];
-        } elseif (!empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
-            return ['fullPageUrl', 'country', 'deviceCategory'];
-        } else {
-            return ['fullPageUrl'];
         }
+
+        if (!empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
+            return ['fullPageUrl', 'country'];
+        }
+
+        if (empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
+            return ['fullPageUrl', 'deviceCategory'];
+        }
+
+        if (!empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
+            return ['fullPageUrl', 'country', 'deviceCategory'];
+        }
+
+        return ['fullPageUrl'];
     }
 
     public static function get(
