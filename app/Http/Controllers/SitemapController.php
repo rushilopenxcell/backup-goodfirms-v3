@@ -88,7 +88,7 @@ class SitemapController extends Controller
 
     public function serviceDirectory(int $page = 1): Response
     {
-        Paginator::currentPageResolver(function () use ($page) {
+        Paginator::currentPageResolver(static function() use ($page) {
             return $page;
         });
 
@@ -96,22 +96,25 @@ class SitemapController extends Controller
         $serviceMenus = Menu::getActive()
             ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'url', 'tab', 'category_slug', 'updated'])
             ->whereIn('category_id', $categoryIds)
-            ->whereNotIn('tab', array('review', 'questions'))
-            ->orderBy('category_id')
-            ->orderByDesc('is_parent')
+            ->where('tab', 'directory')
+            ->orderBy('created')
+            //->whereNotIn('tab', array('review', 'questions'))
+            //->orderBy('category_id')
+            //->orderByDesc('is_parent')
             ->with('category:id,slug')
             ->with('section:id,slug')
             ->paginate(config('global.sitemap_limit', 5000));
 
-        if($serviceMenus->isEmpty())
+        if($serviceMenus->isEmpty()) {
             return response()->noContent();
+        }
 
         return response()->view('sitemaps.xml.service-directory', compact('serviceMenus'))->header('Content-Type', 'text/xml');
     }
 
     public function serviceIndustry(int $page = 1): Response
     {
-        Paginator::currentPageResolver(function () use ($page) {
+        Paginator::currentPageResolver(static function() use ($page) {
             return $page;
         });
 
@@ -119,15 +122,16 @@ class SitemapController extends Controller
             ->select(['name', 'slug', 'category_slug', 'updated'])
             ->paginate(config('global.sitemap_limit', 5000));
 
-        if($industryMenus->isEmpty())
+        if($industryMenus->isEmpty()) {
             return response()->noContent();
+        }
 
         return response()->view('sitemaps.xml.service-industry', compact('industryMenus'))->header('Content-Type', 'text/xml');
     }
 
     public function softwareDirectory(int $page = 1): Response
     {
-        Paginator::currentPageResolver(function () use ($page) {
+        Paginator::currentPageResolver(static function() use ($page) {
             return $page;
         });
 
@@ -139,15 +143,16 @@ class SitemapController extends Controller
             //->options(['allowDiskUse' => true])
             ->paginate(config('global.sitemap_limit', 5000));
 
-        if($softwareMenus->isEmpty())
+        if($softwareMenus->isEmpty()) {
             return response()->noContent();
+        }
 
         return response()->view('sitemaps.xml.software-directory', compact('softwareMenus'))->header('Content-Type', 'text/xml');
     }
 
     public function serviceProfile(int $page = 1): Response
     {
-        Paginator::currentPageResolver(function () use ($page) {
+        Paginator::currentPageResolver(static function() use ($page) {
             return $page;
         });
 
@@ -157,15 +162,16 @@ class SitemapController extends Controller
             ->orderByDesc('updated')
             ->paginate(config('global.sitemap_limit', 5000));
 
-        if($companies->isEmpty())
+        if($companies->isEmpty()) {
             return response()->noContent();
+        }
 
         return response()->view('sitemaps.xml.service', compact('companies'))->header('Content-Type', 'text/xml');
     }
 
     public function softwareProfile(int $page = 1): Response
     {
-        Paginator::currentPageResolver(function () use ($page) {
+        Paginator::currentPageResolver(static function() use ($page) {
             return $page;
         });
 
@@ -175,15 +181,16 @@ class SitemapController extends Controller
             //->orderByDesc('updated')
             ->paginate(config('global.sitemap_limit', 5000));
 
-        if($softwares->isEmpty())
+        if($softwares->isEmpty()) {
             return response()->noContent();
+        }
 
         return response()->view('sitemaps.xml.software', compact('softwares'))->header('Content-Type', 'text/xml');
     }
 
     public function blog(int $page = 1): Response
     {
-        Paginator::currentPageResolver(function () use ($page) {
+        Paginator::currentPageResolver(static function() use ($page) {
             return $page;
         });
 
@@ -200,15 +207,16 @@ class SitemapController extends Controller
             ])
             ->paginate(config('global.sitemap_limit', 5000));
 
-        if($blogs->isEmpty())
+        if($blogs->isEmpty()) {
             return response()->noContent();
+        }
 
         return response()->view('sitemaps.xml.blog', compact('blogs'))->header('Content-Type', 'text/xml');
     }
 
     public function research(int $page = 1): Response
     {
-        Paginator::currentPageResolver(function () use ($page) {
+        Paginator::currentPageResolver(static function() use ($page) {
             return $page;
         });
 
@@ -219,8 +227,9 @@ class SitemapController extends Controller
             ->orderByDesc('updated')
             ->paginate(config('global.sitemap_limit', 5000));
 
-        if($resources->isEmpty())
+        if($resources->isEmpty()) {
             return response()->noContent();
+        }
 
         return response()->view('sitemaps.xml.research', compact('resources'))->header('Content-Type', 'text/xml');
     }
