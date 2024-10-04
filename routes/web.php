@@ -293,6 +293,7 @@ Route::middleware(['sso.admin'])->group(function () {
 
 //Route::middleware(['sso.vendor'])->group(function () {
     Route::get('analytics/stats', [AnalyticsController::class, 'stats'])->name('analytics.stats');
+    Route::post('analytics/detail', [AnalyticsController::class, 'getPageDetailAnalytics'])->name('analytics.page.detail');
     Route::get('analytics/{slug}', [AnalyticsController::class, 'index'])
         ->where('slug', 'impressions|website-visits|profile-views')
         ->name('analytics.detail');

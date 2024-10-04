@@ -18,7 +18,8 @@ use Google\Analytics\Data\V1beta\Filter\StringFilter;
 use Google\Analytics\Data\V1beta\FilterExpressionList;
 use Google\Analytics\Data\V1beta\Filter\StringFilter\MatchType;
 use Illuminate\Validation\Rule;
-use Symfony\Component\VarDumper\VarDumper;
+use Psr\Container\ContainerExceptionInterface;
+use Psr\Container\NotFoundExceptionInterface;
 
 class Analytics
 {
@@ -209,7 +210,7 @@ class Analytics
             if(preg_match("/^((?:https?:\/\/|www\.)(?:[-a-z0-9]+\.)*[-a-z0-9]+.*)$/i", $url)) {
                 $url = parse_url($url, PHP_URL_PATH);
             } else {
-                $url = Str::slug($url);
+                $url = Str::replace(' ', '-', $url);
             }
 
             $urlFilter = new FilterExpression([
@@ -257,6 +258,50 @@ class Analytics
             'and_group' => new FilterExpressionList([
                 'expressions' => $filter
             ]),
+        ]);
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public static function getPageDetailDimensionFilter(): FilterExpression
+    {
+        return new FilterExpression([
+            'and_group' => new FilterExpressionList([
+                'expressions' => [
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_category',
+                            'in_list_filter' => new InListFilter([
+                                'values' => [
+                                    'Service - Listing',
+                                    'Impression',
+                                    'Website_Visits',
+                                    'Profile_Visits'
+                                ]
+                            ])
+                        ])
+                    ]),
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'fullPageUrl',
+                            'in_list_filter' => new InListFilter([
+                                'values' => request()?->get('urls', [])
+                            ])
+                        ])
+                    ]),
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_id',
+                            'string_filter' => new StringFilter([
+                                'match_type' => MatchType::EXACT,
+                                'value' => request()?->get('id', 0),
+                            ]),
+                        ]),
+                    ])
+                ]
+            ])
         ]);
     }
 
