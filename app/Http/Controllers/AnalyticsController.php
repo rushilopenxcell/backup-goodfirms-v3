@@ -25,12 +25,9 @@ class AnalyticsController extends Controller
                 Analytics::getPeriod(),
                 ['eventCount'],
                 Analytics::getStatsDimensions(),
-                10000,
-                [],
-                0,
                 Analytics::getStatsDimensionFilter()
             );
-        } catch (InvalidPeriod) {
+        } catch (InvalidPeriod|NotFoundExceptionInterface|ContainerExceptionInterface) {
             $analyticsData = collect();
         }
 
@@ -76,12 +73,10 @@ class AnalyticsController extends Controller
                 Analytics::getPeriod(),
                 ['eventCount'],
                 Analytics::getSummaryDimensions(),
-                10000,
+                Analytics::getDimensionFilter($slug),
                 Analytics::getSummaryOrderBy(),
-                0,
-                Analytics::getDimensionFilter($slug)
             );
-        } catch (InvalidPeriod) {
+        } catch (InvalidPeriod|NotFoundExceptionInterface|ContainerExceptionInterface) {
             $summaryData = collect();
         }
 
@@ -95,12 +90,9 @@ class AnalyticsController extends Controller
                 Analytics::getPeriod(),
                 ['eventCount'],
                 Analytics::getDetailDimensions(),
-                request()?->query('limit', 10),
-                [],
-                request()?->query('offset', 0),
                 Analytics::getDimensionFilter($slug)
             );
-        } catch (InvalidPeriod) {
+        } catch (InvalidPeriod|NotFoundExceptionInterface|ContainerExceptionInterface) {
             $detailedData = collect();
         }
 
@@ -127,16 +119,13 @@ class AnalyticsController extends Controller
             $analyticsData = Analytics::get(
                 Analytics::getPeriod(),
                 ['eventCount'],
-                ['customEvent:event_category', 'fullPageUrl'],
-                250000,
-                [],
-                0,
+                ['customEvent:event_category', 'landingPage'],
                 Analytics::getPageDetailDimensionFilter()
             );
         } catch (InvalidPeriod|NotFoundExceptionInterface|ContainerExceptionInterface) {
         }
 
-        $analyticsData->get('item', collect())->groupBy('fullPageUrl')->mapWithKeys(function (Collection $items, string $url) use($result) {
+        $analyticsData->get('item', collect())->groupBy('landingPage')->mapWithKeys(function (Collection $items, string $url) use($result) {
 
             $result->get('data', collect())->put($url, collect());
             $items->map(function ($item, $key) use ($url, $result) {
