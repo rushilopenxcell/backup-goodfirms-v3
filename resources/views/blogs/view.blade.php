@@ -60,11 +60,14 @@
         $(document).ready(function () {
 
             $(".nofollow a,#researchModal a").each(function() {
-                if(validURL($(this).attr('href')))
-                {
-                    var href = new URL( $(this).attr('href') ).hostname;
-                    if(href)
-                    {
+                if(validURL($(this).attr('href'))) {
+                    let href = $(this).attr('href');
+
+                    try {
+                        href = new URL($(this).attr('href')).hostname;
+                    } catch (e) {}
+
+                    if(href) {
                         if (href.indexOf("goodfirms.co") < 0)
                             $(this).attr("rel","nofollow");
                     }
@@ -111,7 +114,7 @@
                 let fbUrl = 'https://www.facebook.com/sharer/sharer.php?u='+url+'&amp;description='+title+'s%20%7C%20GoodFirms.co';
                 let twUrl = 'https://twitter.com/intent/tweet?text='+title+'s%20%7C%20GoodFirms.co&amp;url='+url;
                 let mailTo = 'subject='+title+' | GoodFirms.co&amp;body='+url
-                let sharePopUp =  '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Share this article</h4><p class="model-title">'+title+'</p><div class="input-wrapper"><input type="text" value="'+url+'" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share GoodFirms review via email or social media</p><div class="sharing-modal-social-buttons"><a href="'+lnkUrl+'" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="'+fbUrl+'" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="'+twUrl+'" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?'+mailTo+'" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
+                let sharePopUp =  '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Share this article</h4><p class="model-title">'+title+'</p><div class="input-wrapper"><input type="text" value="'+url+'" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share this blog via email or social media</p><div class="sharing-modal-social-buttons"><a href="'+lnkUrl+'" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="'+fbUrl+'" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="'+twUrl+'" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?'+mailTo+'" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
                 $('body').addClass('modal-open');
                 document.body.innerHTML += sharePopUp;
                 $('.backdrop-transparent').removeClass('hide');
