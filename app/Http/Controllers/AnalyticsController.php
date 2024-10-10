@@ -49,9 +49,7 @@ class AnalyticsController extends Controller
 
         if(!empty(request()?->query('period', ''))) {
 
-            $result->put('data', [
-                $summaryResult
-            ]);
+            $result->put('data', $summaryResult);
         } else {
 
             $detailedData = $this->getDetailAnalytics($slug);
