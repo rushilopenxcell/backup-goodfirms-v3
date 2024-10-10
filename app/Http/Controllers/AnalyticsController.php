@@ -58,9 +58,7 @@ class AnalyticsController extends Controller
             $detailedResult = collect();
             $detailedResult->put('detail', $detailedData);
 
-            $result->put('data', [
-                $summaryResult->merge($detailedResult)
-            ]);
+            $result->put('data', $summaryResult->merge($detailedResult));
         }
 
         return $result;

@@ -250,7 +250,7 @@ class Analytics
             $filter[] = $countryFilter;
         }
 
-        if(!empty($device = request()?->get('device', ''))) {
+        if(!empty($device = request()?->get('device', '')) && Str::lower($device) !== 'all') {
             $deviceFilter = new FilterExpression([
                 'filter' => new Filter([
                     'field_name' => 'deviceCategory',
@@ -410,21 +410,25 @@ class Analytics
         return $analyticsData;
     }
 
+    /**
+     * @throws NotFoundExceptionInterface
+     * @throws ContainerExceptionInterface
+     */
     public static function getDetailDimensions(): array
     {
-        if (empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
+        if (empty(request()?->get('country', '')) && (empty($device = request()?->get('device', '')) || Str::lower($device) === 'all')) {
             return ['landingPage'];
         }
 
-        if (!empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
+        if (!empty(request()?->get('country', '')) && (empty($device = request()?->get('device', '')) || Str::lower($device) === 'all')) {
             return ['landingPage', 'country'];
         }
 
-        if (empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
+        if (empty(request()?->get('country', '')) && (!empty($device = request()?->get('device', '')) && Str::lower($device) !== 'all')) {
             return ['landingPage', 'deviceCategory'];
         }
 
-        if (!empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
+        if (!empty(request()?->get('country', '')) && (!empty($device = request()?->get('device', '')) && Str::lower($device) !== 'all')) {
             return ['landingPage', 'country', 'deviceCategory'];
         }
 
