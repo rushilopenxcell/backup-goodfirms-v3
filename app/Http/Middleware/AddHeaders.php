@@ -4,9 +4,22 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Foundation\Http\Middleware\Concerns\ExcludesPaths;
 
 class AddHeaders
 {
+    use ExcludesPaths;
+
+    /**
+     * The URIs that should be excluded from CSRF verification.
+     *
+     * @var array<int, string>
+     */
+    protected array $except = [
+        'analytics/stats',
+        'analytics/impressions'
+    ];
+
     /**
      * Handle an incoming request.
      *
@@ -17,6 +30,10 @@ class AddHeaders
     public function handle(Request $request, Closure $next): mixed
     {
         $response = $next($request);
+
+        if($this->inExceptArray($request)) {
+            return $response;
+        }
 
         if ($request->isMethod('GET') && !$request->isXmlHttpRequest() && method_exists($response,'header')) {
 

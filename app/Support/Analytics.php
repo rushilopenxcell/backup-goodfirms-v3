@@ -18,7 +18,8 @@ use Google\Analytics\Data\V1beta\Filter\StringFilter;
 use Google\Analytics\Data\V1beta\FilterExpressionList;
 use Google\Analytics\Data\V1beta\Filter\StringFilter\MatchType;
 use Illuminate\Validation\Rule;
-use Symfony\Component\VarDumper\VarDumper;
+use Psr\Container\ContainerExceptionInterface;
+use Psr\Container\NotFoundExceptionInterface;
 
 class Analytics
 {
@@ -85,6 +86,10 @@ class Analytics
         return ['customEvent:event_category'];
     }
 
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
     public static function getStatsDimensionFilter(): FilterExpression
     {
         return new FilterExpression([
@@ -108,7 +113,7 @@ class Analytics
                             'field_name' => 'customEvent:event_id',
                             'string_filter' => new StringFilter([
                                 'match_type' => MatchType::EXACT,
-                                'value' => request()?->query('id', 0),
+                                'value' => request()?->get('id', 0),
                             ]),
                         ])
                     ])
@@ -125,7 +130,7 @@ class Analytics
             $analyticsData->get('item', collect())->mapWithKeys(function ($item, $key) use ($result) {
 
                 $key = array_key_exists('customEvent:event_category', $item) ? $item['customEvent:event_category'] : $key;
-                $eventCount = array_key_exists('eventCount', $item) ? $item['eventCount'] : 0;
+                $eventCount = array_key_exists('eventCount', $item) ? (int) $item['eventCount'] : 0;
 
                 if ($key === 'Service - Listing' && $result->has('Impression')) {
                     $eventCount += $result->get('Impression', 0);
@@ -165,6 +170,10 @@ class Analytics
         return $dimensions;
     }
 
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
     public static function getDimensionFilter(string $slug = ''): FilterExpression
     {
         $categoryFilter = [];
@@ -198,25 +207,27 @@ class Analytics
                     'field_name' => 'customEvent:event_id',
                     'string_filter' => new StringFilter([
                         'match_type' => MatchType::EXACT,
-                        'value' => request()?->query('id', 0),
+                        'value' => request()?->get('id', 0),
                     ]),
                 ]),
             ])
         ];
 
-        if(!empty($url = request()?->query('page', ''))) {
+        if(!empty($url = request()?->get('page', ''))) {
 
-            if(preg_match("/^((?:https?:\/\/|www\.)(?:[-a-z0-9]+\.)*[-a-z0-9]+.*)$/i", $url)) {
+            $isFullUrl = false;
+            if($url === '/' || preg_match("/^((?:https?:\/\/|www\.)(?:[-a-z0-9]+\.)*[-a-z0-9]+.*)$/i", $url)) {
                 $url = parse_url($url, PHP_URL_PATH);
-            } else {
-                $url = Str::slug($url);
+                $isFullUrl = true;
+            } elseif(!Str::contains($url, 'not set')) {
+                $url = Str::replace(' ', '-', $url);
             }
 
             $urlFilter = new FilterExpression([
                 'filter' => new Filter([
-                    'field_name' => 'fullPageUrl',
+                    'field_name' => 'landingPage',
                     'string_filter' => new StringFilter([
-                        'match_type' => MatchType::CONTAINS,
+                        'match_type' => ($isFullUrl) ? MatchType::EXACT : MatchType::CONTAINS,
                         'value' => Str::lower($url),
                     ]),
                 ]),
@@ -225,7 +236,7 @@ class Analytics
             $filter[] = $urlFilter;
         }
 
-        if(!empty($country = request()?->query('country', ''))) {
+        if(!empty($country = request()?->get('country', ''))) {
             $countryFilter = new FilterExpression([
                 'filter' => new Filter([
                     'field_name' => 'countryId',
@@ -239,7 +250,7 @@ class Analytics
             $filter[] = $countryFilter;
         }
 
-        if(!empty($device = request()?->query('device', ''))) {
+        if(!empty($device = request()?->get('device', '')) && Str::lower($device) !== 'all') {
             $deviceFilter = new FilterExpression([
                 'filter' => new Filter([
                     'field_name' => 'deviceCategory',
@@ -257,6 +268,50 @@ class Analytics
             'and_group' => new FilterExpressionList([
                 'expressions' => $filter
             ]),
+        ]);
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public static function getPageDetailDimensionFilter(): FilterExpression
+    {
+        return new FilterExpression([
+            'and_group' => new FilterExpressionList([
+                'expressions' => [
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_category',
+                            'in_list_filter' => new InListFilter([
+                                'values' => [
+                                    'Service - Listing',
+                                    'Impression',
+                                    'Website_Visits',
+                                    'Profile_Visits'
+                                ]
+                            ])
+                        ])
+                    ]),
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'landingPage',
+                            'in_list_filter' => new InListFilter([
+                                'values' => request()?->get('urls', [])
+                            ])
+                        ])
+                    ]),
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_id',
+                            'string_filter' => new StringFilter([
+                                'match_type' => MatchType::EXACT,
+                                'value' => request()?->get('id', 0),
+                            ]),
+                        ]),
+                    ])
+                ]
+            ])
         ]);
     }
 
@@ -331,9 +386,9 @@ class Analytics
         if($analyticsData->get('count', 0) > 0) {
             $item = $analyticsData->get('item', collect())->map(static function ($item) {
 
-                if(array_key_exists('fullPageUrl', $item)) {
-                    $item['page'] = $item['fullPageUrl'];
-                    unset($item['fullPageUrl']);
+                if(array_key_exists('landingPage', $item)) {
+                    $item['page'] = $item['landingPage'];
+                    unset($item['landingPage']);
                 }
 
                 if(array_key_exists('deviceCategory', $item)) {
@@ -355,35 +410,39 @@ class Analytics
         return $analyticsData;
     }
 
+    /**
+     * @throws NotFoundExceptionInterface
+     * @throws ContainerExceptionInterface
+     */
     public static function getDetailDimensions(): array
     {
-        if (empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
-            return ['fullPageUrl'];
+        if (empty(request()?->get('country', '')) && (empty($device = request()?->get('device', '')) || Str::lower($device) === 'all')) {
+            return ['landingPage'];
         }
 
-        if (!empty(request()?->query('country', '')) && empty(request()?->query('device', ''))) {
-            return ['fullPageUrl', 'country'];
+        if (!empty(request()?->get('country', '')) && (empty($device = request()?->get('device', '')) || Str::lower($device) === 'all')) {
+            return ['landingPage', 'country'];
         }
 
-        if (empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
-            return ['fullPageUrl', 'deviceCategory'];
+        if (empty(request()?->get('country', '')) && (!empty($device = request()?->get('device', '')) && Str::lower($device) !== 'all')) {
+            return ['landingPage', 'deviceCategory'];
         }
 
-        if (!empty(request()?->query('country', '')) && !empty(request()?->query('device', ''))) {
-            return ['fullPageUrl', 'country', 'deviceCategory'];
+        if (!empty(request()?->get('country', '')) && (!empty($device = request()?->get('device', '')) && Str::lower($device) !== 'all')) {
+            return ['landingPage', 'country', 'deviceCategory'];
         }
 
-        return ['fullPageUrl'];
+        return ['landingPage'];
     }
 
     public static function get(
         Period $period,
         array                    $metrics,
         array                    $dimensions = [],
-        int                      $maxResults = 100000,
-        array                    $orderBy = [],
-        int                      $offset = 0,
         ?FilterExpression        $dimensionFilter = null,
+        array                    $orderBy = [],
+        int                      $maxResults = 250000,
+        int                      $offset = 0,
         bool                     $keepEmptyRows = false,
         ?FilterExpression        $metricFilter = null,
     ): Collection {

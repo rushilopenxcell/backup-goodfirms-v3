@@ -7,7 +7,7 @@
 <meta name="google-site-verification" content="aui_FkeHhAVB0KLeztk5m8PrItoysFkbueKS-EfPpeM"/>
 <meta name="theme-color" content="#4385f4"/>
 
-@if ( isset($metaTitle) && !empty( $metaTitle ) )
+@if ( !empty( $metaTitle ) )
     <title>{{ $metaTitle }}</title>
     <meta property="og:title" content="{{ $metaTitle }}"/>
 @else
@@ -15,41 +15,41 @@
     <meta property="og:title" content="{{ config('app.name', 'GoodFirms') }}"/>
 @endif
 
-@if ( isset($metaDescription) && !empty( $metaDescription ) )
+@if ( !empty( $metaDescription ) )
     <meta name="description" content="{!! $metaDescription !!}"/>
     <meta name="og:description" content="{!! $metaDescription !!}"/>
 @endif
 
-@if ( isset($metaKeywords) && !empty( $metaKeywords ) )
+@if ( !empty( $metaKeywords ) )
     <meta name="keywords" content="{{ $metaKeywords  }}"/>
 @endif
 
-@if ( isset($canonicalUrl) && !empty( $canonicalUrl ) )
+@if ( !empty( $canonicalUrl ) )
     <link rel="canonical" href="{{ $canonicalUrl }}"/>
 @endif
 
-@if ( isset($ampUrl) && !empty( $ampUrl ) )
+@if ( !empty( $ampUrl ) )
     <link rel="amphtml" href="{{ $ampUrl }}"/>
 @endif
 
-@if ( isset($isNoFollow) && !empty( $isNoFollow ) )
+@if ( !empty( $isNoFollow ) )
     <meta name="robots" content="noindex, follow"/>
 @endif
 
 <meta property="og:url"
-      content="{{ ( isset($canonicalUrl) && !empty( $canonicalUrl ) ) ? $canonicalUrl : url()->current() }}"/>
+      content="{{ !empty( $canonicalUrl ) ? $canonicalUrl : url()->current() }}"/>
 <meta property="og:locale" content="en_US"/>
 <meta property="og:type" content="website"/>
 
-@if ( isset($ogImage) && !empty( $ogImage ) )
+@if ( !empty( $ogImage ) )
     <meta property="og:image" content="{{ $ogImage  }}"/>
 @endif
 
-@if ( isset($ogImageWidth) && !empty( $ogImageWidth ) )
+@if ( !empty( $ogImageWidth ) )
     <meta property="og:image:width" content="{{ $ogImageWidth  }}"/>
 @endif
 
-@if ( isset($ogImageHeight) && !empty( $ogImageHeight ) )
+@if ( !empty( $ogImageHeight ) )
     <meta property="og:image:height" content="{{ $ogImageHeight  }}"/>
 @endif
 
@@ -75,7 +75,5 @@
         @endif
     @endif
 </style>
-
-{{-- <link rel="stylesheet" href="{{ url('static/css/common.css') }}?v={{filemtime('static/css/common.css')}}"> --}}
 
 @yield('head_css')
