@@ -3,7 +3,7 @@
 <head>
     @include('layouts.partials.head')
 
-    @if(is_null(request()?->getQueryString()))
+    @if( empty( $isNoFollow ) )
         <meta name="robots" content="index, follow"/>
     @endif
 </head>
