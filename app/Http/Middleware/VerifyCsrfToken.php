@@ -16,6 +16,7 @@ class VerifyCsrfToken extends Middleware
         'software/visit-profile',
         'report/session',
         'report/visit-website',
-        'analytics/detail'
+        'analytics/page/summary',
+        'analytics/page/detail'
     ];
 }

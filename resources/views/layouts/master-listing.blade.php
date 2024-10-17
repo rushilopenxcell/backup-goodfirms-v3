@@ -2,6 +2,10 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="ltr">
 <head>
     @include('layouts.partials.head')
+
+    @if(is_null(request()?->getQueryString()))
+        <meta name="robots" content="index, follow"/>
+    @endif
 </head>
 <body>
     @yield('body')
