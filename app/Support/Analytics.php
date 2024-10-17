@@ -7,19 +7,19 @@ use App\Analytics\OrderBy;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\Rule;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Google\Analytics\Data\V1beta\Filter;
 use Illuminate\Support\Facades\Validator;
 use App\Analytics\Exceptions\InvalidPeriod;
+use Psr\Container\NotFoundExceptionInterface;
+use Psr\Container\ContainerExceptionInterface;
 use Google\Analytics\Data\V1beta\FilterExpression;
 use Google\Analytics\Data\V1beta\Filter\InListFilter;
 use Google\Analytics\Data\V1beta\Filter\StringFilter;
 use Google\Analytics\Data\V1beta\FilterExpressionList;
 use Google\Analytics\Data\V1beta\Filter\StringFilter\MatchType;
-use Illuminate\Validation\Rule;
-use Psr\Container\ContainerExceptionInterface;
-use Psr\Container\NotFoundExceptionInterface;
 
 class Analytics
 {
@@ -170,6 +170,10 @@ class Analytics
         return $dimensions;
     }
 
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
     protected static function getCommonDimensionFilters(string $slug = ''): array
     {
         $categoryFilter = [];
@@ -233,9 +237,9 @@ class Analytics
                     'field_name' => 'landingPage',
                     'string_filter' => new StringFilter([
                         'match_type' => ($isFullUrl) ? MatchType::EXACT : MatchType::CONTAINS,
-                        'value' => Str::lower($url),
-                    ]),
-                ]),
+                        'value' => urldecode(Str::lower($url))
+                    ])
+                ])
             ]);
 
             $filter[] = $urlFilter;
@@ -247,9 +251,9 @@ class Analytics
                     'field_name' => 'countryId',
                     'string_filter' => new StringFilter([
                         'match_type' => MatchType::EXACT,
-                        'value' => Str::upper($country),
-                    ]),
-                ]),
+                        'value' => Str::upper($country)
+                    ])
+                ])
             ]);
 
             $filter[] = $countryFilter;
@@ -261,9 +265,9 @@ class Analytics
                     'field_name' => 'deviceCategory',
                     'string_filter' => new StringFilter([
                         'match_type' => MatchType::EXACT,
-                        'value' => Str::lower($device),
-                    ]),
-                ]),
+                        'value' => Str::lower($device)
+                    ])
+                ])
             ]);
 
             $filter[] = $deviceFilter;
@@ -272,7 +276,7 @@ class Analytics
         return new FilterExpression([
             'and_group' => new FilterExpressionList([
                 'expressions' => $filter
-            ]),
+            ])
         ]);
     }
 
@@ -302,7 +306,9 @@ class Analytics
                         'filter' => new Filter([
                             'field_name' => 'landingPage',
                             'in_list_filter' => new InListFilter([
-                                'values' => request()?->get('urls', [])
+                                'values' => Arr::map(request()?->get('urls', []), static function ($url) {
+                                    return urldecode(Str::lower($url));
+                                })
                             ])
                         ])
                     ]),
@@ -311,9 +317,9 @@ class Analytics
                             'field_name' => 'customEvent:event_id',
                             'string_filter' => new StringFilter([
                                 'match_type' => MatchType::EXACT,
-                                'value' => request()?->get('id', 0),
-                            ]),
-                        ]),
+                                'value' => request()?->get('id', 0)
+                            ])
+                        ])
                     ])
                 ]
             ])
@@ -323,17 +329,17 @@ class Analytics
     public static function getSummaryOrderBy(): array
     {
         $orderBy = [
-            OrderBy::dimension('date'),
+            OrderBy::dimension('date')
         ];
 
         if(!empty($format = request()?->query('period', ''))) {
             if($format === 'week') {
                 $orderBy = [
-                    OrderBy::dimension('isoYearIsoWeek'),
+                    OrderBy::dimension('isoYearIsoWeek')
                 ];
             } elseif ($format === 'month') {
                 $orderBy = [
-                    OrderBy::dimension('yearMonth'),
+                    OrderBy::dimension('yearMonth')
                 ];
             }
         }
@@ -453,7 +459,7 @@ class Analytics
                 'field_name' => 'landingPage',
                 'string_filter' => new StringFilter([
                     'match_type' => MatchType::EXACT,
-                    'value' => Str::lower(request()?->get('url', ''))
+                    'value' => urldecode(Str::lower(request()?->get('url', '')))
                 ])
             ])
         ]);
@@ -490,7 +496,7 @@ class Analytics
                             'field_name' => 'landingPage',
                             'string_filter' => new StringFilter([
                                 'match_type' => MatchType::EXACT,
-                                'value' => Str::lower(request()?->get('url', '/it-services/usa'))
+                                'value' => urldecode(Str::lower(request()?->get('url', '')))
                             ])
                         ])
                     ]),
@@ -499,7 +505,7 @@ class Analytics
                             'field_name' => 'customEvent:event_id',
                             'string_filter' => new StringFilter([
                                 'match_type' => MatchType::EXACT,
-                                'value' => request()?->get('id', 2813)
+                                'value' => request()?->get('id', 0)
                             ])
                         ])
                     ])
