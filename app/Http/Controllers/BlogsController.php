@@ -134,9 +134,12 @@ class BlogsController extends Controller
 
     public function view(Request $request): View|Factory|RedirectResponse|Application
     {
-        $slug = $request->route()->parameter('slug');
-        if (empty($slug))
+        $slug = $request->route()?->parameter('slug');
+        $amp = $request->route()?->parameter('amp');
+
+        if(empty($slug) || (!empty($amp) && $amp !== 'amp')) {
             abort(404);
+        }
 
         $blog = Blog::where([
                 'slug' => $slug,
@@ -159,29 +162,33 @@ class BlogsController extends Controller
             ])
             ->firstOrFail();
 
-        if ($blog->is_active == 0 && CheckSSO::activeGuard() != 'admin')
+        if($blog->is_active === 0 && CheckSSO::activeGuard() !== 'admin') {
             abort(404);
+        }
 
-        if (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) {
+        if(!empty($blog->softwareCategory)) {
 
-            if($request->route()->parameter('categorySlug', '') == '') {
+            if($request->route()?->parameter('categorySlug', '') === '') {
 
-                if($request->route()->parameter('amp', '') == 'amp')
+                if($request->route()?->parameter('amp', '') === 'amp') {
                     return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug, 'amp' => 'amp'], 301);
-                else
-                    return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug], 301);
+                }
+
+                return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug], 301);
             }
 
             $similarBlogs = Blog::similarSoftwareBlog($blog);
-        } else
+        } else {
             $similarBlogs = Blog::similarBlog($blog);
+        }
 
         $metaTitle = $blog->meta_title;
         $metaDescription = $blog->meta_description;
         $metaKeywords = $blog->meta_keywords;
 
-        if($request->route()->parameter('amp', '') == 'amp')
+        if($request->route()?->parameter('amp', '') === 'amp') {
             return view('blogs.view-amp', compact('blog', 'metaTitle', 'metaDescription', 'metaKeywords'));
+        }
 
         return view('blogs.view', compact('blog', 'similarBlogs', 'metaTitle', 'metaDescription', 'metaKeywords'));
     }
