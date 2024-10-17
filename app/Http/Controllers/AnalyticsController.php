@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Analytics\Exceptions\InvalidPeriod;
+use App\Analytics\OrderBy;
 use App\Support\Analytics;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
@@ -95,7 +98,7 @@ class AnalyticsController extends Controller
         return Analytics::getProcessedDetailResults($detailedData);
     }
 
-    public function getPageDetailAnalytics(Request $request): JsonResponse|Collection
+    public function getPagesSummaryAnalytics(Request $request): JsonResponse|Collection
     {
         $validator = Validator::make($request->all(), [
             'id' => 'required|integer',
@@ -144,5 +147,120 @@ class AnalyticsController extends Controller
         });
 
         return $result;
+    }
+
+    public function getPageDetailAnalytics(Request $request): JsonResponse|Collection
+    {
+        $validator = Validator::make($request->all(), [
+            'id' => 'required|integer',
+            'url' => ['required', 'string']
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()], 422);
+        }
+
+        $analyticsData = $this->getPageDetailAnalyticsSummary();
+        $extraAnalyticsData = $this->getPageDetailExtraAnalyticsSummary();
+
+        foreach ($extraAnalyticsData as $key => $item) {
+            $analyticsData->put($key, $item);
+        }
+
+        return $analyticsData;
+    }
+
+    protected function getPageDetailAnalyticsSummary(): Collection
+    {
+        $analyticsData = collect();
+        $types = ['impressions', 'website-visits', 'profile-views'];
+
+        foreach ($types as $type) {
+
+            try {
+                $result = Analytics::get(
+                    Analytics::getPeriod(),
+                    ['eventCount'],
+                    ['date'],
+                    Analytics::getPageDetailSummaryDimensionFilter($type),
+                    [
+                        OrderBy::dimension('date'),
+                    ]
+                );
+
+                $analyticsData->put($type, $this->getProcessedPageDetailResults($result));
+            } catch (InvalidPeriod|NotFoundExceptionInterface|ContainerExceptionInterface) {
+                $analyticsData->put($type, collect());
+            }
+        }
+
+        return $analyticsData;
+    }
+
+    protected function getPageDetailExtraAnalyticsSummary(): Collection
+    {
+        $analyticsData = collect();
+        $types = [
+            'country' => 'countryId',
+            'device' => 'deviceCategory'
+        ];
+
+        foreach ($types as $type => $dimension) {
+
+            try {
+                $result = Analytics::get(
+                    Analytics::getPeriod(),
+                    ['eventCount'],
+                    [$dimension],
+                    Analytics::getPageDetailExtraSummaryDimensionFilter(),
+                    [
+                        OrderBy::metric('eventCount', true)
+                    ]
+                );
+
+                $analyticsData->put($type, $this->getProcessedPageDetailExtraResults($result, $dimension));
+            } catch (InvalidPeriod|NotFoundExceptionInterface|ContainerExceptionInterface) {
+                $analyticsData->put($type, collect());
+            }
+        }
+
+        return $analyticsData;
+    }
+
+    protected function getProcessedPageDetailResults(Collection $analyticsData)
+    {
+        return $analyticsData->get('item', collect())->map(static function ($item) {
+
+            if (array_key_exists('date', $item)) {
+                $item['date'] = $item['date']->getTimestampMs();
+            }
+
+            if(array_key_exists('eventCount', $item)) {
+                $eventCount = (int) $item['eventCount'];
+                $item['total'] = $eventCount;
+                unset($item['eventCount']);
+            }
+
+            return array_values($item);
+        });
+    }
+
+    protected function getProcessedPageDetailExtraResults(Collection $analyticsData, $dimension)
+    {
+        return $analyticsData->get('item', collect())->map(static function ($item) use($dimension) {
+
+            if (array_key_exists($dimension, $item)) {
+                $item['name'] = $item[$dimension];
+                unset($item[$dimension]);
+            }
+
+            if(array_key_exists('eventCount', $item)) {
+                $eventCount = (int)     $item['eventCount'];
+                $item['total'] = $eventCount;
+                unset($item['eventCount']);
+            }
+
+            return $item;
+        });
     }
 }
