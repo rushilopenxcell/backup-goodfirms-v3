@@ -170,11 +170,7 @@ class Analytics
         return $dimensions;
     }
 
-    /**
-     * @throws ContainerExceptionInterface
-     * @throws NotFoundExceptionInterface
-     */
-    public static function getDimensionFilter(string $slug = ''): FilterExpression
+    protected static function getCommonDimensionFilters(string $slug = ''): array
     {
         $categoryFilter = [];
 
@@ -193,7 +189,7 @@ class Analytics
             ];
         }
 
-        $filter = [
+        return [
             new FilterExpression([
                 'filter' => new Filter([
                     'field_name' => 'customEvent:event_category',
@@ -212,6 +208,15 @@ class Analytics
                 ]),
             ])
         ];
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public static function getDimensionFilter(string $slug = ''): FilterExpression
+    {
+        $filter = self::getCommonDimensionFilters($slug);
 
         if(!empty($url = request()?->get('page', ''))) {
 
@@ -433,6 +438,74 @@ class Analytics
         }
 
         return ['landingPage'];
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public static function getPageDetailSummaryDimensionFilter(string $slug = ''): FilterExpression
+    {
+        $filter = self::getCommonDimensionFilters($slug);
+
+        $urlFilter = new FilterExpression([
+            'filter' => new Filter([
+                'field_name' => 'landingPage',
+                'string_filter' => new StringFilter([
+                    'match_type' => MatchType::EXACT,
+                    'value' => Str::lower(request()?->get('url', ''))
+                ])
+            ])
+        ]);
+
+        $filter[] = $urlFilter;
+
+        return new FilterExpression([
+            'and_group' => new FilterExpressionList([
+                'expressions' => $filter
+            ])
+        ]);
+    }
+
+    /**
+     * @throws ContainerExceptionInterface
+     * @throws NotFoundExceptionInterface
+     */
+    public static function getPageDetailExtraSummaryDimensionFilter(): FilterExpression
+    {
+        return new FilterExpression([
+            'and_group' => new FilterExpressionList([
+                'expressions' => [
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_category',
+                            'string_filter' => new StringFilter([
+                                'match_type' => MatchType::EXACT,
+                                'value' => 'Website_Visits'
+                            ])
+                        ])
+                    ]),
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'landingPage',
+                            'string_filter' => new StringFilter([
+                                'match_type' => MatchType::EXACT,
+                                'value' => Str::lower(request()?->get('url', '/it-services/usa'))
+                            ])
+                        ])
+                    ]),
+                    new FilterExpression([
+                        'filter' => new Filter([
+                            'field_name' => 'customEvent:event_id',
+                            'string_filter' => new StringFilter([
+                                'match_type' => MatchType::EXACT,
+                                'value' => request()?->get('id', 2813)
+                            ])
+                        ])
+                    ])
+                ]
+            ])
+        ]);
     }
 
     public static function get(
