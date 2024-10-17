@@ -28,33 +28,37 @@ class ResearchesController extends Controller
     public function index(Request $request): View|Factory|RedirectResponse|Application
     {
         $type = $request->input('type');
-        $type = isset($type) ? $type : null;
+        $type = $type ?? null;
 
-        if (isset($type) && !empty($type)) {
+        if (!empty($type)) {
 
             $types = BlogType::where(['slug' => $type])->firstOrFail();
             $conditions = ['is_active' => 1, 'is_research' => 1, 'blog_type_id' => $types->id];
             $this->set('type', $types);
-        } else
+        } else {
             $conditions = ['is_active' => 1, 'is_research' => 1];
+        }
 
         $featuredResearches = Blog::popularBlogs(true);
         $featuredResearchesIds = $featuredResearches->pluck('id')->toArray();
         $researches = Blog::listing($conditions, $featuredResearchesIds);
 
-        if ($researches->currentPage() == 1)
+        if ($researches->currentPage() === 1) {
             $this->set('featuredResearches', $featuredResearches);
+        }
 
-        if ($researches->currentPage() > $researches->lastPage())
+        if ($researches->currentPage() > $researches->lastPage()) {
             return redirect()->route('research');
+        }
 
         return view('researches.index', compact('researches'));
     }
 
     public function resourceByCategory($categorySlug): View|Factory|RedirectResponse|Application
     {
-        if (empty($categorySlug))
+        if (empty($categorySlug)) {
             return redirect()->route('research');
+        }
 
         $category = Category::where(['is_active' => 1, 'slug4' => $categorySlug])->firstOrFail();
 
@@ -78,8 +82,9 @@ class ResearchesController extends Controller
             ->orderBy('id', 'desc')
             ->paginate(12);
 
-        if ($researches->currentPage() > $researches->lastPage())
+        if ($researches->currentPage() > $researches->lastPage()) {
             return redirect()->route('research.service.category', ['categorySlug' => $categorySlug]);
+        }
 
         $metaTitleReplacer = ['category_name' => $category->name];
         $metaDescriptionReplacer = ['category_name' => strtolower($category->name)];
@@ -89,8 +94,9 @@ class ResearchesController extends Controller
 
     public function resourceBySoftwareCategory($categorySlug): View|Factory|RedirectResponse|Application
     {
-        if (empty($categorySlug))
+        if (empty($categorySlug)) {
             return redirect()->route('research');
+        }
 
         $category = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
 
@@ -119,13 +125,15 @@ class ResearchesController extends Controller
 
     public function view($slug): Factory|View|RedirectResponse|Application
     {
-        if (empty($slug))
+        if (empty($slug)) {
             abort(404);
+        }
 
-        $research = Blog::where(['slug' => $slug, 'is_research' => 1])->first();
+        $research = Blog::where(['slug' => $slug, 'is_research' => 1])->whereRaw('CHAR_LENGTH(slug) = CHAR_LENGTH(?)', [$slug])->first();
 
-        if (empty($research))
+        if (empty($research)) {
             abort(404);
+        }
 
         /* Read more recent research */
         $recentResearches = Blog::where([
@@ -152,14 +160,16 @@ class ResearchesController extends Controller
             ->take(3)
             ->get();
 
-        if (in_array($slug, config('global.static_researches', [])))
+        if (in_array($slug, config('global.static_researches', []), true)) {
             $view = 'researches.partials.static.' . $slug;
+        }
         else {
 
-            if ($slug == 'mobile-app-development-cost')
+            if ($slug === 'mobile-app-development-cost') {
                 return redirect()->route('research.view', ['slug' => 'how-to-build-app-like-whatsapp-instagram-uber-guidelines'])->setStatusCode(301);
-            else
-                $view = 'researches.view';
+            }
+
+            $view = 'researches.view';
         }
 
         $metaTitle = $research->meta_title;
@@ -177,33 +187,34 @@ class ResearchesController extends Controller
 
             if (ResearchSubscription::create($subscriptionRequest)) {
 
-                if ($request->ajax())
+                if ($request->ajax()) {
                     return Response()->json([
                         'success' => true,
                         'message' => 'You have subscribed successfully!'
                     ]);
-                else
-                    return redirect(route('research'))->with(['success' => 'You have subscribed successfully!']);
-            } else {
+                }
 
-                if ($request->ajax())
-                    return response()->json([
-                        'success' => false,
-                        'error' => 'Something went wrong! Please try again later.'
-                    ], 500);
-                else
-                    return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
+                return redirect(route('research'))->with(['success' => 'You have subscribed successfully!']);
             }
-        } else {
 
-            if ($request->ajax())
+            if ($request->ajax()) {
                 return response()->json([
                     'success' => false,
-                    'error' => trans('validation.mailgun_email')
-                ], 422);
-            else
-                return redirect(route('research'))->with(['error' => trans('validation.mailgun_email')]);
+                    'error' => 'Something went wrong! Please try again later.'
+                ], 500);
+            }
+
+            return redirect(route('research'))->with(['error' => 'Something went wrong! Please try again later.']);
         }
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'error' => trans('validation.mailgun_email')
+            ], 422);
+        }
+
+        return redirect(route('research'))->with(['error' => trans('validation.mailgun_email')]);
     }
 
     public function unsubscribe(Request $request): View|Factory|Application|RedirectResponse
@@ -215,13 +226,15 @@ class ResearchesController extends Controller
                 ['email' => 'required|email']
             );
 
-            if ($validator->fails())
+            if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput($request->input());
+            }
 
-            if (ResearchSubscription::where('email', $request->get('email'))->delete())
+            if (ResearchSubscription::where('email', $request->get('email'))->delete()) {
                 return redirect()->route('home')->with('success', 'You have been successfully unsubscribed from our research newsletter.');
-            else
-                return redirect()->route('blog.unsubscribe')->with('error', 'Error while unsubscribing. Please try again');
+            }
+
+            return redirect()->route('blog.unsubscribe')->with('error', 'Error while unsubscribing. Please try again');
         }
 
         return view('researches.unsubscribe');
@@ -234,45 +247,48 @@ class ResearchesController extends Controller
             $downloadRequest = $request->only(['research_id', 'file', 'email']);
 
             if (ResearchDownload::create($downloadRequest)) {
-                if ($request->ajax())
+                if ($request->ajax()) {
                     return Response()->json([
                         'success' => true,
                         'file' => asset_url('blog/' . $downloadRequest['file'], true),
                         'fileName' => $downloadRequest['file']
                     ]);
-                else
-                    return Storage::download('blog/' . $downloadRequest['file'], $downloadRequest['file']);
-            } else {
+                }
 
-                if ($request->ajax())
-                    return response()->json([
-                        'success' => false,
-                        'error' => 'Something went wrong! Please try again later'
-                    ], 500);
-                else
-                    return redirect()->back()->with(['error' => 'Something went wrong! Please try again later']);
+                return Storage::download('blog/' . $downloadRequest['file'], $downloadRequest['file']);
             }
-        } else {
 
-            if ($request->ajax())
+            if ($request->ajax()) {
                 return response()->json([
                     'success' => false,
-                    'error' => trans('validation.mailgun_email')
-                ], 422);
-            else
-                return redirect()->back()->with(['error' => trans('validation.mailgun_email')]);
+                    'error' => 'Something went wrong! Please try again later'
+                ], 500);
+            }
+
+            return redirect()->back()->with(['error' => 'Something went wrong! Please try again later']);
         }
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'error' => trans('validation.mailgun_email')
+            ], 422);
+        }
+
+        return redirect()->back()->with(['error' => trans('validation.mailgun_email')]);
     }
 
-    public function becomePartner()
+    public function becomePartner(): View|Factory|\Illuminate\Foundation\Application
     {
         $redirect = 0;
         $referer = request()->header('referer');
 
-        if ($referer == route('static.boost-your-profile'))
+        if ($referer === route('static.boost-your-profile')) {
             $redirect = 1;
-        elseif ($referer == route('research'))
+        }
+        elseif ($referer === route('research')) {
             $redirect = 2;
+        }
 
         return view('help-center.form.research-partner')->with('slug', 'become-research-partner')->with('redirect', $redirect);
 
@@ -282,30 +298,34 @@ class ResearchesController extends Controller
     {
         $data = $request->all();
         $route = 'research.become.partner';
-        if ($data['redirect'] == 1)
+
+        if ($data['redirect'] === 1) {
             $route = 'static.boost-your-profile';
-        elseif ($data['redirect'] == 2)
+        }
+        elseif ($data['redirect'] === 2) {
             $route = 'research';
+        }
 
 
         if (ResearchPartner::create($data)) {
 
-            if ($request->ajax())
+            if ($request->ajax()) {
                 return Response()->json([
                     'success' => true,
                     'message' => 'Thank you for signing up! We\'ll reach out to you soon with more details about our research program.'
                 ]);
-            else
-                return redirect(route($route))->with(['success' => 'Thank you for signing up! We\'ll reach out to you soon with more details about our research program.']);
-        } else {
+            }
 
-            if ($request->ajax())
-                return response()->json([
-                    'success' => false,
-                    'error' => 'Something went wrong! Please try again later.'
-                ], 500);
-            else
-                return redirect(route($route))->with(['error' => 'Something went wrong! Please try again later.']);
+            return redirect(route($route))->with(['success' => 'Thank you for signing up! We\'ll reach out to you soon with more details about our research program.']);
         }
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'error' => 'Something went wrong! Please try again later.'
+            ], 500);
+        }
+
+        return redirect(route($route))->with(['error' => 'Something went wrong! Please try again later.']);
     }
 }

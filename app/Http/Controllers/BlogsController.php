@@ -28,15 +28,16 @@ class BlogsController extends Controller
     public function index(Request $request): View|Factory|RedirectResponse|Application
     {
         $type = $request->input('type');
-        $type = isset($type) ? $type : null;
+        $type = $type ?? null;
 
         if (!empty($type)) {
 
             $types = BlogType::where(['slug' => $type])->firstOrFail();
             $this->set('type', $types);
-            $conditions = ['is_active' => 1, 'is_research' => 0, 'blog_type_id' => isset($types->id) ? $types->id : 0];
-        } else
+            $conditions = ['is_active' => 1, 'is_research' => 0, 'blog_type_id' => $types->id ?? 0];
+        } else {
             $conditions = ['is_active' => 1, 'is_research' => 0];
+        }
 
         $popularBlogs = Blog::popularBlogs();
         $popularBlogsIds = $popularBlogs->pluck('id')->toArray();
@@ -48,8 +49,9 @@ class BlogsController extends Controller
 
     public function blogCategory($categorySlug): View|Factory|RedirectResponse|Application
     {
-        if (empty($categorySlug))
+        if (empty($categorySlug)) {
             return redirect()->route('blog', [], 301);
+        }
 
         $category = Category::where(['is_active' => 1, 'slug4' => $categorySlug])->firstOrFail();
 
@@ -73,8 +75,9 @@ class BlogsController extends Controller
             ->orderBy('id', 'desc')
             ->paginate(12);
 
-        if ($blogs->currentPage() > $blogs->lastPage())
+        if ($blogs->currentPage() > $blogs->lastPage()) {
             return redirect()->route('blog.service.category', ['categorySlug' => $categorySlug]);
+        }
 
         $topics = Topic::where(['is_active' => 1])->get();
         $metaTitleReplacer = ['category_name' => $category->name];
@@ -85,8 +88,9 @@ class BlogsController extends Controller
 
     public function blogSoftwareCategory($categorySlug): View|Factory|RedirectResponse|Application
     {
-        if (empty($categorySlug))
+        if (empty($categorySlug)) {
             return redirect()->route('blog', [], 301);
+        }
 
         $category = SoftwareCategory::where('slug', $categorySlug)->firstOrFail();
 
@@ -116,13 +120,15 @@ class BlogsController extends Controller
 
     public function blogTopic($slug): View|Factory|RedirectResponse|Application
     {
-        if (empty($slug))
+        if (empty($slug)) {
             abort(404);
+        }
 
         $topic = Topic::where('slug', $slug)->first();
 
-        if (empty($topic))
+        if (empty($topic)) {
             return redirect()->route('blog', [], 301);
+        }
 
         $popularBlogs = Blog::popularBlogs(false, $topic->id);
         $popularBlogsIds = $popularBlogs->pluck('id')->toArray();
@@ -145,6 +151,7 @@ class BlogsController extends Controller
                 'slug' => $slug,
                 'is_research' => 0
             ])
+            ->whereRaw('CHAR_LENGTH(slug) = CHAR_LENGTH(?)', [$slug])
             ->with([
                 'type' => function ($query) {
                     $query->select(['id', 'name', 'slug'])
@@ -195,45 +202,49 @@ class BlogsController extends Controller
 
     public function viewLog($slug): JsonResponse
     {
-        if (empty($slug))
+        if (empty($slug)) {
             return response()->json([
                 'success' => false,
                 'error' => 'Something went wrong! Please try again later'
             ], 422);
+        }
 
         $blog = Blog::where(['slug' => $slug, 'is_active' => 1])->first();
 
-        if (empty($blog))
+        if (empty($blog)) {
             return response()->json([
                 'success' => false,
                 'error' => 'Something went wrong! Please try again later'
             ], 422);
+        }
 
         $ipAddress = request()->ip();
         $lastViewByIpAddress = BlogView::getLastViewByIpAddress($ipAddress, $blog->id);
 
-        if (empty($lastViewByIpAddress)) {
+        if ($lastViewByIpAddress === null) {
 
             if (BlogView::create(['ip_address' => $ipAddress, 'blog_id' => $blog->id])) {
 
                 Blog::find($blog->id)->increment('viewed');
-                $blog = Blog::find($blog->id);
-                /*Blog::withoutTimestamps(
+                /*$blog = Blog::find($blog->id);
+                Blog::withoutTimestamps(
                     fn () => $blog->increment('viewed')
                 );*/
 
                 return response()->json([
                     'success' => true
                 ]);
-            } else
-                return response()->json([
-                    'success' => false,
-                    'error' => 'Something went wrong! Please try again later'
-                ], 422);
-        } else
+            }
+
             return response()->json([
-                'success' => true
-            ]);
+                'success' => false,
+                'error' => 'Something went wrong! Please try again later'
+            ], 422);
+        }
+
+        return response()->json([
+            'success' => true
+        ]);
     }
 
     public function subscribe(BlogSubscriptionRequest $request): JsonResponse|Redirector|RedirectResponse|Application
@@ -245,33 +256,34 @@ class BlogsController extends Controller
 
             if (BlogSubscription::create($subscriptionRequest)) {
 
-                if ($request->ajax())
+                if ($request->ajax()) {
                     return Response()->json([
                         'success' => true,
                         'message' => 'You have subscribed successfully!!'
                     ]);
-                else
-                    return redirect(route('blog'))->with(['success' => 'You have subscribed successfully!!']);
-            } else {
+                }
 
-                if ($request->ajax())
-                    return response()->json([
-                        'success' => false,
-                        'error' => 'Something went wrong! Please try again later'
-                    ], 500);
-                else
-                    return redirect(route('blog'))->with(['error' => 'Something went wrong! Please try again later']);
+                return redirect(route('blog'))->with(['success' => 'You have subscribed successfully!!']);
             }
-        } else {
 
-            if ($request->ajax())
+            if ($request->ajax()) {
                 return response()->json([
                     'success' => false,
-                    'error' => trans('validation.mailgun_email')
-                ], 422);
-            else
-                return redirect(route('blog'))->with(['error' => trans('validation.mailgun_email')]);
+                    'error' => 'Something went wrong! Please try again later'
+                ], 500);
+            }
+
+            return redirect(route('blog'))->with(['error' => 'Something went wrong! Please try again later']);
         }
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'error' => trans('validation.mailgun_email')
+            ], 422);
+        }
+
+        return redirect(route('blog'))->with(['error' => trans('validation.mailgun_email')]);
     }
 
     public function unsubscribe(Request $request): View|Factory|Application|RedirectResponse
@@ -283,24 +295,28 @@ class BlogsController extends Controller
                 ['email' => 'required|email']
             );
 
-            if ($validator->fails())
+            if ($validator->fails()) {
                 return redirect()->back()->withErrors($validator)->withInput($request->input());
+            }
 
-            if (BlogSubscription::where('email', $request->get('email'))->delete())
+            if (BlogSubscription::where('email', $request->get('email'))->delete()) {
                 return redirect()->route('home')->with('success', 'You have been successfully unsubscribed from email communications.');
-            else
-                return redirect()->route('blog.unsubscribe')->with('error', 'Error while unsubscribe user. Please try again');
+            }
+
+            return redirect()->route('blog.unsubscribe')->with('error', 'Error while unsubscribe user. Please try again');
         }
 
         return view('blogs.unsubscribe');
     }
 
-    private function getIndustryInsights(LengthAwarePaginator $blogs, Collection $popularBlogs): ?RedirectResponse
+    private function getIndustryInsights(LengthAwarePaginator $blogs, Collection $popularBlogs): void
     {
-        if ($blogs->currentPage() > $blogs->lastPage())
-            return redirect()->route('blog');
+        if ($blogs->currentPage() > $blogs->lastPage()) {
+            redirect()->route('blog');
+            return;
+        }
 
-        if ($blogs->currentPage() == 1) {
+        if ($blogs->currentPage() === 1) {
 
             $industryInsights = Blog::where(['is_active' => 1, 'is_research' => 1])
                 ->orderBy('id', 'desc')
@@ -313,6 +329,5 @@ class BlogsController extends Controller
 
         $this->set('topics', Topic::where(['is_active' => 1])->get());
 
-        return null;
     }
 }
