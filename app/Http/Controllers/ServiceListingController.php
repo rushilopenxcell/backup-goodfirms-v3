@@ -209,13 +209,17 @@ class ServiceListingController extends Controller
 
         }
 
+        if(!empty($childSlug)) {
+            abort(404);
+        }
+
         $menu = IndustryMenu::where([
             ['category_slug', $categorySlug],
             ['slug', $slug]
         ])->first();
 
         if (!$menu) {
-            return redirect()->intended('/', 301);
+            abort(404);
         }
 
         $menu = $menu->toArray();
