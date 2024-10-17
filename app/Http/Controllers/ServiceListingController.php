@@ -176,16 +176,19 @@ class ServiceListingController extends Controller
      */
     public function listing(string $categorySlug, string $slug = '', string $childSlug = ''): Factory|\Illuminate\Contracts\View\View|View|Application|Redirector|RedirectResponse|null
     {
+        $menu = Menu::with('section:id,slug');
         $condition = [['slug', $categorySlug], ['tab', 'directory'], ['is_active', true], ['is_hide', false]];
 
         if ($childSlug) {
+            $menu->whereRaw('CHAR_LENGTH(slug) = CHAR_LENGTH(?)', [$childSlug]);
             $condition = [['slug', $childSlug], ['category_slug', $categorySlug], ['parent_focus_slug', $slug], ['tab', 'directory'], ['is_active', true], ['is_hide', false]];
         }
         elseif ($slug) {
+            $menu->whereRaw('CHAR_LENGTH(slug) = CHAR_LENGTH(?)', [$slug]);
             $condition = [['slug', $slug], ['category_slug', $categorySlug], ['tab', 'directory'], ['is_active', true], ['is_hide', false]];
         }
 
-        $menu = Menu::with('section:id,slug')->where($condition)->first();
+        $menu = $menu->where($condition)->first();
 
         if ($menu !== null) {
 
@@ -214,9 +217,11 @@ class ServiceListingController extends Controller
         }
 
         $menu = IndustryMenu::where([
-            ['category_slug', $categorySlug],
-            ['slug', $slug]
-        ])->first();
+                ['category_slug', $categorySlug],
+                ['slug', $slug]
+            ])
+            ->whereRaw('CHAR_LENGTH(slug) = CHAR_LENGTH(?)', [$slug])
+            ->first();
 
         if (!$menu) {
             abort(404);
@@ -351,9 +356,11 @@ class ServiceListingController extends Controller
     public function industryListing(string $categorySlug, string $industrySlug = ''): Application|Factory|\Illuminate\Contracts\View\View|RedirectResponse|Redirector|null
     {
         $industryMenu = IndustryMenu::where([
-            ['category_slug', $categorySlug],
-            ['slug', $industrySlug]
-        ])->first();
+                ['category_slug', $categorySlug],
+                ['slug', $industrySlug]
+            ])
+            ->whereRaw('CHAR_LENGTH(slug) = CHAR_LENGTH(?)', [$industrySlug])
+            ->first();
         return $this->_industryListing($industryMenu);
     }
 
