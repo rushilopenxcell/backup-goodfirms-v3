@@ -296,4 +296,10 @@ return [
         'big-data-analytics' =>  ['name'=>'Big Data & BI','url'=>'big-data-analytics'],
         'artificial-intelligence' =>  ['name'=>'Artificial Intelligence','url'=>'artificial-intelligence'],
     ],
+
+    'device_color' => [
+        'desktop' => '#3A7AF3',
+        'mobile' => '#FF7042',
+        'tablet' => '#FFC861'
+    ]
 ];

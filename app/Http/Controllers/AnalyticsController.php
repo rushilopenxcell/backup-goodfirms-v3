@@ -2,15 +2,15 @@
 
 namespace App\Http\Controllers;
 
-use App\Analytics\Exceptions\InvalidPeriod;
 use App\Analytics\OrderBy;
 use App\Support\Analytics;
-use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Support\Str;
+use App\Analytics\Exceptions\InvalidPeriod;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
@@ -227,9 +227,12 @@ class AnalyticsController extends Controller
         return $analyticsData;
     }
 
-    protected function getProcessedPageDetailResults(Collection $analyticsData)
+    protected function getProcessedPageDetailResults(Collection $analyticsData): Collection
     {
-        return $analyticsData->get('item', collect())->map(static function ($item) {
+        $result = collect();
+        $result->put('total', $analyticsData->get('item', collect())->sum('eventCount'));
+
+        $item = $analyticsData->get('item', collect())->map(static function ($item) {
 
             if (array_key_exists('date', $item)) {
                 $item['date'] = $item['date']->getTimestampMs();
@@ -243,21 +246,28 @@ class AnalyticsController extends Controller
 
             return array_values($item);
         });
+
+        $result->put('item',$item);
+        return $result;
     }
 
-    protected function getProcessedPageDetailExtraResults(Collection $analyticsData, $dimension)
+    protected function getProcessedPageDetailExtraResults(Collection $analyticsData, $dimension): Collection
     {
         return $analyticsData->get('item', collect())->map(static function ($item) use($dimension) {
 
             if (array_key_exists($dimension, $item)) {
-                $item['name'] = $item[$dimension];
+                $item['name'] = Str::ucfirst($item[$dimension]);
                 unset($item[$dimension]);
             }
 
             if(array_key_exists('eventCount', $item)) {
                 $eventCount = (int)     $item['eventCount'];
-                $item['total'] = $eventCount;
+                $item['y'] = $eventCount;
                 unset($item['eventCount']);
+            }
+
+            if($dimension === 'deviceCategory') {
+                $item['color'] = Arr::get(config('global.device_color', []), Str::lower($item['name']), '#7F8BA5');
             }
 
             return $item;
