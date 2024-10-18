@@ -227,9 +227,12 @@ class AnalyticsController extends Controller
         return $analyticsData;
     }
 
-    protected function getProcessedPageDetailResults(Collection $analyticsData)
+    protected function getProcessedPageDetailResults(Collection $analyticsData): Collection
     {
-        return $analyticsData->get('item', collect())->map(static function ($item) {
+        $result = collect();
+        $result->put('total', $analyticsData->get('item', collect())->sum('eventCount'));
+
+        $item = $analyticsData->get('item', collect())->map(static function ($item) {
 
             if (array_key_exists('date', $item)) {
                 $item['date'] = $item['date']->getTimestampMs();
@@ -243,9 +246,12 @@ class AnalyticsController extends Controller
 
             return array_values($item);
         });
+
+        $result->put('item',$item);
+        return $result;
     }
 
-    protected function getProcessedPageDetailExtraResults(Collection $analyticsData, $dimension)
+    protected function getProcessedPageDetailExtraResults(Collection $analyticsData, $dimension): Collection
     {
         return $analyticsData->get('item', collect())->map(static function ($item) use($dimension) {
 
@@ -256,7 +262,7 @@ class AnalyticsController extends Controller
 
             if(array_key_exists('eventCount', $item)) {
                 $eventCount = (int)     $item['eventCount'];
-                $item['total'] = $eventCount;
+                $item['y'] = $eventCount;
                 unset($item['eventCount']);
             }
 

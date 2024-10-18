@@ -188,7 +188,7 @@ class ResearchesController extends Controller
             if (ResearchSubscription::create($subscriptionRequest)) {
 
                 if ($request->ajax()) {
-                    return Response()->json([
+                    return response()->json([
                         'success' => true,
                         'message' => 'You have subscribed successfully!'
                     ]);
