@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Analytics\Exceptions\InvalidPeriod;
 use App\Analytics\OrderBy;
 use App\Support\Analytics;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
+use App\Analytics\Exceptions\InvalidPeriod;
 use Illuminate\Support\Str;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -253,6 +253,7 @@ class AnalyticsController extends Controller
 
     protected function getProcessedPageDetailExtraResults(Collection $analyticsData, $dimension): Collection
     {
+
         return $analyticsData->get('item', collect())->map(static function ($item) use($dimension) {
 
             if (array_key_exists($dimension, $item)) {
@@ -264,6 +265,10 @@ class AnalyticsController extends Controller
                 $eventCount = (int)     $item['eventCount'];
                 $item['y'] = $eventCount;
                 unset($item['eventCount']);
+            }
+
+            if($dimension === 'deviceCategory') {
+                $item['color'] = Arr::get(config('global.device_color', []), Str::lower($item['name']), '#7F8BA5');
             }
 
             return $item;
