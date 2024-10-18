@@ -4,13 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Analytics\OrderBy;
 use App\Support\Analytics;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
 use App\Analytics\Exceptions\InvalidPeriod;
-use Illuminate\Support\Str;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
@@ -253,11 +253,10 @@ class AnalyticsController extends Controller
 
     protected function getProcessedPageDetailExtraResults(Collection $analyticsData, $dimension): Collection
     {
-
         return $analyticsData->get('item', collect())->map(static function ($item) use($dimension) {
 
             if (array_key_exists($dimension, $item)) {
-                $item['name'] = $item[$dimension];
+                $item['name'] = Str::ucfirst($item[$dimension]);
                 unset($item[$dimension]);
             }
 
