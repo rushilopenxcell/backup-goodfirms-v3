@@ -79,7 +79,7 @@
                                 @endphp
                                 <li><a href="{{ route('static.get-listed') }}">Get Listed</a></li>
                                 <li><a href="{{ route('static.vendors') }}">Why Get Listed?</a></li>
-                                <li><a href="{{ route('static.goodfirms-pro') }}">Buy GoodFirms Pro</a></li>
+                                <li><a href="{{ route('static.goodfirms-pro') }}">Buy GoodFirms <span class="pro">Pro</span></a></li>
                                 <li><a href="{{ route('static.sponsors') }}">Become a Sponsor</a></li>
                                 @php
                                     $userLoginUrl = get_user_login_url();
