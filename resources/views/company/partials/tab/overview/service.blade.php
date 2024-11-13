@@ -36,7 +36,8 @@
         </div>
     @endif
 
-    <div class="social-profile">
+    @if($isPro)
+        <div class="social-profile">
         @if($company->linkedin)
             <a href="{{ $company->linkedin }}" class="custom_tooltip" data-content="<i>Linkedin</i>" rel="nofollow">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
@@ -61,4 +62,5 @@
             </a>
         @endif
     </div>
+    @endif
 @endsection

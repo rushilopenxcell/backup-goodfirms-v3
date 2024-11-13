@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CompanyPro;
 use Exception;
 use App\Models\Location;
 use App\Models\Resource;
@@ -60,11 +61,18 @@ class CompaniesController extends Controller
             }
         }
 
-        $featuredReview = $company->featured_review() ?? null;
-        if($featuredReview) {
-            $featuredReview = $featuredReview->with('categories:id,name')->first();
-        }
+        $isPro = CompanyPro::where('company_profile_id', $company->id)->exists();
+        $featuredReview = null;
+        if($company->sponsor_type > 0)
+            $isPro =  true;
 
+        if($isPro)
+        {
+            $featuredReview = $company->featured_review() ?? null;
+            if ($featuredReview) {
+                $featuredReview = $featuredReview->with('categories:id,name')->first();
+            }
+        }
         $nonFeaturedReviews = $company->reviews()->with('categories:id,name') ?? null;
         $reviewsCategoryIds = array_unique($nonFeaturedReviews->pluck('category_id')->toArray()) ?? [];
 
@@ -118,7 +126,7 @@ class CompaniesController extends Controller
             return view('company.reviews', compact('company', 'userFoci', 'nonFeaturedReviews', 'reviewsCategoryIds'));
         }
 
-        return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'keyClients', 'certificates', 'companyPortfolio', 'resources', 'keyClients', 'metaTitle', 'metaDescription'));
+        return view('company.profile', compact('company', 'locations', 'serviceFoci', 'clientFocus', 'industryFoci', 'userFoci', 'interview', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'keyClients', 'certificates', 'companyPortfolio', 'resources', 'keyClients', 'metaTitle', 'metaDescription','isPro'));
     }
 
     public function resourceDownload(string $slug = ''): Response|StreamedResponse|Application|RedirectResponse|ResponseFactory
