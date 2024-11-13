@@ -206,11 +206,6 @@
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
                         <div class="cgl-entity">
-                            <div class="cgl-feature">Visit website button visibility</div>
-                            <div class="cgl-basic"><span class="false"></span> </div>
-                            <div class="cgl-pro"><span class="true"></span></div>
-                        </div>
-                        <div class="cgl-entity">
                             <div class="cgl-feature">Facility to modify services focus percentage</div>
                             <div class="cgl-basic"><span class="false"></span> </div>
                             <div class="cgl-pro"><span class="true"></span></div>
@@ -302,8 +297,28 @@
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
                                         <p>You can sign in for GoodFirms Pro for just $100/ month which will be billed annually.</p>
-                                        <p>I clicked the subscribe button, filled in my credit card information, and clicked Add Payment Method. I still don't have access to any Pro features.</p>
-                                        <p>Typically, the service is activated within 24 hours of the payment of your subscription being processed. If your subscription is not activated beyond the mentioned time, you may reach out to our support team at <a href="mailto:info@goodfirms.co">info@goodfirms.co</a></p>
+                                    </div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question" itemprop="mainEntity" itemscope="" itemtype="http://schema.org/Question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <span class="faq-questions-title" itemprop="name">I clicked the subscribe button, filled in my credit card information, and clicked Add Payment Method. I still don't have access to any Pro features.</span>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right" d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
+                                    <div itemprop="text">
+                                        Typically, the service is activated within 24 hours of the payment of your subscription being processed. If your subscription is not activated beyond the mentioned time, you may reach out to our support team at <a href="mailto:info@goodfirms.co">info@goodfirms.co</a>
                                     </div>
                                 </div>
                             </details>
