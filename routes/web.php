@@ -239,6 +239,9 @@ Route::post('build-your-profile/ceo-interview', [CommonController::class, 'ceoIn
 Route::get('boost-your-profile', [StaticPagesController::class, 'boostYourProfile'])->name('static.boost-your-profile');
 Route::get('menu', [StaticPagesController::class, 'menu'])->middleware('cache.headers:public;max_age=300');
 Route::get('export-menu', [ExportController::class, 'menu']);
+Route::get('get-listed', [StaticPagesController::class, 'getListed'])->name('static.get-listed');
+Route::get('sponsors/goodfirms-pro', [StaticPagesController::class, 'goodfirmsPro'])->name('static.goodfirms-pro');
+Route::get('sponsors', [StaticPagesController::class, 'sponsors'])->name('static.sponsors');
 
 /*
  * Help Centers

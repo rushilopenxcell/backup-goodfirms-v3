@@ -58,6 +58,18 @@ return [
         'boostYourProfile' => [
             'title' => 'Boost Your Profile | Partner with GoodFirms for Sponsorship & Marketing Opportunities',
             'description' => 'Get your brand in front of the right people with GoodFirms’ sponsorship and marketing options. Our expert team will work with you to create a tailored plan that meets your business objectives.'
+        ],
+        'getListed' => [
+            'title' => 'Get Listed on GoodFirms - Showcase Your Expertise',
+            'description' => 'List your company or software on GoodFirms to reach a global audience. Enhance brand visibility, build trust, and attract new clients through verified reviews and tailored insights. Join GoodFirms today to showcase your expertise and connect with industry leaders!'
+        ],
+        'goodfirmsPro' => [
+            'title' => 'GoodFirms Pro - Unlock Premium Benefits for Your Business',
+            'description' => 'Upgrade to GoodFirms Pro Membership and access exclusive premium features. As a Pro partner, build trust with prospective customers and strengthen your core offerings. Elevate your business with the Pro plan today!'
+        ],
+        'sponsors' => [
+            'title' => 'Sponsorship on GoodFirms - Boost Your Brand’s Visibility',
+            'description' => 'Boost your brand’s presence with exclusive GoodFirms Sponsorship. Gain priority placement, build credibility, and connect with valuable clients. Sponsor with GoodFirms to elevate your brand to new heights.'
         ]
     ],
 

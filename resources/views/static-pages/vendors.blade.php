@@ -64,11 +64,11 @@
                         <div class="container">
                             <div class="pricing-bar">
                                 <div class="pricing-text">
-                                    <h3>Interested in premium plans?</h3>
-                                    <p>Get in touch with one of our experts to learn more about our premium plans. Select a plan that suits you the best.</p>
+                                    <h3>Interested in Boosting Your Business Performance?</h3>
+                                    <p>Get in touch with GoodFirms and learn more about our Sponsor Programs</p>
                                 </div>
                                 <div class="pricing-btn">
-                                    <a href="{{ route('static.pricing') }}">View Pricing</a>
+                                    <a href="{{ route('static.sponsors') }}">Know More</a>
                                 </div>
                             </div>
                         </div>

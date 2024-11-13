@@ -55,6 +55,21 @@ class StaticPagesController extends Controller
         return view('static-pages.boost-your-profile');
     }
 
+    public function getListed(): Factory|View|Application
+    {
+        return view('static-pages.get-listed');
+    }
+
+    public function goodfirmsPro(): Factory|View|Application
+    {
+        return view('static-pages.goodfirms-pro');
+    }
+
+    public function sponsors(): Factory|View|Application
+    {
+        return view('static-pages.sponsors');
+    }
+
     public function menu(): View|Factory|string|Application
     {
         if (app('request')->has('t') && app('request')->query('t', '') === 'software') {
