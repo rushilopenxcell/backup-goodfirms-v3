@@ -77,10 +77,10 @@
                                 @php
                                     $userSignupUrl = get_user_signup_url();
                                 @endphp
-                                <li><a href="{{ $userSignupUrl }}" class="{{ ($userSignupUrl === 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Get Listed</a></li>
+                                <li><a href="{{ route('static.get-listed') }}">Get Listed</a></li>
                                 <li><a href="{{ route('static.vendors') }}">Why Get Listed?</a></li>
-                                <li><a href="{{ route('static.build-your-profile') }}">Build Your Profile</a></li>
-                                <li><a href="{{ route('static.boost-your-profile') }}">Boost Your Profile</a></li>
+                                <li><a href="{{ route('static.goodfirms-pro') }}">Buy GoodFirms Pro</a></li>
+                                <li><a href="{{ route('static.sponsors') }}">Become a Sponsor</a></li>
                                 @php
                                     $userLoginUrl = get_user_login_url();
                                 @endphp
