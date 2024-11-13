@@ -28,7 +28,11 @@
                     <h1 itemprop="name">{{ $prNews->title }}</h1>
                     <div class="prNews-publish-info">
                         <div class="article-publish">
-                            <span>Published on : </span>{{ date('F d, Y', strtotime($prNews->updated)) }}
+                            @if(date('Y-m-d', strtotime($prNews->updated)) > date('Y-m-d', strtotime($prNews->created)))
+                                <span>Updated on : </span>{{ date('F d, Y', strtotime($prNews->updated)) }}
+                            @else
+                                <span>Published on : </span>{{ date('F d, Y', strtotime($prNews->created)) }}
+                            @endif
                         </div>
                         <button type="button" class="sharing-button">Share</button>
                     </div>
