@@ -469,19 +469,19 @@ class Menu extends App
 
         $menuItems = Cache::get('menuItems');
         $temp['parent'] = $menuItems['parent'];
-        $temp['parent'][4] = $menuItems['parent'][10];
+        $temp['parent'][4] = $menuItems['parent'][9];
         $temp['parent'][5] = $menuItems['parent'][6];
-        $temp['parent'][6] = $menuItems['parent'][35];
+        $temp['parent'][6] = $menuItems['parent'][34];
         $temp['parent'][7] = $menuItems['parent'][7];
-        $temp['parent'][8] = $menuItems['parent'][8];
-        $temp['parent'][9] = $menuItems['parent'][11];
-        $temp['parent'][10] = $menuItems['parent'][14];
-        $temp['parent'][11] = $menuItems['parent'][34];
-        $temp['parent'][12] = $menuItems['parent'][32];
-        $temp['parent'][13] = $menuItems['parent'][13];
-        $temp['parent'][14] = $menuItems['parent'][12];
-        $temp['parent'][15] = $menuItems['parent'][9];
-        $temp['parent'][16] = $menuItems['parent'][4];
+        $temp['parent'][8] = $menuItems['parent'][10];
+        $temp['parent'][9] = $menuItems['parent'][13];
+        $temp['parent'][10] = $menuItems['parent'][33];
+        $temp['parent'][11] = $menuItems['parent'][31];
+        $temp['parent'][12] = $menuItems['parent'][12];
+        $temp['parent'][13] = $menuItems['parent'][11];
+        $temp['parent'][14] = $menuItems['parent'][8];
+        $temp['parent'][15] = $menuItems['parent'][4];
+        $temp['parent'][16] = $menuItems['parent'][14];
         $temp['parent'][17] = $menuItems['parent'][15];
         $temp['parent'][18] = $menuItems['parent'][16];
         $temp['parent'][19] = $menuItems['parent'][17];
@@ -498,9 +498,8 @@ class Menu extends App
         $temp['parent'][30] = $menuItems['parent'][28];
         $temp['parent'][31] = $menuItems['parent'][29];
         $temp['parent'][32] = $menuItems['parent'][30];
-        $temp['parent'][33] = $menuItems['parent'][31];
-        $temp['parent'][34] = $menuItems['parent'][33];
-        $temp['parent'][35] = $menuItems['parent'][5];
+        $temp['parent'][33] = $menuItems['parent'][32];
+        $temp['parent'][34] = $menuItems['parent'][5];
         $menuItems['parent'] = $temp['parent'];
 
         foreach ($menuItems['section'] as $outerIndex => $sections) {
