@@ -12,10 +12,7 @@
                                 <p>Join GoodFirms’ Sponsor program and take advantage of the member-only benefits.</p>
                                 <p>Sign up for a sponsor plan with GoodFirms and get ranked in the preferred directories on priority, in addition to other great benefits. Thousands of top businesses, brands, and products, who are our sponsor partners are leading the market, building their reputation, and adding value to their customers - hand-in-hand with GoodFirms, a global marketplace.</p>
                             </div>
-                            @php
-                                $userSignupUrl = get_user_signup_url();
-                            @endphp
-                            <a href="{{ $userSignupUrl }}" class="signup-button link-button {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Get Listed</a>
+                            <a href="https://calendly.com/goodfirms-sponsorship" target="_blank" rel="nofollow"  class="signup-button link-button">Schedule a call</a>
                         </div>
                         <div class="banner-img">
                             <img data-src="{{ asset_url('static/sponsorhip-banner.svg', true) }}"
@@ -204,7 +201,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>Other than prioritized ranking, as our sponsor partner, you can boost your online presence and gain better visibility through our podcast, review widgets, research partnerships, and more. Moreover, you will get all the benefits of GoodFirms Pro. You can feature your brand across our social media accounts, get banner ads on the profile page, benefit from geographical targeting, and get a unique chance to appear in our press release. The benefits are only going to increase.</p>
+                                        <p>Other than prioritized ranking, as our sponsor partner, you can boost your online presence and gain better visibility through our podcast, review widgets, research partnerships, and more. Moreover, you will get all the benefits of GoodFirms Pro. You can feature your brand across our social media accounts, get banner ads, benefit from geographical targeting, and get a unique chance to appear in our press release. The benefits are only going to increase.</p>
                                     </div>
                                 </div>
                             </details>
@@ -226,7 +223,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>Your initial purchase will allow you to enjoy all the benefits of a sponsor program for the opted months of your subscription. You may check our Terms of Purchase for more details.</p>
+                                        <p>Your purchase will allow you to enjoy all the benefits of a sponsor program for the opted months of your subscription. You may check our Terms of Purchase for more details.</p>
                                     </div>
                                 </div>
                             </details>
@@ -270,7 +267,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>GoodFirms’ uniqueness lies in its ability to rank and list companies according to performance criteria. Our priority-based companies are given enhanced visibility organically, which makes them earn credibility in the geographic market of their preference and sustain their ranking on search engines.</p>
+                                        <p>GoodFirms’ uniqueness lies in its ability to rank and list companies according to performance criteria. Our priority-based companies are given enhanced visibility, which makes them earn credibility in the geographic market of their preference and improve their ranking on search engines.</p>
                                     </div>
                                 </div>
                             </details>
