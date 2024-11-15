@@ -96,7 +96,7 @@
         <section id="compare-plans-graph">
             <div class="container">
                 <div class="center">
-                    <h2>Comparison of GoodFirms<span class="pro">PRO</span> vs Basic Profile</h2>
+                    <h2>Comparison of GoodFirms Basic Profile vs GoodFirms<span class="pro">PRO</span></h2>
                 </div>
                 <div class="compare-graph-list">
                     <div class="cgl-head">
@@ -107,11 +107,6 @@
                     <div class="cgl-body">
                         <div class="cgl-entity">
                             <div class="cgl-feature">Company profile</div>
-                            <div class="cgl-basic"><span class="true"></span> </div>
-                            <div class="cgl-pro"><span class="true"></span></div>
-                        </div>
-                        <div class="cgl-entity">
-                            <div class="cgl-feature">Listing just below the featured partners</div>
                             <div class="cgl-basic"><span class="true"></span> </div>
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
@@ -171,11 +166,6 @@
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
                         <div class="cgl-entity">
-                            <div class="cgl-feature">Verified profile mark</div>
-                            <div class="cgl-basic"><span class="false"></span> </div>
-                            <div class="cgl-pro"><span class="true"></span></div>
-                        </div>
-                        <div class="cgl-entity">
                             <div class="cgl-feature">Integration with social media platforms for easy sharing</div>
                             <div class="cgl-basic"><span class="false"></span> </div>
                             <div class="cgl-pro"><span class="true"></span></div>
@@ -191,7 +181,7 @@
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
                         <div class="cgl-entity">
-                            <div class="cgl-feature">Facility to import and share review from/to other platforms</div>
+                            <div class="cgl-feature">Facility to import and share reviews</div>
                             <div class="cgl-basic"><span class="false"></span> </div>
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
@@ -318,7 +308,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        Typically, the service is activated within 24 hours of the payment of your subscription being processed. If your subscription is not activated beyond the mentioned time, you may reach out to our support team at <a href="mailto:info@goodfirms.co">info@goodfirms.co</a>
+                                        Typically, the service is activated within 24 business hours of the payment of your subscription being processed. If your subscription is not activated beyond the mentioned time, you may reach out to our support team at <a href="mailto:info@goodfirms.co">info@goodfirms.co</a>
                                     </div>
                                 </div>
                             </details>
@@ -362,7 +352,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>Typically, the service gets activated within 24 hours of the payment of your subscription being processed.</p>
+                                        <p>Typically, the service gets activated within 24 business hours of the payment of your subscription being processed.</p>
                                     </div>
                                 </div>
                             </details>

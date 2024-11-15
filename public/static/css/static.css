@@ -514,6 +514,9 @@ main .singIn-link svg{display: none}
 .static-detail-info h3{margin-bottom:0}
 .static-detail-info a{height:36px;width:fit-content}
 .sponsorship-information p{padding-top:0px !important;}
+.way-to-get-listed #static-banner-image p,.choose-goodfirms-plan #static-banner-image p{padding:0 0 10px 0}
+.choose-goodfirms-plan #static-banner-image p{color: var(--white)}
+.headline-wrapper h1 .pro{font-size: 15px;padding: 0 5px;}
 @media (max-width:1700px) {
     .static-image-center {position: absolute;left: 5%;bottom: 34%;}
     .core-image,.browse-center-bg{display: none}
@@ -643,6 +646,7 @@ main .singIn-link svg{display: none}
     .cgl-head .cgl-feature{width: calc(100% - 340px);}
     .cgl-entity .cgl-feature {width: calc(100% - 340px);}
     .sponsorship-information{padding-top:10px}
+    .way-to-get-listed #static-banner-image p,.choose-goodfirms-plan #static-banner-image p{padding:10px 0}
 }
 @media (max-width:1023px){
 
