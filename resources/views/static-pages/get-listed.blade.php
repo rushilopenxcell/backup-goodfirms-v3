@@ -12,7 +12,13 @@
                             @php
                                 $userSignupUrl = get_user_signup_url();
                             @endphp
-                            <a href="{{ $userSignupUrl }}" class="signup-button link-button {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Get Listed</a>
+                            <a href="{{ $userSignupUrl }}" class="signup-button link-button {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">
+                                @if(!isUserLoggedIn())
+                                    Creat your profile
+                                @else
+                                    View dashboard
+                                @endif
+                            </a>
                         </div>
                         <div class="banner-img">
                             <img data-src="{{ asset_url('static/get-listed-generate-lead-header.svg', true) }}"
@@ -78,7 +84,6 @@
                             <h4>Included in Basic.</h4>
                             <div class="spo_spe_feature">
                                 <div class="spo_spe_right_icon">Company profile</div>
-                                <div class="spo_spe_right_icon">Listing just below the featured partners</div>
                                 <div class="spo_spe_right_icon">Facility to participate in GoodFirms’ Leaders Matrix Awards</div>
                                 <div class="spo_spe_right_icon">Eligibility to participate in research activities</div>
                                 <div class="spo_spe_right_icon">Ranking based on research & review score</div>
@@ -105,21 +110,16 @@
                                 <div class="spo_spe_right_icon">Priority review submission</div>
                                 <div class="spo_spe_right_icon">Access to detailed traffic analytics</div>
                                 <div class="spo_spe_right_icon">Ability to mark the best review as featured</div>
-                                <div class="spo_spe_right_icon">Verified profile mark</div>
                                 <div class="spo_spe_right_icon">Integration with social media platforms for easy sharing</div>
                                 <div class="spo_spe_right_icon">Content Collaboration</div>
                                 <div class="spo_spe_right_icon">Customized landing page for different categories</div>
-                                <div class="spo_spe_right_icon">Facility to import and share review from/to other platforms</div>
+                                <div class="spo_spe_right_icon">Facility to import and share reviews</div>
                                 <div class="spo_spe_right_icon">Get listed for free on Goodtal.com</div>
                                 <div class="spo_spe_right_icon">Company can add category wise content</div>
-                                <div class="spo_spe_right_icon">Visit website button visibility</div>
                                 <div class="spo_spe_right_icon">Facility to modify services focus percentage</div>
                                 <div class="spo_spe_right_icon">Elimination of Get Personalised shortlist banner</div>
                             </div>
-                            @php
-                                $userSignupUrl = get_user_signup_url();
-                            @endphp
-                            <a href="{{ $userSignupUrl }}" class="signup-button link-button {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Get Listed</a>
+                            <a href="{{ route('static.goodfirms-pro') }}" class="signup-button link-button">Know More</a>
                         </div>
                     </div>
                     <div class="p-box sponsor-profile">
@@ -134,7 +134,7 @@
                                 <div class="spo_spe_right_icon">Dedicated profile analyst</div>
                                 <div class="spo_spe_right_icon">Priority listing in the geo-targeted directory of the chosen category</div>
                                 <div class="spo_spe_right_icon">Facility to get placed in 3 additional location-specific directories</div>
-                                <div class="spo_spe_right_icon">Robust targeting facility</div>
+                                <div class="spo_spe_right_icon">Get more visibility on GoodFirms</div>
                             </div>
                             @php
                                 $userSignupUrl = get_user_signup_url();
