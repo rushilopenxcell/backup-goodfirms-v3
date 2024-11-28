@@ -30,7 +30,7 @@
                         @foreach($company->resources as $key => $resource)
                             <div class="resource-item d-flex flex-center border-lite">
                                 <div class="resource-image-wrap">
-                                    <img alt="{{ $resource->title }}" src="{{ asset_url('company-resources/' . $resource->preview, true) }}" loading="lazy" fetchpriority="low">
+                                    <img alt="{{ $resource->title }}"src="" data-src="{{ asset_url('company-resources/' . $resource->preview, true) }}" class="lazy" fetchpriority="low">
                                     <div class="resource-item-overlay d-flex flex-center">
                                         <button type="button" class="view-resource-preview-btn" aria-label="View eBook"></button>
                                         <span class="resource-item-details hide" data-title="{{ $resource->title }}"

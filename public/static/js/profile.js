@@ -26,6 +26,7 @@ class ProfilePageInteractions {
     init() {
         this.bindWindowEvents();
         this.setupNavigation();
+        this.handleNofollowLinks();
     }
 
     /**
@@ -48,9 +49,12 @@ class ProfilePageInteractions {
             .resize(); // Trigger resize once to initialize
     }
 
+    /**
+     * Binds the window scroll event to activate navigation and handle sticky header functionality.
+     */
     bindWindowScrollEvent() {
-        this.setupNavigationActivation();
-        this.stickHead();
+        this.setupNavigationActivation(); // Activates navigation items based on scroll position.
+        this.stickHead(); // Manages the sticky header behavior.
     }
 
     /**
@@ -65,36 +69,45 @@ class ProfilePageInteractions {
         }
     }
 
+    /**
+     * Sets up the navigation functionality for menu items.
+     * Handles smooth scrolling when navigation items are clicked.
+     */
     setupNavigation() {
-        let topMenu = this.topMenu;
-        this.menuItems.filter('a[href^="#"]').on('click', function() {
-            if(!$(this).hasClass('active')) {
+        this.menuItems.filter('a[href^="#"]').on('click', (event) => {
+            event.preventDefault(); // Prevent default anchor behavior
 
-                let container = $($(this).attr('href'));
+            const clickedItem = $(event.currentTarget); // Access the clicked item
+            if (!clickedItem.hasClass('active')) {
+                const container = $(clickedItem.attr('href'));
+
                 if (container.length) {
+                    const activeMenu = this.topMenu.find('.navigation-item.active');
+                    let scrollAmount = 0;
 
-                    let activeMenu = topMenu.find('.navigation-item.active'),
-                        scrollAmount = 0;
-
-                    if(container.attr('id') !== 'overview') {
+                    if (container.attr('id') !== 'overview') {
                         let containerOffset = container.offset().top;
 
-                        if(activeMenu.attr('href') === '#overview') {
-                            containerOffset = containerOffset - topMenu.outerHeight();
+                        if (activeMenu.attr('href') === '#overview') {
+                            containerOffset -= this.topMenu.outerHeight();
                         }
 
-                        scrollAmount = containerOffset - topMenu.outerHeight() - 20
+                        scrollAmount = containerOffset - this.topMenu.outerHeight() - 20;
                     }
 
-                    $('html, body').animate({
-                        scrollTop: scrollAmount
-                    }, 1e3);
+                    $('html, body').animate(
+                        { scrollTop: scrollAmount },
+                        1000 // Animation duration in milliseconds
+                    );
                 }
             }
-            return false;
         });
     }
 
+    /**
+     * Activates the correct navigation item based on the current scroll position.
+     * Highlights the menu item that corresponds to the visible section on the page.
+     */
     setupNavigationActivation() {
         let fromTop = $(window).scrollTop() + (this.topMenuHeight + 10),
             cur = this.scrollItems.map(function(){
@@ -110,6 +123,39 @@ class ProfilePageInteractions {
         if (this.lastId !== id) {
             this.lastId = id;
             this.menuItems.removeClass("active").end().find("a[href='#"+id+"']").addClass("active");
+        }
+    }
+
+    /**
+     * Handles nofollow links by adding `rel="nofollow"` to external links.
+     */
+    handleNofollowLinks() {
+        $('.nofollow a').each((_, anchor) => {
+            const href = $(anchor).attr('href');
+
+            if (this.isValidURL(href)) {
+                try {
+                    const { hostname } = new URL(href);
+                    if (hostname && !hostname.includes('goodfirms.co')) {
+                        $(anchor).attr('rel', 'nofollow');
+                    }
+                } catch {
+                }
+            }
+        });
+    }
+
+    /**
+     * Validates a given URL string.
+     * @param {string} url - The URL string to validate.
+     * @returns {boolean} - True if the URL is valid, false otherwise.
+     */
+    isValidURL(url) {
+        try {
+            new URL(url);
+            return true;
+        } catch {
+            return false;
         }
     }
 }
@@ -206,7 +252,8 @@ class PortfolioInteractions {
     }
 
     /**
-     * Toggle minimum/maximum resources view
+     * Toggles the visibility of the full portfolios section when the "Show More" button is clicked.
+     * Scrolls to the portfolio section if it is expanded.
      */
     setupPortfoliosToggle() {
         $(document).on('click', '.profile-portfolio-show-more-btn', function () {
@@ -222,6 +269,10 @@ class PortfolioInteractions {
         });
     }
 
+    /**
+     * Sets up the preview functionality for portfolio items.
+     * When an overlay is clicked, it displays a detailed preview of the selected portfolio item.
+     */
     setupPreview() {
         $(document).on('click', '.portfolio-item-overlay', function (e) {
             e.preventDefault();
@@ -243,6 +294,10 @@ class PortfolioInteractions {
         });
     }
 
+    /**
+     * Closes the portfolio preview when the "Close" button is clicked.
+     * Hides the preview and scrolls back to the main portfolio section.
+     */
     setupClosePreview() {
         $(document).on('click', '.close-portfolio-preview-btn', function () {
 
@@ -263,7 +318,8 @@ class InterviewInteractions {
     }
 
     /**
-     * Toggle single/multiple location view
+     * Toggles the visibility of the full interview section when the "Show More" button is clicked.
+     * Adds or removes the `full-interview` class to expand or collapse the interview content.
      */
     setupInterviewToggle() {
         $(document).on('click', '.profile-interview-show-more-btn', function () {
@@ -280,7 +336,8 @@ class ResourcesInteractions {
     }
 
     /**
-     * Toggle minimum/maximum resources view
+     * Toggles the visibility of the full resources section when the "Show More" button is clicked.
+     * Scrolls to the resources section if it is expanded.
      */
     setupResourcesToggle() {
         $(document).on('click', '.profile-resources-show-more-btn', function () {
@@ -296,6 +353,10 @@ class ResourcesInteractions {
         });
     }
 
+    /**
+     * Sets up the preview functionality for resource items.
+     * When a resource overlay is clicked, it displays a detailed preview of the selected resource item.
+     */
     setupPreview() {
         $(document).on('click', '.resource-item-overlay', function (e) {
             e.preventDefault();
@@ -328,6 +389,10 @@ class ResourcesInteractions {
         });
     }
 
+    /**
+     * Closes the resource preview when the "Close" button is clicked.
+     * Hides the preview container.
+     */
     setupClosePreview() {
         $(document).on('click', '.close-resource-preview-btn', function () {
             $('.resource-preview').addClass('hide').removeClass('d-flex');
