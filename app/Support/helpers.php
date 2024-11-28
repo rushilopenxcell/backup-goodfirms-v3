@@ -724,7 +724,7 @@ if (!function_exists('isValidSoftwareId')) {
     }
 }
 
-if (!function_exists('isPositiveInteger')){
+if (!function_exists('isPositiveInteger')) {
     function isPositiveInteger($value): bool
     {
         if (is_int($value) && $value > 0) {
@@ -738,5 +738,73 @@ if (!function_exists('isPositiveInteger')){
 
         // If neither condition is met, return false
         return false;
+    }
+}
+
+if (!function_exists('generateFocusChart')) {
+
+    function generateFocusChart(array $chartData = []): string
+    {
+        if (empty($chartData)) {
+            return '<svg class="pie-chart" viewBox="-1 -1 2 2"></svg>';
+        }
+
+        $twoPi = 2 * M_PI;
+        $totalPercentage = array_sum(array_column($chartData, 'percentage'));
+
+        // Normalize the percentages
+        foreach ($chartData as $key => $slice) {
+            $chartData[$key]['percentage_avg'] = $slice['percentage'] / $totalPercentage;
+        }
+
+        // Clear existing content
+        $svgContent = "";
+
+        // Generate slices
+        $startAngle = 0;
+        foreach ($chartData as $index => $slice) {
+            $endAngle = $startAngle + ($slice['percentage_avg'] * $twoPi);
+
+            if ((int) $totalPercentage === 100 && count($chartData) === 1) {
+                $pathData = "M 1 0 A 1 1 0 1 1 -1 0 A 1 1 0 1 1 1 0 L 0.55 0 A 0.55 0.55 0 1 0 -0.55 0 A 0.55 0.55 0 1 0 0.55 0 Z";
+            } else {
+                // Calculate SVG path coordinates
+                $x1 = cos($startAngle);
+                $y1 = sin($startAngle);
+                $x2 = cos($endAngle);
+                $y2 = sin($endAngle);
+                $largeArc = $slice['percentage_avg'] > 0.5 ? 1 : 0;
+
+                // Adjust path for donut shape
+                $innerRadius = 0.55; // Adjust this value to control the donut hole size
+                $outerRadius = 1;
+
+                $pathData = sprintf(
+                    "M %f %f A %f %f 0 %d 1 %f %f L %f %f A %f %f 0 %d 0 %f %f Z",
+                    $outerRadius * $x1, $outerRadius * $y1,
+                    $outerRadius, $outerRadius, $largeArc,
+                    $outerRadius * $x2, $outerRadius * $y2,
+                    $innerRadius * $x2, $innerRadius * $y2,
+                    $innerRadius, $innerRadius, $largeArc,
+                    $innerRadius * $x1, $innerRadius * $y1
+                );
+            }
+
+            // Create SVG path
+            $svgContent .= sprintf(
+                '<path d="%s" class="pie-chart-item" data-id="%d" data-content="%s - %d%%" fill="%s"></path>',
+                $pathData,
+                $index + 1,
+                htmlspecialchars($slice['name'], ENT_QUOTES),
+                round($slice['percentage']),
+                $slice['color']
+            );
+
+            // Update start angle for next slice
+            $startAngle = $endAngle;
+        }
+
+        // Output the SVG content
+        return '<svg class="pie-chart" viewBox="-1 -1 2 2">' . $svgContent . '</svg>';
     }
 }

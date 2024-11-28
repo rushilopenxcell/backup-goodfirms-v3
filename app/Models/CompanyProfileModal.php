@@ -14,6 +14,10 @@ class CompanyProfileModal extends App
 {
     protected $table = 'company_profiles';
 
+    protected $fillable = [
+        'id'
+    ];
+
     /**
      * Get company's full profile picture url.
      * @return Attribute

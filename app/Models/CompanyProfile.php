@@ -14,6 +14,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class CompanyProfile extends App
 {
+    protected $fillable = [
+        'id'
+    ];
+
     /**
      * Get company's full profile picture url.
      * @return Attribute
