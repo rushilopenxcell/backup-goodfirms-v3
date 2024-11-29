@@ -211,6 +211,8 @@ class ChartInteractions {
             $(this).addClass('active'); // Add active state to the clicked button
             $('.profile-focus-chart-wrap').addClass('hide'); // Hide all charts
             activeTab.removeClass('hide'); // Show the selected chart
+            $('.services-chart-selected-tab').html($(this).data('name'));
+            $('.profile-services-wrap').removeClass('open');
         });
     }
 
