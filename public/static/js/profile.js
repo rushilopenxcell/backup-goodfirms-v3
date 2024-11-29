@@ -198,6 +198,7 @@ class ChartInteractions {
         this.setupChartTabs();
         this.setupPieChartInteractions();
         this.setupLegendInteractions();
+        this.setupServiceDropdownToggle();
     }
 
     /**
@@ -244,6 +245,12 @@ class ChartInteractions {
             .on('mouseout', function () {
                 $('.pie-chart .pie-chart-item').removeClass('hover'); // Remove hover effect
             });
+    }
+
+    setupServiceDropdownToggle() {
+        $(document).on('click', '.services-chart-selected-tab', function () {
+            $(this).parents('.profile-services-wrap').toggleClass('open');
+        });
     }
 }
 
