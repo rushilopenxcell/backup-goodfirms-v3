@@ -1,0 +1,27 @@
+@include('company-profile.partials.sections.overview')
+@include('company-profile.partials.sections.service-focus')
+
+@section('profile-sections')
+    @yield('profile-sections-overview')
+    @yield('profile-sections-service-focus')
+
+    @if($company->is_review_tab_enable)
+        @include('company-profile.partials.sections.review-analytics')
+        @yield('profile-sections-review-analytics')
+    @endif
+
+    @if($company->is_portfolio_tab_enable)
+        @include('company-profile.partials.sections.portfolio-analytics')
+        @yield('profile-sections-portfolio-analytics')
+    @endif
+
+    @if(!empty($company->interview))
+        @include('company-profile.partials.sections.interview')
+        @yield('profile-sections-interview')
+    @endif
+
+    @if($company->resources->isNotEmpty())
+        @include('company-profile.partials.sections.resources')
+        @yield('profile-sections-resources')
+    @endif
+@endsection

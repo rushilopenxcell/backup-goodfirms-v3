@@ -22,10 +22,10 @@ class CompanyIndustry extends App
             ->with('industry:id,name')
             ->get();
 
-        $topIndustryFoci = $industryFoci->where('percentage', '>', 6);
-        $otherIndustryFoci = $industryFoci->where('percentage', '<=', 6);
+        $topIndustryFoci = $industryFoci->where('percentage', '>=', 5);
+        $otherIndustryFoci = $industryFoci->where('percentage', '<', 5);
 
-        if($topIndustryFoci->isNotEmpty() && $otherIndustryFoci->isNotEmpty()) {
+        if($otherIndustryFoci->isNotEmpty()) {
             $otherFoci = (object) [
                 'percentage' => $otherIndustryFoci->sum('percentage'),
                 'industry' => (object)['name' => 'Other']

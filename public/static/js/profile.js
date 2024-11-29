@@ -1,0 +1,555 @@
+class ProfilePageInteractions {
+    constructor(OverviewInteractions, ChartInteractions, ReviewInteractions, PortfolioInteractions, InterviewInteractions, ResourcesInteractions) {
+        this.stickyThreshold = this.calculateStickyThreshold();
+        this.lastId = null;
+        this.topMenu = $('.profile-navigation-section');
+        this.topMenuHeight = this.topMenu.outerHeight() + 20;
+        this.menuItems = this.topMenu.find('.navigation-item');
+        this.scrollItems = this.menuItems.map(function () {
+            const item = $($(this).attr('href'));
+            if (item.length) {
+                return item;
+            }
+        });
+
+        // Child class instances
+        this.overviewInteractions = OverviewInteractions; // Child class for overview-related functionality
+        this.chartInteractions = ChartInteractions; // Child class for chart-related functionality
+        this.reviewInteractions = ReviewInteractions; // Child class for review-related functionality
+        this.portfolioInteractions = PortfolioInteractions; // Child class for portfolio-related functionality
+        this.interviewInteractions = InterviewInteractions; // Child class for interview-related functionality
+        this.resourcesInteractions = ResourcesInteractions; // Child class for resources-related functionality
+
+        this.init();
+    }
+
+    /**
+     * Initialize main profile page interactions
+     */
+    init() {
+        this.bindWindowEvents();
+        this.setupNavigation();
+        this.handleNofollowLinks();
+    }
+
+    /**
+     * Calculate sticky navigation threshold based on screen width
+     */
+    calculateStickyThreshold() {
+        return window.innerWidth <= 1024 ? 268 : 281;
+    }
+
+    /**
+     * Bind scroll and resize events for sticky navigation
+     */
+    bindWindowEvents() {
+        $(window)
+            .on('resize', () => {
+                this.stickyThreshold = this.calculateStickyThreshold(); // Recalculate threshold on resize
+                this.stickHead();
+            })
+            .on('scroll', () => this.bindWindowScrollEvent())
+            .resize(); // Trigger resize once to initialize
+    }
+
+    /**
+     * Binds the window scroll event to activate navigation and handle sticky header functionality.
+     */
+    bindWindowScrollEvent() {
+        this.setupNavigationActivation(); // Activates navigation items based on scroll position.
+        this.stickHead(); // Manages the sticky header behavior.
+    }
+
+    /**
+     * Toggle sticky navigation based on scroll position
+     */
+    stickHead() {
+        const navigationSection = $('.profile-navigation-section');
+        if (window.scrollY > this.stickyThreshold) {
+            navigationSection.addClass('sticky-navigation');
+        } else {
+            navigationSection.removeClass('sticky-navigation');
+        }
+    }
+
+    /**
+     * Sets up the navigation functionality for menu items.
+     * Handles smooth scrolling when navigation items are clicked.
+     */
+    setupNavigation() {
+        this.menuItems.filter('a[href^="#"]').on('click', (event) => {
+            event.preventDefault(); // Prevent default anchor behavior
+
+            const clickedItem = $(event.currentTarget); // Access the clicked item
+            if (!clickedItem.hasClass('active')) {
+                const container = $(clickedItem.attr('href'));
+
+                if (container.length) {
+                    const activeMenu = this.topMenu.find('.navigation-item.active');
+                    let scrollAmount = 0;
+
+                    if (container.attr('id') !== 'overview') {
+                        let containerOffset = container.offset().top;
+
+                        if (activeMenu.attr('href') === '#overview') {
+                            containerOffset -= this.topMenu.outerHeight();
+                        }
+
+                        scrollAmount = containerOffset - this.topMenu.outerHeight() - 20;
+                    }
+
+                    $('html, body').animate(
+                        { scrollTop: scrollAmount },
+                        1000 // Animation duration in milliseconds
+                    );
+                }
+            }
+        });
+    }
+
+    /**
+     * Activates the correct navigation item based on the current scroll position.
+     * Highlights the menu item that corresponds to the visible section on the page.
+     */
+    setupNavigationActivation() {
+        let fromTop = $(window).scrollTop() + (this.topMenuHeight + 10),
+            cur = this.scrollItems.map(function(){
+                if ($(this).offset().top < fromTop)
+                    return this;
+            });
+
+        cur = cur[cur.length-1];
+
+        let id = cur && cur.length ? cur[0].id : '';
+        if(!id)
+            id = 'overview';
+        if (this.lastId !== id) {
+            this.lastId = id;
+            this.menuItems.removeClass("active").end().find("a[href='#"+id+"']").addClass("active");
+        }
+    }
+
+    /**
+     * Handles nofollow links by adding `rel="nofollow"` to external links.
+     */
+    handleNofollowLinks() {
+        $('.nofollow a').each((_, anchor) => {
+            const href = $(anchor).attr('href');
+
+            if (this.isValidURL(href)) {
+                try {
+                    const { hostname } = new URL(href);
+                    if (hostname && !hostname.includes('goodfirms.co')) {
+                        $(anchor).attr('rel', 'nofollow');
+                    }
+                } catch {
+                }
+            }
+        });
+    }
+
+    /**
+     * Validates a given URL string.
+     * @param {string} url - The URL string to validate.
+     * @returns {boolean} - True if the URL is valid, false otherwise.
+     */
+    isValidURL(url) {
+        try {
+            new URL(url);
+            return true;
+        } catch {
+            return false;
+        }
+    }
+}
+
+class OverviewInteractions {
+    constructor() {
+        this.setupReadMore();
+        this.setupLocationToggle();
+    }
+
+    /**
+     * Set up "Read More" button functionality
+     */
+    setupReadMore() {
+        $(document).on('click', '.profile-summary-text .read-more', function () {
+            $(this)
+                .parent()
+                .find('.hide')
+                .removeClass('hide'); // Show hidden content
+            $('.profile-certificates-section').removeClass('hide'); // Show certificates section
+            $(this).remove(); // Remove the "Read More" button
+        });
+    }
+
+    /**
+     * Toggle single/multiple location view
+     */
+    setupLocationToggle() {
+        $(document).on('click', '.profile-locations-wrap .location-btn', function () {
+            $('.profile-locations-wrap').toggleClass('single-location');
+        });
+    }
+}
+
+class ChartInteractions {
+    constructor() {
+        this.setupChartTabs();
+        this.setupPieChartInteractions();
+        this.setupLegendInteractions();
+    }
+
+    /**
+     * Tab switching for service charts
+     */
+    setupChartTabs() {
+        $(document).on('click', '.services-chart-tabs-btn', function () {
+            const activeTab = $(`.profile-focus-chart-wrap[data-id='${$(this).data('id')}']`);
+            $('.services-chart-tabs-btn').removeClass('active'); // Remove active state from all buttons
+            $(this).addClass('active'); // Add active state to the clicked button
+            $('.profile-focus-chart-wrap').addClass('hide'); // Hide all charts
+            activeTab.removeClass('hide'); // Show the selected chart
+        });
+    }
+
+    /**
+     * Setup interactions for pie charts (hover and mouse move)
+     */
+    setupPieChartInteractions() {
+        $('.pie-chart')
+            .on('mouseover', '.pie-chart-item', function (e) {
+                const tooltip = $(this).closest('.pie-chart-wrap').find('.chart-tooltip');
+                tooltip.text(e.target.dataset.content); // Update tooltip content
+            })
+            .on('mousemove', function (e) {
+                const tooltip = $(this).closest('.pie-chart-wrap').find('.chart-tooltip');
+                const left = e.pageX - $(this).offset().left - tooltip.outerWidth() / 2;
+                const top = e.pageY - $(this).offset().top - 40;
+
+                tooltip.css({ left: `${left}px`, top: `${top}px` }); // Position tooltip
+            });
+    }
+
+    /**
+     * Setup hover interactions for chart legend items
+     */
+    setupLegendInteractions() {
+        $('.chart-legend-item')
+            .on('mouseover', function () {
+                const chartWrap = $(this).closest('.profile-focus-chart-wrap');
+                const relatedChartItem = chartWrap.find(`.pie-chart [data-id='${$(this).data('id')}']`);
+                relatedChartItem.addClass('hover'); // Highlight related chart item
+            })
+            .on('mouseout', function () {
+                $('.pie-chart .pie-chart-item').removeClass('hover'); // Remove hover effect
+            });
+    }
+}
+
+class ReviewInteractions {
+    constructor() {
+        this.setupReviewToggle();
+        this.setupFilterDropdownToggle();
+        this.setupFilterDropdownClose();
+        this.setupFilter();
+    }
+
+    setupReviewToggle() {
+        $(document).on('click', '.profile-review-show-more-btn', function () {
+
+            const container = $(this).parents('.profile-review');
+            if(container.hasClass('full-review')) {
+                $( 'html, body' ).animate({
+                    scrollTop: container.offset().top - $('.profile-navigation-section').outerHeight() - 10
+                }, 1e3);
+            }
+
+            container.toggleClass('full-review');
+        });
+    }
+
+    setupFilter() {
+        const updateFilter = (selector, key, dataKey, type) => {
+            $(document).on('click', `${selector} > ul > li`, (event) => {
+                const params = JSON.parse($(selector).attr('data-query'));
+                const value = $(event.currentTarget).attr(dataKey);
+                params[key] = value;
+                this.buildURL(params, key === 'sort_by' ? value : '', type);
+            });
+        };
+
+        // Setup filters
+        updateFilter('#servicesSelectBox', 'filter_by_service', 'data-filter', 'servicesSelectBox');
+        updateFilter('#sortSelectBox', 'sort_by', 'data-sort', 'sortSelectBox');
+    }
+
+    setupFilterDropdownToggle() {
+        $(document).on('click', '.filter-selection', function(){
+
+            const container = $(this).parents('.reviews-filter-input');
+            container.toggleClass('open');
+            $('.reviews-filter-input').not(container).removeClass('open');
+        });
+    }
+
+    setupFilterDropdownClose() {
+        $(document).mouseup(function(e){
+
+            const container = $('.reviews-filter-input');
+            // if the target of the click isn't the container nor a descendant of the container
+            if (!container.is(e.target) && container.has(e.target).length === 0)
+                container.removeClass('open');
+        });
+    }
+
+    buildURL(params, value, type) {
+        let baseUrl = document.location.href.split('?')[0].split('#')[0];
+        const queryParams = Object.entries(params)
+            .filter(([key, paramValue]) => `${key}=${paramValue}` !== `page=${params.page}`)
+            .map(([key, paramValue]) => `${key}=${encodeURIComponent(paramValue)}`)
+            .join('&');
+
+        // Append query parameters for specific types
+        if (
+            (type === 'servicesSelectBox' && params.filter_by_service) ||
+            type === 'sortSelectBox'
+        ) {
+            baseUrl += '?' + queryParams;
+        }
+
+        baseUrl += '#reviews';
+
+        // Trigger appropriate function or URL update based on input
+        if (value) {
+            this.ajaxSortBy(baseUrl, value);
+            // Uncomment the following line if a page reload is required:
+            // document.location = baseUrl;
+        } else {
+            this.ajaxServicesSortBy(baseUrl);
+            // Uncomment the following line if a page reload is required:
+            // document.location = baseUrl;
+        }
+    }
+
+    ajaxServicesSortBy(url) {
+        this.ajaxRequest(url, '.profile-review-section-wrap');
+    }
+
+    ajaxSortBy(url, val) {
+        this.ajaxRequest(url, '.profile-review-section-wrap', function () {
+            if (val === 'relevance') {
+                $('#sortByRelevance').addClass('checked');
+                $('#sortByMostRecent').removeClass('checked');
+                $('#sortByRatingDesc').removeClass('checked');
+                $('#sortByRatingAsc').removeClass('checked');
+            }
+        });
+    }
+
+    ajaxRequest(url, beforeScrollSelector, successCallback) {
+        const prevUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+        $.ajax({
+            type: 'GET',
+            url: url,
+            datatype: 'html',
+            beforeSend: function () {
+                const container = $(beforeScrollSelector);
+                if (container.length) {
+                    $('html, body').animate({
+                        scrollTop: container.offset().top - topMenuHeight
+                    }, 1000);
+                }
+            },
+            success: function (response) {
+                // Update browser history and session storage
+                window.history.pushState("", "", url);
+                sessionStorage.setItem(prevUrl, prevUrl);
+                sessionStorage.setItem(url, url);
+
+                // Update content
+                const reviewsContainer = $('#reviews');
+                if (reviewsContainer.length) {
+                    reviewsContainer.html(response);
+                    // Update filters
+                    $('#servicesSelectBox .filter-selected').html($('#servicesSelectBox > ul > li.checked').html());
+                    $('#sortSelectBox .filter-selected').html($('#sortSelectBox > ul > li.checked').html());
+                    // Additional initializations
+                    $('.review-summary p > a').attr('rel', 'nofollow');
+                    initYouTubeVideos();
+                    reInitLazyLoad();
+
+                    // Call custom success behavior
+                    if (typeof successCallback === 'function') {
+                        successCallback();
+                    }
+                }
+            },
+            error: function () {
+                window.location = url;
+            }
+        });
+    }
+
+}
+
+class PortfolioInteractions {
+    constructor() {
+        this.setupPortfoliosToggle();
+        this.setupPreview();
+        this.setupClosePreview();
+    }
+
+    /**
+     * Toggles the visibility of the full portfolios section when the "Show More" button is clicked.
+     * Scrolls to the portfolio section if it is expanded.
+     */
+    setupPortfoliosToggle() {
+        $(document).on('click', '.profile-portfolio-show-more-btn', function () {
+
+            const container = $('.profile-portfolio-wrap');
+            if(container.hasClass('full-portfolios')) {
+                $( 'html, body' ).animate({
+                    scrollTop: $( '.profile-portfolio-section-wrap' ).offset().top - $('.profile-navigation-section').outerHeight() - 10
+                }, 1e3);
+            }
+
+            container.toggleClass('full-portfolios');
+        });
+    }
+
+    /**
+     * Sets up the preview functionality for portfolio items.
+     * When an overlay is clicked, it displays a detailed preview of the selected portfolio item.
+     */
+    setupPreview() {
+        $(document).on('click', '.portfolio-item-overlay', function (e) {
+            e.preventDefault();
+            let container = $( this ).parents( '.portfolio-item' ),
+                previewContainer = $( '.portfolio-preview' );
+
+            previewContainer.find( 'h3.portfolio-preview-title' ).html( container.find( '.portfolio-preview-title' ).html() );
+            previewContainer.find( '.portfolio-images-wrap' ).html( container.find( '.portfolio-images-wrap' ).html() );
+            previewContainer.find( '.portfolio-meta-wrap' ).html( container.find( '.portfolio-meta-wrap' ).html() );
+
+            previewContainer.addClass('flex-column').removeClass('hide');
+
+
+            $( 'html, body' ).animate({
+                scrollTop: $( '.profile-portfolio-wrap' ).offset().top - $('.profile-navigation-section').outerHeight() - 10
+            }, 1e3);
+
+            return false;
+        });
+    }
+
+    /**
+     * Closes the portfolio preview when the "Close" button is clicked.
+     * Hides the preview and scrolls back to the main portfolio section.
+     */
+    setupClosePreview() {
+        $(document).on('click', '.close-portfolio-preview-btn', function () {
+
+            $('.portfolio-preview').addClass('hide').removeClass('flex-column');
+
+            $( 'html, body' ).animate({
+                scrollTop: $( '.profile-portfolio-section-wrap' ).offset().top - $('.profile-navigation-section').outerHeight() - 10
+            }, 1e3);
+
+            return false;
+        });
+    }
+}
+
+class InterviewInteractions {
+    constructor() {
+        this.setupInterviewToggle();
+    }
+
+    /**
+     * Toggles the visibility of the full interview section when the "Show More" button is clicked.
+     * Adds or removes the `full-interview` class to expand or collapse the interview content.
+     */
+    setupInterviewToggle() {
+        $(document).on('click', '.profile-interview-show-more-btn', function () {
+            $('.profile-interview-wrap').toggleClass('full-interview');
+        });
+    }
+}
+
+class ResourcesInteractions {
+    constructor() {
+        this.setupResourcesToggle();
+        this.setupPreview();
+        this.setupClosePreview();
+    }
+
+    /**
+     * Toggles the visibility of the full resources section when the "Show More" button is clicked.
+     * Scrolls to the resources section if it is expanded.
+     */
+    setupResourcesToggle() {
+        $(document).on('click', '.profile-resources-show-more-btn', function () {
+
+            let container = $('.profile-resources-wrap');
+            if(container.hasClass('full-resources')) {
+                $( 'html, body' ).animate({
+                    scrollTop: $( '.profile-resources-section' ).offset().top - $('.profile-navigation-section').outerHeight() - 10
+                }, 1e3);
+            }
+
+            container.toggleClass('full-resources');
+        });
+    }
+
+    /**
+     * Sets up the preview functionality for resource items.
+     * When a resource overlay is clicked, it displays a detailed preview of the selected resource item.
+     */
+    setupPreview() {
+        $(document).on('click', '.resource-item-overlay', function (e) {
+            e.preventDefault();
+            let container = $( this ).parents( '.resource-item' ),
+                previewContainer = $( '.resource-preview' ),
+                resourceDetails = container.find('.resource-item-details'),
+                download = resourceDetails.data('total-download'),
+                downloadURL = '/company_resources/download/' + resourceDetails.data('slug');
+
+            previewContainer.find( 'h3' ).html( resourceDetails.data('title') );
+
+            if(download <=  1)
+                previewContainer.find( '.resource-download' ).html( download + ' Download' );
+            else
+                previewContainer.find( '.resource-download' ).html( download + ' Downloads' );
+
+            previewContainer.find( '.resource-description' ).html( resourceDetails.data('description') );
+
+            $(previewContainer.find('form')).get(0).reset();
+            previewContainer.find('form').attr('action', downloadURL);
+            previewContainer.addClass('d-flex').removeClass('hide');
+            previewContainer.find('img').prop('alt', resourceDetails.data('title'));
+            previewContainer.find('img').prop('src', container.find( 'img' ).attr('src'));
+
+            $( 'html, body' ).animate({
+                scrollTop: $('.profile-resources-section').offset().top - $('.profile-navigation-section').height() - 10
+            }, 1e3);
+
+            return false;
+        });
+    }
+
+    /**
+     * Closes the resource preview when the "Close" button is clicked.
+     * Hides the preview container.
+     */
+    setupClosePreview() {
+        $(document).on('click', '.close-resource-preview-btn', function () {
+            $('.resource-preview').addClass('hide').removeClass('d-flex');
+        });
+    }
+}
+
+// Initialize the main profile page interactions
+$(document).ready(() => {
+    new ProfilePageInteractions(new OverviewInteractions, new ChartInteractions, new ReviewInteractions, new PortfolioInteractions, new InterviewInteractions, new ResourcesInteractions);
+});
