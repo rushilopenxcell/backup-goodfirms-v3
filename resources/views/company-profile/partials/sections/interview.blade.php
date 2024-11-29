@@ -3,7 +3,7 @@
         <div class="container">
 
             <div class="profile-interview-section-wrap border-lite-radius flex-column gap-30 box-padding">
-                <h3 class="profile-interview-title box-title">Executive Interview of {{ $company->company_name }}</h3>
+                <h3 class="profile-interview-title box-title">Executive Interview of {{ $company->company_name }}<button type="button" class="collapse"></button></h3>
                 <div class="profile-interview-wrap flex-column gap-30">
                     <div class="profile-interview-header-wrap d-flex align-items-center justify-content-between">
                         <div

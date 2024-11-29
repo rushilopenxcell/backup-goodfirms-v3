@@ -2,7 +2,7 @@
     <section id="portfolio" class="profile-portfolio-analytics-section">
         <div class="container">
             <div class="profile-portfolio-analytics-section-wrap flex-column gap-30 border-lite-radius box-padding">
-                <h3 class="profile-portfolio-analytics-title box-title box-main-title">Client Portfolio of {{ $company->company_name }}</h3>
+                <h3 class="profile-portfolio-analytics-title box-title box-main-title">Client Portfolio of {{ $company->company_name }}<button type="button" class="collapse"></button></h3>
                 <div class="profile-portfolio-analytics-wrap flex-column gap-30"></div>
 
                 @if($company->new_key_clients->isNotEmpty())
