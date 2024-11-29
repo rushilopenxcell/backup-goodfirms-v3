@@ -200,7 +200,7 @@
     background-color: var(--primary);
     color: var(--white);
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: normal;
     border-radius: var(--border-radius);
     padding: 10px 20px;
@@ -314,7 +314,8 @@
     display: flex;
     transition: all .25s ease-in-out;
 }
-
+.profile-navigation-actions .visit-website-btn{font-size:14px;padding: 10px 14px;}
+.profile-navigation-actions .visit-website-btn::after{display: none}
 .profile-content-wrap {
     flex-wrap: nowrap;
     background: var(--white);
@@ -1372,7 +1373,8 @@
 }
 
 @media (max-width: 1024px) {
-    .profile-navigation-section.sticky-navigation .profile-navigation-wrap .profile-header-logo,.profile-navigation-section.sticky-navigation .profile-navigation-wrap .profile-navigation-actions {display: none;}
+    .profile-navigation-section.sticky-navigation .profile-navigation-wrap .profile-header-logo,.profile-navigation-section.sticky-navigation .profile-navigation-wrap .profile-navigation-actions {display: none;transition: none;}
+    .profile-navigation-section.sticky-navigation .profile-navigation-wrap{justify-content: center}
     .profile-header-section {
         padding: 20px 0;
     }
@@ -1382,6 +1384,11 @@
     .profile-navigation-section .container{padding:0}
     #profile_navigation.gap-10{gap:0}
     .services-chart-selected-tab{display: flex}
+    .profile-services-wrap.open .scrollable-list{
+        display: flex;
+        background: var(--white);
+    }
+
 /*
     .profile-service-chart-wrap{gap:25px}
     .profile-services-wrap{width: 38%;flex: 1 0 auto;}
