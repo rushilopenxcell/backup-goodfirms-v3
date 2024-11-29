@@ -1348,6 +1348,10 @@
     content: "Show Less eBooks";
 }
 
+button.collapse{display: none}
+button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;display: inline-block;padding: 4px;transform: rotate(45deg);-webkit-transform: rotate(45deg); content:"";position: relative;top: -2px;}
+
+
 @media (max-width: 1200px) {
     .scrollable-list {
         width: 350px;
@@ -1428,7 +1432,7 @@
     .scrollable-list li button {
         border-radius: 0;
     }
-    .chart-legend-wrap{height:300px;justify-content: center;}
+    .chart-legend-wrap{height:300px;}
 
 }
 
@@ -1459,4 +1463,20 @@
     .profile-header-review {
         grid-area: 2 / 1 / 2 / 3;
     }
+    button.collapse {
+        display: inline-block;
+        cursor: pointer;
+        width: 24px;
+        height: 24px;
+    }
+    h3.box-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        line-height: normal;
+    }
+    .profile-service-chart-wrap,.profile-industry-focus-wrap,.profile-client-focus-wrap,.profile-review-analytics-wrap,.profile-review-section-wrap,.profile-portfolio-analytics-wrap,.profile-portfolio-client-wrap,.profile-portfolio-section-wrap,.profile-interview-wrap,.profile-resources-wrap{display: none}
+
+    .open .profile-service-chart-wrap,.open .profile-industry-focus-wrap,.open .profile-client-focus-wrap,.open .profile-review-analytics-wrap,.open .profile-review-section-wrap,.open .profile-portfolio-analytics-wrap,.open .profile-portfolio-client-wrap,.open .profile-portfolio-section-wrap,.open .profile-interview-wrap,.open .profile-resources-wrap{display: flex;}
+
 }
