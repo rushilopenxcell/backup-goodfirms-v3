@@ -81,6 +81,7 @@
 }
 .box-main-title {
     font-size: 24px;
+    margin:0;
 }
 .box-sub-title {
     font-size: 16px;
@@ -1478,5 +1479,8 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
     .profile-service-chart-wrap,.profile-industry-focus-wrap,.profile-client-focus-wrap,.profile-review-analytics-wrap,.profile-review-section-wrap,.profile-portfolio-analytics-wrap,.profile-portfolio-client-wrap,.profile-portfolio-section-wrap,.profile-interview-wrap,.profile-resources-wrap{display: none}
 
     .open .profile-service-chart-wrap,.open .profile-industry-focus-wrap,.open .profile-client-focus-wrap,.open .profile-review-analytics-wrap,.open .profile-review-section-wrap,.open .profile-portfolio-analytics-wrap,.open .profile-portfolio-client-wrap,.open .profile-portfolio-section-wrap,.open .profile-interview-wrap,.open .profile-resources-wrap{display: flex;}
+    .box-main-title{font-size:20px;}
+    h3.box-main-title{display: flex;align-items: center;justify-content: space-between}
+    .box-title{font-size:18px}
 
 }
