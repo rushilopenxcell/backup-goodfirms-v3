@@ -30,6 +30,7 @@ class ProfilePageInteractions {
         this.bindWindowEvents();
         this.setupNavigation();
         this.handleNofollowLinks();
+        this.setupAccordion();
     }
 
     /**
@@ -160,6 +161,22 @@ class ProfilePageInteractions {
         } catch {
             return false;
         }
+    }
+
+    setupAccordion() {
+        $(document).on("click", "h3 .collapse", function (event) {
+            if ($(window).width() > 767) return; // Exit early if screen width exceeds 767px
+
+            event.preventDefault();
+
+            const section = $(this).closest("section");
+
+            // Toggle 'open' class for the clicked section and remove from others
+            $("section").not(section).removeClass("open");
+            section.toggleClass("open");
+
+            return false;
+        });
     }
 }
 
@@ -366,7 +383,7 @@ class ReviewInteractions {
                 const container = $(beforeScrollSelector);
                 if (container.length) {
                     $('html, body').animate({
-                        scrollTop: container.offset().top - topMenuHeight
+                        scrollTop: container.offset().top - (new ProfilePageInteractions().topMenuHeight + 10)
                     }, 1000);
                 }
             },
