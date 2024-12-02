@@ -62,7 +62,7 @@
                                 <img alt="Anastasia Katsakos" data-src="https://assets.goodfirms.co/profile/thumb/cae4a92277916cfe0b95cd4e02672f70.jpg" class="" onerror="this.src='https://assets.goodfirms.co/assets/img/default-reviewer.svg';" src="http://assets.goodfirms.co/profile/thumb/cae4a92277916cfe0b95cd4e02672f70.jpg">
                             </div>
                             <div class="reviewer-info flex-column gap-8" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
-                                <div class="reviewer-name" itemprop="name">Anastasia Katsakos</div>
+                                <div class="reviewer-name" itemprop="name">Xavier Trimmingham, CEO at Springfloor, LLC</div>
                                 <div class="review-date">Posted 3 months ago</div>
                                 <meta itemprop="datePublished" content="30-07-2024">
                             </div>
@@ -71,82 +71,103 @@
                     </div>
                     <h2 itemprop="name">They always had something solid and impressive to show.</h2>
                 </div>
-                <div class="review-details d-flex">
-                    <div class="review-info-wrapper flex-column gap-20">
-                        <div class="review-summary" itemprop="description">
-                            Our experience with SDLC Corp has been nothing short of exceptional. From the initial project discussions to the final deployment, their team demonstrated a deep understanding of our needs and delivered a product that exceeded our expectations. The app they developed is intuitive, efficient, and has significantly improved our recruitment process. SDLC Corp's expertise in both staffing and commercial product industries was evident in the custom solutions they provided. They were responsive, adaptable, and committed to delivering a high-quality product on time and within budget. Their post-launch support has also been excellent, ensuring the app runs smoothly and efficiently.
+                <div class="review-details">
+                    <div class="review-details-info-rating-wrapper d-flex flex-wrap">
+                        <div class="review-info-wrapper flex-column gap-20">
+                            <div class="review-summary" itemprop="description">
+                                Our experience with SDLC Corp has been nothing short of exceptional. From the initial project discussions to the final deployment, their team demonstrated a deep understanding of our needs and delivered a product that exceeded our expectations. The app they developed is intuitive, efficient, and has significantly improved our recruitment process. SDLC Corp's expertise in both staffing and commercial product industries was evident in the custom solutions they provided. They were responsive, adaptable, and committed to delivering a high-quality product on time and within budget. Their post-launch support has also been excellent, ensuring the app runs smoothly and efficiently.
+                            </div>
+                            <div class="project-all-information gap-20">
+                                <div class="project-info flex-column gap-8">
+                                    <h3>What was the project name that you have worked with SDLC Corp?</h3>
+                                    <p>Custom Software Development for 1datapipe</p>
+                                </div>
+                                <div class="project-info flex-column gap-8">
+                                    <h3>What service was provided as part of the project?</h3>
+                                    <p>Software Development</p>
+                                </div>
+                                <div class="project-info flex-column gap-8">
+                                    <h3>Describe your project in brief</h3>
+                                    <p>we hired SDLC for our Staff Augmentation to help us build our our MVP</p>
+                                </div>
+                                <div class="project-info flex-column gap-8">
+                                    <h3>What is it about the company that you appreciate the most?</h3>
+                                    <p>The quality of talent and ability their ability to quickly ramp up.</p>
+                                </div>
+                                <div class="project-info flex-column gap-8">
+                                    <h3>What was it about the company that you didn't like which they should do better?</h3>
+                                    <p>I don't really have any constructive feedback.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="project-all-information gap-20">
-                            <div class="project-info flex-column gap-8">
-                                <h3>What was the project name that you have worked with SDLC Corp?</h3>
-                                <p>Custom Software Development for 1datapipe</p>
+                        <div class="review-project-rating flex-column">
+                            <div class="rating-breakdown flex-column gap-25">
+                                <h3>Rating Breakdown</h3>
+                                <ul class="review-rating-breakdown-list flex-column gap-25">
+                                    <li class="d-flex align-items-center justify-content-between">
+                                        <span>Quality</span>
+                                        <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width:100%"></span>
+                                                    </span>
+                                    </li>
+                                    <li class="d-flex align-items-center justify-content-between">
+                                        <span>Schedule &amp; Timing</span>
+                                        <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width:100%"></span>
+                                                    </span>
+                                    </li>
+                                    <li class="d-flex align-items-center justify-content-between">
+                                        <span>Communication</span>
+                                        <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width:100%"></span>
+                                                    </span>
+                                    </li>
+                                    <li class="d-flex align-items-center justify-content-between">
+                                        <span>Overall Rating</span>
+                                        <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width:100%"></span>
+                                                    </span>
+                                    </li>
+                                </ul>
                             </div>
-                            <div class="project-info flex-column gap-8">
-                                <h3>What service was provided as part of the project?</h3>
-                                <p>Software Development</p>
-                            </div>
-                            <div class="project-info flex-column gap-8">
-                                <h3>Describe your project in brief</h3>
-                                <p>we hired SDLC for our Staff Augmentation to help us build our our MVP</p>
-                            </div>
-                            <div class="project-info flex-column gap-8">
-                                <h3>What is it about the company that you appreciate the most?</h3>
-                                <p>The quality of talent and ability their ability to quickly ramp up.</p>
-                            </div>
-                            <div class="project-info flex-column gap-8">
-                                <h3>What was it about the company that you didn't like which they should do better?</h3>
-                                <p>I don't really have any constructive feedback.</p>
+                            <div class="review-project-details gap-25">
+                                <h3>Project Detail</h3>
+                                <ul class="project-services-list flex-column gap-25">
+                                    <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Cost</i>" data-tooltip-position=".icon-wrap">
+                                        <span class="icon-wrap icon-cost d-flex align-items-center"></span>
+                                        <span>$50001 to $200000</span>
+                                    </li>
+                                    <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Status</i>" data-tooltip-position=".icon-wrap">
+                                        <span class="icon-wrap icon-status d-flex align-items-center"></span>
+                                        <span>Completed</span>
+                                    </li>
+                                    <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Industry</i>" data-tooltip-position=".icon-wrap">
+                                        <span class="icon-wrap icon-industry d-flex align-items-center"></span>
+                                        <span>Information Technology</span>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
-                        <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10"></button>
                     </div>
-                    <div class="review-project-rating flex-column">
-                        <div class="rating-breakdown flex-column gap-25">
-                            <h3>Rating Breakdown</h3>
-                            <ul class="review-rating-breakdown-list flex-column gap-25">
-                                <li class="d-flex align-items-center justify-content-between">
-                                    <span>Quality</span>
-                                    <span class="rating-star-container-base">
-                                                    <span class="rating-star-container" style="width:100%"></span>
-                                                </span>
-                                </li>
-                                <li class="d-flex align-items-center justify-content-between">
-                                    <span>Schedule &amp; Timing</span>
-                                    <span class="rating-star-container-base">
-                                                    <span class="rating-star-container" style="width:100%"></span>
-                                                </span>
-                                </li>
-                                <li class="d-flex align-items-center justify-content-between">
-                                    <span>Communication</span>
-                                    <span class="rating-star-container-base">
-                                                    <span class="rating-star-container" style="width:100%"></span>
-                                                </span>
-                                </li>
-                                <li class="d-flex align-items-center justify-content-between">
-                                    <span>Overall Rating</span>
-                                    <span class="rating-star-container-base">
-                                                    <span class="rating-star-container" style="width:100%"></span>
-                                                </span>
-                                </li>
-                            </ul>
+                    <div class="review-show-more-verify d-flex flex-center justify-content-between">
+                        <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10"></button>
+                        <span class="review-verified d-flex flex-center gap-10">
+                            <i class="icon-verified"></i><span class="text-verified">Verified via email/call</span>
+                        </span>
+                    </div>
+
+                    <div class="review-response d-flex flex-column gap-20">
+                        <div class="response-label">Company Response</div>
+                        <div class="response-company-wrapper d-flex gap-15">
+                            <div class="response-company-image d-flex flex-center">
+                                <img data-src="http://assets.goodfirms.co/services/general/openxcell.png" class="" alt="OpenXcell" src="http://assets.goodfirms.co/services/general/openxcell.png">
+                            </div>
+                            <div class="response-company-info-wrapper">
+                                <div class="company-name">OpenXcell</div>
+                                <p class="company-response">Hey Swagat, Thank you for your review on Goodfirms. It is a privilege working with you and team members of Smytten.</p>
+                            </div>
                         </div>
-                        <div class="review-project-details gap-25">
-                            <h3>Project Detail</h3>
-                            <ul class="project-services-list flex-column gap-25">
-                                <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Cost</i>" data-tooltip-position=".icon-wrap">
-                                    <span class="icon-wrap icon-cost d-flex align-items-center"></span>
-                                    <span>$50001 to $200000</span>
-                                </li>
-                                <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Status</i>" data-tooltip-position=".icon-wrap">
-                                    <span class="icon-wrap icon-status d-flex align-items-center"></span>
-                                    <span>Completed</span>
-                                </li>
-                                <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Industry</i>" data-tooltip-position=".icon-wrap">
-                                    <span class="icon-wrap icon-industry d-flex align-items-center"></span>
-                                    <span>Information Technology</span>
-                                </li>
-                            </ul>
-                        </div>
+                        <div class="response-date">Posted on Oct 19, 2017</div>
                     </div>
                 </div>
             </article>
@@ -167,83 +188,91 @@
                     </div>
                     <h2 itemprop="name">They always had something solid and impressive to show.</h2>
                 </div>
-                <div class="review-details d-flex">
-                    <div class="review-info-wrapper flex-column gap-20">
-                        <div class="review-summary" itemprop="description">
-                            Our experience with SDLC Corp has been nothing short of exceptional. From the initial project discussions to the final deployment, their team demonstrated a deep understanding of our needs and delivered a product that exceeded our expectations. The app they developed is intuitive, efficient, and has significantly improved our recruitment process. SDLC Corp's expertise in both staffing and commercial product industries was evident in the custom solutions they provided. They were responsive, adaptable, and committed to delivering a high-quality product on time and within budget. Their post-launch support has also been excellent, ensuring the app runs smoothly and efficiently.
+                <div class="review-details">
+                    <div class="review-details-info-rating-wrapper d-flex flex-wrap">
+                        <div class="review-info-wrapper flex-column gap-20">
+                            <div class="review-summary" itemprop="description">
+                                Our experience with SDLC Corp has been nothing short of exceptional. From the initial project discussions to the final deployment, their team demonstrated a deep understanding of our needs and delivered a product that exceeded our expectations. The app they developed is intuitive, efficient, and has significantly improved our recruitment process. SDLC Corp's expertise in both staffing and commercial product industries was evident in the custom solutions they provided. They were responsive, adaptable, and committed to delivering a high-quality product on time and within budget. Their post-launch support has also been excellent, ensuring the app runs smoothly and efficiently.
+                            </div>
+                            <div class="project-all-information gap-20">
+                                <div class="project-info flex-column gap-8">
+                                    <h3>What was the project name that you have worked with SDLC Corp?</h3>
+                                    <p>Custom Software Development for 1datapipe</p>
+                                </div>
+                                <div class="project-info flex-column gap-8">
+                                    <h3>What service was provided as part of the project?</h3>
+                                    <p>Software Development</p>
+                                </div>
+                                <div class="project-info flex-column gap-8">
+                                    <h3>Describe your project in brief</h3>
+                                    <p>we hired SDLC for our Staff Augmentation to help us build our our MVP</p>
+                                </div>
+                                <div class="project-info flex-column gap-8">
+                                    <h3>What is it about the company that you appreciate the most?</h3>
+                                    <p>The quality of talent and ability their ability to quickly ramp up.</p>
+                                </div>
+                                <div class="project-info flex-column gap-8">
+                                    <h3>What was it about the company that you didn't like which they should do better?</h3>
+                                    <p>I don't really have any constructive feedback.</p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="project-all-information gap-20">
-                            <div class="project-info flex-column gap-8">
-                                <h3>What was the project name that you have worked with SDLC Corp?</h3>
-                                <p>Custom Software Development for 1datapipe</p>
+                        <div class="review-project-rating">
+                            <div class="rating-breakdown flex-column gap-25">
+                                <h3>Rating Breakdown</h3>
+                                <ul class="review-rating-breakdown-list flex-column gap-25">
+                                    <li class="d-flex align-items-center justify-content-between">
+                                        <span>Quality</span>
+                                        <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width:100%"></span>
+                                                    </span>
+                                    </li>
+                                    <li class="d-flex align-items-center justify-content-between">
+                                        <span>Schedule &amp; Timing</span>
+                                        <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width:100%"></span>
+                                                    </span>
+                                    </li>
+                                    <li class="d-flex align-items-center justify-content-between">
+                                        <span>Communication</span>
+                                        <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width:100%"></span>
+                                                    </span>
+                                    </li>
+                                    <li class="d-flex align-items-center justify-content-between">
+                                        <span>Overall Rating</span>
+                                        <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width:100%"></span>
+                                                    </span>
+                                    </li>
+                                </ul>
                             </div>
-                            <div class="project-info flex-column gap-8">
-                                <h3>What service was provided as part of the project?</h3>
-                                <p>Software Development</p>
-                            </div>
-                            <div class="project-info flex-column gap-8">
-                                <h3>Describe your project in brief</h3>
-                                <p>we hired SDLC for our Staff Augmentation to help us build our our MVP</p>
-                            </div>
-                            <div class="project-info flex-column gap-8">
-                                <h3>What is it about the company that you appreciate the most?</h3>
-                                <p>The quality of talent and ability their ability to quickly ramp up.</p>
-                            </div>
-                            <div class="project-info flex-column gap-8">
-                                <h3>What was it about the company that you didn't like which they should do better?</h3>
-                                <p>I don't really have any constructive feedback.</p>
+                            <div class="review-project-details gap-25">
+                                <h3>Project Detail</h3>
+                                <ul class="project-services-list flex-column gap-25">
+                                    <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Cost</i>" data-tooltip-position=".icon-wrap">
+                                        <span class="icon-wrap icon-cost d-flex align-items-center"></span>
+                                        <span>$50001 to $200000</span>
+                                    </li>
+                                    <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Status</i>" data-tooltip-position=".icon-wrap">
+                                        <span class="icon-wrap icon-status d-flex align-items-center"></span>
+                                        <span>Completed</span>
+                                    </li>
+                                    <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Industry</i>" data-tooltip-position=".icon-wrap">
+                                        <span class="icon-wrap icon-industry d-flex align-items-center"></span>
+                                        <span>Information Technology</span>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
+                    </div>
+                    <div class="review-show-more-verify d-flex flex-center justify-content-between">
                         <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10"></button>
+                        <span class="review-verified d-flex flex-center gap-10">
+                            <i class="icon-verified"></i><span class="text-verified">Verified via email/call</span>
+                        </span>
                     </div>
-                    <div class="review-project-rating flex-column">
-                        <div class="rating-breakdown flex-column gap-25">
-                            <h3>Rating Breakdown</h3>
-                            <ul class="review-rating-breakdown-list flex-column gap-25">
-                                <li class="d-flex align-items-center justify-content-between">
-                                    <span>Quality</span>
-                                    <span class="rating-star-container-base">
-                                                    <span class="rating-star-container" style="width:100%"></span>
-                                                </span>
-                                </li>
-                                <li class="d-flex align-items-center justify-content-between">
-                                    <span>Schedule &amp; Timing</span>
-                                    <span class="rating-star-container-base">
-                                                    <span class="rating-star-container" style="width:100%"></span>
-                                                </span>
-                                </li>
-                                <li class="d-flex align-items-center justify-content-between">
-                                    <span>Communication</span>
-                                    <span class="rating-star-container-base">
-                                                    <span class="rating-star-container" style="width:100%"></span>
-                                                </span>
-                                </li>
-                                <li class="d-flex align-items-center justify-content-between">
-                                    <span>Overall Rating</span>
-                                    <span class="rating-star-container-base">
-                                                    <span class="rating-star-container" style="width:100%"></span>
-                                                </span>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="review-project-details gap-25">
-                            <h3>Project Detail</h3>
-                            <ul class="project-services-list flex-column gap-25">
-                                <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Cost</i>" data-tooltip-position=".icon-wrap">
-                                    <span class="icon-wrap icon-cost d-flex align-items-center"></span>
-                                    <span>$50001 to $200000</span>
-                                </li>
-                                <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Status</i>" data-tooltip-position=".icon-wrap">
-                                    <span class="icon-wrap icon-status d-flex align-items-center"></span>
-                                    <span>Completed</span>
-                                </li>
-                                <li class="d-flex align-items-center gap-10 custom_tooltip" data-content="<i>Project Industry</i>" data-tooltip-position=".icon-wrap">
-                                    <span class="icon-wrap icon-industry d-flex align-items-center"></span>
-                                    <span>Information Technology</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
+
                 </div>
             </article>
         </div>

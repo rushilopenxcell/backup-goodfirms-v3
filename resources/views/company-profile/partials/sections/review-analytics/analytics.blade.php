@@ -29,7 +29,7 @@
                         <div class="reviewer-image d-flex flex-center">
                             <img alt="Baptiste Caruana" src="https://assets.goodfirms.co/assets/img/default-reviewer.svg" onerror="this.src='https://assets.goodfirms.co/assets/img/default-reviewer.svg';">
                         </div>
-                        <div class="user-name d-flex align-items-center gap-10">Baptiste Caruana , Product Manager
+                        <div class="user-name">Baptiste Caruana , Product Manager & Engineering Manager at Ada Support
                             <span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></div>
                     </div>
                 </div>
@@ -41,7 +41,7 @@
                                 <path opacity=".5" d="M7.001 7.095c-.64 0-.949.357-2 .357s-1.358-.357-2-.357a3 3 0 0 0-3 3v.572a1.07 1.07 0 0 0 1.072 1.072h7.857a1.07 1.07 0 0 0 1.072-1.072v-.572a3 3 0 0 0-3-3zm1.928 3.572H1.072v-.572A1.93 1.93 0 0 1 3 8.166c.326 0 .855.357 2 .357 1.154 0 1.672-.357 2-.357a1.93 1.93 0 0 1 1.928 1.928v.572zM5 6.738c.852-.001 1.669-.34 2.272-.942a3.22 3.22 0 0 0 .942-2.272A3.22 3.22 0 0 0 5 .309a3.22 3.22 0 0 0-2.272.942c-.603.603-.942 1.42-.942 2.272s.34 1.669.942 2.272 1.42.942 2.272.942zM5 1.38c1.18 0 2.143.962 2.143 2.143S6.181 5.666 5 5.666s-2.143-.962-2.143-2.143S3.82 1.38 5 1.38z" fill="#7f8ba5"></path>
                             </svg>
                         </div>
-                        <div class="user-name d-flex align-items-center gap-10">Anonymous <span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></div>
+                        <div class="user-name">Anonymous <span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></div>
                     </div>
                 </div>
                 <div class="user-conclusion-wrap flex-column gap-5">
@@ -50,7 +50,7 @@
                         <div class="reviewer-image d-flex flex-center">
                             <img alt="Nick Slavsky" src="https://assets.goodfirms.co/assets/img/default-reviewer.svg" onerror="this.src='https://assets.goodfirms.co/assets/img/default-reviewer.svg';">
                         </div>
-                        <div class="user-name d-flex align-items-center gap-10">Nick Slavsky , Engineering Manager at Ada Support
+                        <div class="user-name">Nick Slavsky , Engineering Manager at Ada Support
                             <span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></div>
                     </div>
                 </div>
@@ -60,7 +60,7 @@
                         <div class="reviewer-image d-flex flex-center">
                             <img alt="Dimitri Popolov" src="https://assets.goodfirms.co/assets/img/default-reviewer.svg" onerror="this.src='https://assets.goodfirms.co/assets/img/default-reviewer.svg';">
                         </div>
-                        <div class="user-name d-flex align-items-center gap-10">Dimitri Popolov , Tech Lead at CANet
+                        <div class="user-name">Dimitri Popolov , Tech Lead at CANet
                             <span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></div>
                     </div>
                 </div>
@@ -70,7 +70,7 @@
                         <div class="reviewer-image d-flex flex-center">
                             <img alt="Thomas Imboden" src="https://assets.goodfirms.co/assets/img/default-reviewer.svg" onerror="this.src='https://assets.goodfirms.co/assets/img/default-reviewer.svg';">
                         </div>
-                        <div class="user-name d-flex align-items-center gap-10">Thomas Imboden , Head of Web Office at Non-profit
+                        <div class="user-name">Thomas Imboden , Head of Web Office at Non-profit
                             <span class="custom_tooltip" data-content="<i>Verified</i>"><i class="icon-verified"></i></span></div>
                     </div>
                 </div>
