@@ -189,6 +189,7 @@
 .verified-profile {
     font-size: 14px;
     line-height: normal;
+    color: var(--gray);
 }
 .verified-profile:before {
     content: '';
@@ -741,6 +742,7 @@
 }
 .profile-review-metrics-wrap dl, .profile-review-metrics-wrap dl dd {
     margin: 0;
+    line-height: normal;
 }
 .review-metrics-accent, .review-metrics-title {
     font-size: 20px;
@@ -831,8 +833,10 @@
 .profile-review-strength-weakness-section-wrap > * > ul {
     color: var(--gray);
     list-style-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="11"><path d="M0 10.801l7-5-7-5 2.555 5-2.555 5z" fill="%233a7af3"/></svg>');
-    list-style-position: inside;
+    list-style-position: outside;
+    padding-left:11px;
 }
+.profile-review-strength-weakness-section-wrap > * > ul li{padding-left:10px}
 .reviews-filter-input {
     color: var(--secondary);
     font-size: 14px;
@@ -847,8 +851,9 @@
     font-size: 12px;
     border-radius: var(--border-radius);
     border: 1px solid var(--border-color);
-    padding: 10px;
     cursor: pointer;
+    height: 34px;
+    padding: 0 10px;
 }
 .filter-selection:after {
     content: '';
@@ -870,11 +875,32 @@
     background: var(--white);
     z-index: 3;
 }
+.reviews-filter-input.open ul {
+    display: flex;
+    flex-direction: column;
+}
+.reviews-filter-input ul li {
+    position: relative;
+    padding: 0px 7px;
+    height: 32px;
+    align-items: center;
+    word-break: break-all;
+    overflow: hidden;
+    display: flex;
+    align-content: center;
+    cursor: pointer;
+    margin-bottom: 2px;
+}
+.reviews-filter-input ul li.checked, .reviews-filter-input ul li:hover, .reviews-filter-input ul li:focus {
+    background: var(--background);
+    border-radius: var(--border-radius);
+}
 .profile-reviews-facets-list .write-review-btn {
     font-size: 14px;
     font-weight: 600;
     min-width: auto;
-    min-height: auto;
+    height: 34px;
+    padding: 0 20px;
 }
 .profile-review-header {
     padding: 25px 25px 20px;
@@ -1062,13 +1088,15 @@
 }
 .profile-portfolio-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(215px,215px));
 }
 .portfolio-image-wrap,
 .resource-image-wrap {
     aspect-ratio: 3 / 2;
     position: relative;
     overflow: hidden;
+    height: 100%;
+    width: 100%;
 }
 .portfolio-image-wrap img,
 .resource-image-wrap img {
@@ -1216,8 +1244,9 @@
     width: 80px;
     border-radius: 50%;
     overflow: hidden;
-    flex: 0 1 auto;
+    flex: 1 0 auto;
 }
+.interviewer-card-wrap{width: calc(100% - 100px);}
 .interviewer-name {
     font-size: 18px;
     font-weight: 600;
@@ -1228,6 +1257,7 @@
     color: var(--gray);
     line-height: normal;
 }
+.profile-interview-interviewer-wrap{width: calc(100% - 168px)}
 .interviewer-linkedin-profile {
     font-size: 16px;
     font-weight: 600;
@@ -1235,6 +1265,8 @@
     padding: 10px 15px;
     border: 1px solid #0A66C2;
     color: #0A66C2;
+    flex: 1 0 auto;
+    width:148px;
 }
 .interviewer-linkedin-profile:before {
     content: '';
@@ -1322,7 +1354,7 @@
 }
 .profile-resources-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(175px, 175px));
     column-gap: 20px;
     row-gap: 30px;
 }
@@ -1351,8 +1383,14 @@
 
 button.collapse{display: none}
 button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;display: inline-block;padding: 4px;transform: rotate(45deg);-webkit-transform: rotate(45deg); content:"";position: relative;top: -2px;}
-
-
+.portfolio-item{height:144.4px}
+@media (max-width: 1279px) {
+    .profile-portfolio-wrap .portfolio-item:nth-of-type(n+9){display: none}
+    .profile-portfolio-wrap.full-portfolios .portfolio-item:nth-of-type(1n+9) {
+        display: -ms-flexbox;
+        display: flex;
+    }
+}
 @media (max-width: 1200px) {
     .scrollable-list {
         width: 350px;
@@ -1377,6 +1415,8 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
     }
 }
 
+
+
 @media (max-width: 1024px) {
     .profile-navigation-section.sticky-navigation .profile-navigation-wrap .profile-header-logo,.profile-navigation-section.sticky-navigation .profile-navigation-wrap .profile-navigation-actions {display: none;transition: none;}
     .profile-navigation-section.sticky-navigation .profile-navigation-wrap{justify-content: center}
@@ -1393,20 +1433,7 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
         display: flex;
         background: var(--white);
     }
-
-/*
-    .profile-service-chart-wrap{gap:25px}
-    .profile-services-wrap{width: 38%;flex: 1 0 auto;}
-    .profile-services-wrap .scrollable-list{width:100%;align-items: center;display: flex;height:300px}
-    .services-chart-list {width: calc(100% - 10px);}
-    .profile-focus-chart-container{width: calc(62% - 25px);flex: 1 0 auto;}
-    .profile-focus-chart-wrap{gap:25px}
-    .pie-chart-wrap {width: 200px;}
-    .pie-chart-wrap .pie-chart {width: 200px;height: 200px;}
-    .chart-legend-wrap {max-width:calc(100% - 200px);justify-content: center;height:300px}*/
-
     .profile-service-chart-wrap{flex-direction: column;gap:25px}
-
     .profile-services-wrap{width:100%;position: relative;}
     .scrollable-list {
         position: absolute;
@@ -1434,7 +1461,30 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
         border-radius: 0;
     }
     .chart-legend-wrap{height:300px;}
+    .profile-reviews-facets{
+        flex-wrap: wrap;
+        gap: 25px 0;
+    }
+    .profile-reviews-facets-list{
+        width: 100%;
+    }
+    .review_filter {
+        margin-left: 0;
+        justify-content: end;
+    }
 
+    .review_sort_by {
+        justify-content: flex-start;
+        margin-left: 0;
+    }
+    .profile-reviews-facets-list .write-review-btn{
+        padding: 0 15px;
+        margin-left: auto;
+    }
+    .portfolio-client-list li{width: auto}
+    .profile-resources-list {
+        grid-template-columns: repeat(auto-fill, minmax(172px, 172px));
+    }
 }
 
 @media (max-width: 767px) {
@@ -1460,6 +1510,8 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
     }
     .profile-header-title {
         grid-area: 1 / 2 / 1 / 2;
+        display: flex;
+        align-items: center;
     }
     .profile-header-review {
         grid-area: 2 / 1 / 2 / 3;
@@ -1482,5 +1534,74 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
     .box-main-title{font-size:20px;}
     h3.box-main-title{display: flex;align-items: center;justify-content: space-between}
     .box-title{font-size:18px}
+    .profile-navigation-section.sticky-navigation .profile-navigation-wrap{display: none}
+    .border-lite-radius{border:none}
+    .profile-overview-wrap {
+        grid-template-columns: 100%;padding-bottom: 20px;
+    }
+    .profile-location{width: 100%;}
+    .box-padding{padding:0}
+    .profile-locations-wrap,.profile-overview-details-wrap {
+        border-left:none;
+        border-top: 1px solid var(--light-border-color);
+        margin-top: 20px;
+        padding-top: 20px;
+    }
+    .profile-overview-details-wrap{flex-wrap: wrap;flex-direction: row;}
+    #focus_area,#review_analytics,#portfolio,#resources,#interview{border-top: 1px solid var(--light-border-color);padding: 20px 0;}
+    .profile-content-wrap{gap:0;padding-bottom:0}
+    .profile-navigation-section{display: none}
+    .profile-focus-chart-wrap{flex-direction: column;align-items: center;}
+    .chart-legend-wrap{max-width:100%;height: auto;}
+    .chart-legend-list{flex-wrap: wrap;flex-direction: row;}
+    .profile-review-metrics-section-wrap,.profile-review-strength-weakness-section-wrap,.client-focus-area{
+        grid-auto-flow: row;
+        grid-template-columns: 100%;
+    }
+    .profile-review-metrics-wrap{
+        padding:20px;
+    }
+    .review-metrics-accent, .review-metrics-title{font-size:18px}
+    .review-metrics-accent{
+        padding-bottom:10px;
+    }
+    .profile-review-strength-weakness-section-wrap > :last-child
+    {
+        border-left: none;
+        border-top: 1px solid var(--light-border-color);
+        padding:20px 0 0 0;
+    }
+    .profile-review-strength-weakness-section-wrap{border-bottom:0}
+    .open .profile-industry-focus-wrap,.open .profile-client-focus-wrap{display: flex;padding-top: 20px;margin-top: 20px;}
+    .profile-reviews-facets-list {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .review_filter {
+        margin-left: 0;
+        justify-content: start;
+    }
+    .reviews-filter-input {
+        width: 100%;
+    }
+    .reviews-filter-input-label {
+        width: 60px;
+    }
+    .reviews-filter-select {
+        width: calc(100% - 60px);
+        position: relative;
+    }
+    .profile-reviews-facets-list .write-review-btn{
+        margin-left: 0;
+        width: 100%;
+    }
+    .filter-selection {
+        width: 100% !important;
+    }
+    .reviews-filter-input.open ul{right:0;width: 100%;}
+}
 
+@media (max-width: 380px) {
+    .verified-profile{width:17px;color: transparent;overflow: hidden;}
+    .verified-profile::before{padding-left:17px;}
 }
