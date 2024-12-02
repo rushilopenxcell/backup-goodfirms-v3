@@ -134,7 +134,7 @@ class ProfilePageInteractions {
      * Handles nofollow links by adding `rel="nofollow"` to external links.
      */
     handleNofollowLinks() {
-        $('.nofollow a').each((_, anchor) => {
+        $('.nofollow a, .review-summary a').each((_, anchor) => {
             const href = $(anchor).attr('href');
 
             if (this.isValidURL(href)) {
@@ -279,6 +279,7 @@ class ReviewInteractions {
         this.setupFilterDropdownToggle();
         this.setupFilterDropdownClose();
         this.setupFilter();
+        this.setupSharingModal();
     }
 
     setupReviewToggle() {
@@ -415,6 +416,117 @@ class ReviewInteractions {
                 window.location = url;
             }
         });
+    }
+
+    setupSharingModal() {
+        const modalSelector = '.share-modal';
+        const backdropSelector = '.backdrop-transparent';
+        const copyButtonSelector = '.sharing-button-copy';
+        const inputSelector = '.sharing-input';
+
+        // Function to create the share modal
+        const createShareModal = (url, title) => {
+            const encodedUrl = encodeURIComponent(url);
+            const encodedTitle = encodeURIComponent(title);
+
+            const socialUrls = {
+                linkedin: `https://linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle} | GoodFirms.co`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&description=${encodedTitle} | GoodFirms.co`,
+                twitter: `https://twitter.com/intent/tweet?text=${encodedTitle} | GoodFirms.co&url=${encodedUrl}`,
+                email: `mailto:?subject=${encodedTitle} | GoodFirms.co&body=${encodedUrl}`
+            };
+
+            return `
+                <div id="sharingModal" class="share-modal modal d-flex flex-center">
+                    <div class="modal-dialog">
+                        <div class="modal-content d-flex flex-column align-center gap-25">
+                            <h4 class="modal-heading">Copy review link below</h4>
+                            <div class="input-wrapper d-flex align-center gap-20">
+                                <input type="text" value="${url}" name="Sharing link" class="sharing-input" readonly>
+                                <button aria-label="Copy Sharing Link" class="sharing-button-copy d-flex flex-center gap-10" type="button">Copy</button>
+                            </div>
+                            <div>OR</div>
+                            <p>Share this review via email or social media</p>
+                            <div class="sharing-modal-social-buttons d-flex gap-20">
+                                <a href="${socialUrls.linkedin}" target="_blank" class="sharing-linkedin" title="Share on LinkedIn"></a>
+                                <a href="${socialUrls.facebook}" target="_blank" class="sharing-facebook" title="Share on Facebook"></a>
+                                <a href="${socialUrls.twitter}" target="_blank" class="sharing-twitter" title="Share on Twitter"></a>
+                                <a href="${socialUrls.email}" class="sharing-mail" title="Share via Email"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        };
+
+        // Function to close the share modal
+        const closeShareModal = () => {
+            $(modalSelector).remove();
+            $(backdropSelector).addClass('hide');
+        };
+
+        // Event: Open share modal
+        $(document).on('click', '.profile-review-share-btn', function () {
+            const title = $(this).data('title');
+            const url = $(this).data('url');
+
+            const shareModal = createShareModal(url, title);
+            $(shareModal).appendTo('body');
+            $(backdropSelector).removeClass('hide');
+        });
+
+        // Event: Close modal on outside click
+        $(document).on('mouseup', function (e) {
+            const container = $(".modal-dialog");
+            if (!container.is(e.target) && container.has(e.target).length === 0) {
+                closeShareModal();
+            }
+        });
+
+        // Event: Close modal on Escape key press
+        $(document).on('keydown', function (event) {
+            if (event.key === "Escape") {
+                closeShareModal();
+            }
+        });
+
+        // Event: Copy to clipboard
+        $(document).on('click', copyButtonSelector, async function () {
+            const inputElement = $(inputSelector);
+            const textToCopy = inputElement.val();
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(textToCopy);
+                    showCopySuccess();
+                } catch (error) {
+                    console.error("Clipboard API failed:", error);
+                }
+            } else {
+                // Fallback: Manual selection and copy
+                inputElement[0].select();
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        showCopySuccess();
+                    } else {
+                        console.error("Fallback copy failed.");
+                    }
+                } catch (error) {
+                    console.error("Fallback copy error:", error);
+                }
+            }
+        });
+
+        // Function to show copy success feedback
+        const showCopySuccess = () => {
+            const copyButton = $(copyButtonSelector);
+            copyButton.text('Copied!').addClass('sharing-button-copied');
+
+            setTimeout(() => {
+                copyButton.text('Copy').removeClass('sharing-button-copied');
+            }, 3000);
+        };
     }
 
 }

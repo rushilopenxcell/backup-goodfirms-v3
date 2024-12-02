@@ -792,11 +792,11 @@ if (!function_exists('generateFocusChart')) {
 
             // Create SVG path
             $svgContent .= sprintf(
-                '<path d="%s" class="pie-chart-item" data-id="%d" data-content="%s - %d%%" fill="%s"></path>',
+                '<path d="%s" class="pie-chart-item" data-id="%d" data-content="%s - %s%%" fill="%s"></path>',
                 $pathData,
                 $index + 1,
                 htmlspecialchars($slice['name'], ENT_QUOTES),
-                round($slice['percentage']),
+                $slice['percentage'],
                 $slice['color']
             );
 

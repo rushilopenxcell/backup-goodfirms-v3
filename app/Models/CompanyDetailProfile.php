@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Number;
+use Illuminate\Support\Str;
 use JsonException;
 
 class CompanyDetailProfile extends App
@@ -259,7 +261,112 @@ class CompanyDetailProfile extends App
             ->get();
 
         $response->put('companyPortfolio', $companyPortfolio);
+        $response->put('projectAnalytics', self::getCompanyPortfolioAnalytics($companyPortfolio));
 
         return $response;
+    }
+
+    protected static function getCompanyPortfolioAnalytics(Collection $companyPortfolio): array
+    {
+        $projectAnalytics = [];
+
+        if($companyPortfolio->isNotEmpty()) {
+
+            $projectAnalyticsByGroups = [];
+            $notDisclosed = $onGoing = $weeks1To25 = $weeks25To50 = $weeks50To100 = $weeks100plus = 0;
+            $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
+
+            foreach ($companyPortfolio as $portfolio) {
+
+                if(isset($projectAnalyticsByGroups['industry'][$portfolio['industry']])) {
+                    $projectAnalyticsByGroups['industry'][$portfolio['industry']] += 1;
+                }
+                else {
+                    $projectAnalyticsByGroups['industry'][$portfolio['industry']] = 1;
+                }
+
+                if(isset($projectAnalyticsByGroups['cost'][$portfolio['cost']])) {
+                    $projectAnalyticsByGroups['cost'][$portfolio['cost']] += 1;
+                }
+                else {
+                    $projectAnalyticsByGroups['cost'][$portfolio['cost']] = 1;
+                }
+
+                $timeLine = $portfolio['time_line'];
+                match (true) {
+                    $timeLine === 0 => $onGoing++,
+                    $timeLine === '100+' => $weeks100plus++,
+                    is_numeric($timeLine) && $timeLine > 0 && $timeLine <= 25 => $weeks1To25++,
+                    is_numeric($timeLine) && $timeLine > 25 && $timeLine <= 50 => $weeks25To50++,
+                    is_numeric($timeLine) && $timeLine > 50 && $timeLine <= 100 => $weeks50To100++,
+                    default => $notDisclosed++
+                };
+            }
+
+            foreach ($projectAnalyticsByGroups as $pkey => $innerGroups)
+            {
+                if($pkey === 'industry')
+                {
+                    $colorIndex = 1;
+                    foreach ($innerGroups as $groupKeyId => $count) {
+                        $percentage = ($count * 100) / $companyPortfolio->count();
+                        $percentage = number_format($percentage, 1, '.', '');
+                        $projectAnalytics[$pkey][] = [
+                            'name' => $industries[$groupKeyId],
+                            'percentage' => $percentage,
+                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                        ];
+                        $colorIndex++;
+                    }
+                }
+                else
+                {
+                    $colorIndex = 1;
+                    foreach ($innerGroups as $groupKeyId => $count) {
+                        $percentage = ($count * 100) / $companyPortfolio->count();
+                        $percentage = number_format($percentage, 1, '.', '');
+                        $projectAnalytics[$pkey][] = [
+                            'name' => $groupKeyId,
+                            'percentage' => $percentage,
+                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                        ];
+                        $colorIndex++;
+                    }
+                }
+            }
+
+            if($notDisclosed > 0) {
+                $percentage = ($notDisclosed * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.1', '#2BA5B2')];
+            }
+            if($onGoing > 0) {
+                $percentage = ($onGoing * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => 'Ongoing - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.2', '#2698BB')];
+            }
+            if($weeks1To25 > 0) {
+                $percentage = ($weeks1To25 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.3', '#1C7DCE')];
+            }
+            if($weeks25To50 > 0) {
+                $percentage = ($weeks25To50 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.4', '#1262E0')];
+            }
+            if($weeks50To100 > 0) {
+                $percentage = ($weeks50To100 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.5', '#1C5CC7')];
+            }
+            if($weeks100plus > 0) {
+                $percentage = ($weeks100plus * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.6', '#2630A6')];
+            }
+        }
+
+        return $projectAnalytics;
     }
 }
