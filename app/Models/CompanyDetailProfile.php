@@ -338,32 +338,32 @@ class CompanyDetailProfile extends App
             if($notDisclosed > 0) {
                 $percentage = ($notDisclosed * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.1', '#2BA5B2')];
+                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed', 'percentage' => $percentage, 'color' => config('colors.1', '#2BA5B2')];
             }
             if($onGoing > 0) {
                 $percentage = ($onGoing * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => 'Ongoing - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.2', '#2698BB')];
+                $projectAnalytics['timeline'][] = ['name' => 'Ongoing', 'percentage' => $percentage, 'color' => config('colors.2', '#2698BB')];
             }
             if($weeks1To25 > 0) {
                 $percentage = ($weeks1To25 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.3', '#1C7DCE')];
+                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks', 'percentage' => $percentage, 'color' => config('colors.3', '#1C7DCE')];
             }
             if($weeks25To50 > 0) {
                 $percentage = ($weeks25To50 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.4', '#1262E0')];
+                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks', 'percentage' => $percentage, 'color' => config('colors.4', '#1262E0')];
             }
             if($weeks50To100 > 0) {
                 $percentage = ($weeks50To100 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.5', '#1C5CC7')];
+                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks', 'percentage' => $percentage, 'color' => config('colors.5', '#1C5CC7')];
             }
             if($weeks100plus > 0) {
                 $percentage = ($weeks100plus * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks - ' . $percentage . '%', 'percentage' => $percentage, 'color' => config('colors.6', '#2630A6')];
+                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks', 'percentage' => $percentage, 'color' => config('colors.6', '#2630A6')];
             }
         }
 
