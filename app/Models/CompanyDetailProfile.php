@@ -44,7 +44,7 @@ class CompanyDetailProfile extends App
             get: static function ($value, $attributes) {
                 return (isset($attributes['sponsor_type']) && $attributes['sponsor_type'] > 0) || (isset($attributes['is_sponsered']) && $attributes['is_sponsered'] === 1) || (isset($attributes['total_reviews']) && $attributes['total_reviews'] >= 3);
             }
-        );
+        )->shouldCache();
     }
 
     protected function writeReview(): Attribute
@@ -82,6 +82,20 @@ class CompanyDetailProfile extends App
         return Attribute::make(
             get: static function ($value, $attributes) {
                 return (isset($attributes['total_portfolio']) && $attributes['total_portfolio'] > 0);
+            }
+        );
+    }
+
+    protected function isProMember(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                $isPro = CompanyPro::where('company_profile_id', $attributes['id'])->exists();
+                if($attributes['sponsor_type'] > 0) {
+                    $isPro = true;
+                }
+
+                return $isPro;
             }
         );
     }

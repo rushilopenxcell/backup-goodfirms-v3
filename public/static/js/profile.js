@@ -182,38 +182,45 @@ class ProfilePageInteractions {
 
     setupProfileCtaSlide() {
         const sessionKey = 'slideInProfileCtaSeen';
+        const containerSelector = 'main.firm-profile';
+        const slideTimeout = 2000;
+        const displayDelay = 3000;
+
+        // Helper to generate CTA slide HTML
+        const getCtaSlideHtml = () => `
+            <div class="call-to-action-slide" id="profileCta">
+                <button type="button" class="close-slide" aria-label="listing cta close button">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <h4>Get a Free Personalized Shortlist</h4>
+                <p>Click below to get a curated list of companies that best-fit your project requirements.</p>
+                <a class="cta-link" href="${COMPANY_RECOMMENDATION_ACTION}">Get Free Shortlist</a>
+            </div>
+        `;
 
         // Check if the CTA slide has already been shown in the session
-        if (!sessionStorage.getItem(sessionKey)) {
+        if (!$(containerSelector).data('is-pro') && !sessionStorage.getItem(sessionKey)) {
             setTimeout(() => {
-                // Create and append the CTA slide to the specified container
-                const ctaSlideHtml = `
-                    <div class="call-to-action-slide" id="profileCta">
-                        <button type="button" class="close-slide" aria-label="listing cta close button">
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                        </button>
-                        <h4>Get a Free Personalized Shortlist</h4>
-                        <p>Click below to get a curated list of companies that best-fit your project requirements.</p>
-                        <a class="cta-link" href="${COMPANY_RECOMMENDATION_ACTION}">Get Free Shortlist</a>
-                    </div>
-                `;
+                const $container = $(containerSelector);
 
-                $('main.firm-profile').append(ctaSlideHtml);
-                const $ctaSlide = $('#profileCta');
+                if ($container.length) {
+                    $container.append(getCtaSlideHtml());
+                    const $ctaSlide = $('#profileCta');
 
-                // Show the slide and mark it as seen in session storage
-                $ctaSlide.addClass('show');
-                sessionStorage.setItem(sessionKey, 'true');
+                    // Show the slide and mark it as seen in session storage
+                    $ctaSlide.addClass('show');
+                    sessionStorage.setItem(sessionKey, 'true');
 
-                // Event listener for closing the slide
-                $ctaSlide.on('click', '.close-slide', () => {
-                    $ctaSlide.addClass('out');
-                    setTimeout(() => {
-                        $ctaSlide.hide();
-                    }, 2000);
-                });
-            }, 3000);
+                    // Event listener for closing the slide
+                    $ctaSlide.on('click', '.close-slide', () => {
+                        $ctaSlide.addClass('out');
+                        setTimeout(() => {
+                            $ctaSlide.hide();
+                        }, slideTimeout);
+                    });
+                }
+            }, displayDelay);
         }
     }
 }
