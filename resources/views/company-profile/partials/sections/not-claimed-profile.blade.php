@@ -7,9 +7,9 @@
                     <p>Do you own or represent this business? Enter your business email to claim your GoodFirms profile.</p>
                     <button type="button" class="claim-profile-btn d-flex align-items-center">Request Claim</button>
                 </div>
-                <div class="errorMsg hide d-flex align-items-center"></div>
+                <div class="errorMsg error-msg-wrapper hide d-flex align-items-center"></div>
                 <div class="claim-profile-form hide">
-                    <form action="" id="RequestClaimForm" class="request-claim-form" method="post" accept-charset="utf-8" novalidate="novalidate">
+                    <form action="{{ route('company.claimProfile') }}" id="RequestClaimForm" class="request-claim-form" method="post" accept-charset="utf-8" novalidate="novalidate">
                         @csrf
                         @method('POST')
                         <input type="hidden" name="request_id" value="{{ $company->id }}">

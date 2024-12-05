@@ -34,8 +34,8 @@
         @yield('profile-sections-resources')
     @endif
 
-
+    @if(!$company->is_claimed)
         @include('company-profile.partials.sections.not-claimed-profile')
         @yield('company-profile.partials.sections.not-claimed-profile')
-
+    @endif
 @endsection
