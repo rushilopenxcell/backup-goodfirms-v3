@@ -53,7 +53,7 @@
                               content="{{ Carbon::parse($review->publish_date)->format('d-m-Y') }}">
                     </div>
                 </div>
-                <div class="d-flex flex-center gap-20">
+                <div class="profile-review-action d-flex flex-center gap-20">
                     <button type="button" class="profile-review-share-btn d-flex align-items-center gap-10"
                             data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
                             data-url="{{ route('company.profile', ['slug' => $company->slug]) . '#review-' . $review->id }}"></button>

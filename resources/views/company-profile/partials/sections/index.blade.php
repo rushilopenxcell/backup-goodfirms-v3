@@ -3,12 +3,13 @@
 
 @section('profile-sections')
     @yield('profile-sections-overview')
-    @yield('profile-sections-service-focus')
 
     @if($featuredReview)
         @include('company-profile.partials.sections.featured-review')
         @yield('profile-sections-featured-review')
     @endif
+
+    @yield('profile-sections-service-focus')
 
     @if($company->is_review_tab_enable)
         @include('company-profile.partials.sections.review-analytics')
