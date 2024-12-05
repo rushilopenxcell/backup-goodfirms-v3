@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -97,7 +99,36 @@ class CompanyDetailProfile extends App
 
                 return $isPro;
             }
-        );
+        )->shouldCache();
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'company_profile_id')->where('publish_status', 1);
+    }
+
+    public function text_reviews(): HasMany
+    {
+        return $this->reviews()->whereNull('video')->whereNull('youtube_video_id');
+    }
+
+    public function featured_review(): Model|HasMany|null
+    {
+        return $this->text_reviews()->where('is_featured', 1);
+    }
+
+    public function non_featured_reviews(): HasMany
+    {
+        return $this->reviews()->where('is_featured', 0);
+    }
+
+    protected function reviewStrengthWeakness(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                return self::getReviewStrengthWeakness($attributes['id']);
+            }
+        )->shouldCache();
     }
 
     protected function certificates(): Attribute
@@ -382,5 +413,70 @@ class CompanyDetailProfile extends App
         }
 
         return $projectAnalytics;
+    }
+
+    protected static function getReviewStrengthWeakness(int $companyId = 0): Collection
+    {
+        $reviews = Review::where('company_profile_id', $companyId)
+            ->where('publish_status', 1)
+            ->orderByDesc('strength')
+            ->orderByDesc('weakness')
+            ->get(['strength', 'weakness']);
+
+        $strength = $weakness = [];
+        $strengthCount = $weaknessCount = 0;
+
+        foreach ($reviews as $review) {
+            // Process strengths
+            if ($strengthCount < 3 && $review->strength) {
+                $strengths = self::processReviewStrengthWeaknessField($review->strength);
+                foreach ($strengths as $item) {
+                    if ($strengthCount < 3) {
+                        $strength[] = $item;
+                        $strengthCount++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            // Process weaknesses
+            if ($weaknessCount < 3 && $review->weakness) {
+                $weaknesses = self::processReviewStrengthWeaknessField($review->weakness);
+                foreach ($weaknesses as $item) {
+                    if ($weaknessCount < 3) {
+                        $weakness[] = $item;
+                        $weaknessCount++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            // Break early if limits are reached
+            if ($strengthCount >= 3 && $weaknessCount >= 3) {
+                break;
+            }
+        }
+
+        return collect([
+            'strength' => !empty($strength) ? collect($strength) : null,
+            'weakness' => !empty($weakness) ? collect($weakness) : null,
+        ])->filter();
+    }
+
+    /**
+     * Helper function to process a review field, decoding JSON and cleaning HTML tags.
+     */
+    protected static function processReviewStrengthWeaknessField(string $field): array
+    {
+        try {
+            $decoded = json_decode($field, true, 512, JSON_THROW_ON_ERROR);
+            $items = is_array($decoded) ? $decoded : [$field];
+        } catch (JsonException) {
+            $items = [$field];
+        }
+
+        return array_map('strip_tags', $items);
     }
 }

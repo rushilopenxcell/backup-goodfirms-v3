@@ -76,35 +76,29 @@
                 </div>
             </div>
         </div>
-        <div class="profile-review-strength-weakness-section-wrap">
-            <div class="strength-containers flex-column gap-15">
-                <h4 class="review-analytics-subtitle box-title box-sub-title">What User’s Like The Most</h4>
-                <ul class="strength-weakness-wrapper flex-column gap-10">
-                    <li>
-                        We were very satisfied with their project management and delivery approach. Working with Instinctools agile development team, having transparent processes and clear communication, we’ve managed to finish delivery phases on time. They also participated in decision-making processes, being a part of our internal team.
-                    </li>
-                    <li>
-                        We appreciate Instinctools' high-quality work, professional attitude, and their ability to integrate seamlessly with our processes and standards. Their problem-solving approach and effective communication have been invaluable.
-                    </li>
-                    <li>
-                        They listen to the context of a problem, and then they actively search and suggest a range of solutions. They are great at technology, and they take pride in that. They’re not trying to take over our business agenda — they just do what they do.
-                    </li>
-                </ul>
+        @if($company->review_strength_weakness->isNotEmpty())
+            <div class="profile-review-strength-weakness-section-wrap {{ ($company->review_strength_weakness->count() === 1) ? 'single-block' : '' }}">
+                @if(($strengths = $company->review_strength_weakness->get('strength', collect())) && $strengths->isNotEmpty())
+                    <div class="strength-containers flex-column gap-15">
+                        <h4 class="review-analytics-subtitle box-title box-sub-title">What User’s Like The Most</h4>
+                        <ul class="strength-weakness-wrapper flex-column gap-10">
+                            @foreach($strengths as $strength)
+                                <li>{{ $strength }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+                @if(($weaknesses = $company->review_strength_weakness->get('weakness', collect())) && $weaknesses->isNotEmpty())
+                    <div class="weakness-containers flex-column gap-15">
+                        <h4 class="review-analytics-subtitle box-title box-sub-title">What User’s Like The Least</h4>
+                        <ul class="strength-weakness-wrapper flex-column gap-10">
+                            @foreach($weaknesses as $weakness)
+                                <li>{{ $weakness }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </div>
-            <div class="weakness-containers flex-column gap-15">
-                <h4 class="review-analytics-subtitle box-title box-sub-title">What User’s Like The Least</h4>
-                <ul class="strength-weakness-wrapper flex-column gap-10">
-                    <li>
-                        I wouldn’t remember anything specific about our cooperation, as we always discuss some minor issues and try to resolve them ad hoc. Maybe they could have optimized the process of developers’ change on the project.
-                    </li>
-                    <li>
-                        We have not been working with them for all that long, so I cannot say. It is possible that they could be more proactive, but that could also be on us, too.
-                    </li>
-                    <li>
-                        Nothing in particular strikes me as a weak spot that stands out..
-                    </li>
-                </ul>
-            </div>
-        </div>
+        @endif
     </div>
 @endsection
