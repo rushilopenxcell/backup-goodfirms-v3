@@ -320,11 +320,294 @@ class ChartInteractions {
 
 class ReviewInteractions {
     constructor() {
+        this.init();
+    }
+
+    init() {
+        this.constants();
         this.setupReviewToggle();
         this.setupFilterDropdownToggle();
         this.setupFilterDropdownClose();
         this.setupFilter();
         this.setupSharingModal();
+        this.setupPagination();
+    }
+
+    constants() {
+        this.SELECTORS = {
+            reviewShowMoreBtn: '.profile-review-show-more-btn',
+            reviewFilterInput: '.reviews-filter-input',
+            filterSelection: '.filter-selection',
+            filterSelected: '.filter-selected',
+            paginationLinks: '.pagination-wrapper .pagination li a',
+            reviewsList: '.profile-review-section-wrap',
+            reviewsSection: '#reviews_list',
+            servicesSelectBox: '#servicesSelectBox',
+            sortSelectBox: '#sortSelectBox',
+        };
+        this.CLASSES = {
+            fullReview: 'full-review',
+            open: 'open',
+            loading: 'loading',
+        };
+        this.ANIMATION_DURATION = 1000;
+        this.SESSION_KEYS = {
+            prevUrl: 'prevUrl',
+            currentUrl: 'currentUrl',
+        };
+    }
+
+    setupReviewToggle() {
+        $(document).on('click', this.SELECTORS.reviewShowMoreBtn, (event) => {
+            const container = $(event.currentTarget).closest('.profile-review');
+            const navHeight = $('.profile-navigation-section').outerHeight() || 0;
+
+            if (container.hasClass(this.CLASSES.fullReview)) {
+                $('html, body').animate(
+                    { scrollTop: container.offset().top - navHeight - 10 },
+                    this.ANIMATION_DURATION
+                );
+            }
+
+            container.toggleClass(this.CLASSES.fullReview);
+        });
+    }
+
+    setupFilter() {
+        const updateFilter = (selector, key, dataKey, type) => {
+            $(document).on('click', `${selector} > ul > li`, (event) => {
+                const $target = $(event.currentTarget);
+                const params = JSON.parse($(selector).attr('data-query') || '{}');
+                params[key] = $target.attr(dataKey);
+                this.buildURL(params, key === 'sort_by' ? params[key] : '', type);
+            });
+        };
+
+        updateFilter(this.SELECTORS.servicesSelectBox, 'filter_by_service', 'data-filter', 'servicesSelectBox');
+        updateFilter(this.SELECTORS.sortSelectBox, 'sort_by', 'data-sort', 'sortSelectBox');
+    }
+
+    setupFilterDropdownToggle() {
+        $(document).on('click', this.SELECTORS.filterSelection, (event) => {
+            const $container = $(event.currentTarget).closest(this.SELECTORS.reviewFilterInput);
+            $container.toggleClass(this.CLASSES.open);
+            $(this.SELECTORS.reviewFilterInput).not($container).removeClass(this.CLASSES.open);
+        });
+    }
+
+    setupFilterDropdownClose() {
+        $(document).on('mouseup', (event) => {
+            const $container = $(this.SELECTORS.reviewFilterInput);
+            if (!$container.is(event.target) && $container.has(event.target).length === 0) {
+                $container.removeClass(this.CLASSES.open);
+            }
+        });
+    }
+
+    buildURL(params, value, type) {
+        let baseUrl = `${location.origin}${location.pathname}`;
+        const queryParams = Object.entries(params)
+            .filter(([key, paramValue]) => `${key}=${paramValue}` !== `page=${params.page}`)
+            .map(([key, paramValue]) => `${key}=${encodeURIComponent(paramValue)}`)
+            .join('&');
+
+        if ((type === 'servicesSelectBox' && params.filter_by_service) || type === 'sortSelectBox') {
+            baseUrl += `?${queryParams}`;
+        }
+
+        baseUrl += this.SELECTORS.reviewsSection;
+
+        if (value) {
+            this.ajaxSortBy(baseUrl, value);
+        } else {
+            this.ajaxServicesSortBy(baseUrl);
+        }
+    }
+
+    ajaxServicesSortBy(url) {
+        this.ajaxRequest(url, this.SELECTORS.reviewsList);
+    }
+
+    ajaxSortBy(url, val) {
+        this.ajaxRequest(url, this.SELECTORS.reviewsList, () => {
+            this.updateSortUI(val);
+        });
+    }
+
+    updateSortUI(value) {
+        const sortOptions = ['relevance', 'mostRecent', 'ratingDesc', 'ratingAsc'];
+        sortOptions.forEach(option => {
+            const selector = `#sortBy${option.charAt(0).toUpperCase()}${option.slice(1)}`;
+            $(selector).toggleClass('checked', value === option);
+        });
+    }
+
+    setupPagination() {
+        $(document).on('click', this.SELECTORS.paginationLinks, (event) => {
+            event.preventDefault();
+            const $link = $(event.currentTarget);
+            const currentUrl = `${$link.attr('data-href')}#reviews`;
+
+            this.ajaxRequest(currentUrl, this.SELECTORS.reviewsList);
+        });
+    }
+
+    ajaxRequest(url, targetSelector, successCallback) {
+        const prevUrl = `${location.pathname}${location.search}${location.hash}`;
+        $.ajax({
+            type: 'GET',
+            url,
+            dataType: 'html',
+            beforeSend: () => {
+                const $container = $(targetSelector);
+                if ($container.length) {
+                    $('html, body').animate(
+                        { scrollTop: $container.offset().top - $('.profile-navigation-section').outerHeight() - 10 },
+                        this.ANIMATION_DURATION
+                    );
+                }
+            },
+            success: (response) => {
+                window.history.pushState('', '', url);
+                sessionStorage.setItem(this.SESSION_KEYS.prevUrl, prevUrl);
+                sessionStorage.setItem(this.SESSION_KEYS.currentUrl, url);
+
+                $(this.SELECTORS.reviewsSection).html(response);
+                $(this.SELECTORS.servicesSelectBox).find(this.SELECTORS.filterSelected).html(
+                    $(`${this.SELECTORS.servicesSelectBox} > ul > li.checked`).html()
+                );
+                $(this.SELECTORS.sortSelectBox).find(this.SELECTORS.filterSelected).html(
+                    $(`${this.SELECTORS.sortSelectBox} > ul > li.checked`).html()
+                );
+
+                if (typeof successCallback === 'function') successCallback();
+            },
+            error: () => {
+                window.location = url;
+            },
+        });
+    }
+
+    setupSharingModal() {
+        const modalSelector = '.share-modal';
+        const backdropSelector = '.backdrop-transparent';
+        const copyButtonSelector = '.sharing-button-copy';
+        const inputSelector = '.sharing-input';
+
+        // Function to create the share modal
+        const createShareModal = (url, title) => {
+            const encodedUrl = encodeURIComponent(url);
+            const encodedTitle = encodeURIComponent(title);
+
+            const socialUrls = {
+                linkedin: `https://linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle} | GoodFirms.co`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&description=${encodedTitle} | GoodFirms.co`,
+                twitter: `https://twitter.com/intent/tweet?text=${encodedTitle} | GoodFirms.co&url=${encodedUrl}`,
+                email: `mailto:?subject=${encodedTitle} | GoodFirms.co&body=${encodedUrl}`
+            };
+
+            return `
+                <div id="sharingModal" class="share-modal modal d-flex flex-center">
+                    <div class="modal-dialog">
+                        <div class="modal-content d-flex flex-column align-center gap-25">
+                            <h4 class="modal-heading">Copy review link below</h4>
+                            <div class="input-wrapper d-flex align-center gap-20">
+                                <input type="text" value="${url}" name="Sharing link" class="sharing-input" readonly>
+                                <button aria-label="Copy Sharing Link" class="sharing-button-copy d-flex flex-center gap-10" type="button">Copy</button>
+                            </div>
+                            <div>OR</div>
+                            <p>Share this review via email or social media</p>
+                            <div class="sharing-modal-social-buttons d-flex gap-20">
+                                <a href="${socialUrls.linkedin}" target="_blank" class="sharing-linkedin" title="Share on LinkedIn"></a>
+                                <a href="${socialUrls.facebook}" target="_blank" class="sharing-facebook" title="Share on Facebook"></a>
+                                <a href="${socialUrls.twitter}" target="_blank" class="sharing-twitter" title="Share on Twitter"></a>
+                                <a href="${socialUrls.email}" class="sharing-mail" title="Share via Email"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        };
+
+        // Function to close the share modal
+        const closeShareModal = () => {
+            $(modalSelector).remove();
+            $(backdropSelector).addClass('hide');
+        };
+
+        // Event: Open share modal
+        $(document).on('click', '.profile-review-share-btn', function () {
+            const title = $(this).data('title');
+            const url = $(this).data('url');
+
+            const shareModal = createShareModal(url, title);
+            $(shareModal).appendTo('body');
+            $(backdropSelector).removeClass('hide');
+        });
+
+        // Event: Close modal on outside click
+        $(document).on('mouseup', function (e) {
+            const container = $(".modal-dialog");
+            if (!container.is(e.target) && container.has(e.target).length === 0) {
+                closeShareModal();
+            }
+        });
+
+        // Event: Close modal on Escape key press
+        $(document).on('keydown', function (event) {
+            if (event.key === "Escape") {
+                closeShareModal();
+            }
+        });
+
+        // Event: Copy to clipboard
+        $(document).on('click', copyButtonSelector, async function () {
+            const inputElement = $(inputSelector);
+            const textToCopy = inputElement.val();
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                try {
+                    await navigator.clipboard.writeText(textToCopy);
+                    showCopySuccess();
+                } catch (error) {
+                    console.error("Clipboard API failed:", error);
+                }
+            } else {
+                // Fallback: Manual selection and copy
+                inputElement[0].select();
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        showCopySuccess();
+                    } else {
+                        console.error("Fallback copy failed.");
+                    }
+                } catch (error) {
+                    console.error("Fallback copy error:", error);
+                }
+            }
+        });
+
+        // Function to show copy success feedback
+        const showCopySuccess = () => {
+            const copyButton = $(copyButtonSelector);
+            copyButton.text('Copied!').addClass('sharing-button-copied');
+
+            setTimeout(() => {
+                copyButton.text('Copy').removeClass('sharing-button-copied');
+            }, 3000);
+        };
+    }
+}
+
+class ReviewInteractionsOld {
+    constructor() {
+        this.setupReviewToggle();
+        this.setupFilterDropdownToggle();
+        this.setupFilterDropdownClose();
+        this.setupFilter();
+        this.setupSharingModal();
+        this.setupPagination();
     }
 
     setupReviewToggle() {
@@ -574,6 +857,49 @@ class ReviewInteractions {
         };
     }
 
+    setupPagination() {
+        $( '.profile-reviews-list' ).delegate( '.pagination-wrapper .pagination li a', 'click', function( e ) {
+
+            let that, currentUrl, prevUrl;
+            e.preventDefault(),
+                that = $( this ),
+                currentUrl = '' . concat( that.attr( 'data-href' ), '#reviews' ),
+                prevUrl = '' . concat( window.location.pathname ) . concat( window.location.search ) . concat( window.location.hash );
+            $.ajax({
+                type: 'GET',
+                url: currentUrl,
+                datatype: 'html',
+                beforeSend: function() {
+
+                    that.addClass( 'loading' );
+                    const container = $( '.profile-reviews-list' );
+
+                    if( container.length ) {
+
+                        $( 'html, body' ).animate({
+                            scrollTop: container.offset().top - (new ProfilePageInteractions().topMenuHeight + 10)
+                        }, 1e3);
+                    }
+                }
+            }).done( function( e ) {
+
+                window.history.pushState( '', '', currentUrl ),
+                    sessionStorage.setItem( prevUrl, prevUrl ),
+                    sessionStorage.setItem( currentUrl, currentUrl );
+
+
+                if( $('.profile-reviews-list').length ) {
+
+                    $('.profile-reviews-list').html( e );
+                    $('#servicesSelectBox .filter-selected').html($('#servicesSelectBox > ul > li.checked').html());
+                    $('#sortSelectBox .filter-selected').html($('#sortSelectBox > ul > li.checked').html());
+                    $('.review-summary a').attr('rel','nofollow');
+                }
+            }).fail( function() {
+                window.location = currentUrl
+            });
+        });
+    }
 }
 
 class PortfolioInteractions {
