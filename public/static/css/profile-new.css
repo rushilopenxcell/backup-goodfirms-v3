@@ -197,7 +197,7 @@
     width: 17px;
     height: 17px;
 }
-.visit-website-btn, .profile-reviews-facets-list .write-review-btn {
+.visit-website-btn, .profile-reviews-facets-list .write-review-btn,.empty-review-link {
     border: 1px solid var(--primary);
     background-color: var(--primary);
     color: var(--white);
@@ -217,7 +217,7 @@
 .visit-website-btn:hover,
 .visit-website-btn:focus,
 .profile-reviews-facets-list .write-review-btn:hover,
-.profile-reviews-facets-list .write-review-btn:focus {
+.profile-reviews-facets-list .write-review-btn:focus,.empty-review-link:hover,.empty-review-link:focus {
     background-color: var(--hover-color);
     color: var(--white);
 }
@@ -1547,6 +1547,7 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
 .thanks-claimed {
     width: calc(100% - 60px);
 }
+.empty-review-link{font-size:14px}
     @media (max-width: 1279px) {
         .profile-portfolio-wrap .portfolio-item:nth-of-type(n+9){display: none}
         .profile-portfolio-wrap.full-portfolios .portfolio-item:nth-of-type(1n+9) {
@@ -1698,9 +1699,9 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
             align-items: center;
             line-height: normal;
         }
-        .profile-service-chart-wrap,.profile-industry-focus-wrap,.profile-client-focus-wrap,.profile-review-analytics-wrap,.profile-review-section-wrap,.profile-portfolio-analytics-wrap,.profile-portfolio-client-wrap,.profile-portfolio-section-wrap,.profile-interview-wrap,.profile-resources-wrap{display: none}
+        .profile-service-chart-wrap,.profile-industry-focus-wrap,.profile-client-focus-wrap,.profile-review-analytics-wrap,.profile-review-section-wrap,.profile-portfolio-analytics-wrap,.profile-portfolio-client-wrap,.profile-portfolio-section-wrap,.profile-interview-wrap,.profile-resources-wrap,.empty-review-wrap{display: none}
 
-        .open .profile-service-chart-wrap,.open .profile-industry-focus-wrap,.open .profile-client-focus-wrap,.open .profile-review-analytics-wrap,.open .profile-review-section-wrap,.open .profile-portfolio-analytics-wrap,.open .profile-portfolio-client-wrap,.open .profile-portfolio-section-wrap,.open .profile-interview-wrap,.open .profile-resources-wrap{display: flex;}
+        .open .profile-service-chart-wrap,.open .profile-industry-focus-wrap,.open .profile-client-focus-wrap,.open .profile-review-analytics-wrap,.open .profile-review-section-wrap,.open .profile-portfolio-analytics-wrap,.open .profile-portfolio-client-wrap,.open .profile-portfolio-section-wrap,.open .profile-interview-wrap,.open .profile-resources-wrap,.open .empty-review-wrap{display: flex;}
         .box-main-title{font-size:20px;}
         h3.box-main-title{display: flex;align-items: center;justify-content: space-between}
         .box-title{font-size:18px}
@@ -1824,16 +1825,20 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
         }
         .claim-profile-btn, .request-claim-btn{height: 36px;font-size: 14px;}
         .claim-profile-wrapper{padding:20px;margin-bottom: 20px;}
+        #notClaimed {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
     }
     @media (max-width:480px) {
         .text-verified{display: none}
         .review-verified::after{content:"Verified";color: #3EBE69;display: inline-block}
     }
-@media (max-width:405px) {
-    .profile-resources-list {
-        grid-template-columns: repeat(auto-fill, minmax(136px, 150px));
+    @media (max-width:405px) {
+        .profile-resources-list {
+            grid-template-columns: repeat(auto-fill, minmax(136px, 150px));
+        }
     }
-}
     @media (max-width: 380px) {
         .verified-profile{width:17px;color: transparent;overflow: hidden;}
         .verified-profile::before{padding-left:17px;}
