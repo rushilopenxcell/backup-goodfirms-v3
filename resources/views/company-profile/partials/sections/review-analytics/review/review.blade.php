@@ -53,9 +53,15 @@
                               content="{{ Carbon::parse($review->publish_date)->format('d-m-Y') }}">
                     </div>
                 </div>
-                <button type="button" class="profile-review-share-btn d-flex align-items-center gap-10"
-                        data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
-                        data-url="{{ route('company.profile', ['slug' => $company->slug]) . '#review-' . $review->id }}"></button>
+                <div class="d-flex flex-center gap-20">
+                    <button type="button" class="profile-review-share-btn d-flex align-items-center gap-10"
+                            data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
+                            data-url="{{ route('company.profile', ['slug' => $company->slug]) . '#review-' . $review->id }}"></button>
+                    @if($enableFeaturedTag)
+                        <div class="featured-reviewed-badge d-flex flex-center gap-10">Featured Review</div>
+                    @endif
+                </div>
+
             </div>
             <h2 itemprop="name">{!! $review->conclusion !!}</h2>
         </div>
@@ -209,12 +215,16 @@
 
                     $hasLongSummary = strlen($summary) > 480;
                 @endphp
+
                 @if($hasQuestionSection || $hasLongSummary)
                     <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10"></button>
                 @endif
-                <span class="review-verified d-flex flex-center gap-10">
-                    <i class="icon-verified"></i><span class="text-verified">Verified via email/call</span>
-                </span>
+
+                @if($review->verified)
+                    <span class="review-verified d-flex flex-center gap-10">
+                        <i class="icon-verified"></i><span class="text-verified">Verified via email/call</span>
+                    </span>
+                @endif
             </div>
 
             @if($review->response)
