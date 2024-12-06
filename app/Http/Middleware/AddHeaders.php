@@ -49,6 +49,8 @@ class AddHeaders
                     /*if ($controller != 'SoftwareListingController' && !empty($image = extract_first_image($response)))
                         $preloadAssets .= ' <' . $image . '>; rel=preload; as=image';*/
 
+                } elseif ($controller === 'CompanyProfileController' && $action === 'index') {
+                    $preloadAssets .= ' </static/css/profile-new.css?v=' . filemtime('static/css/profile-new.css') . '>; rel=preload; as=style, </static/js/profile.min.js>; rel=preload; as=script';
                 } elseif (
                     ($controller === 'ResearchesController' && in_array($action, ['index', 'resourceByCategory', 'resourceBySoftwareCategory', 'view'])) ||
                     ($controller === 'BlogsController' && in_array($action, ['index', 'blogTopic', 'blogCategory', 'blogSoftwareCategory', 'view']))

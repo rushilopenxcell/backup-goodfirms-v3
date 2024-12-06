@@ -2,9 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Number;
+use Illuminate\Support\Str;
 use JsonException;
 
 class CompanyDetailProfile extends App
@@ -42,7 +47,7 @@ class CompanyDetailProfile extends App
             get: static function ($value, $attributes) {
                 return (isset($attributes['sponsor_type']) && $attributes['sponsor_type'] > 0) || (isset($attributes['is_sponsered']) && $attributes['is_sponsered'] === 1) || (isset($attributes['total_reviews']) && $attributes['total_reviews'] >= 3);
             }
-        );
+        )->shouldCache();
     }
 
     protected function writeReview(): Attribute
@@ -82,6 +87,49 @@ class CompanyDetailProfile extends App
                 return (isset($attributes['total_portfolio']) && $attributes['total_portfolio'] > 0);
             }
         );
+    }
+
+    protected function isProMember(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                $isPro = CompanyPro::where('company_profile_id', $attributes['id'])->exists();
+                if($attributes['sponsor_type'] > 0) {
+                    $isPro = true;
+                }
+
+                return $isPro;
+            }
+        )->shouldCache();
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'company_profile_id')->where('publish_status', 1);
+    }
+
+    public function text_reviews(): HasMany
+    {
+        return $this->reviews()->whereNull('video')->whereNull('youtube_video_id');
+    }
+
+    public function featured_review(): Model|HasMany|null
+    {
+        return $this->text_reviews()->where('is_featured', 1);
+    }
+
+    public function non_featured_reviews(): HasMany
+    {
+        return $this->reviews()->where('is_featured', 0);
+    }
+
+    protected function reviewStrengthWeakness(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                return self::getReviewStrengthWeakness($attributes['id']);
+            }
+        )->shouldCache();
     }
 
     protected function certificates(): Attribute
@@ -178,6 +226,18 @@ class CompanyDetailProfile extends App
         )->shouldCache();
     }
 
+    protected function latestReviewCount(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return Review::where('company_profile_id', $attributes['id'])
+                    ->where('publish_status', 1)
+                    ->where('created', '>=', Carbon::now()->subMonths(6)->startOfDay())
+                    ->count();
+            }
+        )->shouldCache();
+    }
+
     public static function getServiceGraphData(int $companyId = 0): Collection
     {
         $serviceFoci = [];
@@ -259,7 +319,177 @@ class CompanyDetailProfile extends App
             ->get();
 
         $response->put('companyPortfolio', $companyPortfolio);
+        $response->put('projectAnalytics', self::getCompanyPortfolioAnalytics($companyPortfolio));
 
         return $response;
+    }
+
+    protected static function getCompanyPortfolioAnalytics(Collection $companyPortfolio): array
+    {
+        $projectAnalytics = [];
+
+        if($companyPortfolio->isNotEmpty()) {
+
+            $projectAnalyticsByGroups = [];
+            $notDisclosed = $onGoing = $weeks1To25 = $weeks25To50 = $weeks50To100 = $weeks100plus = 0;
+            $industries = Industry::all('id', 'name')->pluck('name', 'id')->toArray();
+
+            foreach ($companyPortfolio as $portfolio) {
+
+                if(isset($projectAnalyticsByGroups['industry'][$portfolio['industry']])) {
+                    $projectAnalyticsByGroups['industry'][$portfolio['industry']] += 1;
+                }
+                else {
+                    $projectAnalyticsByGroups['industry'][$portfolio['industry']] = 1;
+                }
+
+                if(isset($projectAnalyticsByGroups['cost'][$portfolio['cost']])) {
+                    $projectAnalyticsByGroups['cost'][$portfolio['cost']] += 1;
+                }
+                else {
+                    $projectAnalyticsByGroups['cost'][$portfolio['cost']] = 1;
+                }
+
+                $timeLine = $portfolio['time_line'];
+                match (true) {
+                    $timeLine === 0 => $onGoing++,
+                    $timeLine === '100+' => $weeks100plus++,
+                    is_numeric($timeLine) && $timeLine > 0 && $timeLine <= 25 => $weeks1To25++,
+                    is_numeric($timeLine) && $timeLine > 25 && $timeLine <= 50 => $weeks25To50++,
+                    is_numeric($timeLine) && $timeLine > 50 && $timeLine <= 100 => $weeks50To100++,
+                    default => $notDisclosed++
+                };
+            }
+
+            foreach ($projectAnalyticsByGroups as $pkey => $innerGroups)
+            {
+                if($pkey === 'industry')
+                {
+                    $colorIndex = 1;
+                    foreach ($innerGroups as $groupKeyId => $count) {
+                        $percentage = ($count * 100) / $companyPortfolio->count();
+                        $percentage = number_format($percentage, 1, '.', '');
+                        $projectAnalytics[$pkey][] = [
+                            'name' => $industries[$groupKeyId],
+                            'percentage' => $percentage,
+                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                        ];
+                        $colorIndex++;
+                    }
+                }
+                else
+                {
+                    $colorIndex = 1;
+                    foreach ($innerGroups as $groupKeyId => $count) {
+                        $percentage = ($count * 100) / $companyPortfolio->count();
+                        $percentage = number_format($percentage, 1, '.', '');
+                        $projectAnalytics[$pkey][] = [
+                            'name' => $groupKeyId,
+                            'percentage' => $percentage,
+                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                        ];
+                        $colorIndex++;
+                    }
+                }
+            }
+
+            if($notDisclosed > 0) {
+                $percentage = ($notDisclosed * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed', 'percentage' => $percentage, 'color' => config('colors.1', '#2BA5B2')];
+            }
+            if($onGoing > 0) {
+                $percentage = ($onGoing * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => 'Ongoing', 'percentage' => $percentage, 'color' => config('colors.2', '#2698BB')];
+            }
+            if($weeks1To25 > 0) {
+                $percentage = ($weeks1To25 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks', 'percentage' => $percentage, 'color' => config('colors.3', '#1C7DCE')];
+            }
+            if($weeks25To50 > 0) {
+                $percentage = ($weeks25To50 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks', 'percentage' => $percentage, 'color' => config('colors.4', '#1262E0')];
+            }
+            if($weeks50To100 > 0) {
+                $percentage = ($weeks50To100 * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks', 'percentage' => $percentage, 'color' => config('colors.5', '#1C5CC7')];
+            }
+            if($weeks100plus > 0) {
+                $percentage = ($weeks100plus * 100) / $companyPortfolio->count();
+                $percentage = number_format($percentage, 1, '.', '');
+                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks', 'percentage' => $percentage, 'color' => config('colors.6', '#2630A6')];
+            }
+        }
+
+        return $projectAnalytics;
+    }
+
+    protected static function getReviewStrengthWeakness(int $companyId = 0): Collection
+    {
+        $reviews = Review::where('company_profile_id', $companyId)
+            ->where('publish_status', 1)
+            ->orderByDesc('strength')
+            ->orderByDesc('weakness')
+            ->get(['strength', 'weakness']);
+
+        $strength = $weakness = [];
+        $strengthCount = $weaknessCount = 0;
+
+        foreach ($reviews as $review) {
+            // Process strengths
+            if ($strengthCount < 3 && $review->strength) {
+                $strengths = self::processReviewStrengthWeaknessField($review->strength);
+                foreach ($strengths as $item) {
+                    if ($strengthCount < 3) {
+                        $strength[] = $item;
+                        $strengthCount++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            // Process weaknesses
+            if ($weaknessCount < 3 && $review->weakness) {
+                $weaknesses = self::processReviewStrengthWeaknessField($review->weakness);
+                foreach ($weaknesses as $item) {
+                    if ($weaknessCount < 3) {
+                        $weakness[] = $item;
+                        $weaknessCount++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            // Break early if limits are reached
+            if ($strengthCount >= 3 && $weaknessCount >= 3) {
+                break;
+            }
+        }
+
+        return collect([
+            'strength' => !empty($strength) ? collect($strength) : null,
+            'weakness' => !empty($weakness) ? collect($weakness) : null,
+        ])->filter();
+    }
+
+    /**
+     * Helper function to process a review field, decoding JSON and cleaning HTML tags.
+     */
+    protected static function processReviewStrengthWeaknessField(string $field): array
+    {
+        try {
+            $decoded = json_decode($field, true, 512, JSON_THROW_ON_ERROR);
+            $items = is_array($decoded) ? $decoded : [$field];
+        } catch (JsonException) {
+            $items = [$field];
+        }
+
+        return array_map('strip_tags', $items);
     }
 }

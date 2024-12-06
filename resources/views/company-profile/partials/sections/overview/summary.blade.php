@@ -20,7 +20,7 @@
                     </div>
                 </div>
             @endif
-            @if($isPro)
+            @if($company->is_pro_member)
                 <div class="profile-summary-social-wrap d-flex gap-20">
                     @if($company->linkedin)
                         <a href="{{ $company->linkedin }}" rel="nofollow" target="_blank" class="social-media-icon d-flex flex-center icon-linkedin" title="LinkedIn" aria-label="View LinkedIn"></a>
