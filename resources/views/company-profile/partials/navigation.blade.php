@@ -12,10 +12,7 @@
                 <nav class="profile-navigation d-flex flex-center" id="profile_navigation">
                     <a class="navigation-item active" href="#overview" title="Navigation Overview">Overview</a>
                     <a class="navigation-item" href="#focus_area" title="Navigation Focus">Focus Area</a>
-                    @if($company->is_review_tab_enable)
-                        <a class="navigation-item" href="#review_analytics"
-                           title="Navigation Review"> {{ Str::plural('Review', $company->total_reviews) }}</a>
-                    @endif
+                    <a class="navigation-item" href="#review_analytics" title="Navigation Review">{{ ($company->total_reviews) ? Str::plural('Review', $company->total_reviews) : 'Review' }}</a>
 
                     @if($company->is_portfolio_tab_enable)
                         <a class="navigation-item" href="#portfolio" title="Navigation Portfolio">Portfolio</a>

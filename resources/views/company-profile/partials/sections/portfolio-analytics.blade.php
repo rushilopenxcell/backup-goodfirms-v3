@@ -2,7 +2,7 @@
     <section id="portfolio" class="profile-portfolio-analytics-section">
         <div class="container">
             <div class="profile-portfolio-analytics-section-wrap flex-column gap-30 border-lite-radius box-padding">
-                <h3 class="profile-portfolio-analytics-title box-main-title">Client Portfolio of {{ $company->company_name }}<button type="button" class="collapse"></button></h3>
+                <h2 class="profile-portfolio-analytics-title box-main-title">Client Portfolio of {{ $company->company_name }}<button type="button" class="collapse"></button></h2>
                 @if(($projectAnalytics = $company->portfolio->get('projectAnalytics', [])) && !empty($projectAnalytics))
                     @include('company-profile.partials.sections.portfolio-analytics.analytics')
                     @yield('profile-sections-portfolio-analytics-analytics')

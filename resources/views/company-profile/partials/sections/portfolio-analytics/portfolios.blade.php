@@ -4,11 +4,11 @@
 
 @section('profile-sections-portfolio-analytics-portfolios')
     <div class="profile-portfolio-section-wrap flex-column gap-20">
-        <h4 class="box-title box-sub-title">Portfolios: {{ $company->portfolio->get('companyPortfolio', collect())->count() }}</h4>
+        <h3 class="box-title box-sub-title">Portfolios: {{ $company->portfolio->get('companyPortfolio', collect())->count() }}</h3>
         <div class="profile-portfolio-wrap flex-column gap-30">
             <div class="portfolio-preview border-lite-radius gap-30 hide">
                 <div class="d-flex align-items-center">
-                    <h3 class="portfolio-preview-title"></h3>
+                    <h4 class="portfolio-preview-title"></h4>
                     <button type="button" class="close-portfolio-preview-btn" aria-label="Portfolio Preview Close"></button>
                 </div>
                 <div class="portfolio-images-wrap border-lite"></div>

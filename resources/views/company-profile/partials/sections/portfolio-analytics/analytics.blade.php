@@ -9,8 +9,8 @@
             @if(!empty($projectAnalytic))
                 <div class="project-chart-container flex-column align-items-center border-lite-radius gap-20">
                     <div class="project-analytics-chart-top  box-padding flex-column align-items-center gap-20">
-                        <h5 class="project-analytics-subtitle box-title box-sub-title">
-                            Project {{ Str::ucfirst($index) }}</h5>
+                        <h3 class="project-analytics-subtitle box-title box-sub-title">
+                            Project {{ Str::ucfirst($index) }}</h3>
                         <div class="project-chart-wrap flex-column gap-25">
                             <div class="pie-chart-wrap d-flex flex-center">
                                 {!! generateFocusChart($projectAnalytic) !!}
