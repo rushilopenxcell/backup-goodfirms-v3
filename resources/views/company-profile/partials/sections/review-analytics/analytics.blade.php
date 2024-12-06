@@ -15,7 +15,7 @@
             </div>
             <div class="profile-review-metrics-wrap">
                 <dl>
-                    <dd class="review-metrics-accent">{{ $company->latest_review_count }}</dd>
+                    <dd class="review-metrics-accent">{{ ($company->is_pro_member) ? $company->pro_member_latest_review_count : $company->latest_review_count }}</dd>
                     <dt class="review-metrics-title">Recent Reviews</dt>
                 </dl>
             </div>
