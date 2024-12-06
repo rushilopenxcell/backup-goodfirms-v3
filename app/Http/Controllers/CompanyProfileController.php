@@ -32,9 +32,6 @@ class CompanyProfileController extends Controller
             abort(404, 'Company Profile Not Found');
         }
 
-        $isPro = true;
-        $locations = collect();
-
         if ($company->is_active === 0) {
             if(!is_null($user = CheckSSO::user())) {
                 if ($user->id !== $company->user_id && CheckSSO::activeGuard() !== 'admin') {
@@ -45,6 +42,69 @@ class CompanyProfileController extends Controller
             }
         }
 
-        return view('company-profile.index', compact('company', 'isPro', 'locations'));
+        $featuredReview = null;
+        if(!request()?->ajax()) {
+            if ($company->is_pro_member) {
+                $featuredReview = $company->featured_review();
+                if ($featuredReview) {
+                    $featuredReview = $featuredReview->with('categories:id,name')->first();
+                }
+            }
+        }
+
+        [
+            'nonFeaturedReviews' => $nonFeaturedReviews,
+            'reviewsCategoryIds' => $reviewsCategoryIds
+        ] = $this->getReviews($company);
+
+        if(request()?->ajax()) {
+            return view('company-profile.partials.sections.review-analytics.reviews', compact('company', 'nonFeaturedReviews', 'reviewsCategoryIds'));
+        }
+
+        return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds'));
+    }
+
+    protected function getReviews(CompanyDetailProfile $company): array
+    {
+        $nonFeaturedReviews = $company->reviews()->with('categories:id,name');
+        $reviewsCategoryIds = array_unique($nonFeaturedReviews->pluck('category_id')->toArray()) ?? [];
+
+        if ((request()?->has('sort_by') && !empty(request('sort_by'))) || (request()?->has('filter_by_service') && !empty(request('filter_by_service')))) {
+
+            if (request()?->has('filter_by_service')) {
+                $nonFeaturedReviews = $nonFeaturedReviews->where('category_id', request('filter_by_service'));
+            }
+
+            if (request()?->has('sort_by')) {
+                if (request('sort_by') === 'relevance') {
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('score')->orderBy('id');
+                }
+                elseif (request('sort_by') === 'most_recent') {
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderByDesc('id');
+                }
+                elseif (request('sort_by') === 'rating_desc') {
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderByDesc('overall');
+                }
+                elseif (request('sort_by') === 'rating_asc') {
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderBy('overall');
+                }
+                else {
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id');
+                }
+            }
+            else {
+                $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id');
+            }
+        }
+        else {
+            $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id');
+        }
+
+        $nonFeaturedReviews = $nonFeaturedReviews->paginate();
+
+        return [
+            'nonFeaturedReviews' => $nonFeaturedReviews,
+            'reviewsCategoryIds' => $reviewsCategoryIds
+        ];
     }
 }

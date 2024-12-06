@@ -3,11 +3,20 @@
 
 @section('profile-sections')
     @yield('profile-sections-overview')
+
+    @if($featuredReview)
+        @include('company-profile.partials.sections.featured-review')
+        @yield('profile-sections-featured-review')
+    @endif
+
     @yield('profile-sections-service-focus')
 
     @if($company->is_review_tab_enable)
         @include('company-profile.partials.sections.review-analytics')
         @yield('profile-sections-review-analytics')
+    @else
+        @include('company-profile.partials.sections.review-analytics.review.empty-review')
+        @yield('profile-sections-review-empty')
     @endif
 
     @if($company->is_portfolio_tab_enable)
@@ -23,5 +32,10 @@
     @if($company->resources->isNotEmpty())
         @include('company-profile.partials.sections.resources')
         @yield('profile-sections-resources')
+    @endif
+
+    @if(!$company->is_claimed)
+        @include('company-profile.partials.sections.not-claimed-profile')
+        @yield('company-profile.partials.sections.not-claimed-profile')
     @endif
 @endsection

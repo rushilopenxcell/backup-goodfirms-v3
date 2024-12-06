@@ -2,7 +2,7 @@
     <section id="resources" class="profile-resources-section">
         <div class="container">
             <div class="profile-resources-section-wrap border-lite-radius flex-column gap-30 box-padding">
-                <h3 class="profile-resources-title box-title">Resources<button type="button" class="collapse"></button></h3>
+                <h3 class="profile-resources-title box-main-title">Resources<button type="button" class="collapse"></button></h3>
                 <div class="profile-resources-wrap flex-column gap-30">
                     <div class="resource-preview hide border-lite-radius gap-30">
                         <div class="resource-preview-image d-flex flex-center border-lite">

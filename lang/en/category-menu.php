@@ -850,6 +850,18 @@ return [
                 'Bangladesh' => url('bpo/bangladesh'),
                 'Browse all' => route('serviceDirectory') . '#bpo&countries'
             ],
+            'States' => [
+                'California' => url('bpo/california'),
+                'Texas' => url('bpo/texas'),
+                'Florida' => url('bpo/florida'),
+                'Georgia' => url('bpo/georgia'),
+                'Ohio' => url('bpo/ohio'),
+                'Pennsylvania' => url('bpo/pennsylvania'),
+                'Michigan' => url('bpo/michigan'),
+                'North Carolina' => url('bpo/north-carolina'),
+                'Massachusetts' => url('bpo/massachusetts'),
+                'Browse all' => route('serviceDirectory') . '#bpo&states'
+            ],
             'Cities' => [
                 'Bangalore' => url('bpo/bangalore'),
                 'Ahmedabad' => url('bpo/ahmedabad'),
