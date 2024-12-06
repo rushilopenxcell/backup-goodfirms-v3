@@ -18,7 +18,7 @@
                 @foreach($company->portfolio->get('companyPortfolio', collect()) as $portfolio)
                     <div class="portfolio-item d-flex flex-center border-lite">
                         <div class="portfolio-image-wrap">
-                            <img alt="{{ $portfolio->title }}" src="" data-src="{{ asset_url($portfolio->company_profile_id . '/thumb/' . $portfolio->thumbnail, true)  }}" class="lazy" fetchpriority="low">
+                            <img alt="{{ $portfolio->title }}" src="" data-src="{{ asset_url($portfolio->company_profile_id . '/thumb/' . $portfolio->thumbnail, true)  }}" class="lazy" loading="lazy" fetchpriority="low">
                             <div class="portfolio-item-overlay d-flex flex-center">
                                 <button type="button" class="view-portfolio-preview-btn" aria-label="View Portfolio"></button>
                                 <div class="portfolio-preview-details hide">
