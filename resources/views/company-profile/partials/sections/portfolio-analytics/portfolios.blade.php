@@ -32,7 +32,7 @@
                                                             alt="{{ $portfolio->title . ' screenshot ' . $loop->iteration }}"
                                                             src=""
                                                             data-src="{{ asset_url($portfolio->company_profile_id . '/img/' . $portfolio->id . '/' . $image->image, true) }}"
-                                                            class="lazy" fetchpriority="low">
+                                                            class="lazy" loading="lazy" fetchpriority="low">
                                                     </li>
                                                 @endforeach
                                             </ul>

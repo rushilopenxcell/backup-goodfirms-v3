@@ -708,6 +708,16 @@ class EventComposer
                     });
                 ";
             }
+            else if ($controller === 'CompanyProfileController' && $action === 'index') {
+                $pageViseEvent = "
+                    $(document).on('click', 'a.visit-website-btn', function () {
+                        gtag('event', 'Company Profile Page - Visit Website', {
+                            'event_category': 'Website_Visits',
+                            'event_label': $('.profile-header-wrap .profile-header-title').text().trim(),
+                            'event_id': $('main.firm-profile').data('profile-id')
+                        });
+                    });";
+            }
         }
 
         $view->with([
