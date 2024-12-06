@@ -1852,6 +1852,10 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
             gap: 15px;
         }
         .featured-review-wrapper .profile-review-reviewer-details{max-width:100%;}
+        #featured-review .profile-review{margin-bottom:20px;}
+        .profile-interview-header-wrap{flex-direction: column;align-items: flex-start;}
+        .profile-interview-interviewer-wrap{width:100%;}
+
     }
     @media (max-width:480px) {
         .text-verified{display: none}
