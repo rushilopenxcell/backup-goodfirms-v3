@@ -167,7 +167,7 @@ class ProfilePageInteractions {
     }
 
     setupAccordion() {
-        $(document).on("click", "h3 .collapse", function (event) {
+        $(document).on("click", "h2 .collapse", function (event) {
             if ($(window).width() > 767) return; // Exit early if screen width exceeds 767px
 
             event.preventDefault();
