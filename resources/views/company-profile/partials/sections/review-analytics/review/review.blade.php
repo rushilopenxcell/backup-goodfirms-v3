@@ -63,7 +63,7 @@
                 </div>
 
             </div>
-            <h2 itemprop="name">{!! $review->conclusion !!}</h2>
+            <h3 itemprop="name">{!! $review->conclusion !!}</h3>
         </div>
         <div class="review-details">
             <div class="review-details-info-rating-wrapper d-flex flex-wrap">
@@ -81,26 +81,25 @@
                     <div class="project-all-information gap-20">
                         @if($review->project_name && $review->project_name !== $review->conclusion)
                             <div class="project-info flex-column gap-8">
-                                <h3>What was the project name that you have worked with {{ $company->company_name }}
-                                    ?</h3>
+                                <h4>What was the project name that you have worked with {{ $company->company_name }}?</h4>
                                 <p>{{ $review->project_name }}</p>
                             </div>
                         @endif
                         @if(isset($review->categories) && count($review->categories))
                             <div class="project-info flex-column gap-8">
-                                <h3>What service was provided as part of the project?</h3>
+                                <h4>What service was provided as part of the project?</h4>
                                 <p>{{ implode(', ', $review->categories->pluck('name')->toArray()) }}</p>
                             </div>
                         @endif
                         @if($review->new !== 0 && $review->project_summary)
                             <div class="project-info flex-column gap-8">
-                                <h3>Describe your project in brief</h3>
+                                <h4>Describe your project in brief</h4>
                                 <p>{!! nl2br($review->project_summary) !!}</p>
                             </div>
                         @endif
                         @if($review->strength)
                             <div class="project-info flex-column gap-8">
-                                <h3>What is it about the company that you appreciate the most?</h3>
+                                <h4>What is it about the company that you appreciate the most?</h4>
                                 @php
                                     try {
                                         $strengths = json_decode($review->strength, true, 512, JSON_THROW_ON_ERROR);
@@ -119,7 +118,7 @@
                         @endif
                         @if($review->weakness)
                             <div class="project-info flex-column gap-8">
-                                <h3>What was it about the company that you didn't like which they should do better?</h3>
+                                <h4>What was it about the company that you didn't like which they should do better?</h4>
                                 @php
                                     try {
                                         $weaknesses = json_decode($review->weakness, true, 512, JSON_THROW_ON_ERROR);
@@ -140,7 +139,7 @@
                 </div>
                 <div class="review-project-rating flex-column">
                     <div class="rating-breakdown flex-column gap-25">
-                        <h3>Rating Breakdown</h3>
+                        <h4>Rating Breakdown</h4>
                         <ul class="review-rating-breakdown-list flex-column gap-25">
                             <li class="d-flex align-items-center justify-content-between">
                                 <span>Quality</span>
@@ -174,7 +173,7 @@
                     </div>
                     @if(( $review->cost && $review->cost !== '-1' ) || (isset($review->project_status) && $review->project_name !== '' && ( $review->project_name !== $review->conclusion)) || $review->industry_id)
                         <div class="review-project-details gap-25">
-                            <h3>Project Detail</h3>
+                            <h4>Project Detail</h4>
                             <ul class="project-services-list flex-column gap-25">
                                 @if($review->cost && $review->cost !== '-1' )
                                     <li class="d-flex align-items-center gap-10 custom_tooltip"

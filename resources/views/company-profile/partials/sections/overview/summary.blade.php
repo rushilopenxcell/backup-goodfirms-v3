@@ -1,7 +1,7 @@
 @section('profile-sections-overview-summary')
     <div class="profile-details-wrap box-padding">
         <div class="profile-summary-wrap flex-column gap-15">
-            <h2 class="profile-summary-tagline">{{ $company->tagline }}</h2>
+            <p class="profile-summary-tagline">{{ $company->tagline }}</p>
             <div class="profile-summary-text flex-column align-items-start gap-15">
                 {!! $company->company_summary !!}
                 @if(($company->is_read_more_summary) || $company->certificates->isNotEmpty())
@@ -10,7 +10,7 @@
             </div>
             @if($company->certificates->isNotEmpty())
                 <div class="profile-certificates-section hide">
-                    <h4 class="profile-certificates-title">Certifications</h4>
+                    <p class="profile-certificates-title">Certifications</p>
                     <div class="profile-certificates-wrap d-flex gap-20">
                         @foreach( $company->certificates as $certificate )
                             <div class="profile-certificate d-flex flex-center">

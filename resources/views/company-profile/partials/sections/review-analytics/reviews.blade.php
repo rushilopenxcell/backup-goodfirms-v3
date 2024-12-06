@@ -2,7 +2,7 @@
 
 @section('profile-sections-review-analytics-reviews')
     <div id="reviews_list" class="profile-review-section-wrap flex-column gap-20">
-        <h3 class="profile-review-list-title box-title">Detailed Reviews of {{ $company->company_name }}</h3>
+        <h2 class="profile-review-list-title box-title">Detailed Reviews of {{ $company->company_name }}</h2>
         @yield('profile-sections-review-analytics-reviews-filter')
         <div class="profile-reviews-list flex-column gap-20">
             @foreach($nonFeaturedReviews as $review)
