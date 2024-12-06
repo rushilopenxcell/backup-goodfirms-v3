@@ -24,7 +24,7 @@
             <h4 class="review-analytics-subtitle box-title box-sub-title">What Users Say</h4>
             <div class="profile-review-user-says-wrap flex-column gap-15">
                 @foreach($company->what_users_say as $review)
-                    <div class="user-conclusion-wrapper flex-column gap-5">
+                    <div class="user-conclusion-wrap flex-column gap-5">
                         <q>{!! $review->conclusion !!}</q>
                         <div class="user-information d-flex align-items-center gap-10">
                             <div class="reviewer-image d-flex flex-center">
