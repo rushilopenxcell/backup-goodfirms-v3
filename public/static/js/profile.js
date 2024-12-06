@@ -673,7 +673,7 @@ class PortfolioInteractions {
             let container = $( this ).parents( '.portfolio-item' ),
                 previewContainer = $( '.portfolio-preview' );
 
-            previewContainer.find( 'h3.portfolio-preview-title' ).html( container.find( '.portfolio-preview-title' ).html() );
+            previewContainer.find( '.portfolio-preview-title' ).html( container.find( '.portfolio-preview-title' ).html() );
             previewContainer.find( '.portfolio-images-wrap' ).html( container.find( '.portfolio-images-wrap' ).html() );
             previewContainer.find( '.portfolio-meta-wrap' ).html( container.find( '.portfolio-meta-wrap' ).html() );
 

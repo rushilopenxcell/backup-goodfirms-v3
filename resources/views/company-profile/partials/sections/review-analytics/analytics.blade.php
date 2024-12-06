@@ -21,7 +21,7 @@
             </div>
         </div>
         <div class="profile-review-user-says-section-wrap flex-column gap-20">
-            <h4 class="review-analytics-subtitle box-title box-sub-title">What Users Say</h4>
+            <h3 class="review-analytics-subtitle box-title box-sub-title">What Users Say</h3>
             <div class="profile-review-user-says-wrap flex-column gap-15">
                 @foreach($company->what_users_say as $review)
                     <div class="user-conclusion-wrap flex-column gap-5">
@@ -70,7 +70,7 @@
             <div class="profile-review-strength-weakness-section-wrap {{ ($company->review_strength_weakness->count() === 1) ? 'single-block' : '' }}">
                 @if(($strengths = $company->review_strength_weakness->get('strength', collect())) && $strengths->isNotEmpty())
                     <div class="strength-containers flex-column gap-15">
-                        <h4 class="review-analytics-subtitle box-title box-sub-title">What Users Like The Most</h4>
+                        <h3 class="review-analytics-subtitle box-title box-sub-title">What Users Like The Most</h3>
                         <ul class="strength-weakness-wrapper flex-column gap-10">
                             @foreach($strengths as $strength)
                                 <li>{{ $strength }}</li>
@@ -80,7 +80,7 @@
                 @endif
                 @if(($weaknesses = $company->review_strength_weakness->get('weakness', collect())) && $weaknesses->isNotEmpty())
                     <div class="weakness-containers flex-column gap-15">
-                        <h4 class="review-analytics-subtitle box-title box-sub-title">What Users Like The Least</h4>
+                        <h3 class="review-analytics-subtitle box-title box-sub-title">What Users Like The Least</h3>
                         <ul class="strength-weakness-wrapper flex-column gap-10">
                             @foreach($weaknesses as $weakness)
                                 <li>{{ $weakness }}</li>
