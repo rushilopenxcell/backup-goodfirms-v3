@@ -22,7 +22,7 @@
                             <div class="portfolio-item-overlay d-flex flex-center">
                                 <button type="button" class="view-portfolio-preview-btn" aria-label="View Portfolio"></button>
                                 <div class="portfolio-preview-details hide">
-                                    <h3 class="portfolio-preview-title">{{ $portfolio->title }}</h3>
+                                    <h4 class="portfolio-preview-title">{{ $portfolio->title }}</h4>
                                     @if(isset($portfolio->portfolio_images) && $portfolio->portfolio_images->isNotEmpty())
                                         <div class="portfolio-images-wrap border-lite">
                                             <ul class="d-flex gap-20">
