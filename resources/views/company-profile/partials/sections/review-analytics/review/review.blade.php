@@ -56,14 +56,19 @@
                 <div class="profile-review-action d-flex flex-center gap-20">
                     <button type="button" class="profile-review-share-btn d-flex align-items-center gap-10"
                             data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
-                            data-url="{{ route('company.profile', ['slug' => $company->slug]) . '#review-' . $review->id }}"></button>
+                            data-url="{{ route('company.profile', ['slug' => $company->slug]) . '#review-' . $review->id }}"
+                            aria-label="Sharing Review Modal"></button>
                     @if($enableFeaturedTag)
                         <div class="featured-reviewed-badge d-flex flex-center gap-10">Featured Review</div>
                     @endif
                 </div>
 
             </div>
-            <h3 itemprop="name">{!! $review->conclusion !!}</h3>
+            @if($enableFeaturedTag)
+                <h2 class="review-title" itemprop="name">{!! $review->conclusion !!}</h2>
+            @else
+                <h3 class="review-title" itemprop="name">{!! $review->conclusion !!}</h3>
+            @endif
         </div>
         <div class="review-details">
             <div class="review-details-info-rating-wrapper d-flex flex-wrap">
@@ -216,7 +221,7 @@
                 @endphp
 
                 @if($hasQuestionSection || $hasLongSummary)
-                    <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10"></button>
+                    <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10" aria-label="Show Full Review"></button>
                 @endif
 
                 @if($review->verified)

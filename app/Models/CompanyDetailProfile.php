@@ -238,6 +238,18 @@ class CompanyDetailProfile extends App
         )->shouldCache();
     }
 
+    protected function proMemberLatestReviewCount(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return Review::where('company_profile_id', $attributes['id'])
+                    ->where('publish_status', 1)
+                    ->where('created', '>=', Carbon::now()->subYear()->startOfDay())
+                    ->count();
+            }
+        )->shouldCache();
+    }
+
     protected function whatUsersSay(): Attribute
     {
         return Attribute::make(
