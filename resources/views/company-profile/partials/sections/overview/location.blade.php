@@ -39,7 +39,7 @@
             @endforeach
 
             @if($company->locations->count() > 1)
-                <button type="button" class="location-btn"></button>
+                <button type="button" class="location-btn" aria-label="Show All Location"></button>
             @endif
         </div>
     @endif
