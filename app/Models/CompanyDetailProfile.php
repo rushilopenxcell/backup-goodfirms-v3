@@ -238,6 +238,19 @@ class CompanyDetailProfile extends App
         )->shouldCache();
     }
 
+    protected function whatUsersSay(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return Review::where('company_profile_id', $attributes['id'])
+                    ->where('publish_status', 1)
+                    ->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id')
+                    ->limit(5)
+                    ->get();
+            }
+        )->shouldCache();
+    }
+
     public static function getServiceGraphData(int $companyId = 0): Collection
     {
         $serviceFoci = [];

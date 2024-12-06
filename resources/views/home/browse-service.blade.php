@@ -16,7 +16,7 @@
                             <li><a href="{{ url('directory/languages/top-software-development-companies/java') }}">Java Developers</a></li>
                             <li><a href="{{ url('directory/languages/top-software-development-companies/php') }}">PHP Development Companies</a></li>
                             <li><a href="{{ url('directory/languages/top-software-development-companies/python') }}">Python Developers</a></li>
-                            <li><a href="{{ url('directory/languages/top-software-development-companies/reactjs') }}">ReactJS development companies</a></li>
+                            <li><a href="{{ url('directory/languages/top-software-development-companies/reactjs') }}">ReactJS Development Companies</a></li>
                             <li><a href="{{ url('directory/languages/top-software-development-companies/angularjs') }}">AngularJS Developers</a></li>
                         </ul>
                     </div>
@@ -71,7 +71,7 @@
                     <div class="service-segment-element business-it-service">
                         <h3 class="segment-title">Business & IT Services</h3>
                         <ul class="navigation-links">
-                            <li><a href="{{url('it-services')}}">IT Service providers</a></li>
+                            <li><a href="{{url('it-services')}}">IT Service Providers</a></li>
                             <li><a href="{{url('big-data-analytics')}}">Big Data Companies</a></li>
                             <li><a href="{{url('implementation-services')}}">Implementation Services</a></li>
                             <li><a href="{{url('cloud-computing-companies')}}">Cloud Computing Service Providers</a></li>
