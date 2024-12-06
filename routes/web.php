@@ -122,8 +122,8 @@ Route::get('/modal/company/{slug}/overview', [CompaniesController::class, 'modal
 
 Route::post('/company/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('company.claimProfile');
 Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
-Route::get('/company/profile/{slug}', [CompanyProfileController::class, 'index'])->name('company-new.profile');
-Route::get('/company/{slug}', [CompaniesController::class, 'view'])->name('company.profile');
+Route::get('/company/{slug}', [CompanyProfileController::class, 'index'])->name('company.profile');
+Route::get('/company/old/{slug}', [CompaniesController::class, 'view'])->name('company-old.profile');
 Route::get('/company/{slug}/{section?}', [CompaniesController::class, 'view'])->name('company.profile.full')->where('section', 'reviews|rank|services|focus|portfolio|questions|team|resources');
 Route::get('/directories/', [DirectoryController::class, 'serviceDirectory'])->name('serviceDirectory');
 

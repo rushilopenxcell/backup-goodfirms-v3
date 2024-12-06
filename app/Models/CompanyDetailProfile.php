@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Support\Number;
@@ -221,6 +222,18 @@ class CompanyDetailProfile extends App
         return Attribute::make(
             get: static function ($model, $attributes) {
                 return self::getResources($attributes['id']);
+            }
+        )->shouldCache();
+    }
+
+    protected function latestReviewCount(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return Review::where('company_profile_id', $attributes['id'])
+                    ->where('publish_status', 1)
+                    ->where('created', '>=', Carbon::now()->subMonths(6)->startOfDay())
+                    ->count();
             }
         )->shouldCache();
     }

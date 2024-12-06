@@ -33,6 +33,7 @@ class ProfilePageInteractions {
         this.handleNofollowLinks();
         this.setupAccordion();
         this.setupProfileCtaSlide();
+        this.scrollToSectionFromHash();
     }
 
     /**
@@ -224,6 +225,28 @@ class ProfilePageInteractions {
             }, displayDelay);
         }
     }
+
+    scrollToSectionFromHash() {
+        const url = window.location.href;
+        const urlElements = url.split('#');
+        const hash = urlElements[1];
+        const $targetElement = $("#" + hash);
+        const navHeight = this.topMenu.outerHeight() || 0;
+
+        // Check if the target element exists
+        if (hash && $targetElement.length) {
+            // Smooth scroll to the target element
+            $([document.documentElement, document.body]).animate(
+                { scrollTop: $targetElement.offset().top - navHeight - 10},
+                1000 // Animation duration in milliseconds
+            );
+
+            // Add 'open' class for smaller screens
+            if ($(window).width() <= 767) {
+                $targetElement.addClass('open');
+            }
+        }
+    }
 }
 
 class OverviewInteractions {
@@ -375,6 +398,20 @@ class ReviewInteractions {
     }
 
     setupFilter() {
+
+        const initializeFilterSelection = (selectBoxSelector) => {
+            const $selectedOption = $(`${selectBoxSelector} > ul > li.checked`);
+            const $selectedDisplay = $(`${selectBoxSelector} .filter-selected`);
+            if ($selectedOption.length && $selectedDisplay.length) {
+                $selectedDisplay.html($selectedOption.html());
+            }
+        }
+
+        $(document).ready(function () {
+            initializeFilterSelection('#servicesSelectBox');
+            initializeFilterSelection('#sortSelectBox');
+        });
+
         const updateFilter = (selector, key, dataKey, type) => {
             $(document).on('click', `${selector} > ul > li`, (event) => {
                 const $target = $(event.currentTarget);

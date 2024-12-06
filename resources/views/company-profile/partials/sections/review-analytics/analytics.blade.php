@@ -15,7 +15,7 @@
             </div>
             <div class="profile-review-metrics-wrap">
                 <dl>
-                    <dd class="review-metrics-accent">7</dd>
+                    <dd class="review-metrics-accent">{{ $company->latest_review_count }}</dd>
                     <dt class="review-metrics-title">Recent Reviews</dt>
                 </dl>
             </div>
