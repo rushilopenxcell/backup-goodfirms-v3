@@ -61,7 +61,9 @@ class CompanyProfileController extends Controller
             return view('company-profile.partials.sections.review-analytics.reviews', compact('company', 'nonFeaturedReviews', 'reviewsCategoryIds'));
         }
 
-        return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds'));
+        ['metaTitle' => $metaTitle, 'metaDescription' => $metaDescription] = $this->getCompanyMetaDetails($company);
+
+        return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'metaTitle', 'metaDescription'));
     }
 
     protected function getReviews(CompanyDetailProfile $company): array
@@ -105,6 +107,23 @@ class CompanyProfileController extends Controller
         return [
             'nonFeaturedReviews' => $nonFeaturedReviews,
             'reviewsCategoryIds' => $reviewsCategoryIds
+        ];
+    }
+
+    protected function getCompanyMetaDetails(CompanyDetailProfile $company): array
+    {
+        if (strlen($company->company_name . ' Reviews ' . date('Y') . ': Profile Details') <= 55) {
+            $metaTitle = $company->company_name . ' Reviews ' . date('Y') . ': Profile Details | GoodFirms';
+        }
+        else {
+            $metaTitle = $company->company_name . ' Reviews ' . date('Y') . ' | GoodFirms';
+        }
+
+        $metaDescription = $company->company_name . "’s reviews & profile details on GoodFirms. Explore the company's expertise, top-notch services, portfolios, and locations. Get the best quote today!";
+
+        return [
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription
         ];
     }
 }
