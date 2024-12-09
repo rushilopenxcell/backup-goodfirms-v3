@@ -351,22 +351,61 @@ class EventComposer
                         });
                     });
 
-                    const impressionObserver = new IntersectionObserver(entries => {
-                        entries.forEach(entry => {
+                    // Throttle function to limit frequent gtag calls
+                    const throttle = (func, limit) => {
+                        let inThrottle;
+                        return function (...args) {
+                            if (!inThrottle) {
+                                func.apply(this, args);
+                                inThrottle = true;
+                                setTimeout(() => (inThrottle = false), limit);
+                            }
+                        };
+                    };
+
+                    // Throttled function to send gtag events
+                    const sendGtagEvent = throttle((entry) => {
+                        const target = entry.target;
+                        const entityName = target.getAttribute('entity-name');
+                        const entityId = target.getAttribute('entity-id');
+                        gtag('event', 'Impression', {
+                            'event_category': 'Impression',
+                            'event_label': entityName,
+                            'event_id': entityId,
+                        });
+                    }, 200);
+
+                    // Create IntersectionObserver
+                    const impressionObserver = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
                             if (entry.isIntersecting) {
-                                gtag('event', 'Impression', {
-                                    'event_category': 'Impression',
-                                    'event_label': entry.target.getAttribute('entity-name'),
-                                    'event_id': entry.target.getAttribute('entity-id')
-                                });
-                                impressionObserver.unobserve(entry.target);
+                                sendGtagEvent(entry); // Send throttled gtag event
+                                impressionObserver.unobserve(entry.target); // Unobserve to avoid duplicate events
                             }
                         });
                     });
 
-                    document.querySelectorAll('.firm-directory-list .firm-wrapper').forEach(firm => {
-                        impressionObserver.observe(firm);
-                    });
+                    // Observe elements in batches to avoid overloading the observer
+                    const lazyObserveElements = (selector, batchSize = 10) => {
+                        const elements = Array.from(document.querySelectorAll(selector));
+                        let index = 0;
+
+                        const observeNextBatch = () => {
+                            const batch = elements.slice(index, index + batchSize);
+                            batch.forEach((element) => impressionObserver.observe(element));
+                            index += batchSize;
+
+                            // Continue observing remaining elements in the next frame
+                            if (index < elements.length) {
+                                requestIdleCallback(observeNextBatch); // Use idle time to register more elements
+                            }
+                        };
+
+                        observeNextBatch();
+                    };
+
+                    // Start observing elements
+                    lazyObserveElements('.firm-directory-list .firm-wrapper');
 
                     let scrollCount = 0;
                     $(window).scroll(function() {
