@@ -277,6 +277,10 @@ class Listing extends App
                 $countrySlug = trim(str_replace('-', ' ', $childSlug));
                 $countrySlug = Country::where('short_name', $countrySlug)->value('iso2');
             }
+            else
+            {
+                $countrySlug =$childSlug;
+            }
 
             $orderBy .= '`users_foci`.`percentage` desc, `users_foci`.`company_profile_id` asc';
         }
