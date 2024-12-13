@@ -167,7 +167,7 @@ class ProfilePageInteractions {
     }
 
     setupAccordion() {
-        $(document).on("click", ".box-main-title .collapse", function (event) {
+        $(document).on("click", ".accordion-title", function (event) {
             if ($(window).width() > 767) return; // Exit early if screen width exceeds 767px
 
             event.preventDefault();
@@ -177,6 +177,11 @@ class ProfilePageInteractions {
             // Toggle 'open' class for the clicked section and remove from others
             $("section").not(section).removeClass("open");
             section.toggleClass("open");
+
+            $('html, body').animate(
+                { scrollTop: section.offset().top },
+                1000 // Animation duration in milliseconds
+            );
 
             return false;
         });
@@ -386,7 +391,7 @@ class ReviewInteractions {
             const container = $(event.currentTarget).closest('.profile-review');
             const navHeight = $('.profile-navigation-section').outerHeight() || 0;
 
-            if (container.hasClass(this.CLASSES.fullReview)) {
+            if (container.hasClass(this.CLASSES.fullReview) || $(window).width() > 767) {
                 $('html, body').animate(
                     { scrollTop: container.offset().top - navHeight - 10 },
                     this.ANIMATION_DURATION

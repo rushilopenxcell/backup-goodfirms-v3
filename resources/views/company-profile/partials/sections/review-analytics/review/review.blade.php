@@ -3,11 +3,21 @@
 @endphp
 
 @if(isset($review))
-    <article id="review-{{ $review->id }}" class="profile-review border-lite-radius" itemprop="review"
+    <article id="review-{{ $review->id }}" class="{{ ($enableFeaturedTag) ? 'profile-review featured-review border-lite-radius' : 'profile-review border-lite-radius' }}" itemprop="review"
              itemscope="" itemtype="https://schema.org/Review">
-        <div class="profile-review-header flex-column gap-20">
-            <div class="profile-review-reviewer d-flex align-items-center justify-content-between">
-                <div class="profile-review-reviewer-details d-flex gap-20">
+        <div class="profile-review-header flex-column gap-15">
+            @if($enableFeaturedTag || $review->verified)
+                <div class="profile-review-badge-wrap d-flex flex-wrap align-items-center justify-content-start gap-15">
+                    @if($enableFeaturedTag)
+                        <span class="featured-reviewed-badge d-flex flex-center gap-10">Featured Review</span>
+                    @endif
+                    @if($review->verified)
+                        <span class="review-verified d-flex flex-center gap-10">Verified via email/call</span>
+                    @endif
+                </div>
+            @endif
+            <div class="profile-review-reviewer d-flex align-items-start justify-content-between gap-15">
+                <div class="profile-review-reviewer-details d-flex align-items-center justify-content-between gap-20">
                     <div class="reviewer-image d-flex flex-center">
                         @if( $review->hidden_identity <= 2 )
                             <img alt="{{ $review->client_name ?? "" }}" src="" data-src="{{ $review->client_img }}"
@@ -53,16 +63,10 @@
                               content="{{ Carbon::parse($review->publish_date)->format('d-m-Y') }}">
                     </div>
                 </div>
-                <div class="profile-review-action d-flex flex-center gap-20">
-                    <button type="button" class="profile-review-share-btn d-flex align-items-center gap-10"
-                            data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
-                            data-url="{{ route('company.profile', ['slug' => $company->slug]) . '#review-' . $review->id }}"
-                            aria-label="Sharing Review Modal"></button>
-                    @if($enableFeaturedTag)
-                        <div class="featured-reviewed-badge d-flex flex-center gap-10">Featured Review</div>
-                    @endif
-                </div>
-
+                <button type="button" class="profile-review-share-btn d-flex align-items-center gap-10"
+                        data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
+                        data-url="{{ route('company.profile', ['slug' => $company->slug]) . '#review-' . $review->id }}"
+                        aria-label="Sharing Review Modal"></button>
             </div>
             @if($enableFeaturedTag)
                 <h2 class="review-title" itemprop="name">{!! $review->conclusion !!}</h2>
@@ -83,7 +87,7 @@
                         @endif
                         {!! $review->new === 0 ? nl2br($review->project_summary) : nl2br($review->feedback_summary) !!}
                     </div>
-                    <div class="project-all-information gap-20">
+                    <div class="project-all-information gap-15">
                         @if($review->project_name && $review->project_name !== $review->conclusion)
                             <div class="project-info flex-column gap-8">
                                 <h4>What was the project name that you have worked with {{ $company->company_name }}?</h4>
@@ -141,11 +145,25 @@
                             </div>
                         @endif
                     </div>
+                    @php
+                        $showFullReview = false;
+
+                        $hasQuestionSection = ($review->project_name && $review->project_name !== $review->conclusion) ||
+                                              (isset($review->categories) && count($review->categories)) ||
+                                              ($review->new !== 0 && $review->project_summary) || $review->strength || $review->weakness ;
+                        $summary = $review->new === 0 ? strip_tags($review->project_summary) : strip_tags($review->feedback_summary);
+
+                        $hasLongSummary = strlen($summary) > 480;
+                    @endphp
+
+                    @if($hasQuestionSection || $hasLongSummary)
+                        <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10" aria-label="Show Full Review"></button>
+                    @endif
                 </div>
                 <div class="review-project-rating flex-column">
-                    <div class="rating-breakdown flex-column gap-25">
+                    <div class="rating-breakdown flex-column gap-20">
                         <h4>Rating Breakdown</h4>
-                        <ul class="review-rating-breakdown-list flex-column gap-25">
+                        <ul class="review-rating-breakdown-list flex-column gap-15">
                             <li class="d-flex align-items-center justify-content-between">
                                 <span>Quality</span>
                                 <span class="rating-star-container-base">
@@ -177,9 +195,9 @@
                         </ul>
                     </div>
                     @if(( $review->cost && $review->cost !== '-1' ) || (isset($review->project_status) && $review->project_name !== '' && ( $review->project_name !== $review->conclusion)) || $review->industry_id)
-                        <div class="review-project-details gap-25">
+                        <div class="review-project-details gap-20">
                             <h4>Project Detail</h4>
-                            <ul class="project-services-list flex-column gap-25">
+                            <ul class="project-services-list flex-column gap-15">
                                 @if($review->cost && $review->cost !== '-1' )
                                     <li class="d-flex align-items-center gap-10 custom_tooltip"
                                         data-content="<i>Project Cost</i>" data-tooltip-position=".icon-wrap">
@@ -208,28 +226,6 @@
                     @endif
                 </div>
             </div>
-            <div class="review-show-more-verify d-flex flex-center justify-content-between">
-                @php
-                    $showFullReview = false;
-
-                    $hasQuestionSection = ($review->project_name && $review->project_name !== $review->conclusion) ||
-                                          (isset($review->categories) && count($review->categories)) ||
-                                          ($review->new !== 0 && $review->project_summary) || $review->strength || $review->weakness ;
-                    $summary = $review->new === 0 ? strip_tags($review->project_summary) : strip_tags($review->feedback_summary);
-
-                    $hasLongSummary = strlen($summary) > 480;
-                @endphp
-
-                @if($hasQuestionSection || $hasLongSummary)
-                    <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10" aria-label="Show Full Review"></button>
-                @endif
-
-                @if($review->verified)
-                    <span class="review-verified d-flex flex-center gap-10">
-                        <i class="icon-verified"></i><span class="text-verified">Verified via email/call</span>
-                    </span>
-                @endif
-            </div>
 
             @if($review->response)
                 <div class="review-response d-flex flex-column gap-20">
@@ -250,6 +246,10 @@
                     @endif
                 </div>
             @endif
+
+            <div class="review-show-more-verify flex-center justify-content-between">
+                <button type="button" class="profile-review-show-more-btn d-flex flex-center gap-10" aria-label="Show Full Review"></button>
+            </div>
         </div>
     </article>
 @endif
