@@ -1,7 +1,7 @@
 @section('profile-sections-focus-service')
     @if($company->service_focus->isNotEmpty())
         <div class="profile-service-focus-wrap flex-column gap-30 box-padding">
-            <h2 class="profile-focus-title box-main-title">Service Focus<button type="button" class="collapse" aria-label="Service focus section accordion"></button></h2>
+            <h2 class="profile-focus-title box-main-title accordion-title">Service Focus</h2>
             <div class="profile-service-chart-wrap d-flex align-items-start">
                 <div class="profile-services-wrap">
                     <button type="button" class="services-chart-selected-tab justify-content-between align-items-center">{{ array_key_exists('name', $company->service_focus->first()) ? $company->service_focus->first()['name'] : '' }}</button>
