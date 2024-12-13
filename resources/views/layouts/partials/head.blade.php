@@ -36,6 +36,17 @@
     <meta name="robots" content="noindex, follow"/>
 @endif
 
+@if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
+    @if($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))
+        @if($menu['focus_id'] == 9822)
+            <link rel="alternate" hreflang="en-in" href="{{ !empty( $canonicalUrl ) ? $canonicalUrl : url()->current() }}" />
+        @elseif($menu['focus_id'] == 9880)
+            <link rel="alternate" hreflang="en-us" href="{{ !empty( $canonicalUrl ) ? $canonicalUrl : url()->current() }}" />
+        @elseif($menu['focus_id'] == 9820)
+            <link rel="alternate" hreflang="en-gb" href="{{ !empty( $canonicalUrl ) ? $canonicalUrl : url()->current() }}" />
+        @endif
+    @endif
+@endif
 <meta property="og:url"
       content="{{ !empty( $canonicalUrl ) ? $canonicalUrl : url()->current() }}"/>
 <meta property="og:locale" content="en_US"/>
