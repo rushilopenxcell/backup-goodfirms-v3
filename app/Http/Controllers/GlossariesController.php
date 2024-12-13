@@ -54,7 +54,7 @@ class GlossariesController extends Controller
 
     public function category($categorySlug): Factory|View|Application
     {
-        if (empty($categorySlug)) {
+        if(empty($categorySlug) || $categorySlug === 'e') {
             abort(404);
         }
 
