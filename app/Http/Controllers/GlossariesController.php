@@ -36,7 +36,7 @@ class GlossariesController extends Controller
     public function view($slug): Factory|View|Redirector|RedirectResponse|Application
     {
         if (empty($slug)) {
-            return redirect(session()->pull('from', "/"))->with('error', config('global.INVALID_URL'));
+            return redirect(session()?->pull('from', "/"))->with('error', config('global.INVALID_URL'));
         }
 
         $glossaryDetail = Glossary::where(['slug' => $slug])->where('is_active', 1)->first();
