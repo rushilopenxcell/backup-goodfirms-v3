@@ -134,7 +134,7 @@
                     <div class="schedule-connect-wrapper">
                         <h3>Connect with us</h3>
                         <p>Our expert will help you choose the right sponsorship plan for your company.</p>
-                        <a class="link-button" rel="nofollow" href="https://calendly.com/goodfirms-sponsorship">Schedule a Call</a>
+                        <a class="link-button" rel="nofollow" href="https://calendly.com/connect-with-goodfirms-team">Schedule a Call</a>
                     </div>
                 </div>
             </div>
