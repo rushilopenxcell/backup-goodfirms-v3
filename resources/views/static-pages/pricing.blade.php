@@ -504,7 +504,7 @@
                     <div class="plan-details">
                         <h2>Not sure which plan to choose for your business?</h2>
                         <p>Get in touch with a GoodFirms expert to learn more and select the best plan for you</p>
-                        <a class="link-button" target="_blank" rel="nofollow" href="https://calendly.com/goodfirms-sponsorship">Schedule a call</a>
+                        <a class="link-button" target="_blank" rel="nofollow" href="https://calendly.com/connect-with-goodfirms-team">Schedule a call</a>
                     </div>
                     <div class="plan-image">
                     </div>
