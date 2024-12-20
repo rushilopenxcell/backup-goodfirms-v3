@@ -26,15 +26,14 @@ class CompanyProfileController extends Controller
             abort(404, 'Company Profile Not Found');
         }
 
-        $company = CompanyDetailProfile::where('slug', $slug)->first();
+        $company = CompanyDetailProfile::where('slug', $slug)
+            ->where('is_active', 1)
+            ->first();
 
         if(empty($company)) {
-            abort(404, 'Company Profile Not Found');
-        }
-
-        if ($company->is_active === 0) {
             if(!is_null($user = CheckSSO::user())) {
-                if ($user->id !== $company->user_id && CheckSSO::activeGuard() !== 'admin') {
+                $company = CompanyDetailProfile::where('slug', $slug)->first();
+                if(($company->is_active === 0 && $user->id !== $company->user_id) && CheckSSO::activeGuard() !== 'admin') {
                     abort(404, 'Company Profile Not Found');
                 }
             } else {
