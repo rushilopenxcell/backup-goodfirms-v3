@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -30,10 +31,18 @@ class CanonicalComposer
 
                     if (
                         in_array($controller, ['ServiceListingController', 'SoftwareListingController']) &&
-                        in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']) &&
-                        !is_null(request()?->getQueryString())
+                        in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']) /*&&
+                        !is_null(request()?->getQueryString())*/
                     ) {
-                        $canonicalUrl = url()->full();
+                        $category_id = Arr::get($view->gatherData(), 'category_id', 0);
+                        $focus_id = Arr::get($view->gatherData(), 'focus_id', 0);
+
+                        if($category_id === 18 || ($category_id === 23 && $focus_id === 830)) {
+                            $canonicalUrl = url()->current();
+                        } else {
+                            $canonicalUrl = url()->full();
+                        }
+
                     } else {
                         $canonicalUrl = url()->current();
                     }
