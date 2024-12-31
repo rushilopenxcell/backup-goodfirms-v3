@@ -117,7 +117,7 @@ class Listing extends App
 
     public static function regularListSearch($menu, $sectionSlug, $slug): array
     {
-        $limit = 52;
+        $limit = 48;
         $companiesList = [];
         $focusId = $menu['focus_id'];
         $parentFocusId = $focusId; // for main category, country, state and city it should be 0
