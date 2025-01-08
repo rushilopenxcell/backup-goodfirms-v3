@@ -14,7 +14,7 @@
                             @endphp
                             <a href="{{ $userSignupUrl }}" class="signup-button link-button {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">
                                 @if(!isUserLoggedIn())
-                                    Creat your profile
+                                    Create your profile
                                 @else
                                     View dashboard
                                 @endif
