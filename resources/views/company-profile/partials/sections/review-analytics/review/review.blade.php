@@ -63,10 +63,12 @@
                               content="{{ Carbon::parse($review->publish_date)->format('d-m-Y') }}">
                     </div>
                 </div>
+                @if($company->is_pro_member)
                 <button type="button" class="profile-review-share-btn d-flex align-items-center gap-10"
                         data-title="{{ addslashes($review->conclusion) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }}"
                         data-url="{{ route('company.profile', ['slug' => $company->slug]) . '#review-' . $review->id }}"
                         aria-label="Sharing Review Modal"></button>
+                @endif
             </div>
             @if($enableFeaturedTag)
                 <h2 class="review-title" itemprop="name">{!! $review->conclusion !!}</h2>
