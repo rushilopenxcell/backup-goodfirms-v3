@@ -443,7 +443,7 @@ $(document).on("click", ".show-providers", function (k) {
     $(this).parents('li').addClass('active');
     $('.provider').removeClass('active');
     $('.'+$(this).attr('id')).addClass('active');
-    const defaultCategories = { 'app-development': "Mobile App Development", 'top-software-development-companies': "Software Development", 'top-website-development-companies': "Web Development",'ecommerce-development-companies':"E-commerce Development",'list-blockchain-technology-companies':"Blockchain Technology",'top-digital-marketing-companies':"Digital Marketing",'seo-agencies':"SEO",'top-web-design-companies':"Web Designing (UI/UX)",'big-data-analytics':"Big Data & BI",'artificial-intelligence':"Artificial Intelligence" };
+    const defaultCategories = { 'app-development': "Mobile App Development", 'top-software-development-companies': "Software Development", 'top-website-development-companies': "Web Development",'ecommerce-development-companies':"E-commerce Development",'list-blockchain-technology-companies':"Blockchain Technology",'top-digital-marketing-companies':"Digital Marketing",'seo-agencies':"SEO",'top-web-design-companies':"Web Designing (UI/UX)",'web-hosting-companies':"Web Hosting",'artificial-intelligence':"Artificial Intelligence" };
     $('.category-selected').text(defaultCategories[$(this).attr('id')]).addClass('changed');
     if ($(window).width() <= 1024)
     {

@@ -41,7 +41,7 @@
                         <li><a class="c-dig" href="{{ url('directory/marketing-services/top-digital-marketing-companies') }}">Digital Marketing</a></li>
                         <li><a class="c-seo" href="{{ url('seo-agencies') }}">SEO Experts</a></li>
                         <li><a class="c-ai" href="{{ url('artificial-intelligence') }}">AI Developers</a></li>
-                        <li><a class="c-aug" href="{{ url('augmented-virtual-reality') }}">AR/VR Developers</a></li>
+                        <li><a class="c-big" href="{{ url('web-hosting-companies') }}">Web Hosting</a></li>
                     </ul>
                 </div>
                 <div class="category-by-country in-country hide" data-id="in-country">

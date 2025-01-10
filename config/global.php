@@ -293,7 +293,7 @@ return [
         'top-digital-marketing-companies' =>  ['name'=>'Digital Marketing','url'=>'directory/marketing-services/top-digital-marketing-companies'],
         'seo-agencies' =>  ['name'=>'SEO','url'=>'seo-agencies'],
         'top-web-design-companies' =>  ['name'=>'Web Designing (UI/UX)','url'=>'directory/platforms/top-web-design-companies'],
-        'big-data-analytics' =>  ['name'=>'Big Data & BI','url'=>'big-data-analytics'],
+        'web-hosting-companies' =>  ['name'=>'Web Hosting','url'=>'web-hosting-companies'],
         'artificial-intelligence' =>  ['name'=>'Artificial Intelligence','url'=>'artificial-intelligence'],
     ],
 
