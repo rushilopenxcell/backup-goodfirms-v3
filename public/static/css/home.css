@@ -219,6 +219,7 @@ li.active .show-providers{background:var(--orange);color:var(--white)}
 #seo-agencies::before{content:"SEO"}
 #top-web-design-companies::before{content:"Web Designing (UI/UX)"}
 #big-data-analytics::before{content:"Big Data & BI"}
+#web-hosting-companies::before{content:"Web Hosting"}
 #artificial-intelligence::before{content:"Artificial Intelligence"}
 
 @media (max-width:1899px) {
