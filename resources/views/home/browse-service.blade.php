@@ -72,11 +72,11 @@
                         <h3 class="segment-title">Business & IT Services</h3>
                         <ul class="navigation-links">
                             <li><a href="{{url('it-services')}}">IT Service Providers</a></li>
+                            <li><a href="{{url('web-hosting-companies')}}">Web Hosting</a></li>
                             <li><a href="{{url('big-data-analytics')}}">Big Data Companies</a></li>
                             <li><a href="{{url('implementation-services')}}">Implementation Services</a></li>
                             <li><a href="{{url('cloud-computing-companies')}}">Cloud Computing Service Providers</a></li>
                             <li><a href="{{url('business-services')}}">Business Services</a></li>
-                            <li><a href="{{url('it-services/it-consulting')}}">IT Consulting Services</a></li>
                             <li><a href="{{url('bpo')}}">BPO Companies</a></li>
                         </ul>
                     </div>
