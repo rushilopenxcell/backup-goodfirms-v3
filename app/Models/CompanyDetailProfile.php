@@ -141,6 +141,15 @@ class CompanyDetailProfile extends App
         );
     }
 
+    protected function partnerships(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return CompanyPartnership::getCompanyPartnerships(new CompanyProfile($attributes));
+            }
+        );
+    }
+
     protected function locations(): Attribute
     {
         return Attribute::make(
