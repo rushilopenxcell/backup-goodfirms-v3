@@ -102,6 +102,11 @@ class CompanyProfile extends App
         return $this->hasMany(CompanyCertificate::class);
     }
 
+    public function company_partnerships(): HasMany
+    {
+        return $this->hasMany(CompanyPartnership::class);
+    }
+
     public function company_sponsor_categories(): HasMany
     {
         return $this->hasMany(CompanySponsorCategory::class);

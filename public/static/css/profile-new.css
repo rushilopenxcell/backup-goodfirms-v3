@@ -390,14 +390,14 @@
     content: "Read more";
 }
 
-.profile-certificates-title {
+.profile-certificates-title,.profile-partnerships-title {
     color: var(--gray);
     font-size: 15px;
     font-weight: 600;
     margin: 0 0 10px 0;
     line-height: normal;
 }
-.profile-certificate {
+.profile-certificate,.profile-partnership {
     width: 75px;
     height: 75px;
     border: 1px solid var(--border-color);

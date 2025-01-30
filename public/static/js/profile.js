@@ -270,6 +270,7 @@ class OverviewInteractions {
                 .find('.hide')
                 .removeClass('hide'); // Show hidden content
             $('.profile-certificates-section').removeClass('hide'); // Show certificates section
+            $('.profile-partnerships-section').removeClass('hide'); // Show certificates section
             $(this).remove(); // Remove the "Read More" button
         });
     }

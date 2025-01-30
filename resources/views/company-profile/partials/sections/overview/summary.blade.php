@@ -10,11 +10,23 @@
             </div>
             @if($company->certificates->isNotEmpty())
                 <div class="profile-certificates-section hide">
-                    <p class="profile-certificates-title">Certifications</p>
-                    <div class="profile-certificates-wrap d-flex gap-20">
+                    <p class="profile-certificates-title">Certifications/Compliance</p>
+                    <div class="profile-certificates-wrap d-flex gap-20 flex-wrap">
                         @foreach( $company->certificates as $certificate )
                             <div class="profile-certificate d-flex flex-center">
                                 <img src="{{ $certificate->image }}" alt="{{ $certificate->name }}" class="profile-certificate-img" loading="lazy">
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+            @if($company->partnerships->isNotEmpty())
+                <div class="profile-partnerships-section hide">
+                    <p class="profile-partnerships-title">Partner Programs</p>
+                    <div class="profile-partnerships-wrap d-flex gap-20 flex-wrap">
+                        @foreach( $company->partnerships as $partnership )
+                            <div class="profile-partnership d-flex flex-center">
+                                <img src="{{ $partnership->image }}" alt="{{ $partnership->name }}" class="profile-partnership-img" loading="lazy">
                             </div>
                         @endforeach
                     </div>
