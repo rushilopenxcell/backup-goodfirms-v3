@@ -18,6 +18,10 @@ return [
             'img' => 'images/nathan-sebastian.png',
             'position' => 'Content Writer at GoodFirms'
         ],
+        'Sophia Jayden' => [
+            'img' => 'images/sophia-jayden.jpg',
+            'position' => 'Content Writer at GoodFirms'
+        ],
         'Mark Raymond' => [
             'img' => 'images/mark-raymond.png',
             'position' => 'Content Developer at GoodFirms'
