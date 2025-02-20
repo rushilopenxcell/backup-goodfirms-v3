@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\City;
+use App\Models\Country;
+use App\Models\Location;
 use App\Models\Menu;
+use App\Models\State;
 use Illuminate\Http\Request;
 use App\Models\SoftwareCategory;
 use Illuminate\Http\JsonResponse;
@@ -183,6 +187,97 @@ class SearchController extends Controller
                 $categoryResult = $categoryIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 8]);
                 $curlResponse['category']['total_records'] = $categoryResult['nbHits'];
                 $curlResponse['category']['data'] = $categoryResult['hits'];
+            }
+
+            return response()->json($curlResponse);
+        }
+
+        return response()->json();
+    }
+
+    public function serviceLocation(Request $request): JsonResponse
+    {
+        if ($request->ajax()) {
+
+            $curlResponse = [];
+            $query = strip_tags($request->query('query', ''));
+            $category_id = $request->query('categoryId', 0);
+            $focus_id = $request->query('focusId', 0);
+            $type = $request->query('type', 'company');
+
+            if ($query !== '' && $category_id !== '') {
+                $data = $menuCountries = $menuStates = $menuCities = $categoryResult = $ignoreCities = $ignoreStates = $ignoreCountries = $states = $cities = $countries = [];
+                $categoryResult['nbHits'] = 0;
+
+                if($type !== 'industry') {
+                    $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
+                    $menuIndex = $client->initIndex('menu');
+
+                    $filters = 'type:company AND location:true AND category_id:' . $category_id . ' AND parent_focus_id:' . $focus_id;
+
+                    $query = truncateToMaxSize($query, 512);
+                    $query = mb_convert_encoding($query, 'UTF-8', 'UTF-8');
+                    $categoryResult = $menuIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 8]);
+
+                    foreach ($categoryResult['hits'] as $key => $category) {
+                        if ($category['service_menu_type'] === 'city') {
+                            $city = Location::getCityId($category['slug']);
+                            $ignoreCities[] = $city['id'];
+                            $category['location_name'] = $city['city'] . ", " . $city['state']. ", " . $city['country'];
+                            $menuCities[] = $category;
+                        } else if ($category['service_menu_type'] === 'state') {
+                            $state = State::getState($category['slug']);
+                            $ignoreStates[] = $state['id'];
+                            $category['location_name'] = $state['state'] . ", " . $state['country'];;
+                            $menuStates[] = $category;
+                        } else {
+                            $ignoreCountries[] = $category['name'];
+                            $category['location_name'] = $category['name'];
+                            $menuCountries[] = $category;
+                        }
+                    }
+                }
+                $take = 9 - $categoryResult['nbHits'];
+
+                $countries = Country::where('short_name', 'LIKE', "{$query}%")
+                    ->whereNotIn('short_name',  $ignoreCountries)
+                    ->orderBy('short_name', 'asc')
+                    ->take($take)
+                    ->get([
+                        'iso2',
+                        'short_name'
+                    ])
+                    ->toArray();
+
+                if((sizeof($countries) + $categoryResult['nbHits']) < 9) {
+                    $take = 9 - (sizeof($countries) + $categoryResult['nbHits']);
+                    $states = State::where('state', 'LIKE', "{$query}%")
+                        ->whereNotIn('id', $ignoreStates)
+                        ->orderBy('state', 'asc')
+                        ->take($take)
+                        ->get([
+                            'id',
+                            'state',
+                            'country'
+                        ])
+                        ->toArray();
+                    if((sizeof($states) + sizeof($countries) + $categoryResult['nbHits']) < 9) {
+                        $take = 9 - (sizeof($states) +  sizeof($countries) + $categoryResult['nbHits']);
+                        $cities = City::where('city', 'LIKE', "{$query}%")
+                            ->whereNotIn('id', $ignoreCities)
+                            ->orderBy('city', 'asc')
+                            ->take($take)
+                            ->get([
+                                'id',
+                                'city',
+                                'state',
+                                'country',
+                            ])
+                            ->toArray();
+                    }
+                }
+                $curlResponse['category']['total_records'] = $categoryResult['nbHits']+sizeof($countries)+sizeof($states)+sizeof($cities);
+                $curlResponse['category']['data'] = array_merge($menuCountries,$countries,$menuStates,$states,$menuCities,$cities);
             }
 
             return response()->json($curlResponse);
