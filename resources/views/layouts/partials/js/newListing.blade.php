@@ -43,12 +43,12 @@
         }
         else if(dataType === 'city')
         {
-            url = parentURL + '?' + 'location_cid=' + dataId;
+            url = parentURL + '?' + 'cid=' + dataId;
             flag = true;
         }
         else if(dataType === 'state')
         {
-            url = parentURL + '?' + 'location_sid=' + dataId;
+            url = parentURL + '?' + 'sid=' + dataId;
             flag = true;
         }
         else if(dataType === 'country')

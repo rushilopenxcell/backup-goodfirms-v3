@@ -183,7 +183,7 @@ class Listing extends App
             $parentFocusId = 0;
         }
 
-        if(request()?->query('location_sid', '') !== '' || request()?->query('location_cid', '') !== '' || request()?->query('location', '') !== '') {
+        if(request()?->query('sid', '') !== '' || request()?->query('cid', '') !== '' || request()?->query('location', '') !== '') {
             $companiesList['filterLocation'] = self::getNonLocationMenuDetail();
         }
 
@@ -330,7 +330,7 @@ class Listing extends App
             $companiesList['countrySlug'] = $countrySlug;
         }
 
-        if(request()?->query('location_sid', '') !== '' || request()?->query('location_cid', '') !== '' || request()?->query('location', '') !== '') {
+        if(request()?->query('sid', '') !== '' || request()?->query('cid', '') !== '' || request()?->query('location', '') !== '') {
             $companiesList['filterLocation'] = self::getNonLocationMenuDetail();
         }
 
@@ -399,7 +399,7 @@ class Listing extends App
 
         ['fields' => $fields, 'orderBy' => $orderBy] = self::industryOrderBYField();
 
-        if(request()?->query('location_sid', '') !== '' || request()?->query('location_cid', '') !== '' || request()?->query('location', '') !== '') {
+        if(request()?->query('sid', '') !== '' || request()?->query('cid', '') !== '' || request()?->query('location', '') !== '') {
             $companiesList['filterLocation'] = self::getNonLocationMenuDetail();
         }
 
@@ -877,13 +877,13 @@ class Listing extends App
 
     public static function getNonLocationMenuDetail()
     {
-        if(request()?->query('location_sid', '') !== '')
+        if(request()?->query('sid', '') !== '')
         {
-            return State::where('id', request()->query('location_sid'))->first()?->toArray();
+            return State::where('id', request()->query('sid'))->first()?->toArray();
         }
-        else if(request()?->query('location_cid', '') !== '')
+        else if(request()?->query('cid', '') !== '')
         {
-            return City::where('id', request()->query('location_cid'))->first()?->toArray();
+            return City::where('id', request()->query('cid'))->first()?->toArray();
         }
         else if(request()?->query('location', '') !== '')
         {

@@ -11,11 +11,11 @@
         else
             $locationParentFocusId = $menu['focus_id'];
 
-        if(request()?->query('location_cid', '') !== '')
+        if(request()?->query('cid', '') !== '')
         {
             $locationValue = $companiesList['filterLocation']?$companiesList['filterLocation']['city'].", ".$companiesList['filterLocation']['state'].", ".$companiesList['filterLocation']['country']:'';
         }
-        else if(request()?->query('location_sid', '') !== '')
+        else if(request()?->query('sid', '') !== '')
         {
             $locationValue = $companiesList['filterLocation']?$companiesList['filterLocation']['state'].", ".$companiesList['filterLocation']['country']:'';
         }
@@ -26,13 +26,13 @@
     @endphp
    <div data-category-id="{{$menu['category_id']}}" data-type="{{$type}}" data-id="{{($type==='industry')?$menu['industry_id']:$locationParentFocusId}}" class="find-location-wrapper filter-input location-filter {{ $locationValue?'open':''}}" filter-param="service_locations">
         @php
-            if(request()?->query('location_cid', '') !== '')
+            if(request()?->query('cid', '') !== '')
             {
-                echo '<input type="search" autocomplete="off" placeholder="Location" name="query" data-id="'.request()->query('location_cid').'" data-type="city" value="'.$locationValue.'" class="live-location">';
+                echo '<input type="search" autocomplete="off" placeholder="Location" name="query" data-id="'.request()->query('cid').'" data-type="city" value="'.$locationValue.'" class="live-location">';
             }
-            else if(request()?->query('location_sid', '') !== '')
+            else if(request()?->query('sid', '') !== '')
             {
-                echo '<input type="search" autocomplete="off" placeholder="Location" name="query" data-id="'.request()->query('location_sid').'" data-type="state" value="'.$locationValue.'" class="live-location">';
+                echo '<input type="search" autocomplete="off" placeholder="Location" name="query" data-id="'.request()->query('sid').'" data-type="state" value="'.$locationValue.'" class="live-location">';
             }
             else if(request()?->query('location', '') !== '')
             {

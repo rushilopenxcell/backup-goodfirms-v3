@@ -106,31 +106,8 @@ class UsersFocus extends App
 
                 return null;
             })
-            ->when(((request()?->query('locations', '') !== '') && !$locationQuery), function ($query) {
-
-                $filterLocationsCondition = ServiceFilters::getOptimizeSelectedFilters('locations', true);
-                if (!empty($filterLocationsCondition)) {
-
-                    $query->rightJoin('locations', function ($join) use ($filterLocationsCondition) {
-
-                        if(is_array($filterLocationsCondition)) {
-                            $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
-                                ->where('is_primary', true)
-                                ->whereIn('country_name', $filterLocationsCondition);
-                        } else {
-                            $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
-                                ->where([
-                                    'is_primary' => true,
-                                    'country_name' => $filterLocationsCondition
-                                ]);
-                        }
-                    });
-                }
-            })
-            ->when(((request()?->query('location_cid', '') !== '') && !$locationQuery), function ($query) {
-                //$filterLocationsCondition = ServiceFilters::getOptimizeSelectedFilters('location_cid', true);
-
-                $filterLocationsCondition = ['location_cid'=>request()->query('location_cid')];
+            ->when(((request()?->query('cid', '') !== '') && !$locationQuery), function ($query) {
+                $filterLocationsCondition = ['cid'=>request()->query('cid')];
                 if (!empty($filterLocationsCondition)) {
 
                     $query->rightJoin('locations', function ($join) use ($filterLocationsCondition) {
@@ -149,10 +126,8 @@ class UsersFocus extends App
                     });
                 }
             })
-            ->when(((request()?->query('location_sid', '') !== '') && !$locationQuery), function ($query) {
-                //$filterLocationsCondition = ServiceFilters::getOptimizeSelectedFilters('location_cid', true);
-
-                $filterLocationsCondition = ['location_sid'=>request()->query('location_sid')];
+            ->when(((request()?->query('sid', '') !== '') && !$locationQuery), function ($query) {
+                $filterLocationsCondition = ['sid'=>request()->query('sid')];
                 if (!empty($filterLocationsCondition)) {
 
                     $query->rightJoin('locations', function ($join) use ($filterLocationsCondition) {
@@ -172,8 +147,6 @@ class UsersFocus extends App
                 }
             })
             ->when(((request()?->query('location', '') !== '') && !$locationQuery), function ($query) {
-                //$filterLocationsCondition = ServiceFilters::getOptimizeSelectedFilters('location_cid', true);
-
                 $filterLocationsCondition = ['location'=>request()->query('location')];
                 if (!empty($filterLocationsCondition)) {
 
