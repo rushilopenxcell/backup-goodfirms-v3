@@ -29,15 +29,15 @@
          class="find-location-wrapper filter-input location-filter {{ $locationValue?'open':''}}"
          filter-param="service_locations">
         @php
-            if(request()?->query('cid', '') !== '')
+            if(!is_array(request()?->query('cid', '')) && request()?->query('cid', '') !== '')
             {
                 echo '<input type="search" autocomplete="off" placeholder="Location" name="query" data-id="'.request()->query('cid').'" data-type="city" value="'.$locationValue.'" class="live-location">';
             }
-            else if(request()?->query('sid', '') !== '')
+            else if(!is_array(request()?->query('sid', '')) && request()?->query('sid', '') !== '')
             {
                 echo '<input type="search" autocomplete="off" placeholder="Location" name="query" data-id="'.request()->query('sid').'" data-type="state" value="'.$locationValue.'" class="live-location">';
             }
-            else if(request()?->query('location', '') !== '')
+            else if(!is_array(request()?->query('location', '')) && request()?->query('location', '') !== '')
             {
                 echo '<input type="search" autocomplete="off" placeholder="Location" name="query" data-id="'.request()->query('location').'" data-type="country" value="'.$locationValue.'" class="live-location">';
             }
