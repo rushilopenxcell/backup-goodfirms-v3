@@ -48,7 +48,7 @@ class ServiceFilters
         if (!Cache::get('service_categories')) {
 
             $categories = Category::where('is_active', '=', 1)
-                ->whereNotIn('id', [38, 15])
+                ->whereNotIn('id', [38, 15,4])
                 ->pluck('name', 'id')
                 ->toArray();
 

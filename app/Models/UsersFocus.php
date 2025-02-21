@@ -106,9 +106,48 @@ class UsersFocus extends App
 
                 return null;
             })
-            ->when(((request()?->query('locations', '') !== '') && !$locationQuery), function ($query) {
+            ->when(((request()?->query('cid', '') !== '') && !$locationQuery), function ($query) {
+                $filterLocationsCondition = ['cid'=>request()->query('cid')];
+                if (!empty($filterLocationsCondition)) {
 
-                $filterLocationsCondition = ServiceFilters::getOptimizeSelectedFilters('locations', true);
+                    $query->rightJoin('locations', function ($join) use ($filterLocationsCondition) {
+
+                        if(is_array($filterLocationsCondition)) {
+                            $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where('is_primary', true)
+                                ->whereIn('city_id', $filterLocationsCondition);
+                        } else {
+                            $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where([
+                                    'is_primary' => true,
+                                    'city_id' => $filterLocationsCondition
+                                ]);
+                        }
+                    });
+                }
+            })
+            ->when(((request()?->query('sid', '') !== '') && !$locationQuery), function ($query) {
+                $filterLocationsCondition = ['sid'=>request()->query('sid')];
+                if (!empty($filterLocationsCondition)) {
+
+                    $query->rightJoin('locations', function ($join) use ($filterLocationsCondition) {
+
+                        if(is_array($filterLocationsCondition)) {
+                            $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where('is_primary', true)
+                                ->whereIn('state_id', $filterLocationsCondition);
+                        } else {
+                            $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where([
+                                    'is_primary' => true,
+                                    'state_id' => $filterLocationsCondition
+                                ]);
+                        }
+                    });
+                }
+            })
+            ->when(((request()?->query('location', '') !== '') && !$locationQuery), function ($query) {
+                $filterLocationsCondition = ['location'=>request()->query('location')];
                 if (!empty($filterLocationsCondition)) {
 
                     $query->rightJoin('locations', function ($join) use ($filterLocationsCondition) {

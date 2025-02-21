@@ -17,14 +17,57 @@
         }
     }
 
-    function generateFilterUrl() {
+    function generateFilterUrl(pURL = '') {
         let url = window.location.href.split('?')[0];
         let sortBy = $('.filter-head-sort-by ul li>a.active, .sort-by-filter ul li>a.active').attr('data-sort');
         let flag = false;
-        if (sortBy !== 'any' && sortBy !== 'relevance') {
-            url = url + '?' + 'sort_by=' + sortBy;
+
+        let dataId = $('.live-location').attr('data-id');
+        let dataUrl = $('.live-location').attr('data-url');
+        let dataType = $('.live-location').attr('data-type');
+
+        let parentDataType = $('.find-location-wrapper').attr('data-type');
+        let parentURL = url;
+        if(parentDataType === 'country' || parentDataType === 'state' || parentDataType === 'city')
+        {
+            parentURL = $('.breadcrumb ul li:nth-last-child(2)').find('a').attr('href');
+        }
+        if(pURL)
+        {
+            url = parentURL;
+        }
+
+        if(dataType === 'url')
+        {
+            url = dataUrl;
+        }
+        else if(dataType === 'city')
+        {
+            url = parentURL + '?' + 'cid=' + dataId;
             flag = true;
         }
+        else if(dataType === 'state')
+        {
+            url = parentURL + '?' + 'sid=' + dataId;
+            flag = true;
+        }
+        else if(dataType === 'country')
+        {
+            url = parentURL + '?' + 'location=' + dataId.toLowerCase();
+            flag = true;
+        }
+
+
+        if (sortBy !== 'any' && sortBy !== 'relevance') {
+            if (!flag) {
+                url = url + '?' + 'sort_by=' + sortBy;
+                flag = true;
+            }
+            else{
+                url = url + '&' + 'sort_by=' + sortBy;
+            }
+        }
+
         $("#filter .filter-input-elements input:checkbox:checked, #filter .filter-input-elements input:radio:checked").each(function() {
             if (!flag) {
                 if ($(this).val() !== 'all') {
@@ -36,6 +79,7 @@
                     url = url + "&" + encodeURI($(this).attr('name')) + "=" + $(this).val();
             }
         });
+        $('.directory-list').css('opacity','0.3');
         window.location = url;
     }
 
@@ -215,6 +259,8 @@
             parent.find(".filter-selected").html(checkCount + ' Selected');
             parent.find(".filter-selection").addClass('selected');
         }
+        if($('main').hasClass('service-directory'))
+            generateFilterUrl();
     });
     $(document).on('change', '.filter-input input[type=radio]', function() {
         $(this).parents(".filter-input").find('label').removeClass('checked');
@@ -231,6 +277,8 @@
             parent.find(".filter-selected").html(checkCount + ' Selected');
             parent.find(".filter-selection").addClass('selected');
         }
+        if($('main').hasClass('service-directory'))
+            generateFilterUrl();
     });
     $(document).on('click', '.read-more-intro', function () {
         $('.introduction-text').removeClass('mini-content');
@@ -243,7 +291,6 @@
         $(this).html('Read less <svg width="10px" height="6px" viewBox="0 0 10 6" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"><polyline id="up-arrow" stroke="#3A7AF3" stroke-width="2" transform="translate(5.000000, 3.000000) scale(1, -1) translate(-5.000000, -3.000000) " points="9 1 5 5 1 1"></polyline></g></svg>');
         $(this).addClass('read-less-intro').removeClass('read-more-intro');
     });
-
     $(document).on('click', '.read-less-intro', function () {
         $('.introduction-text').addClass('mini-content');
 
@@ -255,19 +302,16 @@
         $(this).html('Read more <svg width="10px" height="6px" viewBox="0 0 10 6" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"><polyline id="down-arrow" stroke="#3A7AF3" stroke-width="2" points="9 1 5 5 1 1"/></g></svg>');
         $(this).addClass('read-more-intro').removeClass('read-less-intro');
     });
-
     $(document).on('click', '.read-more-summary', function () {
         $(this).parents('.review-summary-text').find('.more-summary-text').addClass('show');
         $(this).html(' ...read less');
         $(this).addClass('read-less-summary').removeClass('read-more-summary');
     });
-
     $(document).on('click', '.read-less-summary', function () {
         $(this).parents('.review-summary-text').find('.more-summary-text').removeClass('show');
         $(this).html(' ...read more');
         $(this).addClass('read-more-summary').removeClass('read-less-summary');
     });
-
     $(document).on('click', '.more-inputs.show-less', function() {
         $('.filter-selection-results .selected-input').removeClass('hide');
         $(this).html('show less').removeClass('show-less').addClass('show-more');
@@ -503,7 +547,6 @@
         targetShowElement.addClass('show');
         $(this).addClass('open');
     });
-
 
     $(document).on('click', '.firm-less-more-button', function () {
         let targetShowElement = $(this).parents('li.firm-wrapper').find('.firm-list-tabs-wrapper');

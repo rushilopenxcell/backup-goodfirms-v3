@@ -22,7 +22,7 @@
                                 <div class="form-group">
                                     <label for="title" class="required">Give a title to your review</label>
                                     <div class="count-number-wrapper">
-                                        <input type="text" autocomplete="off" maxlength="100" class="form-control"  id="title" name="title" onkeyup="countChar(this,'#title_count',100)" placeholder="Describe your experience in one sentence" value="{{ old('title', $review->title ?? "") }}"><span id="title_count" class="count-number">0</span>
+                                        <input type="text" autocomplete="off" maxlength="125" class="form-control"  id="title" name="title" onkeyup="countChar(this,'#title_count',125)" placeholder="Describe your experience in one sentence" value="{{ old('title', $review->title ?? "") }}"><span id="title_count" class="count-number">0</span>
                                     </div>
                                     @error('title')
                                     <label for="title" class="error">{{ $message }}</label>

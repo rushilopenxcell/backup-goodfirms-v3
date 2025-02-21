@@ -47,6 +47,7 @@ use App\Http\Controllers\SoftwareCompareController;
 Route::get('/search/live', [SearchController::class, 'live'])->name('search.algolia');
 Route::get('/search/category',[SearchController::class, 'category'])->name('search.category');
 Route::get('/search/location',[SearchController::class, 'location'])->name('search.location');
+Route::get('/search/service-location',[SearchController::class, 'serviceLocation'])->name('search.service-location');
 Route::get('/search/{type?}', [SearchController::class, 'index'])->name('search');
 
 /*

@@ -141,7 +141,7 @@ return [
     'listing_tagline_categories' => [5, 6, 20],
     'display_primary_location' => [29060],
     'allowed_service_filters' => [
-        'locations',
+//        'locations',
         'rate' => [
             'NA' => 'NA',
             '< $25' => '< $25',
@@ -174,7 +174,7 @@ return [
         'services'
     ],
     'allowed_service_filters_labels' => [
-        'locations' => 'Location :',
+//        'locations' => 'Location :',
         'rate' => 'Hourly Rate :',
         'employees' => 'Employee :',
         'reviews' => 'Reviews :',

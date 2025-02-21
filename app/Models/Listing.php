@@ -163,7 +163,9 @@ class Listing extends App
             }
             else if ($sectionSlug === 'city') {
 
-                $cityId = Location::getLocationOfCompanyByCityId($slug);
+                //$cityId = Location::getLocationOfCompanyByCityId($slug);
+                $companiesList['city'] = Location::getCityId($slug);
+                $cityId = (!empty($companiesList['city']) && (!empty($companiesList['city']['id']))) ? $companiesList['city']['id'] : 0;
                 $orderBy .= '`users_foci`.`company_profile_id` asc';
             }
             else {
@@ -179,6 +181,10 @@ class Listing extends App
 
         if ($joinParent === 1) {
             $parentFocusId = 0;
+        }
+
+        if(request()?->query('sid', '') !== '' || request()?->query('cid', '') !== '' || request()?->query('location', '') !== '') {
+            $companiesList['filterLocation'] = self::getNonLocationMenuDetail();
         }
 
         $companiesList['total'] = DB::table(UsersFocus::select(['users_foci.company_profile_id'])
@@ -291,7 +297,9 @@ class Listing extends App
         }
         else if ($sectionSlug === 'city') {
 
-            $cityId = Location::getLocationOfCompanyByCityId($childSlug);
+            //$cityId = Location::getLocationOfCompanyByCityId($childSlug);
+            $companiesList['city'] = Location::getCityId($childSlug);
+            $cityId = (!empty($companiesList['city']) && (!empty($companiesList['city']['id']))) ? $companiesList['city']['id'] : 0;
             $orderBy .= '`users_foci`.`percentage` desc, `users_foci`.`company_profile_id` asc';
         }
         else {
@@ -320,6 +328,10 @@ class Listing extends App
 
         if ($countrySlug) {
             $companiesList['countrySlug'] = $countrySlug;
+        }
+
+        if(request()?->query('sid', '') !== '' || request()?->query('cid', '') !== '' || request()?->query('location', '') !== '') {
+            $companiesList['filterLocation'] = self::getNonLocationMenuDetail();
         }
 
         $companiesList['total'] = DB::table(UsersFocus::select(['users_foci.company_profile_id'])
@@ -386,6 +398,10 @@ class Listing extends App
         ];
 
         ['fields' => $fields, 'orderBy' => $orderBy] = self::industryOrderBYField();
+
+        if(request()?->query('sid', '') !== '' || request()?->query('cid', '') !== '' || request()?->query('location', '') !== '') {
+            $companiesList['filterLocation'] = self::getNonLocationMenuDetail();
+        }
 
         $companiesList['total'] = DB::table(UsersFocus::select(['users_foci.company_profile_id'])
             ->where($condition)
@@ -857,5 +873,21 @@ class Listing extends App
         }
 
         return [];
+    }
+
+    public static function getNonLocationMenuDetail()
+    {
+        if(request()?->query('sid', '') !== '')
+        {
+            return State::where('id', request()->query('sid'))->first()?->toArray();
+        }
+        else if(request()?->query('cid', '') !== '')
+        {
+            return City::where('id', request()->query('cid'))->first()?->toArray();
+        }
+        else if(request()?->query('location', '') !== '')
+        {
+            return Country::where('iso2',request()->query('location'))->first()?->toArray();
+        }
     }
 }
