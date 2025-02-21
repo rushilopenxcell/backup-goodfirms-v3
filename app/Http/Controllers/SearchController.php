@@ -220,12 +220,12 @@ class SearchController extends Controller
                     $categoryResult = $menuIndex->search($query, ['facets' => '*', 'filters' => $filters, 'hitsPerPage' => 8]);
 
                     foreach ($categoryResult['hits'] as $key => $category) {
-                        if ($category['service_menu_type'] === 'city') {
+                        if (isset($category['service_menu_type']) && $category['service_menu_type'] === 'city') {
                             $city = Location::getCityId($category['slug']);
                             $ignoreCities[] = $city['id'];
                             $category['location_name'] = $city['city'] . ", " . $city['state']. ", " . $city['country'];
                             $menuCities[] = $category;
-                        } else if ($category['service_menu_type'] === 'state') {
+                        } else if (isset($category['service_menu_type']) && $category['service_menu_type'] === 'state') {
                             $state = State::getState($category['slug']);
                             $ignoreStates[] = $state['id'];
                             $category['location_name'] = $state['state'] . ", " . $state['country'];;
