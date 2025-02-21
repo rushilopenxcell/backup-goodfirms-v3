@@ -41,6 +41,6 @@ use App\Support\SoftwareFilters;
                 <div class="more-inputs show-less"><span>+{{ $totalSelectedFilters - 4 }}</span> more</div>
             @endif
         </div>
-        <a class="web-reset-filter" href="{{ rtrim(url()->current(), '/') . '/'}}">Clear filter</a>
+        <a class="web-reset-filter" href="{{ rtrim(url()->current(), '/') . '/'}}">Clear All</a>
     </div>
 @endsection

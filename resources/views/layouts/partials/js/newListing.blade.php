@@ -79,6 +79,7 @@
                     url = url + "&" + encodeURI($(this).attr('name')) + "=" + $(this).val();
             }
         });
+        $('.directory-list').css('opacity','0.3');
         window.location = url;
     }
 

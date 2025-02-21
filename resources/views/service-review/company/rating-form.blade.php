@@ -32,7 +32,7 @@
                                 <div class="form-group">
                                     <label for="conclusion" class="required">Describe your experience in one sentence</label>
                                     <div class="count-number-wrapper">
-                                        <input type="text" value="{{ old('conclusion', $review->conclusion ?? "") }}" autocomplete="off" maxlength="100" class="form-control"  id="conclusion" name="conclusion" onkeyup="countChar(this,'#conclusion_count',100)" placeholder="Describe your experience in one sentence"><span id="conclusion_count" class="count-number">0</span>
+                                        <input type="text" value="{{ old('conclusion', $review->conclusion ?? "") }}" autocomplete="off" maxlength="125" class="form-control"  id="conclusion" name="conclusion" onkeyup="countChar(this,'#conclusion_count',125)" placeholder="Describe your experience in one sentence"><span id="conclusion_count" class="count-number">0</span>
                                     </div>
                                     @error('conclusion')
                                     <label for="conclusion" class="error">{{ $message }}</label>
