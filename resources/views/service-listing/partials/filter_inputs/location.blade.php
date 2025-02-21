@@ -99,13 +99,10 @@
         }
         }
 
-        html += "
-        <div class='find-location " + activeClass + " '>";
+        html += "<div class='find-location " + activeClass + " '>";
             html += "<span class=\"searched-item-name\">" + lName + "</span>";
-            html += "<input type='hidden' class='location-page' data-type='"+dType+"' data-id='" + dId + "'
-                            data-url='" + $.trim(hit.link) + "'/>";
-            html += "
-        </div>";
+            html += "<input type='hidden' class='location-page' data-type='"+dType+"' data-id='" + dId + "' data-url='" + $.trim(hit.link) + "'/>";
+            html += "</div>";
         }
         $('.searched-locations').removeClass('hide');
         $('.searched-locations').html(html);
@@ -206,8 +203,7 @@
         } else {
         if(term != '')
         {
-        $('.searched-locations').html('<label class="no-results">Minimum 3 characters
-            required</label>').removeClass('hide').addClass('fixWidth');
+        $('.searched-locations').html('<label class="no-results">Minimum 3 characters required</label>').removeClass('hide').addClass('fixWidth');
         }
         else
         {
