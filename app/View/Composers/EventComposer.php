@@ -243,6 +243,12 @@ class EventComposer
                             'event_label': 'Service Listing - Filter'
                         });
                     });
+                    $(document).on('click', '.searched-locations .find-location', function () {
+                        gtag('event', 'Service Listing - Location Filter', {
+                            'event_category': 'Service Listing - Location Filter',
+                            'event_label': 'Service Listing - Location Filter'
+                        });
+                    });
                     $(document).on('click', '.firm-wrapper a.firm-logo.visit-profile', function () {
                         gtag('event', 'Service Listing - Logo To Profile', {
                             'event_category': 'Profile_Visits',
