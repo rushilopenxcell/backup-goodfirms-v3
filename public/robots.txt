@@ -23,6 +23,6 @@ Disallow: /eresource?topic=*
 Disallow: /eresource/?topic=*
 Disallow: /eresource/*
 Disallow: /*?__hstc=*
-
+Disallow: /cdn-cgi/ .*
 # Sitemap
 Sitemap: https://www.goodfirms.co/sitemap.xml
