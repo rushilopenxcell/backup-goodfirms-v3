@@ -93,7 +93,7 @@
                 <li><a href="{{ url('cloud-computing-companies') }}">Cloud Computing Services</a></li>
                 <li><a href="{{ url('business-services') }}">Business Services</a></li>
                 <li><a href="{{ url('it-services/it-consulting') }}">IT Consulting</a></li>
-                <li><a href="{{ url('bpo') }}">BPO Services</a></li>
+                <li><a href="{{ url('bpo-services') }}">BPO Services</a></li>
                 <li><a href="{{ url('web-hosting-companies') }}">Web Hosting</a></li>
                 <li><a href="{{ url('translation-services-companies') }}">Translation Services</a></li>
                 <li><a href="{{ url('supply-chain-logistics-companies') }}">Supply Chain & Logistics</a></li>

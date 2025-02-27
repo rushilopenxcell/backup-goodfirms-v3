@@ -29,7 +29,7 @@
                         <div class="signIn-wrapper">
                             @if(!CheckSSO::checkAnyGuardLogin())
                                 <a class="link-button singIn-link"
-                                   href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login') . '?next=' . urlencode(url()->current())  }}">Sign
+                                   href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login')   }}">Sign
                                     In
                                     <svg width="15px" height="15px" viewBox="0 0 15 15"
                                          xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">

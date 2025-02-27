@@ -160,7 +160,7 @@
                         <li><a class="c-sup" href="{{ url('supply-chain-logistics-companies/saudi-arabia') }}">Supply Chain & Logistics</a></li>
                         <li><a class="c-aug" href="{{ url('augmented-virtual-reality/saudi-arabia') }}">AR & VR Development</a></li>
                         <li><a class="c-iot" href="{{ url('internet-of-things/saudi-arabia') }}">Internet of Things</a></li>
-                        <li><a class="c-bpo" href="{{ url('bpo/saudi-arabia') }}">BPO Services</a></li>
+                        <li><a class="c-bpo" href="{{ url('bpo-services/saudi-arabia') }}">BPO Services</a></li>
                     </ul>
                 </div>
                 <div class="category-by-country fr-country hide" data-id="fr-country">
@@ -174,7 +174,7 @@
                         <li><a class="c-app" href="{{ url('directory/country/app-development/fr') }}">Mobile App Development</a></li>
                         <li><a class="c-gam" href="{{ url('game-development-companies/france') }}">Game development</a></li>
                         <li><a class="c-it" href="{{ url('it-services/france') }}">IT Services</a></li>
-                        <li><a class="c-bpo" href="{{ url('bpo/france') }}">BPO Services</a></li>
+                        <li><a class="c-bpo" href="{{ url('bpo-services/france') }}">BPO Services</a></li>
                         <li><a class="c-big" href="{{ url('big-data-analytics/france') }}">Big Data</a></li>
                         <li><a class="c-sup" href="{{ url('supply-chain-logistics-companies/france') }}">Supply Chain & Logistics</a></li>
                         <li><a class="c-tra" href="{{ url('translation-services-companies/france') }}">Translation services</a></li>
