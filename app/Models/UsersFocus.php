@@ -106,7 +106,7 @@ class UsersFocus extends App
 
                 return null;
             })
-            ->when(((request()?->query('cid', '') !== '') && !$locationQuery), function ($query) {
+            ->when((!is_array(request()?->query('cid', '')) && (request()?->query('cid', '') !== '') && !$locationQuery), function ($query) {
                 $filterLocationsCondition = ['cid'=>request()->query('cid')];
                 if (!empty($filterLocationsCondition)) {
 
@@ -126,7 +126,7 @@ class UsersFocus extends App
                     });
                 }
             })
-            ->when(((request()?->query('sid', '') !== '') && !$locationQuery), function ($query) {
+            ->when(( !is_array(request()?->query('sid', '')) && (request()?->query('sid', '') !== '') && !$locationQuery), function ($query) {
                 $filterLocationsCondition = ['sid'=>request()->query('sid')];
                 if (!empty($filterLocationsCondition)) {
 
@@ -146,7 +146,7 @@ class UsersFocus extends App
                     });
                 }
             })
-            ->when(((request()?->query('location', '') !== '') && !$locationQuery), function ($query) {
+            ->when(( !is_array(request()?->query('location', '')) && (request()?->query('location', '') !== '') && !$locationQuery), function ($query) {
                 $filterLocationsCondition = ['location'=>request()->query('location')];
                 if (!empty($filterLocationsCondition)) {
 
