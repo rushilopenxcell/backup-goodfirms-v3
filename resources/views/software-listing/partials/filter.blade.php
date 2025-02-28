@@ -18,7 +18,7 @@
                     <div class="filter-input">
                         <div class="filter-selection">
                             <span
-                                class="sort-by-label">{{ request()->exists('sort_by')? $sortBy[request()->query('sort_by')] : $sortBy['relevance'] }}</span>
+                                class="sort-by-label">{{ request()->exists('sort_by') && array_key_exists(request()->exists('sort_by'), $sortBy) ? $sortBy[request()->query('sort_by')] : $sortBy['relevance'] }}</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="10" height="6">
                                 <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z"
                                       fill="#1B66F3"/>
