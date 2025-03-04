@@ -29,7 +29,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="company-name">Company name</label>
-                                <input type="text" class="form-control" id="company_name" name="company_name" value="{{ old('company_name') }}" placeholder="Where do you work?">
+                                <input type="text" class="form-control" id="company_name" name="company_name" maxlength="75" value="{{ old('company_name') }}" placeholder="Where do you work?">
                                 @error('company_name')
                                 <label id="company_name-error" class="error" for="company_name">{{ $message }}</label>
                                 @enderror
