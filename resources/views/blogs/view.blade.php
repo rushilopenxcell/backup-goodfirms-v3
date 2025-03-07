@@ -59,6 +59,12 @@
         }
         $(document).ready(function () {
 
+            $('.blog-content a').each(function () {
+                if (this.href.indexOf("semrush.sjv.io") >= 0) {
+                    $(this).addClass('banner-event');
+                }
+            });
+
             $(".nofollow a,#researchModal a").each(function() {
                 if(validURL($(this).attr('href'))) {
                     let href = $(this).attr('href');
