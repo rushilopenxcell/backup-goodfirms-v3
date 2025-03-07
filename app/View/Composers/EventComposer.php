@@ -83,8 +83,22 @@ class EventComposer
             $action = request()?->route()?->getActionMethod();
 
             if ($controller === 'BlogsController' && $action === 'view') {
+                $pageViseEvent = "
+                    $(document).on('click', 'a.banner-event', function () {
+                        gtag('event', 'SEMRush Banner Advertising - Blog', {
+                            'event_category': 'SEMRush Banner Advertising - Blog',
+                            'event_label': 'SEMRush Advertising - Blog'
+                        });
+                    });";
             }
             else if ($controller === 'ResearchesController' && $action === 'view') {
+                $pageViseEvent = "
+                    $(document).on('click', 'a.banner-event', function () {
+                        gtag('event', 'SEMRush Banner Advertising - Research', {
+                            'event_category': 'SEMRush Banner Advertising - Research',
+                            'event_label': 'SEMRush Advertising - Research'
+                        });
+                    });";
             }
             else if ($controller === 'HomeController' && $action === 'index') {
                 $pageViseEvent = "
@@ -231,6 +245,12 @@ class EventComposer
             }
             else if ($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'newListing'])) {
                 $pageViseEvent = "
+                    $(document).on('click', '.listing-banner a', function () {
+                        gtag('event', 'SEMRush Banner Advertising - Services', {
+                            'event_category': 'SEMRush Banner Advertising - Services',
+                            'event_label': 'SEMRush Advertising - Services'
+                        });
+                    });
                     $(document).on('click', '.listing-tabs a', function () {
                         gtag('event', 'Service Listing to Leaders Matrix', {
                             'event_category': 'Service Listing to Leaders Matrix',
@@ -448,6 +468,12 @@ class EventComposer
             }
             else if ($controller === 'ServiceListingController' && in_array($action, ['industryListing', 'newIndustryListing'])) {
                 $pageViseEvent = "
+                    $(document).on('click', '.listing-banner a', function () {
+                        gtag('event', 'SEMRush Banner Advertising - Services', {
+                            'event_category': 'SEMRush Banner Advertising - Services',
+                            'event_label': 'SEMRush Advertising - Services'
+                        });
+                    });
                     $(document).on('click', '.show-filter', function () {
                         gtag('event', 'Industries Listing - Filter', {
                             'event_category': 'Industries Listing - Filter',
@@ -636,6 +662,12 @@ class EventComposer
             }
             else if ($controller === 'SoftwareListingController' && $action === 'index') {
                 $pageViseEvent = "
+                    $(document).on('click', '.listing-banner a', function () {
+                        gtag('event', 'SEMRush Banner Advertising - Software', {
+                            'event_category': 'SEMRush Banner Advertising - Software',
+                            'event_label': 'SEMRush Advertising - Software'
+                        });
+                    });
                     $(document).on('click', '.show-filter', function () {
                         gtag('event', 'Software Listing - Filter', {
                             'event_category': 'Software Listing - Filter',

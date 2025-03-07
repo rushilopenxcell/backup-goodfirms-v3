@@ -60,6 +60,12 @@
 
         $(document).ready(function () {
 
+            $('.article-content a').each(function () {
+                if (this.href.indexOf("semrush.sjv.io") >= 0) {
+                    $(this).addClass('banner-event');
+                }
+            });
+
             $.post('{{ route('blog.view.log', ['slug' => $research->slug]) }}', {
                 _token: $('meta[name="csrf-token"]').attr('content')
             });
