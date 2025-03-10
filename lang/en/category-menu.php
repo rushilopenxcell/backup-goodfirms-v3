@@ -763,7 +763,14 @@ return [
             'Services' => [
                 'Deep Learning' => url('artificial-intelligence/deep-learning'),
                 'Machine Learning' => url('artificial-intelligence/machine-learning'),
-                'ChatGPT Development' => url('artificial-intelligence/chatgpt-development')
+                'ChatGPT Development' => url('artificial-intelligence/chatgpt-development'),
+                'Generative AI' => url('artificial-intelligence/generative-ai'),
+                'AI Consulting' => url('artificial-intelligence/ai-consulting'),
+                'Large Language Model (LLM)' => url('artificial-intelligence/large-language-model-development'),
+                'OpenAI' => url('artificial-intelligence/openai'),
+                'RAG' => url('artificial-intelligence/retrieval-augmented-generation'),
+                'Natural Language Processing' => url('artificial-intelligence/natural-language-processing'),
+                'Browse all' => route('serviceDirectory') . '#artificial-intelligence&services'
             ],
             'Countries' => [
                 'India' => url('artificial-intelligence/india'),
