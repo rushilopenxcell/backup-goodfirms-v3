@@ -121,7 +121,7 @@ class Menu extends App
 
     public static function checkPlatform($sectionSlug, $categorySlug, $menuSlug, $childSlug, $tab = 'directory')
     {
-        if (!Cache::get('categoryLists') || !Cache::get('leadersMatrixCategoryLists')) {
+        if (!Cache::get('categoryLists') || !Cache::store('file')->get('level2ChildMenuItemList') || Cache::store('file')->get('level3ChildMenuItemList') || !Cache::get('leadersMatrixCategoryLists')){
             static::menuCache();
         }
 
@@ -146,7 +146,15 @@ class Menu extends App
         if ($categoryId) {
 
             if ($childSlug) {
-                $sectionId = (isset($level3CategoryViseSectionLists[$categoryId]) && isset($level3CategoryViseSectionLists[$categoryId][$sectionSlug])) ? $level3CategoryViseSectionLists[$categoryId][$sectionSlug] : 0;
+                //$sectionId = (isset($level3CategoryViseSectionLists[$categoryId]) && isset($level3CategoryViseSectionLists[$categoryId][$sectionSlug])) ? $level3CategoryViseSectionLists[$categoryId][$sectionSlug] : 0;
+
+                $sectionId = self::where('slug', $childSlug)
+                    ->where('category_slug', $categorySlug)
+                    ->where('parent_focus_slug', $menuSlug)
+                    ->where('tab', $tab)
+                    ->where('is_active', 1)
+                    ->first()
+                    ->section_id;
             }
             else {
                 $sectionId = (isset($categoryViseSectionLists[$categoryId]) && isset($categoryViseSectionLists[$categoryId][$sectionSlug])) ? $categoryViseSectionLists[$categoryId][$sectionSlug] : 0;
@@ -230,7 +238,12 @@ class Menu extends App
                             $menuList['second_level_parent_section'] = $allSectionIdSlugList[$menuList['parent_section_id']];
                         }
 
-                        return $menuList;
+                        $menuData = self::where('id', $menuList['id'])->first();
+                        if($menuData) {
+                            $menuData = $menuData->toArray();
+                            return array_merge($menuData, $menuList);
+                        }
+                        return false;
                     }
 
                     return false;
@@ -291,7 +304,7 @@ class Menu extends App
         $parentMenuItemList = self::where([
             ['is_active', 1],
             ['is_parent', 1],
-        ])->whereIn('tab', ['directory', 'research'])->get()->toArray();
+        ])->whereIn('tab', ['directory', 'research'])->get(['id', 'category_id', 'section_id','focus_id','is_parent','is_child', 'parent_section_id', 'parent_focus_id','parent_focus_slug','name','slug', 'category_slug', 'type','platform_type','tab','is_parent','is_active'])->toArray();
         $parentMenuItemList = ArrayUtility::combine($parentMenuItemList, '{n}.category_id', '{n}', '{n}.tab');
         Cache::put('parentMenuItemList', $parentMenuItemList);
 
@@ -300,14 +313,14 @@ class Menu extends App
             ['is_parent', false],
             ['is_child', false],
             ['tab', 'directory'],
-        ])->get()->toArray();
+        ])->get(['id', 'category_id', 'section_id','focus_id','is_parent','is_child', 'parent_section_id', 'parent_focus_id','parent_focus_slug','name','slug', 'category_slug', 'type','platform_type','tab','is_parent','is_active'])->toArray();
         $level2ChildMenuItemList['directory'] = ArrayUtility::combine($directoryMenu, '{n}.slug', '{n}', '{n}.category_id');
         $researchMenu = self::where([
             ['is_active', 1],
             ['is_parent', false],
             ['is_child', false],
             ['tab', 'research'],
-        ])->get()->toArray();
+        ])->get(['id', 'category_id', 'section_id','focus_id','is_parent','is_child', 'parent_section_id', 'parent_focus_id','parent_focus_slug','name','slug', 'category_slug', 'type','platform_type','tab','is_parent','is_active'])->toArray();
         $level2ChildMenuItemList['research'] = ArrayUtility::combine($researchMenu, '{n}.slug', '{n}', '{n}.category_id');
         Cache::store('file')->put('level2ChildMenuItemList', $level2ChildMenuItemList);
 
@@ -316,7 +329,7 @@ class Menu extends App
             ['is_parent', false],
             ['is_child', true],
             ['tab', 'directory'],
-        ])->get()->toArray();
+        ])->get(['id', 'category_id', 'section_id','focus_id','is_parent','is_child', 'parent_section_id', 'parent_focus_id','parent_focus_slug','name','slug', 'category_slug', 'type','platform_type','tab','is_parent','is_active'])->toArray();
 
         foreach ($directoryMenu as $menu) {
             $level3ChildMenuItemList['directory'][$menu['category_id']][$menu['parent_focus_slug']][$menu['slug']] = $menu;
@@ -327,7 +340,7 @@ class Menu extends App
             ['is_parent', false],
             ['is_child', true],
             ['tab', 'research'],
-        ])->get()->toArray();
+        ])->get(['id', 'category_id', 'section_id','focus_id','is_parent','is_child', 'parent_section_id', 'parent_focus_id','parent_focus_slug','name','slug', 'category_slug', 'type','platform_type','tab','is_parent','is_active'])->toArray();
 
         foreach ($researchMenu as $menu) {
             $level3ChildMenuItemList['research'][$menu['category_id']][$menu['parent_focus_slug']][$menu['slug']] = $menu;

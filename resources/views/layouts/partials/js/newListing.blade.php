@@ -16,7 +16,7 @@
             }
         }
     }
-
+    var timer;
     function generateFilterUrl(pURL = '') {
         let url = window.location.href.split('?')[0];
         let sortBy = $('.filter-head-sort-by ul li>a.active, .sort-by-filter ul li>a.active').attr('data-sort');
@@ -80,7 +80,11 @@
             }
         });
         $('.directory-list').css('opacity','0.3');
-        window.location = url;
+        clearTimeout(timer);
+        timer = setTimeout(function (event) {
+            window.location = url;
+        }, 1250);
+       // window.location = url;
     }
 
     function updateCompareUrl() {
