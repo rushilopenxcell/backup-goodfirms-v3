@@ -228,7 +228,7 @@ class UsersFocus extends App
         extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
 
         return $query
-            ->when($locationQuery, function ($query, $locationQuery) use ($countrySlug, $stateId, $cityId) {
+            ->when($locationQuery, function ($query, $locationQuery) use ($countrySlug, $stateId, $cityId,$categoryId) {
                 if ($locationQuery === 'country') {
                     $query->rightJoin('locations', function ($join) use ($countrySlug) {
                         $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
@@ -254,7 +254,12 @@ class UsersFocus extends App
                             ]);
                     });
                 }
-
+                $query->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
+                    $join->on('company_feature_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+                        ->where([
+                            ['company_feature_categories.category_id', $categoryId]
+                        ]);
+                });
                 return $query;
             });
     }
@@ -320,12 +325,6 @@ class UsersFocus extends App
                                 ['company_sponsor_categories.industry_id', 0]
                             ]);
                     });
-            })
-            ->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
-                $join->on('company_feature_categories.company_profile_id', '=', 'users_foci.company_profile_id')
-                    ->where([
-                        ['company_feature_categories.category_id', $categoryId]
-                    ]);
             })
             ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId, $sectionId, $focusId) {
                 $join->on('company_custom_research_scores.company_profile_id', '=', 'users_foci.company_profile_id')
@@ -402,12 +401,12 @@ class UsersFocus extends App
                             ]);
                     });
             })
-            ->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
-                $join->on('company_feature_categories.company_profile_id', '=', 'users_foci.company_profile_id')
-                    ->where([
-                        ['company_feature_categories.category_id', $categoryId]
-                    ]);
-            })
+//            ->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
+//                $join->on('company_feature_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+//                    ->where([
+//                        ['company_feature_categories.category_id', $categoryId]
+//                    ]);
+//            })
             ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId, $sectionId, $focusId, $parentFocusId) {
                 $join->on('company_custom_research_scores.company_profile_id', '=', 'users_foci.company_profile_id')
                     ->where([
