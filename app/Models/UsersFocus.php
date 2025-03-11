@@ -228,7 +228,7 @@ class UsersFocus extends App
         extract($queryParameter, EXTR_PREFIX_SAME, "wddx");
 
         return $query
-            ->when($locationQuery, function ($query, $locationQuery) use ($countrySlug, $stateId, $cityId,$categoryId) {
+            ->when($locationQuery, function ($query, $locationQuery) use ($countrySlug, $stateId, $cityId,$categoryId,$featuredEnableQuery) {
                 if ($locationQuery === 'country') {
                     $query->rightJoin('locations', function ($join) use ($countrySlug) {
                         $join->on('locations.company_profile_id', '=', 'users_foci.company_profile_id')
@@ -254,12 +254,14 @@ class UsersFocus extends App
                             ]);
                     });
                 }
-                $query->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
-                    $join->on('company_feature_categories.company_profile_id', '=', 'users_foci.company_profile_id')
-                        ->where([
-                            ['company_feature_categories.category_id', $categoryId]
-                        ]);
-                });
+                if($featuredEnableQuery) {
+                    $query->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
+                        $join->on('company_feature_categories.company_profile_id', '=', 'users_foci.company_profile_id')
+                            ->where([
+                                ['company_feature_categories.category_id', $categoryId]
+                            ]);
+                    });
+                }
                 return $query;
             });
     }
