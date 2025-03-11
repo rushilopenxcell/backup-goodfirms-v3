@@ -205,7 +205,8 @@ class Listing extends App
                 'countrySlug' => $slug,
                 'stateId' => $stateId,
                 'cityId' => $cityId,
-                'locationQuery' => $locationQuery
+                'locationQuery' => $locationQuery,
+                'featuredEnableQuery'=>false,
             ])
             ->groupBy('users_foci.company_profile_id'), 'aggregate_table')
             ->selectRaw('count(*) as aggregate')
@@ -236,7 +237,8 @@ class Listing extends App
                         'countrySlug' => $slug,
                         'stateId' => $stateId,
                         'cityId' => $cityId,
-                        'locationQuery' => $locationQuery
+                        'locationQuery' => $locationQuery,
+                        'featuredEnableQuery'=>true
                     ])
                     ->orderByRaw($orderBy)
                     ->groupBy('users_foci.company_profile_id')
@@ -346,7 +348,8 @@ class Listing extends App
                 'stateId' => $stateId,
                 'cityId' => $cityId,
                 'averageReviewFocusId' => $averageReviewFocusId,
-                'locationQuery' => $locationQuery
+                'locationQuery' => $locationQuery,
+                'featuredEnableQuery'=>false
             ])
             ->groupBy('users_foci.company_profile_id'), 'aggregate_table')
             ->selectRaw('count(*) as aggregate')
@@ -371,7 +374,8 @@ class Listing extends App
                         'stateId' => $stateId,
                         'cityId' => $cityId,
                         'averageReviewFocusId' => $averageReviewFocusId,
-                        'locationQuery' => $locationQuery
+                        'locationQuery' => $locationQuery,
+                        'featuredEnableQuery'=>true
                     ])
                     ->orderByRaw($orderBy)
                     ->groupBy('users_foci.company_profile_id')
