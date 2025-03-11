@@ -153,8 +153,15 @@ class Menu extends App
                     ->where('parent_focus_slug', $menuSlug)
                     ->where('tab', $tab)
                     ->where('is_active', 1)
-                    ->first()
-                    ->section_id;
+                    ->first();
+
+                if(!is_null($sectionId)) {
+                    $sectionId = $sectionId->section_id;
+                }
+                else {
+                    $sectionId = 0;
+                }
+
             }
             else {
                 $sectionId = (isset($categoryViseSectionLists[$categoryId]) && isset($categoryViseSectionLists[$categoryId][$sectionSlug])) ? $categoryViseSectionLists[$categoryId][$sectionSlug] : 0;
