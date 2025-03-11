@@ -277,7 +277,6 @@ Route::get('/glossary/category/{categoryName}', [GlossariesController::class, 'c
 /*
  * Sitemap
  */
-Route::get('/sitemap.html', [SitemapController::class, 'index']);
 Route::get('/sitemap.xml', [SitemapController::class, 'sitemap']);
 Route::get('/sitemap-service-directory-{page}.xml', [SitemapController::class, 'serviceDirectory'])->name('serviceDirectorySitemap');
 Route::get('/sitemap-service-industry-{page}.xml', [SitemapController::class, 'serviceIndustry'])->name('serviceIndustrySitemap');
