@@ -16,11 +16,11 @@ return [
                 'Browse all' => route('serviceDirectory') . '#app-development&platforms'
             ],
             'Countries' => [
+                'United States' => url('directory/country/app-development/us'),
                 'India' => url('directory/country/app-development/in'),
                 'United Kingdom' => url('directory/country/app-development/gb'),
                 'Australia' => url('directory/country/app-development/au'),
                 'Canada' => url('directory/country/app-development/ca'),
-                'Ukraine' => url('directory/country/app-development/ua'),
                 'UAE' => url('directory/country/app-development/ae'),
                 'Singapore' => url('directory/country/app-development/singapore'),
                 'Germany' => url('directory/country/app-development/de'),
@@ -76,13 +76,13 @@ return [
                 'Browse all' => route('serviceDirectory') . '#top-website-development-companies&cms'
             ],
             'Countries' => [
+                'United States' => url('companies/web-development-agency/us'),
                 'India' => url('companies/web-development-agency/in'),
                 'United Kingdom' => url('companies/web-development-agency/gb'),
                 'Australia' => url('companies/web-development-agency/au'),
                 'Canada' => url('companies/web-development-agency/ca'),
                 'UAE' => url('companies/web-development-agency/ae'),
                 'Germany' => url('companies/web-development-agency/de'),
-                'Singapore' => url('companies/web-development-agency/singapore'),
                 'Saudi Arabia' => url('companies/web-development-agency/saudi-arabia'),
                 'Egypt' => url('companies/web-development-agency/egypt'),
                 'Browse all' => route('serviceDirectory') . '#top-website-development-companies&countries'
@@ -140,13 +140,13 @@ return [
                 'Browse all' => route('serviceDirectory') . '#top-software-development-companies&frameworks'
             ],
             'Countries' => [
+                'United States' => url('directory/country/top-software-development-companies/us'),
                 'India' => url('directory/country/top-software-development-companies/in'),
                 'United Kingdom' => url('directory/country/top-software-development-companies/gb'),
                 'Canada' => url('directory/country/top-software-development-companies/ca'),
                 'Australia' => url('directory/country/top-software-development-companies/au'),
                 'UAE' => url('directory/country/top-software-development-companies/ae'),
                 'Egypt' => url('directory/country/top-software-development-companies/egypt'),
-                'Singapore' => url('directory/country/top-software-development-companies/singapore'),
                 'Germany' => url('directory/country/top-software-development-companies/de'),
                 'South Africa' => url('directory/country/top-software-development-companies/south-africa'),
                 'Browse all' => route('serviceDirectory') . '#top-software-development-companies&countries'
@@ -202,6 +202,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#top-web-design-companies&services'
             ],
             'Countries' => [
+                'United States' => url('directory/country/top-web-design-companies/us'),
                 'India' => url('directory/country/top-web-design-companies/in'),
                 'Australia' => url('directory/country/top-web-design-companies/au'),
                 'United Kingdom' => url('directory/country/top-web-design-companies/gb'),
@@ -210,7 +211,6 @@ return [
                 'UAE' => url('directory/country/top-web-design-companies/ae'),
                 'Netherlands' => url('directory/country/top-web-design-companies/netherlands'),
                 'South Africa' => url('directory/country/top-web-design-companies/south-africa'),
-                'Ukraine' => url('directory/country/top-web-design-companies/ua'),
                 'Browse all' => route('serviceDirectory') . '#top-web-design-companies&countries'
             ],
             'States' => [
@@ -257,6 +257,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#ecommerce-development-companies&platforms'
             ],
             'Countries' => [
+                'United States' => url('ecommerce-development-companies/us'),
                 'India' => url('ecommerce-development-companies/in'),
                 'United Kingdom' => url('ecommerce-development-companies/gb'),
                 'Australia' => url('ecommerce-development-companies/au'),
@@ -309,6 +310,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#software-testing-companies'
             ],
             'Countries' => [
+                'United States' => url('software-testing-companies/usa'),
                 'India' => url('software-testing-companies/india'),
                 'United Kingdom' => url('software-testing-companies/uk'),
                 'Germany' => url('software-testing-companies/germany'),
@@ -316,7 +318,6 @@ return [
                 'Canada' => url('software-testing-companies/canada'),
                 'South Africa' => url('software-testing-companies/south-africa'),
                 'Netherlands' => url('software-testing-companies/netherlands'),
-                'Singapore' => url('software-testing-companies/singapore'),
                 'UAE' => url('software-testing-companies/uae'),
                 'Browse all' => route('serviceDirectory') . '#software-testing-companies&countries'
             ],
@@ -362,6 +363,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#it-services&services'
             ],
             'Countries' => [
+                'United States' => url('it-services/usa'),
                 'India' => url('it-services/india'),
                 'United Kingdom' => url('it-services/uk'),
                 'Canada' => url('it-services/canada'),
@@ -420,6 +422,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#big-data-analytics&services'
             ],
             'Countries' => [
+                'United States' => url('big-data-analytics/usa'),
                 'India' => url('big-data-analytics/india'),
                 'United Kingdom' => url('big-data-analytics/uk'),
                 'Canada' => url('big-data-analytics/canada'),
@@ -468,13 +471,13 @@ return [
                 'Browse all' => route('serviceDirectory') . '#cloud-computing-companies&services'
             ],
             'Countries' => [
+                'United States' => url('cloud-computing-companies/usa'),
                 'India' => url('cloud-computing-companies/india'),
                 'United Kingdom' => url('cloud-computing-companies/uk'),
                 'Canada' => url('cloud-computing-companies/canada'),
                 'Australia' => url('cloud-computing-companies/australia'),
                 'UAE' => url('cloud-computing-companies/uae'),
                 'Germany' => url('cloud-computing-companies/germany'),
-                'Ukraine' => url('cloud-computing-companies/ukraine'),
                 'Singapore' => url('cloud-computing-companies/singapore'),
                 'Philippines' => url('cloud-computing-companies/philippines'),
                 'Browse all' => route('serviceDirectory') . '#cloud-computing-companies&countries'
@@ -519,6 +522,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
             'Countries' => [
+                'United States' => url('directory/country/top-digital-marketing-companies/us'),
                 'India' => url('directory/country/top-digital-marketing-companies/in'),
                 'United Kingdom' => url('directory/country/top-digital-marketing-companies/gb'),
                 'Canada' => url('directory/country/top-digital-marketing-companies/ca'),
@@ -572,6 +576,7 @@ return [
                 'Chatbot Developers' => url('bot-development/chatbot')
             ],
             'Countries' => [
+                'United States' => url('bot-development/usa'),
                 'India' => url('bot-development/india'),
                 'United Kingdom' => url('bot-development/uk'),
                 'Canada' => url('bot-development/canada'),
@@ -613,12 +618,12 @@ return [
                 'Browse all' => route('serviceDirectory') . '#list-blockchain-technology-companies&services'
             ],
             'Countries' => [
+                'United States' => url('companies/blockchain-development-services/usa'),
                 'India' => url('companies/blockchain-development-services/india'),
                 'United Kingdom' => url('companies/blockchain-development-services/uk'),
                 'Australia' => url('companies/blockchain-development-services/australia'),
                 'Canada' => url('companies/blockchain-development-services/canada'),
                 'Malaysia' => url('companies/blockchain-development-services/malaysia'),
-                'Singapore' => url('companies/blockchain-development-services/singapore'),
                 'Germany' => url('companies/blockchain-development-services/germany'),
                 'South Africa' => url('companies/blockchain-development-services/south-africa'),
                 'Sweden' => url('companies/blockchain-development-services/sweden'),
@@ -663,6 +668,7 @@ return [
         'name' => 'AR & VR Development',
         'sections' => [
             'Countries' => [
+                'United States' => url('augmented-virtual-reality/usa'),
                 'India' => url('augmented-virtual-reality/india'),
                 'United Kingdom' => url('augmented-virtual-reality/uk'),
                 'Canada' => url('augmented-virtual-reality/canada'),
@@ -670,7 +676,6 @@ return [
                 'UAE' => url('augmented-virtual-reality/uae'),
                 'Germany' => url('augmented-virtual-reality/germany'),
                 'Israel' => url('augmented-virtual-reality/israel'),
-                'Singapore' => url('augmented-virtual-reality/singapore'),
                 'Malaysia' => url('augmented-virtual-reality/malaysia'),
                 'Browse all' => route('serviceDirectory') . '#augmented-virtual-reality&countries'
             ],
@@ -715,13 +720,13 @@ return [
         'name' => 'IoT Development',
         'sections' => [
             'Countries' => [
+                'United States' => url('internet-of-things/usa'),
                 'India' => url('internet-of-things/india'),
                 'United Kingdom' => url('internet-of-things/uk'),
                 'Canada' => url('internet-of-things/canada'),
                 'Australia' => url('internet-of-things/australia'),
                 'UAE' => url('internet-of-things/uae'),
                 'Germany' => url('internet-of-things/germany'),
-                'Ukraine' => url('internet-of-things/ukraine'),
                 'Singapore' => url('internet-of-things/singapore'),
                 'Malaysia' => url('internet-of-things/malaysia'),
                 'Browse all' => route('serviceDirectory') . '#internet-of-things&countries'
@@ -773,6 +778,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#artificial-intelligence&services'
             ],
             'Countries' => [
+                'United States' => url('artificial-intelligence/usa'),
                 'India' => url('artificial-intelligence/india'),
                 'United Kingdom' => url('artificial-intelligence/uk'),
                 'Canada' => url('artificial-intelligence/canada'),
@@ -781,7 +787,6 @@ return [
                 'Germany' => url('artificial-intelligence/germany'),
                 'New Zealand' => url('artificial-intelligence/new-zealand'),
                 'Singapore' => url('artificial-intelligence/singapore'),
-                'Ukraine' => url('artificial-intelligence/ukraine'),
                 'Browse all' => route('serviceDirectory') . '#artificial-intelligence&countries'
             ],
             'States' => [
@@ -848,6 +853,7 @@ return [
                 'Virtual Assistant' => url('bpo-services/virtual-assistant')
             ],
             'Countries' => [
+                'United States' => url('bpo-services/usa'),
                 'India' => url('bpo-services/india'),
                 'Philippines' => url('bpo-services/philippines'),
                 'Indonesia' => url('bpo-services/indonesia'),
@@ -897,6 +903,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#translation-services-companies&services'
             ],
             'Countries' => [
+                'United States' => url('translation-services-companies/usa'),
                 'India' => url('translation-services-companies/india'),
                 'United Kingdom' => url('translation-services-companies/uk'),
                 'Canada' => url('translation-services-companies/canada'),
@@ -904,7 +911,6 @@ return [
                 'UAE' => url('translation-services-companies/uae'),
                 'Germany' => url('translation-services-companies/germany'),
                 'Nigeria' => url('translation-services-companies/nigeria'),
-                'Singapore' => url('translation-services-companies/singapore'),
                 'Philippines' => url('translation-services-companies/philippines'),
                 'Browse all' => route('serviceDirectory') . '#translation-services-companies&countries'
             ],
@@ -956,6 +962,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#devops-companies&services'
             ],
             'Countries' => [
+                'United States' => url('devops-companies/usa'),
                 'India' => url('devops-companies/india'),
                 'United Kingdom' => url('devops-companies/uk'),
                 'Canada' => url('devops-companies/canada'),
@@ -999,6 +1006,7 @@ return [
                 'Branding' => url('directory/marketing-services/top-digital-marketing-companies/branding')
             ],
             'Countries' => [
+                'United States' => url('advertising-companies/usa'),
                 'India' => url('advertising-companies/india'),
                 'United Kingdom' => url('advertising-companies/uk'),
                 'Canada' => url('advertising-companies/canada'),
@@ -1007,7 +1015,6 @@ return [
                 'Germany' => url('advertising-companies/germany'),
                 'New Zealand' => url('advertising-companies/new-zealand'),
                 'Singapore' => url('advertising-companies/singapore'),
-                'Ukraine' => url('advertising-companies/ukraine'),
                 'Browse all' => route('serviceDirectory') . '#advertising-companies&countries'
             ],
             'States' => [
@@ -1060,6 +1067,7 @@ return [
                 'Browse all' => route('serviceDirectory') . '#supply-chain-logistics-companies&services'
             ],
             'Countries' => [
+                'United States' => url('supply-chain-logistics-companies/usa'),
                 'India' => url('supply-chain-logistics-companies/india'),
                 'United Kingdom' => url('supply-chain-logistics-companies/uk'),
                 'Canada' => url('supply-chain-logistics-companies/canada'),
@@ -1108,6 +1116,7 @@ return [
         'name' => 'SEO Agencies',
         'sections' => [
             'Countries' => [
+                'United States' => url('seo-agencies/usa'),
                 'India' => url('seo-agencies/india'),
                 'United Kingdom' => url('seo-agencies/uk'),
                 'Canada' => url('seo-agencies/canada'),
@@ -1153,6 +1162,7 @@ return [
                 'Twitter' => url('directory/marketing-services/top-digital-marketing-companies/social-media-marketing/twitter'),
             ],
             'Countries' => [
+                'United States' => url('directory/country/top-digital-marketing-companies/social-media-marketing/usa'),
                 'India' => url('directory/country/top-digital-marketing-companies/social-media-marketing/india'),
                 'United Kingdom' => url('directory/country/top-digital-marketing-companies/social-media-marketing/uk'),
                 'Canada' => url('directory/country/top-digital-marketing-companies/social-media-marketing/canada'),
@@ -1189,6 +1199,7 @@ return [
         'name' => 'Branding',
         'sections' => [
             'Countries' => [
+                'United States' => url('directory/country/top-digital-marketing-companies/branding/usa'),
                 'India' => url('directory/country/top-digital-marketing-companies/branding/india'),
                 'United Kingdom' => url('directory/country/top-digital-marketing-companies/branding/uk'),
                 'Canada' => url('directory/country/top-digital-marketing-companies/branding/canada'),
@@ -1196,7 +1207,6 @@ return [
                 'UAE' => url('directory/country/top-digital-marketing-companies/branding/uae'),
                 'Germany' => url('directory/country/top-digital-marketing-companies/branding/germany'),
                 'New Zealand' => url('directory/country/top-digital-marketing-companies/branding/new-zealand'),
-                'Singapore' => url('directory/country/top-digital-marketing-companies/branding/singapore'),
                 'France' => url('directory/country/top-digital-marketing-companies/branding/france'),
                 'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
@@ -1229,6 +1239,7 @@ return [
         'name' => 'Market Research',
         'sections' => [
             'Countries' => [
+                'United States' => url('directory/country/top-digital-marketing-companies/market-research/usa'),
                 'India' => url('directory/country/top-digital-marketing-companies/market-research/india'),
                 'United Kingdom' => url('directory/country/top-digital-marketing-companies/market-research/uk'),
                 'Canada' => url('directory/country/top-digital-marketing-companies/market-research/canada'),
@@ -1236,7 +1247,6 @@ return [
                 'UAE' => url('directory/country/top-digital-marketing-companies/market-research/uae'),
                 'Germany' => url('directory/country/top-digital-marketing-companies/market-research/germany'),
                 'New Zealand' => url('directory/country/top-digital-marketing-companies/market-research/new-zealand'),
-                'Singapore' => url('directory/country/top-digital-marketing-companies/market-research/singapore'),
                 'South Africa' => url('directory/country/top-digital-marketing-companies/market-research/south-africa'),
                 'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
@@ -1269,6 +1279,7 @@ return [
         'name' => 'IT Consulting',
         'sections' => [
             'Countries' => [
+                'United States' => url('it-services/it-consulting/usa'),
                 'United Kingdom' => url('it-services/it-consulting/uk'),
                 'Canada' => url('it-services/it-consulting/canada'),
                 'Australia' => url('it-services/it-consulting/australia'),
