@@ -12,7 +12,7 @@
                         <h3 class="segment-title">Software Development</h3>
                         <ul class="navigation-links">
                             <li><a href="{{ url('directory/languages/top-software-development-companies') }}">Software Development Companies</a></li>
-                            <li><a href="{{ url('companies/blockchain-development') }}">Blockchain Development Companies</a></li>
+                            <li><a href="{{ url('companies/blockchain-development-services') }}">Blockchain Development Companies</a></li>
                             <li><a href="{{ url('directory/languages/top-software-development-companies/java') }}">Java Developers</a></li>
                             <li><a href="{{ url('directory/languages/top-software-development-companies/php') }}">PHP Development Companies</a></li>
                             <li><a href="{{ url('directory/languages/top-software-development-companies/python') }}">Python Developers</a></li>
