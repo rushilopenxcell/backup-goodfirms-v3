@@ -608,7 +608,7 @@ return [
                 'Ethereum' => url('companies/blockchain-development-services/ethereum'),
                 'Smart Contract' => url('companies/blockchain-development-services/smart-contract-development'),
                 'Crypto Wallet' => url('companies/blockchain-development-services/cryptocurrency-wallet'),
-                'Private Blockchain' => url('companies/blockchain-development-services/private-blockchain-development-services'),
+                'Private Blockchain' => url('companies/blockchain-development-services/private-blockchain-development'),
                 'Crypto Exchange' => url('companies/blockchain-development-services/cryptocurrency-exchange'),
                 'Browse all' => route('serviceDirectory') . '#list-blockchain-technology-companies&services'
             ],
