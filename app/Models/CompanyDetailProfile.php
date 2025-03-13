@@ -301,6 +301,7 @@ class CompanyDetailProfile extends App
                     'users_foci.percentage'
                 ])->where('users_foci.company_profile_id', $companyId)
                 ->where('users_foci.is_parent', 0)
+                ->where('users_foci.parent_focus_id', 0)
                 ->leftJoin('foci', 'foci.id', '=', 'focus_id')
                 ->get();
 
