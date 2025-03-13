@@ -155,7 +155,7 @@ class CompanyProfileModal extends App
         $categoryFoci = [];
         $userFoci = $company->userFoci()->where('is_parent', 1)->with('category:id,name');
         $serviceFoci = $userFoci->orderByDesc('percentage')->get();
-        $foci = $company->userFoci()->where('is_parent', 0)->with(['focus:id,name', 'category:id,name'])->get();
+        $foci = $company->userFoci()->where('is_parent', 0)->where('users_foci.parent_focus_id', 0)->with(['focus:id,name', 'category:id,name'])->get();
 
         if($foci->isNotEmpty()) {
 
