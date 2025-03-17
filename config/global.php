@@ -305,5 +305,30 @@ return [
         'desktop' => '#3A7AF3',
         'mobile' => '#FF7042',
         'tablet' => '#FFC861'
+    ],
+    'blog_banner'=>[
+        88=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        166=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        236=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        143=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        348=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        1206=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        197=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        266=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        1277=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        1100=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        35=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        1045=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        1144=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        1135=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        525=>'https://semrush.sjv.io/c/6057596/2811505/13053',
+        1078=>'https://semrush.sjv.io/c/6057596/1748444/13053',
+        1171=>'https://semrush.sjv.io/c/6057596/1015267/13053',
+        184=>'https://semrush.sjv.io/c/6057596/1015267/13053',
+        179=>'https://semrush.sjv.io/c/6057596/1015267/13053',
+        129=>'https://semrush.sjv.io/c/6057596/1015267/13053',
+        1029=>'https://semrush.sjv.io/c/6057596/1015267/13053',
+        251=>'https://semrush.sjv.io/c/6057596/1897772/13053',
+        567=>'https://semrush.sjv.io/c/6057596/1897772/13053'
     ]
 ];
