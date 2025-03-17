@@ -19,6 +19,7 @@
     var timer;
     function generateFilterUrl(pURL = '') {
         let url = window.location.href.split('?')[0];
+        let furl = url;
         let sortBy = $('.filter-head-sort-by ul li>a.active, .sort-by-filter ul li>a.active').attr('data-sort');
         let flag = false;
 
@@ -79,12 +80,11 @@
                     url = url + "&" + encodeURI($(this).attr('name')) + "=" + $(this).val();
             }
         });
-        $('.directory-list').css('opacity','0.3');
-        clearTimeout(timer);
-        timer = setTimeout(function (event) {
+
+        if (furl != url) {
+            $('.directory-list').css('opacity', '0.3');
             window.location = url;
-        }, 1250);
-       // window.location = url;
+        }
     }
 
     function updateCompareUrl() {
@@ -263,8 +263,8 @@
             parent.find(".filter-selected").html(checkCount + ' Selected');
             parent.find(".filter-selection").addClass('selected');
         }
-        if($('main').hasClass('service-directory'))
-            generateFilterUrl();
+        // if($('main').hasClass('service-directory'))
+        //     generateFilterUrl();
     });
     $(document).on('change', '.filter-input input[type=radio]', function() {
         $(this).parents(".filter-input").find('label').removeClass('checked');
@@ -281,8 +281,8 @@
             parent.find(".filter-selected").html(checkCount + ' Selected');
             parent.find(".filter-selection").addClass('selected');
         }
-        if($('main').hasClass('service-directory'))
-            generateFilterUrl();
+        // if($('main').hasClass('service-directory'))
+        //     generateFilterUrl();
     });
     $(document).on('click', '.read-more-intro', function () {
         $('.introduction-text').removeClass('mini-content');
