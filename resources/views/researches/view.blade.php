@@ -7,28 +7,38 @@
     <div itemscope itemtype="https://schema.org/Article">
     @yield('researchHeader')
     <main class="article-content-wrapper">
-        <div class="container">
-            <div class="article-content nofollow" itemprop="description">
-                {!! $research->description !!}
+        <div class="outer-container">
+            <div class="container">
+                <div class="article-content nofollow" itemprop="description">
+                    {!! $research->description !!}
 
-                @isset($research->pdf)
-                    @include('researches.partials.pdf-download-form')
-                    @yield('pdfDownloadForm')
-                @endisset
+                    @isset($research->pdf)
+                        @include('researches.partials.pdf-download-form')
+                        @yield('pdfDownloadForm')
+                    @endisset
 
-                @if($research->popuptitle && $research->popupdesc)
-                    <div class="openPopupModal">
-                        <div class="popup-header">{{ $research->popuptitle }}</div>
-                        <div class="popup-body">{!! $research->popupdesc !!}</div>
-                        <div class="popup-arrow"></div>
+                    @if($research->popuptitle && $research->popupdesc)
+                        <div class="openPopupModal">
+                            <div class="popup-header">{{ $research->popuptitle }}</div>
+                            <div class="popup-body">{!! $research->popupdesc !!}</div>
+                            <div class="popup-arrow"></div>
+                        </div>
+                    @endif
+
+                    <div class="content-bottom-share">
+                        Share this article
+                        <button type="button" class="sharing-button">Share</button>
                     </div>
-                @endif
-
-                <div class="content-bottom-share">
-                    Share this article
-                    <button type="button" class="sharing-button">Share</button>
                 </div>
             </div>
+            @if(isset(config('global.blog_banner')[$research->id]))
+                <a href="{{ config('global.blog_banner')[$research->id]}}" target="_blank" class="banner-event article-sponsor-banner" rel="nofollow">
+                    <img alt="semrush" src="" data-src="https://assets.goodfirms.co/images/semrush-logo.png" loading="lazy" class="lazy bHeader" width="154" height="21.233" />
+                    <div class="banner-heading bContent">Unveil your competitors’ marketing strategy and tactics</div>
+                    <img alt="semrush" src="" data-src="https://assets.goodfirms.co/images/sponsor-stand-banner.png" loading="lazy" class="lazy bContentBanner" width="190" height="160.23" />
+                    <span class="banner-link bLink">Try It Free</span>
+                </a>
+            @endif
         </div>
     </main>
     @yield('author')

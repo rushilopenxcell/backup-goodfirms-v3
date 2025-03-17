@@ -7,35 +7,45 @@
 @section('content')
     @yield('detailHeader')
     <main class="blog-content-wrapper" itemscope itemtype="http://schema.org/BlogPosting">
-        <div class="container">
-            <div class="schema-meta">
-                <link itemprop="mainEntityOfPage" href="/blog/{{ $blog->slug }}"/>
-                <meta itemprop="headline" content="{{ $blog->title }}"/>
-                <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
-                    <meta itemprop="url" content="{{ asset_url('blog/'. $blog->image, true) }}">
-                    <meta itemprop="width" content="700">
-                    <meta itemprop="height" content="390">
-                </div>
-                <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
-                    <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
-                        <meta itemprop="url" content="https://assets.goodfirms.co/images/goodfirms.png">
-                        <meta itemprop="width" content="30">
-                        <meta itemprop="height" content="150">
+        <div class="outer-container">
+            <div class="container">
+                <div class="schema-meta">
+                    <link itemprop="mainEntityOfPage" href="/blog/{{ $blog->slug }}"/>
+                    <meta itemprop="headline" content="{{ $blog->title }}"/>
+                    <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
+                        <meta itemprop="url" content="{{ asset_url('blog/'. $blog->image, true) }}">
+                        <meta itemprop="width" content="700">
+                        <meta itemprop="height" content="390">
                     </div>
-                    <meta itemprop="name" content="GoodFirms">
+                    <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+                        <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+                            <meta itemprop="url" content="https://assets.goodfirms.co/images/goodfirms.png">
+                            <meta itemprop="width" content="30">
+                            <meta itemprop="height" content="150">
+                        </div>
+                        <meta itemprop="name" content="GoodFirms">
+                    </div>
+                    <meta itemprop="dateModified" content="{{ date('Y-m-d', strtotime($blog->updated))  }}"/>
+                    <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+                        <meta itemprop="name" content="GoodFirms">
+                    </div>
                 </div>
-                <meta itemprop="dateModified" content="{{ date('Y-m-d', strtotime($blog->updated))  }}"/>
-                <div itemprop="author" itemscope itemtype="https://schema.org/Person">
-                    <meta itemprop="name" content="GoodFirms">
+                <div class="blog-content nofollow" itemprop="description">
+                    {!! $blog->detail_description !!}
+                    <div class="content-bottom-share">
+                        Share this article
+                        <button type="button" class="sharing-button">Share</button>
+                    </div>
                 </div>
             </div>
-            <div class="blog-content nofollow" itemprop="description">
-                {!! $blog->detail_description !!}
-                <div class="content-bottom-share">
-                    Share this article
-                    <button type="button" class="sharing-button">Share</button>
-                </div>
-            </div>
+            @if(isset(config('global.blog_banner')[$blog->id]))
+            <a href="{{ config('global.blog_banner')[$blog->id]}}" target="_blank" class="banner-event article-sponsor-banner" rel="nofollow">
+                <img alt="semrush" src="" data-src="https://assets.goodfirms.co/images/semrush-logo.png" loading="lazy" class="lazy bHeader" width="154" height="21.233" />
+                <div class="banner-heading bContent">Unveil your competitors’ marketing strategy and tactics</div>
+                <img alt="semrush" src="" data-src="https://assets.goodfirms.co/images/sponsor-stand-banner.png" loading="lazy" class="lazy bContentBanner" width="190" height="160.23" />
+                <span class="banner-link bLink">Try It Free</span>
+            </a>
+            @endif
         </div>
     </main>
     @yield('author')
