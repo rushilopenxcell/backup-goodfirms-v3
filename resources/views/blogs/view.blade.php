@@ -7,7 +7,7 @@
 @section('content')
     @yield('detailHeader')
     <main class="blog-content-wrapper" itemscope itemtype="http://schema.org/BlogPosting">
-        <div class="outer-container">
+        <div class="outer-container {{isset(config('global.blog_banner')[$blog->id])?'banner-outer-container':''}}">
             <div class="container">
                 <div class="schema-meta">
                     <link itemprop="mainEntityOfPage" href="/blog/{{ $blog->slug }}"/>

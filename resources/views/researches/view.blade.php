@@ -7,7 +7,7 @@
     <div itemscope itemtype="https://schema.org/Article">
     @yield('researchHeader')
     <main class="article-content-wrapper">
-        <div class="outer-container">
+        <div class="outer-container {{isset(config('global.blog_banner')[$research->id])?'banner-outer-container':''}}">
             <div class="container">
                 <div class="article-content nofollow" itemprop="description">
                     {!! $research->description !!}
