@@ -18,7 +18,7 @@ class CompanyRecommendationObserver
     public function created(CompanyRecommendation $companyRecommendation)
     {
         Mail::to($companyRecommendation->email)->send(new UserMail($companyRecommendation));
-        Mail::to("janice@goodfirms.co")->send(new AdminMail($companyRecommendation));
+        Mail::to("janice@goodfirms.co")->cc("info@goodfirms.co")->send(new AdminMail($companyRecommendation));
     }
 
     /**
