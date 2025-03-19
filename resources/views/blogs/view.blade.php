@@ -84,7 +84,7 @@
                     } catch (e) {}
 
                     if(href) {
-                        if (href.indexOf("goodfirms.co") < 0)
+                        if (href.indexOf("goodfirms.co") < 0 && href.indexOf("www.openxcell.com") < 0)
                             $(this).attr("rel","nofollow");
                     }
                 }
