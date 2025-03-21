@@ -28,14 +28,14 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label for="company-name">Company name</label>
+                                <label for="company-name" class="required">Company name</label>
                                 <input type="text" class="form-control" id="company_name" name="company_name" maxlength="75" value="{{ old('company_name') }}" placeholder="Where do you work?">
                                 @error('company_name')
                                 <label id="company_name-error" class="error" for="company_name">{{ $message }}</label>
                                 @enderror
                             </div>
                             <div class="form-group">
-                                <label for="job-title">What is your role?</label>
+                                <label for="job-title" class="required">What is your role?</label>
                                 <select class="form-select" name="job_title" id="job_title" data-placeholder="Select your job role">
                                     <option></option>
                                     <option value="Business Owner / CEO" {{ old('job_title') == 'Business Owner / CEO' ? "selected" : "" }}>Business Owner / CEO</option>
@@ -59,7 +59,7 @@
                                 @enderror
                             </div>
                             <div class="form-group">
-                                <label for="phone-number">Phone number</label>
+                                <label for="phone-number" class="required">Phone number</label>
                                 <input type="tel" class="form-control" id="phone_number" name="phone_number" value="{{ old('phone_number') }}" placeholder="Enter your phone number. e.g. +1-202-555-0179">
                                 @error('phone_number')
                                 <label id="phone_number-error" class="error" for="phone_number">{{ $message }}</label>
@@ -97,8 +97,8 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="project-description">Could you describe your project in 3 lines?</label>
-                                <textarea class="form-control" id="project_description" rows="4" name="project_description" placeholder="Describe your project" value="{{ old('project_description') }}"></textarea>
+                                <label for="project-description" class="required">Could you describe your project in 3 lines?</label>
+                                <textarea class="form-control" minlength="200" id="project_description" rows="4" name="project_description" placeholder="Describe your project" value="{{ old('project_description') }}"></textarea>
                                 @error('project_description')
                                 <label id="project_description-error" class="error" for="project_description">{{ $message }}</label>
                                 @enderror
@@ -192,6 +192,10 @@
                 return this.optional(element) || /^[A-Za-z\s]+$/i.test(value);
             }, "Only letters are allowed");
 
+            $.validator.addMethod( 'phone', function( value, element ) {
+                return this.optional( element ) || /^[\.+)\-( ]*[0-9]{1,3}[\.+)\-( ]*[0-9]{1,4}[\.+)\-( ]*[0-9]{1,4}[\.+)\-( ]*[0-9]*$/.test( value );
+            }, 'Invalid phone number' );
+
             $("#service_enquiry").validate({
                 rules: {
                     "first_name": {
@@ -205,7 +209,7 @@
                         lettersonly: true,
                     },
                     "company_name": {
-                        required: false,
+                        required: true,
                         maxlength: 255,
                         lettersonly: true,
                     },
@@ -216,16 +220,23 @@
                         regex: /^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i
                     },
                     "phone_number": {
-                        required: false,
-                        regex: /^[+1-9]{2,}[0-9-\s]+$/i,
+                        required: true,
+                        phone: true,
                         minlength: 5,
                         maxlength: 15
                     },
                     "category_id": {
                         required: true
                     },
+                    "job_title": {
+                        required: true
+                    },
                     "budget": {
                         required: true
+                    },
+                    "project_description":{
+                        required: true,
+                        minlength: 200,
                     }
                 },
                 messages: {
