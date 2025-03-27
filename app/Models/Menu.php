@@ -153,7 +153,7 @@ class Menu extends App
                     ->where('parent_focus_slug', $menuSlug)
                     ->where('tab', $tab)
                     ->where('is_active', 1)
-                    ->first();
+                    ->first(['section_id']);
 
                 if(!is_null($sectionId)) {
                     $sectionId = $sectionId->section_id;
