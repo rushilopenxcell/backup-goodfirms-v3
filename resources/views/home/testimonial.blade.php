@@ -5,7 +5,7 @@
                 <div class="testimonial-control">
                     <div class="testimonial-head">
                         <h2>Users call us Responsible…</h2>
-                        <p>Here are a few testimonials to why we are the most admired B2B marketplace.</p>
+                        <p class="gray">Here are a few testimonials to why we are the most admired B2B marketplace.</p>
                     </div>
                     <div id="controls">
                         <button type="button" disabled="disabled" id="prev" aria-label="Previous testimonial"></button><button type="button" id="next" aria-label="Next testimonial"></button>
@@ -13,6 +13,34 @@
                 </div>
                 <div class="testimonial-list" >
                     <div id="testimonialWrap">
+                        <div class="single-testimonial">
+                            <div class="testimonial-image">
+                                <img property="image" alt="Ran Blayer" src="" data-src="https://assets.goodfirms.co/static/img/ran-blayer.png"
+                                     loading="lazy" class="lazy" width="348" height="208"/>
+                            </div>
+                            <figure>
+                                <q>
+                                    GoodFirms is a great place mainly for agencies to find authentic client reviews and business partners, get targeted traffic and approaches from clients, and support their reputations.
+                                </q>
+                                <p>
+                                    <cite class="author">Ran Blayer</cite><cite class="company">CEO, Percepto</cite>
+                                </p>
+                            </figure>
+                        </div>
+                        <div class="single-testimonial">
+                            <div class="testimonial-image">
+                                <img property="image" alt="Katya Vakulenko" src="" data-src="https://assets.goodfirms.co/static/img/katya-vakulenko.png"
+                                     loading="lazy" class="lazy" width="348" height="208"/>
+                            </div>
+                            <figure>
+                                <q>
+                                    GodoFirms provides a valuable channel for business to not only establish a positive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.
+                                </q>
+                                <p>
+                                    <cite class="author">Katya Vakulenko</cite><cite class="company">Founder & CEO, Soup Agency</cite>
+                                </p>
+                            </figure>
+                        </div>
                         <div class="single-testimonial">
                             <div class="testimonial-image">
                                 <img property="image" alt="Yashu Kapila" src="" data-src="https://assets.goodfirms.co/static/img/yashu-kapila.png"
@@ -38,34 +66,6 @@
                                 </q>
                                 <p>
                                     <cite class="author">Michael Atkinson</cite><cite class="company">AVP, Aspired</cite>
-                                </p>
-                            </figure>
-                        </div>
-                        <div class="single-testimonial">
-                            <div class="testimonial-image">
-                                <img property="image" alt="Ran Blayer" src="" data-src="https://assets.goodfirms.co/static/img/ran-blayer.png"
-                                     loading="lazy" class="lazy" width="348" height="208"/>
-                            </div>
-                            <figure>
-                                <q>
-                                    GoodFirms is a great place mainly for agencies to find authentic client reviews and business partners, get targeted traffic and approaches from clients, and support their reputations.
-                                </q>
-                                <p>
-                                    <cite class="author">Ran Blayer</cite><cite class="company">CEO Bugraptors</cite>
-                                </p>
-                            </figure>
-                        </div>
-                        <div class="single-testimonial">
-                            <div class="testimonial-image">
-                                <img property="image" alt="Katya Vakulenko" src="" data-src="https://assets.goodfirms.co/static/img/katya-vakulenko.png"
-                                     loading="lazy" class="lazy" width="348" height="208"/>
-                            </div>
-                            <figure>
-                                <q>
-                                    GodoFirms provides a valuable channel for business to not only establish a positive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.
-                                </q>
-                                <p>
-                                    <cite class="author">Katya Vakulenko</cite><cite class="company">Founder & CEO, Soup Agency</cite>
                                 </p>
                             </figure>
                         </div>
