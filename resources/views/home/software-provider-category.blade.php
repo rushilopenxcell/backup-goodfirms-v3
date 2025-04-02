@@ -1,4 +1,5 @@
 @section('softwareProvider')
+    @if(!empty($homeList['categorySoftwareList']))
     <section class="software-provider-category">
         <div class="container">
             <div class="provider-by-category-header">
@@ -23,4 +24,5 @@
             </div>
         </div>
     </section>
+    @endif
 @endsection
