@@ -1,4 +1,5 @@
 @section('writeReview')
+    @if(!empty($homeList['serviceLatestReview']))
     <section class="write-review">
         <div class="container">
             <div class="write-review-header">
@@ -88,4 +89,5 @@
             </div>
         </div>
     </section>
+    @endif
 @endsection
