@@ -6,7 +6,7 @@
                 <div class="faq-questions-group" itemscope="" itemtype="https://schema.org/FAQPage">
                     <div class="faqs-column">
                         <div class="faq-question" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">
-                            <details class="faq-expandable-details" open="">
+                            <details class="faq-expandable-details">
                                 <summary class="faq-questions-header pointer">
                                     <h3 class="faq-questions-title" itemprop="name">What is GoodFirms?</h3>
                                     <span class="faq-chevron-container">
