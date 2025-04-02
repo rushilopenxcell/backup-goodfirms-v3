@@ -1,4 +1,5 @@
 @section('insights')
+    @if(!empty($homeList['insights']))
     <section class="insights-wrapper">
         <div class="container">
             <div class="insights-wrapper-header">
@@ -77,4 +78,5 @@
             </div>
         </div>
     </section>
+    @endif
 @endsection
