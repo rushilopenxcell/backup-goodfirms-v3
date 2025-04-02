@@ -54,8 +54,8 @@ class Blog extends App
             $description = '';
         }
 
-        if (strlen($description) > 220) {
-            $description = substr($description, 0, 220);
+        if (strlen($description) > 285) {
+            $description = substr($description, 0, 285);
         }
 
         return $description;
