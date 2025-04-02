@@ -301,6 +301,15 @@ return [
         'artificial-intelligence' =>  ['name'=>'Artificial Intelligence','url'=>'artificial-intelligence'],
     ],
 
+    'static_software_url' => [
+        'inventory-management-software' =>  ['name'=>'Inventory Management','list'=>['5c089b197d9dd007e9269ba2','5c089a8e7d9dd007e9269a32','5c089a9b7d9dd007e9269a4d','5c089a8d7d9dd007e9269a30','5e3e0e0dec038f7f7c6b5805']],
+        'artificial-intelligence-software' =>  ['name'=>'Artificial Intelligence Software','list'=>['5c089b277d9dd007e9269bca','6539299ec3cf252b0b658a52','664c9f4b306d71549763a513','5c089b257d9dd007e9269bc6','67a5ff2f0aea5b587c4601b3']],
+        'crm-software' =>  ['name'=>'CRM Software','list'=>['5c089aa77d9dd007e9269a72','5c089aa97d9dd007e9269a85','5c089aa87d9dd007e9269a7d','5d6f87bbec038f59cc028f53','5ee5cd12bd5cea705865b7a8']],
+        'remote-monitoring-management-software' =>  ['name'=>'Remote Monitoring & Management Software','list'=>['644a4d2f844eec1c13701822','608a8951c7b85a345d12afec','5e413404ec038f7efb4fcde5','6458bb77ed0433300b6efae3','5e207011ec038f72653fa853']],
+        'social-media-marketing-software' =>  ['name'=>'Social Media Marketing Software','list'=>['5c089b0c7d9dd007e9269b7f','5c8a187cec038f1d4048fbd3','5c90ce3fec038f04b4119bc2','5d774309ec038f648246c662','5c8a1a5fec038f1dff6f0413']],
+        'property-management-software' =>  ['name'=>'Property Management Software','list'=>['6127aa9c61623806267caf3f','5c5c0bc07d9dd0734d060222','5c5c04ef7d9dd0701e3759a8','5c5bffc27d9dd06ee0547e12','60e556334fd2c80b3a737a8b']],
+    ],
+
     'device_color' => [
         'desktop' => '#3A7AF3',
         'mobile' => '#FF7042',

@@ -249,4 +249,41 @@ class CompanyProfile extends App
             'metaDescription' => $metaDescription
         ];
     }
+
+    public static function getLatestCompanies():array
+    {
+        $companies = self::where('is_active',1)
+            ->with(['locations' => function($q){
+                // Query the name field in status table
+                $q
+                    ->select('company_profile_id', 'country_name','short_name')
+                    ->where('is_primary', '=', 1)
+                    ->leftJoin('countries', function ($join)  {
+                        $join->on('countries.iso2', '=', 'locations.country_name');
+                    }); // '=' is optional
+            }])
+            ->orderByDesc('created')
+            ->limit(10)
+            ->get([
+                'id',
+                'company_name',
+                'slug',
+                'tagline',
+                'founded_year',
+                'total_employees',
+                'hourly_rate',
+                'company_pic',
+            ]);
+
+        return $companies->transform(function ($company) {
+            $company->listing_logo = true;
+            $company->locations->transform(function ($location) use ($company) {
+                $company->company_profile_id = $location->company_profile_id;
+                $company->country = $location->short_name;
+            });
+            unset($company->locations);
+            $company->profile_url = route('company.profile', ['slug' => $company->slug]);
+            return $company;
+        })->filter()->toArray();
+    }
 }

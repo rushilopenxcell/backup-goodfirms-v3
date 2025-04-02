@@ -258,4 +258,18 @@ class Software extends MongoApp
 
         return $softwares;
     }
+
+    public static function getSoftwareListByCategory(): array
+    {
+        $normalSoftwareIds = config('global.static_software_url');
+        //dd($normalSoftwareIds);
+        $normalSoftwareIds = data_get($normalSoftwareIds, '*.list.*');
+
+        $software = self::whereIn('_id',$normalSoftwareIds)
+            ->get(['_id','slug','name','total_reviews','average'])->toArray();
+
+        return Arr::mapWithKeys($software, function (array $item, int $key) {
+            return [$item['_id'] => $item];
+        });
+    }
 }
