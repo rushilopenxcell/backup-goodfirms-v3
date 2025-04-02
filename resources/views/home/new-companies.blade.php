@@ -1,4 +1,5 @@
 @section('newCompanies')
+    @if(!empty($homeList['getLatestCompanies']))
         <section class="new-companies">
                 <h2>Our Newly Enrolled Companies</h2>
                 <div class="new-company-list scrolling-container">
@@ -83,5 +84,5 @@
                 itemWidth = scrollingContent.children[0].offsetWidth + 20;
             });
         @endpush
-
+    @endif
 @endsection
