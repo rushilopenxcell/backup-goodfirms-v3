@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\DB;
 use JsonException;
 
 /**
@@ -201,5 +202,57 @@ class Review extends App
         }
 
         return $reviewsData;
+    }
+
+    public static function getLatestCompanyReviews(): array
+    {
+        $latestCompanyProfileIds = DB::table('reviews')
+            ->select('company_profile_id', DB::raw('MAX(publish_date) as latest_publish_date'))
+            ->where('publish_status', 1)
+            ->where('hidden_identity', '!=', 4)
+            ->groupBy('company_profile_id')
+            ->orderByDesc('latest_publish_date')
+            ->limit(9)
+            ->pluck('company_profile_id')
+            ->toArray();
+
+        $companies = self::whereIn('company_profile_id', $latestCompanyProfileIds)
+            ->where('publish_status', 1)
+            ->where('hidden_identity', '!=', 4)
+            ->whereIn(DB::raw('CONCAT(company_profile_id, "-", publish_date)'), function ($query) {
+                $query->select(DB::raw('CONCAT(company_profile_id, "-", MAX(publish_date))'))
+                    ->from('reviews')
+                    ->where('publish_status', 1)
+                    ->where('hidden_identity', '!=', 4)
+                    ->groupBy('company_profile_id');
+            })
+            ->with('company:id,company_name,slug,company_pic')
+            ->orderByDesc('publish_date')
+            ->get([
+                'id',
+                'company_profile_id',
+                'hidden_identity',
+                'client_name',
+                'client_company_name',
+                'client_img',
+                'position',
+                'conclusion',
+                'user_id',
+                'overall'
+            ]);
+
+        return $companies->map(function ($item) {
+
+            if(isset($item->company)) {
+                $item->company->profile_url = route('company.profile', ['slug' => $item->company->slug]);
+                $item->company->listing_logo = $item->company->listing_logo;
+                $item->company = $item->company->only(['id', 'slug', 'company_name','profile_url','listing_logo']);
+                return $item->toArray();
+            }
+
+            return null;
+
+        })->filter()->toArray();
+
     }
 }

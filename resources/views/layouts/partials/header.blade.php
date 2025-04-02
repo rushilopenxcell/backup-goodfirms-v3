@@ -24,6 +24,7 @@
                             </svg>
                         </a>
                     </div>
+                    @yield('menu')
                     <div class="search-signIn-wrapper align-center flex">
                         @yield('search')
                         <div class="signIn-wrapper">
@@ -70,6 +71,6 @@
                 </div>
             </div>
         </div>
-        @yield('menu')
+
     </header>
 @endsection

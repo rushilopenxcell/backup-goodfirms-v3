@@ -38,15 +38,18 @@
                                 <div class="allMenu softwareMenu"></div>
                             </li>
                         @endif
+                            <li class="navbar-nav-li">
+                                <button type="button" class="navbar-nav-button">Resources</button>
+                                <div class="allMenu otherMenu">
+                                    <ul class="left-submenu category-menu-list">
+                                        <li class="category-menu"><a class="category-menu-title" href="{{ route('research') }}">Insights</a></li>
+                                        <li class="category-menu"><a class="category-menu-title" href="{{ route('blog') }}">Blogs</a></li>
+                                        <li class="category-menu"><a class="category-menu-title" href="{{ route('pressRelease') }}">Press Releases</a></li>
+                                    </ul>
+                                </div>
+                            </li>
                     </ul>
                 </nav>
-                <div class="insights-blog-wrapper flex space-between align-center">
-                    @if(isGuestOrUserLoggedIn())
-                        <a class="write-review-link hyperlink" href="{{ route('writeReview') }}">Write a Review</a>
-                    @endif
-                    <a class="insights-link" href="{{ route('research') }}">Insights</a>
-                    <a class="blogs-link" href="{{ route('blog') }}">Blogs</a>
-                </div>
             </div>
         </div>
     </div>

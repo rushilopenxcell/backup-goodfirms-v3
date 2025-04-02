@@ -105,25 +105,13 @@ class EventComposer
                     $(document).on('click', '.browse-service-segment .service-segment-description a.view-all-services', function () {
                         gtag('event', 'HomePageServiceCategoryList - Browse all', {
                             'event_category': 'HomePageServiceCategoryList - Browse all',
-                            'event_label': $(this).text()
+                            'event_label': 'Browse All Services'
                         });
                     });
                     $(document).on('click', '.service-segment-listing .navigation-links li a', function () {
                         let categoryName = $(this).parents('.service-segment-element').find('.segment-title').text();
                         gtag('event', 'HomePageServiceCategoryList - ' + categoryName, {
                             'event_category': 'HomePageServiceCategoryList - ' + categoryName,
-                            'event_label': $(this).text()
-                        });
-                    });
-                    $(document).on('click', '.browse-software-segment .software-segment-description a.view-all-software', function () {
-                        gtag('event', 'HomePageSoftwareCategoryList - Browse all', {
-                            'event_category': 'HomePageSoftwareCategoryList - Browse all',
-                            'event_label': $(this).text()
-                        });
-                    });
-                    $(document).on('click', '.software-navigation-links li a', function () {
-                        gtag('event', 'HomePageSoftwareCategoryList', {
-                            'event_category': 'HomePageSoftwareCategoryList',
                             'event_label': $(this).text()
                         });
                     });
@@ -145,23 +133,59 @@ class EventComposer
                             'event_label': $(this).parents('.explore-page').find('.category-label').text()
                         });
                     });
-                    $(document).on('click', '.country-header a', function () {
-                        gtag('event', 'HomePageMap - Browse all', {
-                            'event_category': 'HomePageMap - Browse all',
-                            'event_label': $(this).parents('.country-header').find('h3').text()
+                    $(document).on('click', '.software-provider-category a.view-all-services', function () {
+                        gtag('event', 'HomePageSoftwareCategoryList - Browse all', {
+                            'event_category': 'HomePageSoftwareCategoryList - Browse all',
+                            'event_label': 'Browse All Software'
                         });
                     });
-                    $(document).on('click', '.country-list li a', function () {
-                        let country = $(this).parents('.category-by-country').find('.country-header').find('h3').text();
-                        gtag('event', 'HomePageMap - '+country, {
-                            'event_category': 'HomePageMap - '+country,
+                    $(document).on('click', '.software-provider-category .navigation-links li a', function () {
+                        let categoryName = $(this).parents('.software-segment-element').find('.segment-title').text();
+                        gtag('event', 'HomePageSoftwareCategoryList - ' + categoryName, {
+                            'event_category': 'HomePageSoftwareCategoryList - ' + categoryName,
                             'event_label': $(this).text()
                         });
                     });
-                    $(document).on('click', '.all-other-country-url a.link-button', function () {
-                        gtag('event', 'HomePageMap - Browse All Countries', {
-                            'event_category': 'HomePageMap - Browse All Countries',
-                            'event_label': 'Browse All Countries'
+                    $(document).on('click', '.latest-review-wrapper .review-block a', function () {
+                        gtag('event', 'HomePage - Latest Review', {
+                            'event_category': 'HomePage - Latest Review',
+                            'event_label': $(this).text()
+                        });
+                    });
+                    $(document).on('click', '.new-company-list .new-firm-header a', function () {
+                        gtag('event', 'HomePage - New Company', {
+                            'event_category': 'HomePage - New Company',
+                            'event_label': $(this).text()
+                        });
+                    });
+                    $(document).on('click', '.pro-wrapper a', function () {
+                        gtag('event', 'HomePage - Explore GoodFirms Pro', {
+                            'event_category': 'HomePage - Explore GoodFirms Pro',
+                            'event_label': $(this).text()
+                        });
+                    });
+                    $(document).on('click', '.insights-wrapper a.blog-banner', function () {
+                        gtag('event', 'HomePageInsights - Banner Image', {
+                            'event_category': 'HomePageInsights - Banner Image',
+                            'event_label': $(this).parents('.top-popular-blog').find('h3 a').text()
+                        });
+                    });
+                    $(document).on('click', '.insights-wrapper .blog-information h3 a', function () {
+                        gtag('event', 'HomePageInsights - Title', {
+                            'event_category': 'HomePageInsights - Title',
+                            'event_label': $(this).text()
+                        });
+                    });
+                    $(document).on('click', '.insights-wrapper .blog-short-description a', function () {
+                        gtag('event', 'HomePageInsights - Read More', {
+                            'event_category': 'HomePageInsights - Read More',
+                            'event_label': $(this).parents('.blog-information').find('h3 a').text()
+                        });
+                    });
+                    $(document).on('click', '.insights-wrapper a.view-all-services', function () {
+                        gtag('event', 'HomePageInsights - Read All Articles', {
+                            'event_category': 'HomePageInsights - Read All Articles',
+                            'event_label': 'Read All Articles'
                         });
                     });
                 ";

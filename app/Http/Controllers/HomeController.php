@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
+use App\Models\CompanyProfile;
 use App\Models\HomeCompany;
+use App\Models\Review;
+use App\Models\Software;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Contracts\Support\Renderable;
 
@@ -24,10 +28,15 @@ class HomeController extends Controller
      */
     public function index(): Renderable
     {
-        $this->set('categoryProviderList', Cache::remember('homeCategory', 86400, static function() {
-            return HomeCompany::getCompanyListByCategory();
+        $this->set('homeList', Cache::remember('homeCategory', 86400, static function() {
+            return [
+                'categoryProviderList' =>HomeCompany::getCompanyListByCategory(),
+                'categorySoftwareList'=>Software::getSoftwareListByCategory(),
+                'serviceLatestReview'=>Review::getLatestCompanyReviews(),
+                'getLatestCompanies'=>CompanyProfile::getLatestCompanies(),
+                'insights'=>Blog::latestBlogs(true)
+            ];
         }));
-
         return view('home.index');
     }
 }

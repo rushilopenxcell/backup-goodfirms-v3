@@ -72,6 +72,8 @@
             @include('layouts.partials.css.newlisting')
         @elseif($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))
             @include('layouts.partials.css.newlisting')
+        @elseif($controller === 'HomeController' && $action === 'index')
+            @include('layouts.partials.css.home')
         @endif
     @endif
 </style>
