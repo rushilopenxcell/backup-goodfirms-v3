@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\ArrayUtility;
+use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
@@ -32,6 +33,29 @@ class Blog extends App
 
         if (strlen($description) > 160) {
             $description = substr($description, 0, 160);
+        }
+
+        return $description;
+    }
+
+    /**
+     * Get blog's listing description.
+     * @return string
+     */
+    protected function getHomeDescriptionAttribute(): string
+    {
+        if (!empty($this->intro)) {
+            $description = strip_tags($this->intro);
+        }
+        elseif (!empty($this->description)) {
+            $description = strip_tags($this->description);
+        }
+        else {
+            $description = '';
+        }
+
+        if (strlen($description) > 220) {
+            $description = substr($description, 0, 220);
         }
 
         return $description;
@@ -461,5 +485,24 @@ class Blog extends App
         }
 
         return $blogs;
+    }
+
+    public static function latestBlogs(bool $isResearch = false):Collection|array
+    {
+        return self::where(['is_active' => 1, 'is_research' => (int)$isResearch])
+            ->with([
+                'category' => function ($query) {
+                    $query->select(['id', 'name'])
+                        ->where([
+                            'is_active' => 1
+                        ]);
+                },
+                'softwareCategory' => function ($query) {
+                    $query->select(['name']);
+                }
+            ])
+            ->orderBy('id', 'desc')
+            ->take(3)
+            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description']);
     }
 }

@@ -61,8 +61,6 @@ class AddHeaders
                     else {
                         $preloadAssets .= ' </static/css/blog.css?v=' . filemtime('static/css/blog.css') . '>; rel=preload; as=style';
                     }
-                } elseif ($controller === 'HomeController' && $action === 'index') {
-                    $preloadAssets .= ' </static/css/home.css?v=' . filemtime('static/css/home.css') . '>; rel=preload; as=style, </static/js/home.js>; rel=preload; as=script';
                 }
                 elseif ($controller === 'StaticPagesController' && in_array($action, ['privacy', 'terms', 'whyGoodfirms', 'FAQs', 'researchMethodology', 'vendors', 'buildYourProfile', 'boostYourProfile'])) {
                     $preloadAssets .= ' </static/css/static.css?v='.filemtime('static/css/static.css').'>; rel=preload; as=style';

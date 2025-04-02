@@ -2,12 +2,13 @@
     <section class="service-provider-category">
         <div class="container">
             <div class="provider-by-category-header">
-                <h2>Choose from leading companies across top service categories</h2>
-                <p class="shortlist-text">We feature top companies offering popular services to ensure you find the right partner for every project.</p>
+                <h2>Browse and find the top-ranked companies across all service categories</h2>
+                <p class="shortlist-text">GoodFirms can connect you with the right service provider for your project.</p>
+                <a href="{{route('serviceDirectory')}}" class="view-all-services">Browse All Services<svg xmlns="http://www.w3.org/2000/svg" width="27" height="26" fill="none"><rect x="1" y=".5" width="25" height="25" rx="5.5" stroke="#3a7af3"/><path d="M18.324 13.48c.234-.265.234-.695 0-.96l-3.818-4.321a.55.55 0 0 0-.848 0c-.234.265-.234.695 0 .96L17.051 13l-3.394 3.841c-.234.265-.234.695 0 .96a.55.55 0 0 0 .848 0l3.818-4.321zM9.1 12.321c-.331 0-.6.304-.6.679s.269.679.6.679v-1.358zm8.8 0H9.1v1.358h8.8v-1.358z" fill="#3a7af3"/></svg></a>
             </div>
             <div class="provider-by-category-all-list">
                 <div class="provider-all-list">
-                    @foreach ($categoryProviderList as $categorySlug => $companies)
+                    @foreach ($homeList['categoryProviderList'] as $categorySlug => $companies)
                         <div class="provider {{ $categorySlug }} {{ $categorySlug === "app-development" ? 'active' : '' }}">
                             <div class="explore-page">
                                 <span class="category-label">List of {{ config('global.static_categories_url')[$categorySlug]['name'] }} Companies</span>
@@ -29,10 +30,12 @@
                                                         <span class="rating-star-container" style="width: {{ ($company['final_average_rating'] * 100) / 5 }}%"></span>
                                                     </span>
                                                     <span class="review-rating">{{ number_format($company['final_average_rating'], 1, '.', '') }}</span>
+
+                                                    <a class="review-count" title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}#reviews">
+                                                        {{ $company['total_reviews'] }} {{ \Illuminate\Support\Str::plural('Review', $company['total_reviews']) }}
+                                                    </a>
                                                 </div>
-                                                <a class="review-count" title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}#reviews">
-                                                    {{ $company['total_reviews'] }} {{ \Illuminate\Support\Str::plural('Review', $company['total_reviews']) }}
-                                                </a>
+
                                             </div>
                                         </div>
                                     </li>
