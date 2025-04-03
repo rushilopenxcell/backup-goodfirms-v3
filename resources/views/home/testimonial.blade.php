@@ -96,9 +96,7 @@
         function updateDivPosition() {
             divWrapper.style.transform = `translateX(-${currentIndex * divWidth}px)`;
         }
-
         nextButton.addEventListener('click', () => {
-
             if (currentIndex < swipeDivs.length - 2) { // Adjusted for showing 2 divs
                 currentIndex++;
                 updateDivPosition();
@@ -111,9 +109,7 @@
                 $('button#next').prop('disabled', true);
             }
         });
-
         prevButton.addEventListener('click', () => {
-
             if (currentIndex > 0) {
                 currentIndex--;
                 updateDivPosition();
@@ -126,9 +122,5 @@
                 $('button#prev').prop('disabled', true);
             }
         });
-
-
-
-
     @endpush
 @endsection
