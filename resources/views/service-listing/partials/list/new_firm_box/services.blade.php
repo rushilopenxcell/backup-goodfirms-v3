@@ -122,7 +122,7 @@
         </div>
     @elseif($company->total_reviews > 0)
         <div class="review-highlight-information {{ !is_listing_tab_enable($menu, $company) ? "m-hidden" : "" }}">
-            <div class="review-highlight-wrapper"><strong>Review Highlight</strong> -
+            <div class="review-highlight-wrapper"><strong>Verified Review</strong> -
                 <span class="review-highlight">
                     @if($company->total_reviews <= 1)
                         {{ $company->company_name }} has 1 review

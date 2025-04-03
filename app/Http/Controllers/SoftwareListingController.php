@@ -31,7 +31,7 @@ class SoftwareListingController extends Controller
             ->filterQuery($categorySlug)
             ->listingOrderBy($categorySlug)
             ->with('softwareUrl')
-            ->paginate(30);
+            ->paginate(50);
 
         $softwares = Software::getIntegrateSoftware($softwares);
         $softwareReviews = SoftwareReview::getListingReviews($softwares);

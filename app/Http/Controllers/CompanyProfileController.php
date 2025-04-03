@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Middleware\CheckSSO;
+use App\Models\Menu;
 use Illuminate\Contracts\View\View;
 use App\Models\CompanyDetailProfile;
 use Illuminate\Http\RedirectResponse;
@@ -41,8 +42,9 @@ class CompanyProfileController extends Controller
             }
         }
 
-        $featuredReview = null;
+        $featuredReview = $mainCategoryMenuURL = null;
         if(!request()?->ajax()) {
+            $mainCategoryMenuURL = Menu::mainCategoryMenuURL();
             if ($company->is_pro_member) {
                 $featuredReview = $company->featured_review();
                 if ($featuredReview) {
@@ -62,7 +64,7 @@ class CompanyProfileController extends Controller
 
         ['metaTitle' => $metaTitle, 'metaDescription' => $metaDescription] = $this->getCompanyMetaDetails($company);
 
-        return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'metaTitle', 'metaDescription'));
+        return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'metaTitle', 'metaDescription','mainCategoryMenuURL'));
     }
 
     protected function getReviews(CompanyDetailProfile $company): array
