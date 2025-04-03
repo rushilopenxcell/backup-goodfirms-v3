@@ -281,11 +281,11 @@ class CompanyDetailProfile extends App
                 'users_foci.percentage'
             ])
             ->where('users_foci.company_profile_id', $companyId)
+            ->where('users_foci.category_id','!=', 4)
             ->where('users_foci.is_parent', 1)
             ->leftJoin('categories', 'categories.id', '=', 'category_id')
             ->orderByDesc('users_foci.percentage')
             ->get();
-
         if($userFoci->isNotEmpty()) {
             $serviceFoci = $userFoci->map(function ($item, $key) {
                 $item['color'] = config('colors.' . $key, '#2BA5B2');
@@ -301,6 +301,7 @@ class CompanyDetailProfile extends App
                     'users_foci.percentage'
                 ])->where('users_foci.company_profile_id', $companyId)
                 ->where('users_foci.is_parent', 0)
+                ->where('users_foci.category_id','!=', 4)
                 ->where('users_foci.parent_focus_id', 0)
                 ->leftJoin('foci', 'foci.id', '=', 'focus_id')
                 ->get();

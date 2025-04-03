@@ -548,4 +548,35 @@ class Menu extends App
 
         return $menuItems;
     }
+
+    public static function mainCategoryMenuURL():array
+    {
+        return Cache::store(config('global.listing_cache_driver', 'memcached'))->remember('mainMenuURL', 86400, static function() {
+            $serviceMenus = Menu::getActive()
+                ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'url', 'tab', 'category_slug', 'updated'])
+                ->where('tab', 'directory')
+                ->where('is_parent', 1)
+                ->orderBy('created')
+                ->with('category:id,slug')
+                ->with('section:id,slug')
+                ->get();
+
+            $mainMenus = [];
+            foreach ($serviceMenus as $menu) {
+                if (!empty($menu->url) && $menu->tab === 'directory') {
+                    $mainMenus[$menu->category_id] = url($menu->url);
+                } else {
+                    if (in_array($menu->category_id, config('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
+                        $url = url('/' . $menu->tab . '/' . $menu->section->slug . '/' . $menu->category_slug);
+                    else {
+                        $url = url('/' . $menu->category_slug);
+                    }
+                    if($menu->is_child)
+                        $url .= '/' . $menu->parent_focus_slug . '/' . $menu->slug;
+                    $mainMenus[$menu->category_id] = $url;
+                }
+            }
+           return $mainMenus;
+        });
+    }
 }

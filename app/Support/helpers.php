@@ -97,7 +97,7 @@ if (!function_exists('listing_company_description')) {
         }
 
         if (Str::wordCount($description) > config('global.new_listing_company_description_length', 35)) {
-            return Str::words($description, config('global.new_listing_company_description_length', 35), ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank" title="read more about ' . $company['company_name'] . '" aria-label="read more about ' . $company['company_name'] . '">read more about ' . $company['company_name'] . '</a>');
+            return Str::words($description, config('global.new_listing_company_description_length', 35), ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank" title="read ' . $company['company_name'] . ' reviews & insights" aria-label="read more about ' . $company['company_name'] . '">read ' . $company['company_name'] . ' reviews & insights</a>');
         }
 
         return $description;
