@@ -34,7 +34,7 @@
                             </div>
                             <figure>
                                 <q>
-                                    GodoFirms provides a valuable channel for business to not only establish a positive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.
+                                    GoodFirms provides a valuable channel for business to not only establish a positive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.
                                 </q>
                                 <p>
                                     <cite class="author">Katya Vakulenko</cite><cite class="company">Founder & CEO, Soup Agency</cite>
