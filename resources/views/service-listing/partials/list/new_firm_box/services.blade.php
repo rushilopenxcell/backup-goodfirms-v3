@@ -63,7 +63,7 @@
                                 <div class="firm-focus-chart">
                                     <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
                                 </div>
-                                <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}
+                                <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ str_contains($serviceFocus['name'],'Services')?$serviceFocus['name']:$serviceFocus['name']." Services" }}
                                 </div>
                             </div>
                         @endif
@@ -81,7 +81,7 @@
                             <div class="firm-focus-chart">
                                 <span class="firm-focus-item" style="width:{{ $percentage }}%"></span>
                             </div>
-                            <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ $serviceFocus['name'] }}
+                            <div class="firm-focus-item-name"><span>{{ $percentage }}%</span> {{ str_contains($serviceFocus['name'],'Services')?$serviceFocus['name']:$serviceFocus['name']." Services" }}
                             </div>
                         </div>
                     @endforeach
