@@ -6,11 +6,8 @@
                     <ul class="navbar-nav flex space-between align-center">
 
                         @if(isset($isEnableCategoryMenu) && $isEnableCategoryMenu === true)
-
-                            @if(isset($menu) && !in_array($menu['id'],[829,831,830]) )
                                 @include('layouts.partials.category-menu')
                                 @yield('category-menu')
-                            @endif
                         @endif
                         @if(isset($isEnableServiceCategoryMenu) && $isEnableServiceCategoryMenu === true)
                             <li class="navbar-nav-li">
