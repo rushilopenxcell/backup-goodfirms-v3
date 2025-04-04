@@ -138,7 +138,8 @@ return [
     'new_listing_software_review_description_length' => 35,
     'listing_popup_categories' => [5, 6, 11, 19],
     'listing_tab_categories' => [],
-    'listing_tagline_categories' => [5, 6, 20],
+    'listing_tagline_categories' => [5,6,11,18,19,20,21],
+    'listing_tagline_focus' => [99],
     'display_primary_location' => [29060],
     'allowed_service_filters' => [
 //        'locations',
