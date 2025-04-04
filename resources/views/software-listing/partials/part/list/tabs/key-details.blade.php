@@ -1,5 +1,5 @@
 @php use Illuminate\Support\Str; @endphp
-<details class="key-details list-tab-content {{ empty($categoryFeaturesOptions) ? 'm-active active' : '' }}">
+<details class="key-details list-tab-content {{ empty($categoryFeaturesOptions) ? 'm-active active' : '' }}" {{ empty($categoryFeaturesOptions) ? 'open' : '' }}>
     <summary class="m-list-tab-head key-details-tab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}"
             data-tab="key-details"><h4>Key Details</h4></summary>
     <div class="list-tab-container">
