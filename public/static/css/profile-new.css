@@ -350,7 +350,7 @@
     color: var(--secondary);
     line-height: 1.7;
 }
-.profile-summary-text ul, .profile-summary-text ol {
+.profile-summary-text ul, .profile-summary-text ol,.interview-answer ul {
     margin: 0;
     list-style: disc;
     display: -ms-flexbox;
@@ -361,19 +361,19 @@
     align-items: flex-start;
     gap: 10px;
 }
-.profile-summary-text ul li, .profile-summary-text ol li {
+.profile-summary-text ul li, .profile-summary-text ol li,.interview-answer ul li {
     position: relative;
     padding-left: 20px;
     list-style: none !important;
 }
-.profile-summary-text ul li:before {
+.profile-summary-text ul li:before,.interview-answer ul li:before {
     background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10" viewBox="0 0 7 10"><path d="M0.0908203 9.17188L6.67651 4.58588L0.0908203 -0.00012207L2.49463 4.58588L0.0908203 9.17188Z" fill="%233A7AF3"/></svg>') 0 1px no-repeat;
     height: 14px;
     width: 10px;
     position: absolute;
     left: 0;
     content: "";
-    top: 5px;
+    top: 6px;
 }
 .profile-summary-text .read-more {
     color: var(--primary);
@@ -1579,6 +1579,68 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
 }
 .pagination-wrapper{padding:10px 0;}
 .empty-review-link{font-size:14px}
+.responsive-table {
+    overflow-x: auto;
+}
+.responsive-table table {
+    background-color: transparent;
+    border-spacing: 0;
+    border-collapse: collapse;
+    width: fit-content !important;
+    max-width: 100%;
+    border: 1px solid #454d5f;
+    word-break: initial;
+    margin:20px auto;
+}
+.responsive-table table p {
+    content-visibility: visible !important;
+}
+.responsive-table table ul {
+    padding: 10px 0 0 20px;
+}
+.responsive-table table th p {
+    padding-bottom: 0 !important;
+}
+.responsive-table table > tbody > tr > td,
+.responsive-table table > tbody > tr > th,
+.responsive-table table > tfoot > tr > td,
+.responsive-table table > tfoot > tr > th,
+.responsive-table table > thead > tr > td,
+.responsive-table table > thead > tr > th {
+    padding: 12px 10px;
+    line-height: 1.42857143;
+    vertical-align: top;
+    border-top: 1px solid #454d5f;
+    border: 1px solid #454d5f;
+}
+.responsive-table table > thead > tr > th {
+    border-bottom: 1px solid #454d5f;
+    vertical-align: middle;
+    text-align: center;
+}
+.responsive-table table th p {
+    margin-bottom: 0 !important;
+}
+.responsive-table table > caption + thead > tr:first-child > td,
+.responsive-table table > caption + thead > tr:first-child > th,
+.responsive-table table > colgroup + thead > tr:first-child > td,
+.responsive-table table > colgroup + thead > tr:first-child > th,
+.responsive-table table > thead:first-child > tr:first-child > td,
+.responsive-table table > thead:first-child > tr:first-child > th {
+    border-top: 0;
+}
+.responsive-table table > tbody + tbody {
+    border-top: 2px solid #454d5f;
+}
+.responsive-table table > thead > tr > td,
+.responsive-table table > thead > tr > th {
+    border-bottom-width: 1px;
+}
+.responsive-table table > tbody > tr > th {
+    border-bottom: 1px solid #454d5f;
+    vertical-align: top;
+    text-align: left;
+}
 @media (max-width: 1279px) {
     .profile-portfolio-wrap .portfolio-item:nth-of-type(n+9){display: none}
     .profile-portfolio-wrap.full-portfolios .portfolio-item:nth-of-type(1n+9) {
@@ -1677,6 +1739,9 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
     .portfolio-client-list li{width: auto}
     .profile-resources-list {
         grid-template-columns: repeat(auto-fill, minmax(172px, 172px));
+    }
+    .interview-answer ul li:before {
+        top: 5px;
     }
 }
 @media (max-width: 846px) {
@@ -1895,7 +1960,9 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
         transform: rotate(225deg);
         -webkit-transform: rotate(225deg);
     }
-
+    .profile-summary-text ul li:before {
+        top: 5px;
+    }
 }
 @media (max-width:480px) {
     .text-verified{display: none}
