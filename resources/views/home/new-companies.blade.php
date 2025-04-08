@@ -31,10 +31,12 @@
                                         <div class="icon-wrapper"><i class="founded-icon"></i></div>
                                         <span>{{ $company['founded_year'] }}</span>
                                     </div>
+                                    @if(!empty($company['country']))
                                     <div class="firm-location custom_tooltip" data-content="<i>Location</i>" data-tooltip-position=".icon-wrapper">
                                         <div class="icon-wrapper"><i class="location-icon"></i></div>
                                         <span>{{ $company['country'] }}</span>
                                     </div>
+                                    @endif
                                 </div>
                             </div>
                     @endforeach
