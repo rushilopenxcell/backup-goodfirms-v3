@@ -26,6 +26,7 @@ use App\Http\Controllers\RecommendationController;
 use App\Http\Controllers\ServiceListingController;
 use App\Http\Controllers\SoftwareListingController;
 use App\Http\Controllers\SoftwareCompareController;
+use App\Http\Controllers\InterviewsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -126,6 +127,7 @@ Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile
 Route::get('/company/{slug}', [CompanyProfileController::class, 'index'])->name('company.profile');
 Route::get('/company/old/{slug}', [CompaniesController::class, 'view'])->name('company-old.profile');
 Route::get('/company/{slug}/{section?}', [CompaniesController::class, 'view'])->name('company.profile.full')->where('section', 'reviews|rank|services|focus|portfolio|questions|team|resources');
+Route::get('/interviews/view/{id?}/{companyProfileId?}/{slug?}', [InterviewsController::class, 'view'])->name('company-old.interview');
 Route::get('/directories/', [DirectoryController::class, 'serviceDirectory'])->name('serviceDirectory');
 
 Route::post('/company_resources/download/{resourceSlug}', [CompaniesController::class, 'resourceDownload']);
