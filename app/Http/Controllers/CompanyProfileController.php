@@ -35,10 +35,12 @@ class CompanyProfileController extends Controller
             if(!is_null($user = CheckSSO::user())) {
                 $company = CompanyDetailProfile::where('slug', $slug)->first();
                 if(empty($company) || (($company->is_active === 0 && $user->id !== $company->user_id) && CheckSSO::activeGuard() !== 'admin')) {
-                    abort(404, 'Company Profile Not Found');
+                    //abort(404, 'Company Profile Not Found');
+                    return redirect(route('home'));
                 }
             } else {
-                abort(404, 'Company Profile Not Found');
+                //abort(404, 'Company Profile Not Found');
+                return redirect(route('home'));
             }
         }
 
