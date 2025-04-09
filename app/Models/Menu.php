@@ -121,7 +121,7 @@ class Menu extends App
 
     public static function checkPlatform($sectionSlug, $categorySlug, $menuSlug, $childSlug, $tab = 'directory')
     {
-        if (!Cache::get('categoryLists') || !Cache::store('file')->get('level2ChildMenuItemList') || Cache::store('file')->get('level3ChildMenuItemList') || !Cache::get('leadersMatrixCategoryLists')){
+        if (!Cache::get('categoryLists') || !Cache::store('file')->get('level2ChildMenuItemList') || !Cache::store('file')->get('level3ChildMenuItemList') || !Cache::get('leadersMatrixCategoryLists')){
             static::menuCache();
         }
 
