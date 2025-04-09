@@ -27,6 +27,7 @@ use App\Http\Controllers\ServiceListingController;
 use App\Http\Controllers\SoftwareListingController;
 use App\Http\Controllers\SoftwareCompareController;
 use App\Http\Controllers\InterviewsController;
+use App\Http\Controllers\PortfoliosController;
 
 /*
 |--------------------------------------------------------------------------
@@ -124,9 +125,11 @@ Route::get('/modal/company/{slug}/overview', [CompaniesController::class, 'modal
 
 Route::post('/company/claim-profile', [RequestClaimsController::class, 'claimProfile'])->name('company.claimProfile');
 Route::post('/company/visit-profile', [CompaniesController::class, 'visitProfile'])->name('company.visit.profile');
+Route::get('/company/portfolio/{id?}', [PortfoliosController::class, 'view'])->name('company-old.portfolio');
+Route::get('/portfolios/details/{id?}/{companyProfileId?}/{slug?}', [PortfoliosController::class, 'details'])->name('company-old.portfolio.details');
 Route::get('/company/{slug}', [CompanyProfileController::class, 'index'])->name('company.profile');
 Route::get('/company/old/{slug}', [CompaniesController::class, 'view'])->name('company-old.profile');
-Route::get('/company/{slug}/{section?}', [CompaniesController::class, 'view'])->name('company.profile.full')->where('section', 'reviews|rank|services|focus|portfolio|questions|team|resources');
+Route::get('/company/{slug}/{section?}', [CompaniesController::class, 'view'])->name('company.profile.full')->where('section', 'reviews|rank|services|focus|portfolio|questions|team|resources|interview');
 Route::get('/interviews/view/{id?}/{companyProfileId?}/{slug?}', [InterviewsController::class, 'view'])->name('company-old.interview');
 Route::get('/directories/', [DirectoryController::class, 'serviceDirectory'])->name('serviceDirectory');
 

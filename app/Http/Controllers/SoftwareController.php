@@ -26,17 +26,23 @@ class SoftwareController extends Controller
         }
 
         $software = Software::where('slug', $slug)->first();
-        if(empty($software))
-            abort(404,'Not Found');
+        if(empty($software)) {
+         //   abort(404, 'Not Found');
+            return redirect(route('home'));
+        }
 
         if ($software['is_active'] == 0) {
 
             if(!is_null($user = CheckSSO::user())) {
 
-                if ($user->id != $software['user_id'] && CheckSSO::activeGuard() != 'admin')
-                    abort(404);
-            } else
-                abort(404);
+                if ($user->id !== $software['user_id'] && CheckSSO::activeGuard() !== 'admin') {
+                    //abort(404);
+                    return redirect(route('home'));
+                }
+            } else {
+                //abort(404);
+                return redirect(route('home'));
+            }
         }
 
         /* Software Interview */
