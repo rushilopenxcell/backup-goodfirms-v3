@@ -14,7 +14,7 @@
                         <img alt="{{ $research->title }}"
                              data-src="{{ asset_url('blog/' . rawurlencode($research->banner), true) }}"
                              class="lazy" loading="lazy" src=""
-                             width="100%" height="100%">
+                             width="100%" height="100%"  fetchpriority="high" />
                     </div>
                     {!! $research->detail_description !!}
 
