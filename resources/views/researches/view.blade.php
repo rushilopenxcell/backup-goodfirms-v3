@@ -10,14 +10,7 @@
         <div class="outer-container {{isset(config('global.blog_banner')[$research->id])?'banner-outer-container':''}}">
             <div class="container">
                 <div class="article-content nofollow" itemprop="description">
-                    <div class="article-banner">
-                        <img alt="{{ $research->title }}"
-                             data-src="{{ asset_url('blog/' . rawurlencode($research->banner), true) }}"
-                             class="lazy" loading="lazy" src=""
-                             width="100%" height="100%"  fetchpriority="high" />
-                    </div>
                     {!! $research->detail_description !!}
-
                     @isset($research->pdf)
                         @include('researches.partials.pdf-download-form')
                         @yield('pdfDownloadForm')
