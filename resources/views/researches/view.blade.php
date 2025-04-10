@@ -4,9 +4,9 @@
 @include('researches.partials.author')
 
 @section('content')
-    <div itemscope itemtype="https://schema.org/Article">
+    <main itemscope itemtype="https://schema.org/Article">
     @yield('researchHeader')
-    <main class="article-content-wrapper">
+    <div class="article-content-wrapper">
         <div class="outer-container {{isset(config('global.blog_banner')[$research->id])?'banner-outer-container':''}}">
             <div class="container">
                 <div class="article-content nofollow" itemprop="description">
@@ -40,9 +40,9 @@
                 </a>
             @endif
         </div>
-    </main>
-    @yield('author')
     </div>
+    @yield('author')
+    </main>
     @if(isset($recentResearches) && !$recentResearches->isEmpty())
         @include('researches.partials.similar-researches')
         @yield('similarResearches')
