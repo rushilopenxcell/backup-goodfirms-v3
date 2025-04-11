@@ -74,6 +74,10 @@
             @include('layouts.partials.css.newlisting')
         @elseif($controller === 'HomeController' && $action === 'index')
             @include('layouts.partials.css.home')
+        @elseif($controller === 'BlogsController' && $action === 'view')
+            @include('layouts.partials.css.resource')
+        @elseif($controller === 'ResearchesController' && $action === 'view')
+            @include('layouts.partials.css.resource')
         @endif
     @endif
 </style>
