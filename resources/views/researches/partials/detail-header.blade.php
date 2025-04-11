@@ -26,6 +26,21 @@
             <div class="article-header">
                 <div class="article-header-info">
                     <h1 itemprop="name">{{ $research->title }}</h1>
+                    <div class="article-tags">
+                        @if(isset($research->softwareCategory) && !empty($research->softwareCategory))
+                            <a href="{{ route('research.software.category', ['categorySlug' => $research->softwareCategory->slug]) }}">
+                                {{ $research->softwareCategory->name }}
+                            </a>
+                        @endif
+                        @if(isset($research->category) && !empty($research->category))
+                            <a href="{{ route('research.service.category', ['categorySlug' => $research->category->slug4]) }}">
+                                {{ $research->category->name }}
+                            </a>
+                        @endif
+                        @if(!empty($research->type))
+                            <a href="{{ url('/research?type=' . $research->type->slug) }}">{{ $research->type->name }}</a>
+                        @endif
+                    </div>
                     <div class="article-publish-info">
                         <div class="article-publish">
                             <span>Published on :</span>{{ date('F d, Y', strtotime($research->created)) }}
