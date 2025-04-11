@@ -58,7 +58,7 @@ class AddHeaders
                     if (!is_null($request->route()?->parameter('amp'))) {
                         $preloadAssets = '<https://cdn.ampproject.org>; rel=preconnect, <https://assets.goodfirms.co>; rel=preconnect, </static/font/roboto-latin-medium-italic.woff2>; rel=preload; as=font; crossorigin';
                     }
-                    else if($action !== 'view') {
+                    else {
                         $preloadAssets .= ' </static/css/blog.css?v=' . filemtime('static/css/blog.css') . '>; rel=preload; as=style';
                     }
                 }
