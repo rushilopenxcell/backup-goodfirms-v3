@@ -6,7 +6,7 @@
 
 @section('content')
     @yield('detailHeader')
-    <main class="blog-content-wrapper" itemscope itemtype="https://schema.org/BlogPosting" >
+    <main class="blog-content-wrapper" itemscope itemtype="https://schema.org/BlogPosting">
         <div class="outer-container {{isset(config('global.blog_banner')[$blog->id])?'banner-outer-container':''}}">
             <div class="container">
                 <div class="schema-meta">
@@ -52,9 +52,9 @@
     @yield('similarBlog')
 @endsection
 
-{{--@section('css')--}}
-{{--    <link rel="stylesheet" href="{{ url('static/css/blog.css') }}?v={{filemtime('static/css/blog.css')}}">--}}
-{{--@endsection--}}
+@section('css')
+    <link rel="stylesheet" href="{{ url('static/css/blog.css') }}?v={{filemtime('static/css/blog.css')}}">
+@endsection
 
 @section('js')
     <script async type="text/javascript">
