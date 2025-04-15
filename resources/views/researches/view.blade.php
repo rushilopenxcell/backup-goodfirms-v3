@@ -101,6 +101,15 @@
             });
 
             $('.guruul a[href^="#"], .about-guru a[href^="#"]').on('click', function (e) {
+                $("#article-author-wrapper").css("content-visibility", "visible");
+                $(".article-content table p").css("content-visibility", "visible");
+                $(".latest-article-wrapper").css("content-visibility", "visible");
+                $(".article-content p:nth-child(n+3)").css("content-visibility", "visible");
+                $(".article-content h2").css("content-visibility", "visible");
+                $(".article-content h3").css("content-visibility", "visible");
+                $(".article-content ol, .article-content ul").css("content-visibility", "visible");
+                $(".article-content h4").css("content-visibility", "visible");
+                $(".article-content iframe").css("content-visibility", "visible");
 
                 e.preventDefault();
                 $(document).off('scroll');
