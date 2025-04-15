@@ -91,6 +91,15 @@
             });
 
             $('.access-data a[href^="#"]').on('click', function (e) {
+                $("#blog-author-wrapper").css("content-visibility", "visible");
+                $(".blog-content table p").css("content-visibility", "visible");
+                $(".latest-blog-wrapper").css("content-visibility", "visible");
+                $(".blog-content p:nth-child(n+3)").css("content-visibility", "visible");
+                $(".blog-content h2").css("content-visibility", "visible");
+                $(".blog-content h3").css("content-visibility", "visible");
+                $(".blog-content ol, .blog-content ul").css("content-visibility", "visible");
+                $(".blog-content h4").css("content-visibility", "visible");
+                $(".blog-content iframe").css("content-visibility", "visible");
                 e.preventDefault();
                 $(document).off("scroll");
                 let target = this.hash.substring(1);
@@ -105,6 +114,15 @@
             });
 
             $('.scrollmove a[href^="#"]').on('click', function (e) {
+                $("#blog-author-wrapper").css("content-visibility", "visible");
+                $(".blog-content table p").css("content-visibility", "visible");
+                $(".latest-blog-wrapper").css("content-visibility", "visible");
+                $(".blog-content p:nth-child(n+3)").css("content-visibility", "visible");
+                $(".blog-content h2").css("content-visibility", "visible");
+                $(".blog-content h3").css("content-visibility", "visible");
+                $(".blog-content ol, .blog-content ul").css("content-visibility", "visible");
+                $(".blog-content h4").css("content-visibility", "visible");
+                $(".blog-content iframe").css("content-visibility", "visible");
                 e.preventDefault();
                 $(document).off("scroll");
                 let target = $(this).attr('id');
