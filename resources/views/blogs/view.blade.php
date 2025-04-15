@@ -92,9 +92,13 @@
 
             $('.access-data a[href^="#"]').on('click', function (e) {
                 $("#blog-author-wrapper").css("content-visibility", "visible");
-                $(".blog-content table p").css("content-visibility", "visible");
+                $(".blog-content blockquote").css("content-visibility", "visible");
+                $(".blog-content table").css("content-visibility", "visible");
+                $(".blog-content .responsive-table").css("content-visibility", "visible");
+                $(".blog-content .access-data").css("content-visibility", "visible");
+                $(".blog-content .scrollmove").css("content-visibility", "visible");
                 $(".latest-blog-wrapper").css("content-visibility", "visible");
-                $(".blog-content p:nth-child(n+3)").css("content-visibility", "visible");
+                $(".blog-content p").css("content-visibility", "visible");
                 $(".blog-content h2").css("content-visibility", "visible");
                 $(".blog-content h3").css("content-visibility", "visible");
                 $(".blog-content ol, .blog-content ul").css("content-visibility", "visible");
@@ -115,9 +119,13 @@
 
             $('.scrollmove a[href^="#"]').on('click', function (e) {
                 $("#blog-author-wrapper").css("content-visibility", "visible");
-                $(".blog-content table p").css("content-visibility", "visible");
+                $(".blog-content blockquote").css("content-visibility", "visible");
+                $(".blog-content table").css("content-visibility", "visible");
+                $(".blog-content .responsive-table").css("content-visibility", "visible");
+                $(".blog-content .access-data").css("content-visibility", "visible");
+                $(".blog-content .scrollmove").css("content-visibility", "visible");
                 $(".latest-blog-wrapper").css("content-visibility", "visible");
-                $(".blog-content p:nth-child(n+3)").css("content-visibility", "visible");
+                $(".blog-content p").css("content-visibility", "visible");
                 $(".blog-content h2").css("content-visibility", "visible");
                 $(".blog-content h3").css("content-visibility", "visible");
                 $(".blog-content ol, .blog-content ul").css("content-visibility", "visible");
