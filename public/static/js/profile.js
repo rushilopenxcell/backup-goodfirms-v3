@@ -1,5 +1,5 @@
 class ProfilePageInteractions {
-    constructor(OverviewInteractions, ChartInteractions, ReviewInteractions, PortfolioInteractions, InterviewInteractions, ResourcesInteractions, ClaimProfileInteractions) {
+    constructor(OverviewInteractions, ChartInteractions, ReviewInteractions, PortfolioInteractions, InterviewInteractions, ResourcesInteractions, ClaimProfileInteractions,YouTubeEmbedInteractions) {
         this.stickyThreshold = this.calculateStickyThreshold();
         this.lastId = null;
         this.topMenu = $('.profile-navigation-section');
@@ -20,7 +20,7 @@ class ProfilePageInteractions {
         this.interviewInteractions = InterviewInteractions; // Child class for interview-related functionality
         this.resourcesInteractions = ResourcesInteractions; // Child class for resources-related functionality
         this.claimProfileInteractions = ClaimProfileInteractions; // Child class for resources-related functionality
-
+        this.YouTubeEmbedInteractions = YouTubeEmbedInteractions; // Child class for YouTube player in review functionality
         this.init();
     }
 
@@ -517,6 +517,7 @@ class ReviewInteractions {
                 sessionStorage.setItem(this.SESSION_KEYS.currentUrl, url);
 
                 $(this.SELECTORS.reviewsSection).html(response);
+                new YouTubeEmbedInteractions('.youtube-player');
                 $(this.SELECTORS.servicesSelectBox).find(this.SELECTORS.filterSelected).html(
                     $(`${this.SELECTORS.servicesSelectBox} > ul > li.checked`).html()
                 );
@@ -897,7 +898,54 @@ class ClaimProfileInteractions {
     }
 }
 
+class YouTubeEmbedInteractions  {
+    constructor(containerSelector) {
+        this.containerSelector = containerSelector;
+        this.playerElements = $(containerSelector);
+        this.init();
+    }
+
+    createIframe(div) {
+        const $div = $(div);
+        const iframe = $('<iframe></iframe>').attr({
+            'src': 'https://www.youtube.com/embed/' + $div.data('id') + '?autoplay=1&rel=0',
+            'frameborder': '0',
+            'allowfullscreen': '1',
+            'allow': 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture'
+        });
+        $div.parent().replaceWith(iframe);
+    }
+
+    initYouTubeVideos() {
+        const self = this;
+        this.playerElements.each(function() {
+            const $this = $(this);
+            const videoId = $this.data('id');
+
+            const $div = $('<div></div>').addClass('ytimg-layout').data('id', videoId);
+            const $div2 = $('<div></div>').addClass('ytimg-out').css('background', `url(https://i.ytimg.com/vi/${videoId}/hqdefault.jpg)`);
+            const $playButton = $('<div></div>').addClass('play').html('<svg height="100%" version="1.1" viewBox="0 0 68 48" width="100%"><path class="ytp-large-play-button-bg" d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z" fill="#f00"></path><path d="M 45,24 27,14 27,34" fill="#fff"></path></svg>');
+            const $thumbNode = $('<img>').addClass('lazy').attr({
+                'src': `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+                'data-src': `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` // Assuming default and loader are the same in this simplified case
+            });
+
+            $div.append($thumbNode, $playButton);
+
+            $div.on('click', function() {
+                self.createIframe(this);
+            });
+
+            $this.append($div, $div2);
+        });
+    }
+
+    init() {
+        this.initYouTubeVideos();
+    }
+}
+
 // Initialize the main profile page interactions
 $(document).ready(() => {
-    new ProfilePageInteractions(new OverviewInteractions, new ChartInteractions, new ReviewInteractions, new PortfolioInteractions, new InterviewInteractions, new ResourcesInteractions, new ClaimProfileInteractions);
+    new ProfilePageInteractions(new OverviewInteractions, new ChartInteractions, new ReviewInteractions, new PortfolioInteractions, new InterviewInteractions, new ResourcesInteractions, new ClaimProfileInteractions,new YouTubeEmbedInteractions('.youtube-player'));
 });
