@@ -20,7 +20,7 @@ class ProfilePageInteractions {
         this.interviewInteractions = InterviewInteractions; // Child class for interview-related functionality
         this.resourcesInteractions = ResourcesInteractions; // Child class for resources-related functionality
         this.claimProfileInteractions = ClaimProfileInteractions; // Child class for resources-related functionality
-        this.YouTubeEmbedInteractions = YouTubeEmbedInteractions; // Child class for resources-related functionality
+        this.YouTubeEmbedInteractions = YouTubeEmbedInteractions; // Child class for YouTube player in review functionality
         this.init();
     }
 
