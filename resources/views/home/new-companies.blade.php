@@ -1,7 +1,7 @@
 @section('newCompanies')
     @if(!empty($homeList['getLatestCompanies']))
         <section class="new-companies">
-                <h2>Our Newly Enrolled Companies</h2>
+                <h2>Our newly enrolled companies</h2>
                 <div class="new-company-list scrolling-container">
                     <div class="scrolling-content">
                     @foreach ($homeList['getLatestCompanies'] as $cKey => $company)

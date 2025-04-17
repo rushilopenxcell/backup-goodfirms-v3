@@ -4,7 +4,7 @@
             <div class="testimonial-container">
                 <div class="testimonial-control">
                     <div class="testimonial-head">
-                        <h2>Users call us Responsible…</h2>
+                        <h2>Users call us responsible…</h2>
                         <p class="gray">Here are a few testimonials to why we are the most admired B2B marketplace.</p>
                     </div>
                     <div id="controls">

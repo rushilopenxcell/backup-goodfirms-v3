@@ -2,7 +2,7 @@
     <section class="faqs-wrapper">
         <div class="container">
             <div class="faqs-container">
-                <h2>Frequently Asked Questions</h2>
+                <h2>Frequently asked questions (FAQs)</h2>
                 <div class="faq-questions-group" itemscope="" itemtype="https://schema.org/FAQPage">
                     <div class="faqs-column">
                         <div class="faq-question" itemprop="mainEntity" itemscope="" itemtype="https://schema.org/Question">
@@ -196,7 +196,7 @@
                         <h2>Bring your business where your customers are</h2>
                         <p>Millions of people are finding their next business partner on GoodFirms, make sure they can find you.</p>
                     </div>
-                    <a class="link-button" href="{{ get_user_signup_url() }}">Get Listed</a>
+                    <a class="link-button" href="{{ get_user_signup_url() }}">Get listed</a>
                 </div>
             </div>
         </div>
