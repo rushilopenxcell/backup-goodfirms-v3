@@ -80,7 +80,7 @@ class AddHeaders
 
             $links = rtrim($preloadAssets, ',');
             if(!empty($links)) {
-                $links .= ', <https://www.googletagmanager.com/gtag/js?id=G-Y4LXXPPS4N>; rel=preload; as=script';
+                $links .= '';
                 $response->header('Link', $links);
             }
         }
