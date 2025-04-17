@@ -4,7 +4,7 @@
         <div class="container">
             <div class="write-review-header">
                 <h2>Check these newly added reviews</h2>
-                <a href="{{ route('writeReview') }}" class="link-button review-link">Add a Review Easily</a>
+                <a href="{{ route('writeReview') }}" class="link-button review-link">Add a review easily</a>
             </div>
             <div class="latest-review-wrapper">
                 @php
