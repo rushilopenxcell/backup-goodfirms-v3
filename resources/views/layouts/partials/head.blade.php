@@ -65,6 +65,7 @@
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-180x180.png') }}" type="application/octet-stream"
       sizes="180x180">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
+<link rel="dns-prefetch" href="//www.googletagmanager.com">
 <style>
     @include('layouts.partials.css.common')
     @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
