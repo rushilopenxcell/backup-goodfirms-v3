@@ -83,7 +83,7 @@
                         @if($review->youtube_video_id)
                             <div class="youtube-player" data-id="{{ $review->youtube_video_id }}"></div>
                         @elseif($review->video)
-                            <video class="video-player" poster="https://goodfirms-reviews.s3.amazonaws.com/videos/video-thumb-image.png" src="{{ env('AWS_REVIEW_VIDEO_URL') . $review->video }}"
+                            <video class="video-player" title="{{ 'Video review by ' . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $company->company_name }} company" poster="https://goodfirms-reviews.s3.amazonaws.com/videos/video-thumb-image.png" src="{{ env('AWS_REVIEW_VIDEO_URL') . $review->video }}"
                                    controls="controls"
                                    playsinline="playsinline"></video>
                         @endif
