@@ -161,7 +161,7 @@
                         @if( isset($review['youtube_video_id']) && !empty($review['youtube_video_id']) )
                             <div class="youtube-player" data-id="{{ $review['youtube_video_id'] }}"></div>
                         @elseif( isset($review['video'] ) && !empty($review['video']) )
-                            <video class="video-player" poster="https://goodfirms-reviews.s3.amazonaws.com/videos/video-thumb-image.png" src="{{ env('AWS_REVIEW_VIDEO_URL') . $review['video'] }}" controls="true" playsinline="playsinline"></video>
+                            <video class="video-player" title="{{ 'Video review by ' . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $software['name'] }} software" poster="https://goodfirms-reviews.s3.amazonaws.com/videos/video-thumb-image.png" src="{{ env('AWS_REVIEW_VIDEO_URL') . $review['video'] }}" controls="true" playsinline="playsinline"></video>
                         @else
                             <h3>Review Summary</h3>
                             <div class="summary" itemprop="description">
