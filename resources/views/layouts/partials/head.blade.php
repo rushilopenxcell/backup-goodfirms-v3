@@ -27,7 +27,7 @@
 @if ( !empty( $canonicalUrl ) )
     <link rel="canonical" href="{{ $canonicalUrl }}"/>
 @endif
-
+<link rel="preconnect" href="https://www.goodfirms.co">
 @if ( !empty( $ampUrl ) )
     <link rel="amphtml" href="{{ $ampUrl }}"/>
 @endif
