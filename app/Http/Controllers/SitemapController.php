@@ -96,7 +96,7 @@ class SitemapController extends Controller
         });
 
         $industryMenus = IndustryMenu::getActive()
-            ->select(['name', 'slug', 'category_slug', 'updated'])
+            ->select(['name', 'slug', 'category_slug','url', 'updated'])
             ->paginate(config('global.sitemap_limit', 5000));
 
         if($industryMenus->isEmpty()) {
