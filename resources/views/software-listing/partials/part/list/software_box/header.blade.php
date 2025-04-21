@@ -11,14 +11,14 @@
         <a class="visit-website firm-logo" rel="nofollow" target="_blank" title="See {{ $software->name }} Website" aria-label="See {{ $software->name }} Website"
            href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}"
            >
-            <img data-src="{{ $software->listing_logo }}" class="lazy" loading="lazy" alt="{{ $software->name }}" width="55" height="55">
+            <img data-src="{{ $software->listing_logo }}" class="lazy" src="" loading="lazy" alt="{{ $software->name }}" width="55" height="55">
         </a>
         <h3 class="{{ ($review_counter > 0) ? 'firm-name' : 'firm-name name-center' }}">
             <a class="visit-website" rel="nofollow" href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}" target="_blank" title="See {{ $software->name }} Website">{{ $software->name }}</a>
         </h3>
     @else
         <a class="visit-profile firm-logo" href="{{ route('software.profile', $software->slug) }}" target="_blank" title="See {{ $software->name }} Website" aria-label="See {{ $software->name }} Website" >
-            <img data-src="{{ $software->listing_logo }}"  class="lazy" loading="lazy" alt="{{ $software->name }}" width="55" height="55">
+            <img data-src="{{ $software->listing_logo }}" src=""  class="lazy" loading="lazy" alt="{{ $software->name }}" width="55" height="55">
         </a>
 
         <h3 class="{{ ($review_counter > 0) ? 'firm-name' : 'firm-name name-center' }}">
