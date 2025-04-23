@@ -2,7 +2,12 @@
     use Illuminate\Support\Str;
     use Illuminate\Support\Number;
 @endphp
-<div class="firm-information-wrapper {{ $company->total_reviews === 0 ? 'no-review-wrap' : '' }}">
+
+@if (in_array($menu['category_id'], config('global.NEW_DESIGN_CATEGORY_ID', []), true))
+    <section class="firm-information-wrapper {{ $company->total_reviews === 0 ? 'no-review-wrap' : '' }}">
+@else
+    <div class="firm-information-wrapper {{ $company->total_reviews === 0 ? 'no-review-wrap' : '' }}">
+@endif
     <div class="firm-information">
         <div class="firm-services">
             @if(!empty($company->hourly_rate))
@@ -122,17 +127,23 @@
         </div>
     @elseif($company->total_reviews > 0)
         <div class="review-highlight-information {{ !is_listing_tab_enable($menu, $company) ? "m-hidden" : "" }}">
-            <div class="review-highlight-wrapper"><strong>Verified Review</strong> -
-                <span class="review-highlight">
+            @if (in_array($menu['category_id'], config('global.NEW_DESIGN_CATEGORY_ID', []), true))
+                <h4>What users sre saying:</h4>
+            @else
+                <div class="review-highlight-wrapper"><strong>Verified Review</strong> -
+                    <span class="review-highlight">
                     @if($company->total_reviews <= 1)
-                        {{ $company->company_name }} has 1 review
-                        and {{ Number::format($company->final_average_rating, 1) }} ratings
-                    @else
-                        {{ $company->company_name }} has {{$company->total_reviews}} reviews
-                        and {{ Number::format($company->final_average_rating, 1) }} ratings
-                    @endif
+                            {{ $company->company_name }} has 1 review
+                            and {{ Number::format($company->final_average_rating, 1) }} ratings
+                        @else
+                            {{ $company->company_name }} has {{$company->total_reviews}} reviews
+                            and {{ Number::format($company->final_average_rating, 1) }} ratings
+                        @endif
                 </span>
-            </div>
+                </div>
+            @endif
+
+
             <div class="review-highlight-text">
                 @if(isset($company->review['conclusion']))
                     <span class="review-highlight-rating">
@@ -160,5 +171,9 @@
             <button class="firm-less-more-button m-show-review-highlight" data-view-more="View More +" data-view-less="View Less -" aria-label="View More Info"></button>
         @endif
     @endif
-</div>
+@if (in_array($menu['category_id'], config('global.NEW_DESIGN_CATEGORY_ID', []), true))
+    </section>
+@else
+    </div>
+@endif
 

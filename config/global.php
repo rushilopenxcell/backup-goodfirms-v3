@@ -125,6 +125,7 @@ return [
     'OLD_MENU_LONG_URL_CATEGORY_ID' => [1, 2, 3, 4, 5, 13, 18],
     'SEO_SHORT_MENU_URL_ID' => [99],
     'OLD_MENU_SHORT_URL_CATEGORY_ID' => [6, 12, 16],
+    'NEW_DESIGN_CATEGORY_ID' => [19],
 
     /*
     |--------------------------------------------------------------------------
