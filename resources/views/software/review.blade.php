@@ -165,7 +165,7 @@
                         @else
                             <h3>Review Summary</h3>
                             <div class="summary" itemprop="description">
-                                <?= $review['summary'] ?>
+                                <?= strip_tags($review['summary']) ?>
                             </div>
                         @endif
                     </div>
