@@ -25,7 +25,7 @@
                                     <p class="form-info">Please provide a few details to give context to your review.</p>
                                 </div>
                                 <div class="form-group category_id_block">
-                                    <label for="category_id" class="required relative">Which features have you used in {{ $software->name }}?</label>
+                                    <label for="category_id" class="required relative">For which software category are you reviewing {{ $software->name }}?</label>
                                     <select class="form-select" name="category_id[]" multiple="multiple" id="category_id">
                                         @foreach($categories as $cat_id => $category)
                                             <option value="{{$cat_id}}" {{ in_array($cat_id, old('category_id', $review->features['category'] ?? []))? 'selected' : '' }}>{{ $category }}</option>
