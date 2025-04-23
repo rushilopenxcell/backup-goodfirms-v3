@@ -5,7 +5,13 @@
 <meta itemprop="name" content="{{ $company->company_name }}"/>
 <meta itemprop="url" content="{{ $company->profile_url }}"/>
 <meta itemprop="logo" content="{{ $company->company_pic }}"/>
-<div class="firm-header-wrapper">
+
+@if (in_array($menu['category_id'], config('global.NEW_DESIGN_CATEGORY_ID', []), true))
+    <header class="firm-header-wrapper">
+@else
+    <div class="firm-header-wrapper">
+@endif
+
     @if($company->sponsor_type > 0)
         <a class="firm-logo visit-website js-no-modal-overlay" href="{{ $company->sponsor_profile_url }}"
            target="_blank" rel="nofollow" title="See {{ $company->company_name }} Website"
@@ -69,4 +75,9 @@
             @endif
         </div>
     @endif
-</div>
+
+@if (in_array($menu['category_id'], config('global.NEW_DESIGN_CATEGORY_ID', []), true))
+    </header>
+@else
+    </div>
+@endif
