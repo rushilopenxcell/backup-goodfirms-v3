@@ -54,7 +54,7 @@ let CustomSelectionAdapter = $.fn.select2.amd.require("select2/selection/customS
 
 $("#category_id").select2({
     selectionAdapter: CustomSelectionAdapter,
-    placeholder: "Search for Software features"
+    placeholder: "Search for software categories"
 });
 
 $("#integrate_software").select2({
