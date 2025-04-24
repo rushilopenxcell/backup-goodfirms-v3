@@ -128,7 +128,7 @@
     @elseif($company->total_reviews > 0)
         <div class="review-highlight-information {{ !is_listing_tab_enable($menu, $company) ? "m-hidden" : "" }}">
             @if (in_array($menu['category_id'], config('global.NEW_DESIGN_CATEGORY_ID', []), true))
-                <h4>What users sre saying:</h4>
+                <h4>What users say</h4>
             @else
                 <div class="review-highlight-wrapper"><strong>Verified Review</strong> -
                     <span class="review-highlight">
