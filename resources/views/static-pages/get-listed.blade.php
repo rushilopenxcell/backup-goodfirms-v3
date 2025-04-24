@@ -173,7 +173,7 @@
                                     </div>
                                     <cite class="author">Katya Vakulenko</cite>
                                 </div>
-                                <q>GodoFirms provides a valuable channel for business to not only establish a postive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.</q>
+                                <q>GoodFirms provides a valuable channel for business to not only establish a postive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.</q>
                                 <cite class="company">Founder & CEO, Soup Agency</cite>
                             </figure>
                         </div>
@@ -221,7 +221,7 @@
                                     </div>
                                     <cite class="author">Michael Atkinson</cite>
                                 </div>
-                                <q>Goodfirms has been instrumental in helping us clarify our offerings, unique selling propositions, corporate culture, and success stories. The leading IT Review and Rating agency has given our potential prospects a viable platform to connect with us quickly and easily.</q>
+                                <q>GoodFirms has been instrumental in helping us clarify our offerings, unique selling propositions, corporate culture, and success stories. The leading IT Review and Rating agency has given our potential prospects a viable platform to connect with us quickly and easily.</q>
                                 <cite class="company">AVP, Aspired</cite>
                             </figure>
                         </div>
