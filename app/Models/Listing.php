@@ -254,7 +254,7 @@ class Listing extends App
 
     public static function childListSearch($menu, $sectionSlug, $slug, $childSlug): array
     {
-        $limit = 52;
+        $limit = 45;
         $companiesList = $condition = [];
         $focusId = $menu['focus_id'];
         $parentFocusId = $menu['parent_focus_id'];
