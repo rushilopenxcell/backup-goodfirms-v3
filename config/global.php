@@ -85,7 +85,7 @@ return [
         'BlogSubscription' => 'survey@goodfirms.co',
         'ReviewSubmission' => [
             'service' => 'geet@goodfirms.com',
-            'software' => 'geet@goodfirms.com' //eric@goodfirms.com
+            'software' => 'reviews@goodfirms.com' //eric@goodfirms.com
         ],
         'ReviewAbandoned' => [
             'service' => 'shirley@goodfirms.co',
