@@ -84,12 +84,12 @@ return [
         'ResearchSubscription' => 'survey@goodfirms.co',
         'BlogSubscription' => 'survey@goodfirms.co',
         'ReviewSubmission' => [
-            'service' => 'geet@goodfirms.com',
+            'service' => 'reviews@goodfirms.com',
             'software' => 'reviews@goodfirms.com' //eric@goodfirms.com
         ],
         'ReviewAbandoned' => [
-            'service' => 'shirley@goodfirms.co',
-            'software' => 'shirley@goodfirms.co'
+            'service' => 'reviews@goodfirms.com',
+            'software' => 'reviews@goodfirms.com'
         ],
         'HelpCenters' => [
             'SPONSORSHIP-BECOME-A-SPONSOR'          => config('app.debug') ? 'dhaval@goodfirms.com' : 'info@goodfirms.co',
@@ -98,10 +98,10 @@ return [
             'FEATURED-BADGE'                        => config('app.debug') ? 'dhaval@goodfirms.com' : 'jin@goodfirms.co',
             'REQUEST-CUSTOM-BADGE'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'jin@goodfirms.co',
             'FEATURED-GOODBOX'                      => config('app.debug') ? 'dhaval@goodfirms.com' : 'jin@goodfirms.co',
-            'REVIEWS-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'shirley@goodfirms.co',
-            'SOFTWARE-REVIEWS-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'darren@goodfirms.co',
-            'REVIEWS-EDIT-REQUEST'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'shirley@goodfirms.co',
-            'SOFTWARE-REVIEWS-EDIT-REQUEST'         => config('app.debug') ? 'dhaval@goodfirms.com' : 'darren@goodfirms.co',
+            'REVIEWS-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'reviews@goodfirms.com',
+            'SOFTWARE-REVIEWS-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'reviews@goodfirms.com',
+            'REVIEWS-EDIT-REQUEST'                  => config('app.debug') ? 'dhaval@goodfirms.com' : 'reviews@goodfirms.com',
+            'SOFTWARE-REVIEWS-EDIT-REQUEST'         => config('app.debug') ? 'dhaval@goodfirms.com' : 'reviews@goodfirms.com',
             'CHANGE-COMPANY-SERVICES'               => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'LISTING-ACTIVATION-STATUS'             => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
             'SOFTWARE-LISTING-ACTIVATION-STATUS'    => config('app.debug') ? 'dhaval@goodfirms.com' : 'listing@goodfirms.com',
