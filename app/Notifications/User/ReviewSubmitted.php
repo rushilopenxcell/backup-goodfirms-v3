@@ -53,7 +53,7 @@ class ReviewSubmitted extends Notification
         else
         {
             $slug = $this->review->company? url('/company/' . $this->review->company->slug) : "";
-            $adminEmail = config('global.mail_addresses.ReviewSubmission.service', 'geet@goodfirms.com'); //eric@goodfirms.com
+            $adminEmail = config('global.mail_addresses.ReviewSubmission.service', 'reviews@goodfirms.com'); //eric@goodfirms.com
             $organization = $this->review->company? $this->review->company->company_name : '';
         }
 
