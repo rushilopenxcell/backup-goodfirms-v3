@@ -85,7 +85,7 @@ return [
         'BlogSubscription' => 'survey@goodfirms.co',
         'ReviewSubmission' => [
             'service' => 'geet@goodfirms.com',
-            'software' => 'eric@goodfirms.com'
+            'software' => 'geet@goodfirms.com' //eric@goodfirms.com
         ],
         'ReviewAbandoned' => [
             'service' => 'shirley@goodfirms.co',
@@ -340,6 +340,7 @@ return [
         129=>'https://semrush.sjv.io/c/6057596/1015267/13053',
         1029=>'https://semrush.sjv.io/c/6057596/1015267/13053',
         251=>'https://semrush.sjv.io/c/6057596/1897772/13053',
-        567=>'https://semrush.sjv.io/c/6057596/1897772/13053'
+        567=>'https://semrush.sjv.io/c/6057596/1897772/13053',
+        1306=>'https://semrush.sjv.io/c/6057596/1897772/13053',
     ]
 ];
