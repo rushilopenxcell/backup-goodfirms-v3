@@ -42,6 +42,9 @@ class CanonicalComposer
                         } else {
                             $canonicalUrl = url()->full();
                         }
+                        if( in_array($action, ['seoListing', 'listing', 'newListing'])){
+                            $canonicalUrl = strtolower($canonicalUrl);
+                        }
 
                     } else {
                         $canonicalUrl = url()->current();
