@@ -28,7 +28,11 @@
                     <h1 itemprop="name">{{ $research->title }}</h1>
                     <div class="article-publish-info">
                         <div class="article-publish">
-                            <span>Published on :</span>{{ date('F d, Y', strtotime($research->created)) }}
+                            @if($research->slug === 'seo-pricing-plans' )
+                                <span>Updated on :</span>{{ date('F d, Y', strtotime($research->updated)) }}
+                            @else
+                                <span>Published on :</span>{{ date('F d, Y', strtotime($research->created)) }}
+                            @endif
                         </div>
                         <span class="separator"></span>
                         <div class="article-author-name">
