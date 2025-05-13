@@ -7,7 +7,8 @@
         <div class="what-user-say-container">
             <h5 class="heading">What User‘s Say</h5>
             <div class="user-says-wrapper">
-                @foreach($reviews->take(3) as $review)
+                @foreach($reviews->take(4) as $reviewKey => $review)
+                    @if($reviewKey !== 1)
                     <div class="user-quote-wrapper">
                         <q class="quote">{{ $review->title }}</q>
                         <div class="user-name">{{ $review->reviewer_info }}
@@ -16,6 +17,7 @@
                             </span>
                         </div>
                     </div>
+                    @endif
                 @endforeach
             </div>
         </div>

@@ -9,12 +9,7 @@
             else if( sizeof( $selectedUsers ) > 1 )
                 $selectionLabel = sizeof( $selectedUsers ) . ' Selections';
         ?>
-        <button type="button" class="filter-selection {{ ( !empty( $selectedUsers ) ) ? 'selected' : '' }}">Target Company Size
-            <span class="filter-selected">{{ $selectionLabel }}</span>
-            <svg width="10px" height="6px" viewBox="0 0 10 6" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#3a7af3"/>
-            </svg>
-        </button>
+        <label class="filterLabel">Target Company Size</label>
         <ul>
             <?php
                 $usersList = \App\Support\SoftwareFilters::getAllowedSoftwareFilters('users');
