@@ -131,6 +131,10 @@
                 .end().filter("[href='#"+id+"']").parent().addClass("reading");
         }
     }
+    function setFullHeight() {
+        let vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty('--vh', `${vh}px`);
+    }
 
     let lastNavId,
         listNavItems = $('#listTab').find("ul li a"),
@@ -161,7 +165,7 @@
                 .end().filter("[href='#"+id+"']").parent().addClass("active");
         }
     }
-
+    setFullHeight();
     $(window).scroll(function(){
         if ($(window).width() > 1024) {
             buyersGuide();
@@ -170,10 +174,14 @@
             listNavTabs();
         }
     });
+    window.addEventListener('resize', setFullHeight);
     $(window).resize(function() {
         if ($(window).width() > 1024) {
             $('aside#filter').removeAttr('style');
             $('.firm-container').removeClass('filterOpened');
+        }
+        if($(window).width() < 768) {
+            setFullHeight();
         }
     });
 
