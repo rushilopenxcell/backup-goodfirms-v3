@@ -36,7 +36,6 @@ class SoftwareListingController extends Controller
 
         $softwares = Software::getIntegrateSoftware($softwares);
         $softwareReviews = SoftwareReview::getListingReviews($softwares);
-        //dd($softwareReviews);
 
         if ($softwareCategory->related_categories) {
             $relatedCategories = SoftwareCategory::whereIn('slug', $softwareCategory->related_categories)->get();
