@@ -96,36 +96,22 @@
                 .parents("li")
                 .addClass("active")
         })
-    $(document)
-        .on("click", ".m-list-tab-head", function() {
-            768 > $(window)
-                .width() && ($(this)
-                .parents("li.firm-wrapper")
-                .find(".list-tab-content")
-                .removeClass("active"), $(this)
-                .parents("li.firm-wrapper")
-                .find("." + $(this)
-                    .data("tab"))
-                .addClass("active"), $(this)
-                .parents("li.firm-wrapper")
-                .find("." + $(this)
-                    .data("tab"))
-                .toggleClass("m-active"), $(this)
-                .toggleClass("active"), $(this)
-                .parents("li.firm-wrapper")
-                .find(".firm-list-tabs li")
-                .removeClass("active"), $(this)
-                .parents("li.firm-wrapper")
-                .find(".firm-list-tabs button[data-tab = " + $(this)
-                    .data("tab") + "]")
-                .parent("li")
-                .addClass("active"))
-        })
-    $(document)
-        .on("click", ".list-tab-content[open]", function(a) {
-            768 > $(window)
-                .width() && a.preventDefault()
-        })
+    $(document).on('click', '.m-list-tab-head', function(e) {
+        if ($(window).width() < 768) {
+            $(this).parents('li.firm-wrapper').find('.list-tab-content').removeClass('active');
+            $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).addClass('active');
+            $(this).parents('li.firm-wrapper').find('.' + $(this).data('tab')).toggleClass('m-active');
+            $(this).toggleClass('active');
+            $(this).parents('li.firm-wrapper').find('.firm-list-tabs li').removeClass('active');
+            $(this).parents('li.firm-wrapper').find('.firm-list-tabs button[data-tab = '+$(this).data('tab')+']').parent('li').addClass('active');
+        }
+    });
+
+    // $(document).on('click', '.list-tab-content[open]', function(e) {
+    //     if ($(window).width() < 768) {
+    //         //e.preventDefault();
+    //     }
+    // });
     $(document)
         .on("click", ".read-more-summary", function() {
             $(this)
