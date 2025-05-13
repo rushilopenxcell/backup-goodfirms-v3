@@ -19,7 +19,7 @@
                             <meta itemprop="position" content="1">
                         </li>
                         <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
-                            <a href="{{ route('software.listing', $softwareCategory->slug) }}" itemprop="item">
+                            <a href="{{ route('software.listing', $softwareCategory->slug) }}/" itemprop="item">
                                 <span itemprop="name">{{ $softwareCategory->name }}</span>
                             </a>
                             <meta itemprop="position" content="2">

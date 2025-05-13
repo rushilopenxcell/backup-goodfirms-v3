@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
 use App\Models\FutureSoftware;
 use App\Models\Software;
 use App\Models\SoftwareReview;
@@ -44,7 +45,6 @@ class SoftwareListingController extends Controller
         }
 
         $last_update = Software::getLatestUpdatedRecord($softwareCategory);
-
         $this->set('softwareCategory', $softwareCategory);
         $this->set('relatedCategories', $relatedCategories);
         $this->set('softwares', $softwares);
@@ -53,6 +53,7 @@ class SoftwareListingController extends Controller
         $this->set('metaTitle', $softwareCategory['meta_title']);
         $this->set('metaDescription', $softwareCategory['meta_description']);
         $this->set('metaKeywords', $softwareCategory['meta_keywords']);
+        $this->set('insights', Blog::listInsights($softwareCategory->id));
 
         return view('software-listing.index');
     }

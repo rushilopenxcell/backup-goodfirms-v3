@@ -758,7 +758,13 @@ class EventComposer
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
                         });
                     });
-                    $(document).on('click', '.firm-wrapper .firm-list-tabs .reviewsTab .tab-links, .firm-wrapper .review-insights .review-insights-tab', function () {
+                    $(document).on('click', '.firm-wrapper .firm-list-tabs .features-tab .tab-links, .firm-wrapper .features  .features-tab', function () {
+                        gtag('event', 'Software Listing - Features Tab', {
+                            'event_category': 'Software Listing - Features Tab',
+                            'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
+                        });
+                    });
+                    $(document).on('click', '.firm-wrapper .firm-list-tabs .reviews-tab .tab-links, .firm-wrapper .review-insights .review-insights-tab', function () {
                         gtag('event', 'Software Listing - Reviews Tab', {
                             'event_category': 'Software Listing - Reviews Tab',
                             'event_label': $(this).parents('.firm-wrapper').attr('entity-name')
@@ -884,6 +890,16 @@ class EventComposer
                         gtag('event', 'Company Profile Page - Visit Website', {
                             'event_category': 'Website_Visits',
                             'event_label': $('.profile-header-wrap .profile-header-title').text().trim(),
+                            'event_id': $('main.firm-profile').data('profile-id')
+                        });
+                    });";
+            }
+            else if ($controller === 'SoftwareController' && $action === 'view') {
+                $pageViseEvent = "
+                    $(document).on('click', 'a.visit-website', function () {
+                        gtag('event', 'Software Profile Page - Visit Website', {
+                            'event_category': 'Website_Visits',
+                            'event_label': $('.profile-name-tagline h1').text().trim(),
                             'event_id': $('main.firm-profile').data('profile-id')
                         });
                     });";
