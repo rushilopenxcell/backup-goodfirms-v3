@@ -118,21 +118,22 @@ class Software extends MongoApp
      */
     public function scopeListingOrderBy(Builder $query, $categorySlug): Builder
     {
-        if (request()?->has('sort_by')) {
-
-            if (request()?->query('sort_by') === 'rate') {
-                $query->orderByDesc('average')
-                    ->orderByDesc('total_reviews');
-            }
-            elseif (request()?->query('sort_by') === 'reviews') {
-                $query->orderByDesc('total_reviews');
-            }
-            else {
-                $query->orderByDesc($categorySlug);
-            }
-        } else {
-            $query->orderByDesc($categorySlug);
-        }
+//        if (request()?->has('sort_by')) {
+//
+//            if (request()?->query('sort_by') === 'rate') {
+//                $query->orderByDesc('average')
+//                    ->orderByDesc('total_reviews');
+//            }
+//            elseif (request()?->query('sort_by') === 'reviews') {
+//                $query->orderByDesc('total_reviews');
+//            }
+//            else {
+//                $query->orderByDesc($categorySlug);
+//            }
+//        } else {
+//            $query->orderByDesc($categorySlug);
+//        }
+        $query->orderByDesc($categorySlug);
 
         return $query;
     }

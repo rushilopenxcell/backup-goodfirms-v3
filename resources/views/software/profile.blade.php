@@ -12,7 +12,7 @@
 @include('software.ebooks')
 @include('software.notClaimedProfile')
 @section('content')
-    <main class="firm-profile" id="software-organization" itemscope itemtype="https://schema.org/Organization">
+    <main class="firm-profile" id="software-organization" data-profile-id="{{ $software['_id'] }}" itemscope itemtype="https://schema.org/Organization">
         @yield('headerTab')
         @yield('details')
         @if($featuredReview)

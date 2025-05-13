@@ -1,8 +1,8 @@
 <?php
 
 return [
-    'total_software' => '<strong>:total</strong> Software|<strong>:total</strong> Softwares',
-    'last_updated' => 'Last updated: :date',
+    'total_software' => '<strong>:total</strong> Software|<strong>:total</strong> Software',
+    'last_updated' => 'Rankings updated: :date',
     'software_pricing' => [
         'one-time' => 'One-time',
         'year' => 'Per Year',

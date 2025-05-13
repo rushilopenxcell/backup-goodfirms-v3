@@ -12,6 +12,9 @@ use App\Support\SoftwareFilters;
         $counter = 0;
     @endphp
     <div class="filter-selection-results-clear {{ ($totalSelectedFilters <= 0) ? 'hide' : '' }}">
+        <div class="filter-selection-header">
+            <label class="filterLabel">Applied filters</label><a class="web-reset-filter" href="{{ rtrim(url()->current(), '/') . '/'}}">Clear all</a>
+        </div>
         <div class="filter-selection-results">
             @foreach( $selectedFilters as $index => $filters )
 
@@ -21,10 +24,9 @@ use App\Support\SoftwareFilters;
 
                         @foreach( $filter as $filterValue )
 
-                            <div class="selected-input {{ ($counter >= 4) ? 'hide' : '' }}" data-url="{{ SoftwareFilters::generateFilterUrl($index, $key) }}">
-                                <lable>{!! config('global.allowed_software_filters_labels.' . $index, '') !!}</lable>
-                                <span>{!! $filterValue !!}</span>
+                            <div class="selected-input" data-url="{{ SoftwareFilters::generateFilterUrl($index, $key) }}">
                                 <button type="button" class="remove-input"></button>
+                                <span>{!! $filterValue !!}</span>
                             </div>
 
                             @php($counter = $counter + 1)
@@ -37,10 +39,6 @@ use App\Support\SoftwareFilters;
 
             @endforeach
 
-            @if($totalSelectedFilters > 4)
-                <div class="more-inputs show-less"><span>+{{ $totalSelectedFilters - 4 }}</span> more</div>
-            @endif
         </div>
-        <a class="web-reset-filter" href="{{ rtrim(url()->current(), '/') . '/'}}">Clear All</a>
     </div>
 @endsection

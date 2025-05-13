@@ -3,22 +3,17 @@
     <summary class="m-list-tab-head key-details-tab {{ empty($categoryFeaturesOptions) ? 'active' : '' }}"
             data-tab="key-details"><h4>Key Details</h4></summary>
     <div class="list-tab-container">
+        @if(!empty($software->keyDetailsDescription))
+            <div class="tab-description">{{$software->keyDetailsDescription}}</div>
+        @endif
         <div class="licensing-support-wrapper">
             @if(!empty($software['target_industries']))
                 <div class="industries-wrapper licensing-support-container">
                     <h5 class="heading">Industries</h5>
                     <ul>
                         @foreach($software['target_industries'] as $industry)
-                            <li class="{{ ($loop->iteration > 8 && count($software['target_industries']) > 8) ? 'hide' : '' }}">
-                                <div class="title">
-                                    {{ Str::ucfirst($industry) }}
-                                    @if($loop->iteration === 8 && count($software['target_industries']) > 8)
-                                        @php
-                                            $showMoreLabel = '+' . (count($software['target_industries']) - 8) . ' ' . Str::plural('Industry', (count($software['target_industries']) - 8));
-                                        @endphp
-                                        <button type="button" aria-label="{{ $showMoreLabel }}" class="view-all-industries" data-view-more="{{ $showMoreLabel }}"></button>
-                                    @endif
-                                </div>
+                            <li>
+                                <div class="title">{{ Str::ucfirst($industry) }}</div>
                             </li>
                         @endforeach
                     </ul>
