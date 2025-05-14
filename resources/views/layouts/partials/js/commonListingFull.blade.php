@@ -90,7 +90,7 @@
         });
     function buyersGuide()
     {
-        let fromTop = $(this).scrollTop()+(10);
+        let fromTop = $(this).scrollTop()+(21);
 
         let cur = scrollItems.map(function(){
             if ($(this).offset().top < fromTop)
@@ -193,29 +193,29 @@
     })
     $(document).on("click", ".read-more-intro", function() {
         $(".introduction-text")
-        .removeClass("mini-content"), $(".page-intro-text")
-        .hasClass("head-content-more") && $(".page-intro-text")
-        .removeClass("head-content-more")
-        .addClass("head-content-less"), $(".page-intro-text")
-        .hasClass("m-head-content-more") && $(".page-intro-text")
-        .removeClass("m-head-content-more")
-        .addClass("m-head-content-less"), $(this)
-        .html("Read less"), $(this)
-        .addClass("read-less-intro")
-        .removeClass("read-more-intro")
+            .removeClass("mini-content"), $(".page-intro-text")
+            .hasClass("head-content-more") && $(".page-intro-text")
+            .removeClass("head-content-more")
+            .addClass("head-content-less"), $(".page-intro-text")
+            .hasClass("m-head-content-more") && $(".page-intro-text")
+            .removeClass("m-head-content-more")
+            .addClass("m-head-content-less"), $(this)
+            .html("Read less"), $(this)
+            .addClass("read-less-intro")
+            .removeClass("read-more-intro")
     })
     $(document).on("click", ".read-less-intro", function() {
         $(".introduction-text")
-        .addClass("mini-content"), $(".page-intro-text")
-        .hasClass("head-content-less") && $(".page-intro-text")
-        .removeClass("head-content-less")
-        .addClass("head-content-more"), $(".page-intro-text")
-        .hasClass("m-head-content-less") && $(".page-intro-text")
-        .removeClass("m-head-content-less")
-        .addClass("m-head-content-more"), $(this)
-        .html("Read more"), $(this)
-        .addClass("read-more-intro")
-        .removeClass("read-less-intro")
+            .addClass("mini-content"), $(".page-intro-text")
+            .hasClass("head-content-less") && $(".page-intro-text")
+            .removeClass("head-content-less")
+            .addClass("head-content-more"), $(".page-intro-text")
+            .hasClass("m-head-content-less") && $(".page-intro-text")
+            .removeClass("m-head-content-less")
+            .addClass("m-head-content-more"), $(this)
+            .html("Read more"), $(this)
+            .addClass("read-more-intro")
+            .removeClass("read-less-intro")
     })
     $(".filterToggle").click(function(){
         $(this).parents('.filter-input').find('li.more').toggleClass("hide");

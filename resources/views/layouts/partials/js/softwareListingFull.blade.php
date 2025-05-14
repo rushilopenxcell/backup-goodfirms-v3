@@ -107,11 +107,11 @@
         }
     });
 
-    // $(document).on('click', '.list-tab-content[open]', function(e) {
-    //     if ($(window).width() < 768) {
-    //         //e.preventDefault();
-    //     }
-    // });
+    $(document).on('click', '.list-tab-content[open] summary', function(e) {
+        if ($(window).width() < 768) {
+            e.preventDefault();
+        }
+    });
     $(document)
         .on("click", ".read-more-summary", function() {
             $(this)
