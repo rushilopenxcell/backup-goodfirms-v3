@@ -39,7 +39,7 @@
                             <aside class="table-of-contents">
                                 <ul>
                                     @foreach($buyersQuestions as $key => $question)
-                                        <li class="{{$key === 0 ? "reading" : ''}}"><a  href="#bgtopic{{$key}}">{{ $question }}</a></li>
+                                        <li class="{{$key === 0 ? "active" : ''}}"><a  href="#bgtopic{{$key}}">{{ $question }}</a></li>
                                     @endforeach
                                 </ul>
                             </aside>

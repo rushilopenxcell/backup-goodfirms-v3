@@ -29,7 +29,7 @@
                             <li><a href="{{url('directory/platform/app-development/android')}}">Android App Developers</a></li>
                             <li><a href="{{url('directory/platform/app-development/iphone')}}">iPhone App Developers</a></li>
                             <li><a href="{{url('directory/frameworks/app-development/flutter')}}">Flutter Developers</a></li>
-                            <li><a href="{{url('directory/cms/top-website-development-companies/wordpress')}}">WordPress Developers</a></li>
+                            <li><a href="{{url('companies/web-development-agency/wordpress')}}">WordPress Developers</a></li>
                         </ul>
                     </div>
                     <div class="service-segment-element designing">
