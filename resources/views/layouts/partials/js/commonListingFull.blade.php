@@ -127,8 +127,8 @@
             }
 
             buyerGuidesItems
-                .parent().removeClass("reading")
-                .end().filter("[href='#"+id+"']").parent().addClass("reading");
+                .parent().removeClass("active")
+                .end().filter("[href='#"+id+"']").parent().addClass("active");
         }
     }
     function setFullHeight() {
