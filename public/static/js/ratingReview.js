@@ -64,7 +64,7 @@ $("#category_id").select2({
     selectionAdapter: CustomSelectionAdapter,
     placeholder:"Search for the service"
 });
-countChar(document.getElementById('conclusion'),'#conclusion_count',100);
+countChar(document.getElementById('conclusion'),'#conclusion_count',200);
 countChar(document.getElementById('feedback_summary'),'#feedback_summary_count',1000);
 countChar(document.getElementById('strength'),'#strength_count',500);
 countChar(document.getElementById('weakness'),'#weakness_count',500);
@@ -129,7 +129,7 @@ $("#review-product").validate({
         },
         "conclusion": {
             required: true,
-            maxlength: 100,
+            maxlength: 200,
         },
         "feedback_summary": {
             required: true,
@@ -159,7 +159,7 @@ $("#review-product").validate({
         },
         "conclusion": {
             required: "Please enter review title",
-            maxlength: "Please enter max. 100 characters",
+            maxlength: "Please enter max. 200 characters",
         },
         "feedback_summary": {
             required: "Please write an overall experience with more than 25 words.",

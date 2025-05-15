@@ -135,7 +135,7 @@ div.select2-container .select2-selection--multiple .select2-selection__rendered{
 #project_summary,#feedback_summary,#weakness,#strength{height:100px;padding-bottom:25px;border: none;border-bottom: 25px solid #fff;outline: 1px solid var(--border-color);}
 .count-number{font-size: 12px;color: var(--gray);position: absolute;top: 14px;right:10px;}
 #project_name_count::after{content: "/60"}
-#conclusion_count::after,#title_count::after{content: "/100"}
+#conclusion_count::after,#title_count::after{content: "/200"}
 .textarea-count-number-wrapper .count-number{top: 83px;line-height: normal}
 #project_summary_count::after,#feedback_summary_count::after,#summary_count::after{content: "/1000"}
 #weakness_count::after,#strength_count::after{content: "/500"}
