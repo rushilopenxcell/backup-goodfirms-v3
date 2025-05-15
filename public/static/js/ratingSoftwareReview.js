@@ -110,7 +110,7 @@ $("#review-product").validate({
     rules: {
         "title": {
             required: true,
-            maxlength: 100,
+            maxlength: 200,
         },
         "summary": {
             required: true,

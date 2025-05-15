@@ -129,7 +129,7 @@ $("#review-product").validate({
         },
         "conclusion": {
             required: true,
-            maxlength: 100,
+            maxlength: 200,
         },
         "feedback_summary": {
             required: true,
