@@ -58,7 +58,7 @@ function getRateClassName(index) {
     return newRateClass;
 }
 
-countChar(document.getElementById('title'), '#title_count', 100);
+countChar(document.getElementById('title'), '#title_count', 200);
 countChar(document.getElementById('summary'), '#summary_count', 1000);
 countChar(document.getElementById('strength'), '#strength_count', 500);
 countChar(document.getElementById('weakness'), '#weakness_count', 500);
@@ -110,7 +110,7 @@ $("#review-product").validate({
     rules: {
         "title": {
             required: true,
-            maxlength: 100,
+            maxlength: 200,
         },
         "summary": {
             required: true,
@@ -129,7 +129,7 @@ $("#review-product").validate({
     messages: {
         "title": {
             required: "Please enter review title",
-            maxlength: "Please enter max. 100 characters",
+            maxlength: "Please enter max. 200 characters",
         },
         "summary": {
             required: "Please write an overall experience with more than 25 words.",
