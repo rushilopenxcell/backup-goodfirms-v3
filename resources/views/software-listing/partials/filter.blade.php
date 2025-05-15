@@ -19,7 +19,7 @@
         <div class="filter-input-elements">
             <div class="filter-header">
                 @if($totalSelectedFilters > 0)
-                    <a class="clear-link" href="{{  rtrim(url()->previous(), '/') . '/' }}">Clear All</a>
+                    <a class="clear-link" href="{{ rtrim(url()->current(), '/') . '/'}}">Clear All</a>
                 @endif
                 <label>Filter</label>
                 <button type="button" class="back-filter"></button>
