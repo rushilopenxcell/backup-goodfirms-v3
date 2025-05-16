@@ -28,8 +28,7 @@
                    href="{{ route('glossary.category', ['categoryName' => 'd']) }}">D</a>
             </li>
             <li>
-                <a class="disable">E</a>
-                {{--<a class="{{ $categorySlug === 'e' ? 'active' : '' }}" href="{{ route('glossary.category', ['categoryName' => 'e']) }}">E</a>--}}
+                <a class="{{ $categorySlug === 'e' ? 'active' : '' }}" href="{{ route('glossary.category', ['categoryName' => 'e']) }}">E</a>
             </li>
             <li>
                 <a class="{{ $categorySlug === 'f' ? 'active' : '' }}"
