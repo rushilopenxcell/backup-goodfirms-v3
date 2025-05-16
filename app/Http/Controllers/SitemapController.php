@@ -33,7 +33,7 @@ class SitemapController extends Controller
             ['url' => 'terms-of-use', 'name' => 'static.terms'],
             ['url' => 'why-goodfirms', 'name' => 'static.why-goodfirms'],
             ['url' => 'contact-us', 'name' => 'help-center'],
-            ['url' => 'glossary', 'name' => 'glossary'],
+            ['url' => 'technology-glossary', 'name' => 'glossary'],
             ['url' => 'faqs', 'name' => 'static.faq'],
             ['url' => 'research-methodology', 'name' => 'static.research-methodology'],
             ['url' => 'directories', 'name' => 'serviceDirectory'],

@@ -275,9 +275,9 @@ Route::get('/contact-us/firms/all-software', [HelpCenterController::class, 'find
  * 2). View
  * 3). Category Listing
 */
-Route::get('/glossary', [GlossariesController::class, 'index'])->name('glossary');
-Route::get('/glossary/{slug}', [GlossariesController::class, 'view'])->name('glossary.view');
-Route::get('/glossary/category/{categoryName}', [GlossariesController::class, 'category'])->name('glossary.category');
+Route::get('/technology-glossary', [GlossariesController::class, 'index'])->name('glossary');
+Route::get('/technology-glossary/{slug}', [GlossariesController::class, 'view'])->name('glossary.view');
+Route::get('/technology-glossary/category/{categoryName}', [GlossariesController::class, 'category'])->name('glossary.category');
 
 /*
  * Sitemap
