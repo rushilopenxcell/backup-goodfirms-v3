@@ -7,7 +7,7 @@
 @section('content')
     @yield('detailHeader')
     <main class="blog-content-wrapper" itemscope itemtype="https://schema.org/BlogPosting">
-        <div class="outer-container {{isset(config('global.blog_banner')[$blog->id])?'banner-outer-container':''}}">
+        <div class="outer-container">
             <div class="container">
                 <div class="schema-meta">
                     <link itemprop="mainEntityOfPage" href="/blog/{{ $blog->slug }}"/>
@@ -38,14 +38,6 @@
                     </div>
                 </div>
             </div>
-            @if(isset(config('global.blog_banner')[$blog->id]))
-            <a href="{{ config('global.blog_banner')[$blog->id]}}" target="_blank" class="banner-event article-sponsor-banner" rel="nofollow">
-                <img alt="semrush" src="" data-src="https://assets.goodfirms.co/images/semrush-logo.png" loading="lazy" class="lazy bHeader" width="154" height="21.233" />
-                <div class="banner-heading bContent">Unveil your competitors’ marketing strategy and tactics</div>
-                <img alt="semrush" src="" data-src="https://assets.goodfirms.co/images/sponsor-stand-banner.png" loading="lazy" class="lazy bContentBanner" width="190" height="160.23" />
-                <span class="banner-link bLink">Try It Free</span>
-            </a>
-            @endif
         </div>
     </main>
     @yield('author')
