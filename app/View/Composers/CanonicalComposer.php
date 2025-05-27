@@ -60,7 +60,11 @@ class CanonicalComposer
             }
 
             if(request()->route()?->getName() === 'blog.view' || request()->route()?->getName() === 'blog.view.software') {
-                $ampUrl = rtrim(url()->current(), '/') . '/amp';
+                $canonicalUrl = strtolower(url()->current());
+                $ampUrl = strtolower(rtrim(url()->current(), '/') . '/amp');
+            }
+            if(request()->route()?->getName() === 'research.view' ) {
+                $canonicalUrl = strtolower(url()->current());
             }
         }
 
