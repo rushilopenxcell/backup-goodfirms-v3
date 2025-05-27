@@ -183,6 +183,10 @@ class BlogsController extends Controller
 
                 return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug], 301);
             }
+            if($request->route()?->parameter('categorySlug') !== '' && $request->route()?->parameter('categorySlug') !== $blog->softwareCategory->slug)
+            {
+                abort(404);
+            }
 
             $similarBlogs = Blog::similarSoftwareBlog($blog);
         } else {
