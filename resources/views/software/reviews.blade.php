@@ -4,7 +4,7 @@
 @section('reviews')
     <section id="reviews" class="all-reviews-wrapper">
         <div class="container">
-            <h2>{{ $software->name }} Reviews <button type="button" class="collapse"></button></h2>
+            <h2>{{ $software->name }} Reviews <button type="button" aria-label="Collapse" class="collapse"></button></h2>
             <div class="reviews-filter-section">
                 @php $softwareAverage = number_format($software->average, 1, '.', ''); @endphp
                 <div class="reviews-star-wrapper">
