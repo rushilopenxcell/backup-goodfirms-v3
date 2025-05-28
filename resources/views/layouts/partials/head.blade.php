@@ -69,7 +69,7 @@
 <style>
     @include('layouts.partials.css.common')
     @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
-        @if ($controller === 'SoftwareListingController' && $action === 'index')
+        @if (($controller === 'SoftwareListingController' && $action === 'index') || ($controller === 'SoftwareCompareController' && $action === 'index'))
             @include('layouts.partials.css.commonListing')
             @include('layouts.partials.css.softwareListing')
         @elseif($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Software;
+use App\Models\SoftwareReview;
 use App\Support\ArrayUtility;
 use App\Models\SoftwareCategory;
 use Illuminate\Http\JsonResponse;
@@ -14,6 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Contracts\Foundation\Application;
+use MongoDB\BSON\ObjectId;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\NotFoundExceptionInterface;
 
@@ -74,17 +76,37 @@ class SoftwareCompareController extends Controller
             return redirect(route('software.compare',
                 ['categorySlug' => $categorySlug, 'slug' => implode('-vs-', array_slice($softwareSlugs, 0, 3))]));
 
+
+        $softwareIds = ArrayUtility::extract($softwares, '{n}._id');
+        // Convert string IDs to ObjectId instances if they are not already
+        $objectIds = array_map(static function($sid) {
+            return new ObjectId($sid);
+        }, $softwareIds);
+
+// Now, use the whereIn method in your Laravel query
+        $reviews = SoftwareReview::whereIn('software_id', $objectIds)
+            ->where('is_active', 1)
+            ->orderBy('created', 'desc')
+            ->get(['overall','ease_of_use','features_functionality','customer_support','software_id','frequent_use','software_pricing','created']);
+        $groupedReviews = [];
+        if($reviews->count() > 0) {
+            $groupedReviews = $reviews->groupBy(function ($item, $key) {
+                return (string)$item->software_id;
+            });
+        }
+        $softwares = Software::getIntegrateSoftware($softwares);
         $coreFeatures = SoftwareCoreFeature::where('name', '!=', 'Users')->get();
         $softwareCategory = SoftwareCategory::where('slug', $categorySlug)->first();
         $recommendedSoftwares = self::getRecommendedSoftwares($categorySlug, $softwareSlugs);
-        $isPopularComparisons = self::isPopularComparisons($softwareCategory->_id, ArrayUtility::extract($softwares, '{n}._id'));
+        $matchPopularComparison = self::isPopularComparisons($softwareCategory->_id, ArrayUtility::extract($softwares, '{n}._id'));
+        $isPopularComparisons = (bool) $matchPopularComparison->count();
         $popularComparisons = self::getPopularComparisons($softwareCategory->_id, ArrayUtility::extract($softwares, '{n}._id'));
 
         $metaTitle = implode( ' vs ', array_slice( ArrayUtility::extract( $softwares, '{n}.name' ), 0, 3 ) ) . ' - Comparison';
         $metaDescription = 'Compare ' . $metaTitle . ' software. Read more details about software with features, pricing and user reviews.';
         $metaTitle .= ' | ' . config('name', 'GoodFirms');
 
-        return view('software-compare.index', compact('softwares', 'softwareCategory', 'coreFeatures', 'recommendedSoftwares', 'isPopularComparisons', 'popularComparisons', 'metaTitle', 'metaDescription'));
+        return view('software-compare.index', compact('softwares', 'softwareCategory','coreFeatures', 'recommendedSoftwares', 'isPopularComparisons', 'popularComparisons', 'metaTitle', 'metaDescription','matchPopularComparison','groupedReviews'));
     }
 
     public function search($categorySlug = '', $slug = ''): JsonResponse
@@ -135,13 +157,12 @@ class SoftwareCompareController extends Controller
     {
         $recommendedSoftwares = Software::where('categories.type', $categorySlug)
             ->where([
-                ['is_recommended', true],
                 ['is_active', true]
             ])
             ->whereNotIn('slug', $softwareSlugs)
-            ->orderByDesc($categorySlug)
-            ->limit(5)
-            ->get(['name', 'slug', 'logo', 'average', 'total_reviews']);
+            ->orderByDesc('is_recommended')
+            ->limit(10)
+            ->get(['name', 'slug', 'logo', 'average', 'total_reviews','is_recommended']);
 
         foreach ($recommendedSoftwares as $index => $recommendedSoftware) :
 
@@ -273,7 +294,7 @@ class SoftwareCompareController extends Controller
             ],
             [
                 '$sample' => [
-                    'size' => 3
+                    'size' => 6
                 ]
             ]
         ];
@@ -284,14 +305,14 @@ class SoftwareCompareController extends Controller
         });
     }
 
-    protected static function isPopularComparisons($categoryId = null, $softwareIds = []): bool
+    protected static function isPopularComparisons($categoryId = null, $softwareIds = []): Collection
     {
         $softwareIds = array_map( function( $softwareId ) {
             return ( string ) $softwareId;
         }, $softwareIds );
 
 
-        $total = PopularComparison::raw(function ($collection) use ($categoryId, $softwareIds) {
+        $matchPopularComparisons = PopularComparison::raw(function ($collection) use ($categoryId, $softwareIds) {
             return $collection->aggregate([
                 [
                     '$match' => [
@@ -308,7 +329,7 @@ class SoftwareCompareController extends Controller
                 ]
             ]);
         });
-
-        return (bool) $total->count();
+        return $matchPopularComparisons;
+        //return (bool) $total->count();
     }
 }
