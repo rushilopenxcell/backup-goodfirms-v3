@@ -6,7 +6,7 @@
                     <div class="profile-logo">
                         <meta itemprop="image" content="{{ $software->logo }}" />
                         <img data-src="{{ $software->logo }}"
-                             class="lazy"
+                             class="lazy" loading="lazy" src=""
                              alt="{{$software->name}}" />
                     </div>
                     <div class="profile-name-tagline">

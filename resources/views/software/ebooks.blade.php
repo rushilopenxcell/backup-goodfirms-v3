@@ -3,7 +3,7 @@
         <section id="ebooks" class="ebooks-wrapper">
             <div class="container">
                 <h2>Resources
-                    <button type="button" class="collapse"></button>
+                    <button type="button" aria-label="Collapse" class="collapse"></button>
                 </h2>
                 <div class="ebooks-list short">
                     <div class="ebooks-preview">

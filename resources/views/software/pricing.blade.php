@@ -2,7 +2,7 @@
     <section id="pricing" class="pricing-wrapper">
         <div class="container">
             <h2>{{ $software->name }} Pricing
-                <button type="button" class="collapse"></button>
+                <button type="button" aria-label="Collapse" class="collapse"></button>
             </h2>
             <?php
             $showLessPricing = '';

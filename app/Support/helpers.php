@@ -292,7 +292,7 @@ if (!function_exists('ReturnSoftwareImgVideoUrl')) {
                 return '<div class="demo-yt-player" data-id="' . $matches[1] . '"></div>';
             else {
                 $src = asset_url('sw_screenshots/' . $id . '/' . $url, true);
-                return '<img alt="' . $name . '" class="lazy img-responsive" data-src="' . $src . '"/>';
+                return '<img alt="' . $name . '" class="lazy img-responsive" loading="lazy" src="" data-src="' . $src . '"/>';
             }
         } else
             return '';
