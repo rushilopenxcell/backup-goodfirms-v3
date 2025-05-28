@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Arr;
 use App\Support\SoftwareFilters;
 use MongoDB\Laravel\Relations\HasOne;
@@ -178,7 +179,7 @@ class Software extends MongoApp
         return $this->hasOne(SoftwareReview::class, 'str_software_id')->where('is_featured', 1);
     }
 
-    public static function getIntegrateSoftware(LengthAwarePaginator $softwares): LengthAwarePaginator|array
+    public static function getIntegrateSoftware(LengthAwarePaginator|Collection $softwares): LengthAwarePaginator|Collection|array
     {
         $allInHouseSoftware = $allExternalSoftware = [];
         if($softwares->isNotEmpty()) {
