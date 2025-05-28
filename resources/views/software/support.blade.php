@@ -8,7 +8,7 @@
                        <?php
                        if(isset($software['licensing-model']))
                        {
-                           if($software['licensing-model'] == 'proprietary')
+                           if($software['licensing-model'] === 'proprietary')
                                echo '<li><div class="title">Proprietary</div></li>';
                            else
                                echo '<li><div class="title">Open Source</div></li>';

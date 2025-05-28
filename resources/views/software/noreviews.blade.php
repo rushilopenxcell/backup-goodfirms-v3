@@ -1,7 +1,7 @@
 @section('noreviews')
     <section id="reviews" class="all-reviews-wrapper">
         <div class="container">
-            <h2>{{ $software->name }} Reviews<button type="button" class="collapse"></button></h2>
+            <h2>{{ $software->name }} Reviews<button type="button" aria-label="Collapse" class="collapse"></button></h2>
             <div class="all-reviews-container">
                 <div class="empty-review-wrapper">
                     <div class="empty-review-icon">

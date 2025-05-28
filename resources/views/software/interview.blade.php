@@ -2,7 +2,7 @@
     @if(isset($interview) && !empty($interview))
         <section id="interview" class="interview-wrapper">
         <div class="container">
-            <h2>{{ $software->name }} Executive Interview <button type="button" class="collapse"></button></h2>
+            <h2>{{ $software->name }} Executive Interview <button type="button" aria-label="Collapse" class="collapse"></button></h2>
             <div class="interview-section">
                 <div class="interview-header-wrapper">
                     <div class="interviewer-info-wrapper">
