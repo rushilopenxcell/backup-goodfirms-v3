@@ -36,9 +36,9 @@
     </main>
 @endsection
 
-@section('css')
-    <link rel="stylesheet" href="{{ url('static/css/profile.css') }}?v={{filemtime('static/css/profile.css')}}">
-@endsection
+{{--@section('css')--}}
+{{--    <link rel="stylesheet" href="{{ url('static/css/profile.css') }}?v={{filemtime('static/css/profile.css')}}">--}}
+{{--@endsection--}}
 
 @section('js')
     <script type="text/javascript" src="{{ asset_url('/static/js/carousel.js') }}"></script>
