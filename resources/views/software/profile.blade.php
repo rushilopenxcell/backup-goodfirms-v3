@@ -117,6 +117,7 @@
 
                 thumbNode.src = loaderimg;
                 thumbNode.setAttribute( 'class', 'lazy' );
+                thumbNode.setAttribute( 'alt', 'Product Video' );
                 thumbNode.setAttribute( 'data-src', defautimg );
                 div.appendChild( thumbNode );
 
@@ -164,6 +165,7 @@
                 //thumbNode.src = loaderimg;
                 //thumbNode.setAttribute('lsrc', clrimg);
                 thumbNode.setAttribute("class", "lazy");
+                thumbNode.setAttribute( 'alt', 'Product Video' );
                 //thumbNode.setAttribute("onload", "checkimg(this)");
                 thumbNode.setAttribute('data-src', defautimg);
                 //thumbNode.lsrc = defautimg;
