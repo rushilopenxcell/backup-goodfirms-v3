@@ -85,7 +85,7 @@ class CompanyProfileController extends Controller
                     $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('score')->orderBy('id');
                 }
                 elseif (request('sort_by') === 'most_recent') {
-                    $nonFeaturedReviews = $nonFeaturedReviews->orderByDesc('id');
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderByDesc('publish_date');
                 }
                 elseif (request('sort_by') === 'rating_desc') {
                     $nonFeaturedReviews = $nonFeaturedReviews->orderByDesc('overall');
@@ -94,15 +94,15 @@ class CompanyProfileController extends Controller
                     $nonFeaturedReviews = $nonFeaturedReviews->orderBy('overall');
                 }
                 else {
-                    $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id');
+                    $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('publish_date');
                 }
             }
             else {
-                $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id');
+                $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('publish_date');
             }
         }
         else {
-            $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id');
+            $nonFeaturedReviews = $nonFeaturedReviews->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('publish_date');
         }
 
         $nonFeaturedReviews = $nonFeaturedReviews->paginate();
