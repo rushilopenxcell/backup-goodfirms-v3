@@ -7,15 +7,15 @@
             <?php
             $showLessPricing = '';
             $free_version_available = 0;
-            if (isset($software['pricing_plan']) && !empty($software['pricing_plan'])) {
-                if ($software['pricing_plan'] == 'free')
+            if (!empty($software['pricing_plan'])) {
+                if ($software['pricing_plan'] === 'free')
                     $free_version_available = 1;
             }
             ?>
             <div class="pricing-area-section">
                 <div class="pricing-top-wrapper">
                     <?php
-                    if (isset($software['pricing_plan']) && !empty($software['pricing_plan']))
+                    if (!empty($software['pricing_plan']))
                     {
                         ?>
                     <div class="pricing-type-section pricing-entity">
@@ -29,7 +29,7 @@
                     </div>
                         <?php
                     }
-                    if (isset($software['preferred_currency']) && !empty($software['preferred_currency']))
+                    if (!empty($software['preferred_currency']))
                     {
                         ?>
                     <div class="currency-section pricing-entity">
@@ -43,23 +43,23 @@
                     </div>
                         <?php
                     }
-                    if (isset($software['free_version']) && !empty($software['free_version']))
+                    if (!empty($software['free_version']))
                     {
-                    if ($free_version_available == 0)
+                    if ($free_version_available === 0)
                     {
                         ?>
                     <div class="free-version-section pricing-entity">
                         <h3>Free Version</h3>
                         <ul>
                             <li>
-                                <div class="title"><?= $software['free_version'] == 'yes' ? 'Yes' : 'No'; ?></div>
+                                <div class="title"><?= $software['free_version'] === 'yes' ? 'Yes' : 'No'; ?></div>
                             </li>
                         </ul>
                     </div>
                         <?php
                     }
                     }
-                    if (isset($software['Pricing Model']) && !empty($software['Pricing Model']))
+                    if (!empty($software['Pricing Model']))
                     {
                         $pricing_model = '';
                         foreach ($software['Pricing Model'] as $pm_key => $pm) {
@@ -83,7 +83,7 @@
                     ?>
                 </div>
                 <?php
-                if (isset($software['pricing_detail']) && !empty($software['pricing_detail']))
+                if (!empty($software['pricing_detail']))
                 {
                     $pricing_detail = strip_tags($software['pricing_detail']);
                     $pricing_detail = nl2br($pricing_detail);
@@ -95,28 +95,28 @@
                     <?php
                 }
 
-                if ((isset($software['vendor_price_link']) && !empty($software['vendor_price_link'])) || (isset($software['trial_page_url']) && !empty($software['trial_page_url'])) || (isset($software['trial']) && !empty($software['trial']) && $free_version_available == 0) || (isset($software['pricing_pdf']) && $software['pricing_pdf']))
+                if ((!empty($software['vendor_price_link'])) || (!empty($software['trial_page_url'])) || (!empty($software['trial']) && $free_version_available === 0) || (isset($software['pricing_pdf']) && $software['pricing_pdf']))
                 {
                     ?>
                 <div class="pricing-page-trial-wrapper">
                         <?php
-                    if (isset($software['vendor_price_link']) && !empty($software['vendor_price_link']))
+                    if (!empty($software['vendor_price_link']))
                     {
                         ?>
-                    <a href="<?= $software['vendor_price_link']; ?>" target="_blank" rel="nofollow"
+                    <a href="{!! makeHttpURL($software['vendor_price_link']) !!}" target="_blank" rel="nofollow"
                        class="inverted-link vendor-pricing-link">Vendor pricing page</a>
                         <?php
                     }
-                    if (isset($software['trial_page_url']) && !empty($software['trial_page_url']))
+                    if (!empty($software['trial_page_url']))
                     {
                         ?>
-                    <a href="<?= $software['trial_page_url']; ?>" target="_blank" rel="nofollow"
+                    <a href="{!! makeHttpURL($software['trial_page_url']) !!}" target="_blank" rel="nofollow"
                        class="inverted-link free-trial-link">Get Free Trial</a>
                         <?php
                     }
-                    if (isset($software['trial']) && ($software['trial'] == 'yes') && $free_version_available == 0)
+                    if (isset($software['trial']) && ($software['trial'] === 'yes') && $free_version_available === 0)
                     {
-                    if (isset($software['trial_period']) && !empty($software['trial_period']))
+                    if (!empty($software['trial_period']))
                     {
                         if (!isset(config('global.trial_period_duration')[$software['trial_period']])) {
                             if ($software['trial_period'] > 30)
@@ -130,7 +130,7 @@
                             <li>
                                 <div class="title">
                                         <?= config('global.trial_period_duration')[$software['trial_period']]; ?> Trial
-                                    @if(isset($software['provide_credit_detail']) && ($software['provide_credit_detail'] == 'yes'))
+                                    @if(isset($software['provide_credit_detail']) && ($software['provide_credit_detail'] === 'yes'))
                                         <div class="free-trial-credit-card">(Credit card required)</div>
                                     @endif
                                 </div>
@@ -161,19 +161,19 @@
                 ?>
             </div>
             <?php
-            if (isset($software['pricing_plan_package']) && $software['pricing_plan_package'] == 'yes')
+            if (isset($software['pricing_plan_package']) && $software['pricing_plan_package'] === 'yes')
             {
-            if (isset($software['package']) && !empty($software['package']))
+            if (!empty($software['package']))
             {
                 $software['package'] = json_decode(json_encode($software['package']), true);
                 $software['package'] = \Illuminate\Support\Arr::where($software['package'], function ($package) {
                     return (is_array($package) && (!empty($package['name']) && !empty($package['price'])));
                 });
 
-            if (isset($software['package']) && !empty($software['package']))
+            if (!empty($software['package']))
             {
                 foreach ($software['package'] as $pkg_k => $package) {
-                    if (isset($package['features']) && !empty($package['features'])) {
+                    if (!empty($package['features'])) {
                         $showLessPricing = 'showLessPricing';
                         break;
                     }
@@ -195,7 +195,7 @@
                                     class="plan-package-price-unitby"><?= config('global.SoftwarePriceBy')[$package['units']]; ?></span>
                             </div>
                                 <?php
-                            if (isset($package['description']) && !empty($package['description']))
+                            if (!empty($package['description']))
                             {
                                 $pkg_description = strip_tags($package['description']);
                                 $pkg_description = nl2br($pkg_description);
@@ -210,7 +210,7 @@
                                 <div class="plan-package-feature-title">Features</div>
                                 <ul class="plan-package-feature-lists">
                                         <?php
-                                        if (isset($package['include_parent_feature']) && $package['include_parent_feature'] == 'yes') {
+                                        if (isset($package['include_parent_feature']) && $package['include_parent_feature'] === 'yes') {
                                             $last_pkg = $pkg_k - 1;
                                             if (isset($software['package'][$last_pkg]) && !empty($software['package'][$last_pkg]['name'])) {
                                                 echo '<li>This plan includes all the features from ' . $software['package'][$last_pkg]['name'] . ' plan</li>';
@@ -233,7 +233,7 @@
                     }
                         ?>
                 </div>
-                @if( $showLessPricing == 'showLessPricing')
+                @if( $showLessPricing === 'showLessPricing')
                     <button type="button" class="show-full-price">Check Full Pricing</button>
                     <button type="button" class="show-less-price">Hide Full Pricing</button>
                 @endif

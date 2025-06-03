@@ -119,17 +119,16 @@
             @if(!empty($software['vendor_price_link']) || !empty($software['demo_url']) || !empty($software['trial_page_url']) || (!empty($software['trial']) && $freeVersionAvailable === 0) || !empty($software['pricing_pdf']))
                 <div class="pricing-page-trial-wrapper">
                     @if(!empty($software['vendor_price_link']))
-                        <a href="{{ $software['vendor_price_link'] }}" target="_blank" rel="nofollow"
+                        <a href="{!! makeHttpURL($software['vendor_price_link']) !!}" target="_blank" rel="nofollow"
                            class="inverted-link vendor-pricing-link">Vendor pricing page</a>
                     @endif
 
                     @if(!empty($software['demo_url']))
-                        <a class="visit-demo-website" href="{{ $software['demo_url'] }}" target="_blank" rel="nofollow">
-                            Try Software Demo</a>
+                        <a class="visit-demo-website" href="{!! makeHttpURL($software['demo_url']) !!}" target="_blank" rel="nofollow">Try Software Demo</a>
                     @endif
 
                     @if(!empty($software['trial_page_url']))
-                        <a href="{{ $software['trial_page_url'] }}" target="_blank" rel="nofollow"
+                        <a href="{!! makeHttpURL($software['trial_page_url']) !!}" target="_blank" rel="nofollow"
                            class="inverted-link free-trial-link">Get Free Trial</a>
                     @endif
 
