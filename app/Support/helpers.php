@@ -808,3 +808,14 @@ if (!function_exists('generateFocusChart')) {
         return '<svg class="pie-chart" viewBox="-1 -1 2 2">' . $svgContent . '</svg>';
     }
 }
+
+if (!function_exists('makeHttpURL')) {
+
+    function makeHttpURL($url): ?string
+    {
+        if (!preg_match("~^(?:f|http|https)?://~i", $url)) {
+            $url = "//" . $url;
+        }
+        return $url;
+    }
+}

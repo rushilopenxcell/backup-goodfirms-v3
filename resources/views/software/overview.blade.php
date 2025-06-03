@@ -81,15 +81,15 @@
                 @endif
 
                 <div class="social-profile service-section">
-                    @if(isset($software['linkedin']) && !empty($software['linkedin'])) <a href="<?= $software['linkedin'] ?>" aria-label="Follow us on LinkedIn" class=" social-media-icon icon-facebook" data-content="<i>Linkedin</i>" rel="nofollow" ></a> @endif
-                    @if(isset($software['facebook']) && !empty($software['facebook'])) <a href="<?= $software['facebook'] ?>" aria-label="Follow us on Facebook" class=" social-media-icon icon-linkedin" data-content="<i>Facebook</i>" rel="nofollow"></a> @endif
-                    @if(isset($software['twitter']) && !empty($software['twitter'])) <a href="<?= $software['twitter'] ?>" aria-label="Follow us on Twitter" class=" social-media-icon icon-twitter" data-content="<i>Twitter</i>" rel="nofollow"></a> @endif
+                    @if(!empty($software['linkedin'])) <a href="<?= $software['linkedin'] ?>" aria-label="Follow us on LinkedIn" class=" social-media-icon icon-facebook" data-content="<i>Linkedin</i>" rel="nofollow" ></a> @endif
+                    @if(!empty($software['facebook'])) <a href="<?= $software['facebook'] ?>" aria-label="Follow us on Facebook" class=" social-media-icon icon-linkedin" data-content="<i>Facebook</i>" rel="nofollow"></a> @endif
+                    @if(!empty($software['twitter'])) <a href="<?= $software['twitter'] ?>" aria-label="Follow us on Twitter" class=" social-media-icon icon-twitter" data-content="<i>Twitter</i>" rel="nofollow"></a> @endif
                 </div>
             </div>
         </div>
 
-        @if(isset($software['demo_url']) && !empty($software['demo_url']))
-            <a class="visit-demo-website" href="<?= $software['demo_url'];?>" target="_blank" rel="nofollow">Try Software Demo</a>
+        @if(!empty($software['demo_url']))
+            <a class="visit-demo-website" href="{!! makeHttpURL($software['demo_url']) !!}" target="_blank" rel="nofollow">Try Software Demo</a>
         @endif
     </div>
 @endsection
