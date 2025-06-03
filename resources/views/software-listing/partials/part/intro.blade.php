@@ -1,7 +1,5 @@
 <?php
-
-use Carbon\Carbon;
-
+    use Carbon\Carbon;
 ?>
 @section('softwareIntroduction')
     <div class="page-introduction">

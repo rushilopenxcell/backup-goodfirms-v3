@@ -8,8 +8,8 @@
     * @var Software[] $software
     */
 @endphp
-<section class="firm-content-services">
-    <section class="firm-content">
+<div class="firm-content-services">
+    <div class="firm-content">
         <p class="firm-short-description">
             @if(isset($software->category_summary[$softwareCategory->id]) && !empty($software->category_summary[$softwareCategory->id]))
                 @php
@@ -27,7 +27,7 @@
                 {!! $description !!}
             @endif
         </p>
-    </section>
+    </div>
     @php
         $review_counter = (!empty($software->total_reviews)) ? $software->total_reviews : 0;
         $average_rating = number_format($software->average, 1, '.', '');
@@ -37,7 +37,7 @@
     @endphp
 
     @if($review_counter === 1 && isset($software->review['title']))
-        <section class="latest-review-highlight">
+        <div class="latest-review-highlight">
             <h4>What users say</h4>
             <div class="review-highlight-text">
                 <q class="blockquote-review-highlight">{{$software->review['title']}}</q>
@@ -60,9 +60,9 @@
                 </span>
             </span>
             </div>
-        </section>
+        </div>
     @elseif($review_counter > 1 && !empty($reviews->get(1)->title))
-        <section class="latest-review-highlight">
+        <div class="latest-review-highlight">
             <h4>What users say</h4>
             <div class="review-highlight-text">
                 <q class="blockquote-review-highlight">{{$reviews->get(1)->title}}</q>
@@ -73,9 +73,9 @@
                 </span>
             </span>
             </div>
-        </section>
+        </div>
     @endif
-    <section class="firm-services">
+    <div class="firm-services">
         <div class="firm-entry-level-pricing software-firm-service">
             <span class="service-label">Entry Level Price</span>
             <div class="firm-entry-level-pricing-answer">
@@ -121,6 +121,6 @@
                 <div class="firm-trial-answer">{{ config('global.pricing_type')[$software->pricing_plan] }}</div>
             </div>
         @endif
-    </section>
-</section>
+    </div>
+</div>
 

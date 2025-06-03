@@ -1,4 +1,4 @@
-<section class="firm-list-tabs-wrapper">
+<div class="firm-list-tabs-wrapper">
     @php
         $categoryFeaturesOptions = [];
     @endphp
@@ -20,4 +20,4 @@
     @endif
     @include('software-listing.partials.part.list.tabs.packages')
     @include('software-listing.partials.part.list.tabs.integration')
-</section>
+</div>
