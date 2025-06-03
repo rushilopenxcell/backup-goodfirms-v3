@@ -81,9 +81,9 @@
                 @endif
 
                 <div class="social-profile service-section">
-                    @if(!empty($software['linkedin'])) <a href="<?= $software['linkedin'] ?>" aria-label="Follow us on LinkedIn" class=" social-media-icon icon-facebook" data-content="<i>Linkedin</i>" rel="nofollow" ></a> @endif
-                    @if(!empty($software['facebook'])) <a href="<?= $software['facebook'] ?>" aria-label="Follow us on Facebook" class=" social-media-icon icon-linkedin" data-content="<i>Facebook</i>" rel="nofollow"></a> @endif
-                    @if(!empty($software['twitter'])) <a href="<?= $software['twitter'] ?>" aria-label="Follow us on Twitter" class=" social-media-icon icon-twitter" data-content="<i>Twitter</i>" rel="nofollow"></a> @endif
+                    @if(!empty($software['linkedin'])) <a href="{!! makeHttpURL($software['linkedin']) !!}" aria-label="Follow us on LinkedIn" class=" social-media-icon icon-linkedin" data-content="<i>Linkedin</i>" rel="nofollow" ></a> @endif
+                    @if(!empty($software['facebook'])) <a href="{!! makeHttpURL($software['facebook']) !!}" aria-label="Follow us on Facebook" class=" social-media-icon icon-facebook" data-content="<i>Facebook</i>" rel="nofollow"></a> @endif
+                    @if(!empty($software['twitter'])) <a href="{!! makeHttpURL($software['twitter']) !!}" aria-label="Follow us on Twitter" class=" social-media-icon icon-twitter" data-content="<i>Twitter</i>" rel="nofollow"></a> @endif
                 </div>
             </div>
         </div>
