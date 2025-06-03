@@ -1,7 +1,7 @@
 <meta itemprop="name" content="{{ $software->name }}"/>
 <meta itemprop="url" content="{{ route('software.profile', $software->slug) }}"/>
 <meta itemprop="logo" content="{{ $software->listing_logo }}"/>
-<header class="firm-header-wrapper">
+<div class="firm-header-wrapper">
     @php
         $review_counter = (!empty($software->total_reviews)) ? $software->total_reviews : 0;
         $average_rating = number_format($software->average, 1, '.', '');
@@ -45,4 +45,4 @@
         </div>
     @endif
     </div>
-</header>
+</div>

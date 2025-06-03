@@ -1,4 +1,4 @@
-<section class="software-firm-service-wrapper">
+<div class="software-firm-service-wrapper">
     <div class="firm-category-focus">
         @php
             $focusPercentage = 0;
@@ -34,4 +34,4 @@
         </label>
     </div>
     <button type="button" class="software-more-info list-show-more" data-more="View More" data-less="View Less" aria-label="more-software-info"></button>
-</section>
+</div>
