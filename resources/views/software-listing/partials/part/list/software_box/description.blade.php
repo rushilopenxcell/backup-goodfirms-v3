@@ -38,7 +38,7 @@
 
     @if($review_counter === 1 && isset($software->review['title']))
         <div class="latest-review-highlight">
-            <h4>What users say</h4>
+            <h4>{{ $software->name }} Review</h4>
             <div class="review-highlight-text">
                 <q class="blockquote-review-highlight">{{$software->review['title']}}</q>
                 <span class="reviewer-info">
@@ -63,7 +63,7 @@
         </div>
     @elseif($review_counter > 1 && !empty($reviews->get(1)->title))
         <div class="latest-review-highlight">
-            <h4>What users say</h4>
+            <h4>{{ $software->name }} Reviews</h4>
             <div class="review-highlight-text">
                 <q class="blockquote-review-highlight">{{$reviews->get(1)->title}}</q>
                 <span class="reviewer-info">

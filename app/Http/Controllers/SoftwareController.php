@@ -174,7 +174,7 @@ class SoftwareController extends Controller
             }
         }
 
-        $metaTitle = $software['name'] . " Reviews & Pricing " . date("Y");
+        $metaTitle = $software['name'] . " Reviews & Pricing " . date("Y")." | GoodFirms";
         $metaDescription = substr(strip_tags($software['summary']), 0, 160);;
 
         if(request()->ajax()) {
