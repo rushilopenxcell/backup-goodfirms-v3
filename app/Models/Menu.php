@@ -169,7 +169,7 @@ class Menu extends App
 
             if ($sectionId) {
 
-                if (!$menuSlug) {
+                if (!$menuSlug  && $menuSlug!=='0') {
 
                     $menuSlug = $categorySlug;
 
