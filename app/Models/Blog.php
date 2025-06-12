@@ -518,4 +518,20 @@ class Blog extends App
             ->take(3)
             ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description']);
     }
+    public static function listServiceInsights($id):Collection|array
+    {
+        return self::where(['is_active' => 1, 'is_research' =>1])
+            ->with([
+                'category' => function ($query) {
+                    $query->select(['id', 'name'])
+                        ->where([
+                            'is_active' => 1
+                        ]);
+                }
+            ])
+            ->where('category_id', '>', 0)
+            ->orderByRaw('FIELD(category_id,"'.$id.'") DESC,id desc')
+            ->take(3)
+            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description']);
+    }
 }

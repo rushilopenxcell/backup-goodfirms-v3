@@ -177,7 +177,7 @@
     window.addEventListener('resize', setFullHeight);
     $(window).resize(function() {
         if ($(window).width() > 1024) {
-            $('aside#filter').removeAttr('style');
+            $('#filter').removeAttr('style');
             $('.firm-container').removeClass('filterOpened');
         }
         if($(window).width() < 768) {

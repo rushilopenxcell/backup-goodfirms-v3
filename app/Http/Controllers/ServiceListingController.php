@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Blog;
+use App\Models\Category;
 use Exception;
 use JsonException;
 use App\Models\Menu;
@@ -72,6 +74,7 @@ class ServiceListingController extends Controller
         $this->set('metaTitle', $menu['meta_title']);
         $this->set('metaDescription', $menu['meta_description']);
         $this->set('metaKeywords', $menu['meta_keywords']);
+        $this->set('categoryList', Category::getActiveCategoriesList());
 
         if ($childSlug) {
             $this->set('child_slug', $childSlug);
@@ -274,7 +277,7 @@ class ServiceListingController extends Controller
 
         $this->set('metaTitle', $menu->meta_title);
         $this->set('metaDescription', $menu->meta_description);
-        return view('service-listing.index', ['menu' => $menu, 'type' => $sectionSlug, 'category_id' => $menu->category_id]);
+        return view('service-listing.index', ['menu' => $menu, 'type' => $sectionSlug, 'category_id' => $menu->category_id,'categoryList'=> Category::getActiveCategoriesList()]);
     }
 
     protected function _childDirectoryList($menu, $sectionSlug, $slug, $childSlug): Redirector|RedirectResponse|Application|null
@@ -437,6 +440,8 @@ class ServiceListingController extends Controller
             $this->set('metaTitle', $industryMenu['meta_title']);
             $this->set('metaDescription', $industryMenu['meta_description']);
             $this->set('metaKeywords', $industryMenu['meta_keywords']);
+            $this->set('categoryList', Category::getActiveCategoriesList());
+            $this->set('insights',Blog::listServiceInsights($industryMenu['category_id']));
 
             return view('service-listing.index');
         }
@@ -527,7 +532,7 @@ class ServiceListingController extends Controller
 
             $relatedIndustries = IndustryMenu::relatedCategories($relatedIndustries);
         }
-
+        $this->set('insights',Blog::listServiceInsights($menu['category_id']));
         $this->set('relatedCategories', $relatedCategories);
         $this->set('relatedLocations', $relatedLocations);
         $this->set('relatedIndustries', $relatedIndustries);
