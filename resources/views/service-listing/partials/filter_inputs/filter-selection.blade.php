@@ -1,6 +1,6 @@
 @section('selectedFilters')
 
-    @if ($type != 'country' && $type != 'state' && $type != 'city')
+    @if ($type !== 'country' && $type !== 'state' && $type !== 'city')
         @php
             $selectedFilters = \App\Support\ServiceFilters::getSelectedFilters();
             $totalSelectedFilters = \App\Support\ServiceFilters::getTotalSelectedFilters($selectedFilters);
@@ -24,13 +24,14 @@
 
                         @foreach( $filter as $filterValue )
 
-                            <div class="selected-input {{ ($counter >= 4) ? 'hide' : '' }}" data-url="{{ \App\Support\ServiceFilters::generateFilterUrl($index, $key) }}">
-                                <lable>{!! config('global.allowed_service_filters_labels.' . $index, '') !!}</lable>
+                            <div class="selected-input {{ ($counter >= 4) ? 'hide' : '' }}"
+                                 data-url="{{ \App\Support\ServiceFilters::generateFilterUrl($index, $key) }}">
+                                <label>{!! config('global.allowed_service_filters_labels.' . $index, '') !!}</label>
                                 <span>{!! $filterValue !!}</span>
                                 <button type="button" class="remove-input"></button>
                             </div>
 
-                            @php($counter = $counter + 1)
+                            @php(++$counter)
 
                         @endforeach
 

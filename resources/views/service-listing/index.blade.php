@@ -4,6 +4,7 @@
 
 @extends('layouts.listing-default')
 @include('service-listing.header')
+@include('service-listing.partials.tab')
 {{--@if ($menu['category_id'] === 36 || $menu['category_id'] === 22 || ($menu['category_id'] === 39 && $menu['focus_id'] === 0) || ($menu['category_id'] === 35 && $menu['focus_id'] === 0) || ($menu['category_id'] === 26 && $menu['focus_id'] === 0))--}}
 {{--    @include('service-listing.banner')--}}
 {{--@endif--}}
@@ -30,6 +31,7 @@
         <meta content="en" itemprop="inLanguage">
 
         @yield('serviceHeader')
+        @yield('serviceTab')
         @yield('serviceFilter')
         @yield('serviceList')
         @yield('serviceFooter')
@@ -78,7 +80,9 @@
     @endif--}}
     {{-- <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/js/listing.js')}}"></script> --}}
 {{--    @include('layouts.partials.js.listing') keep for old design --}}
-    @include('layouts.partials.js.newListing')
+{{--    @include('layouts.partials.js.newListing')--}}
+    @include('layouts.partials.js.commonListing')
+    @include('layouts.partials.js.serviceListing')
 @endsection
 
 

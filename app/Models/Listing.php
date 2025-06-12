@@ -83,11 +83,11 @@ class Listing extends App
 
     public static function localOrderBYField($isFeatureCategoryShortEnable = false): array
     {
-        if (request()?->query('sort_by') === '1') {
-            $local['orderBy'] = '`average_review_categories`.`total` desc, `average_review_categories`.`final_average_rating` desc, `average_review_categories`.`total_reviews` desc, ';
-            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
-        }
-        else {
+//        if (request()?->query('sort_by') === '1') {
+//            $local['orderBy'] = '`average_review_categories`.`total` desc, `average_review_categories`.`final_average_rating` desc, `average_review_categories`.`total_reviews` desc, ';
+//            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
+//        }
+//        else {
 
             if ($isFeatureCategoryShortEnable) {
                 $local['orderBy'] = '`company_sponsor_categories`.`is_sponsor` desc, `company_sponsor_categories`.`rank` asc, `company_sponsor_categories`.`global` asc, `company_feature_categories`.`featured` desc, case when `custom_research_score` > `users_foci`.`research_score` then `custom_research_score` else `users_foci`.`research_score` end desc, ';
@@ -96,21 +96,21 @@ class Listing extends App
             }
 
             $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage', 'users_foci.research_score', 'company_custom_research_scores.research_score as custom_research_score');
-        }
+        //}
 
         return $local;
     }
 
     public static function industryOrderBYField(): array
     {
-        if (request()?->query('sort_by') === '1') {
-            $local['orderBy'] = '`average_review_categories`.`total` desc, `average_review_categories`.`final_average_rating` desc, `average_review_categories`.`total_reviews` desc, `company_industries`.`percentage` desc, `users_foci`.`company_profile_id` asc';
-            $local['fields'] = array('users_foci.company_profile_id', 'company_sponsor_categories.is_sponsor', 'company_sponsor_categories.rank', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated', 'users_foci.percentage');
-        }
-        else {
+//        if (request()?->query('sort_by') === '1') {
+//            $local['orderBy'] = '`average_review_categories`.`total` desc, `average_review_categories`.`final_average_rating` desc, `average_review_categories`.`total_reviews` desc, `company_industries`.`percentage` desc, `users_foci`.`company_profile_id` asc';
+//            $local['fields'] = array('users_foci.company_profile_id', 'company_sponsor_categories.is_sponsor', 'company_sponsor_categories.rank', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated', 'users_foci.percentage');
+//        }
+//        else {
             $local['orderBy'] = '`company_sponsor_categories`.`is_sponsor` desc, `company_sponsor_categories`.`rank` asc, `company_sponsor_categories`.`global` asc, `industry_custom_ranks`.`rank` is null, `industry_custom_ranks`.`rank`, case when `custom_research_score` > `users_foci`.`research_score` then `custom_research_score` else `users_foci`.`research_score` end desc, `company_industries`.`percentage` desc';
             $local['fields'] = array('company_sponsor_categories.is_sponsor', 'company_sponsor_categories.rank', 'industry_custom_ranks.rank', 'users_foci.company_profile_id', 'company_industries.percentage', 'company_custom_research_scores.research_score as custom_research_score');
-        }
+    //    }
 
         return $local;
     }
@@ -450,14 +450,14 @@ class Listing extends App
         rsort($latestUpdatedRecord);
         $latestRecordDate = $latestUpdatedRecord[0] ?? '';
 
-        if (request()?->query('sort_by', 'any') === '1') {
-
-            $latestSortUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.average_review_categories_updated');
-            rsort($latestSortUpdatedRecord);
-            $latestSortRecordDate = $latestSortUpdatedRecord[0];
-
-            return max($latestRecordDate, $latestSortRecordDate);
-        }
+//        if (request()?->query('sort_by', 'any') === '1') {
+//
+//            $latestSortUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.average_review_categories_updated');
+//            rsort($latestSortUpdatedRecord);
+//            $latestSortRecordDate = $latestSortUpdatedRecord[0];
+//
+//            return max($latestRecordDate, $latestSortRecordDate);
+//        }
 
         return $latestRecordDate;
     }
@@ -709,6 +709,7 @@ class Listing extends App
                     'is_sponsered',
                     'total_reviews',
                     'final_average_rating',
+                    'total_portfolio',
                     'is_active',
                     'user_id',
                     'company_name',

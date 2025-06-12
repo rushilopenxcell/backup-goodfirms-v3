@@ -73,7 +73,9 @@
             @include('layouts.partials.css.commonListing')
             @include('layouts.partials.css.softwareListing')
         @elseif($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))
-            @include('layouts.partials.css.newlisting')
+{{--            @include('layouts.partials.css.newlisting')--}}
+            @include('layouts.partials.css.commonListing')
+            @include('layouts.partials.css.serviceListing')
         @elseif($controller === 'HomeController' && $action === 'index')
             @include('layouts.partials.css.home')
         @elseif($controller === 'SoftwareController' && $action === 'view')

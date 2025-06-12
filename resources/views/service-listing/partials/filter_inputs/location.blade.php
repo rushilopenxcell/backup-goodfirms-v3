@@ -1,28 +1,30 @@
 @section('locationFilterInput')
     @php
-        $locationValue = '';
-        $locationParentFocusId = $menu['parent_focus_id'];
-        if($type === 'country')
-            $locationValue = $menu['name'];
-        else if(isset($companiesList['state']['country'], $companiesList['state']['state']) && $type === 'state')
-            $locationValue = $companiesList['state']['state'].", ".$companiesList['state']['country'];
-        else if(isset($companiesList['city']['country'], $companiesList['city']['state']) && $type === 'city')
-            $locationValue = $companiesList['city']['city'].", ".$companiesList['city']['state'].", ".$companiesList['city']['country'];
-        else
-            $locationParentFocusId = $menu['focus_id'];
+            $locationValue ='';
+            $locationParentFocusId = $menu['parent_focus_id'];
+            if($type === 'country'){
+                $locationValue = $menu['name'];
+            }
+            else if(isset($companiesList['state']['country'], $companiesList['state']['state']) && $type === 'state'){
+                $locationValue = $companiesList['state']['state'].", ".$companiesList['state']['country'];
+            }else if(isset($companiesList['city']['country'], $companiesList['city']['state']) && $type === 'city'){
+                $locationValue = $companiesList['city']['city'].", ".$companiesList['city']['state'].", ".$companiesList['city']['country'];
+            }else{
+                $locationParentFocusId = $menu['focus_id'];
+            }
 
-        if(isset($companiesList['filterLocation']) && request()?->query('cid', '') !== '' )
-        {
-            $locationValue = $companiesList['filterLocation']?$companiesList['filterLocation']['city'].", ".$companiesList['filterLocation']['state'].", ".$companiesList['filterLocation']['country']:'';
-        }
-        else if(isset($companiesList['filterLocation']) && request()?->query('sid', '') !== '')
-        {
-            $locationValue = $companiesList['filterLocation']?$companiesList['filterLocation']['state'].", ".$companiesList['filterLocation']['country']:'';
-        }
-        else if(isset($companiesList['filterLocation']) && request()?->query('location', '') !== '')
-        {
-            $locationValue = $companiesList['filterLocation']?$companiesList['filterLocation']['short_name']:'';
-        }
+            if(isset($companiesList['filterLocation']) && request()?->query('cid', '') !== '' )
+            {
+                $locationValue = $companiesList['filterLocation']?$companiesList['filterLocation']['city'].", ".$companiesList['filterLocation']['state'].", ".$companiesList['filterLocation']['country']:'';
+            }
+            else if(isset($companiesList['filterLocation']) && request()?->query('sid', '') !== '')
+            {
+                $locationValue = $companiesList['filterLocation']?$companiesList['filterLocation']['state'].", ".$companiesList['filterLocation']['country']:'';
+            }
+            else if(isset($companiesList['filterLocation']) && request()?->query('location', '') !== '')
+            {
+                $locationValue = $companiesList['filterLocation']?$companiesList['filterLocation']['short_name']:'';
+            }
     @endphp
     <div data-category-id="{{$menu['category_id']}}" data-type="{{$type}}"
          data-id="{{($type==='industry')?$menu['industry_id']:$locationParentFocusId}}"
