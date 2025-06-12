@@ -1,3 +1,6 @@
+<?php
+use Carbon\Carbon;
+?>
 @section('introduction')
     <div class="page-introduction">
         @if ($menu['heading_description'])
@@ -16,13 +19,10 @@
             @if ($menu['heading_description'])
                 <div @class(['introduction-text', 'mini-content' => (strlen($description) > 650)])>{!! $menu['heading_description'] !!}</div>
                 @if(strlen($description) > 145)
-                    <button type="button" class="read-more-intro" aria-label="Toggle expanded description" aria-expanded="false">Read more
-                        <svg width="10px" height="6px" viewBox="0 0 10 6" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-                            <path stroke="#3a7af3" stroke-width="2" d="M9 1L5 5 1 1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
+                    <button type="button" class="read-more-intro" aria-label="Toggle expanded description" aria-expanded="false">Read more</button>
                 @endif
             @endif
+                <div class="last_update">Rankings updated: {{ Carbon::parse($companiesList['last_update'] ?? now())->format('M j, Y') }}</div>
             </div>
     </div>
 @endsection

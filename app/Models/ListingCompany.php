@@ -14,6 +14,7 @@ class ListingCompany extends App
         'company_name',
         'slug',
         'total_employees',
+        'total_portfolio',
         'hourly_rate',
         'company_pic',
         'tagline',
