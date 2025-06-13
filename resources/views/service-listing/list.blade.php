@@ -11,6 +11,11 @@
             @yield('serviceListHeader')
             <div class="directory-list">
                 <meta content="{{ $companiesList['total'] }}" itemprop="numberOfItems" />
+                @if( isset( $menu['subtitle_text'] ) )
+                    <h2>{{ $menu['subtitle_text'] }}</h2>
+                @elseif( isset( $menu['h2'] ) )
+                    <h2>{{ $menu['h2'] }}</h2>
+                @endif
                 @if(isset($companiesList) && !empty($companiesList['data']))
                     <ul class="firm-directory-list">
                         @foreach ($companiesList['data'] as $company)

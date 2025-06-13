@@ -54,7 +54,7 @@
                 <meta itemprop="reviewCount" content="{{ $company->total_reviews }}"/>
                 <span class="rating-star-container-base"><span class="rating-star-container"style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span></span>
                 <span class="bar"></span>
-                <a href="{{ (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'javascript:' : $company->profile_url . '#reviews' }}"
+                <a href="{{ (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'javascript:' : $company->profile_url . '#review_analytics' }}"
                    {!! (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'class="js-modal-overlay-open"' : 'target="_blank" class="visit-profile"' !!} title="See {{ $company->company_name }} Reviews" aria-label="See {{ $company->company_name }} Reviews">{{ $company->total_reviews }} {{ Str::plural('Review', $company->total_reviews) }}</a>
                 @if($company->total_portfolio > 0)
                 <span class="bar"></span>
