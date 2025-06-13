@@ -228,7 +228,7 @@
                                 </h3>
                                 <div class="article-short-description">
                                     <p>
-                                        {!! $research->listing_description !!} ... <a href="{{ route('research.view', ['slug' => $research->slug]) }}">Read more</a>
+                                        {!! $research->listing_description !!} ... <a href="{{ route('research.view', ['slug' => $research->slug]) }}">Read research article</a>
                                     </p>
                                 </div>
                             </div>
