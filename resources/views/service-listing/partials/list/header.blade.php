@@ -16,27 +16,12 @@
     @endphp
 @endif
 @section('serviceListHeader')
-    <div class="list-header">
-        @if( isset( $menu['subtitle_text'] ) )
-            <h2>{{ $menu['subtitle_text'] }}</h2>
-        @elseif( isset( $menu['h2'] ) )
-            <h2>{{ $menu['h2'] }}</h2>
+    <div class="firms-filter">
+        @if($totalSelectedFilters > 0)
+            <button type="button" class="show-filter applied-filter">Applied Filter</button>
+        @else
+            <button type="button" class="show-filter">Filter</button>
         @endif
-
-        <div class="firms-filter">
-            @if($totalSelectedFilters > 0)
-                <button type="button" class="show-filter applied-filter">Applied Filter</button>
-            @else
-                <button type="button" class="show-filter">Filter</button>
-            @endif
-            <span content="{{$total_firms}}" itemprop="numberOfItems" class="total-firms">{!! $totalFirms !!}</span>
-        </div>
+        <span content="{{$total_firms}}" itemprop="numberOfItems" class="total-firms">{!! $totalFirms !!}</span>
     </div>
-{{--    @push('inline_js')--}}
-{{--        $(document).on('click', '.show-filter', function () {--}}
-{{--            $('.filter-section,.filter-overlay').show();--}}
-{{--            $(this).addClass('hide');--}}
-{{--            $('.close-filter').removeClass('hide');--}}
-{{--        });--}}
-{{--    @endpush--}}
 @endsection
