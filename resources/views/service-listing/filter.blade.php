@@ -23,11 +23,11 @@
                     </div>
                     @php
                         $categoryName = $categoryList[$menu['category_id']];
-                        if($type !== 'country' &&  $type !== 'state'  && $type !== 'city')
+                        if($type !== 'country' &&  $type !== 'state'  && $type !== 'city' && $type !== 'industry')
                         {
                             $categoryName = $menu['name'];
                         }
-                        if($menu['parent_focus_id'] > 0 && ($type === 'country' ||  $type === 'state' || $type === 'city'))
+                        if($menu['parent_focus_id'] > 0 && ($type === 'country' ||  $type === 'state' || $type === 'city' || $type === 'industry'))
                         {
                              if($menu['parent_focus_id'] === 99)
                                  $categoryName = 'SEO';
