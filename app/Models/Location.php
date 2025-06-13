@@ -334,6 +334,7 @@ class Location extends App
             ->locations()
             ->where('country_name', '!=', '')
             ->where('street', '!=', '')
+            ->where('is_primary', 1)
             ->with(['province', 'town'])
             ->get();
     }
