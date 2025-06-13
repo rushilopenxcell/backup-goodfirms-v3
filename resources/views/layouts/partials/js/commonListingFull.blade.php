@@ -4,7 +4,8 @@
     }
     function generateFilterUrl(pURL = '') {
         let url = window.location.href.split('?')[0];
-        let furl = url;
+        //let furl = url;
+        let furl = window.location.href;
         let sortBy = $('.filter-head-sort-by ul li>a.active, .sort-by-filter ul li>a.active').attr('data-sort');
         let flag = false;
 
