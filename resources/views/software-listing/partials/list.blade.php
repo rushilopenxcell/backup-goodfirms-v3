@@ -13,13 +13,15 @@
 @section('softwareList')
     <section id="firms" class="firms-wrapper" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
         <div class="container">
-            @yield('softwareListHeader')
+
 
             <div class="firm-container">
                 @yield('softwareFilter')
                 <div class="directory-list">
+                    @yield('softwareListHeader')
                     @if(isset($softwares) && !$softwares->isEmpty())
                         <meta content="<?= $softwares->total() ?>" itemprop="numberOfItems" />
+                        <h2>{{ $softwareCategory->h2 }}</h2>
                         <ul class="firm-directory-list">
                             @foreach($softwares as $software)
                                 @include('software-listing.partials.part.list.software-detail', ['software' => $software])
