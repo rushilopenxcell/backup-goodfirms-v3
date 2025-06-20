@@ -179,6 +179,9 @@ class ServiceListingController extends Controller
      */
     public function listing(string $categorySlug, string $slug = '', string $childSlug = ''): Factory|\Illuminate\Contracts\View\View|View|Application|Redirector|RedirectResponse|null
     {
+        if ($slug === '0' || $childSlug === '0') {
+            abort(404); // Return a 404
+        }
         $menu = Menu::with('section:id,slug');
         $condition = [['slug', $categorySlug], ['tab', 'directory'], ['is_active', true], ['is_hide', false]];
 
