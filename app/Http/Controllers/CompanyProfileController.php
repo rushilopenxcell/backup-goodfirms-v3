@@ -23,6 +23,11 @@ class CompanyProfileController extends Controller
             return Redirect::to('/company/' . strtolower($slug), 301);
         }
 
+        $trimmedSlug = trim($slug);
+        if ($trimmedSlug !== $slug) {
+            abort(404, 'Company Profile Not Found');
+        }
+
         if (!$slug) {
             abort(404, 'Company Profile Not Found');
         }
