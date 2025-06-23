@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Blog;
 use App\Models\BlogType;
 use App\Models\Category;
+use App\Models\InsightsCompany;
 use App\Support\Mailgun;
 use Illuminate\Http\Request;
 use App\Models\ResearchPartner;
@@ -174,8 +175,8 @@ class ResearchesController extends Controller
 
         $metaTitle = $research->meta_title;
         $metaDescription = $research->meta_description;
-
-        return view($view, compact('research', 'recentResearches', 'metaTitle', 'metaDescription'));
+        $insightsCompanies = InsightsCompany::getCompanyList();
+        return view($view, compact('research', 'recentResearches', 'metaTitle', 'metaDescription','insightsCompanies'));
     }
 
     public function subscribe(ResearchSubscriptionRequest $request): JsonResponse|Redirector|RedirectResponse|Application

@@ -7,7 +7,7 @@
     <div itemscope itemtype="https://schema.org/Article">
     @yield('researchHeader')
     <main class="article-content-wrapper">
-        <div class="outer-container">
+        <div class="outer-container banner-outer-container">
             <div class="container">
                 <div class="article-content nofollow" itemprop="description">
                     {!! $research->detail_description !!}
@@ -28,6 +28,42 @@
                         Share this article
                         <button type="button" class="sharing-button">Share</button>
                     </div>
+                </div>
+            </div>
+            <div class="article-sponsor-banner">
+                @if(!empty($insightsCompanies))
+                    <div class="article-sponsor-companies">
+                        <h3>Top Companies</h3>
+                        <ul class="provider-list">
+                            @foreach ($insightsCompanies as $companyKey => $company)
+                                <li class="firm-provider-section">
+                                    <a title="{{ $company['company']['company_name'] }}" href="{{ $company['company']['profile_url'] }}">
+                                        <div class="firm-provider">
+                                            <div class="provider-logo">
+                                                <img property="image" loading="lazy" alt="{{ $company['company']['company_name'] }}" data-src="{{ $company['company']['listing_logo'] }}" class="lazy" width="36" height="36" />
+                                            </div>
+                                            <div class="provider-info">
+                                                <h4>{{ $company['company']['company_name'] }}</h4>
+                                                <div class="review-wrapper">
+                                                    <span class="review-rating">{{ number_format($company['company']['final_average_rating'], 1, '.', '') }}</span>
+                                                    <span class="rating-star-container-base">
+                                                        <span class="rating-star-container" style="width: {{ ($company['company']['final_average_rating'] * 100) / 5 }}%"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+                <div class="pro-banner">
+                    <div class="banner-img">
+                        <img data-src="http://assets.goodfirms.co/static/recommends-goodFirms-pro.svg" alt="Leaders Matrix Banner Graph" class="" width="190px" height="139px" src="http://assets.goodfirms.co/static/recommends-goodFirms-pro.svg">
+                    </div>
+                    <p>Pro members win more clients, faster - Join <strong>GoodFirms Pro</strong> now.</p>
+                    <a class="banner-link" href="{{ route('static.goodfirms-pro') }}">Upgrade Now</a>
                 </div>
             </div>
         </div>

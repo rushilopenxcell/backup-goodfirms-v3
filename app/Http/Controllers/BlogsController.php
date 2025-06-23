@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Blog;
+use App\Models\InsightsCompany;
 use App\Models\Topic;
 use App\Models\BlogView;
 use App\Models\Category;
@@ -197,11 +198,12 @@ class BlogsController extends Controller
         $metaDescription = $blog->meta_description;
         $metaKeywords = $blog->meta_keywords;
 
+
         if($request->route()?->parameter('amp', '') === 'amp') {
             return view('blogs.view-amp', compact('blog', 'metaTitle', 'metaDescription', 'metaKeywords'));
         }
-
-        return view('blogs.view', compact('blog', 'similarBlogs', 'metaTitle', 'metaDescription', 'metaKeywords'));
+        $insightsCompanies = InsightsCompany::getCompanyList();
+        return view('blogs.view', compact('blog', 'similarBlogs', 'metaTitle', 'metaDescription', 'metaKeywords','insightsCompanies'));
     }
 
     public function viewLog($slug): JsonResponse
