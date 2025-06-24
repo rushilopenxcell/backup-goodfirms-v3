@@ -84,19 +84,31 @@ class EventComposer
 
             if ($controller === 'BlogsController' && $action === 'view') {
                 $pageViseEvent = "
-                    $(document).on('click', 'a.banner-event', function () {
-                        gtag('event', 'SEMRush Banner Advertising - Blog', {
-                            'event_category': 'SEMRush Banner Advertising - Blog',
-                            'event_label': 'SEMRush Advertising - Blog'
+                     $(document).on('click', '.article-sponsor-companies a', function () {
+                        gtag('event', 'Top Companies - Blog', {
+                            'event_category': 'Profile_Visits',
+                            'event_label': $(this).attr('title')
+                        });
+                    });
+                    $(document).on('click', '.pro-banner a', function () {
+                        gtag('event', 'Join GoodFirms Pro - Blog', {
+                            'event_category': 'Join GoodFirms Pro - Blog',
+                            'event_label': 'Join GoodFirms Pro - Blog'
                         });
                     });";
             }
             else if ($controller === 'ResearchesController' && $action === 'view') {
                 $pageViseEvent = "
-                    $(document).on('click', 'a.banner-event', function () {
-                        gtag('event', 'SEMRush Banner Advertising - Research', {
-                            'event_category': 'SEMRush Banner Advertising - Research',
-                            'event_label': 'SEMRush Advertising - Research'
+                    $(document).on('click', '.article-sponsor-companies a', function () {
+                        gtag('event', 'Top Companies - Resources', {
+                            'event_category': 'Profile_Visits',
+                            'event_label': $(this).attr('title')
+                        });
+                    });
+                    $(document).on('click', '.pro-banner a', function () {
+                        gtag('event', 'Join GoodFirms Pro - Resources', {
+                            'event_category': 'Join GoodFirms Pro - Resources',
+                            'event_label': 'Join GoodFirms Pro - Resources'
                         });
                     });";
             }

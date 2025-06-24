@@ -37,7 +37,7 @@
                         <ul class="provider-list">
                             @foreach ($insightsCompanies as $companyKey => $company)
                                 <li class="firm-provider-section">
-                                    <a title="{{ $company['company']['company_name'] }}" href="{{ $company['company']['profile_url'] }}">
+                                    <a target="_blank" title="{{ $company['company']['company_name'] }}" href="{{ $company['company']['profile_url'] }}">
                                         <div class="firm-provider">
                                             <div class="provider-logo">
                                                 <img property="image" loading="lazy" alt="{{ $company['company']['company_name'] }}" data-src="{{ $company['company']['listing_logo'] }}" class="lazy" width="36" height="36" />
@@ -60,10 +60,10 @@
                 @endif
                 <div class="pro-banner">
                     <div class="banner-img">
-                        <img data-src="http://assets.goodfirms.co/static/recommends-goodFirms-pro.svg" alt="Leaders Matrix Banner Graph" class="" width="190px" height="139px" src="http://assets.goodfirms.co/static/recommends-goodFirms-pro.svg">
+                        <img data-src="http://assets.goodfirms.co/static/img/join-goodfirms-pro-now.svg" alt="Join GoodFirms Pro" loading="lazy" class="lazy" property="image" width="191px" height="116px" src="" />
                     </div>
-                    <p>Pro members win more clients, faster - Join <strong>GoodFirms Pro</strong> now.</p>
-                    <a class="banner-link" href="{{ route('static.goodfirms-pro') }}">Upgrade Now</a>
+                    <p>Upgrade to <strong>GoodFirms Pro</strong>, attract clients and grow fast</p>
+                    <a class="banner-link" target="_blank" href="{{ route('static.goodfirms-pro') }}">Join Pro Now</a>
                 </div>
             </div>
         </div>
