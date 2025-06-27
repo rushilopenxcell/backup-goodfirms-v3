@@ -1175,7 +1175,7 @@ return [
                 'California' => url('directory/state/top-digital-marketing-companies/social-media-marketing/california'),
                 'New York' => url('directory/state/top-digital-marketing-companies/social-media-marketing/new-york'),
                 'New Jersey' => url('directory/state/top-digital-marketing-companies/social-media-marketing/new-jersey'),
-                'Texas' => url('directory/state/top-digital-marketing-companies/social-media-marketing/texas%5C'),
+                'Texas' => url('directory/state/top-digital-marketing-companies/social-media-marketing/texas'),
                 'Virginia' => url('directory/state/top-digital-marketing-companies/social-media-marketing/virginia'),
                 'Illinois' => url('directory/state/top-digital-marketing-companies/social-media-marketing/illinois'),
                 'Arizona' => url('directory/state/top-digital-marketing-companies/social-media-marketing/arizona'),
