@@ -13,24 +13,32 @@
                                             $parentMenuLink = url($menu['url']);
                                         } else {
                                             $parentMenuLink = url($menu['category_slug']);
-                                            if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
+                                            if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID'), true))
                                                 $parentMenuLink = url($menu['tab'] . '/' . $menu['section']['slug'] . '/' . $menu['category_slug']);
                                         }
                                     @endphp
                                     @if(isset($sectionMenuList[$menu['category_id']]))
                                         @if($menu['category_slug'] !== 'mobile-app-design-companies')
-                                            <li class="{{ $key == 0? "active" : "" }}" id="{{ $menu['category_slug'] }}-parent" data-testId="{{ $menu['category_id'] }}">
-                                                <a class="explore-title" data-id="{{ $menu['category_slug'] }}" d-href="{{ $parentMenuLink }}">{{ $menu['name'] }}</a>
+                                            <li class="{{ $key === 0? "active" : "" }}"
+                                                id="{{ $menu['category_slug'] }}-parent"
+                                                data-testId="{{ $menu['category_id'] }}">
+                                                <a class="explore-title" data-id="{{ $menu['category_slug'] }}"
+                                                   d-href="{{ $parentMenuLink }}">{{ $menu['name'] }}</a>
                                             </li>
                                         @endif
                                     @else
-                                        <li class="{{ $key === 0 ? "active" : "" }}" id="{{ $menu['category_slug'] }}-parent" data-testId="{{ $menu['category_id'] }}">
-                                            <a class="explore-title" href="{{ $parentMenuLink }}">{{ $menu['name'] }}</a>
+                                        <li class="{{ $key === 0 ? "active" : "" }}"
+                                            id="{{ $menu['category_slug'] }}-parent"
+                                            data-testId="{{ $menu['category_id'] }}">
+                                            <a class="explore-title" target="_blank"
+                                               href="{{ $parentMenuLink }}">{{ $menu['name'] }}</a>
                                         </li>
                                     @endif
                                 @else
-                                    <li class="{{ $key === 0 ? "active" : "" }}" id="{{ $menu['slug'] }}-parent" data-testId="{{ $menu['category_id'] }}">
-                                        <a class="explore-title" data-id="{{ $menu['slug'] }}" d-href="{{ (array_key_exists('url', $menu) && !empty($menu['url'])) ? url($menu['url']) : url($menu['slug']) }}">{{ $menu['name'] }}</a>
+                                    <li class="{{ $key === 0 ? "active" : "" }}" id="{{ $menu['slug'] }}-parent"
+                                        data-testId="{{ $menu['category_id'] }}">
+                                        <a class="explore-title" data-id="{{ $menu['slug'] }}"
+                                           d-href="{{ (array_key_exists('url', $menu) && !empty($menu['url'])) ? url($menu['url']) : url($menu['slug']) }}">{{ $menu['name'] }}</a>
                                     </li>
                                 @endif
                             @endforeach
@@ -45,18 +53,18 @@
                                     $parentMenuLink = url($menu['url']);
                                 } else {
                                     $parentMenuLink = url($menu['category_slug']);
-                                    if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
+                                    if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID'), true))
                                         $parentMenuLink = url($menu['tab'] . '/' . $menu['section']['slug'] . '/' . $menu['category_slug']);
                                 }
                             @endphp
-                            @if($menu['is_parent'] == 1)
+                            @if($menu['is_parent'] === 1)
                                 @if(isset($sectionMenuList[$menu['category_id']]))
                                     <div id="{{ $menu['slug'] }}"
-                                         class="explore-page-container {{ $key == 0? "" : "hide" }}">
+                                         class="explore-page-container {{ $key === 0? "" : "hide" }}">
                                         <div class="explore-page-in">
                                             <button type="button" class="tablet-explore-menu">Categories</button>
-                                            <a href="{{ $parentMenuLink }}">{{ $menu['name'] }}</a>
-                                            <a href="{{ $parentMenuLink }}" class="view-all-menu">View all
+                                            <a href="{{ $parentMenuLink }}" target="_blank">{{ $menu['name'] }}</a>
+                                            <a href="{{ $parentMenuLink }}" target="_blank" class="view-all-menu">View all
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="7" height="10">
                                                     <path d="M.347 8.694L1.5 9.847 6.347 5 1.5.153.347 1.306 4.041 5z"
                                                           fill="#3a7af3"/>
@@ -74,14 +82,14 @@
                                             $sectionSize = sizeof($tmpSection);
                                             $temp = $others = $lastField = $countryField = $stateFields = $cityFields = array();
                                             foreach ($tmpSection as $n_key => $val) {
-                                                if($val == 'Countries' || $val == 'States' || $val == 'Cities' || $val == 'Country' || $val == 'State' || $val == 'City' || $val == 'Others' || $val == 'Other') {
-                                                    if($val == 'Countries' || $val == 'Country') {
+                                                if($val === 'Countries' || $val === 'States' || $val === 'Cities' || $val === 'Country' || $val === 'State' || $val === 'City' || $val === 'Others' || $val === 'Other') {
+                                                    if($val === 'Countries' || $val === 'Country') {
                                                         $countryField[$n_key] =$val;
-                                                    } else if($val == 'States' || $val == 'State') {
+                                                    } else if($val === 'States' || $val === 'State') {
                                                         $stateFields[$n_key] =$val;
-                                                    } else if($val == 'Cities' || $val == 'City') {
+                                                    } else if($val === 'Cities' || $val === 'City') {
                                                         $cityFields[$n_key] =$val;
-                                                    } else if($val == 'Others' || $val == 'Other') {
+                                                    } else if($val === 'Others' || $val === 'Other') {
                                                         $others[$n_key] =$val;
                                                     }
                                                 } else
@@ -91,7 +99,7 @@
                                         @endphp
                                         @foreach($tmpSection as $secKey => $section)
                                             <div
-                                                class="result-section {{$secKey == array_key_first($tmpSection) ? "open": ""}}">
+                                                class="result-section {{$secKey === array_key_first($tmpSection) ? "open": ""}}">
                                                 <div class="result-section-title collapse">
                                                     <div class="tab-content-list-title"
                                                          data-tab="{{ strtolower($section) }}">{{ $section }}
@@ -122,11 +130,11 @@
                                                                         if(array_key_exists('url', $childMenu) && !empty($childMenu['url'])) {
                                                                             $childMenuLink = url($childMenu['url']);
                                                                         } else {
-                                                                            if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_SHORT_URL_CATEGORY_ID')))
+                                                                            if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_SHORT_URL_CATEGORY_ID'), true))
                                                                                 $childMenuLink = url($childMenu['category_slug'] . '/' . $childMenu['slug']);
-                                                                            else if (in_array($childMenu['focus_id'], \Illuminate\Support\Facades\Config::get('global.SEO_SHORT_MENU_URL_ID')))
+                                                                            else if (in_array($childMenu['focus_id'], \Illuminate\Support\Facades\Config::get('global.SEO_SHORT_MENU_URL_ID'), true))
                                                                                 $childMenuLink = url($childMenu['slug']);
-                                                                            else if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID')))
+                                                                            else if (in_array($menu['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID'), true))
                                                                                 $childMenuLink = url($menu['tab'] . '/' . $childMenu['section']['slug'] . '/' . $childMenu['category_slug'] . '/' . $childMenu['slug']);
                                                                             else
                                                                                 $childMenuLink = url($childMenu['category_slug'] . '/' . $childMenu['slug']);
@@ -134,7 +142,7 @@
                                                                         $l3MenuFlag = isset($child_results[$childMenu['focus_id']]);
                                                                     @endphp
                                                                     <li class="{{ $l3MenuFlag ? "level-3-menu" : "" }}">
-                                                                        <a href="{{ $childMenuLink }}">{{ $childMenu['name'] }}</a>
+                                                                        <a target="_blank" href="{{ $childMenuLink }}">{{ $childMenu['name'] }}</a>
                                                                         @if($l3MenuFlag)
                                                                             <button type="button"
                                                                                     class="sub-menu-tab"></button>
@@ -156,20 +164,20 @@
                                                                                         <div class="lev_3_output">
                                                                                             <ul>
                                                                                                 @foreach($level3 as $item)
-                                                                                                    @if($item['section_id'] == $l3Section)
+                                                                                                    @if($item['section_id'] === $l3Section)
                                                                                                         @php
                                                                                                             if(array_key_exists('url', $item) && !empty($item['url'])) {
                                                                                                                 $url = url($item['url']);
                                                                                                             } else {
-                                                                                                                if(in_array($item['focus_id'], \Illuminate\Support\Facades\Config::get('global.SEO_SHORT_MENU_URL_ID')) || in_array($item['parent_focus_id'], \Illuminate\Support\Facades\Config::get('global.SEO_SHORT_MENU_URL_ID'))) {
+                                                                                                                if(in_array($item['focus_id'], \Illuminate\Support\Facades\Config::get('global.SEO_SHORT_MENU_URL_ID'), true) || in_array($item['parent_focus_id'], \Illuminate\Support\Facades\Config::get('global.SEO_SHORT_MENU_URL_ID'), true)) {
                                                                                                                     $url = 'https://www.goodfirms.co';
-                                                                                                                    if($item['tab'] == 'research')
+                                                                                                                    if($item['tab'] === 'research')
                                                                                                                         $url = url('/'.$item['tab']);
-                                                                                                                } else if(in_array($item['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID'))) {
+                                                                                                                } else if(in_array($item['category_id'], \Illuminate\Support\Facades\Config::get('global.OLD_MENU_LONG_URL_CATEGORY_ID'), true)) {
                                                                                                                     $url = url('/'.$item['tab'].'/'.$item['section']['slug'].'/'.$item['category_slug']);
                                                                                                                 } else {
                                                                                                                     $url = url('/'.$item['category_slug']);
-                                                                                                                    if($item['tab'] == 'research')
+                                                                                                                    if($item['tab'] === 'research')
                                                                                                                         $url = url('/'.$item['tab'].'/'.$item['category_slug']);
                                                                                                                 }
                                                                                                                 $url .= '/'.$item['parent_focus_slug'].'/'.$item['slug'];
@@ -177,7 +185,8 @@
                                                                                                         @endphp
 
                                                                                                         <li class="{{ ($counter > 8)? "hide" : "" }}">
-                                                                                                            <a href="{{ $url }}">{{  $item['name'] }}</a>
+                                                                                                            <a target="_blank" href="{{ $url }}"
+                                                                                                               target="_blank">{{  $item['name'] }}</a>
                                                                                                         </li>
                                                                                                         @php $counter++; @endphp
                                                                                                     @endif
@@ -218,7 +227,8 @@
                                                     <ul>
                                                         @foreach($industryMenu[$menu['category_id']] as $industry)
                                                             <li>
-                                                                <a href="{{ (array_key_exists('url', $industry) && !empty($industry['url'])) ? url($industry['url']) : url($industry['category_slug'] . '/' . $industry['slug']) }}">{{ $industry['name'] }}</a>
+                                                                <a target="_blank"
+                                                                   href="{{ (array_key_exists('url', $industry) && !empty($industry['url'])) ? url($industry['url']) : url($industry['category_slug'] . '/' . $industry['slug']) }}">{{ $industry['name'] }}</a>
                                                             </li>
                                                         @endforeach
                                                     </ul>
@@ -237,11 +247,14 @@
                                         $tmpSection = $sectionMenuList[$menu['focus_id']];
 									    $sectionSize = sizeof($tmpSection);
                                     @endphp
-                                    <div id="{{ $menu['slug'] }}" class="explore-page-container {{ $key === 0 ? "" : "hide" }}">
+                                    <div id="{{ $menu['slug'] }}"
+                                         class="explore-page-container {{ $key === 0 ? "" : "hide" }}">
                                         <div class="explore-page-in">
                                             <button type="button" class="tablet-explore-menu">Categories</button>
-                                            <a href="{{ (array_key_exists('url', $menu) && !empty($menu['url'])) ? url($menu['url']) : url($menu['slug']) }}">{{ $menu['name'] }}</a>
-                                            <a href="{{ (array_key_exists('url', $menu) && !empty($menu['url'])) ? url($menu['url']) : url($menu['slug']) }}"
+                                            <a target="_blank"
+                                               href="{{ (array_key_exists('url', $menu) && !empty($menu['url'])) ? url($menu['url']) : url($menu['slug']) }}">{{ $menu['name'] }}</a>
+                                            <a target="_blank"
+                                               href="{{ (array_key_exists('url', $menu) && !empty($menu['url'])) ? url($menu['url']) : url($menu['slug']) }}"
                                                class="view-all-menu">View all
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="7" height="10">
                                                     <path d="M.347 8.694L1.5 9.847 6.347 5 1.5.153.347 1.306 4.041 5z"
@@ -255,7 +268,8 @@
                                                    class="hunt">
                                         </div>
                                         @foreach($tmpSection as $secKey => $section)
-                                            <div class="result-section {{$secKey === array_key_first($tmpSection) ? "open": ""}}">
+                                            <div
+                                                class="result-section {{$secKey === array_key_first($tmpSection) ? "open": ""}}">
                                                 <div class="result-section-title">
                                                     <div class="tab-content-list-title"
                                                          data-tab="{{ strtolower($section) }}">{{ $section }}
@@ -283,7 +297,8 @@
                                                             @foreach($tmpChild as $childMenu)
                                                                 @if($childMenu['section_id'] === $secKey)
                                                                     <li>
-                                                                        <a href="{{ (array_key_exists('url', $childMenu) && !empty($childMenu['url'])) ? url($childMenu['url']) : url($childMenu['parent_focus_slug'] . '/' . $childMenu['slug']) }}">{{ $childMenu['name'] }}</a>
+                                                                        <a target="_blank"
+                                                                           href="{{ (array_key_exists('url', $childMenu) && !empty($childMenu['url'])) ? url($childMenu['url']) : url($childMenu['parent_focus_slug'] . '/' . $childMenu['slug']) }}">{{ $childMenu['name'] }}</a>
                                                                     </li>
                                                                 @endif
                                                             @endforeach
