@@ -351,7 +351,7 @@ return [
         'name' => 'IT Services',
         'sections' => [
             'Services' => [
-                'Cyber Security' => url('it-services/cybersecurity-companies'),
+                'Cyber Security' => url('it-services/cyber-security'),
                 'Data Recovery' => url('it-services/data-recovery'),
                 'Database Administration' => url('it-services/database-administration'),
                 'IT Consulting' => url('it-services/it-consulting'),
