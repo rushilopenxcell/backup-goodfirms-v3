@@ -30,7 +30,7 @@
                                         <li class="{{ $key === 0 ? "active" : "" }}"
                                             id="{{ $menu['category_slug'] }}-parent"
                                             data-testId="{{ $menu['category_id'] }}">
-                                            <a class="explore-title" target="_blank"
+                                            <a class="explore-title" 
                                                href="{{ $parentMenuLink }}">{{ $menu['name'] }}</a>
                                         </li>
                                     @endif

@@ -4,6 +4,11 @@
 @section('profile-sections')
     @yield('profile-sections-overview')
 
+    @if($featuredCompany)
+        @include('company-profile.partials.sections.featured-company')
+        @yield('profile-sections-featured-company')
+    @endif
+
     @if($featuredReview)
         @include('company-profile.partials.sections.featured-review')
         @yield('profile-sections-featured-review')
