@@ -904,6 +904,27 @@ class EventComposer
                             'event_label': $('.profile-header-wrap .profile-header-title').text().trim(),
                             'event_id': $('main.firm-profile').data('profile-id')
                         });
+                    });
+                    $(document).on('click', '.featured-company a.featured-visit-website', function () {
+                        gtag('event', 'Company Profile Page - Featured Companies - Visit Website', {
+                            'event_category': 'Featured_Website_Visits',
+                            'event_label': $(this).parents('.featured-company').attr('entity-name'),
+                            'event_id': $(this).parents('.featured-company').attr('entity-id')
+                        });
+                    });
+                    $(document).on('click', '.featured-company a.featured-visit-profile-name', function () {
+                        gtag('event', 'Company Profile Page - Featured Companies - Company Name To Profile', {
+                            'event_category': 'Featured_Profile_Visits',
+                            'event_label': $(this).parents('.featured-company').attr('entity-name'),
+                            'event_id': $(this).parents('.featured-company').attr('entity-id')
+                        });
+                    });
+                    $(document).on('click', '.featured-company a.featured-visit-profile', function () {
+                        gtag('event', 'Company Profile Page - Featured Companies - Review To Profile', {
+                            'event_category': 'Featured_Profile_Visits',
+                            'event_label': $(this).parents('.featured-company').attr('entity-name'),
+                            'event_id': $(this).parents('.featured-company').attr('entity-id')
+                        });
                     });";
             }
             else if ($controller === 'SoftwareController' && $action === 'view') {

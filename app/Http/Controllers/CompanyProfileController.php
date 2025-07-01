@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Middleware\CheckSSO;
 use App\Models\Menu;
+use App\Models\ProfileFeaturedCompany;
 use Illuminate\Contracts\View\View;
 use App\Models\CompanyDetailProfile;
 use Illuminate\Http\RedirectResponse;
@@ -49,7 +50,7 @@ class CompanyProfileController extends Controller
             }
         }
 
-        $featuredReview = $mainCategoryMenuURL = null;
+        $featuredReview = $mainCategoryMenuURL = $featuredCompany = null;
         if(!request()?->ajax()) {
             $mainCategoryMenuURL = Menu::mainCategoryMenuURL();
             if ($company->is_pro_member) {
@@ -57,6 +58,11 @@ class CompanyProfileController extends Controller
                 if ($featuredReview) {
                     $featuredReview = $featuredReview->with('categories:id,name')->first();
                 }
+
+            }
+            if (!$company->is_pro_member && $company->sponsor_type === 0) {
+                $normalSoftwareIds = data_get($company->service_focus, '*.id');
+                $featuredCompany = ProfileFeaturedCompany::getCompanyList($normalSoftwareIds);
             }
         }
 
@@ -71,7 +77,7 @@ class CompanyProfileController extends Controller
 
         ['metaTitle' => $metaTitle, 'metaDescription' => $metaDescription] = $this->getCompanyMetaDetails($company);
 
-        return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'metaTitle', 'metaDescription','mainCategoryMenuURL'));
+        return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'metaTitle', 'metaDescription','mainCategoryMenuURL','featuredCompany'));
     }
 
     protected function getReviews(CompanyDetailProfile $company): array
