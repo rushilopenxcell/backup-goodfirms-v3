@@ -10,28 +10,46 @@
         <div class="outer-container banner-outer-container">
             <div class="container">
                 <div class="schema-meta">
-                    <link itemprop="mainEntityOfPage" href="/blog/{{ $blog->slug }}"/>
+
                     <meta itemprop="headline" content="{{ $blog->title }}"/>
                     <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
                         <meta itemprop="url" content="{{ asset_url('blog/'. $blog->image, true) }}">
                         <meta itemprop="width" content="700">
                         <meta itemprop="height" content="390">
                     </div>
+                    @if(!empty($blog->author))
+                        <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+                            <meta itemprop="name" content="{{ $blog->author }}">
+                            <meta itemprop="url" content="{{ url('/') }}" />
+                        </div>
+                    @else
+                        <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+                            <meta itemprop="name" content="GoodFirms">
+                            <meta itemprop="url" content="{{ url('/') }}" />
+                        </div>
+                    @endif
                     <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+                        <meta itemprop="name" content="GoodFirms">
                         <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
                             <meta itemprop="url" content="https://assets.goodfirms.co/images/goodfirms.png">
                             <meta itemprop="width" content="30">
                             <meta itemprop="height" content="150">
                         </div>
+                    </div>
+                    <meta itemprop="datePublished" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($blog->publish_date))  }}"/>
+                    <meta itemprop="dateModified" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($blog->modified_blog))  }}"/>
+
+                    <div itemprop="copyrightHolder" itemscope itemtype="https://schema.org/Organization">
                         <meta itemprop="name" content="GoodFirms">
                     </div>
-                    <meta itemprop="dateModified" content="{{ date('Y-m-d', strtotime($blog->updated))  }}"/>
-                    <div itemprop="author" itemscope itemtype="https://schema.org/Person">
-                        <meta itemprop="name" content="GoodFirms">
+                    <div itemprop="mainEntityOfPage" itemscope itemtype="https://schema.org/WebPage">
+                        <meta itemprop="url" content="{{url()->current()}}"/>
                     </div>
+                    <meta itemprop="wordCount" content="{{$blog->description_count}}"/>
+                    <meta itemprop="abstract" content="{{ $blog->meta_description }}"/>
                 </div>
-                <div class="blog-content nofollow" itemprop="description">
-                    {!! $blog->detail_description !!}
+                <div class="blog-content nofollow" >
+                    <div class="nofollow" itemprop="articleBody"> {!! $blog->detail_description !!}</div>
                     <div class="content-bottom-share">
                         Share this article
                         <button type="button" class="sharing-button">Share</button>
@@ -79,6 +97,25 @@
     </main>
     @yield('author')
     @yield('similarBlog')
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org/",
+            "@type": "Article",
+            "url": "{{url()->current()}}",
+            "headline": "{{ $blog->title }}",
+            "image": "{{ asset_url('blog/'. $blog->image, true) }}",
+            "abstract": "{{ $blog->meta_description }}",
+            "datePublished": "{{ date('Y-m-d\TH:i:s\Z', strtotime($blog->publish_date))  }}",
+            "dateModified": "{{ date('Y-m-d\TH:i:s\Z', strtotime($blog->modified_blog))  }}",
+            "inLanguage": "en",
+            "author": {
+                "@type": "Person",
+                "name": "{{ !empty($blog->author)?$blog->author:'GoodFirms' }}",
+                "url": "{{ url('/') }}"
+            }
+
+        }
+    </script>
 @endsection
 
 @section('css')

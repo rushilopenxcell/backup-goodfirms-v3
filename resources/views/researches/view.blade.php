@@ -4,26 +4,58 @@
 @include('researches.partials.author')
 
 @section('content')
-    <div itemscope itemtype="https://schema.org/Article">
+    <div  itemscope itemtype="https://schema.org/BlogPosting">
     @yield('researchHeader')
+    <div class="schema-meta">
+
+            <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
+                <meta itemprop="url" content="{{ asset_url('blog/' . rawurlencode($research->banner), true) }}">
+                <meta itemprop="width" content="700">
+                <meta itemprop="height" content="390">
+            </div>
+            <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+                <meta itemprop="name" content="{{ $research->author }}">
+                <meta itemprop="url" content="{{ url('/') }}" />
+            </div>
+
+            <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+                <meta itemprop="name" content="GoodFirms">
+                <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+                    <meta itemprop="url" content="https://assets.goodfirms.co/images/goodfirms.png">
+                    <meta itemprop="width" content="30">
+                    <meta itemprop="height" content="150">
+                </div>
+            </div>
+            <meta itemprop="datePublished" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($research->created))  }}"/>
+            <meta itemprop="dateModified" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($research->modified_blog))  }}"/>
+
+            <div itemprop="copyrightHolder" itemscope itemtype="https://schema.org/Organization">
+                <meta itemprop="name" content="GoodFirms">
+            </div>
+            <div itemprop="mainEntityOfPage" itemscope itemtype="https://schema.org/WebPage">
+                <meta itemprop="url" content="{{url()->current()}}"/>
+            </div>
+            <meta itemprop="wordCount" content="{{$research->description_count}}"/>
+            <meta itemprop="abstract" content="{{ $research->meta_description }}"/>
+        </div>
     <main class="article-content-wrapper">
         <div class="outer-container banner-outer-container">
             <div class="container">
-                <div class="article-content nofollow" itemprop="description">
-                    {!! $research->detail_description !!}
-                    @isset($research->pdf)
-                        @include('researches.partials.pdf-download-form')
-                        @yield('pdfDownloadForm')
-                    @endisset
-
-                    @if($research->popuptitle && $research->popupdesc)
-                        <div class="openPopupModal">
-                            <div class="popup-header">{{ $research->popuptitle }}</div>
-                            <div class="popup-body">{!! $research->popupdesc !!}</div>
-                            <div class="popup-arrow"></div>
-                        </div>
-                    @endif
-
+                <div class="article-content nofollow">
+                    <div class="nofollow" itemprop="articleBody">
+                        {!! $research->detail_description !!}
+                        @isset($research->pdf)
+                            @include('researches.partials.pdf-download-form')
+                            @yield('pdfDownloadForm')
+                        @endisset
+                        @if($research->popuptitle && $research->popupdesc)
+                            <div class="openPopupModal">
+                                <div class="popup-header">{{ $research->popuptitle }}</div>
+                                <div class="popup-body">{!! $research->popupdesc !!}</div>
+                                <div class="popup-arrow"></div>
+                            </div>
+                        @endif
+                    </div>
                     <div class="content-bottom-share">
                         Share this article
                         <button type="button" class="sharing-button">Share</button>
@@ -70,6 +102,25 @@
     </main>
     @yield('author')
     </div>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org/",
+            "@type": "Article",
+            "url": "{{url()->current()}}",
+                "headline": "{{ $research->title }}",
+                "image": "{{ asset_url('blog/' . rawurlencode($research->banner), true) }}",
+                "abstract": "{{ $research->meta_description }}",
+                "datePublished": "{{ date('Y-m-d\TH:i:s\Z', strtotime($research->created))  }}",
+                "dateModified": "{{ date('Y-m-d\TH:i:s\Z', strtotime($research->modified_blog))  }}",
+                "inLanguage": "en",
+                "author": {
+                    "@type": "Person",
+                    "name": "{{ $research->author }}",
+                    "url": "{{ url('/') }}"
+                }
+
+        }
+    </script>
     @if(isset($recentResearches) && !$recentResearches->isEmpty())
         @include('researches.partials.similar-researches')
         @yield('similarResearches')
