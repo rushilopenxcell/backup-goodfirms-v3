@@ -25,14 +25,10 @@
             </div>
             <div class="article-header">
                 <div class="article-header-info">
-                    <h1 itemprop="name">{{ $research->title }}</h1>
+                    <h1 itemprop="headline">{{ $research->title }}</h1>
                     <div class="article-publish-info">
                         <div class="article-publish">
-                            @if($research->slug === 'seo-pricing-plans' )
-                                <span>Updated on :</span>{{ date('F d, Y', strtotime($research->updated)) }}
-                            @else
-                                <span>Published on :</span>{{ date('F d, Y', strtotime($research->created)) }}
-                            @endif
+                            <span>Updated on :</span>{{ date('F d, Y', strtotime($research->modified_blog)) }}
                         </div>
                         <span class="separator"></span>
                         <div class="article-author-name">
@@ -41,8 +37,6 @@
                         <button type="button" class="sharing-button">Share</button>
                     </div>
                 </div>
-                <meta itemprop="publisher" content="{{ $research->author }}"/>
-                <meta content="{{ date('Y-m-d', strtotime($research->updated)) }}" itemprop="dateModified"/>
             </div>
         </div>
     </section>
