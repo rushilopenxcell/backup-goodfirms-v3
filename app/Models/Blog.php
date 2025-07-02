@@ -176,6 +176,32 @@ class Blog extends App
         return '';
     }
 
+    /**
+     * Get blog's description count.
+     * @return int
+     */
+    protected function getDescriptionCountAttribute(): int
+    {
+        if (!empty($this->description)) {
+        $cleanText = strip_tags($this->description);
+        return str_word_count($cleanText);
+        }
+        return 0;
+    }
+    /**
+     * Get blog's description time.
+     * @return int
+     */
+    protected function getDescriptionReadMinutesAttribute(): int
+    {
+        if (!empty($this->description)) {
+            $wordCount = $this->getDescriptionCountAttribute();
+            $minutes = ceil($wordCount / 200);
+            return (int)max(1, $minutes);
+        }
+        return 0;
+    }
+
     protected function getPictureAttribute(): string
     {
         if (!empty($this->image)) {
