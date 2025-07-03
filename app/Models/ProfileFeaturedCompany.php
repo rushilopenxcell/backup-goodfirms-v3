@@ -17,8 +17,8 @@ class ProfileFeaturedCompany extends App
             ->select( 'company_profile_id')
             ->distinct('company_profile_id')
             ->whereIn('category_id', $categoryIds)
-            ->inRandomOrder()
             ->limit(5)
+            ->orderBy('special', 'desc')
             ->get();
 
         return $companies->transform(function ($profileFeaturedCompany) { // Renamed for clarity
