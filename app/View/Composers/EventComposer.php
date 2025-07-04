@@ -828,6 +828,77 @@ class EventComposer
                            }
                        }
                     });
+
+                     // Utility to throttle function calls
+                    const throttle = (func, limit) => {
+                        let inThrottle;
+                        return function (...args) {
+                            if (!inThrottle) {
+                                requestAnimationFrame(() => {
+                                    func.apply(this, args);
+                                    inThrottle = true;
+                                    setTimeout(() => (inThrottle = false), limit);
+                                });
+                            }
+                        };
+                    };
+
+                    // Map to track elements that have already fired the gtag event
+                    const itemsFired = new Set();
+
+                    // Function to send gtag events
+                    const sendGtagEvent = (target) => {
+                        const entityName = target.getAttribute('entity-name');
+                        const entityId = target.getAttribute('entity-id');
+
+                        // If the event has already been fired for this element, do nothing
+                        if (itemsFired.has(entityId)) return;
+
+                        gtag('event', 'Software-Impression', {
+                            event_category: 'Software-Impression',
+                            event_label: entityName,
+                            event_id: entityId,
+                        });
+
+                        // Mark the element as having fired the event
+                        itemsFired.add(entityId);
+                    };
+
+                    // IntersectionObserver for detecting element visibility
+                    const impressionObserver = new IntersectionObserver(
+                        (entries) => {
+                            entries.forEach((entry) => {
+                                if (entry.isIntersecting) {
+                                    sendGtagEvent(entry.target);
+                                    impressionObserver.unobserve(entry.target); // Unobserve once the event is fired
+                                }
+                            });
+                        },
+                        {
+                            rootMargin: '315px 0px 315px 0px', // Buffer area
+                            threshold: 0, // Trigger as soon as any part is visible
+                        }
+                    );
+
+                    // Observe elements
+                    document.querySelectorAll('.firm-directory-list li.firm-wrapper').forEach((element) => {
+                        impressionObserver.observe(element);
+                    });
+
+                    // Fallback for fast scrolling: manually check visibility
+                    const checkVisibility = throttle(() => {
+                        const elements = document.querySelectorAll('.firm-directory-list li.firm-wrapper:not(.observed)');
+                        elements.forEach((element) => {
+                            const rect = element.getBoundingClientRect();
+                            if (rect.top < window.innerHeight + 1000 && rect.bottom > -1000) {
+                                sendGtagEvent(element);
+                                element.classList.add('observed');
+                            }
+                        });
+                    }, 200);
+
+                    // Throttle scroll event to avoid excessive calls
+                    window.addEventListener('scroll', checkVisibility);
                 ";
             }
             else if ($controller === 'SearchController'  && in_array($action, ['live', 'category', 'location', 'index'])) {
