@@ -92,7 +92,7 @@
                 @endif
                 <div class="pro-banner">
                     <div class="banner-img">
-                        <img data-src="http://assets.goodfirms.co/static/img/join-goodfirms-pro-now.svg" alt="Join GoodFirms Pro" loading="lazy" class="lazy" property="image" width="191px" height="116px" src="" />
+                        <img data-src="https://assets.goodfirms.co/static/img/join-goodfirms-pro-now.svg" alt="Join GoodFirms Pro" loading="lazy" class="lazy" property="image" width="191px" height="116px" src="" />
                     </div>
                     <p>Upgrade to <strong>GoodFirms Pro</strong>, attract clients and grow fast</p>
                     <a class="banner-link" target="_blank" href="{{ route('static.goodfirms-pro') }}">Join Pro Now</a>
