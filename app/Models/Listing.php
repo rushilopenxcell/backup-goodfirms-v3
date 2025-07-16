@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use App\Support\ArrayUtility;
 use Illuminate\Support\Facades\DB;
@@ -766,6 +767,13 @@ class Listing extends App
 
         $companiesList['last_update'] = self::getLatestUpdatedRecord($companiesList['data']);
         $companiesList['isSponsorCompanyExists'] = (!empty($sponsorCompaniesIds));
+
+        $carbonDate1 = Carbon::parse($menu['updated']);
+        $carbonDate2 = Carbon::parse($companiesList['last_update'])->setTimezone('UTC');
+
+        if ($carbonDate1->greaterThanOrEqualTo($carbonDate2)) {
+            $companiesList['last_update'] = $menu['updated'];
+        }
 
         return [
             'companiesList' => $companiesList,
