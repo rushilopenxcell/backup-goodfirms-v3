@@ -446,7 +446,7 @@ class Listing extends App
 
     public static function getLatestUpdatedRecord($companiesList): string
     {
-        $latestUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.updated');
+        $latestUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.modified_date');
         rsort($latestUpdatedRecord);
         $latestRecordDate = $latestUpdatedRecord[0] ?? '';
 
@@ -724,7 +724,8 @@ class Listing extends App
                     'slug',
                     'founded_year',
                     'new_key_clients',
-                    'top_review_id'
+                    'top_review_id',
+                    'modified_date'
                 ])
                     ->where('is_active', 1)
                     ->whereIn('id', $companyIds)
