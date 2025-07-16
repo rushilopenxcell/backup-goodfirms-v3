@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use App\Support\ArrayUtility;
 use Illuminate\Support\Facades\DB;
@@ -446,7 +447,7 @@ class Listing extends App
 
     public static function getLatestUpdatedRecord($companiesList): string
     {
-        $latestUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.updated');
+        $latestUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.modified_date');
         rsort($latestUpdatedRecord);
         $latestRecordDate = $latestUpdatedRecord[0] ?? '';
 
@@ -724,7 +725,8 @@ class Listing extends App
                     'slug',
                     'founded_year',
                     'new_key_clients',
-                    'top_review_id'
+                    'top_review_id',
+                    'modified_date'
                 ])
                     ->where('is_active', 1)
                     ->whereIn('id', $companyIds)
@@ -765,6 +767,13 @@ class Listing extends App
 
         $companiesList['last_update'] = self::getLatestUpdatedRecord($companiesList['data']);
         $companiesList['isSponsorCompanyExists'] = (!empty($sponsorCompaniesIds));
+
+        $carbonDate1 = Carbon::parse($menu['updated']);
+        $carbonDate2 = Carbon::parse($companiesList['last_update'])->setTimezone('UTC');
+
+        if ($carbonDate1->greaterThanOrEqualTo($carbonDate2)) {
+            $companiesList['last_update'] = $menu['updated'];
+        }
 
         return [
             'companiesList' => $companiesList,
