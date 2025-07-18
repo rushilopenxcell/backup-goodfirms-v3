@@ -13,22 +13,58 @@
 @include('service-listing.footer')
 
 @section('content')
-    <main class="directory service-directory" itemscope itemtype="https://schema.org/CollectionPage">
-        <meta content="{{ url()->current() }}" itemprop="url">
+    @php
 
-        @if(isset($listingType) && $listingType === 'industryListing')
-            <meta content="{{ trim( $menu['h1'] ) }}" itemprop="name">
-        @else
-            <meta content="{{ trim( $menu['heading_text'] ) }}" itemprop="name">
-        @endif
+        if(isset($listingType) && $listingType === 'industryListing')
+        {
+            $description = strip_tags($menu['description']);
+            $description = nl2br($description);
+            $schemaTitle = trim( $menu['h1']);
+            $schemaDesc = $menu['description'] ?: $metaDescription;
+        }
+        else
+        {
+            $schemaTitle = trim( $menu['heading_text']);
+            $description = strip_tags($menu['heading_description']);
+            $description = nl2br($description);
+            $schemaDesc = $description ?: $metaDescription;
+        }
+    @endphp
 
-        @php
-            $lastUpdated = isset($companiesList['last_update']) ? $companiesList['last_update'] : now();
-        @endphp
-        <meta content="{{ trim( $menu['meta_description'] ) }}" itemprop="description">
-        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="dateModified">
-        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="lastReviewed">
-        <meta content="en" itemprop="inLanguage">
+
+
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "url": "{{url()->current()}}",
+              "name": "{{$schemaTitle}}",
+              "description": "{!! $schemaDesc !!}",
+              "inLanguage":"en-US",
+              "potentialAction":[{"@type":"ReadAction","target":["{{url()->current()}}"]}]
+            }
+          ]
+        }
+    </script>
+{{--    <main class="directory service-directory" itemscope itemtype="https://schema.org/CollectionPage">--}}
+    <main class="directory service-directory" >
+{{--        <meta content="{{ url()->current() }}" itemprop="url">--}}
+
+{{--        @if(isset($listingType) && $listingType === 'industryListing')--}}
+{{--            <meta content="{{ trim( $menu['h1'] ) }}" itemprop="name">--}}
+{{--        @else--}}
+{{--            <meta content="{{ trim( $menu['heading_text'] ) }}" itemprop="name">--}}
+{{--        @endif--}}
+
+{{--        @php--}}
+{{--            $lastUpdated = isset($companiesList['last_update']) ? $companiesList['last_update'] : now();--}}
+{{--        @endphp--}}
+{{--        <meta content="{{ trim( $menu['meta_description'] ) }}" itemprop="description">--}}
+{{--        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="dateModified">--}}
+{{--        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="lastReviewed">--}}
+{{--        <meta content="en" itemprop="inLanguage">--}}
 
         @yield('serviceHeader')
         @yield('serviceTab')
@@ -53,34 +89,34 @@
 @section('js')
     @push('inline_js')
         $(document).on('click', '.visit-website', function(e) {
-            let id = $(this).parents('li.firm-wrapper').attr('entity-id');
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
-                },
-                url: '{{ route('report.visitWebsite') }}',
-                data: {
-                    _token: "{{ csrf_token() }}",
-                    website: $(this).attr('href'),
-                    id: id,
-                    type: 'service-listing'
-                },
-                type: 'POST',
-                error: function() {
-                    return true;
-                },
-                success: function(msg) {
-                    return true;
-                }
-            });
+        let id = $(this).parents('li.firm-wrapper').attr('entity-id');
+        $.ajax({
+        headers: {
+        'X-CSRF-TOKEN': "{{ csrf_token() }}"
+        },
+        url: '{{ route('report.visitWebsite') }}',
+        data: {
+        _token: "{{ csrf_token() }}",
+        website: $(this).attr('href'),
+        id: id,
+        type: 'service-listing'
+        },
+        type: 'POST',
+        error: function() {
+        return true;
+        },
+        success: function(msg) {
+        return true;
+        }
+        });
         });
     @endpush
     {{-- @if(isset($companiesList) && !empty($companiesList['schema']))
         <script type="application/ld+json">{!! json_encode($companiesList['schema'], JSON_THROW_ON_ERROR) !!}</script>
     @endif--}}
     {{-- <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/js/listing.js')}}"></script> --}}
-{{--    @include('layouts.partials.js.listing') keep for old design --}}
-{{--    @include('layouts.partials.js.newListing')--}}
+    {{--    @include('layouts.partials.js.listing') keep for old design --}}
+    {{--    @include('layouts.partials.js.newListing')--}}
     @include('layouts.partials.js.commonListing')
     @include('layouts.partials.js.serviceListing')
 @endsection
