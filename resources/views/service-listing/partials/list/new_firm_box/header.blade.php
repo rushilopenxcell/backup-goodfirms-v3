@@ -4,7 +4,7 @@
 @endphp
 <meta itemprop="name" content="{{ $company->company_name }}"/>
 <meta itemprop="url" content="{{ $company->profile_url }}"/>
-<meta itemprop="logo" content="{{ $company->company_pic }}"/>
+
 
 <div class="firm-header-wrapper">
     @if($company->sponsor_type > 0)
@@ -12,11 +12,11 @@
            target="_blank" rel="nofollow" title="See {{ $company->company_name }} Website"
            aria-label="See {{ $company->company_name }} Website">
             @if($loop->iteration <= 1)
-                <img property="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
+                <img property="image" itemprop="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
                      height="60" fetchpriority="high"/>
             @else
-                <img property="image" alt="{{ $company->company_name }}" data-src="{{ $company->company_pic }}"
-                     loading="lazy" class="lazy" width="60" height="60"/>
+                <img property="image" itemprop="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}"
+                     loading="lazy"  width="60" height="60"/>
             @endif
         </a>
         <div class="firm-name-rating">
@@ -30,11 +30,11 @@
         <a class="firm-logo visit-profile js-modal-overlay-open" href="{{ $company->profile_url }}" target="_blank"
            title="See {{ $company->company_name }} Profile" aria-label="See {{ $company->company_name }} Profile">
             @if($loop->iteration <= 1)
-                <img property="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
+                <img property="image" itemprop="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
                      height="60" fetchpriority="high"/>
             @else
-                <img property="image" alt="{{ $company->company_name }}" data-src="{{ $company->company_pic }}"
-                     loading="lazy" class="lazy" width="60" height="60"/>
+                <img property="image" itemprop="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}"
+                     loading="lazy"  width="60" height="60"/>
             @endif
         </a>
         <div class="firm-name-rating">

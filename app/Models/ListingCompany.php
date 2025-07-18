@@ -31,6 +31,7 @@ class ListingCompany extends App
         'location',
         'new_key_clients',
         'service_focus',
+        'address',
         'tabs'
     ];
 
