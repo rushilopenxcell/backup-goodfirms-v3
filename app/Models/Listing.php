@@ -651,6 +651,7 @@ class Listing extends App
                     'review' => !empty($companyReviews[$company['id']]) ? $companyReviews[$company['id']] : [],
                     'review_summary' => !empty($reviewSummaries[$company['id']]) ? $reviewSummaries[$company['id']] : '',
                     'location' => $location,
+                    'address' => !empty($companiesLocations[$company['id']]) ? $companiesLocations[$company['id']] : [],
                     'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : []
                 ];
 

@@ -6,18 +6,17 @@
 @include('service-listing.partials.list.header')
 
 @section('serviceList')
-    <section id="service-providers" class="firms-wrapper" itemprop="mainEntity" itemscope itemtype="https://schema.org/ItemList">
+    <section id="service-providers" class="firms-wrapper" >
         <div class="container">
             @yield('serviceListHeader')
             <div class="directory-list">
-                <meta content="{{ $companiesList['total'] }}" itemprop="numberOfItems" />
                 @if( isset( $menu['subtitle_text'] ) )
                     <h2>{{ $menu['subtitle_text'] }}</h2>
                 @elseif( isset( $menu['h2'] ) )
                     <h2>{{ $menu['h2'] }}</h2>
                 @endif
                 @if(isset($companiesList) && !empty($companiesList['data']))
-                    <ul class="firm-directory-list">
+                    <ul class="firm-directory-list"  itemscope itemtype="https://schema.org/ItemList">
                         @foreach ($companiesList['data'] as $company)
 
                             @if(isset($companiesList['isSponsorCompanyExists']) && $companiesList['isSponsorCompanyExists'])
