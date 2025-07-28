@@ -67,7 +67,8 @@ class BlogsController extends Controller
         $blogs = Blog::where([
                 'is_active' => 1,
                 'is_research' => 0,
-                'category_id' => $category->id
+                'category_id' => $category->id,
+                ['blog_type_id', '!=', 4]
             ])
             ->with([
                 'type' => function ($query) {
@@ -141,7 +142,7 @@ class BlogsController extends Controller
 
 //        $popularBlogs = Blog::popularBlogs(false, $topic->id);
 //        $popularBlogsIds = $popularBlogs->pluck('id')->toArray();
-        $blogs = Blog::listing(['is_active' => 1, 'is_research' => 0, 'blog_topic_id' => $topic->id]);
+        $blogs = Blog::listing(['is_active' => 1, 'is_research' => 0, 'blog_topic_id' => $topic->id,['blog_type_id', '!=', 4]]);
         $this->getIndustryInsights($blogs);
 
         return view('blogs.index', compact('blogs', 'topic'));
