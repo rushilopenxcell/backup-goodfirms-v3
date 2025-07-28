@@ -163,7 +163,7 @@ button:disabled,button[disabled]{cursor:default;opacity:.7}.subscribe-action:dis
 .insights #blog-top-industry-research{margin-bottom:0}
 .latest-articles-sidebar .participate-action{width:100%;border-radius:10px}
 .latest-articles-list .pagination-wrapper{padding-top:30px}
-#blog-header,#article-header{border-bottom: 1px solid var(--border-color);padding-bottom: 20px;}
+.blog-header,.article-header{border-bottom: 1px solid var(--border-color);padding-bottom: 20px;}
 .article-header-info h1, .blog-header-info h1 {
     margin-bottom: 15px;line-height:1.5;
 }
@@ -405,10 +405,10 @@ button:disabled,button[disabled]{cursor:default;opacity:.7}.subscribe-action:dis
     font-size: 18px;
     font-weight: 600;
 }
-
+#article-author-wrapper,#blog-author-wrapper{padding-bottom:30px}
 #similar-articles-wrapper {
     background: var(--white);
-    padding: 30px 0 50px;
+    padding: 0 0 50px;
 
 }
 .similar-article-container{border-top:1px solid var(--border-color);padding-top: 20px;}
