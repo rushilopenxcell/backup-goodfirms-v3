@@ -59,11 +59,20 @@
                         GoodFirms Blog
                     @endif
                 </h1>
-                <p>A hub for latest business trends.</p>
+                <p>Discover the latest business trends and developments.</p>
             </div>
             <div class="blog-tabs">
                 <button type="button" class="blog-tabs-button">
-                    <span class="selected-tab">All Categories</span>
+                    @if(!isset($topic))
+                        <span class="selected-tab">All Categories</span>
+                    @else
+                        @foreach ($topics as $currentTopic)
+                            @if((isset($topic) && $currentTopic->slug === $topic->slug))
+                                <span class="selected-tab">{{ $currentTopic->name }}</span>
+                                @break;
+                            @endif
+                        @endforeach
+                    @endif
                     <svg xmlns="http://www.w3.org/2000/svg" width="10" height="6">
                         <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#3a7af3"/>
                     </svg>
@@ -74,7 +83,7 @@
                             <a href="{{ route('blog') }}">All Categories</a>
                         </li>
                         @foreach ($topics as $currentTopic)
-                            <li class="{{ (isset($topic) && $currentTopic->slug == $topic->slug) ? 'active' : '' }}">
+                            <li class="{{ (isset($topic) && $currentTopic->slug === $topic->slug) ? 'active' : '' }}">
                                 <a href="{{ route('blog.topic', ['slug' => $currentTopic->slug]) }}">{{ $currentTopic->name }}</a>
                             </li>
                         @endforeach

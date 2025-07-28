@@ -272,6 +272,12 @@ return [
             'description' => 'Join our research program to participate and be featured in industry-leading market research.'
         ]
     ],
+    'PodcastController' => [
+        'index' => [
+            'title' => 'Latest Podcast | GoodFirms',
+            'description' => 'Stay updated with the latest podcasts on GoodFirms. Discover industry advice from expert opinions and top company news from leading businesses.'
+        ]
+    ],
 
     'BlogsController' => [
         'index' => [

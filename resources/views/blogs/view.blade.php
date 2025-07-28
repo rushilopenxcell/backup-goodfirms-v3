@@ -50,10 +50,6 @@
                 </div>
                 <div class="blog-content nofollow" >
                     <div class="nofollow" itemprop="articleBody"> {!! $blog->detail_description !!}</div>
-                    <div class="content-bottom-share">
-                        Share this article
-                        <button type="button" class="sharing-button">Share</button>
-                    </div>
                 </div>
             </div>
             <div class="article-sponsor-banner">
@@ -93,7 +89,6 @@
                 </div>
             </div>
         </div>
-
     </main>
     @yield('author')
     @yield('similarBlog')
@@ -119,7 +114,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ url('static/css/blog.css') }}?v={{filemtime('static/css/blog.css')}}">
+    <link rel="stylesheet" href="{{ url('static/css/resources.css') }}?v={{filemtime('static/css/resources.css')}}">
 @endsection
 
 @section('js')

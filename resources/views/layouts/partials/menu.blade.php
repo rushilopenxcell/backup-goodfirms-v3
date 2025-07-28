@@ -41,6 +41,7 @@
                                     <ul class="left-submenu category-menu-list">
                                         <li class="category-menu"><a class="category-menu-title" href="{{ route('research') }}">Insights</a></li>
                                         <li class="category-menu"><a class="category-menu-title" href="{{ route('blog') }}">Blogs</a></li>
+                                        <li class="category-menu"><a class="category-menu-title" href="{{ route('podcast') }}">Podcast</a></li>
                                         <li class="category-menu"><a class="category-menu-title" href="{{ route('pressRelease') }}">Press Releases</a></li>
                                     </ul>
                                 </div>

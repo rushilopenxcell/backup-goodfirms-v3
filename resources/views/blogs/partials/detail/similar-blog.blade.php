@@ -1,16 +1,14 @@
 @section('similarBlog')
     @if(isset($similarBlogs) && !$similarBlogs->isEmpty())
-        <section id="similar-blogs-wrapper" class="similar-blogs">
+        <section id="similar-articles-wrapper" class="similar-articles">
             <div class="container">
-                <h2>Read Similar Blogs</h2>
-                <div class="latest-blogs-list">
-                    @foreach($similarBlogs as $index => $blog)
-
-                        @include('blogs.partials.single-blog')
-
-                        @break($index == 5)
-
-                    @endforeach
+                <div class="similar-article-container">
+                    <h3 class="text-center">Read Similar Blogs</h3>
+                    <div class="latest-articles-list blog-detail">
+                        @foreach($similarBlogs as $index => $blog)
+                            @include('blogs.partials.single-blog')
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </section>

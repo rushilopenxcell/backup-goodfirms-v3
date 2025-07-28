@@ -28,6 +28,7 @@ use App\Http\Controllers\SoftwareListingController;
 use App\Http\Controllers\SoftwareCompareController;
 use App\Http\Controllers\InterviewsController;
 use App\Http\Controllers\PortfoliosController;
+use App\Http\Controllers\PodcastController;
 
 /*
 |--------------------------------------------------------------------------
@@ -86,7 +87,7 @@ Route::get('/press-releases', [PressReleasesController::class, 'index'])->name('
 Route::get('/press-releases/{slug}', [PressReleasesController::class, 'view'])->name('pressRelease.view');
 
 /*
- * Blog
+ * Blog & Podcast
  */
 Route::get('/blog', [BlogsController::class, 'index'])->name('blog');
 Route::get('/{slug}/blogs', [BlogsController::class, 'blogTopic'])->name('blog.topic');
@@ -97,7 +98,7 @@ Route::get('/blog/{slug}/{amp?}', [BlogsController::class, 'view'])->name('blog.
 Route::get('/{categorySlug}/blog/{slug}/{amp?}', [BlogsController::class, 'view'])->name('blog.view.software');
 Route::post('/blog/view/log/{slug}', [BlogsController::class, 'viewLog'])->name('blog.view.log');
 Route::post('/blog/subscribe', [BlogsController::class, 'subscribe'])->name('blog.subscribe');
-
+Route::get('/podcast', [PodcastController::class, 'index'])->name('podcast');
 /*
  * Service
  * 1). Listing

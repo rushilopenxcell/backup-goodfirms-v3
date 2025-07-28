@@ -38,7 +38,7 @@
 
                                 <div class="blog-short-description">
                                     <p>
-                                        {!! $research->listing_description !!} ... <a href="{{ route('research.view', ['slug' => $research->slug]) }}">Read research article</a>
+                                        {!! !empty($research->meta_description)?$research->meta_description:$research->listing_description !!} ... <a href="{{ route('research.view', ['slug' => $research->slug]) }}">Read research article</a>
                                     </p>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@
                                         <a href="{{ route('research.view', ['slug' => $research->slug]) }}">{{ $research->title }}</a>
                                     </h3>
                                     <div class="blog-short-description">
-                                        {!! $research->home_description !!} ... <a href="{{ route('research.view', ['slug' => $research->slug]) }}">Read research article</a>
+                                        {!! !empty($research->listing_short_description)?$research->listing_short_description:$research->listing_description !!} ... <a href="{{ route('research.view', ['slug' => $research->slug]) }}">Read research article</a>
                                     </div>
                                 </div>
                             </div>
