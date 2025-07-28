@@ -24,7 +24,7 @@
                         @if(!empty($blog->type))
                             <a href="{{ url('/blog?type=' . $blog->type->slug) }}">{{ $blog->type->name }}</a>
                         @endif
-                            <span class="updated-on">Updated {{ date('F d, Y', strtotime($blog->modified_blog)) }}</span>
+
                     </div>
                     <h3 class="blog-title">
                         <a href="{{ !empty($blog->softwareCategory) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">
@@ -36,6 +36,7 @@
                             {!! $blog->listing_short_description !!}
                         </p>
                     </div>
+                    <span class="updated-on">Updated {{ date('F d, Y', strtotime($blog->modified_blog)) }}</span>
                 </div>
             </div>
         @endforeach
