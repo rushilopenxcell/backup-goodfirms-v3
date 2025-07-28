@@ -13,14 +13,14 @@
                                      width="100%" height="100%">
                             </a>
                             <div class="blog-information">
-                                <div class="blog-tags">
-                                    @if(isset($blog->softwareCategory) && !empty($blog->softwareCategory))
+                                <div class="resource-tags">
+                                    @if(!empty($blog->softwareCategory))
                                         <a href="{{ route('blog.software.category', ['categorySlug' => $blog->softwareCategory->slug]) }}">
                                             {{ $blog->softwareCategory->name }}
                                         </a>
                                     @endif
 
-                                    @if(isset($blog->category) && !empty($blog->category))
+                                    @if(!empty($blog->category))
                                         <a href="{{ route('blog.service.category', ['categorySlug' => $blog->category->slug4]) }}">
                                             {{ $blog->category->name }}
                                         </a>
@@ -54,7 +54,7 @@
                                              width="100%" height="100%">
                                     </a>
                                     <div class="blog-information">
-                                        <div class="blog-tags">
+                                        <div class="resource-tags">
                                             @if(isset($blog->softwareCategory) && !empty($blog->softwareCategory))
                                                 <a href="{{ route('blog.software.category', ['categorySlug' => $blog->softwareCategory->slug]) }}">
                                                     {{ $blog->softwareCategory->name }}

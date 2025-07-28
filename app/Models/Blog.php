@@ -16,6 +16,46 @@ class Blog extends App
     use HybridRelations;
 
     /**
+     * Get blog's listing meta description.
+     * @return string
+     */
+    protected function getListingShortDescriptionAttribute(): string
+    {
+        if(!empty($this->meta_description)) {
+            if (mb_strlen($this->meta_description, 'UTF-8') <= 160) {
+                return $this->meta_description;
+            }
+            $truncatedText = mb_substr($this->meta_description, 0, 160, 'UTF-8');
+            $lastSpacePos = mb_strrpos($truncatedText, ' ', 0, 'UTF-8');
+            if ($lastSpacePos !== false) {
+                return mb_substr($truncatedText, 0, $lastSpacePos, 'UTF-8')."...";
+            }
+            return $truncatedText;
+        }
+        return  '';
+    }
+
+    /**
+     * Get blog's listing meta description single line.
+     * @return string
+     */
+    protected function getListingShortLineDescriptionAttribute(): string
+    {
+        if(!empty($this->meta_description)) {
+            if (mb_strlen($this->meta_description, 'UTF-8') <= 75) {
+                return $this->meta_description;
+            }
+            $truncatedText = mb_substr($this->meta_description, 0, 75, 'UTF-8');
+            $lastSpacePos = mb_strrpos($truncatedText, ' ', 0, 'UTF-8');
+            if ($lastSpacePos !== false) {
+                return mb_substr($truncatedText, 0, $lastSpacePos, 'UTF-8')."...";
+            }
+            return $truncatedText;
+        }
+        return  '';
+    }
+
+    /**
      * Get blog's listing description.
      * @return string
      */
@@ -247,8 +287,12 @@ class Blog extends App
         return $this->hasOne(SoftwareCategory::class, '_id', 'software_category_id');
     }
 
-    public static function listing(array $conditions = [], array $except = []): LengthAwarePaginator
+    public static function listing(array $conditions = [], array $except = [],bool $isPodCast = false): LengthAwarePaginator
     {
+        $paginateNumber = 22;
+        if($isPodCast === true) {
+            $paginateNumber = 18;
+        }
         return self::where($conditions)
             ->when($except, function ($query) use ($except) {
                 $query->whereNotIn('id', $except);
@@ -269,7 +313,7 @@ class Blog extends App
                 }
             ])
             ->orderBy('id', 'desc')
-            ->paginate(12);
+            ->paginate($paginateNumber);
     }
 
     public static function popularBlogs(bool $isResearch = false, $topicId = null): Collection|array
@@ -356,7 +400,7 @@ class Blog extends App
             ])
             ->orderBy('publish_date', 'desc')
             ->take(3)
-            ->get(['id', 'category_id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
+            ->get();
 
         $remainingBlog = 3 - $blogs->count();
 
@@ -412,7 +456,7 @@ class Blog extends App
             ])
             ->orderBy('publish_date', 'desc')
             ->take(3)
-            ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
+            ->get();
 
         $remainingBlog = 3 - $blogs->count();
 
@@ -529,24 +573,24 @@ class Blog extends App
             ])
             ->orderBy('id', 'desc')
             ->take(3)
-            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description']);
+            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description','meta_description']);
     }
 
     public static function listInsights($id):Collection|array
     {
-        return self::where(['is_active' => 1, 'is_research' =>1,'category_id'=>0])
+        return self::where(['is_active' => 1, 'is_research' =>0,'category_id'=>0])
             ->with([
                 'softwareCategory' => function ($query) {
-                    $query->select(['name']);
+                    $query->select(['name','slug']);
                 }
             ])
             ->orderByRaw('FIELD(software_category_id,"'.$id.'") DESC,id desc')
             ->take(3)
-            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description']);
+            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description','meta_description']);
     }
     public static function listServiceInsights($id):Collection|array
     {
-        return self::where(['is_active' => 1, 'is_research' =>1])
+        return self::where(['is_active' => 1, 'is_research' =>0])
             ->with([
                 'category' => function ($query) {
                     $query->select(['id', 'name'])
@@ -558,6 +602,6 @@ class Blog extends App
             ->where('category_id', '>', 0)
             ->orderByRaw('FIELD(category_id,"'.$id.'") DESC,id desc')
             ->take(3)
-            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description']);
+            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description','meta_description']);
     }
 }

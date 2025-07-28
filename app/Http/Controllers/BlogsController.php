@@ -32,18 +32,26 @@ class BlogsController extends Controller
         $type = $type ?? null;
 
         if (!empty($type)) {
-
+            if($type === 'podcast')
+            {
+                $parameters = [];
+                $page = $request->query('page');
+                if ($page) {
+                    $parameters['page'] = $page;
+                }
+                return redirect()->route('podcast', $parameters, 301);
+            }
             $types = BlogType::where(['slug' => $type])->firstOrFail();
             $this->set('type', $types);
-            $conditions = ['is_active' => 1, 'is_research' => 0, 'blog_type_id' => $types->id ?? 0];
+            $conditions = ['is_active' => 1, 'is_research' => 0, 'blog_type_id' => $types->id ?? 0,['blog_type_id', '!=', 4]];
         } else {
-            $conditions = ['is_active' => 1, 'is_research' => 0];
+            $conditions = ['is_active' => 1, 'is_research' => 0,['blog_type_id', '!=', 4]];
         }
 
-        $popularBlogs = Blog::popularBlogs();
-        $popularBlogsIds = $popularBlogs->pluck('id')->toArray();
-        $blogs = Blog::listing($conditions, $popularBlogsIds);
-        $this->getIndustryInsights($blogs, $popularBlogs);
+        //$popularBlogs = Blog::popularBlogs();
+        //$popularBlogsIds = $popularBlogs->pluck('id')->toArray();
+        $blogs = Blog::listing($conditions);
+        $this->getIndustryInsights($blogs);
 
         return view('blogs.index', compact('blogs'));
     }
@@ -131,10 +139,10 @@ class BlogsController extends Controller
             return redirect()->route('blog', [], 301);
         }
 
-        $popularBlogs = Blog::popularBlogs(false, $topic->id);
-        $popularBlogsIds = $popularBlogs->pluck('id')->toArray();
-        $blogs = Blog::listing(['is_active' => 1, 'is_research' => 0, 'blog_topic_id' => $topic->id], $popularBlogsIds);
-        $this->getIndustryInsights($blogs, $popularBlogs);
+//        $popularBlogs = Blog::popularBlogs(false, $topic->id);
+//        $popularBlogsIds = $popularBlogs->pluck('id')->toArray();
+        $blogs = Blog::listing(['is_active' => 1, 'is_research' => 0, 'blog_topic_id' => $topic->id]);
+        $this->getIndustryInsights($blogs);
 
         return view('blogs.index', compact('blogs', 'topic'));
     }
@@ -315,7 +323,7 @@ class BlogsController extends Controller
         return view('blogs.unsubscribe');
     }
 
-    private function getIndustryInsights(LengthAwarePaginator $blogs, Collection $popularBlogs): void
+    private function getIndustryInsights(LengthAwarePaginator $blogs): void
     {
         if ($blogs->currentPage() > $blogs->lastPage()) {
             redirect()->route('blog');
@@ -329,8 +337,14 @@ class BlogsController extends Controller
                 ->get(['slug', 'title', 'banner'])
                 ->take(2);
 
-            $this->set('popularBlogs', $popularBlogs);
+            $podcastsInsights = Blog::where(['is_active' => 1, 'is_research' => 0,'blog_type_id' => 4])
+                ->orderBy('id', 'desc')
+                ->get(['slug', 'title', 'image','company_profile_id','software_category_id'])
+                ->take(2);
+
             $this->set('industryInsights', $industryInsights);
+            $this->set('podcastsInsights', $podcastsInsights);
+
         }
 
         $this->set('topics', Topic::where(['is_active' => 1])->get());

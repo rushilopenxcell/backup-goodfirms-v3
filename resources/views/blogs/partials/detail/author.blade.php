@@ -13,7 +13,7 @@
                     </div>
                     <div class="author-name">{{ $blog->author }}</div>
                 </div>
-                <div class="author-information">
+                <div class="author-information nofollow">
                     {!! $blog->post_by_description !!}
                 </div>
             </div>

@@ -24,6 +24,7 @@ class SitemapController extends Controller
             ['url' => 'review', 'name' => 'writeReview'],
             ['url' => 'research', 'name' => 'research'],
             ['url' => 'blog', 'name' => 'blog'],
+            ['url' => 'podcast', 'name' => 'podcast'],
             ['url' => 'tech/blogs', 'name' => 'blog.topic', 'slug' => 'tech'],
             ['url' => 'design/blogs', 'name' => 'blog.topic', 'slug' => 'design'],
             ['url' => 'marketing/blogs', 'name' => 'blog.topic', 'slug' => 'marketing'],

@@ -6,12 +6,14 @@ use App\Models\Blog;
 use App\Models\BlogType;
 use App\Models\Category;
 use App\Models\InsightsCompany;
+use App\Models\Topic;
 use App\Support\Mailgun;
 use Illuminate\Http\Request;
 use App\Models\ResearchPartner;
 use App\Models\SoftwareCategory;
 use App\Models\ResearchDownload;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Routing\Redirector;
 use Illuminate\Contracts\View\View;
 use App\Models\ResearchSubscription;
@@ -40,19 +42,52 @@ class ResearchesController extends Controller
             $conditions = ['is_active' => 1, 'is_research' => 1];
         }
 
-        $featuredResearches = Blog::popularBlogs(true);
-        $featuredResearchesIds = $featuredResearches->pluck('id')->toArray();
-        $researches = Blog::listing($conditions, $featuredResearchesIds);
+        $popularResearches = Blog::where(['is_active' => 1, 'is_research' => 1])
+            ->where(function ($query) {
+                $query->where('category_id', '!=', 0)
+                    ->orWhereNotNull('software_category_id');
+            })
+            ->orderBy('viewed', 'desc')
+            ->get(['id', 'title',  'slug', 'viewed','banner','modified_blog','category_id','software_category_id'])
+            ->take(4);
 
-        if ($researches->currentPage() === 1) {
-            $this->set('featuredResearches', $featuredResearches);
-        }
+        $this->set('popularResearches', $popularResearches);
+
+        $researches = Blog::listing($conditions, []);
 
         if ($researches->currentPage() > $researches->lastPage()) {
             return redirect()->route('research');
         }
-
+        $this->getIndustryInsights($researches);
         return view('researches.index', compact('researches'));
+    }
+
+    private function getIndustryInsights(LengthAwarePaginator $researches): void
+    {
+        if ($researches->currentPage() > $researches->lastPage()) {
+            redirect()->route('blog');
+            return;
+        }
+
+        if ($researches->currentPage() === 1) {
+
+            $blogsInsights = Blog::where(['is_active' => 1, 'is_research' => 0,['blog_type_id', '!=',  4]])
+                ->orderBy('id', 'desc')
+                ->get(['slug', 'title', 'image','category_id','software_category_id'])
+                ->take(2);
+
+            $podcastsInsights = Blog::where(['is_active' => 1, 'is_research' => 0,'blog_type_id' => 4])
+                ->orderBy('id', 'desc')
+                ->get(['slug', 'title', 'image','category_id','software_category_id'])
+                ->take(2);
+
+            $this->set('blogsInsights', $blogsInsights);
+            $this->set('podcastsInsights', $podcastsInsights);
+
+        }
+
+        $this->set('topics', Topic::where(['is_active' => 1])->get());
+
     }
 
     public function resourceByCategory($categorySlug): View|Factory|RedirectResponse|Application
@@ -89,6 +124,7 @@ class ResearchesController extends Controller
 
         $metaTitleReplacer = ['category_name' => $category->name];
         $metaDescriptionReplacer = ['category_name' => strtolower($category->name)];
+        $this->getIndustryInsights($researches);
 
         return view('researches.index', compact('researches', 'category', 'metaTitleReplacer', 'metaDescriptionReplacer'));
     }
@@ -120,6 +156,7 @@ class ResearchesController extends Controller
 
         $metaTitleReplacer = ['category_name' => $category->name];
         $metaDescriptionReplacer = ['category_name' => strtolower($category->name)];
+        $this->getIndustryInsights($researches);
 
         return view('researches.index', compact('researches', 'category', 'metaTitleReplacer', 'metaDescriptionReplacer'));
     }
