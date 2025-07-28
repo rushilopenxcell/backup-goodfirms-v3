@@ -7,99 +7,92 @@
     <div  itemscope itemtype="https://schema.org/BlogPosting">
     @yield('researchHeader')
     <div class="schema-meta">
-
-            <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
-                <meta itemprop="url" content="{{ asset_url('blog/' . rawurlencode($research->banner), true) }}">
-                <meta itemprop="width" content="700">
-                <meta itemprop="height" content="390">
-            </div>
-            <div itemprop="author" itemscope itemtype="https://schema.org/Person">
-                <meta itemprop="name" content="{{ $research->author }}">
-                <meta itemprop="url" content="{{ url('/') }}" />
-            </div>
-
-            <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
-                <meta itemprop="name" content="GoodFirms">
-                <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
-                    <meta itemprop="url" content="https://assets.goodfirms.co/images/goodfirms.png">
-                    <meta itemprop="width" content="30">
-                    <meta itemprop="height" content="150">
-                </div>
-            </div>
-            <meta itemprop="datePublished" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($research->created))  }}"/>
-            <meta itemprop="dateModified" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($research->modified_blog))  }}"/>
-
-            <div itemprop="copyrightHolder" itemscope itemtype="https://schema.org/Organization">
-                <meta itemprop="name" content="GoodFirms">
-            </div>
-            <div itemprop="mainEntityOfPage" itemscope itemtype="https://schema.org/WebPage">
-                <meta itemprop="url" content="{{url()->current()}}"/>
-            </div>
-            <meta itemprop="wordCount" content="{{$research->description_count}}"/>
-            <meta itemprop="abstract" content="{{ $research->meta_description }}"/>
+        <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
+            <meta itemprop="url" content="{{ asset_url('blog/' . rawurlencode($research->banner), true) }}">
+            <meta itemprop="width" content="700">
+            <meta itemprop="height" content="390">
         </div>
+        <div itemprop="author" itemscope itemtype="https://schema.org/Person">
+            <meta itemprop="name" content="{{ $research->author }}">
+            <meta itemprop="url" content="{{ url('/') }}" />
+        </div>
+        <div itemprop="publisher" itemscope itemtype="https://schema.org/Organization">
+            <meta itemprop="name" content="GoodFirms">
+            <div itemprop="logo" itemscope itemtype="https://schema.org/ImageObject">
+                <meta itemprop="url" content="https://assets.goodfirms.co/images/goodfirms.png">
+                <meta itemprop="width" content="30">
+                <meta itemprop="height" content="150">
+            </div>
+        </div>
+        <meta itemprop="datePublished" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($research->created))  }}"/>
+        <meta itemprop="dateModified" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($research->modified_blog))  }}"/>
+        <div itemprop="copyrightHolder" itemscope itemtype="https://schema.org/Organization">
+            <meta itemprop="name" content="GoodFirms">
+        </div>
+        <div itemprop="mainEntityOfPage" itemscope itemtype="https://schema.org/WebPage">
+            <meta itemprop="url" content="{{url()->current()}}"/>
+        </div>
+        <meta itemprop="wordCount" content="{{$research->description_count}}"/>
+        <meta itemprop="abstract" content="{{ $research->meta_description }}"/>
+    </div>
     <main class="article-content-wrapper">
-        <div class="outer-container banner-outer-container">
-            <div class="container">
-                <div class="article-content nofollow">
-                    <div class="nofollow" itemprop="articleBody">
-                        {!! $research->detail_description !!}
-                        @isset($research->pdf)
-                            @include('researches.partials.pdf-download-form')
-                            @yield('pdfDownloadForm')
-                        @endisset
-                        @if($research->popuptitle && $research->popupdesc)
-                            <div class="openPopupModal">
-                                <div class="popup-header">{{ $research->popuptitle }}</div>
-                                <div class="popup-body">{!! $research->popupdesc !!}</div>
-                                <div class="popup-arrow"></div>
-                            </div>
-                        @endif
-                    </div>
-                    <div class="content-bottom-share">
-                        Share this article
-                        <button type="button" class="sharing-button">Share</button>
+            <div class="outer-container banner-outer-container">
+                <div class="container">
+                    <div class="article-content nofollow">
+                        <div class="nofollow" itemprop="articleBody">
+                            {!! $research->detail_description !!}
+                            @isset($research->pdf)
+                                @include('researches.partials.pdf-download-form')
+                                @yield('pdfDownloadForm')
+                            @endisset
+                            @if($research->popuptitle && $research->popupdesc)
+                                <div class="openPopupModal">
+                                    <div class="popup-header">{{ $research->popuptitle }}</div>
+                                    <div class="popup-body">{!! $research->popupdesc !!}</div>
+                                    <div class="popup-arrow"></div>
+                                </div>
+                            @endif
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="article-sponsor-banner">
-                @if(!empty($insightsCompanies))
-                    <div class="article-sponsor-companies">
-                        <h3>Top Companies</h3>
-                        <ul class="provider-list">
-                            @foreach ($insightsCompanies as $companyKey => $company)
-                                <li class="firm-provider-section">
-                                    <a target="_blank" title="{{ $company['company']['company_name'] }}" href="{{ $company['company']['profile_url'] }}">
-                                        <div class="firm-provider">
-                                            <div class="provider-logo">
-                                                <img property="image" loading="lazy" alt="{{ $company['company']['company_name'] }}" data-src="{{ $company['company']['listing_logo'] }}" class="lazy" width="36" height="36" />
-                                            </div>
-                                            <div class="provider-info">
-                                                <h4>{{ $company['company']['company_name'] }}</h4>
-                                                <div class="review-wrapper">
-                                                    <span class="review-rating">{{ number_format($company['company']['final_average_rating'], 1, '.', '') }}</span>
-                                                    <span class="rating-star-container-base">
-                                                        <span class="rating-star-container" style="width: {{ ($company['company']['final_average_rating'] * 100) / 5 }}%"></span>
-                                                    </span>
+                <div class="article-sponsor-banner">
+                    @if(!empty($insightsCompanies))
+                        <div class="article-sponsor-companies">
+                            <h3>Top Companies</h3>
+                            <ul class="provider-list">
+                                @foreach ($insightsCompanies as $companyKey => $company)
+                                    <li class="firm-provider-section">
+                                        <a target="_blank" title="{{ $company['company']['company_name'] }}" href="{{ $company['company']['profile_url'] }}">
+                                            <div class="firm-provider">
+                                                <div class="provider-logo">
+                                                    <img property="image" loading="lazy" alt="{{ $company['company']['company_name'] }}" data-src="{{ $company['company']['listing_logo'] }}" class="lazy" width="36" height="36" />
+                                                </div>
+                                                <div class="provider-info">
+                                                    <h4>{{ $company['company']['company_name'] }}</h4>
+                                                    <div class="review-wrapper">
+                                                        <span class="review-rating">{{ number_format($company['company']['final_average_rating'], 1, '.', '') }}</span>
+                                                        <span class="rating-star-container-base">
+                                                            <span class="rating-star-container" style="width: {{ ($company['company']['final_average_rating'] * 100) / 5 }}%"></span>
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    <div class="pro-banner">
+                        <div class="banner-img">
+                            <img data-src="https://assets.goodfirms.co/static/img/join-goodfirms-pro-now.svg" alt="Join GoodFirms Pro" loading="lazy" class="lazy" property="image" width="191px" height="116px" src="" />
+                        </div>
+                        <p>Upgrade to <strong>GoodFirms Pro</strong>, attract clients and grow fast</p>
+                        <a class="banner-link" target="_blank" href="{{ route('static.goodfirms-pro') }}">Join Pro Now</a>
                     </div>
-                @endif
-                <div class="pro-banner">
-                    <div class="banner-img">
-                        <img data-src="https://assets.goodfirms.co/static/img/join-goodfirms-pro-now.svg" alt="Join GoodFirms Pro" loading="lazy" class="lazy" property="image" width="191px" height="116px" src="" />
-                    </div>
-                    <p>Upgrade to <strong>GoodFirms Pro</strong>, attract clients and grow fast</p>
-                    <a class="banner-link" target="_blank" href="{{ route('static.goodfirms-pro') }}">Join Pro Now</a>
                 </div>
             </div>
-        </div>
-    </main>
+        </main>
     @yield('author')
     </div>
     <script type="application/ld+json">
@@ -129,7 +122,7 @@
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ url('static/css/blog.css') }}?v={{filemtime('static/css/blog.css')}}">
+    <link rel="stylesheet" href="{{ url('static/css/resources.css') }}?v={{filemtime('static/css/resources.css')}}">
 @endsection
 
 @section('js')

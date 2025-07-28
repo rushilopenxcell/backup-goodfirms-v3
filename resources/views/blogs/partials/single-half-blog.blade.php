@@ -1,19 +1,16 @@
-<div class="blog-wrapper">
-    <a class="blog-banner" href="{{ (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">
-        <img alt="{{ $blog->title }}"
-             data-src="{{ asset_url('blog/' . $blog->picture, true) }}"
-             class="lazy"
-             width="100%" height="100%">
+<div class="blog-wrapper blog-wrap">
+    <a class="blog-banner" href="{{ (!empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">
+        <img loading="lazy" src=""  alt="{{ $blog->title }}" data-src="{{ asset_url('blog/' . $blog->picture, true) }}" class="lazy" width="100%" height="100%" />
     </a>
     <div class="blog-information">
-        <div class="blog-tags">
-            @if(isset($blog->softwareCategory) && !empty($blog->softwareCategory))
+        <div class="resource-tags">
+            @if(!empty($blog->softwareCategory))
                 <a href="{{ route('blog.software.category', ['categorySlug' => $blog->softwareCategory->slug]) }}">
                     {{ $blog->softwareCategory->name }}
                 </a>
             @endif
 
-            @if(isset($blog->category) && !empty($blog->category))
+            @if(!empty($blog->category))
                 <a href="{{ route('blog.service.category', ['categorySlug' => $blog->category->slug4]) }}">
                     {{ $blog->category->name }}
                 </a>
@@ -24,14 +21,13 @@
             @endif
         </div>
         <h3 class="blog-title">
-            <a href="{{ (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">
+            <a href="{{ (!empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">
                 {!! $blog->title !!}
             </a>
         </h3>
         <div class="blog-short-description">
-            <p>
-                {!! $blog->listing_description !!} ... <a href="{{ (isset($blog->softwareCategory) && !empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">Read more</a>
-            </p>
+            <p>{!! $blog->listing_short_description !!}</p>
         </div>
+        <span class="updated-on">Updated {{ date('F d, Y', strtotime($blog->modified_blog)) }}</span>
     </div>
 </div>

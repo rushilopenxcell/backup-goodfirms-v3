@@ -1,37 +1,24 @@
 @extends('layouts.default')
-
 @include('researches.partials.header')
 @include('researches.partials.scroll-cta')
 
 @section('content')
     <main class="insights">
         @yield('researchHeader')
-
-        @if($researches->currentPage() == 1 && Route::currentRouteName() !== 'research.software.category' && Route::currentRouteName() !== 'research.service.category' && empty($type))
-
-            @if( isset($featuredResearches) && !$featuredResearches->isEmpty())
-                @include('researches.partials.featured-research')
-                @include('researches.partials.newsletter')
-                @yield('featuredResearch')
-                @yield('newsletter')
-            @endif
-
-            @include('researches.partials.latest-research')
-            @yield('latestResearch')
+        @if($researches->currentPage() === 1 && Route::currentRouteName() !== 'research.software.category' && Route::currentRouteName() !== 'research.service.category' && empty($type))
+            @include('researches.partials.home')
+            @yield('listingHome')
         @endif
 
-        @if($researches->currentPage() > 1 || Route::currentRouteName() == 'research.software.category' || Route::currentRouteName() == 'research.service.category' || isset($type))
-
+        @if($researches->currentPage() > 1 || Route::currentRouteName() === 'research.software.category' || Route::currentRouteName() === 'research.service.category' || isset($type))
             @include('researches.partials.list')
             @yield('researchList')
         @endif
-
-        @yield('scrollCTA')
     </main>
 @endsection
 
 @section('css')
-    <link rel="stylesheet" href="{{ url('static/css/blog.css') }}?v={{filemtime('static/css/blog.css')}}">
+    <link rel="stylesheet" href="{{ url('static/css/resources.css') }}?v={{filemtime('static/css/resources.css')}}">
 @endsection
 
 @section('js')
@@ -42,14 +29,7 @@
                 $( deferred.resolve );
             })
         ).done(function() {
-
-            @if($researches->currentPage() == 1 && Route::currentRouteName() !== 'research.software.category' && Route::currentRouteName() !== 'research.service.category' && empty($type))
-                @if( isset($featuredResearches) && !$featuredResearches->isEmpty())
-                    {!! JsValidator::formRequest('App\Http\Requests\ResearchSubscription', 'form#subscribe-form')->view('vendor.jsvalidation.research-subscription') !!}
-                @endif
-            @endif
-
-            {!! JsValidator::formRequest('App\Http\Requests\ResearchPartner', 'form#participate-form')->view('vendor.jsvalidation.research-partner') !!}
+            {!! JsValidator::formRequest('App\Http\Requests\ResearchSubscription', 'form#subscribe-form')->view('vendor.jsvalidation.research-subscription') !!}
         });
 
         $(document).ready(function () {
