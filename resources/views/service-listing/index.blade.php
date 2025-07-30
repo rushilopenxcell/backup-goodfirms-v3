@@ -5,9 +5,9 @@
 @extends('layouts.listing-default')
 @include('service-listing.header')
 @include('service-listing.partials.tab')
-{{--@if ($menu['category_id'] === 36 || $menu['category_id'] === 22 || ($menu['category_id'] === 39 && $menu['focus_id'] === 0) || ($menu['category_id'] === 35 && $menu['focus_id'] === 0) || ($menu['category_id'] === 26 && $menu['focus_id'] === 0))--}}
-{{--    @include('service-listing.banner')--}}
-{{--@endif--}}
+@if (($menu['category_id'] === 10 && $menu['focus_id'] === 0) || ($menu['category_id'] === 23 && $menu['focus_id'] === 0) || ($menu['category_id'] === 23 && $menu['focus_id'] === 755) || ($menu['category_id'] === 23 && $menu['focus_id'] === 4165) || ($menu['category_id'] === 23 && $menu['focus_id'] === 750) || ($menu['category_id'] === 23 && $menu['focus_id'] === 757))
+    @include('service-listing.banner')
+@endif
 @include('service-listing.filter')
 @include('service-listing.list')
 @include('service-listing.footer')
@@ -67,6 +67,9 @@
 {{--        <meta content="en" itemprop="inLanguage">--}}
 
         @yield('serviceHeader')
+        @if (($menu['category_id'] === 10 && $menu['focus_id'] === 0) || ($menu['category_id'] === 23 && $menu['focus_id'] === 0) || ($menu['category_id'] === 23 && $menu['focus_id'] === 755) || ($menu['category_id'] === 23 && $menu['focus_id'] === 4165) || ($menu['category_id'] === 23 && $menu['focus_id'] === 750) || ($menu['category_id'] === 23 && $menu['focus_id'] === 757))
+            @yield('serviceBanner')
+        @endif
         @yield('serviceTab')
         @yield('serviceFilter')
         @yield('serviceList')

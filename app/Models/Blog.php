@@ -42,10 +42,10 @@ class Blog extends App
     protected function getListingShortLineDescriptionAttribute(): string
     {
         if(!empty($this->meta_description)) {
-            if (mb_strlen($this->meta_description, 'UTF-8') <= 75) {
+            if (mb_strlen($this->meta_description, 'UTF-8') <= 80) {
                 return $this->meta_description;
             }
-            $truncatedText = mb_substr($this->meta_description, 0, 75, 'UTF-8');
+            $truncatedText = mb_substr($this->meta_description, 0, 80, 'UTF-8');
             $lastSpacePos = mb_strrpos($truncatedText, ' ', 0, 'UTF-8');
             if ($lastSpacePos !== false) {
                 return mb_substr($truncatedText, 0, $lastSpacePos, 'UTF-8')."...";
