@@ -95,6 +95,12 @@ class EventComposer
                             'event_category': 'Join GoodFirms Pro - Blog',
                             'event_label': 'Join GoodFirms Pro - Blog'
                         });
+                    });
+                    $(document).on('click', 'a.banner-event', function () {
+                    gtag('event', 'Freshworks Banner Advertising - Blog', {
+                            'event_category': 'Freshworks Banner Advertising - Blog',
+                            'event_label': 'Freshworks Advertising - Blog'
+                        });
                     });";
             }
             else if ($controller === 'ResearchesController' && $action === 'view') {
@@ -282,9 +288,9 @@ class EventComposer
             else if ($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'newListing'])) {
                 $pageViseEvent = "
                     $(document).on('click', '.listing-banner a', function () {
-                        gtag('event', 'SEMRush Banner Advertising - Services', {
-                            'event_category': 'SEMRush Banner Advertising - Services',
-                            'event_label': 'SEMRush Advertising - Services'
+                        gtag('event', 'Freshworks Banner Advertising - Services', {
+                            'event_category': 'Freshworks Banner Advertising - Services',
+                            'event_label': 'Freshworks Advertising - Services'
                         });
                     });
                     $(document).on('click', '.listing-tabs a', function () {
@@ -505,9 +511,9 @@ class EventComposer
             else if ($controller === 'ServiceListingController' && in_array($action, ['industryListing', 'newIndustryListing'])) {
                 $pageViseEvent = "
                     $(document).on('click', '.listing-banner a', function () {
-                        gtag('event', 'SEMRush Banner Advertising - Services', {
-                            'event_category': 'SEMRush Banner Advertising - Services',
-                            'event_label': 'SEMRush Advertising - Services'
+                        gtag('event', 'Freshworks Banner Advertising - Services', {
+                            'event_category': 'Freshworks Banner Advertising - Services',
+                            'event_label': 'Freshworks Advertising - Services'
                         });
                     });
                     $(document).on('click', '.show-filter', function () {
