@@ -289,7 +289,7 @@ class Blog extends App
 
     public static function listing(array $conditions = [], array $except = [],bool $isPodCast = false): LengthAwarePaginator
     {
-        $paginateNumber = 22;
+        $paginateNumber = 16;
         if($isPodCast === true) {
             $paginateNumber = 18;
         }
