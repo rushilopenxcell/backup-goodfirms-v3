@@ -2,7 +2,7 @@
     <section id="blogs-middle-wrapper">
         <div class="container">
             <div class="main-page-blogs-list">
-        @foreach($blogs->skip(4)->take(9) as $index => $blog)
+        @foreach($blogs->skip(4)->take(6) as $index => $blog)
             <div class="blog-wrap">
                 <a class="blog-banner" href="{{ !empty($blog->softwareCategory) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">
                     <img loading="lazy"  alt="{{ $blog->title }}" data-src="{{ asset_url('blog/' . $blog->picture, true) }}" src="" class="lazy" width="100%" height="100%" >
