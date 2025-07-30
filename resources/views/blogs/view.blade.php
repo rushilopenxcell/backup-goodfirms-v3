@@ -53,33 +53,43 @@
                 </div>
             </div>
             <div class="article-sponsor-banner">
-                @if(!empty($insightsCompanies))
-                    <div class="article-sponsor-companies">
-                        <h3>Top Companies</h3>
-                        <ul class="provider-list">
-                            @foreach ($insightsCompanies as $companyKey => $company)
-                                <li class="firm-provider-section">
-                                    <a target="_blank" title="{{ $company['company']['company_name'] }}" href="{{ $company['company']['profile_url'] }}">
-                                        <div class="firm-provider">
-                                            <div class="provider-logo">
-                                                <img property="image" loading="lazy" alt="{{ $company['company']['company_name'] }}" data-src="{{ $company['company']['listing_logo'] }}" class="lazy" width="36" height="36" />
-                                            </div>
-                                            <div class="provider-info">
-                                                <h4>{{ $company['company']['company_name'] }}</h4>
-                                                <div class="review-wrapper">
-                                                    <span class="review-rating">{{ number_format($company['company']['final_average_rating'], 1, '.', '') }}</span>
-                                                    <span class="rating-star-container-base">
+                @if(isset(config('global.blog_banner')[$blog->id]))
+                    <a href="{{ config('global.blog_banner')[$blog->id]}}" target="_blank" class="banner-event" rel="nofollow">
+                        <img alt="Freshworks Banner"  data-src="https://assets.goodfirms.co/static/img/freshworks-service-list.png" loading="lazy" class="lazy bHeader"  width="266" height="150" />
+                        <img alt="Freshworks Logo"  data-src="https://assets.goodfirms.co/static/img/freshworks-logo.png" loading="lazy" class="lazy bContentBanner" width="164" height="33" />
+                        <div class="banner-heading bContent">The time-saving <span>ticketing tool</span></div>
+                        <span class="sponsor-banner-link bLink">BOOK DEMO</span>
+                    </a>
+                @else
+                    @if(!empty($insightsCompanies))
+                        <div class="article-sponsor-companies">
+                            <h3>Top Companies</h3>
+                            <ul class="provider-list">
+                                @foreach ($insightsCompanies as $companyKey => $company)
+                                    <li class="firm-provider-section">
+                                        <a target="_blank" title="{{ $company['company']['company_name'] }}" href="{{ $company['company']['profile_url'] }}">
+                                            <div class="firm-provider">
+                                                <div class="provider-logo">
+                                                    <img property="image" loading="lazy" alt="{{ $company['company']['company_name'] }}" data-src="{{ $company['company']['listing_logo'] }}" class="lazy" width="36" height="36" />
+                                                </div>
+                                                <div class="provider-info">
+                                                    <h4>{{ $company['company']['company_name'] }}</h4>
+                                                    <div class="review-wrapper">
+                                                        <span class="review-rating">{{ number_format($company['company']['final_average_rating'], 1, '.', '') }}</span>
+                                                        <span class="rating-star-container-base">
                                                         <span class="rating-star-container" style="width: {{ ($company['company']['final_average_rating'] * 100) / 5 }}%"></span>
                                                     </span>
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </div>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                 @endif
+
                 <div class="pro-banner">
                     <div class="banner-img">
                         <img data-src="https://assets.goodfirms.co/static/img/join-goodfirms-pro-now.svg" alt="Join GoodFirms Pro" loading="lazy" class="lazy" property="image" width="191px" height="116px" src="" />
