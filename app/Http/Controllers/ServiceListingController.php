@@ -105,6 +105,10 @@ class ServiceListingController extends Controller
             $this->set('country_slug', strtolower($slug));
         }
 
+        if (in_array($menu['category_id'], config('global.listing_old_design_categories', []), true))
+        {
+            return view('service-old-design-listing.index');
+        }
         return view('service-listing.index');
     }
 
@@ -280,6 +284,10 @@ class ServiceListingController extends Controller
 
         $this->set('metaTitle', $menu->meta_title);
         $this->set('metaDescription', $menu->meta_description);
+        if (in_array($menu->category_id, config('global.listing_old_design_categories', []), true))
+        {
+            return view('service-old-design-listing.index', ['menu' => $menu, 'type' => $sectionSlug, 'category_id' => $menu->category_id,'categoryList'=> Category::getActiveCategoriesList()]);
+        }
         return view('service-listing.index', ['menu' => $menu, 'type' => $sectionSlug, 'category_id' => $menu->category_id,'categoryList'=> Category::getActiveCategoriesList()]);
     }
 
@@ -446,6 +454,10 @@ class ServiceListingController extends Controller
             $this->set('categoryList', Category::getActiveCategoriesList());
             $this->set('insights',Blog::listServiceInsights($industryMenu['category_id']));
 
+            if (in_array($industryMenu['category_id'], config('global.listing_old_design_categories', []), true))
+            {
+                return view('service-old-design-listing.index');
+            }
             return view('service-listing.index');
         }
     }
@@ -547,6 +559,10 @@ class ServiceListingController extends Controller
 
             $this->set('category_id', $request->query('category_id', ''));
             $this->set('type', $request->query('type', ''));
+            if (in_array($request->query('category_id', ''), config('global.listing_old_design_categories', []), true))
+            {
+                return view('service-old-design-listing.partials.filterList');
+            }
             return view('service-listing.partials.filterList');
 
         }

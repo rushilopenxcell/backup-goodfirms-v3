@@ -125,14 +125,14 @@ return [
     'OLD_MENU_LONG_URL_CATEGORY_ID' => [1, 2, 3, 4, 5, 13, 18],
     'SEO_SHORT_MENU_URL_ID' => [99],
     'OLD_MENU_SHORT_URL_CATEGORY_ID' => [6, 12, 16],
-    'NEW_DESIGN_CATEGORY_ID' => [19],
+    'NEW_DESIGN_CATEGORY_ID' => [],
 
     /*
     |--------------------------------------------------------------------------
     | SERVICE LISTING
     |--------------------------------------------------------------------------
     */
-
+    'listing_old_design_categories' => [6, 20],
     'listing_company_description_length' => 320,
     'new_listing_company_description_length' => 50,
     'new_listing_software_description_length' => 32,
