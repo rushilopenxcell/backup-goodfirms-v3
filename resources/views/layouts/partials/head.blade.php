@@ -73,7 +73,7 @@
             @include('layouts.partials.css.commonListing')
             @include('layouts.partials.css.softwareListing')
         @elseif($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))
-            @if (in_array($menu['category_id'], config('global.listing_old_design_categories', []), true))
+            @if (!empty($menu['category_id']) && in_array($menu['category_id'], config('global.listing_old_design_categories', []), true))
                 @include('layouts.partials.css.newlisting')
             @else
                 @include('layouts.partials.css.commonListing')
