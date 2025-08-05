@@ -26,7 +26,7 @@
                                             {{ $research->category->name }}
                                         </a>
                                     @endif
-                                    <span class="updated-on">Updated on :{{ date('F d, Y', strtotime($research->modified_blog)) }}</span>
+                                    <span class="updated-on">Updated {{ date('F d, Y', strtotime($research->modified_blog)) }}</span>
                                 </div>
                                 <h3 class="blog-title">
                                     <a href="{{ route('research.view', ['slug' => $research->slug]) }}">{{ $research->title }}</a>
