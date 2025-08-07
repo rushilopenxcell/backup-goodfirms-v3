@@ -35,7 +35,8 @@ class HomeController extends Controller
                 'categorySoftwareList'=>Software::getSoftwareListByCategory(),
                 'serviceLatestReview'=>Review::getLatestCompanyReviews(),
                 'getLatestCompanies'=>CompanyProfile::getLatestCompanies(),
-                'insights'=>Blog::latestBlogs(true)
+                'insights'=>Blog::latestBlogs(true),
+                'podcasts'=>Blog::latestPodcast()
             ];
         }));
         return view('home.index');

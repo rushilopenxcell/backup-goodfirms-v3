@@ -51,6 +51,11 @@ class BlogsController extends Controller
         //$popularBlogs = Blog::popularBlogs();
         //$popularBlogsIds = $popularBlogs->pluck('id')->toArray();
         $blogs = Blog::listing($conditions);
+
+        if ($blogs->currentPage() > $blogs->lastPage()) {
+            return redirect()->route('blog'); // Redirect to the blog main page
+        }
+
         $this->getIndustryInsights($blogs);
 
         return view('blogs.index', compact('blogs'));
@@ -143,6 +148,9 @@ class BlogsController extends Controller
 //        $popularBlogs = Blog::popularBlogs(false, $topic->id);
 //        $popularBlogsIds = $popularBlogs->pluck('id')->toArray();
         $blogs = Blog::listing(['is_active' => 1, 'is_research' => 0, 'blog_topic_id' => $topic->id,['blog_type_id', '!=', 4]]);
+        if ($blogs->currentPage() > $blogs->lastPage()) {
+            return redirect()->route('blog.topic',['slug' => $slug]); // Redirect to the blog main page
+        }
         $this->getIndustryInsights($blogs);
 
         return view('blogs.index', compact('blogs', 'topic'));
@@ -181,6 +189,20 @@ class BlogsController extends Controller
 
         if($blog->is_active === 0 && CheckSSO::activeGuard() !== 'admin') {
             abort(404);
+        }
+
+        if ($slug !== $blog->slug) {
+            if(!empty($blog->softwareCategory)) {
+                if($request->route()?->parameter('amp', '') === 'amp') {
+                    return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug, 'amp' => 'amp'], 301);
+                }
+                return redirect()->route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug], 301);
+            }
+
+            if($request->route()?->parameter('amp', '') === 'amp') {
+                return redirect()->route('blog.view', [ 'slug' => $blog->slug, 'amp' => 'amp'], 301);
+            }
+            return redirect()->route('blog.view', ['slug' => $blog->slug], 301);
         }
 
         if(!empty($blog->softwareCategory)) {
