@@ -18,7 +18,9 @@ class PodcastController extends Controller
         $conditions = ['is_active' => 1, 'is_research' => 0,'blog_type_id' => 4];
 
         $podcasts = Blog::listing($conditions, [],true);
-
+        if ($podcasts->currentPage() > $podcasts->lastPage()) {
+            return redirect()->route('podcast'); // Redirect to the blog main page
+        }
         $this->getBlogsInsights($podcasts);
         return view('podcasts.index', compact('podcasts'));
     }

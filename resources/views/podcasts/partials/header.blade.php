@@ -21,7 +21,7 @@
                 <h1 itemprop="name">
                     GoodFirms Podcast
                 </h1>
-                <p>Get informed and inspired from the experts live.</p>
+                <p>Explore Company Podcasts for Insights, Trends, and Growth.</p>
             </div>
         </div>
     </section>
