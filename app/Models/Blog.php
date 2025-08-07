@@ -604,4 +604,22 @@ class Blog extends App
             ->take(3)
             ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description','meta_description']);
     }
+    public static function latestPodcast():Collection|array
+    {
+        return self::where(['is_active' => 1, 'is_research' => 0,'blog_type_id' => 4])
+            ->with([
+                'category' => function ($query) {
+                    $query->select(['id', 'name', 'slug4'])
+                        ->where([
+                            'is_active' => 1
+                        ]);
+                },
+                'softwareCategory' => function ($query) {
+                    $query->select(['name', 'slug']);
+                }
+            ])
+            ->orderBy('id', 'desc')
+            ->take(3)
+            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug']);
+    }
 }
