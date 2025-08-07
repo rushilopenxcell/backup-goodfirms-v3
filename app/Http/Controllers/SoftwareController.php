@@ -32,7 +32,7 @@ class SoftwareController extends Controller
             return redirect(route('home'));
         }
 
-        if ($software['is_active'] === 0) {
+        if ($software['is_active'] === 0 || $software['is_active'] === false) {
 
             if(!is_null($user = CheckSSO::user())) {
 
