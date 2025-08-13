@@ -89,7 +89,7 @@ class SearchController extends Controller
             }
 
             $software_category_id = array_unique($software_category_id);
-            $softwareCategorySlugs = SoftwareCategory::whereIn('_id', $software_category_id)->pluck('slug', '_id')->toArray();
+            $softwareCategorySlugs = SoftwareCategory::whereIn('id', $software_category_id)->pluck('slug', 'id')->toArray();
         }
 
         return view('search.index', compact('searchIn', 'companyResult', 'softwareResult', 'blogResult', 'researchResult', 'menuResult', 'companyCount', 'softwareCount', 'menuCount', 'blogCount', 'researchCount', 'allCount', 'query', 'softwareCategorySlugs'));
@@ -114,7 +114,7 @@ class SearchController extends Controller
                         }
                     }
                     $software_category_id = array_unique($software_category_id);
-                    $softwareCategorySlugs = SoftwareCategory::whereIn('_id', $software_category_id)->pluck('slug', '_id')->toArray();
+                    $softwareCategorySlugs = SoftwareCategory::whereIn('id', $software_category_id)->pluck('slug', 'id')->toArray();
                     foreach ($blogResult['hits'] as $key => $blog) {
                         if ($blog['software_category_id']) {
                             $blogResult['hits'][$key]['software_category_slug'] = $softwareCategorySlugs[$blog['software_category_id']];

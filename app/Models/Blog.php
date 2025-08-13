@@ -284,7 +284,7 @@ class Blog extends App
 
     public function softwareCategory(): HasOne
     {
-        return $this->hasOne(SoftwareCategory::class, '_id', 'software_category_id');
+        return $this->hasOne(SoftwareCategory::class, 'id', 'software_category_id');
     }
 
     public static function listing(array $conditions = [], array $except = [],bool $isPodCast = false): LengthAwarePaginator
@@ -463,15 +463,14 @@ class Blog extends App
         if ($remainingBlog > 0) {
 
             $similarBlogIds = ArrayUtility::extract($blogs, '{n}.id');
-            $relatedCategories = SoftwareCategory::where('_id', $blog->software_category_id)
+            $relatedCategories = SoftwareCategory::where('id', $blog->software_category_id)
                 ->get(['related_categories'])
                 ->first();
 
             if (!empty($relatedCategories->related_categories)) {
 
-                $relatedCategories = SoftwareCategory::whereIn('slug', $relatedCategories->related_categories)->get(['_id'])->toArray();
-                $relatedCategoryIds = ArrayUtility::extract($relatedCategories, '{n}._id');
-
+                $relatedCategories = SoftwareCategory::whereIn('slug', $relatedCategories->related_categories)->get(['id'])->toArray();
+                $relatedCategoryIds = ArrayUtility::extract($relatedCategories, '{n}.id');
                 $remainingBlogs = self::where([
                     'is_active' => 1,
                     'is_research' => 0

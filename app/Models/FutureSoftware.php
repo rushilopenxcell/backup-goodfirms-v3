@@ -52,5 +52,5 @@ namespace App\Models;
  */
 class FutureSoftware extends MongoApp
 {
-    protected $collection = 'future-software';
+    protected $table = 'future-software';
 }

@@ -93,6 +93,7 @@
 <script async custom-element="amp-youtube" src="https://cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>
 <script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script>
 <script type="application/ld+json">
+    @verbatim
      {
          "@context":"https://schema.org/",
          "@type":"BlogPosting",
@@ -117,4 +118,5 @@
              }
          }
      }
+    @endverbatim
     </script>

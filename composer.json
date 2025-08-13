@@ -5,20 +5,20 @@
     "keywords": ["framework", "laravel"],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
-        "ext-mongodb": "^1.19",
+        "php": "^8.4",
+        "ext-mongodb": "^2.1.1",
         "algolia/algoliasearch-client-php": "^3.3",
         "google/analytics-data": "^0.18.0",
         "guzzlehttp/guzzle": "^7.2",
         "intervention/image": "^2.7",
         "jenssegers/agent": "^2.6",
-        "laravel/framework": "^11.0",
+        "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^2.7",
         "laravel/ui": "^4.0",
         "league/flysystem-aws-s3-v3": "3.0",
-        "mongodb/laravel-mongodb": "^4.0",
-        "mongodb/mongodb": "^1.15",
+        "mongodb/laravel-mongodb": "^5.4",
+        "mongodb/mongodb": "^1.21|^2",
         "proengsoft/laravel-jsvalidation": "^4.7",
         "symfony/http-client": "^6.1",
         "symfony/mailgun-mailer": "^6.1"
@@ -30,8 +30,8 @@
         "laravel/sail": "^1.0.1",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^8.1",
-        "phpunit/phpunit": "^10.0",
-        "spatie/laravel-ignition": "^2.0"
+        "phpunit/phpunit": "^11.0",
+        "spatie/laravel-ignition": "^2.9.1"
     },
     "autoload": {
         "files": [

@@ -11,7 +11,7 @@ use MongoDB\Laravel\Relations\HasMany;
  */
 class Resource extends MongoApp
 {
-    protected $collection = 'resources';
+    protected $table = 'resources';
 
     public function resourceDownloadLogs(): HasMany
     {

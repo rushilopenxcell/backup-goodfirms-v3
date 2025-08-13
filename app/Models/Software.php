@@ -14,7 +14,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class Software extends MongoApp
 {
-    protected $collection = 'softwares';
+    protected $table = 'softwares';
 
     /**
      * Get company's full profile picture url.
@@ -203,7 +203,7 @@ class Software extends MongoApp
                 $allInHouseSoftware = array_unique(data_get($supportedIntegration, '*.inhouse.*'));
                 $allExternalSoftware = array_unique(data_get($supportedIntegration, '*.external.*'));
                 if(!empty($allInHouseSoftware)) {
-                    $allInHouseSoftware = self::whereIn('_id', $allInHouseSoftware)
+                    $allInHouseSoftware = self::whereIn('id', $allInHouseSoftware)
                         ->select([
                             'name'
                         ])
@@ -214,7 +214,7 @@ class Software extends MongoApp
                 }
 
                 if(!empty($allExternalSoftware)) {
-                    $allExternalSoftware = FutureSoftware::whereIn('_id', $allExternalSoftware)
+                    $allExternalSoftware = FutureSoftware::whereIn('id', $allExternalSoftware)
                         ->select([
                             'name'
                         ])
@@ -229,7 +229,7 @@ class Software extends MongoApp
                         if(is_array($integrateSoftware)) {
                             if($allExternalSoftware->isNotEmpty()) {
                                 if(!empty($integrateSoftware['future'])) {
-                                    $filteredSoftware = $allExternalSoftware->where('_id', $integrateSoftware['future']);
+                                    $filteredSoftware = $allExternalSoftware->where('id', $integrateSoftware['future']);
                                 } else {
                                     $filteredSoftware = collect();
                                 }
@@ -243,7 +243,7 @@ class Software extends MongoApp
                         }
                         else {
                             if($allInHouseSoftware->isNotEmpty()) {
-                                $filteredSoftware = $allInHouseSoftware->where('_id', $integrateSoftware);
+                                $filteredSoftware = $allInHouseSoftware->where('id', $integrateSoftware);
                                 if($filteredSoftware->isNotEmpty()) {
                                     foreach($filteredSoftware as $filtered) {
                                         $allIntegrationSoftware[] =$filtered->name;
@@ -267,11 +267,11 @@ class Software extends MongoApp
         //dd($normalSoftwareIds);
         $normalSoftwareIds = data_get($normalSoftwareIds, '*.list.*');
 
-        $software = self::whereIn('_id',$normalSoftwareIds)
-            ->get(['_id','slug','name','total_reviews','average'])->toArray();
+        $software = self::whereIn('id',$normalSoftwareIds)
+            ->get(['id','slug','name','total_reviews','average'])->toArray();
 
         return Arr::mapWithKeys($software, function (array $item, int $key) {
-            return [$item['_id'] => $item];
+            return [$item['id'] => $item];
         });
     }
 }

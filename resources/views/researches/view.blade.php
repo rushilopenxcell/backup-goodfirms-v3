@@ -95,7 +95,7 @@
         </main>
     @yield('author')
     </div>
-    <script type="application/ld+json">
+    <script type="application/ld+json">@verbatim
         {
             "@context": "https://schema.org/",
             "@type": "Article",
@@ -112,7 +112,7 @@
                     "url": "{{ url('/') }}"
                 }
 
-        }
+        }@endverbatim
     </script>
     @if(isset($recentResearches) && !$recentResearches->isEmpty())
         @include('researches.partials.similar-researches')

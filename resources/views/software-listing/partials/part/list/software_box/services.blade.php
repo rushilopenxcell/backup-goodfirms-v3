@@ -6,7 +6,7 @@
             {
                 foreach($software->category_focus as $software_id_key => $category_focus)
                 {
-                    if(isset($softwareCategory) && $softwareCategory->_id === $software_id_key)
+                    if(isset($softwareCategory) && $softwareCategory->id === $software_id_key)
                     {
                         $focusPercentage = (int)$category_focus;
                         break;
@@ -29,7 +29,7 @@
     </div>
     <div class="addToCompareContainer">
         <label for="add-to-compare-{{ $software->slug }}">
-            <input name="addToCompare[{{ $software->_id }}]" type="checkbox" id="add-to-compare-{{ $software->slug }}"
+            <input name="addToCompare[{{ $software->id }}]" type="checkbox" id="add-to-compare-{{ $software->slug }}"
                    aria-label="add-to-compare-{{ $software->slug }}" value="true">
         </label>
     </div>

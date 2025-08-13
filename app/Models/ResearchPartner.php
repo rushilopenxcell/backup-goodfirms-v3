@@ -38,6 +38,6 @@ class ResearchPartner extends App
 
     public function getSoftware()
     {
-            return Software::where('_id', $this->software_id)->first(['name', 'slug']);
+            return Software::where('id', $this->software_id)->first(['name', 'slug']);
     }
 }

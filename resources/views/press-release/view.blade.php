@@ -135,26 +135,28 @@
         });
     </script>
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "NewsArticle",
-        "mainEntityOfPage": {
-            "@type": "WebPage",
-            "@id": "{{ route('pressRelease.view', ['slug' => $prNews->slug]) }}"
-        },
-        "headline": "{{ $prNews->title }}",
-        "datePublished": "{{ $prNews->created }}",
-        "dateModified": "{{ $prNews->updated }}",
-        "keywords": "",
-        "author": {
-            "@type": "Person",
-            "name": "{{ $prNews->author ?? "Sophia Jayden" }}"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "GoodFirms"
-        },
-        "description": "{{ strip_tags($prNews->meta_description) }}"
-    }
+        @verbatim
+        {
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": "{{ route('pressRelease.view', ['slug' => $prNews->slug]) }}"
+            },
+            "headline": "{{ $prNews->title }}",
+            "datePublished": "{{ $prNews->created }}",
+            "dateModified": "{{ $prNews->updated }}",
+            "keywords": "",
+            "author": {
+                "@type": "Person",
+                "name": "{{ $prNews->author ?? "Sophia Jayden" }}"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "GoodFirms"
+            },
+            "description": "{{ strip_tags($prNews->meta_description) }}"
+        }
+        @endverbatim
     </script>
 @endsection

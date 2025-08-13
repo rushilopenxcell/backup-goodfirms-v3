@@ -12,7 +12,7 @@
 @include('software.ebooks')
 @include('software.notClaimedProfile')
 @section('content')
-    <main class="firm-profile" id="software-organization" data-profile-id="{{ $software['_id'] }}" itemscope itemtype="https://schema.org/Organization">
+    <main class="firm-profile" id="software-organization" data-profile-id="{{ $software['id'] }}" itemscope itemtype="https://schema.org/Organization">
         @yield('headerTab')
         @yield('details')
         @if($featuredReview)
@@ -324,7 +324,7 @@
                 },
                 type: 'POST',
                 url: '{{ route('software.visit.profile') }}',
-                data: { software_id: '{{ $software['_id'] }}'},
+                data: { software_id: '{{ $software['id'] }}'},
                 dataType: 'json',
                 success: function() {
                     return true
@@ -343,7 +343,7 @@
                 url: '{{ route('profile.session') }}',
                 data: {
                     type: 'software-profile',
-                    id: '{{ $software['_id'] }}'
+                    id: '{{ $software['id'] }}'
                 },
                 dataType: 'json',
                 success: function() {
