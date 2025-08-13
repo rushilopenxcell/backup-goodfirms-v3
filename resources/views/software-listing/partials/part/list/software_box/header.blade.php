@@ -10,12 +10,12 @@
 
     @if($software->is_featured === 2 || $software->is_sponsored === true)
         <a class="visit-website firm-logo" rel="nofollow" target="_blank" title="See {{ $software->name }} Website" aria-label="See {{ $software->name }} Website"
-           href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}">
+           href="{{ !empty($software->landing_page_url[$softwareCategory->id])? $software->landing_page_url[$softwareCategory->id] : $software->website }}">
             <img data-src="{{ $software->listing_logo }}" class="lazy" src="" loading="lazy" alt="{{ $software->name }}" width="60" height="60">
         </a>
     <div class="firm-name-rating">
         <h3 class="{{ ($review_counter > 0) ? 'firm-name' : 'firm-name name-center' }}">
-            <a class="visit-website" rel="nofollow" href="{{ !empty($software->landing_page_url[$softwareCategory->_id])? $software->landing_page_url[$softwareCategory->_id] : $software->website }}" target="_blank" title="See {{ $software->name }} Website">{{ $software->name }}</a>
+            <a class="visit-website" rel="nofollow" href="{{ !empty($software->landing_page_url[$softwareCategory->id])? $software->landing_page_url[$softwareCategory->id] : $software->website }}" target="_blank" title="See {{ $software->name }} Website">{{ $software->name }}</a>
         </h3>
     @else
         <a class="visit-profile firm-logo" href="{{ route('software.profile', $software->slug) }}" target="_blank" title="See {{ $software->name }} Website" aria-label="See {{ $software->name }} Website" >

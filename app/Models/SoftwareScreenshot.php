@@ -52,5 +52,5 @@ namespace App\Models;
  */
 class SoftwareScreenshot extends MongoApp
 {
-    protected $collection = 'software-screenshots';
+    protected $table = 'software-screenshots';
 }

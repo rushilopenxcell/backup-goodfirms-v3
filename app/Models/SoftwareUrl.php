@@ -4,7 +4,7 @@ namespace App\Models;
 
 class SoftwareUrl extends MongoApp
 {
-    protected $collection = 'software-url';
+    protected $table = 'software-url';
 
     public function getUrlForCategory($categorySlug)
     {

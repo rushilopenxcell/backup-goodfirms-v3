@@ -1,5 +1,5 @@
 @if( isset($review) && !empty($review))
-        <div id="review-{{ $review->_id }}" class="review-container" itemprop="review" itemscope="" itemtype="https://schema.org/Review">
+        <div id="review-{{ $review->id }}" class="review-container" itemprop="review" itemscope="" itemtype="https://schema.org/Review">
             <div class="review-header">
                 <div class="review-header-left">
                     <div class="reviewer-image">
@@ -52,7 +52,7 @@
                 <div class="review-header-right">
                     <button type="button" class="sharing-button"
                             data-title="{{ addslashes($review['title']) .  " - Reviewed by " . addslashes($review->hidden_identity <= 2?  $review->client_name : 'Anonymous') . " for " . $software['name'] }}"
-                            data-url="{{ route('software.profile', ['slug' => $software['slug']]) . '#review-' . $review->_id }}">Share</button>
+                            data-url="{{ route('software.profile', ['slug' => $software['slug']]) . '#review-' . $review->id }}">Share</button>
 
                     @if($enableFeaturedTag)
                     <div class="featured-reviewed">

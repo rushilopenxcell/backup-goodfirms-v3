@@ -136,6 +136,7 @@ class CompaniesController extends Controller
         }
 
         $resource = Resource::where('slug', $slug)->orderByDesc('id')->first();
+
         if (!$resource) {
             return redirect()->back()->with('error', 'Invalid URL');
         }
@@ -145,13 +146,13 @@ class CompaniesController extends Controller
 
                 $user = CheckSSO::user();
                 $resourceDownload = new ResourceDownload();
-                $resourceDownload->resource_id = $resource->_id;
+                $resourceDownload->resource_id = $resource->id;
                 $resourceDownload->email = request()?->has('email') ? request('email') : ($user?->email ?: '');
                 $resourceDownload->save();
 
 
                     $downloadLog = new ResourceDownloadLog();
-                    $downloadLog->resource_id = $resource->_id;
+                    $downloadLog->resource_id = $resource->id;
 
                     if (CheckSSO::checkAnyGuardLogin() && CheckSSO::activeGuard() === 'web') {
                         $downloadLog->user_id = $user?->id;
@@ -178,8 +179,8 @@ class CompaniesController extends Controller
     public function syncResourceInAlgolia(Resource|Builder|Model $resource)
     {
         $resource = $resource->toArray();
-        $resource['objectID'] = (string) $resource['_id'];
-        unset( $resource['_id'] );
+        $resource['objectID'] = (string) $resource['id'];
+        unset( $resource['id'] );
 
         $client = SearchClient::create(env('ALGOLIA_APP_ID', ''), env('ALGOLIA_SECRET', ''));
         $resources = $client->initIndex('resources');
@@ -188,7 +189,7 @@ class CompaniesController extends Controller
             return $resources->partialUpdateObject($resource);
         }
 
-        return $resources->deleteObject($resource['_id']);
+        return $resources->deleteObject($resource['id']);
     }
 
     public function unsubscribe($email): RedirectResponse

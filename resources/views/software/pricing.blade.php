@@ -143,7 +143,7 @@
                     if (isset($software['pricing_pdf']) && $software['pricing_pdf'])
                     {
                         ?>
-                    <a href="<?= asset_url('software_files/' . $software['_id'].'/'.$software['pricing_pdf'], true) ?>"
+                    <a href="<?= asset_url('software_files/' . $software['id'].'/'.$software['pricing_pdf'], true) ?>"
                        target="_blank" class="pricing_pdf_document">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25">
                             <path

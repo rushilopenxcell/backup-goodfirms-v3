@@ -1,4 +1,4 @@
-<li class="software-firm firm-wrapper"  itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem" id="{{ $software->slug }}" entity-name="{{ $software->name }}" entity-slug="{{ $software->slug }}" entity-id="{{ $software->_id }}">
+<li class="software-firm firm-wrapper"  itemprop="itemListElement" itemscope="" itemtype="https://schema.org/ListItem" id="{{ $software->slug }}" entity-name="{{ $software->name }}" entity-slug="{{ $software->slug }}" entity-id="{{ $software->id }}">
     <meta itemprop="position" content="{{ $indexNo }}" />
     <div class="firm-wrapper-item" itemprop="item" itemscope itemtype="https://schema.org/Organization">
         @include('software-listing.partials.part.list.software_box.header')

@@ -61,7 +61,7 @@ class SoftwareReview extends MongoApp
 {
     use HybridRelations;
 
-    protected $collection = 'software-reviews';
+    protected $table = 'software-reviews';
 
     public $timestamps = false;
 
@@ -169,8 +169,8 @@ class SoftwareReview extends MongoApp
         }
 
         $this->is_active = 0;
-        $this->software_id = $this->software_id ?? new ObjectId($software->_id ?? "");
-        $this->str_software_id = ($this->str_software_id ?? (string) $software->_id) ?? "";
+        $this->software_id = $this->software_id ?? new ObjectId($software->id ?? "");
+        $this->str_software_id = ($this->str_software_id ?? (string) $software->id) ?? "";
         $this->software_name = ($this->software_name ?? $software->name) ?? "";
         $this->software_slug = ($this->software_slug ?? $software->slug) ?? "";
 
@@ -214,12 +214,12 @@ class SoftwareReview extends MongoApp
 
     public function reviewReminderLog(): Model|Builder|null
     {
-        return ReviewReminderLog::where('review_id', $this->_id)->first();
+        return ReviewReminderLog::where('review_id', $this->id)->first();
     }
 
     public static function checkSoftware($id, $current_userId): Model|Builder|null
     {
-        return Software::where('is_active', true)->where('_id', $id)->where('user_id', '!=', $current_userId)
+        return Software::where('is_active', true)->where('id', $id)->where('user_id', '!=', $current_userId)
             ->first(['id', 'name', 'tagline', 'slug', 'logo', 'total_reviews', 'average', 'categories']);
     }
 

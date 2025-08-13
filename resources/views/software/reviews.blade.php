@@ -45,10 +45,10 @@
                     </div>
                 </div>
                 @if(isUserLoggedIn())
-                    <a href="{{ route('software.reviewForm', ['softwareId' => $software['_id'] ]) }}"
+                    <a href="{{ route('software.reviewForm', ['softwareId' => $software['id'] ]) }}"
                        class="write-review blue-link">Write a Review</a>
                 @else
-                    <a href="{{ route('writeReview', ['id' => $software['_id']]) }}"
+                    <a href="{{ route('writeReview', ['id' => $software['id']]) }}"
                        class="write-review blue-link">Write a Review</a>
                 @endif
             </div>

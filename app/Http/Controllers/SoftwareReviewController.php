@@ -34,21 +34,21 @@ class SoftwareReviewController extends Controller
 
         if ($softwareId) {
 
-            $software = Software::where('is_active', true)->where('_id', $softwareId)->first(['id', 'name', 'tagline', 'slug', 'logo', 'total_reviews', 'average', 'categories', 'user_id']);
+            $software = Software::where('is_active', true)->where('id', $softwareId)->first(['id', 'name', 'tagline', 'slug', 'logo', 'total_reviews', 'average', 'categories', 'user_id']);
 
-            if ($software == null)
+            if ($software === null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found');
 
             if ($software) {
-                if ($software->user_id == $current_userId)
+                if ($software->user_id === $current_userId)
                     return redirect()->route('writeReview')->with('error', trans('messages.reviewing_own_software'));
 
-                $reviewRecord =  SoftwareReview::where('user_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
+                $reviewRecord =  SoftwareReview::where('user_id', (string)$current_userId)->where('str_software_id', $software->id)->first(['id','is_active']);
                 if(!is_null($reviewRecord))
                 {
-                    if($reviewRecord->is_active == 0)
-                        return redirect()->route('software.review.updateForm', ['id' => $reviewRecord->_id]);
-                    else if($reviewRecord->is_active == 1)
+                    if($reviewRecord->is_active === 0)
+                        return redirect()->route('software.review.updateForm', ['id' => $reviewRecord->id]);
+                    else if($reviewRecord->is_active === 1)
                         return redirect()->route('writeReview')->with('error', trans('messages.software_review_publish'));
                     else
                         return redirect()->route('writeReview')->with('error', trans('messages.software_review_reject'));
@@ -60,7 +60,7 @@ class SoftwareReviewController extends Controller
                 $categories[] = $value['type'];
             }
 
-            $softwareCategory = SoftwareCategory::whereIn('slug', $categories)->pluck('name', '_id')->toArray();
+            $softwareCategory = SoftwareCategory::whereIn('slug', $categories)->pluck('name', 'id')->toArray();
             $categories = [];
 
             foreach ($softwareCategory as $key => $element) {
@@ -75,16 +75,16 @@ class SoftwareReviewController extends Controller
 
             if (SoftwareReview::isValidObjectId($id)) {
 
-                $review = SoftwareReview::where('_id', $id)->where('user_id', (string)CheckSSO::user()->id)->where('is_active', 0)->first();
+                $review = SoftwareReview::where('id', $id)->where('user_id', (string)CheckSSO::user()->id)->where('is_active', 0)->first();
                 if (is_null($review))
                     return redirect()->route('software.reviewForm', ['softwareId' => $softwareId])->with('error', 'Invalid review');
                 else    {
 
-                    if (isset($review['integrate_software']) && !empty($review['integrate_software']))
-                        $integrate_software_lists = Software::whereIn('_id', $review['integrate_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+                    if (!empty($review['integrate_software']))
+                        $integrate_software_lists = Software::whereIn('id', $review['integrate_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
 
-                    if (isset($review['used_software']) && !empty($review['used_software']))
-                        $used_software_lists = Software::whereIn('_id', $review['used_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+                    if (!empty($review['used_software']))
+                        $used_software_lists = Software::whereIn('id', $review['used_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
 
                     return redirect()->route('software.review.updateForm', ['id' => $id]);
                 }
@@ -93,7 +93,7 @@ class SoftwareReviewController extends Controller
 
                 if ($token = SoftwareReviewRequest::where('software_review_id', '0')->where('token', (string)base64_decode($id))->first()) {
 
-                    $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('user_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
+                    $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('user_id', (string)$current_userId)->orderByDesc('updated')->first();
                     if (isset($review->id)) {
 
                         $token = SoftwareReviewRequest::where('software_review_id', '0')->where('token', base64_decode($id))->first();
@@ -111,9 +111,9 @@ class SoftwareReviewController extends Controller
 
             if ($software) {
 
-                $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('user_id', (string)$current_userId)->orderByDesc('updated')->first() ?? null;
-                if (isset($review->_id))
-                    return redirect()->route('software.review.updateForm', ['id' => $review->_id]);
+                $review = SoftwareReview::where('str_software_id', $softwareId)->where('is_active', 0)->where('user_id', (string)$current_userId)->orderByDesc('updated')->first();
+                if (isset($review->id))
+                    return redirect()->route('software.review.updateForm', ['id' => $review->id]);
             }
         }
 
@@ -133,7 +133,7 @@ class SoftwareReviewController extends Controller
         if ($softwareId) {
 
             $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
-            if ($software == null)
+            if ($software === null)
                 return redirect(route('writeReview'))->with('error', 'Profile not found.');
         } else
             return redirect(route('writeReview'))->with('error', 'Could not find software');
@@ -142,7 +142,7 @@ class SoftwareReviewController extends Controller
 
             if (SoftwareReview::isValidObjectId($id)) {
 
-                $review = SoftwareReview::where('_id', $id)->where('is_active', 0)->where('user_id', (string)$current_userId)->first();
+                $review = SoftwareReview::where('id', $id)->where('is_active', 0)->where('user_id', (string)$current_userId)->first();
                 if (is_null($review))
                     return redirect()->route('software.reviewForm', ['softwareId', $softwareId])->with('error', 'Invalid Review');
             } else {
@@ -164,7 +164,7 @@ class SoftwareReviewController extends Controller
             $token->save();
         }
 
-        return redirect()->route('software.review.ratingForm', ['id' => $review->_id]);
+        return redirect()->route('software.review.ratingForm', ['id' => $review->id]);
     }
 
     public function softwareRatingForm($id): Factory|View|Redirector|RedirectResponse|Application
@@ -174,8 +174,9 @@ class SoftwareReviewController extends Controller
         if (CheckSSO::user())
             $current_userId = CheckSSO::user()->id;
 
-        $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
-        if ($review == null)
+        $review = SoftwareReview::where('is_active', 0)->where('id', $id)->first();
+
+        if ($review === null)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
         if ($review['user_id'] != $current_userId)
@@ -185,7 +186,7 @@ class SoftwareReviewController extends Controller
         if ($softwareId) {
 
             $software = SoftwareReview::checkSoftware($softwareId, $current_userId);
-            if ($software == null)
+            if ($software === null)
                 return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
 
         } else
@@ -201,8 +202,8 @@ class SoftwareReviewController extends Controller
         if (CheckSSO::user())
             $current_userId = CheckSSO::user()->id;
 
-        $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
-        if ($review == null)
+        $review = SoftwareReview::where('is_active', 0)->where('id', $id)->first();
+        if ($review === null)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
         if ($review['user_id'] != $current_userId)
@@ -211,7 +212,7 @@ class SoftwareReviewController extends Controller
         if ($review['software_id']) {
 
             $software = SoftwareReview::checkSoftware($review['software_id'], $current_userId);
-            if ($software == null)
+            if ($software === null)
                 return redirect(route('writeReview'))->with('error', 'You can not add review to your own company');
         } else
             return redirect(route('writeReview'))->with('error', 'Please select valid company');
@@ -219,14 +220,14 @@ class SoftwareReviewController extends Controller
         $data = $request->all();
         $review->addOrUpdate($data, CheckSSO::user());
 
-        return redirect()->route('review.reviewer', ['id' => $review->_id]);
+        return redirect()->route('review.reviewer', ['id' => $review->id]);
     }
 
     public function updateUsageForm($id): Factory|View|Redirector|RedirectResponse|Application
     {
         $user = CheckSSO::user();
         $categories = $integrate_software_lists = $used_software_lists = [];
-        $review = SoftwareReview::where('is_active', 0)->where('_id', new ObjectId($id))->first();
+        $review = SoftwareReview::where('is_active', 0)->where('id', new ObjectId($id))->first();
 
         if (is_null($review))
             return redirect(route('writeReview'))->with('error', 'Invalid review');
@@ -234,21 +235,22 @@ class SoftwareReviewController extends Controller
         if ($review['user_id'] != $user->id)
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
-        if (isset($review['integrate_software']) && !empty($review['integrate_software']))
-            $integrate_software_lists = Software::whereIn('_id', $review['integrate_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+        if (!empty($review['integrate_software']))
+            $integrate_software_lists = Software::whereIn('id', $review['integrate_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
 
-        if (isset($review['used_software']) && !empty($review['used_software']))
-            $used_software_lists = Software::whereIn('_id', $review['used_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
+        if (!empty($review['used_software']))
+            $used_software_lists = Software::whereIn('id', $review['used_software'])->where('is_active', true)->orderBy('name', 'asc')->get(['name', 'slug', 'logo']);
 
         $software = SoftwareReview::checkSoftware($review->str_software_id, $user->id);
-        if ($software == null)
+
+        if ($software === null)
             return redirect(route('writeReview'))->with('error', 'Profile not found');
 
         foreach ($software['categories'] as $value) {
             $categories[] = $value['type'];
         }
 
-        $softwareCategory = SoftwareCategory::whereIn('slug', $categories)->pluck('name', '_id')->toArray();
+        $softwareCategory = SoftwareCategory::whereIn('slug', $categories)->pluck('name', 'id')->toArray();
         $categories = [];
 
         foreach ($softwareCategory as $key => $element) {
@@ -256,20 +258,20 @@ class SoftwareReviewController extends Controller
             $categories[$key] = $element;
         }
 
-        $softwareId = $software['_id'];
+        $softwareId = $software['id'];
         return view('software-review.usage', compact('software', 'softwareId', 'id', 'categories', 'review', 'integrate_software_lists', 'used_software_lists'));
     }
 
     public function updateUsage(SoftwareUsageForm $request, $id): RedirectResponse
     {
-        $review = SoftwareReview::where('_id', new ObjectId($id))->first();
+        $review = SoftwareReview::where('id', new ObjectId($id))->first();
 
         if (is_null($review))
             return redirect(route('writeReview'))->with('error', 'Invalid review');
 
         $review->addOrUpdate($request->all(), CheckSSO::user());
 
-        return redirect()->route('software.review.ratingForm', ['id' => $review->_id]);
+        return redirect()->route('software.review.ratingForm', ['id' => $review->id]);
     }
 
     public function findSoftwareFirms(Request $request): JsonResponse
@@ -281,7 +283,7 @@ class SoftwareReviewController extends Controller
             $software_lists['items'] = Software::where('name', 'LIKE', $search . '%')->where('is_active', true)->orderBy('name', 'asc')->take(5)->get(['name', 'slug', 'logo'])->toArray();
 
             foreach ($software_lists['items'] as $key => $item) {
-                $software_lists['items'][$key]['id'] = $software_lists['items'][$key]['_id'];
+                $software_lists['items'][$key]['id'] = $software_lists['items'][$key]['id'];
             }
             return response()->json($software_lists);
         } else
@@ -290,7 +292,7 @@ class SoftwareReviewController extends Controller
 
     public function oldSoftwareReviewUrl($softwareSlug,$id='')
     {
-        $softwareId = Software::where('slug',$softwareSlug)->value('_id');
+        $softwareId = Software::where('slug',$softwareSlug)->value('id');
         if($softwareId)
         {
             if($id)

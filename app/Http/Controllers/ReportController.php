@@ -45,7 +45,7 @@ class ReportController extends Controller
                 $insertData = array('ip' => $ip, 'page' => $page, 'type' => $type, 'request_time' => $reqTime);
             }
 
-            DB::connection('mongodb')->collection('sessions')->insert($insertData);
+            DB::connection('mongodb')->table('sessions')->insert($insertData);
             return true;
         }
 
@@ -66,8 +66,8 @@ class ReportController extends Controller
 
                 if ($ip) {
 
-                    $countries = DB::connection('mongodb')->collection('visit-website-event')->where('ip', $ip)->first();
-                    $country = $countries['country'] ?? GetLocationByIp($ip);
+                    $countries = DB::connection('mongodb')->table('visit-website-event')->where('ip', $ip)->first();
+                    $country = $countries->country ?? GetLocationByIp($ip);
 
                     if (!$country) {
                         $country = 'Unknown';
@@ -82,7 +82,7 @@ class ReportController extends Controller
                         $insertData = array('ip' => $ip, 'website' => $data['website'], 'software_id' => $data['id'], 'page' => $page, 'type' => $data['type'], 'country' => $country, 'created' => $created);
                     }
 
-                    DB::connection('mongodb')->collection('visit-website-event')->insert($insertData);
+                    DB::connection('mongodb')->table('visit-website-event')->insert($insertData);
                     if ($data['type'] === 'software-profile' || $data['type'] === 'software-listing') {
                         Software::find($data['id'])->increment('visit_website_counter');
                     } else {
@@ -101,7 +101,7 @@ class ReportController extends Controller
     {
         if($request->all()) {
             if (!empty($request->input('id', '')) && in_array($request->input('type', ''), array('software-profile', 'software-listing', 'service-listing', 'company-profile', 'ppc-service-listing'))) {
-                $countries = DB::connection('mongodb')->collection('visit-website-event')->where('ip', $request->ip())->first();
+                $countries = DB::connection('mongodb')->table('visit-website-event')->where('ip', $request->ip())->first();
             }
         }
         return false;

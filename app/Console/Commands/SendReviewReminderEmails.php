@@ -69,7 +69,7 @@ class SendReviewReminderEmails extends Command
             if(is_null($log))
             {
                 $data = [
-                    'review_id' => $review->_id ?? null,
+                    'review_id' => $review->id ?? null,
                     'reminder_count' => 0,
                 ];
                 $log = ReviewReminderLog::create($data);

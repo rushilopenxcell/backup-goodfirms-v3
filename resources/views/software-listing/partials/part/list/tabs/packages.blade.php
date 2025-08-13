@@ -133,7 +133,7 @@
                     @endif
 
                     @if(!empty($software['pricing_pdf']))
-                        <a href="{{ asset_url('software_files/' . $software['_id'] . '/' . $software['pricing_pdf'], true) }}"
+                        <a href="{{ asset_url('software_files/' . $software['id'] . '/' . $software['pricing_pdf'], true) }}"
                            target="_blank" class="pricing-pdf-document">Download Pricing Document
                         </a>
                     @endif

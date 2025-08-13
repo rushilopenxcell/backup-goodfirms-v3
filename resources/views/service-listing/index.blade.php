@@ -32,7 +32,7 @@
     @endphp
 
 
-
+    @verbatim
     <script type="application/ld+json">
         {
           "@context": "https://schema.org",
@@ -48,6 +48,7 @@
           ]
         }
     </script>
+    @endverbatim
 {{--    <main class="directory service-directory" itemscope itemtype="https://schema.org/CollectionPage">--}}
     <main class="directory service-directory" >
 {{--        <meta content="{{ url()->current() }}" itemprop="url">--}}
