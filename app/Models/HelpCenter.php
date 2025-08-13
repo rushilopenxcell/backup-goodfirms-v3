@@ -7,7 +7,7 @@ use Illuminate\Support\Arr;
 
 class HelpCenter extends MongoApp
 {
-    protected $collection = 'help-center';
+    protected $table = 'help-center';
 
     public $timestamps = false;
 

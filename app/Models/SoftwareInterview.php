@@ -52,5 +52,5 @@ namespace App\Models;
  */
 class SoftwareInterview extends MongoApp
 {
-    protected $collection = 'software-interview';
+    protected $table = 'software-interview';
 }

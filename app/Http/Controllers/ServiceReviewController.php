@@ -42,15 +42,15 @@ class ServiceReviewController extends Controller
 
         if ($id) {
             if (isValidSoftwareId($id)) {
-                $software = Software::where('is_active', true)->where('_id', $id)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average', 'user_id']);
+                $software = Software::where('is_active', true)->where('id', $id)->first(['id', 'name', 'slug', 'tagline', 'logo', 'total_reviews', 'average', 'user_id']);
                 if ($software && $current_userId) {
                     if ($software->user_id == $current_userId)
                         return redirect()->route('writeReview')->with('error', trans('messages.reviewing_own_software'));
-                    $reviewRecord =  SoftwareReview::where('user_id', (string)$current_userId)->where('str_software_id', $software->_id)->first(['_id','is_active']);
+                    $reviewRecord =  SoftwareReview::where('user_id', (string)$current_userId)->where('str_software_id', $software->id)->first(['id','is_active']);
                     if(!is_null($reviewRecord))
                     {
                         if($reviewRecord->is_active == 0)
-                            return redirect()->route('software.review.updateForm', ['id' => $reviewRecord->_id]);
+                            return redirect()->route('software.review.updateForm', ['id' => $reviewRecord->id]);
                         else if($reviewRecord->is_active == 1)
                             return redirect()->route('writeReview')->with('error', trans('messages.software_review_publish'));
                         else
@@ -249,7 +249,7 @@ class ServiceReviewController extends Controller
         $softwareId = $companyId = '';
 
         if (isValidSoftwareId($id)){
-            $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
+            $review = SoftwareReview::where('is_active', 0)->where('id', $id)->first();
             if ($review == null)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
 
@@ -308,7 +308,7 @@ class ServiceReviewController extends Controller
         }
 
         if (isValidSoftwareId($id)) {
-            $review = SoftwareReview::where('is_active', 0)->where('_id', $id)->first();
+            $review = SoftwareReview::where('is_active', 0)->where('id', $id)->first();
             if ($review == null)
                 return redirect(route('writeReview'))->with('error', 'Invalid review');
 

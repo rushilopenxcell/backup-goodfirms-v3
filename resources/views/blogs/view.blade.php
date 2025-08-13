@@ -102,7 +102,7 @@
     </main>
     @yield('author')
     @yield('similarBlog')
-    <script type="application/ld+json">
+    <script type="application/ld+json">@verbatim
         {
             "@context": "https://schema.org/",
             "@type": "Article",
@@ -119,7 +119,7 @@
                 "url": "{{ url('/') }}"
             }
 
-        }
+        }@endverbatim
     </script>
 @endsection
 

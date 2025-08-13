@@ -12,7 +12,7 @@
                     <form action="" id="RequestClaimForm" class="request-claim-form" method="post" accept-charset="utf-8" novalidate="novalidate">
                         @csrf
                         @method('POST')
-                        <input type="hidden" name="request_id" value="{{ $software['_id'] }}">
+                        <input type="hidden" name="request_id" value="{{ $software['id'] }}">
                         <input type="hidden" name="type" value="software">
                         <div class="form-group-2">
                             <div class="form-group">

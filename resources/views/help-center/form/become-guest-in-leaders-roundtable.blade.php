@@ -205,7 +205,7 @@
                             results: $.map(data.hits, function (item) {
                                 return {
                                     text: item.name,
-                                    id: item._id,
+                                    id: item.id,
                                     slug: item.slug,
                                     logo: item.logo,
                                 }

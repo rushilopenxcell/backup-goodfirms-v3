@@ -176,8 +176,8 @@
                                                     @php
                                                         $easeOfUse = $featuresFunctionality = $customerSupport = 0;
                                                     @endphp
-                                                    @if(!empty($groupedReviews[$software->_id]))
-                                                        @foreach($groupedReviews[$software->_id] as $review)
+                                                    @if(!empty($groupedReviews[$software->id]))
+                                                        @foreach($groupedReviews[$software->id] as $review)
                                                             @php
                                                                 if ( empty($review['ease_of_use']) && empty($review['features_functionality']) && empty($review['customer_support']) ){
                                                                     $easeOfUse              += $review['overall'];
@@ -256,19 +256,19 @@
                                                 <div class="product-review-wrapper">
                                                     <label class="product-title">{{ $software->name }}</label>
                                                     @php
-                                                        $software_pricing[$software->_id] = [];
+                                                        $software_pricing[$software->id] = [];
                                                     @endphp
-                                                    @if(!empty($groupedReviews[$software->_id]))
-                                                        @foreach($groupedReviews[$software->_id] as $review)
+                                                    @if(!empty($groupedReviews[$software->id]))
+                                                        @foreach($groupedReviews[$software->id] as $review)
                                                             @if(!empty($review['software_pricing']))
                                                                 @php
-                                                                    $software_pricing[$software->_id][] = $review['software_pricing'];
+                                                                    $software_pricing[$software->id][] = $review['software_pricing'];
                                                                 @endphp
                                                             @endif
                                                         @endforeach
-                                                        @if(!empty($software_pricing[$software->_id]))
+                                                        @if(!empty($software_pricing[$software->id]))
                                                             @php
-                                                                $uniqueCounts = array_count_values($software_pricing[$software->_id]);
+                                                                $uniqueCounts = array_count_values($software_pricing[$software->id]);
                                                                 $highestCount = max($uniqueCounts);
                                                                 $softwarePricingValue = array_search($highestCount, $uniqueCounts, true);
                                                             @endphp
@@ -310,19 +310,19 @@
                                                 <div class="product-review-wrapper">
                                                     <label class="product-title">{{ $software->name }}</label>
                                                     @php
-                                                        $frequent_use[$software->_id] = [];
+                                                        $frequent_use[$software->id] = [];
                                                     @endphp
-                                                    @if(!empty($groupedReviews[$software->_id]))
-                                                        @foreach($groupedReviews[$software->_id] as $review)
+                                                    @if(!empty($groupedReviews[$software->id]))
+                                                        @foreach($groupedReviews[$software->id] as $review)
                                                             @if(!empty($review['frequent_use']))
                                                                 @php
-                                                                    $frequent_use[$software->_id][] = $review['frequent_use'];
+                                                                    $frequent_use[$software->id][] = $review['frequent_use'];
                                                                 @endphp
                                                             @endif
                                                         @endforeach
-                                                        @if(!empty($frequent_use[$software->_id]))
+                                                        @if(!empty($frequent_use[$software->id]))
                                                             @php
-                                                                $uniqueCounts = array_count_values($frequent_use[$software->_id]);
+                                                                $uniqueCounts = array_count_values($frequent_use[$software->id]);
                                                                 $highestCount = max($uniqueCounts);
                                                                 $frequentUseValue = array_search($highestCount, $uniqueCounts, true);
                                                             @endphp
@@ -755,33 +755,33 @@
                         <p>In this era of cyber-physical systems, financial leaders have understood the importance of a well-defined accounting management system that helps organizations to identify, develop and execute opportunities for financial growth. Traditional accounting systems have become obsolete in this period, where there is an explosion in data.</p>
                         <div class="popular-comparison-list">
                             @foreach($popularComparisons as $comparison)
-                                @if(isset($comparison->software) && !empty($comparison->software) && $comparison->software->count() >= 2)
+                                @if(!empty($comparison->software) && count($comparison->software) >= 2)
                                     <div class="popular-comparison">
                                         <a href="{{ route('software.compare', [
-                                                'categorySlug' => $comparison->category[0]->slug, 'slug' => implode('-vs-', array_slice(\App\Support\ArrayUtility::extract($comparison->software, '{n}.slug'), 0, $comparison->software->count()))
+                                                'categorySlug' => $comparison->category[0]['slug'], 'slug' => implode('-vs-', array_slice(\App\Support\ArrayUtility::extract($comparison->software, '{n}.slug'), 0, count($comparison->software)))
                                         ]) }}">
                                             @foreach($comparison->software as $software)
                                                 <div class="comparison-product">
                                                     <div class="product-logo">
-                                                        <img property="image" alt="{{ $software->name }}"
-                                                             data-src="{{ asset_url('software/general/' . $software->logo ?? "software.png", true ) }}"
+                                                        <img property="image" alt="{{ $software['name'] }}"
+                                                             data-src="{{ asset_url('software/general/' . $software['logo'] ?? "software.png", true ) }}"
                                                              class="lazy" width="100%" height="100%">
                                                     </div>
                                                     <div class="product-information">
                                                         <div class="product-title custom_tooltip"
-                                                             data-content="<i>{{ $software->name }}</i>"
+                                                             data-content="<i>{{ $software['name'] }}</i>"
                                                              data-container="body">
-                                                            <span>{{ $software->name }}</span>
+                                                            <span>{{ $software['name'] }}</span>
                                                         </div>
                                                         <div class="product-review-wrapper">
                                                             @php
-                                                                $softwareAverage = number_format($software->average, 1, '.', '');
+                                                                $softwareAverage = number_format($software['average'], 1, '.', '');
                                                             @endphp
                                                             <div class="firm-rating">
                                                                 <span class="rating-star-container-base"><span class="rating-star-container" style="width:{{ ($softwareAverage*100)/5 }}%"></span></span>
-                                                                <span class="review-rating">{{ number_format($software->average, 1, '.', '') }}</span>
+                                                                <span class="review-rating">{{ number_format($software['average'], 1, '.', '') }}</span>
                                                                 <span class="bar"></span>
-                                                                <span class="review-count">{{ $software->total_reviews . " " . \Illuminate\Support\Str::plural('Review', $software->total_reviews) }}</span>
+                                                                <span class="review-count">{{ $software['total_reviews'] . " " . \Illuminate\Support\Str::plural('Review', $software['total_reviews']) }}</span>
                                                             </div>
                                                         </div>
                                                     </div>

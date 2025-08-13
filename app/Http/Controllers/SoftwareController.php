@@ -48,8 +48,8 @@ class SoftwareController extends Controller
 
         /* Software Interview */
         $interview = [];
-        $resources = Resource::where('software_id',$software['_id'])->where('platform',2)->where('is_published',true)->get()->toArray();
-        $softwareInterview = SoftwareInterview::where('software_id',$software['_id'])->where('is_active',1)->first();
+        $resources = Resource::where('software_id',$software['id'])->where('platform',2)->where('is_published',true)->get()->toArray();
+        $softwareInterview = SoftwareInterview::where('software_id',$software['id'])->where('is_active',1)->first();
 
         if (!empty($softwareInterview)) {
             $interview = $softwareInterview;
@@ -81,16 +81,16 @@ class SoftwareController extends Controller
         $screenshot_category_id = 0;
         if($is_last_page_category_list === 1) {
 
-            $fields = SoftwareCategory::select('_id')->where('slug',$screenshots_category_slug)->first();
-            $screenshot_category_id = (string)$fields['_id'];
+            $fields = SoftwareCategory::select('id')->where('slug',$screenshots_category_slug)->first();
+            $screenshot_category_id = (string)$fields['id'];
         }
 
-        $softwareScreenshots = SoftwareScreenshot::where('software_id',(string)$software['_id'])->where('type','general')->where('status','live')->orderBy('rank', 1)->orderBy('created', 1)->get()->toArray();
+        $softwareScreenshots = SoftwareScreenshot::where('software_id',(string)$software['id'])->where('type','general')->where('status','live')->orderBy('rank', 1)->orderBy('created', 1)->get()->toArray();
         $softwareSummary     = $software['summary'];
 
         if($screenshot_category_id !== 0) {
 
-            $soft_screenshots = SoftwareScreenshot::where('software_id',(string)$software['_id'])->where('type','category')->where('status','live')->where('category_id',$screenshot_category_id)->orderBy('rank', 1)->orderBy('created', 1)->get()->toArray();
+            $soft_screenshots = SoftwareScreenshot::where('software_id',(string)$software['id'])->where('type','category')->where('status','live')->where('category_id',$screenshot_category_id)->orderBy('rank', 1)->orderBy('created', 1)->get()->toArray();
             if( !empty($soft_screenshots) ) {
                 $softwareScreenshots = $soft_screenshots;
             }
@@ -107,11 +107,11 @@ class SoftwareController extends Controller
         }
 
         $countries           = Country::get()->pluck('short_name','iso2')->toArray();
-        $softwareCategories  = SoftwareCategory::get()->pluck('name','_id')->toArray();
+        $softwareCategories  = SoftwareCategory::get()->pluck('name','id')->toArray();
 
         /* Review Logic Get Reviews By Filter */
         $featuredReview = $software->featuredReview;
-        $reviews             = SoftwareReview::where('software_id', new ObjectId($software['_id']))->where('is_active', 1);
+        $reviews             = SoftwareReview::where('software_id', new ObjectId($software['id']))->where('is_active', 1);
         if (request()->has('sort_by')) {
             // 1 ASC -1 DESC
             if( request('sort_by') === 'relevance' ) {
@@ -166,10 +166,10 @@ class SoftwareController extends Controller
         $softwareLists     = array();
         if(!empty($normalSoftwareIds)) {
 
-            $normalSoftwares = Software::whereIn('_id',$normalSoftwareIds)->orderBy('name', 1)->get(['_id','name','slug','logo','is_active'])->toArray();
+            $normalSoftwares = Software::whereIn('id',$normalSoftwareIds)->orderBy('name', 1)->get(['id','name','slug','logo','is_active'])->toArray();
             if (!empty($normalSoftwares)) {
                 foreach ($normalSoftwares as $key => $softwareDetails) {
-                    $softwareLists[$softwareDetails['_id']] = $softwareDetails;
+                    $softwareLists[$softwareDetails['id']] = $softwareDetails;
                 }
             }
         }
@@ -207,7 +207,7 @@ class SoftwareController extends Controller
     {
         if (!empty($request->get('software_id', 0))) {
 
-            $software = Software::where('_id',$request->get('software_id', 0));
+            $software = Software::where('id',$request->get('software_id', 0));
             if (!empty($software))
                 return (bool) $software->increment('visit_profile');
             else

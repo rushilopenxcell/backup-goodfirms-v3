@@ -115,7 +115,7 @@
                                             @if(!empty($integrate_software_lists) && isset($review->integrate_software) && !empty($review->integrate_software))
                                             <select class="form-select" name="integrate_software[]" multiple  id="integrate_software">
                                                 @foreach($integrate_software_lists as $integrate_software)
-                                                    <option value="{{$integrate_software->_id}}" selected data-image="{{$integrate_software->logo}}" data-name="{{$integrate_software->name}}"  >{{$integrate_software->name}}</option>
+                                                    <option value="{{$integrate_software->id}}" selected data-image="{{$integrate_software->logo}}" data-name="{{$integrate_software->name}}"  >{{$integrate_software->name}}</option>
                                                 @endforeach
                                             </select>
                                             @endif
@@ -151,7 +151,7 @@
                                             @if(!empty($used_software_lists) && isset($review->used_software) && !empty($review->used_software))
                                                 <select class="form-select" name="used_software[]" multiple  id="used_software">
                                                     @foreach($used_software_lists as $used_software)
-                                                        <option value="{{$used_software->_id}}" selected data-image="{{$used_software->logo}}" data-name="{{$used_software->name}}"  >{{$used_software->name}}</option>
+                                                        <option value="{{$used_software->id}}" selected data-image="{{$used_software->logo}}" data-name="{{$used_software->name}}"  >{{$used_software->name}}</option>
                                                     @endforeach
                                                 </select>
                                             @endif

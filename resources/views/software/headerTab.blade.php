@@ -27,10 +27,10 @@
                 </div>
                 <div class="profile-review-and-verified">
                     @if(isUserLoggedIn())
-                        <a href="{{ route('software.reviewForm', ['softwareId' => $software['_id'] ]) }}"
+                        <a href="{{ route('software.reviewForm', ['softwareId' => $software['id'] ]) }}"
                            class="review-link">Write a Review</a>
                     @else
-                        <a href="{{ route('writeReview', ['id' => $software['_id']]) }}"
+                        <a href="{{ route('writeReview', ['id' => $software['id']]) }}"
                            class="review-link">Write a Review</a>
                     @endif
 

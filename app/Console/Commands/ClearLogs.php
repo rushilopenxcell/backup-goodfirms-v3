@@ -25,9 +25,9 @@ class ClearLogs extends Command
     {
         $connection = DB::connection('mongodb');
         $connection
-            ->collection('visit-website-event')
+            ->table('visit-website-event')
             ->where('created', '<', $timestamp)
-            ->orderBy('_id')
+            ->orderBy('id')
             ->chunk(500, function($logs) use($connection) {
 
                 if (is_collection($logs)) {
@@ -36,13 +36,13 @@ class ClearLogs extends Command
 
                 if(!empty($logs)) {
                     try {
-                        $insertedLogs = $connection->collection('visit-website-event-backup')->raw(static function ($collection) use ($logs) {
+                        $insertedLogs = $connection->table('visit-website-event-backup')->raw(static function ($collection) use ($logs) {
                             return $collection->insertMany(array_values($logs));
                         });
 
                         if ($insertedLogs->getInsertedCount()) {
-                            $connection->collection('visit-website-event')
-                                ->whereIn('_id', $insertedLogs->getInsertedIds())
+                            $connection->table('visit-website-event')
+                                ->whereIn('id', $insertedLogs->getInsertedIds())
                                 ->delete();
                         }
                     } catch (Exception) {
@@ -55,9 +55,9 @@ class ClearLogs extends Command
     {
         $connection = DB::connection('mongodb');
         $connection
-            ->collection('sessions')
+            ->table('sessions')
             ->where('request_time', '<', $timestamp)
-            ->orderBy('_id')
+            ->orderBy('id')
             ->chunk(500, function($logs) use($connection) {
 
                 if (is_collection($logs)) {
@@ -66,13 +66,13 @@ class ClearLogs extends Command
 
                 if(!empty($logs)) {
                     try {
-                        $insertedLogs = $connection->collection('sessions-backup')->raw(static function ($collection) use ($logs) {
+                        $insertedLogs = $connection->table('sessions-backup')->raw(static function ($collection) use ($logs) {
                             return $collection->insertMany(array_values($logs));
                         });
 
                         if ($insertedLogs->getInsertedCount()) {
-                            $connection->collection('sessions')
-                                ->whereIn('_id', $insertedLogs->getInsertedIds())
+                            $connection->table('sessions')
+                                ->whereIn('id', $insertedLogs->getInsertedIds())
                                 ->delete();
                         }
                     } catch (Exception) {

@@ -67,17 +67,18 @@ class SoftwareCompareController extends Controller
             ->orderBy('slug')
             ->get();
 
-        if (empty($softwares) || count($softwares) <= 1)
+        if ($softwares === null || count($softwares) <= 1)
             return redirect(route('software.listing', $categorySlug));
 
         $softwareSlugs = ArrayUtility::extract($softwares, '{n}.slug');
 
-        if (count($softwareSlugs) != count($sortedSlugs))
+        if (count($softwareSlugs) !== count($sortedSlugs))
             return redirect(route('software.compare',
                 ['categorySlug' => $categorySlug, 'slug' => implode('-vs-', array_slice($softwareSlugs, 0, 3))]));
 
 
-        $softwareIds = ArrayUtility::extract($softwares, '{n}._id');
+        $softwareIds = ArrayUtility::extract($softwares, '{n}.id');
+
         // Convert string IDs to ObjectId instances if they are not already
         $objectIds = array_map(static function($sid) {
             return new ObjectId($sid);
@@ -89,6 +90,7 @@ class SoftwareCompareController extends Controller
             ->orderBy('created', 'desc')
             ->get(['overall','ease_of_use','features_functionality','customer_support','software_id','frequent_use','software_pricing','created']);
         $groupedReviews = [];
+
         if($reviews->count() > 0) {
             $groupedReviews = $reviews->groupBy(function ($item, $key) {
                 return (string)$item->software_id;
@@ -98,9 +100,9 @@ class SoftwareCompareController extends Controller
         $coreFeatures = SoftwareCoreFeature::where('name', '!=', 'Users')->get();
         $softwareCategory = SoftwareCategory::where('slug', $categorySlug)->first();
         $recommendedSoftwares = self::getRecommendedSoftwares($categorySlug, $softwareSlugs);
-        $matchPopularComparison = self::isPopularComparisons($softwareCategory->_id, ArrayUtility::extract($softwares, '{n}._id'));
+        $matchPopularComparison = self::isPopularComparisons($softwareCategory->id, ArrayUtility::extract($softwares, '{n}.id'));
         $isPopularComparisons = (bool) $matchPopularComparison->count();
-        $popularComparisons = self::getPopularComparisons($softwareCategory->_id, ArrayUtility::extract($softwares, '{n}._id'));
+        $popularComparisons = self::getPopularComparisons($softwareCategory->id, ArrayUtility::extract($softwares, '{n}.id'));
 
         $metaTitle = implode( ' vs ', array_slice( ArrayUtility::extract( $softwares, '{n}.name' ), 0, 3 ) ) . ' - Comparison';
         $metaDescription = 'Compare ' . $metaTitle . ' software. Read more details about software with features, pricing and user reviews.';

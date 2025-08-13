@@ -9,9 +9,9 @@
                     </div>
                     <div class="empty-review-message">No reviews submitted yet.</div>
                     @if(isUserLoggedIn())
-                        <a class="empty-review-link" href="{{ route('software.reviewForm', ['softwareId' => $software['_id'] ]) }}">Be the first one to review</a>
+                        <a class="empty-review-link" href="{{ route('software.reviewForm', ['softwareId' => $software['id'] ]) }}">Be the first one to review</a>
                     @else
-                        <a class="empty-review-link" href="{{ route('writeReview', ['id' => $software['_id'] ]) }}">Be the first one to review</a>
+                        <a class="empty-review-link" href="{{ route('writeReview', ['id' => $software['id'] ]) }}">Be the first one to review</a>
                     @endif
                 </div>
             </div>
