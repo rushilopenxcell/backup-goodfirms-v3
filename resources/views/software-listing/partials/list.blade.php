@@ -34,7 +34,10 @@
                         @yield('softwareEmptyList')
                     @endif
                 </div>
+
             </div>
+            @include('software-listing.partials.why-trust-goodfirms')
+            @yield('whyTrust')
         </div>
     </section>
 @endsection
