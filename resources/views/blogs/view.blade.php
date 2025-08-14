@@ -102,25 +102,25 @@
     </main>
     @yield('author')
     @yield('similarBlog')
-    <script type="application/ld+json">@verbatim
-        {
-            "@context": "https://schema.org/",
-            "@type": "Article",
-            "url": "{{url()->current()}}",
-            "headline": "{{ $blog->title }}",
-            "image": "{{ asset_url('blog/'. $blog->image, true) }}",
-            "abstract": "{{ $blog->meta_description }}",
-            "datePublished": "{{ date('Y-m-d\TH:i:s\Z', strtotime($blog->publish_date))  }}",
-            "dateModified": "{{ date('Y-m-d\TH:i:s\Z', strtotime($blog->modified_blog))  }}",
-            "inLanguage": "en",
-            "author": {
-                "@type": "Person",
-                "name": "{{ !empty($blog->author)?$blog->author:'GoodFirms' }}",
-                "url": "{{ url('/') }}"
-            }
-
-        }@endverbatim
-    </script>
+    @php
+        $structuredData = [
+            "@context" => "https://schema.org/",
+            "@type" => "Article",
+            "url" => url()->current(),
+            "headline" => $blog->title,
+            "image" => asset_url('blog/'. $blog->image, true),
+            "abstract" => mb_convert_encoding($blog->meta_description, 'UTF-8', 'UTF-8'),
+            "datePublished" => date('Y-m-d\TH:i:s\Z', strtotime($blog->publish_date)),
+            "dateModified" => date('Y-m-d\TH:i:s\Z', strtotime($blog->modified_blog)),
+            "inLanguage" => "en",
+            "author" => [
+                "@type" => "Person",
+                "name" => !empty($blog->author) ? $blog->author : 'GoodFirms',
+                "url" => url('/')
+            ]
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($structuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
 @endsection
 
 @section('css')

@@ -31,41 +31,46 @@
         }
     @endphp
 
+    @php
+        $structuredData = [
+            "@context" => "https://schema.org",
+            "@graph" => [
+                [
+                    "@type" => "WebPage",
+                    "url" => url()->current(),
+                    "name" => $schemaTitle,
+                    "description" => $schemaDesc,
+                    "inLanguage" => "en-US",
+                    "potentialAction" => [
+                        [
+                            "@type" => "ReadAction",
+                            "target" => [url()->current()]
+                        ]
+                    ]
+                ]
+            ]
+        ];
+    @endphp
+    <script
+        type="application/ld+json">{!! json_encode($structuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
 
-    @verbatim
-    <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "WebPage",
-              "url": "{{url()->current()}}",
-              "name": "{{$schemaTitle}}",
-              "description": "{!! $schemaDesc !!}",
-              "inLanguage":"en-US",
-              "potentialAction":[{"@type":"ReadAction","target":["{{url()->current()}}"]}]
-            }
-          ]
-        }
-    </script>
-    @endverbatim
-{{--    <main class="directory service-directory" itemscope itemtype="https://schema.org/CollectionPage">--}}
-    <main class="directory service-directory" >
-{{--        <meta content="{{ url()->current() }}" itemprop="url">--}}
+    {{--    <main class="directory service-directory" itemscope itemtype="https://schema.org/CollectionPage">--}}
+    <main class="directory service-directory">
+        {{--        <meta content="{{ url()->current() }}" itemprop="url">--}}
 
-{{--        @if(isset($listingType) && $listingType === 'industryListing')--}}
-{{--            <meta content="{{ trim( $menu['h1'] ) }}" itemprop="name">--}}
-{{--        @else--}}
-{{--            <meta content="{{ trim( $menu['heading_text'] ) }}" itemprop="name">--}}
-{{--        @endif--}}
+        {{--        @if(isset($listingType) && $listingType === 'industryListing')--}}
+        {{--            <meta content="{{ trim( $menu['h1'] ) }}" itemprop="name">--}}
+        {{--        @else--}}
+        {{--            <meta content="{{ trim( $menu['heading_text'] ) }}" itemprop="name">--}}
+        {{--        @endif--}}
 
-{{--        @php--}}
-{{--            $lastUpdated = isset($companiesList['last_update']) ? $companiesList['last_update'] : now();--}}
-{{--        @endphp--}}
-{{--        <meta content="{{ trim( $menu['meta_description'] ) }}" itemprop="description">--}}
-{{--        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="dateModified">--}}
-{{--        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="lastReviewed">--}}
-{{--        <meta content="en" itemprop="inLanguage">--}}
+        {{--        @php--}}
+        {{--            $lastUpdated = isset($companiesList['last_update']) ? $companiesList['last_update'] : now();--}}
+        {{--        @endphp--}}
+        {{--        <meta content="{{ trim( $menu['meta_description'] ) }}" itemprop="description">--}}
+        {{--        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="dateModified">--}}
+        {{--        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="lastReviewed">--}}
+        {{--        <meta content="en" itemprop="inLanguage">--}}
 
         @yield('serviceHeader')
         @if (($menu['category_id'] === 36) || ($menu['category_id'] === 10 && $menu['focus_id'] === 0) || ($menu['category_id'] === 23 && $menu['focus_id'] === 0) || ($menu['category_id'] === 23 && $menu['focus_id'] === 755) || ($menu['category_id'] === 23 && $menu['focus_id'] === 4165) || ($menu['category_id'] === 23 && $menu['focus_id'] === 750) || ($menu['category_id'] === 23 && $menu['focus_id'] === 757))
