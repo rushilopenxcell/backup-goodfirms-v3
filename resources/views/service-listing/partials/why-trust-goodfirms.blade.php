@@ -1,9 +1,8 @@
-
 @section('whyTrust')
     <div class="why-trust-goodfirms-wrapper">
         <div class="trust-overview">
             <h2>Why Trust GoodFirms</h2>
-            <p>GoodFirms is the world’s leading B2B reviews and ratings company featuring 11000+ tech companies from across the globe, complete with 80,000+ humanly vetted client reviews, detailed portfolios, hourly rates, employee strength, and more to help you choose your perfect tech partner.</p>
+            <p>GoodFirms is the world’s leading reviews and ratings company featuring 11000+ tech companies from across the globe, complete with 80,000+ humanly vetted client reviews, detailed portfolios, hourly rates, employee strength, and more to help you choose your perfect tech partner.</p>
         </div>
         <div class="trust-detail-wrap">
             <div class="trust-detail">
