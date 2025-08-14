@@ -43,9 +43,10 @@
 
                     @include('service-listing.partials.bottom-cta')
                     @include('service-listing.partials.pagination')
-
+                    @include('service-listing.partials.why-trust-goodfirms')
                     @yield('bottomCTA')
                     @yield('serviceListingPagination')
+                    @yield('whyTrust')
 
                 @else
                     @include('service-listing.partials.list.empty')
