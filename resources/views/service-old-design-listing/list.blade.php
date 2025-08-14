@@ -39,10 +39,10 @@
 
                     @include('service-old-design-listing.partials.bottom-cta')
                     @include('service-old-design-listing.partials.pagination')
-
+                    @include('service-old-design-listing.partials.why-trust-goodfirms')
                     @yield('bottomCTA')
                     @yield('serviceListingPagination')
-
+                    @yield('whyTrust')
                 @else
                     @include('service-old-design-listing.partials.list.empty')
                     @yield('serviceEmptyList')
