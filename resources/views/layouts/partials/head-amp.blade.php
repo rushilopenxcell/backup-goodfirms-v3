@@ -92,31 +92,34 @@
 <script async src="https://cdn.ampproject.org/v0.js"></script>
 <script async custom-element="amp-youtube" src="https://cdn.ampproject.org/v0/amp-youtube-0.1.js"></script>
 <script async custom-element="amp-iframe" src="https://cdn.ampproject.org/v0/amp-iframe-0.1.js"></script>
-<script type="application/ld+json">
-    @verbatim
-     {
-         "@context":"https://schema.org/",
-         "@type":"BlogPosting",
-         "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "{{ $canonicalUrl }}"
-            },
-         "headline":"{{ $blog->title }}",
-         "image": "{{ $blog->blog_img }}",
-         "datePublished":"{{ date('Y-m-d', strtotime($blog->created))  }}",
-         "dateModified":"{{ date('Y-m-d', strtotime($blog->updated))  }}",
-         "author": {
-            "@type": "Person",
-            "name": "{{ trim($author) }}"
-         },
-         "publisher": {
-             "@type":"Organization",
-             "name":"GoodFirms",
-             "logo": {
-                "@type": "ImageObject",
-                "url": "https://assets.goodfirms.co/images/goodfirms.png"
-             }
-         }
-     }
-    @endverbatim
-    </script>
+@php
+    $structuredData = [
+        "@context" => "https://schema.org/",
+        "@type" => "BlogPosting",
+        "mainEntityOfPage" => [
+            "@type" => "WebPage",
+            "@id" => $canonicalUrl
+        ],
+        "headline" => $blog->title,
+        "image" => asset_url('blog/'. $blog->image, true),
+        "abstract" => mb_convert_encoding($blog->meta_description, 'UTF-8', 'UTF-8'),
+        "datePublished" => date('Y-m-d\TH:i:s\Z', strtotime($blog->created)),
+        "dateModified" => date('Y-m-d\TH:i:s\Z', strtotime($blog->modified_blog)),
+        "inLanguage" => "en",
+            "author" => [
+                "@type" => "Person",
+                "name" => !empty($blog->author) ? $blog->author : 'GoodFirms',
+                "url" => url('/')
+            ],
+        "publisher" => [
+            "@type" => "Organization",
+            "name" => "GoodFirms",
+            "logo" => [
+                "@type" => "ImageObject",
+                "url" => "https://assets.goodfirms.co/images/goodfirms.png"
+            ]
+        ]
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($structuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+

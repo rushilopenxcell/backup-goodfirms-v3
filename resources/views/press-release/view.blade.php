@@ -14,7 +14,8 @@
                             <div class="author-name">About GoodFirms</div>
                         </div>
                         <div class="author-information">
-                            <div class="author-position">{!! !empty($prNews->about_goodfirms)? $prNews->about_goodfirms : '<p>GoodFirms is a B2B reviews and ratings platform that helps buyers make informed decisions by providing detailed insights into IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility. GoodFirms presently feature 130,000+ companies & software, 60,000+ verified reviews, and 2500+ validated surveys and resources.</p>' !!}</div>
+                            <div
+                                class="author-position">{!! !empty($prNews->about_goodfirms)? $prNews->about_goodfirms : '<p>GoodFirms is a B2B reviews and ratings platform that helps buyers make informed decisions by providing detailed insights into IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility. GoodFirms presently feature 130,000+ companies & software, 60,000+ verified reviews, and 2500+ validated surveys and resources.</p>' !!}</div>
                         </div>
                     </div>
 
@@ -24,13 +25,15 @@
                         </div>
                         <div class="author-information">
                             <div class="author-position">{{ $prNews->author ?? "Sophia Jayden" }}</div>
-                            <div class="author-position"><a href="mailto:{{ $prNews->author_email ?? "sophia@goodfirms.co" }}">{{ $prNews->author_email ?? "sophia@goodfirms.co" }}</a></div>
+                            <div class="author-position"><a
+                                    href="mailto:{{ $prNews->author_email ?? "sophia@goodfirms.co" }}">{{ $prNews->author_email ?? "sophia@goodfirms.co" }}</a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </main>
-    {{--    @yield('author')--}}
+        {{--    @yield('author')--}}
     </div>
     @include('press-release.partials.similar-prNews')
     @yield('similarPrNews')
@@ -81,29 +84,28 @@
                     }
                 }
             });
-            $(document).on("click",".sharing-button", function(e) {
+            $(document).on("click", ".sharing-button", function (e) {
                 let title = $(this).parents('.prNewsHeader').find('h1').text();
                 let url = $(location).attr('href');
-                let lnkUrl = 'https://linkedin.com/shareArticle?mini=true&amp;url='+url+'&amp;title='+title+'%20%7C%20GoodFirms.co';
-                let fbUrl = 'https://www.facebook.com/sharer/sharer.php?u='+url+'&amp;description='+title+'s%20%7C%20GoodFirms.co';
-                let twUrl = 'https://twitter.com/intent/tweet?text='+title+'s%20%7C%20GoodFirms.co&amp;url='+url;
-                let mailTo = 'subject='+title+' | GoodFirms.co&amp;body='+url
-                let sharePopUp =  '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Share this {{ $prNews->is_pr ? "press release" : "news" }}</h4><p class="model-title">'+title+'</p><div class="input-wrapper"><input type="text" value="'+url+'" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share GoodFirms review via email or social media</p><div class="sharing-modal-social-buttons"><a href="'+lnkUrl+'" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="'+fbUrl+'" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="'+twUrl+'" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?'+mailTo+'" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
+                let lnkUrl = 'https://linkedin.com/shareArticle?mini=true&amp;url=' + url + '&amp;title=' + title + '%20%7C%20GoodFirms.co';
+                let fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + url + '&amp;description=' + title + 's%20%7C%20GoodFirms.co';
+                let twUrl = 'https://twitter.com/intent/tweet?text=' + title + 's%20%7C%20GoodFirms.co&amp;url=' + url;
+                let mailTo = 'subject=' + title + ' | GoodFirms.co&amp;body=' + url
+                let sharePopUp = '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Share this {{ $prNews->is_pr ? "press release" : "news" }}</h4><p class="model-title">' + title + '</p><div class="input-wrapper"><input type="text" value="' + url + '" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share GoodFirms review via email or social media</p><div class="sharing-modal-social-buttons"><a href="' + lnkUrl + '" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="' + fbUrl + '" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="' + twUrl + '" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?' + mailTo + '" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
                 document.body.innerHTML += sharePopUp;
                 $('.backdrop-transparent').removeClass('hide');
             });
 
-            $(document).mouseup(function(e)  {
+            $(document).mouseup(function (e) {
                 let container = $(".modal-dialog");
-                if (!container.is(e.target) && container.has(e.target).length === 0)
-                {
+                if (!container.is(e.target) && container.has(e.target).length === 0) {
                     if ($('.share-modal').length > 0) {
                         $('.share-modal').remove();
                         $('.backdrop-transparent').addClass('hide');
                     }
                 }
             });
-            $(document).on('keydown', function(event) {
+            $(document).on('keydown', function (event) {
                 if (event.key == "Escape") {
                     if ($('.share-modal').length > 0) {
                         $('.share-modal').remove();
@@ -112,20 +114,22 @@
                 }
             });
 
-            $(document).on('click','.sharing-button-copy,.sharing-input',function(){
+            $(document).on('click', '.sharing-button-copy,.sharing-input', function () {
                 document.copyButton = true;
                 document.execCommand("copy");
             });
 
-            document.addEventListener("copy", function(event) {
-                if (document.copyButton)
-                {
+            document.addEventListener("copy", function (event) {
+                if (document.copyButton) {
                     event.preventDefault();
                     if (event.clipboardData) {
                         event.clipboardData.setData("text/plain", $('.sharing-input').val());
                         $('.sharing-button-copy').text('Copied!');
                         $('.sharing-button-copy').addClass('sharing-button-copied');
-                        setTimeout(function() { $('.sharing-button-copy').text('Copy');$('.sharing-button-copy').removeClass('sharing-button-copied')}, 3000);
+                        setTimeout(function () {
+                            $('.sharing-button-copy').text('Copy');
+                            $('.sharing-button-copy').removeClass('sharing-button-copied')
+                        }, 3000);
                     }
                     document.copyButton = false;
                 }
@@ -134,29 +138,29 @@
 
         });
     </script>
-    <script type="application/ld+json">
-        @verbatim
-        {
-            "@context": "https://schema.org",
-            "@type": "NewsArticle",
-            "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "{{ route('pressRelease.view', ['slug' => $prNews->slug]) }}"
-            },
-            "headline": "{{ $prNews->title }}",
-            "datePublished": "{{ $prNews->created }}",
-            "dateModified": "{{ $prNews->updated }}",
-            "keywords": "",
-            "author": {
-                "@type": "Person",
-                "name": "{{ $prNews->author ?? "Sophia Jayden" }}"
-            },
-            "publisher": {
-                "@type": "Organization",
-                "name": "GoodFirms"
-            },
-            "description": "{{ strip_tags($prNews->meta_description) }}"
-        }
-        @endverbatim
-    </script>
+    @php
+        $structuredData = [
+            "@context" => "https://schema.org",
+            "@type" => "NewsArticle",
+            "mainEntityOfPage" => [
+                "@type" => "WebPage",
+                "@id" => route('pressRelease.view', ['slug' => $prNews->slug])
+            ],
+            "headline" => $prNews->title,
+            "datePublished" => $prNews->created,
+            "dateModified" => $prNews->updated,
+            "keywords" => "", // You might want to populate this with actual keywords
+            "author" => [
+                "@type" => "Person",
+                "name" => $prNews->author ?? "Sophia Jayden"
+            ],
+            "publisher" => [
+                "@type" => "Organization",
+                "name" => "GoodFirms"
+            ],
+            "description" => strip_tags($prNews->meta_description)
+        ];
+    @endphp
+    <script
+        type="application/ld+json">{!! json_encode($structuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
 @endsection

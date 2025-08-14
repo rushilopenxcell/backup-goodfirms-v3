@@ -2,8 +2,8 @@
     <section id="blog-header">
         <div class="container">
             <div class="breadcrumb">
-                <ul itemscope itemtype="http://schema.org/BreadcrumbList">
-                    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                <ul itemscope itemtype="https://schema.org/BreadcrumbList">
+                    <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                         <a itemprop="item" href="{{ route('home') }}"><span itemprop="name">Home</span></a>
                         <meta itemprop="position" content="1" />
                     </li>
@@ -27,13 +27,13 @@
                             {{ $blog->title }}
                         </li>
                     @else
-                        <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                             <a itemprop="item" href="{{ route('blog') }}">
                                 <span itemprop="name">Blog</span>
                             </a>
                             <meta itemprop="position" content="2" />
                         </li>
-                        <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+                        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
                             <meta itemprop="item" content="{{ url()->current() }}" >
                             <meta itemprop="name" content="{{ $blog->title }}" >
                             <meta itemprop="position" content="3" />
