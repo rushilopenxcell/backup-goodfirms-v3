@@ -8,7 +8,7 @@
                 <div class="ebooks-list short">
                     <div class="ebooks-preview">
                         <div class="ebook-preview-image">
-                            <img alt="The Internet of Things : Things Matter Now" src="">
+                            <img alt="" src="">
                         </div>
                         <div class="ebooks-info-container">
                             <h3></h3>
@@ -16,9 +16,12 @@
                             <div class="ebooks-description"></div>
                             <div class="ebooks-downloads-container">
                                 <form action="" method="post">
-                                    <div class="form-group">
-                                        <input class="form-control" type="email" name="email" id="email" placeholder="Email Address" required>
-                                    </div>
+                                    @csrf
+                                    @if(!isUserLoggedIn())
+                                        <div class="form-group">
+                                            <input class="form-control" type="email" name="email" id="email" placeholder="Email Address" required>
+                                        </div>
+                                    @endif
                                     <button type="submit" class="download-ebooks-button">Download</button>
                                 </form>
                             </div>
