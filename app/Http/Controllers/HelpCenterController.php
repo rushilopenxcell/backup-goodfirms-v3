@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\RequestClaim;
 use App\Models\Software;
 use App\Models\HelpCenter;
 use Illuminate\Database\Eloquent\Builder;
@@ -68,12 +69,34 @@ class HelpCenterController extends Controller
 
         $partialHelpCenterRequest = $request->only(['organization', 'company_profile_id', 'software_id', 'fullName', 'email', 'website', 'phone', 'message', 'type']);
 
-        if (in_array($request->get('type'), ['sponsorship-become-a-sponsor', 'sponsorship-cancellation-request', 'sponsorship-upgrade-request']))
+        if (in_array($request->get('type'), ['sponsorship-become-a-sponsor', 'sponsorship-cancellation-request', 'sponsorship-upgrade-request'])) {
             $helpCenterRequest = array_merge($partialHelpCenterRequest, $request->only(['category_id', 'software_category_id', 'plan']));
-        else if (in_array($request->get('type'), ['reviews-activation-status', 'listing-claim-profile', 'software-listing-claim-profile', 'listing-activation-status', 'software-listing-activation-status', 'listing-change-username', 'software-listing-change-username']))
+        }
+        else if (in_array($request->get('type'), ['reviews-activation-status', 'listing-claim-profile', 'software-listing-claim-profile', 'listing-activation-status', 'software-listing-activation-status', 'listing-change-username', 'software-listing-change-username'])) {
             $helpCenterRequest = array_merge($partialHelpCenterRequest, $request->only(['linkedin', 'business_email']));
-        else if (in_array($request->get('type'), ['company-profile-access-request']))
+            if ($request->get('type') === 'listing-claim-profile' || $request->get('type') === 'software-listing-claim-profile') {
+                $claim = new RequestClaim();
+                $claim->type = 'service';
+                if($request->get('type') === 'listing-claim-profile')
+                {
+                    $claim->request_id = $helpCenterRequest['company_profile_id'];
+                }
+                else
+                {
+                    $claim->request_id = $helpCenterRequest['software_id'];
+                    $claim->type = 'software';
+                }
+                $claim->firstname = $helpCenterRequest['fullName'];
+                $claim->lastname = "";
+                $claim->email = $helpCenterRequest['business_email'];
+                $claim->user_address = $request->ip();
+                $claim->save();
+            }
+
+        }
+        else if ($request->get('type') === 'company-profile-access-request') {
             $helpCenterRequest = array_merge($partialHelpCenterRequest, $request->only(['goodfirms_profile_url']));
+        }
         else if (in_array($request->get('type'), ['listing-edit-profile', 'software-edit-profile', 'change-company-services'])) {
 
             $profileChanges = $request->get('profile_changes');
@@ -86,8 +109,9 @@ class HelpCenterController extends Controller
             }
 
             $helpCenterRequest = array_merge($partialHelpCenterRequest, ['profile_changes' => $profileChanges]);
-        } else
+        } else {
             $helpCenterRequest = $partialHelpCenterRequest;
+        }
 
         if ($helpCenter = HelpCenter::create($helpCenterRequest)) {
             $sponsorType = CompanyProfile::where('id', $request->get('company_profile_id'))->where('sponsor_type', '>',0)->first();
