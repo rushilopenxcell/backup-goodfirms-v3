@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\RequestClaim;
 use App\Models\Software;
 use App\Models\HelpCenter;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use App\Models\CompanyProfile;
@@ -199,6 +200,26 @@ class HelpCenterController extends Controller
     {
         $search = $request->query('query', '');
         $data['hits'] = Software::where('is_active', true)
+            ->where('name', 'LIKE', "{$search}%")
+            ->orderBy('name', 'asc')
+            ->take(5)
+            ->get([
+                'name',
+                'slug',
+                'logo'
+            ])
+            ->toArray();
+        return response()->json($data);
+    }
+
+    public function findNoSelfSoftware(Request $request): JsonResponse
+    {
+        $userIds = User::where('is_goodfirms_registered',  1)
+            ->where('type', 'software')
+            ->pluck('id');
+        $search = $request->query('query', '');
+        $data['hits'] = Software::where('is_active', true)
+            ->whereIn('user_id', $userIds)
             ->where('name', 'LIKE', "{$search}%")
             ->orderBy('name', 'asc')
             ->take(5)

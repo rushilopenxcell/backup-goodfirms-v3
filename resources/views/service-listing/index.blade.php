@@ -53,24 +53,7 @@
     @endphp
     <script
         type="application/ld+json">{!! json_encode($structuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
-
-    {{--    <main class="directory service-directory" itemscope itemtype="https://schema.org/CollectionPage">--}}
-    <main class="directory service-directory">
-        {{--        <meta content="{{ url()->current() }}" itemprop="url">--}}
-
-        {{--        @if(isset($listingType) && $listingType === 'industryListing')--}}
-        {{--            <meta content="{{ trim( $menu['h1'] ) }}" itemprop="name">--}}
-        {{--        @else--}}
-        {{--            <meta content="{{ trim( $menu['heading_text'] ) }}" itemprop="name">--}}
-        {{--        @endif--}}
-
-        {{--        @php--}}
-        {{--            $lastUpdated = isset($companiesList['last_update']) ? $companiesList['last_update'] : now();--}}
-        {{--        @endphp--}}
-        {{--        <meta content="{{ trim( $menu['meta_description'] ) }}" itemprop="description">--}}
-        {{--        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="dateModified">--}}
-        {{--        <meta content="{{ Carbon::parse($lastUpdated)->format('M j, Y') }}" itemprop="lastReviewed">--}}
-        {{--        <meta content="en" itemprop="inLanguage">--}}
+        <main class="directory service-directory">
 
         @yield('serviceHeader')
         @if (($menu['category_id'] === 36) || ($menu['category_id'] === 10 && $menu['focus_id'] === 0) || ($menu['category_id'] === 23 && $menu['focus_id'] === 0) || ($menu['category_id'] === 23 && $menu['focus_id'] === 755) || ($menu['category_id'] === 23 && $menu['focus_id'] === 4165) || ($menu['category_id'] === 23 && $menu['focus_id'] === 750) || ($menu['category_id'] === 23 && $menu['focus_id'] === 757))
@@ -128,6 +111,13 @@
     {{--    @include('layouts.partials.js.newListing')--}}
     @include('layouts.partials.js.commonListing')
     @include('layouts.partials.js.serviceListing')
+    <script data-cfasync="false" async type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "swnytijz0j");
+    </script>
 @endsection
 
 
