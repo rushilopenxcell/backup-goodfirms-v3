@@ -15,7 +15,7 @@
     </tr>
     <tr>
         <td>
-            <p style="font-size: 15px; margin-bottom:15px;">Hi Preeti,</p>
+            <p style="font-size: 15px; margin-bottom:15px;">Hi Team,</p>
             <h1 style="font-size: 20px; font-weight: 500; margin:0;">Help Center : Change login email</h1>
             <p style="margin-bottom: 25px;">Received a new request from help center. The details are as follows:</p>
         </td>

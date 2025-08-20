@@ -12,8 +12,8 @@
 
         <div class="container">
             <div class="headline-searchbar-wrapper">
-                <h1>Search, compare, and hire<span>the right service providers today</span></h1>
-                <p>GoodFirms is a trusted B2B listing, rating, and review platform where you can explore and compare the top-ranked companies worldwide, 70,000+ verified reviews, and in-depth company insights for your B2B buying decisions effortlessly, all in one place.</p>
+                <h1>Verified B2B Reviews for <span>Top Software Development Companies</span></h1>
+                <p>At GoodFirms, we connect you with proven, independently rated companies. Access 70,000+ verified reviews and detailed business profiles to help you choose the right partner, every time.</p>
                 <form class="banner-search-form" method="GET">
                     <div class="service-search-wrapper">
                         <input type="search" autocomplete="off" placeholder="What are you looking for?" name="query" value="" class="live-category-search">
