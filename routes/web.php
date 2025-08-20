@@ -268,6 +268,7 @@ Route::get('/contact-us/firms/company', [HelpCenterController::class, 'findCompa
 Route::get('/contact-us/firms/all-company', [HelpCenterController::class, 'findAllCompany'])->name('help-center.find.all.company');
 Route::get('/contact-us/firms/all-inactive-company', [HelpCenterController::class, 'findInactiveCompany'])->name('help-center.find.inactive.company');
 Route::get('/contact-us/firms/software', [HelpCenterController::class, 'findSoftware'])->name('help-center.find.software');
+Route::get('/contact-us/firms/no-self-software', [HelpCenterController::class, 'findNoSelfSoftware'])->name('help-center.find.no.self.software');
 Route::get('/contact-us/firms/all-software', [HelpCenterController::class, 'findAllSoftware'])->name('help-center.find.all.software');
 
 /*

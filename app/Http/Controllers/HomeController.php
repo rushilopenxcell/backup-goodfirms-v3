@@ -34,7 +34,6 @@ class HomeController extends Controller
                 'categoryProviderList' =>HomeCompany::getCompanyListByCategory(),
                 'categorySoftwareList'=>Software::getSoftwareListByCategory(),
                 'serviceLatestReview'=>Review::getLatestCompanyReviews(),
-                'getLatestCompanies'=>CompanyProfile::getLatestCompanies(),
                 'insights'=>Blog::latestBlogs(true),
                 'podcasts'=>Blog::latestPodcast()
             ];

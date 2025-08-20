@@ -76,6 +76,13 @@
     {{-- <script data-cfasync="false" defer type="text/javascript" src="{{ url('/static/js/listing.js') }}?v={{filemtime('static/js/listing.js')}}"></script> --}}
 {{--    @include('layouts.partials.js.listing') keep for old design --}}
     @include('layouts.partials.js.newListing')
+    <script data-cfasync="false" async type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "swnytijz0j");
+    </script>
 @endsection
 
 
