@@ -12,7 +12,7 @@
 
         <div class="container">
             <div class="headline-searchbar-wrapper">
-                <h1>Verified B2B Reviews for <span>Top Software Development Companies</span></h1>
+                <h1>Trusted B2B Reviews for <span>Top Software Development Companies</span></h1>
                 <p>At GoodFirms, we connect you with proven, independently rated companies. Access 70,000+ verified reviews and detailed business profiles to help you choose the right partner, every time.</p>
                 <form class="banner-search-form" method="GET">
                     <div class="service-search-wrapper">
