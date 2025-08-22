@@ -3,6 +3,35 @@
 return [
 
     /*
+   |--------------------------------------------------------------------------
+   | General Contact Request
+   |--------------------------------------------------------------------------
+   */
+    'general-contact-form' => [
+        'rules' => [
+            'fullName'             => 'required',
+            'email'                => 'required|email|regex:/^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i',
+            'company'              => 'required',
+            'website'              => 'required|url',
+            'phone'                => 'nullable|regex:/^[\.+)\-( ]*[0-9]{1,3}[\.+)\-( ]*[0-9]{1,4}[\.+)\-( ]*[0-9]{1,4}[\.+)\-( ]*[0-9]*$/i',
+            'message'              => 'required',
+            'hiddenRecaptcha'      => 'required'
+        ],
+        'message' => [
+            "fullName.required"                 => 'Please enter full name',
+            "email.required"                    => 'Please enter email',
+            "email.email"                       => 'Please enter valid email',
+            "email.regex"                       => 'Please enter valid email',
+            "company.required"                  => 'Please enter company name',
+            "website.required"                  => 'Please enter website',
+            "website.url"                       => 'Please enter a valid URL',
+            "phone.regex"                       => 'Please enter valid phone no',
+            "message.required"                  => 'Please enter message',
+            "hiddenRecaptcha.required"          => 'Please confirm that you are not a robot.'
+        ]
+    ],
+
+    /*
     |--------------------------------------------------------------------------
     | Sponsorship Request
     |--------------------------------------------------------------------------

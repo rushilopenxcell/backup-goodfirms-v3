@@ -17,7 +17,7 @@ class HelpCenter extends MongoApp
      * @var array
      */
     protected $fillable = [
-        'organization', 'company_profile_id', 'software_id', 'fullName', 'email', 'website', 'phone', 'message', 'type', 'category_id', 'software_category_id', 'plan', 'linkedin', 'business_email', 'profile_changes', 'message', 'user_address', 'goodfirms_profile_url','created'
+        'organization', 'company_profile_id', 'software_id', 'fullName', 'email', 'website', 'phone', 'message', 'type', 'category_id', 'software_category_id', 'plan', 'linkedin', 'business_email', 'profile_changes', 'message', 'user_address', 'goodfirms_profile_url','created','country','company'
     ];
 
     protected static function boot()
