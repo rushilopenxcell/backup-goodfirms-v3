@@ -24,7 +24,11 @@
                                             </div>
                                             <div class="provider-info">
                                                 <h3>
-                                                    <a title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}">{{ $company['company_name'] }}</a>
+                                                    @if(!empty($company['sponsor_type']) && $company['sponsor_type']>0)
+                                                        <a title="{{ $company['company_name'] }}" class="home-company-sponsor" target="_blank" rel="nofollow" href="{{ $company['website'] }}">{{ $company['company_name'] }}</a>
+                                                    @else
+                                                        <a title="{{ $company['company_name'] }}" class="home-company-profile" target="_blank" href="{{ $company['profile_url'] }}">{{ $company['company_name'] }}</a>
+                                                    @endif
                                                 </h3>
                                                 <div class="review-wrapper">
                                                     <span class="rating-star-container-base">
@@ -32,7 +36,7 @@
                                                     </span>
                                                     <span class="review-rating">{{ number_format($company['final_average_rating'], 1, '.', '') }}</span>
 
-                                                    <a class="review-count" title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}#reviews">
+                                                    <a class="review-count home-company-review-profile" target="_blank" title="{{ $company['company_name'] }}" href="{{ $company['profile_url'] }}#reviews">
                                                         {{ $company['total_reviews'] }} {{ \Illuminate\Support\Str::plural('Review', $company['total_reviews']) }}
                                                     </a>
                                                 </div>
