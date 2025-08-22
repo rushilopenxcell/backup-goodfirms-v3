@@ -62,8 +62,11 @@
                             <ul class="provider-list">
                                 @foreach ($insightsCompanies as $companyKey => $company)
                                     <li class="firm-provider-section">
-                                        <a target="_blank" title="{{ $company['company']['company_name'] }}"
-                                           href="{{ $company['company']['profile_url'] }}">
+                                        @if(!empty($company['company']['sponsor_type']) && $company['company']['sponsor_type']>0)
+                                            <a target="_blank" rel="nofollow" title="{{ $company['company']['company_name'] }}" class="research-company-sponsor" href="{{ $company['company']['website'] }}">
+                                        @else
+                                            <a target="_blank" title="{{ $company['company']['company_name'] }}" class="research-company-profile" href="{{ $company['company']['profile_url'] }}">
+                                        @endif
                                             <div class="firm-provider">
                                                 <div class="provider-logo">
                                                     <img property="image" loading="lazy"
