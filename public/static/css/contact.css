@@ -1,28 +1,32 @@
-@media (min-width:1025px) { main .container { max-width:1054px }}
+
+main.helpCenter{background: var(--white)}
 main .contactPageWrapper .container{max-width:930px}
-.listHeader{padding:70px 0;position:relative;text-align: center;border-bottom: 1px solid var(--border-color);overflow: hidden;}
-.listHeader p{color: var(--gray);max-width:760px;margin:0 auto}
-h1{font-size:46px;margin-bottom:30px;line-height: normal;}
-.contact-image-top-left {position: absolute;left: 0;top: -15px;display: flex;height: 204px;}
-.contact-image-bottom-right {position: absolute;right: 0;bottom: -10px;display: flex;height:211px;}
-.contact-image-center {position: absolute;left: 8%;bottom: 22%;}
+.listHeader{padding:50px 0;position:relative;border-bottom: 1px solid var(--border-color);overflow: hidden;}
+.listHeader h1,.formHeader h1{margin-bottom:20px}
+.contactGroupWrap{display: grid;gap: 100px;grid-template-columns: calc(100% - 566px) 466px;align-items: flex-start;}
+.contactWrapForm{padding: 30px;background: var(--background);}
+.gray{color:var(--gray)}
+.margin-25{margin-bottom:25px}
+.general-contact-form .submit-button-wrapper{display: flex;gap: 25px;flex-direction: column;align-items: flex-start;}
+.helpCenter  .general-contact-form .link-button{width: 100%;border-radius: var(--border-radius);}
 .contactPageWrapper{background: var(--white);padding:50px 0}
-.contact-plan{display: flex;flex-direction: column;gap: 30px;}
-.contact-plan-box{display:flex;border:1px solid var(--border-color);border-radius: var(--border-radius);padding:25px;flex-direction: column;}
-.plan-info h2{font-size:22px;font-weight:600;margin-bottom:5px;line-height: normal;}
+.contact-plan{display: flex;flex-direction: column;gap: 40px;}
+.contact-plan-box{display:flex;border-bottom:1px solid var(--border-color);padding-bottom:40px;flex-direction: column;}
+.plan-info h2{font-size:20px;font-weight:600;margin-bottom:5px;line-height: normal;}
 .plan-info p{color: var(--gray)}
-.plan-type ul{margin: 20px 0 0px 52px;}
-.plan-name-box{display: flex;gap: 22px;}
-.plan-type li a{font-size:18px}
-.plan-type ul li{position:relative;padding:0 0 15px 20px}
-.plan-type ul li::before {background: url(https://assets.goodfirms.co/images/firm-icon-bullet.svg) 0 4px no-repeat;height: 14px;width: 10px;position: absolute;left: 0;content: "";top: 5px;}
+.plan-type ul{margin: 20px 0 0 0;display: grid;gap: 20px;grid-template-columns: auto auto auto;}
+.plan-name-box{display: grid;gap: 10px;}
+.plan-logo{display: flex;align-items: center;gap: 10px;}
+.plan-logo h2{font-size: 20px;margin-bottom:0}
+.plan-type li a{font-size:16px;font-weight:600;color:var(--secondary);padding:20px;border:1px solid var(--border-color);border-radius:var(--border-radius);display: flex;align-items: center;text-align: center;height: 112px}
+.plan-type ul li:hover a{border-color:var(--primary);color:var(--primary);}
+
 .grow-your-business{margin-top:30px;border:1px solid var(--border-color);background:var(--background);padding:25px;display: flex;justify-content: space-between;align-items: center}
 .grow-your-business h3{margin-bottom:0;font-size:22px;line-height: normal}
 .get-listed{height:40px;width:120px;color: var(--white);display: flex;justify-content: center;align-items: center;font-size:14px;font-weight:600;background: var(--orange);border-radius: var(--border-radius) }
 .get-listed:hover,.get-listed:focus{background: var(--orange-hover);color: var(--white)}
-.formHeader{padding:50px 0;text-align: center;border-bottom: 1px solid var(--border-color);overflow: hidden;}
-.formHeader h1{font-size:36px;margin-bottom:25px}
-.formHeader p{color: var(--gray)}
+.formHeader{padding:50px 0;border-bottom: 1px solid var(--border-color);overflow: hidden;text-align: center}
+
 .contactFormWrapper{background: var(--white);padding:50px 0}
 .radioBox ul{display:flex;gap:20px}
 .radioBox ul li label{display: flex;cursor: pointer;align-items: center;}
@@ -143,7 +147,11 @@ span.select2 ul.select2-selection__rendered:after {
 
 .checkBox  ul li  label.checked::before {background-color:var(--primary);border-color: var(--primary);
     mask-image:url('data:image/svg+xml;charset=utf-8,<svg width="16px" height="16px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M14,0 C15.1045695,0 16,0.8954305 16,2 L16,14 C16,15.1045695 15.1045695,16 14,16 L2,16 C0.8954305,16 0,15.1045695 0,14 L0,2 C0,0.8954305 0.8954305,0 2,0 L14,0 Z M12.081,4 L6.586,9.4949 L4.091,7 L3,8.0909 L6.586,11.6767 L13.172,5.0909 L12.081,4 Z"></path></svg>');-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg width="16px" height="16px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M14,0 C15.1045695,0 16,0.8954305 16,2 L16,14 C16,15.1045695 15.1045695,16 14,16 L2,16 C0.8954305,16 0,15.1045695 0,14 L0,2 C0,0.8954305 0.8954305,0 2,0 L14,0 Z M12.081,4 L6.586,9.4949 L4.091,7 L3,8.0909 L6.586,11.6767 L13.172,5.0909 L12.081,4 Z"></path></svg>');mask-position:bottom;-webkit-mask-position:bottom;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;}
+.contact-plan-box:last-child{padding-bottom:0;border-bottom: 0}
 
+@media (max-width:1279px) {
+    .contactGroupWrap{gap:60px;grid-template-columns: calc(100% - 460px) 400px;}
+}
 
 @media (max-width:1080px) {
     .contact-image-center {
@@ -168,7 +176,13 @@ span.select2 ul.select2-selection__rendered:after {
     .radioBox ul li{width: auto}
     .formHeader h1 {font-size: 28px;}
     .select2-container--default .select2-selection--multiple .select2-selection__choice{width: auto}
-
+    .contactGroupWrap {
+        gap: 35px;
+        grid-template-columns: calc(100% - 385px) 350px;
+    }
+    .contactWrapForm{padding: 20px;}
+    .plan-type li a{color: var(--primary);padding: 10px 15px;;height: auto;text-align: left}
+    .plan-type ul{gap:15px;grid-template-columns: auto ;}
 }
 @media (max-width:767px) {
     main .container {padding: 0 20px;}
@@ -176,12 +190,9 @@ span.select2 ul.select2-selection__rendered:after {
     .listHeader{padding: 30px 0}
     .contactPageWrapper{padding:20px 0}
     .contact-plan{gap:20px}
-    .plan-type li a{font-size:15px}
-    .plan-type ul li{padding-bottom:10px}
-    .plan-type ul li::before{top:2px}
-    .plan-type ul{margin:10px 0 0 0}
+
     .plan-info h2{font-size:18px}
-    .contact-plan-box{padding:20px 20px 10px 20px}
+    .contact-plan-box{padding-bottom:30px}
     .grow-your-business{flex-direction: column;align-items: normal;gap: 20px;}
     .grow-your-business h3{line-height:1.5}
     .formHeader{padding:30px 0 40px 0}
@@ -190,8 +201,10 @@ span.select2 ul.select2-selection__rendered:after {
         margin-bottom: 20px;
     }
     .submit-button-wrapper{flex-direction: column;gap: 20px;align-items: flex-start}
+    .contactGroupWrap{grid-template-columns:100%}
+    .contactWrapForm{order:0}
+    .contactWrapList{order:1}
+    .form-group{margin-bottom:20px}
 }
 
-@media (max-width:480px) {
 
-}
