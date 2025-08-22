@@ -84,7 +84,13 @@ class EventComposer
 
             if ($controller === 'BlogsController' && $action === 'view') {
                 $pageViseEvent = "
-                     $(document).on('click', '.article-sponsor-companies a', function () {
+                     $(document).on('click', '.article-sponsor-companies a.blog-company-sponsor', function () {
+                        gtag('event', 'Top Sponsor Companies - Blog', {
+                            'event_category': 'Website_Visits',
+                            'event_label': $(this).attr('title')
+                        });
+                    });
+                    $(document).on('click', '.article-sponsor-companies a.blog-company-profile', function () {
                         gtag('event', 'Top Companies - Blog', {
                             'event_category': 'Profile_Visits',
                             'event_label': $(this).attr('title')
@@ -105,9 +111,15 @@ class EventComposer
             }
             else if ($controller === 'ResearchesController' && $action === 'view') {
                 $pageViseEvent = "
-                    $(document).on('click', '.article-sponsor-companies a', function () {
+                    $(document).on('click', '.article-sponsor-companies a.research-company-profile', function () {
                         gtag('event', 'Top Companies - Resources', {
                             'event_category': 'Profile_Visits',
+                            'event_label': $(this).attr('title')
+                        });
+                    });
+                    $(document).on('click', '.article-sponsor-companies a.research-company-sponsor', function () {
+                        gtag('event', 'Top Sponsor Companies - Resources', {
+                            'event_category': 'Website_Visits',
                             'event_label': $(this).attr('title')
                         });
                     });
@@ -206,6 +218,25 @@ class EventComposer
                             'event_label': 'Read All Articles'
                         });
                     });
+                    $(document).on('click', '.service-provider-category a.home-company-sponsor', function () {
+                        gtag('event', 'Home Service Listing - Company Name To Website', {
+                            'event_category': 'Website_Visits',
+                            'event_label': $(this).attr('title')
+                        });
+                    });
+                    $(document).on('click', '.service-provider-category a.home-company-profile', function () {
+                        gtag('event', 'Home Service Listing - Company Name To Profile', {
+                            'event_category': 'Profile_Visits',
+                            'event_label': $(this).attr('title')
+                        });
+                    });
+                    $(document).on('click', '.service-provider-category a.home-company-review-profile', function () {
+                        gtag('event', 'Home Service Listing - Company Review To Profile', {
+                            'event_category': 'Profile_Visits',
+                            'event_label': $(this).attr('title')
+                        });
+                    });
+
                 ";
             }
             else if ($controller === 'LeaderMatrixController') {
