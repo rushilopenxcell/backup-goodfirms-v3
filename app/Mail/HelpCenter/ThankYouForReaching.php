@@ -31,7 +31,7 @@ class ThankYouForReaching extends Mailable
      */
     public function build()
     {
-        if (in_array($this->helpCenter->type, ['listing-edit-profile', 'listing-claim-profile', 'listing-activation-status', 'listing-change-username', 'change-company-services', 'software-edit-profile', 'software-listing-claim-profile', 'software-listing-activation-status', 'software-listing-change-username'])) {
+        if (in_array($this->helpCenter->type, ['listing-edit-profile', 'listing-claim-profile', 'listing-activation-status', 'listing-change-username', 'change-company-services', 'software-edit-profile', 'software-listing-claim-profile', 'software-listing-activation-status', 'software-listing-change-username','general-contact-form'])) {
             $this->from('listing@goodfirms.com', 'GoodFirms');
         }
 
