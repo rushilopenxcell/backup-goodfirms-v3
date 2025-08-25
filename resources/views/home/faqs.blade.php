@@ -184,7 +184,7 @@
                                                 </span>
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer">
-                                    <div itemprop="text" class="faq-answer"><p>You can contact GoodFirms’ support team via email at <a href="mailto:support@goodfirms.co">support@goodfirms.co</a> or use the <a href="{{ route('help-center') }}">Contact Us</a> form on their website.
+                                    <div itemprop="text" class="faq-answer"><p>You can contact GoodFirms’ support team via email at <a href="mailto:info@goodfirms.co">info@goodfirms.co</a> or use the <a href="{{ route('help-center') }}">Contact Us</a> form on their website.
                                         </p></div>
                                 </div>
                             </details>
