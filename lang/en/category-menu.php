@@ -942,13 +942,13 @@ return [
         'sections' => [
             'Services' => [
                 'CRM Consulting' => url('implementation-services/crm-consulting'),
-                'ECM Consulting' => url('implementation-services/ecm-consulting'),
+                'Salesforce Consulting' => url('implementation-services/salesforce'),
                 'ERP Consulting' => url('implementation-services/erp-consulting'),
                 'AWS Consulting' => url('implementation-services/aws-partners'),
                 'Cloud Consulting' => url('implementation-services/cloud-consulting'),
                 'SAP ERP Consulting' => url('implementation-services/sap-erp-consulting'),
-                'SugarCRM Consulting' => url('implementation-services/sugarcrm'),
-                'Salesforce Consulting' => url('implementation-services/salesforce'),
+                'Hubspot Consulting' => url('implementation-services/hubspot-consulting'),
+                'ECM Consulting' => url('implementation-services/ecm-consulting'),
                 'Browse all' => route('serviceDirectory') . '#implementation-services&services'
             ]
         ]
