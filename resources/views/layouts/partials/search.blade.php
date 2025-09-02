@@ -1,6 +1,6 @@
 @section('search')
     <form class="website-search-form" action="{{route('search')}}" method="GET">
-        <input type="search" autocomplete="off" placeholder="What are you looking for?" name="query" value="" class="live-search-input">
+        <input type="search" autocomplete="off" placeholder="Search" name="query" value="" class="live-search-input">
         <button type="button" class="tab-searching-button" aria-label="Tab search button"></button>
         <button type="button" class="searching-action-button" aria-label="search button"></button>
         <div class="live-search-result hide">
