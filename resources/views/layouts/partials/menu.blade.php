@@ -1,3 +1,6 @@
+@php
+    use App\Http\Middleware\CheckSSO;
+@endphp
 @section('menu')
     <div class="menu-insights-wrapper">
         <div class="container">
@@ -46,6 +49,9 @@
                                     </ul>
                                 </div>
                             </li>
+                            @if(!CheckSSO::checkAnyGuardLogin())
+                                <li class="navbar-nav-li get-started-li"><a class="get-started link-button" href="{{ route('static.get-listed') }}">Get Started</a></li>
+                            @endif
                     </ul>
                 </nav>
             </div>
