@@ -50,7 +50,7 @@
                                 </div>
                             </li>
                             @if(!CheckSSO::checkAnyGuardLogin())
-                                <li class="navbar-nav-li get-started-li"><a class="get-started link-button" href="{{ route('static.get-listed') }}">Get Started</a></li>
+                                <li class="navbar-nav-li get-started-li"><a class="get-started link-button" href="{{ route('static.get-listed') }}">Get Listed</a></li>
                             @endif
                     </ul>
                 </nav>
