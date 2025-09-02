@@ -41,8 +41,8 @@
                     @yield('search')
                     <div class="signIn-wrapper">
                         @if(!CheckSSO::checkAnyGuardLogin())
-                            <a class="link-button singIn-link" href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login')}}">Sign In<svg width="15px" height="15px" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M8.684 8.684a5.53 5.53 0 0 1 5.526 5.526V15h-1.579l-.001-.001H1.578L0 15v-.789a5.53 5.53 0 0 1 5.526-5.526zm0 1.579H5.526a3.95 3.95 0 0 0-3.868 3.158h10.895a3.95 3.95 0 0 0-3.868-3.158zM7.105 0a3.95 3.95 0 0 1 3.947 3.947 3.95 3.95 0 0 1-3.947 3.947 3.95 3.95 0 0 1-3.947-3.947A3.95 3.95 0 0 1 7.105 0zm0 1.579a2.37 2.37 0 0 0-2.368 2.368 2.37 2.37 0 0 0 2.368 2.368 2.37 2.37 0 0 0 2.368-2.368 2.37 2.37 0 0 0-2.368-2.368z" fill="#1b66f3"></path></svg></a>
-                            <a class="link-button get-stared-link" href="{{ route('static.get-listed') }}">Get Started</a>
+                            <a class="singIn-link" href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login')}}">Sign In</a>
+                            <a class="link-button get-stared-link" href="{{ route('static.get-listed') }}">Get Listed</a>
                         @else
                             @if(isAdminOrUserLoggedIn() === 'admin')
                                 <a href="{{ get_user_profile_url() }}"
