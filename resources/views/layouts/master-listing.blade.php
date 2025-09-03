@@ -3,9 +3,9 @@
 <head>
     @include('layouts.partials.head')
 
-    @if( empty( $isNoFollow ) )
-        <meta name="robots" content="index, follow"/>
-    @endif
+{{--    @if( empty( $isNoFollow ) )--}}
+{{--        <meta name="robots" content="index, follow"/>--}}
+{{--    @endif--}}
 </head>
 <body>
     @yield('body')
