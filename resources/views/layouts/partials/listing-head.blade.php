@@ -33,9 +33,9 @@
     <link rel="amphtml" href="{{ $ampUrl }}"/>
 @endif
 
-@if ( isset($isNoFollow) && !empty( $isNoFollow ) )
-    <meta name="robots" content="noindex, follow" />
-@endif
+{{--@if ( isset($isNoFollow) && !empty( $isNoFollow ) )--}}
+{{--    <meta name="robots" content="noindex, follow" />--}}
+{{--@endif--}}
 
 <meta property="og:url" content="{{ ( isset($canonicalUrl) && !empty( $canonicalUrl ) ) ? $canonicalUrl : url()->current() }}"/>
 <meta property="og:locale" content="en_US"/>
