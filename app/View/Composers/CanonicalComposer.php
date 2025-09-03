@@ -34,14 +34,15 @@ class CanonicalComposer
                         in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing', 'index']) /*&&
                         !is_null(request()?->getQueryString())*/
                     ) {
-                        $category_id = Arr::get($view->gatherData(), 'category_id', 0);
-                        $focus_id = Arr::get($view->gatherData(), 'focus_id', 0);
-
-                        if($category_id === 18 || ($category_id === 23 && $focus_id === 830) || request()->route()?->getName() === 'software.listing') {
-                            $canonicalUrl = url()->current();
-                        } else {
-                            $canonicalUrl = url()->full();
-                        }
+//                        $category_id = Arr::get($view->gatherData(), 'category_id', 0);
+//                        $focus_id = Arr::get($view->gatherData(), 'focus_id', 0);
+//
+//                        if($category_id === 18 || ($category_id === 23 && $focus_id === 830) || request()->route()?->getName() === 'software.listing') {
+//                            $canonicalUrl = url()->current();
+//                        } else {
+//                            $canonicalUrl = url()->full();
+//                        }
+                        $canonicalUrl = url()->current();
                         if( in_array($action, ['seoListing', 'listing', 'newListing'])){
                             $canonicalUrl = strtolower($canonicalUrl);
                         }
