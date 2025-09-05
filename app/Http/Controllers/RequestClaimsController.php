@@ -31,7 +31,7 @@ class RequestClaimsController extends Controller
 
                 if ($claim->save()) {
 
-                    if ($claim->type == 'service') {
+                    if ($claim->type === 'service') {
                         $company = CompanyProfile::where('is_active', 1)->where('id', $claim->request_id)->first();
                         $companyPic = $company->company_pic;
                         $companyName = $company->company_name;
@@ -40,7 +40,7 @@ class RequestClaimsController extends Controller
                         // send mail to Admin
                         Mail::to(config('global.mail_addresses.HelpCenters.LISTING-CLAIM-PROFILE'))->send(new ClaimRequestAdd($claim->firstname, $claim->lastname, $companyName, $claim->type, $slug, $claim->email));
 
-                    } elseif ($claim->type == 'software') {
+                    } elseif ($claim->type === 'software') {
                         $software = Software::where('is_active', true)->where('id', $claim->request_id)->first();
                         $companyPic = $software->logo;
                         $companyName = $software->name;
