@@ -10,6 +10,10 @@
         elseif((!empty($menu['question'])) && (!empty($menu['answer']))){
             $buyersQuestions = json_decode($menu['question'], false, 512, JSON_THROW_ON_ERROR);
             $buyersAnswers = json_decode($menu['answer'], false, 512, JSON_THROW_ON_ERROR);
+            if($menu['category_id'] === 3 && $menu['is_parent'] ===1)
+            {
+                $buyersQuestions = $buyersAnswers = [];
+            }
             if(!empty($buyersQuestions) && !empty($buyersAnswers))
                 $isBuyersGuide = true;
         }
