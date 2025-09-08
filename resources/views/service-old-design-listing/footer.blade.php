@@ -20,6 +20,11 @@
             $answers = [];
         }
 
+        if($menu['category_id'] === 1 && $menu['is_parent'] ===1)
+        {
+            $questions = $answers = [];
+        }
+
         $isBuyersGuide = (!empty($questions) && !empty($answers));
     }
 
