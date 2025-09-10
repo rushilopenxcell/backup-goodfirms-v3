@@ -593,7 +593,7 @@ class ReviewInteractions {
         // Event: Close modal on outside click
         $(document).on('mouseup', function (e) {
             const container = $(".modal-dialog");
-            if (!container.is(e.target) && container.has(e.target).length === 0) {
+            if (!container.is(e.target) && container.has(e.target).length === 0  && $('#sharingModal').length === 1) {
                 closeShareModal();
             }
         });

@@ -28,4 +28,14 @@ class Country extends App
         return self::query()->where('iso2', $iso2)->first()->short_name;
 
     }
+
+    /**
+     * Get a key-value array of countries with iso2 as key and short_name as value.
+     *
+     * @return array
+     */
+    public static function getCountryList(): array
+    {
+        return self::pluck('short_name', 'iso2')->toArray();
+    }
 }

@@ -1037,10 +1037,10 @@ class EventComposer
             }
             else if ($controller === 'SoftwareController' && $action === 'view') {
                 $pageViseEvent = "
-                    $(document).on('click', 'a.visit-website', function () {
+                    $(document).on('click', 'a.visit-website-btn', function () {
                         gtag('event', 'Software Profile Page - Visit Website', {
                             'event_category': 'Website_Visits',
-                            'event_label': $('.profile-name-tagline h1').text().trim(),
+                            'event_label': $('.profile-header-wrap .profile-header-title').text().trim(),
                             'event_id': $('main.firm-profile').data('profile-id')
                         });
                     });";

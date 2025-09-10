@@ -4,9 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Middleware\CheckSSO;
 use App\Models\Country;
-use App\Models\Resource;
 use App\Models\Software;
-use App\Models\SoftwareInterview;
 use App\Models\SoftwareReview;
 use App\Models\SoftwareScreenshot;
 use App\Models\SoftwareCategory;
@@ -14,19 +12,36 @@ use App\Models\SoftwareReviewRequest;
 use App\Models\SoftwareMenu;
 use App\Support\ArrayUtility;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Redirect;
 use MongoDB\BSON\ObjectId;
 
 class SoftwareController extends Controller
 {
     public function view($slug, $details = '')
     {
-        if( !request()->ajax() ) {
-            if($details) {
-                return redirect()->route('software.profile', ['slug' => $slug], 301);
-            }
+        if (!$slug) {
+            abort(404, 'Software Profile Not Found');
+        }
+
+        if ($slug !== strtolower($slug)) {
+            return Redirect::to('/software/' . strtolower($slug), 301);
+        }
+
+        $trimmedSlug = trim($slug);
+        if ($trimmedSlug !== $slug) {
+            abort(404, 'Software Profile Not Found');
+        }
+
+        if(!request()->ajax() && $details) {
+            return redirect()->route('software.profile', ['slug' => $slug], 301);
+        }
+
+        if (!empty($details)) {
+            return Redirect::to('/software/' . strtolower($slug), 301);
         }
 
         $software = Software::where('slug', $slug)->first();
+
         if(empty($software)) {
          //   abort(404, 'Not Found');
             return redirect(route('home'));
@@ -46,72 +61,62 @@ class SoftwareController extends Controller
             }
         }
 
-        /* Software Interview */
-        $interview = [];
-        $resources = Resource::where('software_id',$software['id'])->where('platform',2)->where('is_published',true)->get()->toArray();
-        $softwareInterview = SoftwareInterview::where('software_id',$software['id'])->where('is_active',1)->first();
+        $countries           = Country::getCountryList();
+        $softwareCategories  = SoftwareCategory::getSoftwareCategoryList();
 
-        if (!empty($softwareInterview)) {
-            $interview = $softwareInterview;
+        [
+            'reviews' => $reviews,
+            'reviewsSoftwareIds' => $reviewsSoftwareIds
+        ] = $this->getReviews($software);
+
+        $metaTitle = $software['name'] . " Reviews & Pricing " . date("Y")." | GoodFirms";
+        $metaDescription = substr(strip_tags($software['summary']), 0, 160);
+
+        if(request()->ajax()) {
+            return view('software-profile.partials.sections.review-analytics.reviews', compact('software',  'reviews', 'reviewsSoftwareIds', 'softwareCategories'));
         }
+        /*
+            Check last visited url is software category or not
+            if it software category then return software category slug
+            Find description and screenshot based on that software category slug
+         */
+        ['isActiveSoftwareMenuList' => $isActiveSoftwareMenuList, 'softwareScreenshots' => $softwareScreenshots,'softwareSummary'=>$softwareSummary] = Software::getScreenshotSummary($software);
 
-        /* Show screenshot of category wise by last url visited */
-        $referer = str_replace(url('/'), '', request()->headers->get('referer'));
-        $parse_url_params = str_replace( '/', '', $referer);
-        $screenshots_category_slug = '';
-        if(!empty($parse_url_params)) {
-            $screenshots_category_slug = $parse_url_params;
+        return view('software-profile.index', compact('software', 'isActiveSoftwareMenuList', 'reviews', 'softwareSummary', 'softwareScreenshots', 'countries', 'reviewsSoftwareIds', 'softwareCategories', 'metaTitle', 'metaDescription'));
+    }
+
+    public function unsubscribe($email): \Illuminate\Http\RedirectResponse
+    {
+        $email = urldecode($email);
+        if (empty($email)) {
+            return redirect()->route('home')->with('error', 'Reviewer email not exists. Please try again');
         }
-
-        $is_last_page_category_list = 0;
-        /* End Show screenshot of category wise by last url visited */
-
-        $isActiveSoftwareMenuList = [];
-        if (isset($software['categories'])) {
-            foreach ($software['categories'] as $sk => $val) {
-                $softwareCategory[] = $val['type'];
-                if($screenshots_category_slug === $val['type']) {
-                    $is_last_page_category_list = 1;
-                }
+        $count = SoftwareReviewRequest::where('email', $email)->count();
+        if ($count > 0) {
+            $isDeleted = SoftwareReviewRequest::where('email', $email)->delete();
+            if ( $isDeleted ){
+                return redirect()->route('home')->with('success', 'You have been unsubscribed successfully');
+            } else {
+                return redirect()->route('home')->with('error', 'Issue in unsubscribe reviewer. Please try again');
             }
-            $isActiveSoftwareMenuList = SoftwareMenu::whereIn('slug', $softwareCategory)->where('is_active',true)->pluck('slug')->toArray();
+        } else {
+            return redirect()->route('home')->with('error', 'You are already unsubscribed.');
         }
+    }
 
-        /* Show screenshot of category wise by last url visited */
-        $screenshot_category_id = 0;
-        if($is_last_page_category_list === 1) {
+    public function visitProfile(Request $request): bool
+    {
+        if (!empty($request->get('software_id', 0))) {
 
-            $fields = SoftwareCategory::select('id')->where('slug',$screenshots_category_slug)->first();
-            $screenshot_category_id = (string)$fields['id'];
+            $software = Software::where('id',$request->get('software_id', 0));
+            return (bool)$software?->increment('visit_profile');
         }
+        return false;
+    }
 
-        $softwareScreenshots = SoftwareScreenshot::where('software_id',(string)$software['id'])->where('type','general')->where('status','live')->orderBy('rank', 1)->orderBy('created', 1)->get()->toArray();
-        $softwareSummary     = $software['summary'];
-
-        if($screenshot_category_id !== 0) {
-
-            $soft_screenshots = SoftwareScreenshot::where('software_id',(string)$software['id'])->where('type','category')->where('status','live')->where('category_id',$screenshot_category_id)->orderBy('rank', 1)->orderBy('created', 1)->get()->toArray();
-            if( !empty($soft_screenshots) ) {
-                $softwareScreenshots = $soft_screenshots;
-            }
-
-            if(!empty($software['category_summary'][$screenshot_category_id])) {
-                $softwareSummary = $software['category_summary'][$screenshot_category_id];
-            }
-        }
-        /* End Show screenshot of category wise by last url visited */
-
-        $softwareVideo = '';
-        if (isset($software['video']) && $software['video']) {
-            $softwareVideo = $software['video'];
-        }
-
-        $countries           = Country::get()->pluck('short_name','iso2')->toArray();
-        $softwareCategories  = SoftwareCategory::get()->pluck('name','id')->toArray();
-
-        /* Review Logic Get Reviews By Filter */
-        $featuredReview = $software->featuredReview;
-        $reviews             = SoftwareReview::where('software_id', new ObjectId($software['id']))->where('is_active', 1);
+    protected function getReviews(Software $software): array
+    {
+        $reviews  = SoftwareReview::where('software_id', new ObjectId($software['id']))->where('is_active', 1);
         if (request()->has('sort_by')) {
             // 1 ASC -1 DESC
             if( request('sort_by') === 'relevance' ) {
@@ -163,56 +168,16 @@ class SoftwareController extends Controller
         }
 
         $normalSoftwareIds = array_unique($normalSoftwareIds);
-        $softwareLists     = array();
+        $reviewsSoftwareIds = [];
         if(!empty($normalSoftwareIds)) {
 
-            $normalSoftwares = Software::whereIn('id',$normalSoftwareIds)->orderBy('name', 1)->get(['id','name','slug','logo','is_active'])->toArray();
-            if (!empty($normalSoftwares)) {
-                foreach ($normalSoftwares as $key => $softwareDetails) {
-                    $softwareLists[$softwareDetails['id']] = $softwareDetails;
+            $normalSoftware = Software::whereIn('id',$normalSoftwareIds)->orderBy('name', 1)->get(['id','name','slug','logo','is_active'])->toArray();
+            if (!empty($normalSoftware)) {
+                foreach ($normalSoftware as $key => $softwareDetails) {
+                    $reviewsSoftwareIds[$softwareDetails['id']] = $softwareDetails;
                 }
             }
         }
-
-        $metaTitle = $software['name'] . " Reviews & Pricing " . date("Y")." | GoodFirms";
-        $metaDescription = substr(strip_tags($software['summary']), 0, 160);;
-
-        if(request()->ajax()) {
-            return view('software.reviews', compact('software', 'isActiveSoftwareMenuList', 'reviews', 'softwareLists', 'softwareCategories', 'interview'));
-        }
-        else {
-            return view('software.profile', compact('software', 'isActiveSoftwareMenuList', 'resources', 'interview', 'reviews', 'featuredReview', 'softwareVideo', 'softwareSummary', 'softwareScreenshots', 'countries', 'softwareLists', 'softwareCategories', 'metaTitle', 'metaDescription'));
-        }
-    }
-
-    public function unsubscribe($email) {
-        $email = urldecode($email);
-        if (empty($email)) {
-            return redirect()->route('home')->with('error', 'Reviewer email not exists. Please try again');
-        }
-        $count = SoftwareReviewRequest::where('email', $email)->count();
-        if ($count > 0) {
-            $isDeleted = SoftwareReviewRequest::where('email', $email)->delete();
-            if ( $isDeleted ){
-                return redirect()->route('home')->with('success', 'You have been unsubscribed successfully');
-            } else {
-                return redirect()->route('home')->with('error', 'Issue in unsubscribe reviewer. Please try again');
-            }
-        } else {
-            return redirect()->route('home')->with('error', 'You are already unsubscribed.');
-        }
-    }
-
-    public function visitProfile(Request $request): bool
-    {
-        if (!empty($request->get('software_id', 0))) {
-
-            $software = Software::where('id',$request->get('software_id', 0));
-            if (!empty($software))
-                return (bool) $software->increment('visit_profile');
-            else
-                return false;
-        } else
-            return false;
+        return ['reviews' => $reviews,'reviewsSoftwareIds' => $reviewsSoftwareIds];
     }
 }

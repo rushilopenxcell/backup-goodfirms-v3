@@ -4,8 +4,10 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Arr;
 use App\Support\SoftwareFilters;
+use MongoDB\BSON\ObjectId;
 use MongoDB\Laravel\Relations\HasOne;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
@@ -30,7 +32,7 @@ class Software extends MongoApp
     protected function listingLogo(): Attribute
     {
         return Attribute::make(
-            get: static fn($value, $attributes) => (!isset($attributes['logo']) || ($attributes['logo'] === 'software.png' || $attributes['logo'] == '')) ? asset_url('software/small/software.png', true, true) : asset_url('software/small/' . rawurlencode($attributes['logo']), true, true),
+            get: static fn($value, $attributes) => (!isset($attributes['logo']) || ($attributes['logo'] === 'software.png' || $attributes['logo'] === '')) ? asset_url('software/small/software.png', true, true) : asset_url('software/small/' . rawurlencode($attributes['logo']), true, true),
         );
     }
 
@@ -52,6 +54,31 @@ class Software extends MongoApp
 
                 return ($attributes['total_reviews'] >= 3);
             }
+        );
+    }
+
+    protected function interview(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return self::getInterview($attributes['id']);
+            }
+        )->shouldCache();
+    }
+
+    protected function resources(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return self::getResources($attributes['id']);
+            }
+        )->shouldCache();
+    }
+
+    protected function writeReview(): Attribute
+    {
+        return Attribute::make(
+            get: static fn($value, $attributes) => isUserLoggedIn() ? route('software.reviewForm', ['softwareId' => $attributes['id']]) : route('writeReview', ['id' => $attributes['id']]),
         );
     }
 
@@ -273,5 +300,223 @@ class Software extends MongoApp
         return Arr::mapWithKeys($software, function (array $item, int $key) {
             return [$item['id'] => $item];
         });
+    }
+
+    public static function getInterview(string $softwareId = '')
+    {
+        return SoftwareInterview::where('software_id', $softwareId)
+            ->where('is_active', 1)
+            ->first();
+    }
+
+    public static function getResources(string $softwareId = ''): \Illuminate\Database\Eloquent\Collection
+    {
+        return Resource::where('software_id', $softwareId)
+            ->where('platform', 2)
+            ->where('is_published', true)
+            ->get();
+    }
+
+    protected function latestReviewCount(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return SoftwareReview::where('software_id', new ObjectId($attributes['id']))
+                    ->where('is_active', 1)
+                    ->where('created', '>=',  now()->subMonths(6)->timestamp)
+                    ->count();
+            }
+        )->shouldCache();
+    }
+
+    protected function whatUsersSay(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($model, $attributes) {
+                return SoftwareReview::where('software_id', new ObjectId($attributes['id']))
+                    ->where('is_active', 1)
+                    ->orderBy('video')->orderBy('youtube_video_id')->orderByDesc('id')
+                    ->limit(5)
+                    ->get(['title','client_img','client_name','position','client_company_name','hidden_identity','user_id']);
+            }
+        )->shouldCache();
+    }
+
+    protected function reviewStrengthWeakness(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                return self::getReviewStrengthWeakness($attributes['id']);
+            }
+        )->shouldCache();
+    }
+
+    protected static function getReviewStrengthWeakness($softwareId): \Illuminate\Support\Collection
+    {
+
+        $reviews =SoftwareReview::where('software_id', new ObjectId($softwareId))
+            ->where('is_active', 1)
+            ->whereNotNull('strength')
+            ->where('strength', '!=', '')
+            ->whereNotNull('weakness')
+            ->where('weakness', '!=', '')
+            ->get(['strength', 'weakness']);
+
+        $strength = $weakness = [];
+        $strengthCount = $weaknessCount = 0;
+
+        foreach ($reviews as $review) {
+            // Process strengths
+            if ($strengthCount < 3 && $review->strength) {
+                $strengths = self::processReviewStrengthWeaknessField($review->strength);
+                foreach ($strengths as $item) {
+                    if ($strengthCount < 3 && $item !== '') {
+                        $strength[] = $item;
+                        $strengthCount++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            // Process weaknesses
+            if ($weaknessCount < 3 && $review->weakness) {
+                $weaknesses = self::processReviewStrengthWeaknessField($review->weakness);
+                foreach ($weaknesses as $item ) {
+                    if ($weaknessCount < 3 && $item !== '') {
+                        $weakness[] = $item;
+                        $weaknessCount++;
+                    } else {
+                        break;
+                    }
+                }
+            }
+
+            // Break early if limits are reached
+            if ($strengthCount >= 3 && $weaknessCount >= 3) {
+                break;
+            }
+        }
+
+        return collect([
+            'strength' => !empty($strength) ? collect($strength) : null,
+            'weakness' => !empty($weakness) ? collect($weakness) : null,
+        ])->filter();
+    }
+
+    /**
+     * Helper function to process a review field, decoding JSON and cleaning HTML tags.
+     */
+    protected static function processReviewStrengthWeaknessField(string|array $field): array
+    {
+        try {
+            if(!is_array($field)) {
+                $decoded = json_decode($field, true, 512, JSON_THROW_ON_ERROR);
+            }
+            else
+            {
+                $decoded = $field;
+            }
+            $items = is_array($decoded) ? $decoded : [$field];
+        } catch (\JsonException $e) {
+            $items = [$field];
+        }
+
+        return array_map('strip_tags', $items);
+    }
+
+    public static function getScreenshotSummary($software): array
+    {
+        $referer = str_replace(url('/'), '', request()->headers->get('referer'));
+        $parse_url_params = str_replace( '/', '', $referer);
+        $previous_category_slug = '';
+        if(!empty($parse_url_params)) {
+            $previous_category_slug = $parse_url_params;
+        }
+        $is_previous_category_in_software = 0;
+
+        $isActiveSoftwareMenuList = $softwareCategory =[];
+        if (!empty($software['categories'])) {
+            foreach ($software['categories'] as $sk => $val) {
+                $softwareCategory[] = $val['type'];
+                if($previous_category_slug === $val['type']) {
+                    $is_previous_category_in_software = 1;
+                }
+            }
+            $isActiveSoftwareMenuList = SoftwareMenu::whereIn('slug', $softwareCategory)->where('is_active',true)->pluck('slug')->toArray();
+        }
+
+        /* Show screenshot of category wise by last url visited */
+        $previous_category_id = 0;
+        if($is_previous_category_in_software === 1) {
+            $fields = SoftwareCategory::where('slug',$previous_category_slug)->value('id');
+            $previous_category_id = $fields;
+        }
+
+        $softwareSummary = $software['summary'];
+
+        $softwareScreenshots = SoftwareScreenshot::where('software_id',(string)$software['id'])->where('type','general')->where('status','live')->orderBy('rank', 1)->orderBy('created', 1)->get()->toArray();
+        if($previous_category_id !== 0) {
+
+            $soft_screenshots = SoftwareScreenshot::where('software_id',(string)$software['id'])->where('type','category')->where('status','live')->where('category_id',$previous_category_id)->orderBy('rank', 1)->orderBy('created', 1)->get()->toArray();
+            if( !empty($soft_screenshots) ) {
+                $softwareScreenshots = $soft_screenshots;
+            }
+
+            if(!empty($software['category_summary'][$previous_category_id])) {
+                $softwareSummary = $software['category_summary'][$previous_category_id];
+            }
+        }
+        return ['isActiveSoftwareMenuList' => $isActiveSoftwareMenuList, 'softwareScreenshots' => $softwareScreenshots,'softwareSummary'=>$softwareSummary];
+    }
+
+    public static function integration(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+                $inHouseIntegration = $externalIntegration = $allInHouseSoftware = $allExternalSoftware = [];
+
+                if(!empty($attributes['integrate_software']))
+                {
+                    Arr::map($attributes['integrate_software'], static function ($integrationSoftware, $index) use ($attributes, &$inHouseIntegration,&$externalIntegration) {
+                        if(is_string($integrationSoftware)) {
+                            $inHouseIntegration[] = $integrationSoftware;
+                        }
+                        elseif (is_array($integrationSoftware)) {
+                            if(!empty($integrationSoftware['future'])) {
+                                $externalIntegration[] = $integrationSoftware['future'];
+                            }
+                        }
+                    });
+
+                    if(!empty($inHouseIntegration)) {
+                        $allInHouseSoftware = self::whereIn('id', $inHouseIntegration)
+                            ->select([
+                                'name','slug'
+                            ])
+                            ->where([
+                                'is_active' => true
+                            ])
+                            ->get();
+                    }
+                    if(!empty($inHouseIntegration) && empty($allInHouseSoftware->toArray()))
+                    {
+                        $allInHouseSoftware = [];
+                    }
+
+                    if(!empty($externalIntegration)) {
+                        $allExternalSoftware = FutureSoftware::whereIn('id', $externalIntegration)
+                            ->select([
+                                'name'
+                            ])
+                            ->get();
+                    }
+                    return ['inHouse'=>$allInHouseSoftware,'external'=>$allExternalSoftware];
+                }
+
+                return null;
+            }
+        );
+
     }
 }
