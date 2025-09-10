@@ -299,8 +299,8 @@
     height: 45px;
 }
 .profile-navigation-wrap .profile-header-logo img, .profile-navigation-wrap .profile-header-logo img[alt]::after {
-    width: 43px;
-    height: 43px;
+    max-width: 43px;
+    max-height: 43px;
 }
 .navigation-item {
     padding: 17px 25px;
@@ -322,6 +322,7 @@
     display: -ms-flexbox;
     display: flex;
     transition: all .25s ease-in-out;
+    align-items: center;
 }
 .profile-navigation-actions .visit-website-btn{font-size:14px;padding: 10px 14px;}
 .profile-navigation-actions .visit-website-btn::after{display: none}

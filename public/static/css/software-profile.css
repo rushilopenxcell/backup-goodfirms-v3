@@ -282,6 +282,7 @@ ul .view-timing-wrapper ul {
 .portfolio-client-list li.link a{padding: 10px 20px;}
 .portfolio-client-list li.link a:hover{background: var(--primary);color: var(--white);}
 .custom_tooltip__container::after{bottom:-3px}
+.profile-vendor{font-weight: bold}
 @media (max-width: 1024px) {
     body {
         font-size: 14px;
