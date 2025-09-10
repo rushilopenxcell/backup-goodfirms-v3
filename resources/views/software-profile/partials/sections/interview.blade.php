@@ -9,8 +9,10 @@
                         <div
                             class="profile-interview-interviewer-wrap d-flex align-items-center gap-20">
                             <div class="interviewer-image d-flex flex-center border-lite">
-                                <img alt="{{ $software->interview->name }}" src="{{ $software->interview->profile_pic }}"
-                                     loading="lazy">
+                                @php
+                                    $image = !empty($software->interview->profile_pic)  ? $software->interview->profile_pic :  "default.png"
+                                @endphp
+                                <img loading="lazy" src="<?= asset_url('interview/software/' . $software->id . '/' . $image, true) ?>" alt="{{ $software->interview->name }}" />
                             </div>
                             <div class="interviewer-card-wrap flex-column gap-15">
                                 <div class="interviewer-name">{{ $software->interview->name }}</div>
