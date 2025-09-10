@@ -81,8 +81,8 @@
             @endif
         @elseif($controller === 'HomeController' && $action === 'index')
             @include('layouts.partials.css.home')
-        @elseif($controller === 'SoftwareController' && $action === 'view')
-            @include('layouts.partials.css.softwareProfile')
+{{--        @elseif($controller === 'SoftwareController' && $action === 'view')--}}
+{{--            @include('layouts.partials.css.softwareProfile')--}}
         @endif
     @endif
 </style>
