@@ -92,8 +92,8 @@
     font-size: 16px;
 }
 .profile-header-section {
-    padding: 30px 0;
-    background: var(--background);
+    padding: 20px 0;
+    background: var(--white);
 }
 .profile-header-wrap {
     display: grid;
@@ -202,7 +202,7 @@
     width: 17px;
     height: 17px;
 }
-.visit-website-btn, .profile-reviews-facets-list .write-review-btn,.empty-review-link {
+.visit-website-btn, .profile-reviews-facets-list .write-review-btn,.empty-review-link,.visit-demo-website {
     border: 1px solid var(--primary);
     background-color: var(--primary);
     color: var(--white);
@@ -213,7 +213,7 @@
     padding: 10px 20px;
     cursor: pointer;
 }
-.visit-website-btn::after {
+.visit-website-btn::after{
     content: "";
     background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="11" viewBox="0 0 10 11"><path d="M3.3455 0.962891H9.16898C9.5931 0.962891 9.94309 1.28026 9.99443 1.69046L10.0009 1.79482V7.6183C10.0009 8.07775 9.62844 8.45022 9.16898 8.45022C8.74486 8.45022 8.39487 8.13285 8.34353 7.72265L8.33706 7.6183L8.33623 3.71969L2.26394 9.79277C1.93905 10.1177 1.4123 10.1177 1.08742 9.79277C0.762528 9.46788 0.762528 8.94113 1.08742 8.61625L7.07547 2.62721L3.3455 2.62674C2.88604 2.62674 2.51358 2.25428 2.51358 1.79482C2.51358 1.33536 2.88604 0.962891 3.3455 0.962891Z" fill="white"/></svg>') no-repeat no-repeat 0 0;
     height: 10px;
@@ -255,20 +255,22 @@
 .profile-navigation-section {
     background: var(--white);
     border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .05);
     -webkit-transition: all 0.5s ease;
     -moz-transition: position 10s;
     -ms-transition: position 10s;
     -o-transition: position 10s;
     transition: all 0.5s ease;
+    position: relative;
+    z-index:1;
 }
 
-@supports (filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .05))) {
-    .profile-navigation-section {
-        filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .05));
-        box-shadow: none;
-    }
-}
+/*@supports (filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .05))) {*/
+/*    .profile-navigation-section {*/
+/*        filter: drop-shadow(0 1px 4px rgba(0, 0, 0, .05));*/
+/*        box-shadow: none;*/
+/*    }*/
+/*}*/
 
 .profile-navigation-section.sticky-navigation {
     position: fixed;
@@ -301,7 +303,7 @@
     height: 43px;
 }
 .navigation-item {
-    padding: 18px 25px;
+    padding: 17px 25px;
     font-size: 16px;
     font-weight: 600;
     color: #7F8BA5;
@@ -327,6 +329,7 @@
     flex-wrap: nowrap;
     background: var(--white);
     padding: 20px 0;
+    position: relative;
 }
 
 .profile-overview-wrap {
@@ -1018,7 +1021,7 @@
 .user-conclusion-wrap .user-name .custom_tooltip {
     display: inline-flex;
     margin-left: 5px;
-    top: 2px;
+    top: 4px;
 }
 .profile-review-show-more-btn:before {
     content: "Show Full Review";
