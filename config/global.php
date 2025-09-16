@@ -133,7 +133,7 @@ return [
     | SERVICE LISTING
     |--------------------------------------------------------------------------
     */
-    'listing_old_design_categories' => [6, 20,1,5,18],
+    'listing_old_design_categories' => [],
     'listing_company_description_length' => 320,
     'new_listing_company_description_length' => 50,
     'new_listing_software_description_length' => 32,
