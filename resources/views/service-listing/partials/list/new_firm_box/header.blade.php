@@ -56,13 +56,13 @@
                 <span class="bar"></span>
                 <a href="{{ (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'javascript:' : $company->profile_url . '#review_analytics' }}"
                    {!! (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'class="js-modal-overlay-open"' : 'target="_blank" class="visit-profile"' !!} title="See {{ $company->company_name }} Reviews" aria-label="See {{ $company->company_name }} Reviews">{{ $company->total_reviews }} {{ Str::plural('Review', $company->total_reviews) }}</a>
-                @if($company->total_portfolio > 0)
+                @if($company->total_portfolio > 0 && $menu['category_id'] !== 13)
                 <span class="bar"></span>
                 <a href="{{ (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'javascript:' : $company->profile_url . '#portfolio' }}"
                    {!! (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'class="js-modal-overlay-open"' : 'target="_blank" class="visit-profile"' !!} title="See {{ $company->company_name }} Portfolios" aria-label="See {{ $company->company_name }} Portfolios">{{ $company->total_portfolio }} {{ Str::plural('Portfolio', $company->total_portfolio) }}</a>
                 @endif
             </div>
-        @elseif($company->total_portfolio > 0)
+        @elseif($company->total_portfolio > 0 && $menu['category_id'] !== 13)
              <div class="firm-rating js-modal-reviews">
                 <a href="{{ (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'javascript:' : $company->profile_url . '#portfolio' }}"
                    {!! (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'class="js-modal-overlay-open"' : 'target="_blank" class="visit-profile"' !!} title="See {{ $company->company_name }} Portfolios" aria-label="See {{ $company->company_name }} Portfolios">{{ $company->total_portfolio }} {{ Str::plural('Portfolio', $company->total_portfolio) }}</a>
