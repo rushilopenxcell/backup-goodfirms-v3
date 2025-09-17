@@ -517,6 +517,23 @@ main .singIn-link svg{display: none}
 .way-to-get-listed #static-banner-image p,.choose-goodfirms-plan #static-banner-image p{padding:0 0 10px 0}
 .choose-goodfirms-plan #static-banner-image p{color: var(--white)}
 .headline-wrapper h1 .pro{font-size: 15px;padding: 0 5px;}
+.static-flex-center{display:flex;align-items: center;gap:20px}
+.transparent-btn{
+    padding: 0px 23px;
+    width: fit-content;
+    font-size: 14px;
+    background: var(--white);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--primary);
+    font-weight: 600;
+    border-radius:12px;
+    height:50px;
+}
+.transparent-btn:hover{background: var(--primary);color:#fff}
+.transparent-btn:hover svg path{fill: var(--white)}
 @media (max-width:1700px) {
     .static-image-center {position: absolute;left: 5%;bottom: 34%;}
     .core-image,.browse-center-bg{display: none}
