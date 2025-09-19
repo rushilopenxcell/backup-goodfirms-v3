@@ -14,7 +14,7 @@
     <tr>
         <td>
             <p style="font-size: 15px; font-weight: 500; margin-bottom:15px;">Hello, {{ $review->client_name }}</p>
-            <h1 style="font-size: 24px; font-weight: 500; margin:0; font-weight: 600;">Your review for OpenXcell needs to be completed.</h1>
+            <h1 style="font-size: 24px; font-weight: 500; margin:0; font-weight: 600;">Your review for {{ $organization }} needs to be completed.</h1>
             <p style="margin-bottom: 10px;">We noticed you didn’t complete your review for {{ $organization }}. Leaving a review on GoodFirms takes less than five minutes and can help other service and software buyers like you make an informed decision.</p>
             <p style="margin-bottom: 25px;">Your details and previously submitted responses have already been saved, so you can continue with your review right where you left off.</p>
             <a href="{{ $url }}" target="_blank" style="text-decoration: none; background-color: #3A7AF3; color: #fff; padding: 10px 20px; border-radius: 5px;  ">Complete Your Review</a>
