@@ -1,9 +1,9 @@
-<div class="firm-content {{$menu['category_id'] === 13?'content-custom':''}}">
+<div class="firm-content {{in_array($menu['category_id'], config('global.listing_new_design', []), true)?'content-custom':''}}">
     @if(!in_array($menu['category_id'], config('global.listing_tagline_categories', []), true) && !in_array($menu['focus_id'], config('global.listing_tagline_focus', []), true) && !in_array($menu['parent_focus_id'], config('global.listing_tagline_focus', []), true))
         <div class="tagline">{{ $company->tagline }}</div>
     @endif
     <p class="firm-short-description" itemprop="description">{!! $company->description !!}</p>
-    @if($menu['category_id'] !== 13)
+    @if(!in_array($menu['category_id'], config('global.listing_new_design', []), true))
         @if (is_array($company->service_focus) && !empty($company->service_focus))
             <div class="firm-focus-area">
                 @foreach($company->service_focus as $serviceFocus)
@@ -41,3 +41,4 @@
         @endif
     @endif
 </div>
+

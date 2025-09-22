@@ -142,6 +142,7 @@ return [
     'listing_tab_categories' => [],
     'listing_tagline_categories' => [5,11,18,19,20,21],
     'listing_tagline_focus' => [99],
+    'listing_new_design' => [1,13],
     'display_primary_location' => [29060],
     'allowed_service_filters' => [
 //        'locations',
