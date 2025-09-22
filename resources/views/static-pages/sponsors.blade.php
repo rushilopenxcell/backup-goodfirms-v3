@@ -12,7 +12,7 @@
                                 <p>Join GoodFirms’ Sponsor program and take advantage of the member-only benefits.</p>
                                 <p>Sign up for a sponsor plan with GoodFirms and get ranked in the preferred directories on priority, in addition to other great benefits. Thousands of top businesses, brands, and products, who are our sponsor partners are leading the market, building their reputation, and adding value to their customers - hand-in-hand with GoodFirms, a global marketplace.</p>
                             </div>
-                            <a href="https://calendly.com/connect-with-goodfirms-team" target="_blank" rel="nofollow"  class="signup-button link-button">Schedule a call</a>
+                            <a href="https://calendly.com/connect-with-goodfirms-team?utm_source=frontend&utm_medium=become+a+sponsor" target="_blank" rel="nofollow"  class="signup-button link-button">Schedule a call</a>
                         </div>
                         <div class="banner-img">
                             <img data-src="{{ asset_url('static/sponsorhip-banner.svg', true) }}"
