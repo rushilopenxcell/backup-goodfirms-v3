@@ -133,7 +133,7 @@ class CompanyProfileController extends Controller
             $metaTitle = $company->company_name . ' Reviews & Ratings | GoodFirms';
         }
 
-        $metaDescription = $company->company_name . " reviews & ratings on GoodFirms. Explore the company profile, top-notch services, and client testimonials to evaluate for your next project.";
+        $metaDescription = "Find trusted ".$company->company_name . " reviews & rankings on GoodFirms. Explore the company profile, top-notch services, and client testimonials to evaluate for your next project.";
 
         return [
             'metaTitle' => $metaTitle,
