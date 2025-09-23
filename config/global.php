@@ -12,7 +12,10 @@ return [
         'medium' => 'avatars/',
         'large' => 'avatars/large/'
     ],
-
+    'review_count' => '80,000+',
+    'company_software_count' => '130,000+',
+    'company_count' => '110,000+',
+    'software_count' => '30,000+',
     'research_authors' => [
         'Nathan Sebastian' => [
             'img' => 'images/nathan-sebastian.png',

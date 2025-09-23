@@ -77,8 +77,8 @@
                             </div>
                             <div class="companies-growths spec-block">
                                 <div class="spec-info">
-                                    <h3>190 Countries+</h3>
-                                    <p>GoodFirms levels up your business with a huge traffic Inflow from 190 countries</p>
+                                    <h3>160 Countries+</h3>
+                                    <p>GoodFirms levels up your business with a huge traffic Inflow from 160 countries</p>
                                 </div>
                             </div>
                             <div class="companies-counts spec-block">
