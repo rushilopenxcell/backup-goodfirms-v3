@@ -126,14 +126,14 @@ class CompanyProfileController extends Controller
 
     protected function getCompanyMetaDetails(CompanyDetailProfile $company): array
     {
-        if (strlen($company->company_name . ' Reviews ' . date('Y') . ': Profile Details') <= 55) {
-            $metaTitle = $company->company_name . ' Reviews ' . date('Y') . ': Profile Details | GoodFirms';
+        if (strlen($company->company_name . ' Reviews & Ratings') <= 55) {
+            $metaTitle = $company->company_name . ' Reviews & Ratings | GoodFirms';
         }
         else {
-            $metaTitle = $company->company_name . ' Reviews ' . date('Y') . ' | GoodFirms';
+            $metaTitle = $company->company_name . ' Reviews & Ratings | GoodFirms';
         }
 
-        $metaDescription = $company->company_name . "’s reviews & profile details on GoodFirms. Explore the company's expertise, top-notch services, portfolios, and locations. Get the best quote today!";
+        $metaDescription = "Find trusted ".$company->company_name . " reviews & rankings on GoodFirms. Explore the company profile, top-notch services, and client testimonials to evaluate for your next project.";
 
         return [
             'metaTitle' => $metaTitle,
