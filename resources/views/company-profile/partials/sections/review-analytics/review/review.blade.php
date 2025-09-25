@@ -6,6 +6,8 @@
     <article id="review-{{ $review->id }}" class="{{ ($enableFeaturedTag) ? 'profile-review featured-review border-lite-radius' : 'profile-review border-lite-radius' }}" itemprop="review"
              itemscope="" itemtype="https://schema.org/Review">
         <div class="profile-review-header flex-column gap-15">
+            <meta itemprop="datePublished"
+                  content="{{ date('Y-m-d\TH:i:s\Z', strtotime($review->publish_date)) }}">
             @if($enableFeaturedTag || $review->verified)
                 <div class="profile-review-badge-wrap d-flex flex-wrap align-items-center justify-content-start gap-15">
                     @if($enableFeaturedTag)
@@ -59,8 +61,7 @@
                         @endswitch
                         <div
                             class="review-date">{{ Carbon::parse($review->publish_date)->diffInYears() < 1 ? 'Posted ' . Carbon::parse($review->publish_date)->diffForHumans() : 'Posted on ' . Carbon::parse($review->publish_date)->format('M d, Y') }}</div>
-                        <meta itemprop="datePublished"
-                              content="{{ Carbon::parse($review->publish_date)->format('d-m-Y') }}">
+
                     </div>
                 </div>
                 @if($company->is_pro_member)

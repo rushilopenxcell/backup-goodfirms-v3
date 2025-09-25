@@ -16,7 +16,7 @@
                     <h2>{{ $menu['h2'] }}</h2>
                 @endif
                 @if(isset($companiesList) && !empty($companiesList['data']))
-                    <ul class="firm-directory-list"  itemscope itemtype="https://schema.org/ItemList">
+                    <ul class="firm-directory-list" >
                         @foreach ($companiesList['data'] as $company)
 
                             @if(isset($companiesList['isSponsorCompanyExists']) && $companiesList['isSponsorCompanyExists'])

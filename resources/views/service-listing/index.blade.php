@@ -14,13 +14,14 @@
 
 @section('content')
     @php
-
+        $lastUpdated = $companiesList['last_update'] ?? now();
         if(isset($listingType) && $listingType === 'industryListing')
         {
             $description = strip_tags($menu['description']);
             $description = nl2br($description);
             $schemaTitle = trim( $menu['h1']);
-            $schemaDesc = $menu['description'] ?: $metaDescription;
+            $schemaDesc = $description ?: $metaDescription;
+            $schemaH2 = $menu['h2'];
         }
         else
         {
@@ -28,6 +29,7 @@
             $description = strip_tags($menu['heading_description']);
             $description = nl2br($description);
             $schemaDesc = $description ?: $metaDescription;
+            $schemaH2 = $menu['subtitle_text'];
         }
     @endphp
 
@@ -50,9 +52,133 @@
                 ]
             ]
         ];
+        $articleStructuredData = [
+            "@context" => "https://schema.org",
+            "@type"=>"Article",
+            "headline"=> $schemaTitle,
+            "alternativeHeadline"=> $schemaH2,
+            "image"=> "https://assets.goodfirms.co/static/img/goodfirms-social-share.jpg",
+            "author"=> [
+                "@type"=> "Organization",
+                "name"=> "GoodFirms",
+                "url"=> "https://www.goodfirms.co"
+              ],
+              "publisher"=> [
+                "@type"=> "Organization",
+                "name"=> "GoodFirms"
+              ],
+              "url"=> url()->current(),
+              "mainEntityOfPage"=> [
+                "@type"=> "WebPage",
+                "@id"=> url()->current(),
+              ],
+              "datePublished"=> date('Y-m-d\TH:i:s\Z', strtotime($menu['created'])),
+              "dateModified"=>  date('Y-m-d\TH:i:s\Z', strtotime($lastUpdated)),
+              "description"=> $metaDescription
+        ];
+
+        if(!empty($companiesList['schema']))
+        {
+            if(!empty($menu['type']))
+            {
+                if($menu['type'] === 'platform')
+                {
+                    if($menu['is_parent'] === 1)
+                    {
+                        $about = [
+                            [ "@type"=> "Thing", "name"=> $menu['name'] ]
+                        ];
+                    }
+                    elseif($menu['is_child'] === 1)
+                    {
+                        $about = [
+                            [ "@type"=> "Thing", "name"=> $menu['name'] ],
+                            [ "@type"=> "Thing", "name"=>str_replace( '-', ' ',ucfirst($menu['parent_focus_slug']))],
+                            [ "@type"=> "Thing", "name"=> $categoryList[$menu['category_id']]]
+                        ];
+                    }
+                    else
+                    {
+                        $about = [
+                            [ "@type"=> "Thing", "name"=> $menu['name'] ],
+                            [ "@type"=> "Thing", "name"=> $categoryList[$menu['category_id']]]
+                        ];
+                    }
+                }
+                else
+                {
+                    if($menu['is_child'] === 1)
+                    {
+                        $about = [
+                            [ "@type"=> "Place", "name"=> $menu['name'] ],
+                            [ "@type"=> "Thing", "name"=>str_replace( '-', ' ',ucfirst($menu['parent_focus_slug'] ))],
+                            [ "@type"=> "Thing", "name"=> $categoryList[$menu['category_id']]]
+                        ];
+                    }
+                    else
+                    {
+                        $about = [
+                                [ "@type"=> "Place", "name"=> $menu['name'] ],
+                                [ "@type"=> "Thing", "name"=> $categoryList[$menu['category_id']]]
+                            ];
+                    }
+                }
+            }
+            else
+                {
+                    $about = [
+                            [ "@type"=> "Thing", "name"=> $menu['name'] ],
+                            [ "@type"=> "Thing", "name"=> $categoryList[$menu['category_id']]]
+                        ];
+                }
+            $finalStructuredData = [
+                "@context" => "https://schema.org",
+                "@graph" => [
+                    [
+                        "@type" => "WebPage",
+                        "@id" => url()->current(),
+                        "url" => url()->current(),
+                        "name" => $metaTitle,
+                        "headline" => $schemaTitle,
+                        "description" => $metaDescription,
+                        "inLanguage" => "en-US",
+                        "about"=> $about,
+                        "publisher"=> [
+                            "@type"=> "Organization",
+                            "name"=> "GoodFirms",
+                            "url"=> "https://www.goodfirms.co",
+                            "logo"=> [
+                                "@type"=> "ImageObject",
+                                "url"=> "https://assets.goodfirms.co/static/img/goodfirms-social-share.jpg"
+                            ],
+                            "sameAs"=> [
+                                "https://www.facebook.com/goodfirms",
+                                "https://x.com/GoodFirms",
+                                "https://www.linkedin.com/company/goodfirms",
+                                "https://www.instagram.com/goodfirms_/",
+                                "https://www.youtube.com/@GoodFirms"
+                              ]
+                        ],
+                        "datePublished"=> date('Y-m-d\TH:i:s\Z', strtotime($menu['created'])),
+                        "dateModified"=>  date('Y-m-d\TH:i:s\Z', strtotime($lastUpdated)),
+                        "mainEntity"=>[
+                            "@id"=> url()->current()."#itemlist"
+                        ]
+                    ],
+                    $companiesList['schema']
+                ]
+            ];
+        }
+
     @endphp
-    <script
-        type="application/ld+json">{!! json_encode($structuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+{{--    <script--}}
+{{--        type="application/ld+json">{!! json_encode($structuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>--}}
+{{--    <script--}}
+{{--        type="application/ld+json">{!! json_encode($articleStructuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>--}}
+    @if(!empty($companiesList['schema']))
+        <script
+            type="application/ld+json">{!! json_encode($finalStructuredData, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}</script>
+    @endif
         <main class="directory service-directory">
 
         @yield('serviceHeader')
@@ -119,5 +245,6 @@
         })(window, document, "clarity", "script", "swnytijz0j");
     </script>
 @endsection
+
 
 

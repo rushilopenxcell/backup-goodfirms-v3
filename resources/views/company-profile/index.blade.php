@@ -5,7 +5,7 @@
 @include('company-profile.partials.sections.index')
 
 @section('content')
-    <main class="firm-profile" itemscope itemtype="https://schema.org/Organization" data-is-pro="{{ $company->is_pro_member }}" data-profile-id="{{ $company->id }}">
+    <main class="firm-profile" itemscope itemtype="https://schema.org/LocalBusiness" data-is-pro="{{ $company->is_pro_member }}" data-profile-id="{{ $company->id }}">
         @yield('profile-header')
         @yield('profile-navigation')
         <div class="profile-content-wrap flex-column gap-30">

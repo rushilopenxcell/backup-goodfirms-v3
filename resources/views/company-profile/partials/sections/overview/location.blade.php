@@ -11,7 +11,8 @@
                         <span class="country-flag d-flex align-items-center">
                             <img src="https://assets.goodfirms.co/countires/{{ $location->country_name }}.svg" class="flag-icon" loading="lazy" alt="{{ country_code_to_country($location->country_name) }}" onerror="this.parentNode.style.display='none'" />
                         </span>
-                        <span class="country-name" itemprop="addressCountry">{{ country_code_to_country($location->country_name) }}</span>
+                        <span class="country-name">{{ country_code_to_country($location->country_name) }}</span>
+                        <meta itemprop="addressCountry" content="{{$location->country_name}}">
                     </div>
                     <div class="profile-location-address">
                         @php

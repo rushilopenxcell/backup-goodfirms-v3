@@ -2,20 +2,16 @@
     use Illuminate\Support\Number;
     use Illuminate\Support\Str;
 @endphp
-<meta itemprop="name" content="{{ $company->company_name }}"/>
-<meta itemprop="url" content="{{ $company->profile_url }}"/>
-
-
 <div class="firm-header-wrapper">
     @if($company->sponsor_type > 0)
         <a class="firm-logo visit-website js-no-modal-overlay" href="{{ $company->sponsor_profile_url }}"
            target="_blank" rel="nofollow" title="See {{ $company->company_name }} Website"
            aria-label="See {{ $company->company_name }} Website">
             @if($loop->iteration <= 1)
-                <img property="image" itemprop="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
+                <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
                      height="60" fetchpriority="high"/>
             @else
-                <img property="image" itemprop="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}"
+                <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}"
                      loading="lazy"  width="60" height="60"/>
             @endif
         </a>
@@ -30,10 +26,10 @@
         <a class="firm-logo visit-profile js-modal-overlay-open" href="{{ $company->profile_url }}" target="_blank"
            title="See {{ $company->company_name }} Profile" aria-label="See {{ $company->company_name }} Profile">
             @if($loop->iteration <= 1)
-                <img property="image" itemprop="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
+                <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
                      height="60" fetchpriority="high"/>
             @else
-                <img property="image" itemprop="image" alt="{{ $company->company_name }}" src="{{ $company->company_pic }}"
+                <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}"
                      loading="lazy"  width="60" height="60"/>
             @endif
         </a>
@@ -47,11 +43,8 @@
     @endif
 
         @if ($company->total_reviews > 0)
-            <div class="firm-rating js-modal-reviews" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
-                <span class="rating-number" itemprop="ratingValue">{!! Number::format($company->final_average_rating, 1) !!}</span>
-                <meta itemprop="bestRating" content="5"/>
-                <meta itemprop="worstRating" content="1"/>
-                <meta itemprop="reviewCount" content="{{ $company->total_reviews }}"/>
+            <div class="firm-rating js-modal-reviews">
+                <span class="rating-number">{!! Number::format($company->final_average_rating, 1) !!}</span>
                 <span class="rating-star-container-base"><span class="rating-star-container"style="width: {{ ($company->final_average_rating * 100) / 5 }}%"></span></span>
                 <span class="bar"></span>
                 <a href="{{ (in_array($menu['category_id'], config('global.listing_popup_categories', []), true)) ? 'javascript:' : $company->profile_url . '#review_analytics' }}"

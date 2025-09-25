@@ -2,7 +2,7 @@
     @if(!in_array($menu['category_id'], config('global.listing_tagline_categories', []), true) && !in_array($menu['focus_id'], config('global.listing_tagline_focus', []), true) && !in_array($menu['parent_focus_id'], config('global.listing_tagline_focus', []), true))
         <div class="tagline">{{ $company->tagline }}</div>
     @endif
-    <p class="firm-short-description" itemprop="description">{!! $company->description !!}</p>
+    <p class="firm-short-description">{!! $company->description !!}</p>
     @if(!in_array($menu['category_id'], config('global.listing_new_design', []), true))
         @if (is_array($company->service_focus) && !empty($company->service_focus))
             <div class="firm-focus-area">
