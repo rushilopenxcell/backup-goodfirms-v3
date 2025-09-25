@@ -8,6 +8,7 @@ use App\Support\ArrayUtility;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Number;
 
 class Listing extends App
 {
@@ -604,7 +605,7 @@ class Listing extends App
                 $companyReviews = $companyReviews->orderBy(DB::raw('FIELD(id, ' . implode(', ', $selectedReviewId) . ')'));
             }
 
-            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'overall', 'hidden_identity', 'client_company_name', 'position', 'new', 'project_summary', 'feedback_summary'])->toArray();
+            $companyReviews = $companyReviews->get(['id', 'user_id', 'company_profile_id', 'client_img', 'client_name', 'conclusion', 'overall', 'hidden_identity', 'client_company_name', 'position', 'new', 'project_summary', 'feedback_summary','publish_date'])->toArray();
             $companyReviews = ArrayUtility::combine($companyReviews, '{n}.company_profile_id', '{n}');
             $companyReviews = self::appendCompanyInfoInReview($companyReviews, $companiesList);
 
@@ -673,9 +674,9 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-            /*if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
+            if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
-            }*/
+            }
         } else {
             $companiesList['last_update'] = today();
         }
@@ -797,25 +798,51 @@ class Listing extends App
                 $jsonElement = [
                     "@type" => "ListItem",
                     "position" => $counterNo,
-                    "url" => url('/company/' . $company->slug),
-                    "name" => $company->company_name,
-                    "image" => $company->company_pic,
-                    /*"item" => [
-                        "@type" => "Organization",
+                    "item" => [
+                        "@type" => "LocalBusiness",
                         "name" => $company->company_name,
                         "url" => url('/company/' . $company->slug),
-                        "image" => $company->company_pic,
-                        "disambiguatingDescription" => $company->tagline
-                    ]*/
+                        "image" => $company->company_pic
+                    ]
                 ];
 
-                /*if(!empty($addressJsonElement = self::makeLocationSchemaJson($company, $companiesLocations))) {
+                if(!empty($company->hourly_rate))
+                {
+                    $jsonElement['item']['priceRange'] = str_replace('/hr','', $company->hourly_rate);
+                }
+
+//                if(!empty($company->founded_year))
+//                {
+//                    $jsonElement['item']['foundingDate'] =$company->founded_year;
+//                }
+
+                if(!empty($addressJsonElement = self::makeLocationSchemaJson($company, $companiesLocations))) {
                     $jsonElement['item'] = array_merge($jsonElement['item'], $addressJsonElement);
                 }
 
                 if(!empty($aggregateRatingJsonElement = self::makeAggregateRatingSchemaJson($company))) {
                     $jsonElement['item'] = array_merge($jsonElement['item'], $aggregateRatingJsonElement);
-                }*/
+                }
+
+
+
+                if($company->total_reviews > 0 && !empty($company->review['conclusion']))
+                {
+                    $jsonElement['item']['review'] = [
+                        "@type" => "Review",
+                        "reviewBody" => $company->review['conclusion'],
+                        "datePublished" => date('Y-m-d\TH:i:s\Z', strtotime($company->review['publish_date'])),
+                         "author"=> [
+                                    "@type"=> "Person",
+                                    "name"=> $company->review['hidden_identity']<3?$company->review['client_name']:'Anonymous'
+                                ],
+                         "reviewRating"=> [
+                                    "@type"=> "Rating",
+                                    "ratingValue"=>  Number::format($company->review['overall'], 1),
+                                    "bestRating"=> 5
+                         ]
+                    ];
+                }
 
                 array_walk_recursive($jsonElement, static fn(&$value) => $value = is_string($value) ? utf8_encode($value) : $value);
                 $companyListJson[] = $jsonElement;
@@ -826,14 +853,13 @@ class Listing extends App
         if (!empty($companyListJson)) {
 
             $serviceJsonList = [
-                "@context" => "https://schema.org",
                 "@type" => "ItemList",
-                "itemListOrder" => "https://schema.org/ItemListOrderDescending",
-                "numberOfItems" => !empty($companiesList['total']) ? $companiesList['total'] : 0,
-                "name" => trim((!empty($menu['heading_text'])) ? $menu['heading_text'] : ($menu['h1'] ?: '')),
-                //"alternateName" => trim((!empty($menu['subtitle_text'])) ? $menu['subtitle_text'] : ($menu['h2'] ?: '')),
-                //"description" => (!empty($menu['heading_description'])) ? strip_tags($menu['heading_description']) : (!empty($menu['description']) ? strip_tags($menu['description']) : strip_tags($menu['meta_description'])),
-                "url" => url()->current(),
+                "@id"=> url()->current()."#itemlist",
+                "name" => (!empty($menu['subtitle_text'])) ? strip_tags($menu['subtitle_text']) : (!empty($menu['h2']) ? strip_tags($menu['h2']) : strip_tags($menu['meta_description'])),
+                "description" => (!empty($menu['heading_description'])) ? strip_tags($menu['heading_description']) : (!empty($menu['description']) ? strip_tags($menu['description']) : strip_tags($menu['meta_description'])),
+                "numberOfItems" => count($companiesList['data']),
+                //"numberOfItems" => !empty($companiesList['total']) ? $companiesList['total'] : 0,
+                "itemListOrder"=> "https://schema.org/ItemListOrderAscending",
                 "itemListElement" => $companyListJson
             ];
         }
@@ -866,9 +892,26 @@ class Listing extends App
             if (!empty($companiesLocations[$company['id']]['postal_code'])) {
                 $addressJsonElement['address']['postalCode'] = $companiesLocations[$company['id']]['postal_code'];
             }
+            else
+            {
+                $addressJsonElement['address']['postalCode'] = '00000';
+            }
 
             if (!empty($companiesLocations[$company['id']]['street'])) {
                 $addressJsonElement['address']['streetAddress'] = $companiesLocations[$company['id']]['street'];
+            }
+            else
+            {
+                $addressJsonElement['address']['streetAddress'] =$addressJsonElement['address']['addressCountry'];
+            }
+
+            if (!empty($companiesLocations[$company['id']]['telephone']))
+            {
+                $addressJsonElement['address']['telephone'] = $companiesLocations[$company['id']]['telephone'];
+            }
+            else
+            {
+                $addressJsonElement['address']['telephone'] = '012345678';
             }
         }
 

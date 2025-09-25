@@ -53,10 +53,9 @@
                         </aside>
                         <div class="buyers-guide">
                             @foreach($buyersQuestions as $key => $question)
-                                <div id="bgtopic{{$key}}" class="buyers-guide-scope" itemscope itemtype="https://schema.org/Question">
-                                    <h3 class="buyers-guide-question" itemprop="name">{{ $question }}</h3>
-                                    <div class="buyers-guide-answer nofollow" itemprop="acceptedAnswer" itemscope
-                                         itemtype="https://schema.org/Answer">
+                                <div id="bgtopic{{$key}}" class="buyers-guide-scope">
+                                    <h3 class="buyers-guide-question">{{ $question }}</h3>
+                                    <div class="buyers-guide-answer nofollow">
                                         <div itemprop="text">{!! clean_html($buyersAnswers[$key],false) !!}</div>
                                     </div>
                                 </div>
@@ -77,7 +76,7 @@
                 <div class="footer-frame">
                     <h2>Frequently Asked Questions</h2>
                     <div class="nofollow faqs-container">
-                        <div class="faq-questions-group" itemscope="" itemtype="https://schema.org/FAQPage">
+                        <div class="faq-questions-group">
 
                             @php
                                 $count = count($faqQuestions);
@@ -89,12 +88,11 @@
                             @endphp
                             <div class="faqs-column">
                                 @foreach($firstFaqs as $key => $question)
-                                    <div class="faq-question" itemprop="mainEntity" itemscope=""
-                                         itemtype="https://schema.org/Question">
+                                    <div class="faq-question">
                                         <details class="faq-expandable-details" {{ ($loop->first) ? 'open' : '' }}>
                                             <summary class="pointer">
                                                 <div class="faq-questions-header">
-                                                    <h3 class="faq-questions-title" itemprop="name">{{ $question }}</h3>
+                                                    <h3 class="faq-questions-title">{{ $question }}</h3>
                                                     <div class="faq-chevron-container">
                                                         <svg class="faq-chevron" viewBox="0 0 100 100">
                                                             <g class="faq-chevron-lines">
@@ -107,9 +105,8 @@
                                                     </div>
                                                 </div>
                                             </summary>
-                                            <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
-                                                 itemtype="https://schema.org/Answer">
-                                                <div class="faq-answer-text" itemprop="text">{!! clean_html($firstFaqsAns[$key],false) !!}</div>
+                                            <div class="faq-questions-description">
+                                                <div class="faq-answer-text">{!! clean_html($firstFaqsAns[$key],false) !!}</div>
                                             </div>
                                         </details>
                                     </div>
@@ -117,12 +114,11 @@
                             </div>
                             <div class="faqs-column">
                                 @foreach($secondFaqs as $key => $question)
-                                    <div class="faq-question" itemprop="mainEntity" itemscope=""
-                                         itemtype="https://schema.org/Question">
+                                    <div class="faq-question">
                                         <details class="faq-expandable-details">
                                             <summary class="pointer">
                                                 <div class="faq-questions-header">
-                                                    <h3 class="faq-questions-title" itemprop="name">{{ $question }}</h3>
+                                                    <h3 class="faq-questions-title">{{ $question }}</h3>
                                                     <div class="faq-chevron-container">
                                                         <svg class="faq-chevron" viewBox="0 0 100 100">
                                                             <g class="faq-chevron-lines">
@@ -135,9 +131,8 @@
                                                     </div>
                                                 </div>
                                             </summary>
-                                            <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
-                                                 itemtype="https://schema.org/Answer">
-                                                <div class="faq-answer-text" itemprop="text">{!! clean_html($secondFaqsAns[$key],false) !!}</div>
+                                            <div class="faq-questions-description">
+                                                <div class="faq-answer-text">{!! clean_html($secondFaqsAns[$key],false) !!}</div>
                                             </div>
                                         </details>
                                     </div>
@@ -148,6 +143,29 @@
                 </div>
             </div>
         </section>
+        <script type="application/ld+json">
+            @php
+                $faqArray = [];
+                $combinedFaqs = collect($faqQuestions)->zip($faqAnswers);
+                foreach ($combinedFaqs as $faq) {
+                    $answer = preg_replace('/<li>(.*?)<\/li>/i', "$1, ", $faq[1]);
+                    $faqArray[] = [
+                        "@type" => "Question",
+                        "name" => $faq[0],
+                        "acceptedAnswer" => [
+                            "@type" => "Answer",
+                            "text" => strip_tags($answer)
+                        ]
+                    ];
+                }
+                $jsonLd = [
+                    "@context" => "https://schema.org",
+                    "@type" => "FAQPage",
+                    "mainEntity" => $faqArray
+                ];
+            @endphp
+            {!! json_encode($jsonLd, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) !!}
+        </script>
         @php
             $footerBG++;
         @endphp
