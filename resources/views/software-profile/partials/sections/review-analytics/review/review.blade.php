@@ -10,6 +10,8 @@
         <div class="profile-review-header flex-column gap-15">
             <div class="profile-review-reviewer d-flex align-items-start justify-content-between gap-15">
                 <div class="profile-review-reviewer-details d-flex align-items-center justify-content-between gap-20">
+                    <meta itemprop="datePublished"
+                          content="{{ Carbon::parse($review->publish_date)->format('d-m-Y') }}">
                     <div class="reviewer-image d-flex flex-center">
                         @if( $review->hidden_identity <= 2 )
                             <img alt="{{ $review->client_name ?? "" }}" src="" data-src="{{ $review->reviewerProfileImage }}"
@@ -51,8 +53,7 @@
                         @endswitch
                         <div
                             class="review-date">{{ Carbon::parse($review->publish_date)->diffInYears() < 1 ? 'Posted ' . Carbon::parse($review->publish_date)->diffForHumans() : 'Posted on ' . Carbon::parse($review->publish_date)->format('M d, Y') }}</div>
-                        <meta itemprop="datePublished"
-                              content="{{ Carbon::parse($review->publish_date)->format('d-m-Y') }}">
+
                     </div>
                 </div>
 

@@ -2,6 +2,7 @@
     <div class="profile-overview-details-wrap flex-column gap-20 box-padding">
         <div class="profile-pricing d-flex align-items-center justify-content-start custom_tooltip" data-content="<i>Hourly Rate</i>">
             <span>{{ $company->hourly_rate !== 'NA'? $company->hourly_rate . '/hr' : $company->hourly_rate }}</span>
+            <meta itemprop="priceRange" content="{{ str_replace('/hr','', $company->hourly_rate) }}">
         </div>
         @if($company->total_employees)
             <div class="profile-employees d-flex align-items-center justify-content-start custom_tooltip" data-content="<i>Employees</i>">

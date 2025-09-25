@@ -11,7 +11,7 @@
                     </span>
                 <span class="bar"></span>
                 <span class="review-count">
-                        <span itemprop="reviewCount">{{ $company->total_reviews }}</span> {{ Str::plural('Review', $company->total_reviews) }}
+                        <span>{{ $company->total_reviews }}</span> {{ Str::plural('Review', $company->total_reviews) }}
                     </span>
             </div>
         </div>

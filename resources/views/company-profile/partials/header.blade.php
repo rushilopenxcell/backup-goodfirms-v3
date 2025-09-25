@@ -18,9 +18,8 @@
                             <h1 class="profile-header-title" itemprop="name">{{ $company->company_name }}</h1>
                             @if ($company->total_reviews > 0)
                                 <div class="profile-header-review d-flex align-items-center justify-content-start gap-10">
-                                    <div class="entity-review-wrapper d-flex align-items-center gap-10" itemprop="AggregateRating" itemscope=""
-                                         itemtype="https://schema.org/AggregateRating">
-                                        <meta itemprop="worstRating" content="0.5">
+                                    <div class="entity-review-wrapper d-flex align-items-center gap-10" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
+                                        <meta itemprop="worstRating" content="1">
                                         <meta itemprop="bestRating" content="5">
                                         <span class="review-rating d-flex" itemprop="ratingValue">
                                             {!! Number::format($company->final_average_rating, 1) !!}

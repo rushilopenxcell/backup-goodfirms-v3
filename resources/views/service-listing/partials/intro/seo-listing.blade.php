@@ -2,7 +2,7 @@
 use Carbon\Carbon;
 ?>
 @section('introduction')
-    <div class="page-introduction" class="page-introduction" itemscope itemtype="https://schema.org/Article">
+    <div class="page-introduction" class="page-introduction">
         @if ($menu['heading_description'])
             @php
                 $description = strip_tags($menu['heading_description']);
@@ -13,24 +13,8 @@ use Carbon\Carbon;
             <div class="page-intro-text">
         @endif
             @if( !empty( trim( $menu['heading_text'] ) ))
-                <h1 itemprop="headline">{{ trim( $menu['heading_text'] ) }}</h1>
+                <h1>{{ trim( $menu['heading_text'] ) }}</h1>
             @endif
-                @php $lastUpdated = $companiesList['last_update'] ?? now(); @endphp
-                <meta itemprop="alternativeHeadline" content="{{ trim( $menu['heading_text']) }}">
-                <meta itemprop="image" content="http://assets.goodfirms.co/static/img/goodfirms-social-share.jpg">
-                <span itemprop="author" itemscope="" itemtype="https://schema.org/Organization">
-                    <meta itemprop="name" content="GoodFirms">
-                    <meta itemprop="url" content="https://www.goodfirms.co">
-                </span>
-
-                <span itemprop="publisher" itemscope="" itemtype="https://schema.org/Organization">
-                    <meta itemprop="name" content="GoodFirms">
-                </span>
-                <meta content="{{ url()->current() }}" itemprop="url">
-                <meta itemprop="mainEntityOfPage" itemscope="" itemtype="https://schema.org/WebPage" itemid="{{ url()->current() }}">
-                <meta itemprop="datePublished" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($menu['created']))  }}">
-                <meta itemprop="dateModified" content="{{ date('Y-m-d\TH:i:s\Z', strtotime($lastUpdated))  }}">
-                <meta itemprop="description" content="{{$metaDescription}}">
 
             @if ($menu['heading_description'])
                 <div @class(['introduction-text', 'mini-content' => (strlen($description) > 650)])>{!! $menu['heading_description'] !!}</div>
