@@ -56,7 +56,7 @@
                                 <div id="bgtopic{{$key}}" class="buyers-guide-scope">
                                     <h3 class="buyers-guide-question">{{ $question }}</h3>
                                     <div class="buyers-guide-answer nofollow">
-                                        <div itemprop="text">{!! clean_html($buyersAnswers[$key],false) !!}</div>
+                                        <div>{!! clean_html($buyersAnswers[$key],false) !!}</div>
                                     </div>
                                 </div>
                             @endforeach

@@ -22,6 +22,6 @@
         @else
             <button type="button" class="show-filter">Filter</button>
         @endif
-        <span content="{{$total_firms}}" itemprop="numberOfItems" class="total-firms">{!! $totalFirms !!}</span>
+        <span content="{{$total_firms}}" class="total-firms">{!! $totalFirms !!}</span>
     </div>
 @endsection
