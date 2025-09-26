@@ -3,11 +3,8 @@
 @endphp
 
 @if(isset($review))
-    <article id="review-{{ $review->id }}" class="{{ ($enableFeaturedTag) ? 'profile-review featured-review border-lite-radius' : 'profile-review border-lite-radius' }}" itemprop="review"
-             itemscope="" itemtype="https://schema.org/Review">
+    <article id="review-{{ $review->id }}" class="{{ ($enableFeaturedTag) ? 'profile-review featured-review border-lite-radius' : 'profile-review border-lite-radius' }}" >
         <div class="profile-review-header flex-column gap-15">
-            <meta itemprop="datePublished"
-                  content="{{ date('Y-m-d\TH:i:s\Z', strtotime($review->publish_date)) }}">
             @if($enableFeaturedTag || $review->verified)
                 <div class="profile-review-badge-wrap d-flex flex-wrap align-items-center justify-content-start gap-15">
                     @if($enableFeaturedTag)
@@ -34,29 +31,26 @@
                             </svg>
                         @endif
                     </div>
-                    <div class="reviewer-info flex-column gap-8" itemprop="author" itemscope=""
-                         itemtype="https://schema.org/Person">
+                    <div class="reviewer-info flex-column gap-8">
                         @switch($review->hidden_identity)
                             @case(0)
                             @case(1)
-                                <div class="reviewer-name"><span
-                                        itemprop="name">{{ $review->client_name }}</span>{{ !empty($review->position) ? ', ' . $review->position : '' }}{{ !empty($review->client_company_name) && !strripos($review->position, ' at ')? ' at ' . $review->client_company_name : '' }}
+                                <div class="reviewer-name"><span>{{ $review->client_name }}</span>{{ !empty($review->position) ? ', ' . $review->position : '' }}{{ !empty($review->client_company_name) && !strripos($review->position, ' at ')? ' at ' . $review->client_company_name : '' }}
                                 </div>
                                 @break
                             @case(2)
-                                <div class="reviewer-name" itemprop="name">{{ $review->client_name }}</div>
+                                <div class="reviewer-name">{{ $review->client_name }}</div>
                                 @break
                             @case(3)
                                 <div class="reviewer-name">
-                                    <meta itemprop="name"
-                                          content="Anonymous"/>{{ !empty($review->position) ? $review->position : '' }}{{ !empty($review->client_company_name) && !strripos($review->position, ' at ') ? ' at ' . $review->client_company_name : '' }}
+                                    {{ !empty($review->position) ? $review->position : '' }}{{ !empty($review->client_company_name) && !strripos($review->position, ' at ') ? ' at ' . $review->client_company_name : '' }}
                                 </div>
                                 @break
                             @case(4)
-                                <div class="reviewer-name" itemprop="name">Anonymous</div>
+                                <div class="reviewer-name">Anonymous</div>
                                 @break
                             @default
-                                <div class="reviewer-name" itemprop="name">Anonymous</div>
+                                <div class="reviewer-name">Anonymous</div>
                                 @break
                         @endswitch
                         <div
@@ -72,15 +66,15 @@
                 @endif
             </div>
             @if($enableFeaturedTag)
-                <h2 class="review-title" itemprop="name">{!! $review->conclusion !!}</h2>
+                <h2 class="review-title">{!! $review->conclusion !!}</h2>
             @else
-                <h3 class="review-title" itemprop="name">{!! $review->conclusion !!}</h3>
+                <h3 class="review-title">{!! $review->conclusion !!}</h3>
             @endif
         </div>
         <div class="review-details">
             <div class="review-details-info-rating-wrapper d-flex flex-wrap">
                 <div class="review-info-wrapper flex-column gap-20">
-                    <div class="review-summary" itemprop="description">
+                    <div class="review-summary">
                         @if($review->youtube_video_id)
                             <div class="youtube-player" data-id="{{ $review->youtube_video_id }}"></div>
                         @elseif($review->video)

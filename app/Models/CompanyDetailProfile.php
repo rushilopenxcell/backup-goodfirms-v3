@@ -64,6 +64,42 @@ class CompanyDetailProfile extends App
         );
     }
 
+    protected function shortSummary(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value, $attributes) {
+
+                if (empty($attributes['company_summary'])) {
+                    return '';
+                }
+
+                // Decode HTML entities and remove extra whitespace
+                $text = html_entity_decode(strip_tags($attributes['company_summary']));
+                $text = preg_replace('/\s+/', ' ', $text);
+
+                // Split text into sentences
+                $sentences = preg_split('/(?<=[.!?])\s+/', $text, -1, PREG_SPLIT_NO_EMPTY);
+
+                $shortDesc = '';
+                $wordCount = 0;
+
+                foreach ($sentences as $sentence) {
+                    $sentenceWords = str_word_count($sentence);
+                    if ($wordCount + $sentenceWords <= 70) {
+                        $shortDesc .= $sentence . ' ';
+                        $wordCount += $sentenceWords;
+                    } else {
+                        // Stop at last complete sentence without exceeding limit
+                        break;
+                    }
+                }
+
+                return $shortDesc;
+
+            }
+        );
+    }
+
     protected function isReadMoreSummary(): Attribute
     {
         return Attribute::make(
