@@ -10,18 +10,15 @@
                 <div class="profile-header-details-wrap gap-20">
                     <div class="profile-header-info gap-20">
                         <div class="profile-header-logo d-flex flex-center">
-                            <img src="{{ $company->company_pic }}" alt="{{ $company->company_name }}" property="image"
+                            <img src="{{ $company->company_pic }}" alt="{{ $company->company_name }}"
                                  fetchpriority="high"/>
-                            <meta itemprop="image" content="{{ $company->company_pic }}"/>
                         </div>
                         <div class="profile-header-data gap-10">
-                            <h1 class="profile-header-title" itemprop="name">{{ $company->company_name }}</h1>
+                            <h1 class="profile-header-title" >{{ $company->company_name }}</h1>
                             @if ($company->total_reviews > 0)
                                 <div class="profile-header-review d-flex align-items-center justify-content-start gap-10">
-                                    <div class="entity-review-wrapper d-flex align-items-center gap-10" itemprop="aggregateRating" itemscope itemtype="https://schema.org/AggregateRating">
-                                        <meta itemprop="worstRating" content="1">
-                                        <meta itemprop="bestRating" content="5">
-                                        <span class="review-rating d-flex" itemprop="ratingValue">
+                                    <div class="entity-review-wrapper d-flex align-items-center gap-10" >
+                                        <span class="review-rating d-flex">
                                             {!! Number::format($company->final_average_rating, 1) !!}
                                         </span>
                                         <span class="rating-star-container-base">
@@ -30,7 +27,7 @@
                                         </span>
                                         <span class="bar"></span>
                                         <span class="review-count">
-                                            <span itemprop="reviewCount">{{ $company->total_reviews }}</span> {{ Str::plural('Review', $company->total_reviews) }}
+                                            <span>{{ $company->total_reviews }}</span> {{ Str::plural('Review', $company->total_reviews) }}
                                         </span>
                                     </div>
                                     @if($company->is_verified)
