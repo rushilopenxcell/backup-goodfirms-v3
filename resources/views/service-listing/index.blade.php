@@ -34,48 +34,48 @@
     @endphp
 
     @php
-        $structuredData = [
-            "@context" => "https://schema.org",
-            "@graph" => [
-                [
-                    "@type" => "WebPage",
-                    "url" => url()->current(),
-                    "name" => $schemaTitle,
-                    "description" => $schemaDesc,
-                    "inLanguage" => "en-US",
-                    "potentialAction" => [
-                        [
-                            "@type" => "ReadAction",
-                            "target" => [url()->current()]
-                        ]
-                    ]
-                ]
-            ]
-        ];
-        $articleStructuredData = [
-            "@context" => "https://schema.org",
-            "@type"=>"Article",
-            "headline"=> $schemaTitle,
-            "alternativeHeadline"=> $schemaH2,
-            "image"=> "https://assets.goodfirms.co/static/img/goodfirms-social-share.jpg",
-            "author"=> [
-                "@type"=> "Organization",
-                "name"=> "GoodFirms",
-                "url"=> "https://www.goodfirms.co"
-              ],
-              "publisher"=> [
-                "@type"=> "Organization",
-                "name"=> "GoodFirms"
-              ],
-              "url"=> url()->current(),
-              "mainEntityOfPage"=> [
-                "@type"=> "WebPage",
-                "@id"=> url()->current(),
-              ],
-              "datePublished"=> date('Y-m-d\TH:i:s\Z', strtotime($menu['created'])),
-              "dateModified"=>  date('Y-m-d\TH:i:s\Z', strtotime($lastUpdated)),
-              "description"=> $metaDescription
-        ];
+//        $structuredData = [
+//            "@context" => "https://schema.org",
+//            "@graph" => [
+//                [
+//                    "@type" => "WebPage",
+//                    "url" => url()->current(),
+//                    "name" => $schemaTitle,
+//                    "description" => $schemaDesc,
+//                    "inLanguage" => "en-US",
+//                    "potentialAction" => [
+//                        [
+//                            "@type" => "ReadAction",
+//                            "target" => [url()->current()]
+//                        ]
+//                    ]
+//                ]
+//            ]
+//        ];
+//        $articleStructuredData = [
+//            "@context" => "https://schema.org",
+//            "@type"=>"Article",
+//            "headline"=> $schemaTitle,
+//            "alternativeHeadline"=> $schemaH2,
+//            "image"=> "https://assets.goodfirms.co/static/img/goodfirms-social-share.jpg",
+//            "author"=> [
+//                "@type"=> "Organization",
+//                "name"=> "GoodFirms",
+//                "url"=> "https://www.goodfirms.co"
+//              ],
+//              "publisher"=> [
+//                "@type"=> "Organization",
+//                "name"=> "GoodFirms"
+//              ],
+//              "url"=> url()->current(),
+//              "mainEntityOfPage"=> [
+//                "@type"=> "WebPage",
+//                "@id"=> url()->current(),
+//              ],
+//              "datePublished"=> date('Y-m-d\TH:i:s\Z', strtotime($menu['created'])),
+//              "dateModified"=>  date('Y-m-d\TH:i:s\Z', strtotime($lastUpdated)),
+//              "description"=> $metaDescription
+//        ];
 
         if(!empty($companiesList['schema']))
         {
@@ -140,7 +140,7 @@
                         "url" => url()->current(),
                         "name" => $metaTitle,
                         "headline" => $schemaTitle,
-                        "description" => $metaDescription,
+                        "description" => mb_convert_encoding($metaDescription, 'UTF-8', 'UTF-8'),
                         "inLanguage" => "en-US",
                         "about"=> $about,
                         "publisher"=> [
