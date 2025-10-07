@@ -66,6 +66,13 @@
       sizes="180x180">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
 <link rel="dns-prefetch" href="//www.googletagmanager.com">
+@if(!empty($companiesList['alternateHrefLang']))
+    @foreach ($companiesList['alternateHrefLang'] as $hrefLink)<link rel="alternate" hreflang="{{ $hrefLink['lang'] }}" href="{{ $hrefLink['url'] }}"/>@endforeach
+@else
+    @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
+        @if($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))<link rel="alternate" hreflang="en" href="{{$canonicalUrl}}"><link rel="alternate" hreflang="x-default" href="{{$canonicalUrl}}">@endif
+    @endif
+@endif
 <style>
     @include('layouts.partials.css.common')
     @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\HreflangService;
 use Carbon\Carbon;
 use Illuminate\Support\Arr;
 use App\Support\ArrayUtility;
@@ -674,6 +675,55 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
+
+            $alternateHrefLang = [];
+            if (($sectionSlug === 'country' && $menu['is_child'] === 0) ||   $menu['is_parent'] ===1 || $menu['focus_id'] ===99 || ($menu['parent_focus_id'] ===99 && $sectionSlug === 'country') )
+            {
+                if($menu['focus_id'] ===99 || $menu['parent_focus_id'] ===99)
+                {
+                    $alternateHrefLang = Menu::getActive()
+                        ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'url', 'tab', 'category_slug', 'name'])
+                        ->where('category_id', $menu['category_id'])
+                        ->where('tab', 'directory')
+                        ->where(function ($query) {
+                            // focus_id=99
+                            $query->where('focus_id', 99)
+                                // OR (`type` = 'country' AND parent_focus_id = 99)
+                                ->orWhere(function ($q) {
+                                    $q->where('type', 'country')
+                                        ->where('parent_focus_id', 99);
+                                });
+                        })
+                        ->orderBy('created')
+                        ->with('category:id,slug')
+                        ->with('section:id,slug')
+                        ->get()
+                        ->toArray();
+                }
+                else
+                {
+                    $alternateHrefLang = Menu::getActive()
+                        ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'url', 'tab', 'category_slug', 'name'])
+                        ->where('category_id', $menu['category_id'])
+                        ->where('is_child', 0)
+                        ->where('tab', 'directory')
+                        ->where(function ($query) {
+                            $query->where('type', 'country')
+                                ->orWhere('is_parent', 1);
+                        })
+                        ->orderByDesc('is_parent')
+                        ->with('category:id,slug')
+                        ->with('section:id,slug')
+                        ->get()
+                        ->toArray();
+                }
+                $hreflangService =app(\App\Services\HreflangService::class);
+                $alternateHrefLang = $hreflangService->generateLinks($alternateHrefLang);
+                // Process the data and return the clean links
+
+            }
+            $companiesList['alternateHrefLang'] = $alternateHrefLang;
+
             if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;
             }
