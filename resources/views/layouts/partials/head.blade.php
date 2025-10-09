@@ -65,7 +65,6 @@
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-180x180.png') }}" type="application/octet-stream"
       sizes="180x180">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
-<link rel="dns-prefetch" href="//www.googletagmanager.com">
 @if(!empty($companiesList['alternateHrefLang']))
     @foreach ($companiesList['alternateHrefLang'] as $hrefLink)<link rel="alternate" hreflang="{{ $hrefLink['lang'] }}" href="{{ $hrefLink['url'] }}"/>@endforeach
 @else
