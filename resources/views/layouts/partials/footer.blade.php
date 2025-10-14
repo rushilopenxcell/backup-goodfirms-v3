@@ -66,6 +66,7 @@
                             @if(isGuestOrUserLoggedIn())
                                 <li><a class="footer-write-review" href="{{ route('writeReview') }}">Write a Review</a></li>
                             @endif
+                            <li><a href="{{ route('companyRecommendation') }}">Post a Project</a></li>
                         </ul>
                     </div>
                     <div class="footer-lists">
