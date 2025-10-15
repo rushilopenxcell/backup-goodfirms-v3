@@ -10,19 +10,6 @@ Disallow: /blog/view/log/*
 Disallow: /software_categories/convert_meta
 Disallow: /administrator
 Disallow: /temp.php
-Disallow: /courses$
-Disallow: /courses/*
-Disallow: /course$
-Disallow: /course/*
-Disallow: /elearning$
-Disallow: /elearning/*
-Disallow: /directories/e-learning
-Disallow: /video/
-Disallow: /community/
-Disallow: /community$
-Disallow: /eresource?topic=*
-Disallow: /eresource/?topic=*
-Disallow: /eresource/*
 Disallow: /*?__hstc=*
 Disallow: /cdn-cgi/
 
