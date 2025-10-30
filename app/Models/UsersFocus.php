@@ -319,13 +319,15 @@ class UsersFocus extends App
                     ->where('company_sponsor_categories.category_id', $categoryId)
                     ->where(function ($query) use ($sectionId, $focusId) {
                         $query->where('company_sponsor_categories.global', 1)
-                            ->orWhere([
-                                ['company_sponsor_categories.global', 0],
-                                ['company_sponsor_categories.section_id', $sectionId],
-                                ['company_sponsor_categories.focus_id', $focusId],
-                                ['company_sponsor_categories.is_child', 0],
-                                ['company_sponsor_categories.industry_id', 0]
-                            ]);
+                            ->orWhere(function ($query) use ($sectionId, $focusId) {
+                                $query->where([
+                                    ['company_sponsor_categories.global', 0],
+                                    ['company_sponsor_categories.section_id', $sectionId],
+                                    ['company_sponsor_categories.focus_id', $focusId],
+                                    ['company_sponsor_categories.is_child', 0],
+                                    ['company_sponsor_categories.industry_id', 0]
+                                ]);
+                            });
                     });
             })
             ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId, $sectionId, $focusId) {
@@ -393,14 +395,16 @@ class UsersFocus extends App
                     ->where('company_sponsor_categories.category_id', $categoryId)
                     ->where(function ($query) use ($sectionId, $focusId, $parentFocusId) {
                         $query->where('company_sponsor_categories.global', 1)
-                            ->orWhere([
-                                ['company_sponsor_categories.global', 0],
-                                ['company_sponsor_categories.section_id', $sectionId],
-                                ['company_sponsor_categories.focus_id', $focusId],
-                                ['company_sponsor_categories.parent_focus_id', $parentFocusId],
-                                ['company_sponsor_categories.is_child', 1],
-                                ['company_sponsor_categories.industry_id', 0]
-                            ]);
+                            ->orWhere(function ($query) use ($sectionId, $focusId, $parentFocusId) {
+                                $query->where([
+                                    ['company_sponsor_categories.global', 0],
+                                    ['company_sponsor_categories.section_id', $sectionId],
+                                    ['company_sponsor_categories.focus_id', $focusId],
+                                    ['company_sponsor_categories.parent_focus_id', $parentFocusId],
+                                    ['company_sponsor_categories.is_child', 1],
+                                    ['company_sponsor_categories.industry_id', 0]
+                                ]);
+                            });
                     });
             })
 //            ->leftJoin('company_feature_categories', function ($join) use ($categoryId) {
@@ -493,10 +497,12 @@ class UsersFocus extends App
                 $join->on('company_sponsor_categories.company_profile_id', '=', 'users_foci.company_profile_id')
                     ->where(static function ($query) use ($categoryId, $industryId) {
                         $query->where([['company_sponsor_categories.global', 1], ['company_sponsor_categories.category_id', $categoryId]])
-                            ->orWhere([
-                                ['company_sponsor_categories.category_id', $categoryId],
-                                ['company_sponsor_categories.industry_id', $industryId]
-                            ]);
+                            ->orWhere(function ($query) use ($categoryId, $industryId) {
+                                $query->where([
+                                    ['company_sponsor_categories.category_id', $categoryId],
+                                    ['company_sponsor_categories.industry_id', $industryId]
+                                ]);
+                            });
                     });
             })
             ->leftJoin('company_custom_research_scores', function ($join) use ($categoryId) {
