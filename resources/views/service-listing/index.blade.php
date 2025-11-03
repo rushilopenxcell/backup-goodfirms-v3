@@ -197,8 +197,8 @@
             @endphp
                 <style>
                 .ai-summary-section{position: fixed;bottom:20px;left: 20px;z-index: 10;}
-                .ai-summary{position: relative;padding: 18px 20px;display: grid;gap: 20px;border: 1px solid #1b66f3;background: var(--white);border-radius: 20px;}
-                .ai-summary h4{font-weight:600;color: #00174a;display: flex;align-items: center;gap: 8px;}
+                .ai-summary{position: relative;padding: 18px 20px;display: grid;gap: 15px;border: 1px solid #1b66f3;background: var(--white);border-radius: 20px;}
+                .ai-summary h4{font-weight:600;color: #00174a;display: flex;align-items: center;gap: 8px;margin:0}
                 .ai-group{display: grid;gap: 12px;grid-template-columns: 1fr 1fr 1fr 1fr}
                 .ai-group a{height:40px}
                 .ai-group a:hover svg circle{fill:#6295F5}
