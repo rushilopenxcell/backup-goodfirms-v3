@@ -36,6 +36,12 @@ class EventComposer
                     'event_label': 'Footer - Help Center'
                 });
             });
+            $(document).on('click', '.footer-ai-group a', function () {
+                gtag('event', 'Footer - Explore AI Summary', {
+                    'event_category': 'Explore AI Summary',
+                    'event_label': $(this).attr('title')
+                });
+            });
         ";
 
         $globalSearchEvent = "
@@ -318,6 +324,12 @@ class EventComposer
             }
             else if ($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'newListing'])) {
                 $pageViseEvent = "
+                    $(document).on('click', '.ai-summary a', function () {
+                        gtag('event', 'Service Listing - Explore AI Summary', {
+                            'event_category': 'Explore AI Summary',
+                            'event_label': $(this).attr('title')
+                        });
+                    });
                     $(document).on('click', '.listing-banner a', function () {
                         gtag('event', 'Freshworks Banner Advertising - Services', {
                             'event_category': 'Freshworks Banner Advertising - Services',
