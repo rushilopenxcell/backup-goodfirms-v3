@@ -12,8 +12,8 @@
     <title>{{ $metaTitle }}</title>
     <meta property="og:title" content="{{ $metaTitle }}"/>
 @else
-    <title>{{ config('app.name', 'GoodFirms') }}</title>
-    <meta property="og:title" content="{{ config('app.name', 'GoodFirms') }}"/>
+    <title>{{ config('app.name', 'Goodfirms') }}</title>
+    <meta property="og:title" content="{{ config('app.name', 'Goodfirms') }}"/>
 @endif
 
 @if ( isset($metaDescription) && !empty( $metaDescription ) )

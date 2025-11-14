@@ -459,10 +459,10 @@ class ReviewInteractions {
             const encodedTitle = encodeURIComponent(title);
 
             const socialUrls = {
-                linkedin: `https://linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle} | GoodFirms.co`,
-                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&description=${encodedTitle} | GoodFirms.co`,
-                twitter: `https://twitter.com/intent/tweet?text=${encodedTitle} | GoodFirms.co&url=${encodedUrl}`,
-                email: `mailto:?subject=${encodedTitle} | GoodFirms.co&body=${encodedUrl}`
+                linkedin: `https://linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle} | Goodfirms.co`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&description=${encodedTitle} | Goodfirms.co`,
+                twitter: `https://twitter.com/intent/tweet?text=${encodedTitle} | Goodfirms.co&url=${encodedUrl}`,
+                email: `mailto:?subject=${encodedTitle} | Goodfirms.co&body=${encodedUrl}`
             };
 
             return `

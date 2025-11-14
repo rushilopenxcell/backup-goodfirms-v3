@@ -38,7 +38,7 @@ class RequestCustomBadge extends Mailable
     {
         return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
             ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
-            ->subject('Custom badge related queries - Interested in getting GoodFirms profile upgraded!')
+            ->subject('Custom badge related queries - Interested in getting Goodfirms profile upgraded!')
             ->view('emails.help-center.featuredPartners.request-custom-badge')
             ->with('helpCenterFormData')
             ->with('organizationName')

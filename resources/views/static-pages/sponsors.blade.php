@@ -7,16 +7,16 @@
                 <div class="container">
                     <div class="page-container">
                         <div class="headline-wrapper">
-                            <h1>GoodFirms Sponsor Program</h1>
+                            <h1>Goodfirms Sponsor Program</h1>
                             <div class="sponsorship-information">
-                                <p>Join GoodFirms’ Sponsor program and take advantage of the member-only benefits.</p>
-                                <p>Sign up for a sponsor plan with GoodFirms and get ranked in the preferred directories on priority, in addition to other great benefits. Thousands of top businesses, brands, and products, who are our sponsor partners are leading the market, building their reputation, and adding value to their customers - hand-in-hand with GoodFirms, a global marketplace.</p>
+                                <p>Join Goodfirms’ Sponsor program and take advantage of the member-only benefits.</p>
+                                <p>Sign up for a sponsor plan with Goodfirms and get ranked in the preferred directories on priority, in addition to other great benefits. Thousands of top businesses, brands, and products, who are our sponsor partners are leading the market, building their reputation, and adding value to their customers - hand-in-hand with Goodfirms, a global marketplace.</p>
                             </div>
                             <a href="https://calendly.com/connect-with-goodfirms-team?utm_source=frontend&utm_medium=become+a+sponsor" target="_blank" rel="nofollow"  class="signup-button link-button">Schedule a call</a>
                         </div>
                         <div class="banner-img">
                             <img data-src="{{ asset_url('static/sponsorhip-banner.svg', true) }}"
-                                 alt="GoodFirms sponsorship" class="lazy" width="430px" height="267px" />
+                                 alt="Goodfirms sponsorship" class="lazy" width="430px" height="267px" />
                         </div>
                     </div>
                 </div>
@@ -67,24 +67,24 @@
             <div class="container">
                 <div>
                     <div class="counter-block">
-                        <h3>GoodFirms is the most reliable B2B reviews and ratings platform offering better experience, enhanced visibility, and accelerated growth to service providers and software vendors.</h3>
+                        <h3>Goodfirms is the most reliable B2B reviews and ratings platform offering better experience, enhanced visibility, and accelerated growth to service providers and software vendors.</h3>
                         <div class="specification-container">
                             <div class="companies-years spec-block">
                                 <div class="spec-info">
                                     <h3>10 Years</h3>
-                                    <p>GoodFirms has been providing 360° value to users globally</p>
+                                    <p>Goodfirms has been providing 360° value to users globally</p>
                                 </div>
                             </div>
                             <div class="companies-growths spec-block">
                                 <div class="spec-info">
                                     <h3>160 Countries+</h3>
-                                    <p>GoodFirms levels up your business with a huge traffic Inflow from 160 countries</p>
+                                    <p>Goodfirms levels up your business with a huge traffic Inflow from 160 countries</p>
                                 </div>
                             </div>
                             <div class="companies-counts spec-block">
                                 <div class="spec-info">
                                     <h3>10+ Million Users</h3>
-                                    <p>GoodFirms is a platform where businesses can reinvent and grow</p>
+                                    <p>Goodfirms is a platform where businesses can reinvent and grow</p>
                                 </div>
                             </div>
                         </div>
@@ -97,7 +97,7 @@
             <div class="container">
                 <div class="benefits-info">
                     <h3>A Closer Look At the Sponsor Benefits</h3>
-                    <p>One in ten businesses find their customers organically through GoodFirms. Helping our listed partners is at the core of everything we do. GoodFirms Sponsor plan lets our sponsor partners build their brand value, enhance trust, improve online reputation, and grow their market.</p>
+                    <p>One in ten businesses find their customers organically through Goodfirms. Helping our listed partners is at the core of everything we do. Goodfirms Sponsor plan lets our sponsor partners build their brand value, enhance trust, improve online reputation, and grow their market.</p>
                 </div>
                 <div class="benefits-flow">
                     <div class="benefits-blocks">
@@ -130,23 +130,23 @@
             <div class="container">
                 <div class="sponsor-img-info-section">
                     <div class="sponsor-img-info">
-                        <img data-src="{{ asset_url('static/static-sponsorship.svg', true) }}"  alt="GoodFirms sponsorship" class="lazy" width="359px" height="268px" />
+                        <img data-src="{{ asset_url('static/static-sponsorship.svg', true) }}"  alt="Goodfirms sponsorship" class="lazy" width="359px" height="268px" />
                         <div class="static-detail-info">
                             <h3>Sponsorship</h3>
-                            <p>As a sponsor, you can seamlessly expand your online visibility and maximize business performance by getting priority-based placement on GoodFirms directories. Such a facility will unblock your customer-conversion pipeline and accelerate your business growth. Dedicated profile analyst, detailed traffic analysis are other major benefits.</p>
+                            <p>As a sponsor, you can seamlessly expand your online visibility and maximize business performance by getting priority-based placement on Goodfirms directories. Such a facility will unblock your customer-conversion pipeline and accelerate your business growth. Dedicated profile analyst, detailed traffic analysis are other major benefits.</p>
                             <a class="link-button review-link" href="mailto:info@goodfirms.co" target="_top">Request a Quote</a>
                         </div>
                     </div>
                     <div class="sponsor-img-info">
                         <div class="static-detail-info">
                             <h3>Banner Ads</h3>
-                            <p>This special facility is created only for our sponsor partners aimed at brandformance. You can get visually attractive, clickable ads on your profile page at GoodFirms to help increase brand awareness, traffic, and conversions.</p>
+                            <p>This special facility is created only for our sponsor partners aimed at brandformance. You can get visually attractive, clickable ads on your profile page at Goodfirms to help increase brand awareness, traffic, and conversions.</p>
                             <a class="link-button review-link" href="mailto:info@goodfirms.co" target="_top">Request a Quote</a>
                         </div>
-                        <img data-src="{{ asset_url('static/static-banner-ad.svg', true) }}"  alt="GoodFirms sponsorship" class="lazy" width="359px" height="246px" />
+                        <img data-src="{{ asset_url('static/static-banner-ad.svg', true) }}"  alt="Goodfirms sponsorship" class="lazy" width="359px" height="246px" />
                     </div>
                     <div class="sponsor-img-info">
-                        <img data-src="{{ asset_url('static/static-geographical.svg', true) }}"  alt="GoodFirms sponsorship" class="lazy" width="359px" height="280px" />
+                        <img data-src="{{ asset_url('static/static-geographical.svg', true) }}"  alt="Goodfirms sponsorship" class="lazy" width="359px" height="280px" />
                         <div class="static-detail-info">
                             <h3>Geographical (Targeting)</h3>
                             <p>This hyper-specialized facility allows our sponsors to optimize their performance, and be found by the potential audience by getting listed in a location-specific geographical directory.</p>
@@ -166,7 +166,7 @@
                             <details class="faq-expandable-details" open="">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">Who Can Sign Up For GoodFirms Sponsor Plan?</span>
+                                        <span class="faq-questions-title" itemprop="name">Who Can Sign Up For Goodfirms Sponsor Plan?</span>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -201,7 +201,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>Other than prioritized ranking, as our sponsor partner, you can boost your online presence and gain better visibility through our podcast, review widgets, research partnerships, and more. Moreover, you will get all the benefits of GoodFirms Pro. You can feature your brand across our social media accounts, get banner ads, benefit from geographical targeting, and get a unique chance to appear in our press release. The benefits are only going to increase.</p>
+                                        <p>Other than prioritized ranking, as our sponsor partner, you can boost your online presence and gain better visibility through our podcast, review widgets, research partnerships, and more. Moreover, you will get all the benefits of Goodfirms Pro. You can feature your brand across our social media accounts, get banner ads, benefit from geographical targeting, and get a unique chance to appear in our press release. The benefits are only going to increase.</p>
                                     </div>
                                 </div>
                             </details>
@@ -254,7 +254,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">How Is GoodFirms’ Sponsorship Plan Different From Other Review Platforms?</span>
+                                        <span class="faq-questions-title" itemprop="name">How Is Goodfirms’ Sponsorship Plan Different From Other Review Platforms?</span>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -267,7 +267,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>GoodFirms’ uniqueness lies in its ability to rank and list companies according to performance criteria. Our priority-based companies are given enhanced visibility, which makes them earn credibility in the geographic market of their preference and improve their ranking on search engines.</p>
+                                        <p>Goodfirms’ uniqueness lies in its ability to rank and list companies according to performance criteria. Our priority-based companies are given enhanced visibility, which makes them earn credibility in the geographic market of their preference and improve their ranking on search engines.</p>
                                     </div>
                                 </div>
                             </details>

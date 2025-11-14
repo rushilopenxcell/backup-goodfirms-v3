@@ -39,7 +39,7 @@ class BlogSubscriptionInformEmail extends Notification implements ShouldQueue
     {
         return (new MailMessage)
             ->from($this->blogSubscription->email, 'Goodfirms Blog')
-            ->subject('New subscriber is added in GoodFirms')
+            ->subject('New subscriber is added in Goodfirms')
             ->view('emails.admin.blog.subscribe', ['blogSubscription' => $this->blogSubscription])
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');

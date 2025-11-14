@@ -7,7 +7,7 @@
                 <div class="container">
                     <div class="page-container">
                         <div class="headline-wrapper">
-                            <h1>Create your Profile and Get Listed on GoodFirms Platform for FREE!</h1>
+                            <h1>Create your Profile and Get Listed on Goodfirms Platform for FREE!</h1>
                             <p>Unlock the growth potential and improve visibility by just signing up for a Basic plan.</p>
                             @php
                                 $userSignupUrl = get_user_signup_url();
@@ -71,7 +71,7 @@
         <section id="types-of-profiles">
             <div class="container">
                 <div class="center">
-                    <h2>Comparison of GoodFirms Basic Profile Vs Pro Profile Vs Sponsor</h2>
+                    <h2>Comparison of Goodfirms Basic Profile Vs Pro Profile Vs Sponsor</h2>
                     <p>Maximize your business performance by choosing the plan that best fits your profile.</p>
                 </div>
                 <div class="profiles-box-wrapper">
@@ -84,7 +84,7 @@
                             <h4>Included in Basic.</h4>
                             <div class="spo_spe_feature">
                                 <div class="spo_spe_right_icon">Company profile</div>
-                                <div class="spo_spe_right_icon">Facility to participate in GoodFirms’ Leaders Matrix Awards</div>
+                                <div class="spo_spe_right_icon">Facility to participate in Goodfirms’ Leaders Matrix Awards</div>
                                 <div class="spo_spe_right_icon">Eligibility to participate in research activities</div>
                                 <div class="spo_spe_right_icon">Ranking based on research & review score</div>
                                 <div class="spo_spe_right_icon">Easy access to basic analytics section</div>
@@ -97,7 +97,7 @@
                     </div>
                     <div class="p-box pro-profile">
                         <div class="pb-header">
-                            <h3>GoodFirms<span>PRO</span></h3>
+                            <h3>Goodfirms<span>PRO</span></h3>
                             <div class="pb-header-info">Just for $100 per month (Billed annually)</div>
                         </div>
                         <div class="pb-container">
@@ -128,13 +128,13 @@
                             <div class="pb-header-info">Starting at $300 per month</div>
                         </div>
                         <div class="pb-container">
-                            <h4>All benefits of GoodFirms Pro, and:</h4>
+                            <h4>All benefits of Goodfirms Pro, and:</h4>
                             <div class="spo_spe_feature">
                                 <div class="spo_spe_right_icon">Listing on priority basis as per the plan chosen</div>
                                 <div class="spo_spe_right_icon">Dedicated profile analyst</div>
                                 <div class="spo_spe_right_icon">Priority listing in the geo-targeted directory of the chosen category</div>
                                 <div class="spo_spe_right_icon">Facility to get placed in 3 additional location-specific directories</div>
-                                <div class="spo_spe_right_icon">Get more visibility on GoodFirms</div>
+                                <div class="spo_spe_right_icon">Get more visibility on Goodfirms</div>
                             </div>
                             @php
                                 $userSignupUrl = get_user_signup_url();
@@ -148,7 +148,7 @@
         <section class="company-trust system-bg">
             <div class="container">
                 <div class="center">
-                    <h2>What company say about GoodFirms</h2>
+                    <h2>What company say about Goodfirms</h2>
                     <p>Trusted by +10,000 happy users</p>
                 </div>
                 <div id="myCarousel" class="carousel slide" data-ride="carousel">
@@ -161,7 +161,7 @@
                                     </div>
                                     <cite class="author">Ran Blayer</cite>
                                 </div>
-                                <q>GoodFirms is a great place mainly for agencies to find authentic client reviews and business partners, get targeted traffic and approaches from clients, and support their reputations.</q>
+                                <q>Goodfirms is a great place mainly for agencies to find authentic client reviews and business partners, get targeted traffic and approaches from clients, and support their reputations.</q>
                                 <cite class="company">CEO, Percepto</cite>
                             </figure>
                         </div>
@@ -173,7 +173,7 @@
                                     </div>
                                     <cite class="author">Katya Vakulenko</cite>
                                 </div>
-                                <q>GoodFirms provides a valuable channel for business to not only establish a postive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.</q>
+                                <q>Goodfirms provides a valuable channel for business to not only establish a postive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.</q>
                                 <cite class="company">Founder & CEO, Soup Agency</cite>
                             </figure>
                         </div>
@@ -185,7 +185,7 @@
                                     </div>
                                     <cite class="author">Rythm Bajaj</cite>
                                 </div>
-                                <q>GoodFirms' reach has helped us to showcase our expertise in the field of enterprise development and DevOps. Also, this top-rated IT Review and Rating platform helped us connect with the right businesses.</q>
+                                <q>Goodfirms' reach has helped us to showcase our expertise in the field of enterprise development and DevOps. Also, this top-rated IT Review and Rating platform helped us connect with the right businesses.</q>
                                 <cite class="company">Project Manager Grey Chain</cite>
                             </figure>
                         </div>
@@ -197,7 +197,7 @@
                                     </div>
                                     <cite class="author">Sunil Jagani</cite>
                                 </div>
-                                <q>GoodFirms is a top-notch leading review and rating company that is helping us get potential leads. The original users’ reviews at GoodFirms also serve as case studies that help us prove our capabilities on the platform and get better client reviews.</q>
+                                <q>Goodfirms is a top-notch leading review and rating company that is helping us get potential leads. The original users’ reviews at Goodfirms also serve as case studies that help us prove our capabilities on the platform and get better client reviews.</q>
                                 <cite class="company">President & CTO, AllianceTek</cite>
                             </figure>
                         </div>
@@ -209,7 +209,7 @@
                                     </div>
                                     <cite class="author">Yashu Kapila</cite>
                                 </div>
-                                <q>I think GoodFirms has always been a source of trust for any person or organization Fortunately, GoodFirms has always been there to recognize all those efforts and help us take to the masses, bringing us exposure in terms of better business opportunities.</q>
+                                <q>I think Goodfirms has always been a source of trust for any person or organization Fortunately, Goodfirms has always been there to recognize all those efforts and help us take to the masses, bringing us exposure in terms of better business opportunities.</q>
                                 <cite class="company">CEO Bugraptors</cite>
                             </figure>
                         </div>
@@ -221,7 +221,7 @@
                                     </div>
                                     <cite class="author">Michael Atkinson</cite>
                                 </div>
-                                <q>GoodFirms has been instrumental in helping us clarify our offerings, unique selling propositions, corporate culture, and success stories. The leading IT Review and Rating agency has given our potential prospects a viable platform to connect with us quickly and easily.</q>
+                                <q>Goodfirms has been instrumental in helping us clarify our offerings, unique selling propositions, corporate culture, and success stories. The leading IT Review and Rating agency has given our potential prospects a viable platform to connect with us quickly and easily.</q>
                                 <cite class="company">AVP, Aspired</cite>
                             </figure>
                         </div>

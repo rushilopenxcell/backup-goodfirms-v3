@@ -38,7 +38,7 @@ class ClaimProfile extends Mailable
     {
         return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
             ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
-            ->subject('Claim Profile - Interested in claiming a GoodFirms service listing profile!')
+            ->subject('Claim Profile - Interested in claiming a Goodfirms service listing profile!')
             ->view('emails.help-center.company.claim-profile')
             ->with('helpCenterFormData')
             ->with('organizationName')

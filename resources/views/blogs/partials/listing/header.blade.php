@@ -56,7 +56,7 @@
                             {{ $topic->name }}
                         @endif
                     @else
-                        GoodFirms Blog
+                        Goodfirms Blog
                     @endif
                 </h1>
                 <p>Discover the latest business trends and developments.</p>
@@ -74,7 +74,7 @@
                         @endforeach
                     @endif
                     <svg xmlns="http://www.w3.org/2000/svg" width="10" height="6">
-                        <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#3a7af3"/>
+                        <path d="M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z" fill="#c5a063"/>
                     </svg>
                 </button>
                 <ul class="nav nav-tabs">

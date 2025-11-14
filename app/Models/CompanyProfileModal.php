@@ -42,7 +42,7 @@ class CompanyProfileModal extends App
             get: static function ($website, $attributes) {
 
                 if((isset($attributes['sponsor_type']) && $attributes['sponsor_type'] > 0) && (!empty($website) && empty(parse_url($website, PHP_URL_QUERY)))) {
-                    return $website . '?utm_source=GoodFirms&utm_medium=referral';
+                    return $website . '?utm_source=Goodfirms&utm_medium=referral';
                 }
 
                 return $website;
@@ -84,7 +84,7 @@ class CompanyProfileModal extends App
 
                 if(isset($attributes['sponsor_type']) && $attributes['sponsor_type'] > 0) {
                     if(!empty($attributes['website']) && empty(parse_url($attributes['website'], PHP_URL_QUERY))) {
-                        return $attributes['website'] . '?utm_source=GoodFirms&utm_medium=referral';
+                        return $attributes['website'] . '?utm_source=Goodfirms&utm_medium=referral';
                     }
 
                     return $attributes['website'];
@@ -169,7 +169,7 @@ class CompanyProfileModal extends App
                         $categoryFoci[$categoryId][] = [
                             'name' => $focus->focus->name . ' - ' . $focus->percentage . '%',
                             'y' => $focus->percentage,
-                            'color' => config('colors.' . $index, '#2BA5B2')
+                            'color' => config('colors.' . $index, '#A58757')
                         ];
                     }
                 }
@@ -260,7 +260,7 @@ class CompanyProfileModal extends App
                         $projectAnalytics[$pkey][] = [
                             'name' => $industries[$groupKeyId] . ' - ' . $percentage . '%',
                             'y' => $percentage,
-                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                            'color' => config('colors.' . $colorIndex, '#A58757')
                         ];
                         $colorIndex++;
                     }
@@ -274,7 +274,7 @@ class CompanyProfileModal extends App
                         $projectAnalytics[$pkey][] = [
                             'name' => $groupKeyId . ' - ' . $percentage . '%',
                             'y' => $percentage,
-                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                            'color' => config('colors.' . $colorIndex, '#A58757')
                         ];
                         $colorIndex++;
                     }
@@ -284,32 +284,32 @@ class CompanyProfileModal extends App
             if($notDisclosed > 0) {
                 $percentage = ($notDisclosed * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.1', '#2BA5B2')];
+                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.1', '#A58757')];
             }
             if($onGoing > 0) {
                 $percentage = ($onGoing * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => 'Ongoing - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.2', '#2698BB')];
+                $projectAnalytics['timeline'][] = ['name' => 'Ongoing - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.2', '#967B52')];
             }
             if($weeks1To25 > 0) {
                 $percentage = ($weeks1To25 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.3', '#1C7DCE')];
+                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.3', '#866F4C')];
             }
             if($weeks25To50 > 0) {
                 $percentage = ($weeks25To50 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.4', '#1262E0')];
+                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.4', '#766346')];
             }
             if($weeks50To100 > 0) {
                 $percentage = ($weeks50To100 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.5', '#1C5CC7')];
+                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.5', '#665640')];
             }
             if($weeks100plus > 0) {
                 $percentage = ($weeks100plus * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.6', '#2630A6')];
+                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks - ' . $percentage . '%', 'y' => $percentage, 'color' => config('colors.6', '#564A3A')];
             }
         }
 
@@ -329,7 +329,7 @@ class CompanyProfileModal extends App
             }));
             $projectAnalytics['top_cost'] = Str::before(Arr::get(Arr::first($projectAnalytics['cost']), 'name', ''), ' - ');
             if(!empty($projectAnalytics['top_cost']) && $projectAnalytics['top_cost'] !== 'Not Disclosed') {
-                $projectAnalytics['top_cost'] = 'According to GoodFirms the company has done maximum projects in the ' . $projectAnalytics['top_cost'] . ' price range.';
+                $projectAnalytics['top_cost'] = 'According to Goodfirms the company has done maximum projects in the ' . $projectAnalytics['top_cost'] . ' price range.';
             } else {
                 $projectAnalytics['top_cost'] = 'The company has adopted a policy to not disclose their cost on majority of their projects';
             }
@@ -344,7 +344,7 @@ class CompanyProfileModal extends App
 
             $projectAnalytics['top_timeline'] = Str::before(Arr::get(Arr::first($projectAnalytics['timeline']), 'name', ''), ' - ');
             if(!empty($projectAnalytics['top_timeline'])) {
-                $projectAnalytics['top_timeline'] = 'The company’s average project completion time is ' . $projectAnalytics['top_timeline'] . ' as per GoodFirms data.';
+                $projectAnalytics['top_timeline'] = 'The company’s average project completion time is ' . $projectAnalytics['top_timeline'] . ' as per Goodfirms data.';
             } else {
                 $projectAnalytics['top_timeline'] = '';
             }

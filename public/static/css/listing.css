@@ -1,13 +1,20 @@
-@media (min-width:1025px) { main .container,#header .container { max-width:1054px; } }
+@media (min-width:1025px) { main .container,#header .container {
+    /*max-width:1054px; */
+} }
+.service-leaders-matrix{color: var(--primary)}
 #header,#software-list-header{border-bottom:1px solid var(--border-color)}
 .page-header-meta{display:flex;padding-bottom:20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px}
 .last_update{font-size:16px}
 .page-introduction{display: flex;}
 .listing-tabs{display:flex}
 .service-leaders-matrix .listing-tabs{padding-bottom:20px}
-.listing-tabs a{display: flex;justify-content: center;align-items: center;font-weight: 600;gap: 10px;}
-.listing-tabs a:after{content:"";background-color:var(--primary);width:17px;height:17px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="17px" height="17px"><path d="M8.5 0a8.5 8.5 0 1 1 0 17 8.5 8.5 0 1 1 0-17zm.429 5.172c-.229-.229-.6-.229-.828 0s-.229.6 0 .828l1.857 1.857H4.586c-.324 0-.586.262-.586.586s.262.586.586.586h5.455L8.1 10.971c-.229.229-.229.6 0 .828s.6.229.828 0L11.827 8.9c.229-.229.229-.6 0-.828z"/></svg>');mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="17px" height="17px"><path d="M8.5 0a8.5 8.5 0 1 1 0 17 8.5 8.5 0 1 1 0-17zm.429 5.172c-.229-.229-.6-.229-.828 0s-.229.6 0 .828l1.857 1.857H4.586c-.324 0-.586.262-.586.586s.262.586.586.586h5.455L8.1 10.971c-.229.229-.229.6 0 .828s.6.229.828 0L11.827 8.9c.229-.229.229-.6 0-.828z"/></svg>')}
-.listing-tabs a:hover:after{background-color:var(--hover-color)}
+.listing-tabs a{display: flex;justify-content: center;align-items: center;font-weight: 600;gap: 10px;color: var(--blue)}
+.listing-tabs a::after {
+    background: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17'%3E%3Cpath fill='%231B66F3' d='M8.5 0a8.5 8.5 0 1 1 0 17 8.5 8.5 0 1 1 0-17m.429 5.172A.585.585 0 1 0 8.101 6l1.857 1.857H4.586a.586.586 0 1 0 0 1.172h5.455L8.1 10.971a.585.585 0 1 0 .828.828L11.827 8.9a.585.585 0 0 0 0-.828z'/%3E%3C/svg%3E") no-repeat;
+    content: "";
+    height: 17px;
+    width: 17px;
+}.listing-tabs a:hover:after{color:var(--blue-hover)}
 .page-intro-image{flex: 0 0 auto;padding:0 0 0 30px}
 h1{margin-bottom:20px;}
 .introduction-text{color:var(--gray);}
@@ -156,12 +163,29 @@ h2{font-weight:400;margin:0}
 }
 .firm-header-wrapper{width: calc(100% - 205px)}
 .lm-companies-detail-wrapper .firm-header-wrapper{width:100%}
-h3 a{color: var(--secondary)}
-h3 a:hover,h3 a:focus,h3:hover span,h3:focus span,h3:hover a,h3:focus a,h3 span:focus{color: var(--primary)}
+h3 a{color: var(--primary)}
+h3 a:hover,h3 a:focus,h3:hover span,h3:focus span,h3:hover a,h3:focus a,h3 span:focus{color: var(--black-hover)}
 .firm-wrapper h3{margin:0 10px 5px 0;line-height: normal;display:inline-flex}
 .tagline{color: var(--gray);margin-bottom:10px;line-height: normal;display:inline;font-size: 14px;}
-.review-link-wrapper {display: flex;margin-left: 87px;margin-top: 10px;}
-.review-link-wrapper a {display: flex;gap: 12px;}
+.review-link-wrapper {display: flex;margin-left: 87px;margin-top: 5px;}
+.firm-rating {
+    align-items: center;
+    font-size: 15px;
+    gap: 10px;
+    line-height: normal;
+}
+.bar {
+    background: var(--border-color);
+    height: 16px;
+    width: 1px;
+}
+.rating-number {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gray);
+}
+.review-link-wrapper a {display: flex;gap: 12px;align-items: center;color: var(--blue)}
+.review-link-wrapper a:hover{color: var(--blue-hover)}
 .star-container {width:107px;height: 18px;position: relative;}
 .profile-star{background:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="22" height="18"><path d="M22.241 0v18H0V0h22.241zM9.439 1.116L7.206 5.64c-.229.465-.673.787-1.185.861l-4.993.727 3.613 3.522c.33.321.5.769.472 1.223l-.02.17-.852 4.974 4.467-2.349c.407-.214.885-.237 1.308-.071l.156.071 4.467 2.348-.854-4.974c-.078-.454.048-.916.337-1.267l.116-.126 3.614-3.521-4.995-.727c-.461-.067-.866-.335-1.11-.726l-.075-.135-2.233-4.524z" fill="%23fff"/><path d="M9.855.259l2.558%205.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791L14.6%2011.35c-.109.107-.159.26-.133.41l.977%205.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432%200l-5.115%202.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41L.141%207.317c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L9.023.259c.17-.345.662-.345.832%200zm-.416%201.418L7.363%205.883c-.213.432-.625.731-1.102.801l-4.643.676%203.36%203.275c.306.299.465.715.439%201.137l-.018.158-.792%204.625%204.153-2.184c.379-.199.823-.221%201.217-.066l.145.066%204.154%202.184-.794-4.626c-.072-.422.044-.851.313-1.178l.108-.117%203.361-3.274-4.645-.676c-.429-.062-.806-.311-1.032-.675l-.07-.126-2.077-4.206z" fill="%23ff7042"/></svg>') repeat-x;width:107px;position:absolute;z-index:2;height:18px}
 .estar, .fstar {position: absolute;height: 18px;left: 0;}
@@ -174,14 +198,13 @@ h3 a:hover,h3 a:focus,h3:hover span,h3:focus span,h3:hover a,h3:focus a,h3 span:
 
 .review-rating,.review-count{display:flex;align-items:center;gap:6px}
 .review-rating{color:var(--secondary);font-weight:600}
-.review-count{font-weight:400;color: var(--primary)}
-.review-count:after{content:"";background-color:var(--primary);width:7px;height:10px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10"><path d="M.748 8.333l1.091 1.091 4.586-4.586L1.839.252.748 1.343l3.495 3.495z"/></svg>');mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10"><path d="M.748 8.333l1.091 1.091 4.586-4.586L1.839.252.748 1.343l3.495 3.495z"/></svg>')}
-.review-count:hover,.review-count:focus{color:var(--hover-color)}
-.review-count:hover:after{background-color:var(--hover-color)}
+.review-count{font-weight:400;}
+.review-count:after{content:"";background-color:var(--blue);width:7px;height:10px;-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10"><path d="M.748 8.333l1.091 1.091 4.586-4.586L1.839.252.748 1.343l3.495 3.495z"/></svg>');mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="7" height="10"><path d="M.748 8.333l1.091 1.091 4.586-4.586L1.839.252.748 1.343l3.495 3.495z"/></svg>')}
+.review-count:hover,.review-count:focus{color:var(--blue-hover)}
+.review-count:hover:after{background-color:var(--blue-hover)}
 .list-blue-link{border:1px solid var(--primary);background-color:var(--primary);color:var(--white);border-radius:var(--border-radius);justify-content:center;width:100%;font-size:14px;font-weight:600;height:40px;line-height:40px;display:flex;align-items:center;gap:10px}
-.list-blue-link:hover,.list-blue-link:focus { background-color: var(--hover-color); color: var(--white); }
+.list-blue-link:hover,.list-blue-link:focus { background-color: var(--black-hover); color: var(--white); }
 .firm-header .list-blue-link{position: absolute;right: 40px; top: 38.5px;;width: 150px;}
-.firm-header .list-blue-link::after{content:"";background-color:var(--white);-webkit-mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path d="M2.716.256H8.54a.83.83 0 0 1 .825.728l.006.104v5.823a.83.83 0 0 1-.832.832.83.83 0 0 1-.825-.728l-.006-.104-.001-3.899-6.072 6.073A.83.83 0 1 1 .458 7.91l5.988-5.989h-3.73a.83.83 0 1 1 0-1.664z"/></svg>');mask-image:url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path d="M2.716.256H8.54a.83.83 0 0 1 .825.728l.006.104v5.823a.83.83 0 0 1-.832.832.83.83 0 0 1-.825-.728l-.006-.104-.001-3.899-6.072 6.073A.83.83 0 1 1 .458 7.91l5.988-5.989h-3.73a.83.83 0 1 1 0-1.664z"/></svg>');height:10px;width:10px}
 .shortlist-wrapper{height: 16px;width: 13px;position: absolute;right:20px;top: -1px;cursor:pointer}
 .add-to-shortlists{background:url(https://assets.goodfirms.co/images/shortlists-save.svg) no-repeat no-repeat 0 0;height: 16px;width: 13px;display: flex;cursor: pointer;}
 .add-to-shortlists.active{background:url(https://assets.goodfirms.co/images/shortlists-active.svg) no-repeat no-repeat 0 0;}
@@ -552,13 +575,13 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .lm-item-progresses-title:after{color: var(--gray);content: "100";position:absolute;right:0;top:1px;font-weight:400}
 .lm-item-core-progress{display: flex;background: var(--border-color);gap: 0px;margin-bottom: 20px;height: 25px;}
 .lm-item-progress-bar-overlay{height: 25px;font-size:14px;display:flex;font-weight:600;justify-content: center;align-items: center;color: var(--white) !important;}
-.blue-overlay{background: var(--primary);border-right: 1px solid #fff;}
+.blue-overlay{background: var(--blue);border-right: 1px solid #fff;}
 /*.blue-overlay p{background: var(--primary)}*/
 .dark-blue-overlay{background:#384E8E;border-left: 1px solid #fff;}
 /*.dark-blue-overlay p{background:#384E8E}*/
 
 .lm-item-core-type{display:flex;color: var(--gray);gap: 30px;position:relative;line-height: normal;}
-.lm-item-core-type div:before{height:12px;width:12px;background: var(--primary);border-radius:12px;content: "";display: inline-block;margin-right: 5px;position: relative;top: 1px;}
+.lm-item-core-type div:before{height:12px;width:12px;background: var(--blue);border-radius:12px;content: "";display: inline-block;margin-right: 5px;position: relative;top: 1px;}
 .service-item-core:before{background: var(--primary);}
 .portfolio-core:before{background:#384E8E !important;}
 .teal-overlay{background:#FF7042;border-right: 1px solid #fff;}
@@ -573,17 +596,17 @@ details > summary::-webkit-details-marker, details > summary::marker {display: n
 .leaders-matrix-research-wrapper{background: var(--white);padding:25px 0}
 .research-service-type{padding:20px 0 25px 0px;border-top:1px solid var(--border-color);display: flex;line-height: normal;color: var(--gray);gap: 30px;position: relative;flex-wrap: wrap;gap: 6px 30px;}
 .research-service-type .research-service{padding-left:22px;position:relative}
-.research-service::before{content: "";width:12px;height: 12px;border-radius:12px;display:inline-block;background: var(--primary);position: absolute;left: 0;top: 3px;}
+.research-service::before{content: "";width:12px;height: 12px;border-radius:12px;display:inline-block;background: var(--blue);position: absolute;left: 0;top: 3px;}
 .research-service.research-portfolio::before{background-color:#384E8E}
 .research-service.research-penetration::before{background-color:#FFAD28}
 .research-service.research-experience::before{background-color:#FF7042}
 .research-service.research-development::before{background-color:#2AA6DC}
 .research-service.research-design::before{background-color:#8C98A6}
 .research-data{padding: 0 25px 25px 25px;display: flex;gap: 25px;}
-.total-research-point{background: #EEF5FC;border: 1px solid #3A7AF3;border-radius: 5px;width:81px;height:25px;display: flex;justify-content: center;align-items: center;line-height: normal;font-size: 14px;font-weight: 600;}
+.total-research-point{background: #FDF6E9; border: 1px solid var(--secondary);;border-radius: 5px;width:81px;height:25px;display: flex;justify-content: center;align-items: center;line-height: normal;font-size: 14px;font-weight: 600;}
 .elaborate-research-point{width: calc(100% - 81px);display: flex;background: var(--border-color);height:25px;display: flex;align-items: center;font-size: 14px;font-weight: 600;}
 .elaborate-research-point div{border-left: 1px solid #fff;border-right: 1px solid #fff;height:25px;display: flex;align-items: center;justify-content: center;color: var(--white)}
-.elaborate-research-point .research-reviews{border-left:none;background-color: var(--primary)}
+.elaborate-research-point .research-reviews{border-left:none;background-color: var(--blue)}
 .elaborate-research-point .research-design{border-right:none;background-color:#8C98A6}
 .elaborate-research-point .research-portfolio{background-color:#384E8E}
 .elaborate-research-point .research-penetration{background-color:#FFAD28}
@@ -959,13 +982,15 @@ input.ajax-search-field {width: calc(100% - 22px);float: left;font-size: 12px; h
 }
 /* End of software service-listing */
 .rating-star-container {
-    height:18px;
-    background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDgiIGhlaWdodD0iMTgiPjxwYXRoIGQ9Ik0xMi40MTMgNS40NDFjLjA2OC4xMzcuMTk4LjIzMi4zNDkuMjU0bDUuNzE5LjgzMWMuMzguMDU1LjUzMi41MjMuMjU3Ljc5MUwxNC42IDExLjM1Yy0uMTA5LjEwNy0uMTU5LjI2LS4xMzMuNDFsLjk3NyA1LjY5NmMuMDY1LjM3OS0uMzMzLjY2OC0uNjczLjQ4OWwtNS4xMTUtMi42ODljLS4xMzUtLjA3MS0uMjk3LS4wNzEtLjQzMiAwbC01LjExNSAyLjY4OWMtLjM0LjE3OS0uNzM4LS4xMS0uNjczLS40ODlsLjk3Ny01LjY5NmMuMDI2LS4xNS0uMDI0LS4zMDQtLjEzMy0uNDFMLjE0MSA3LjMxN2MtLjI3NS0uMjY4LS4xMjMtLjczNi4yNTctLjc5MWw1LjcxOS0uODMxYy4xNTEtLjAyMi4yODItLjExNy4zNDktLjI1NEw5LjAyMy4yNTljLjE3LS4zNDUuNjYyLS4zNDUuODMyIDBsMi41NTggNS4xODJ6bTIyLjI0MSAwYy4wNjguMTM3LjE5OC4yMzIuMzQ5LjI1NGw1LjcxOS44MzFjLjM4LjA1NS41MzIuNTIzLjI1Ny43OTFMMzYuODQgMTEuMzVjLS4xMDkuMTA3LS4xNTkuMjYtLjEzMy40MWwuOTc3IDUuNjk2Yy4wNjUuMzc5LS4zMzMuNjY4LS42NzMuNDg5bC01LjExNS0yLjY4OWMtLjEzNS0uMDcxLS4yOTctLjA3MS0uNDMyIDBsLTUuMTE1IDIuNjg5Yy0uMzQuMTc5LS43MzgtLjExLS42NzMtLjQ4OWwuOTc3LTUuNjk2Yy4wMjYtLjE1LS4wMjQtLjMwNC0uMTMzLS40MWwtNC4xMzgtNC4wMzRjLS4yNzUtLjI2OC0uMTIzLS43MzYuMjU3LS43OTFsNS43MTktLjgzMWMuMTUxLS4wMjIuMjgyLS4xMTcuMzQ5LS4yNTRMMzEuMjY0LjI1OWMuMTctLjM0NS42NjItLjM0NS44MzIgMGwyLjU1OCA1LjE4MnptMjIuMjM4IDBjLjA2OC4xMzcuMTk4LjIzMi4zNDkuMjU0bDUuNzE5LjgzMWMuMzguMDU1LjUzMi41MjMuMjU3Ljc5MWwtNC4xMzggNC4wMzRjLS4xMDkuMTA3LS4xNTkuMjYtLjEzMy40MWwuOTc3IDUuNjk2Yy4wNjUuMzc5LS4zMzMuNjY4LS42NzMuNDg5bC01LjExNS0yLjY4OWMtLjEzNS0uMDcxLS4yOTctLjA3MS0uNDMyIDBsLTUuMTE1IDIuNjg5Yy0uMzQuMTc5LS43MzgtLjExLS42NzMtLjQ4OWwuOTc3LTUuNjk2Yy4wMjYtLjE1LS4wMjQtLjMwNC0uMTMzLS40MWwtNC4xMzgtNC4wMzRjLS4yNzUtLjI2OC0uMTIzLS43MzYuMjU3LS43OTFsNS43MTktLjgzMWMuMTUxLS4wMjIuMjgyLS4xMTcuMzQ5LS4yNTRMNTMuNTAyLjI1OWMuMTctLjM0NS42NjItLjM0NS44MzIgMGwyLjU1OCA1LjE4MnptMjIuMjM4IDBjLjA2OC4xMzcuMTk4LjIzMi4zNDkuMjU0bDUuNzE5LjgzMWMuMzguMDU1LjUzMi41MjMuMjU3Ljc5MWwtNC4xMzggNC4wMzRjLS4xMDkuMTA3LS4xNTkuMjYtLjEzMy40MWwuOTc3IDUuNjk2Yy4wNjUuMzc5LS4zMzMuNjY4LS42NzMuNDg5bC01LjExNS0yLjY4OWMtLjEzNS0uMDcxLS4yOTctLjA3MS0uNDMyIDBsLTUuMTE1IDIuNjg5Yy0uMzQuMTc5LS43MzgtLjExLS42NzMtLjQ4OWwuOTc3LTUuNjk2Yy4wMjYtLjE1LS4wMjQtLjMwNC0uMTMzLS40MWwtNC4xMzgtNC4wMzRjLS4yNzUtLjI2OC0uMTIzLS43MzYuMjU3LS43OTFsNS43MTktLjgzMWMuMTUxLS4wMjIuMjgyLS4xMTcuMzQ5LS4yNTRMNzUuNzQuMjU5Yy4xNy0uMzQ1LjY2Mi0uMzQ1LjgzMiAwbDIuNTU4IDUuMTgyem0yMi4yMzggMGMuMDY4LjEzNy4xOTguMjMyLjM0OS4yNTRsNS43MTkuODMxYy4zOC4wNTUuNTMyLjUyMy4yNTcuNzkxbC00LjEzOCA0LjAzNGMtLjEwOS4xMDctLjE1OS4yNi0uMTMzLjQxbC45NzcgNS42OTZjLjA2NS4zNzktLjMzMy42NjgtLjY3My40ODlsLTUuMTE1LTIuNjg5Yy0uMTM1LS4wNzEtLjI5Ny0uMDcxLS40MzIgMGwtNS4xMTUgMi42ODljLS4zNC4xNzktLjczOC0uMTEtLjY3My0uNDg5bC45NzctNS42OTZjLjAyNi0uMTUtLjAyNC0uMzA0LS4xMzMtLjQxbC00LjEzOC00LjAzNGMtLjI3NS0uMjY4LS4xMjMtLjczNi4yNTctLjc5MWw1LjcxOS0uODMxYy4xNTEtLjAyMi4yODItLjExNy4zNDktLjI1NEw5Ny45NzkuMjU5Yy4xNy0uMzQ1LjY2Mi0uMzQ1LjgzMiAwbDIuNTU4IDUuMTgyeiIgZmlsbD0iI2ZmNzA0MiIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+");
-    display: block;background-repeat: no-repeat;
+
+    background: url("https://assets.goodfirms.co/static/star-fill.svg");
+    height: 15px;
 }
 .rating-star-container-base {
-    height:18px;width:109px;
-    background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDgiIGhlaWdodD0iMTgiPjxwYXRoIGQ9Ik05Ljg1NS4yNTlsMi41NTggNS4xODJjLjA2OC4xMzcuMTk4LjIzMi4zNDkuMjU0bDUuNzE5LjgzMWMuMzguMDU1LjUzMi41MjMuMjU3Ljc5MUwxNC42IDExLjM1Yy0uMTA5LjEwNy0uMTU5LjI2LS4xMzMuNDFsLjk3NyA1LjY5NmMuMDY1LjM3OS0uMzMzLjY2OC0uNjczLjQ4OWwtNS4xMTUtMi42ODljLS4xMzUtLjA3MS0uMjk3LS4wNzEtLjQzMiAwbC01LjExNSAyLjY4OWMtLjM0LjE3OS0uNzM4LS4xMS0uNjczLS40ODlsLjk3Ny01LjY5NmMuMDI2LS4xNS0uMDI0LS4zMDQtLjEzMy0uNDFMLjE0MSA3LjMxN2MtLjI3NS0uMjY4LS4xMjMtLjczNi4yNTctLjc5MWw1LjcxOS0uODMxYy4xNTEtLjAyMi4yODItLjExNy4zNDktLjI1NEw5LjAyMy4yNTljLjE3LS4zNDUuNjYyLS4zNDUuODMyIDB6bTIyLjI0MSAwbDIuNTU4IDUuMTgyYy4wNjguMTM3LjE5OC4yMzIuMzQ5LjI1NGw1LjcxOS44MzFjLjM4LjA1NS41MzIuNTIzLjI1Ny43OTFMMzYuODQgMTEuMzVjLS4xMDkuMTA3LS4xNTkuMjYtLjEzMy40MWwuOTc3IDUuNjk2Yy4wNjUuMzc5LS4zMzMuNjY4LS42NzMuNDg5bC01LjExNS0yLjY4OWMtLjEzNS0uMDcxLS4yOTctLjA3MS0uNDMyIDBsLTUuMTE1IDIuNjg5Yy0uMzQuMTc5LS43MzgtLjExLS42NzMtLjQ4OWwuOTc3LTUuNjk2Yy4wMjYtLjE1LS4wMjQtLjMwNC0uMTMzLS40MWwtNC4xMzgtNC4wMzRjLS4yNzUtLjI2OC0uMTIzLS43MzYuMjU3LS43OTFsNS43MTktLjgzMWMuMTUxLS4wMjIuMjgyLS4xMTcuMzQ5LS4yNTRMMzEuMjY0LjI1OWMuMTctLjM0NS42NjItLjM0NS44MzIgMHptMjIuMjM4IDBsMi41NTggNS4xODJjLjA2OC4xMzcuMTk4LjIzMi4zNDkuMjU0bDUuNzE5LjgzMWMuMzguMDU1LjUzMi41MjMuMjU3Ljc5MWwtNC4xMzggNC4wMzRjLS4xMDkuMTA3LS4xNTkuMjYtLjEzMy40MWwuOTc3IDUuNjk2Yy4wNjUuMzc5LS4zMzMuNjY4LS42NzMuNDg5bC01LjExNS0yLjY4OWMtLjEzNS0uMDcxLS4yOTctLjA3MS0uNDMyIDBsLTUuMTE1IDIuNjg5Yy0uMzQuMTc5LS43MzgtLjExLS42NzMtLjQ4OWwuOTc3LTUuNjk2Yy4wMjYtLjE1LS4wMjQtLjMwNC0uMTMzLS40MWwtNC4xMzgtNC4wMzRjLS4yNzUtLjI2OC0uMTIzLS43MzYuMjU3LS43OTFsNS43MTktLjgzMWMuMTUxLS4wMjIuMjgyLS4xMTcuMzQ5LS4yNTRMNTMuNTAyLjI1OWMuMTctLjM0NS42NjItLjM0NS44MzIgMHptMjIuMjM4IDBsMi41NTggNS4xODJjLjA2OC4xMzcuMTk4LjIzMi4zNDkuMjU0bDUuNzE5LjgzMWMuMzguMDU1LjUzMi41MjMuMjU3Ljc5MWwtNC4xMzggNC4wMzRjLS4xMDkuMTA3LS4xNTkuMjYtLjEzMy40MWwuOTc3IDUuNjk2Yy4wNjUuMzc5LS4zMzMuNjY4LS42NzMuNDg5bC01LjExNS0yLjY4OWMtLjEzNS0uMDcxLS4yOTctLjA3MS0uNDMyIDBsLTUuMTE1IDIuNjg5Yy0uMzQuMTc5LS43MzgtLjExLS42NzMtLjQ4OWwuOTc3LTUuNjk2Yy4wMjYtLjE1LS4wMjQtLjMwNC0uMTMzLS40MWwtNC4xMzgtNC4wMzRjLS4yNzUtLjI2OC0uMTIzLS43MzYuMjU3LS43OTFsNS43MTktLjgzMWMuMTUxLS4wMjIuMjgyLS4xMTcuMzQ5LS4yNTRMNzUuNzQuMjU5Yy4xNy0uMzQ1LjY2Mi0uMzQ1LjgzMiAwem0yMi4yMzggMGwyLjU1OCA1LjE4MmMuMDY4LjEzNy4xOTguMjMyLjM0OS4yNTRsNS43MTkuODMxYy4zOC4wNTUuNTMyLjUyMy4yNTcuNzkxbC00LjEzOCA0LjAzNGMtLjEwOS4xMDctLjE1OS4yNi0uMTMzLjQxbC45NzcgNS42OTZjLjA2NS4zNzktLjMzMy42NjgtLjY3My40ODlsLTUuMTE1LTIuNjg5Yy0uMTM1LS4wNzEtLjI5Ny0uMDcxLS40MzIgMGwtNS4xMTUgMi42ODljLS4zNC4xNzktLjczOC0uMTEtLjY3My0uNDg5bC45NzctNS42OTZjLjAyNi0uMTUtLjAyNC0uMzA0LS4xMzMtLjQxbC00LjEzOC00LjAzNGMtLjI3NS0uMjY4LS4xMjMtLjczNi4yNTctLjc5MWw1LjcxOS0uODMxYy4xNTEtLjAyMi4yODItLjExNy4zNDktLjI1NEw5Ny45NzkuMjU5Yy4xNy0uMzQ1LjY2Mi0uMzQ1LjgzMiAweiIgZmlsbD0iI2ZmNzA0MiIvPjxwYXRoIGQ9Ik05LjQzOSAzLjAzMUw3LjkwMSA2LjE0OWMtLjMwMS42MDktLjg4MiAxLjAzMS0xLjU1NCAxLjEyOWwtMy40NDIuNDk5IDIuNDkxIDIuNDI4Yy40NDYuNDM1LjY2OSAxLjA0NS42MTUgMS42NTlsLS4wMjIuMTY3LS41ODggMy40MjZMOC40OCAxMy44NGMuNTQ2LS4yODYgMS4xODgtLjMxMyAxLjc1My0uMDc4bC4xNjcuMDc4IDMuMDc3IDEuNjE4LS41ODgtMy40MjdjLS4xMDUtLjYxMy4wNzMtMS4yMzguNDc4LTEuNzAzbC4xMTYtLjEyMyAyLjQ4OS0yLjQyOC0zLjQ0LS40OTljLS42MTYtLjA5LTEuMTU1LS40NTItMS40NzMtLjk4MWwtLjA4MS0uMTQ4LTEuNTM5LTMuMTE4em0yMi4yNCAwbC0xLjUzOCAzLjExOGMtLjMwMS42MDktLjg4MiAxLjAzMS0xLjU1NCAxLjEyOWwtMy40NDIuNDk5IDIuNDkyIDIuNDI4Yy40NDYuNDM1LjY2OSAxLjA0NS42MTUgMS42NTlsLS4wMjIuMTY3LS41ODkgMy40MjcgMy4wOC0xLjYxOGMuNTQ2LS4yODYgMS4xODgtLjMxMyAxLjc1My0uMDc4bC4xNjcuMDc4IDMuMDc3IDEuNjE3LS41ODctMy40MjZjLS4xMDUtLjYxMy4wNzMtMS4yMzguNDc4LTEuNzAzbC4xMTYtLjEyMyAyLjQ5LTIuNDI4LTMuNDQxLS40OTljLS42MTYtLjA5LTEuMTU1LS40NTItMS40NzMtLjk4MWwtLjA4MS0uMTQ4LTEuNTQtMy4xMTh6bTIyLjIzOSAwbC0xLjUzOSAzLjExOGMtLjMwMS42MDktLjg4MiAxLjAzMS0xLjU1NCAxLjEyOWwtMy40NDEuNDk5IDIuNDkxIDIuNDI4Yy40NDYuNDM1LjY2OSAxLjA0NS42MTUgMS42NTlsLS4wMjIuMTY3LS41ODggMy40MjYgMy4wNzktMS42MTdjLjU0Ni0uMjg2IDEuMTg4LS4zMTMgMS43NTMtLjA3OGwuMTY3LjA3OCAzLjA3NyAxLjYxNy0uNTg3LTMuNDI2Yy0uMTA1LS42MTMuMDczLTEuMjM4LjQ3OC0xLjcwM2wuMTE2LS4xMjMgMi40ODktMi40MjgtMy40NDEtLjQ5OWMtLjYxNi0uMDktMS4xNTYtLjQ1Mi0xLjQ3My0uOTgxbC0uMDgxLS4xNDgtMS41MzktMy4xMTh6bTIyLjIzOCAwbC0xLjUzOSAzLjExOGMtLjMwMS42MDktLjg4MiAxLjAzMS0xLjU1NCAxLjEyOWwtMy40NDIuNDk5IDIuNDkgMi40MjdjLjQ0Ni40MzUuNjcgMS4wNDUuNjE2IDEuNjU5bC0uMDIyLjE2OC0uNTg4IDMuNDI2IDMuMDc5LTEuNjE3Yy41NDYtLjI4NyAxLjE4OS0uMzEzIDEuNzUzLS4wNzhsLjE2Ny4wNzggMy4wNzcgMS42MTgtLjU4OC0zLjQyNmMtLjEwNS0uNjE0LjA3Mi0xLjIzOS40NzctMS43MDRsLjExNi0uMTIzIDIuNDg5LTIuNDI4LTMuNDQtLjQ5OWMtLjYxNi0uMDktMS4xNTYtLjQ1Mi0xLjQ3My0uOTgxbC0uMDgxLS4xNDgtMS41MzktMy4xMTh6bTIyLjIzOCAwbC0xLjUzOCAzLjExOGMtLjMwMS42MDktLjg4MiAxLjAzMS0xLjU1NCAxLjEyOWwtMy40NDIuNDk5IDIuNDkxIDIuNDI3Yy40NDYuNDM1LjY3IDEuMDQ1LjYxNiAxLjY1OWwtLjAyMi4xNjgtLjU4OCAzLjQyNiAzLjA3OS0xLjYxN2MuNTQ2LS4yODcgMS4xODktLjMxMyAxLjc1My0uMDc4bC4xNjcuMDc4IDMuMDc3IDEuNjE4LS41ODctMy40MjZjLS4xMDUtLjYxNC4wNzItMS4yMzkuNDc3LTEuNzA0bC4xMTYtLjEyMyAyLjQ5LTIuNDI4LTMuNDQxLS40OTljLS42MTYtLjA5LTEuMTU2LS40NTItMS40NzMtLjk4MWwtLjA4MS0uMTQ4LTEuNTM5LTMuMTE4eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==");background-repeat: no-repeat;
+    background: url("https://assets.goodfirms.co/static/star-strock.svg");
+    width: 89px;
+    height: 15px;
+    display: flex;
 }
 .icon-wrapper{position:relative}
 .introduction-text ul,.introduction-text ol{padding-top:10px}

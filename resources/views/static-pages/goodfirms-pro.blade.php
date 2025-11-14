@@ -7,10 +7,10 @@
                 <div class="container">
                     <div class="page-container">
                         <div class="headline-wrapper">
-                            <h1>Stay Ahead with GoodFirms<span class="pro">PRO</span></h1>
-                            <p>Over thousands of vendors are opting for GoodFirms Pro to build a strong brand reputation, establish brand value, improve validity, foster trust, and explore their business organically. Now, you can join them by just signing up for GoodFirms Pro.</p>
+                            <h1>Stay Ahead with Goodfirms<span class="pro">PRO</span></h1>
+                            <p>Over thousands of vendors are opting for Goodfirms Pro to build a strong brand reputation, establish brand value, improve validity, foster trust, and explore their business organically. Now, you can join them by just signing up for Goodfirms Pro.</p>
 
-                            <a href="https://subscriptions.zoho.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFPro?cf_category=All Categories" target="_blank" rel="nofollow" class="orange-link link-button">Buy GoodFirms Pro</a>
+                            <a href="https://subscriptions.zoho.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFPro?cf_category=All Categories" target="_blank" rel="nofollow" class="orange-link link-button">Buy Goodfirms Pro</a>
                         </div>
                         <div class="banner-img">
                             <img data-src="{{ asset_url('static/recommends-goodFirms-pro.svg', true) }}"
@@ -64,20 +64,20 @@
         <section id="types-of-profiles">
             <div class="container">
                 <div class="center">
-                    <h2>Why Choose GoodFirms<span class="pro">PRO</span>?</h2>
-                    <p>GoodFirms Pro is a business accelerator, a premium functionality, and a home for businesses to see a future growth elevation.</p>
+                    <h2>Why Choose Goodfirms<span class="pro">PRO</span>?</h2>
+                    <p>Goodfirms Pro is a business accelerator, a premium functionality, and a home for businesses to see a future growth elevation.</p>
                 </div>
                 <div class="why-pro-wrapper">
                     <div class="pro-box">
                         <svg xmlns="http://www.w3.org/2000/svg" width="62" height="62" fill="none"><rect width="62" height="62" rx="31" fill="#00174a"/><path d="M43.7 41.49l-3.927-6.749c.68-.207 1.403-.39 1.704-.91.501-.865-.391-2.285-.157-3.212.241-.955 1.666-1.781 1.666-2.751 0-.945-1.473-2.05-1.715-2.999-.236-.927.654-2.349.151-3.213s-2.178-.793-2.867-1.457c-.709-.683-.707-2.353-1.563-2.811s-2.256.469-3.21.249C32.84 17.42 31.997 16 31.012 16c-1 0-2.59 1.611-2.839 1.669-.954.222-2.352-.704-3.21-.243s-.85 2.13-1.558 2.814c-.688.665-2.364.597-2.865 1.462s.391 2.284.157 3.213-1.709 1.873-1.709 2.949c0 .97 1.428 1.794 1.671 2.748.236.927-.654 2.348-.151 3.213.274.471.895.664 1.515.849.072.022.209.103.117.238L18.3 41.54c-.272.469-.051.871.49.894l2.65.11c.541.023 1.22.416 1.509.874l1.414 2.244c.289.458.747.45 1.019-.019l3.958-6.832c.079-.093.159-.074.197-.041.433.369 1.036.736 1.54.736.494 0 .951-.346 1.404-.732.037-.031.126-.096.192.038.001.002 3.953 6.795 3.953 6.795.272.468.731.476 1.019.017l1.41-2.246c.288-.459.966-.854 1.508-.877l2.649-.116c.541-.024.761-.426.489-.895zm-8.309-6.144c-2.93 1.704-6.446 1.522-9.132-.172-3.936-2.521-5.231-7.736-2.865-11.819 2.393-4.131 7.653-5.588 11.821-3.318l.065.036.092.052c1.286.741 2.401 1.817 3.199 3.19 2.44 4.194 1.013 9.592-3.181 12.032zm-.67-13.987l-.037-.021c-2.227-1.289-5.064-1.383-7.442.001-3.529 2.053-4.73 6.595-2.677 10.124a7.36 7.36 0 0 0 2.476 2.554c.084.053.169.106.256.156 3.533 2.047 8.072.838 10.119-2.695s.838-8.072-2.695-10.119zm.884 5.776l-1.237 1.206a2.08 2.08 0 0 0-.532 1.638l.292 1.703c.09.527-.223.755-.697.506l-1.529-.804c-.474-.249-1.249-.249-1.722 0l-1.529.804c-.474.249-.787.021-.697-.506l.292-1.703c.09-.527-.149-1.265-.532-1.638l-1.237-1.206c-.383-.373-.263-.742.266-.819l1.709-.248a2.08 2.08 0 0 0 1.393-1.012l.765-1.549c.237-.48.624-.48.861 0l.764 1.549c.237.48.864.935 1.393 1.012l1.709.248c.529.077.649.445.266.819z" fill="#fff"/></svg>
                         <h3>Build a Strong Reputation</h3>
-                        <p>GoodFirms Pro allows you to leverage all those strategies that will enable you to build a strong online reputation and exhibit them without any volatility.</p>
+                        <p>Goodfirms Pro allows you to leverage all those strategies that will enable you to build a strong online reputation and exhibit them without any volatility.</p>
                     </div>
                     <div class="pro-box">
 
                         <svg xmlns="http://www.w3.org/2000/svg" width="63" height="62" fill="none"><rect x=".5" width="62" height="62" rx="31" fill="#00174a"/><path fill-rule="evenodd" d="M28.418 16.728c1.941-.97 4.226-.97 6.167 0l7.41 3.705a3.99 3.99 0 0 1 2.206 3.57v10.954c0 2.377-1.224 4.587-3.24 5.846l-7.344 4.59a3.99 3.99 0 0 1-4.231 0l-7.344-4.59c-2.016-1.26-3.24-3.469-3.24-5.846V24.003a3.99 3.99 0 0 1 2.206-3.57l7.41-3.705zm8.207 12.057a1.09 1.09 0 0 0 0-1.539 1.09 1.09 0 0 0-1.539 0l-5.036 5.036-2.133-2.133a1.09 1.09 0 0 0-1.54 0 1.09 1.09 0 0 0 0 1.539l2.903 2.903a1.09 1.09 0 0 0 1.539 0l5.806-5.806z" fill="#fff"/></svg>
                         <h3>Foster a Deep Sense of Trust</h3>
-                        <p>Trust is directly connected to a brand’s reputation and business growth. As a GoodFirms Pro partner, you can build trust with your prospective customers by strengthening your core offerings.</p>
+                        <p>Trust is directly connected to a brand’s reputation and business growth. As a Goodfirms Pro partner, you can build trust with your prospective customers by strengthening your core offerings.</p>
                     </div>
                     <div class="pro-box">
                         <svg xmlns="http://www.w3.org/2000/svg" width="62" height="62" fill="none"><rect width="62" height="62" rx="31" fill="#00174a"/><path d="M26.594 26.725h8.815l-4.407-7.713-4.407 7.713zm11.293-.004h9.778a1.43 1.43 0 0 0-.118-.175l-5.361-6.702-4.298 6.877zm-1.24-.663l4.4-7.039a1.39 1.39 0 0 0-.214-.019h-8.219l4.033 7.058zm-10.362 2.075l4.718 18.872 4.718-18.872h-9.436zm10.884 0l-4.415 17.659 14.769-17.454c.054-.064.102-.133.144-.205H37.169zm-12.335 0H14.336a1.41 1.41 0 0 0 .144.205l14.769 17.455-4.415-17.659zm.519-2.075L29.386 19h-8.219a1.39 1.39 0 0 0-.214.018l4.4 7.04zm-1.238.663l-4.298-6.877-5.362 6.702a1.43 1.43 0 0 0-.118.175h9.779z" fill="#fff"/></svg>
@@ -87,7 +87,7 @@
                     <div class="pro-box">
                         <svg xmlns="http://www.w3.org/2000/svg" width="63" height="62" fill="none"><rect x=".5" width="62" height="62" rx="31" fill="#00174a"/><path d="M42.927 31.058v12.597c0 1.318-.826 2.344-1.881 2.344h-2.572c-1.055 0-1.881-1.031-1.881-2.344V31.058c0-1.318.826-2.344 1.881-2.344h2.572c1.049 0 1.881 1.031 1.881 2.344zm.041-7.386a.54.54 0 0 1-.592.018l-1.758-1.055c-2.894 4.793-6.978 9.304-14.864 9.304-1.664 0-3.498-.199-5.525-.645-.293-.064-.48-.352-.422-.65.059-.27.305-.451.58-.428.492.041 11.929.809 16.733-9.767l-1.799-.873a.55.55 0 0 1-.258-.727.55.55 0 0 1 .281-.269l5.97-2.537a.55.55 0 0 1 .715.287c.018.041.029.082.035.123l1.131 6.673a.54.54 0 0 1-.228.545zm-8.297 12.015v7.968c0 1.318-.826 2.344-1.881 2.344h-2.578c-1.055 0-1.881-1.031-1.881-2.344v-7.968c0-1.318.826-2.343 1.881-2.343h2.572c1.061-.006 1.887 1.025 1.887 2.343zm-8.07 3.856v4.113c0 1.312-.826 2.344-1.881 2.344h-2.578c-1.055 0-1.881-1.031-1.881-2.344v-4.113c0-1.318.826-2.344 1.881-2.344h2.572c1.06-.006 1.887 1.025 1.887 2.344z" fill="#fff"/></svg>
                         <h3>Grow Your Business Organically</h3>
-                        <p>As a GoodFirms Pro subscriber, you will positively grow your market and expand your customer base organically.</p>
+                        <p>As a Goodfirms Pro subscriber, you will positively grow your market and expand your customer base organically.</p>
                     </div>
                 </div>
             </div>
@@ -96,13 +96,13 @@
         <section id="compare-plans-graph">
             <div class="container">
                 <div class="center">
-                    <h2>Comparison of GoodFirms Basic Profile vs GoodFirms<span class="pro">PRO</span></h2>
+                    <h2>Comparison of Goodfirms Basic Profile vs Goodfirms<span class="pro">PRO</span></h2>
                 </div>
                 <div class="compare-graph-list">
                     <div class="cgl-head">
                         <div class="cgl-feature">Features</div>
                         <div class="cgl-basic">Basic</div>
-                        <div class="cgl-pro">GoodFirms<span class="pro">PRO</span></div>
+                        <div class="cgl-pro">Goodfirms<span class="pro">PRO</span></div>
                     </div>
                     <div class="cgl-body">
                         <div class="cgl-entity">
@@ -111,7 +111,7 @@
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
                         <div class="cgl-entity">
-                            <div class="cgl-feature">Facility to participate in GoodFirms’ Leaders Matrix Awards</div>
+                            <div class="cgl-feature">Facility to participate in Goodfirms’ Leaders Matrix Awards</div>
                             <div class="cgl-basic"><span class="true"></span> </div>
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
@@ -212,11 +212,11 @@
 
         <section class="buy-goodfirms">
             <div class="container">
-                <h2>Buy GoodFirms<span class="pro">PRO</span></h2>
-                <p>GoodFirms Pro is not just a ''future-growing'' package presenting business possibilities. Instead, the plan will help businesses improve visibility, uplift trust, enhance brand performance, optimize customer experience, and improve business growth. So, contact the experts at GoodFirms to buy GoodFirms Pro RIGHT NOW.</p>
+                <h2>Buy Goodfirms<span class="pro">PRO</span></h2>
+                <p>Goodfirms Pro is not just a ''future-growing'' package presenting business possibilities. Instead, the plan will help businesses improve visibility, uplift trust, enhance brand performance, optimize customer experience, and improve business growth. So, contact the experts at Goodfirms to buy Goodfirms Pro RIGHT NOW.</p>
                 <div class="static-flex-center">
-                <a href="https://subscriptions.zoho.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFPro?cf_category=All Categories" target="_blank" rel="nofollow" class="orange-link link-button">Buy GoodFirms Pro</a>
-                <a href="https://calendly.com/connect-with-goodfirms-team?utm_source=frontend&utm_medium=goodfirms+pro" target="_blank" rel="nofollow" class="transparent-btn" >Schedule a call<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path d="M2.857 0a.67.67 0 0 1 .714.714.67.67 0 0 1-.714.714h-1c-.214 0-.429.214-.429.429v6.286c0 .214.214.429.429.429h6.286c.214 0 .429-.214.429-.429v-1a.67.67 0 0 1 .714-.714.67.67 0 0 1 .714.714v1c0 1-.857 1.857-1.857 1.857H1.857C.857 10 0 9.143 0 8.143V1.857C0 .857.857 0 1.857 0h1zm6.429 0c.393 0 .666.24.708.61L10 .714v3.214a.67.67 0 0 1-.714.714c-.393 0-.666-.24-.708-.61l-.006-.104v-1.5L6.071 5c-.143.143-.429.214-.571.214S5.143 5.143 5 5c-.19-.254-.212-.677-.063-.969L5 3.929l2.571-2.5h-1.5a.67.67 0 0 1-.714-.714c0-.393.24-.666.61-.708L6.071 0h3.214z" fill="#3A7AF3"></path></svg></a>
+                <a href="https://subscriptions.zoho.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFPro?cf_category=All Categories" target="_blank" rel="nofollow" class="orange-link link-button">Buy Goodfirms Pro</a>
+                <a href="https://calendly.com/connect-with-goodfirms-team?utm_source=frontend&utm_medium=goodfirms+pro" target="_blank" rel="nofollow" class="transparent-btn" >Schedule a call<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path d="M2.857 0a.67.67 0 0 1 .714.714.67.67 0 0 1-.714.714h-1c-.214 0-.429.214-.429.429v6.286c0 .214.214.429.429.429h6.286c.214 0 .429-.214.429-.429v-1a.67.67 0 0 1 .714-.714.67.67 0 0 1 .714.714v1c0 1-.857 1.857-1.857 1.857H1.857C.857 10 0 9.143 0 8.143V1.857C0 .857.857 0 1.857 0h1zm6.429 0c.393 0 .666.24.708.61L10 .714v3.214a.67.67 0 0 1-.714.714c-.393 0-.666-.24-.708-.61l-.006-.104v-1.5L6.071 5c-.143.143-.429.214-.571.214S5.143 5.143 5 5c-.19-.254-.212-.677-.063-.969L5 3.929l2.571-2.5h-1.5a.67.67 0 0 1-.714-.714c0-.393.24-.666.61-.708L6.071 0h3.214z" fill="#171923"></path></svg></a>
                 </div>
             </div>
         </section>
@@ -230,7 +230,7 @@
                             <details class="faq-expandable-details" open="">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">What do I get with a GoodFirms Pro subscription?</span>
+                                        <span class="faq-questions-title" itemprop="name">What do I get with a Goodfirms Pro subscription?</span>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -243,7 +243,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>In addition to the benefits you received through the basic subscription, as a GoodFirms Pro member, you are eligible for several premium facilities. The support team will happily familiarize you with all the features and their benefits.
+                                        <p>In addition to the benefits you received through the basic subscription, as a Goodfirms Pro member, you are eligible for several premium facilities. The support team will happily familiarize you with all the features and their benefits.
                                         </p>
                                     </div>
                                 </div>
@@ -266,7 +266,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>The process of registering and buying a Pro subscription is simple. You just have to sign in to your GoodFirms account, find the Pro service, tap Subscribe, choose a subscription option, review the details, select a payment method, and click Subscribe.
+                                        <p>The process of registering and buying a Pro subscription is simple. You just have to sign in to your Goodfirms account, find the Pro service, tap Subscribe, choose a subscription option, review the details, select a payment method, and click Subscribe.
                                         </p>
                                     </div>
                                 </div>
@@ -276,7 +276,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">How much does the GoodFirms Pro subscription Cost?</span>
+                                        <span class="faq-questions-title" itemprop="name">How much does the Goodfirms Pro subscription Cost?</span>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -289,7 +289,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>You can sign in for GoodFirms Pro for just $100/ month which will be billed annually.</p>
+                                        <p>You can sign in for Goodfirms Pro for just $100/ month which will be billed annually.</p>
                                     </div>
                                 </div>
                             </details>
@@ -333,7 +333,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>GoodFirms honors your decision to cancel your Pro subscription at any time. You can cancel your subscription anytime before your next billing cycle. However, we are always happy to retain you as a premium partner. So, we suggest you connect with us, and we will be ready to help you with the best possible solution and accommodate you without any hassles.</p>
+                                        <p>Goodfirms honors your decision to cancel your Pro subscription at any time. You can cancel your subscription anytime before your next billing cycle. However, we are always happy to retain you as a premium partner. So, we suggest you connect with us, and we will be ready to help you with the best possible solution and accommodate you without any hassles.</p>
                                     </div>
                                 </div>
                             </details>

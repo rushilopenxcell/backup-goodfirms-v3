@@ -18,7 +18,7 @@
                     <h2>Factors to Consider Before Selecting the Right Mobile Application Development Platform</h2>
                 </div>
                 <div class="padding-top">
-                    <p>The subject "On which platform to build your mobile app first" has been among the most talked about in the recent years. Similar to the cost and time of developing a mobile application, the decision to select the right platform for your organization depends on the user’s needs and priorities. GoodFirms, a full-fledged research and review platform, brings out the top considerations you must be aware of when choosing the right mobile application development platform that will address the unique needs of your organization. A study was conducted to identify the top aspects that go in deciding the right platform to develop your mobile application.</p>
+                    <p>The subject "On which platform to build your mobile app first" has been among the most talked about in the recent years. Similar to the cost and time of developing a mobile application, the decision to select the right platform for your organization depends on the user’s needs and priorities. Goodfirms, a full-fledged research and review platform, brings out the top considerations you must be aware of when choosing the right mobile application development platform that will address the unique needs of your organization. A study was conducted to identify the top aspects that go in deciding the right platform to develop your mobile application.</p>
                 </div>
                 <div class="sections-main-title clear padding-bottom">
                     <h2>DEMOGRAPHICS</h2>

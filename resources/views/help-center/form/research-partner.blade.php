@@ -20,7 +20,7 @@
                             <input name="redirect" type="hidden" value="{{ $redirect }}">
                         @endif
                         <div class="form-group">
-                            <label class="required">Is your organization registered on GoodFirms?</label>
+                            <label class="required">Is your organization registered on Goodfirms?</label>
                             <div class="registered radioBox">
                                 <ul>
                                     <li><label><input name="is_registered" type="radio" id="yes" value=1 checked>Yes</label></li>

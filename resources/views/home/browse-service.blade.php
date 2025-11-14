@@ -1,87 +1,232 @@
 @section('browseService')
-    <section class="browse-all-services">
-        <div class="container">
-            <section class="browse-service-segment">
-                <div class="service-segment-description">
-                    <h2>Find development companies by category</h2>
-                    <p>Browse top-rated companies in software, web development, design, and more.</p>
-                    <a href="{{route('serviceDirectory')}}" class="view-all-services">Browse all services<svg xmlns="http://www.w3.org/2000/svg" width="27" height="26" fill="none"><rect x="1" y=".5" width="25" height="25" rx="5.5" stroke="#3a7af3"></rect><path d="M18.324 13.48c.234-.265.234-.695 0-.96l-3.818-4.321a.55.55 0 0 0-.848 0c-.234.265-.234.695 0 .96L17.051 13l-3.394 3.841c-.234.265-.234.695 0 .96a.55.55 0 0 0 .848 0l3.818-4.321zM9.1 12.321c-.331 0-.6.304-.6.679s.269.679.6.679v-1.358zm8.8 0H9.1v1.358h8.8v-1.358z" fill="#3a7af3"></path></svg></a>
-                </div>
-                <div class="service-segment-listing">
-                    <div class="service-segment-element software-development open">
-                        <h3 class="segment-title"><span class="segment-img"><img alt="Software Development" src="" data-src="https://assets.goodfirms.co/static/img/h-software-development.svg" loading="lazy" class="lazy" width="20" height="19"/></span>Software Development</h3>
-                        <ul class="navigation-links">
-                            <li><a href="{{ url('directory/languages/top-software-development-companies') }}">Software Development Companies</a></li>
-                            <li><a href="{{ url('companies/blockchain-development-services') }}">Blockchain Development Companies</a></li>
-                            <li><a href="{{ url('directory/languages/top-software-development-companies/java') }}">Java Developers</a></li>
-                            <li><a href="{{ url('directory/languages/top-software-development-companies/php') }}">PHP Development Companies</a></li>
-                            <li><a href="{{ url('directory/languages/top-software-development-companies/python') }}">Python Developers</a></li>
-                            <li><a href="{{ url('directory/languages/top-software-development-companies/reactjs') }}">ReactJS Development Companies</a></li>
-                            <li><a href="{{ url('directory/languages/top-software-development-companies/angularjs') }}">AngularJS Developers</a></li>
+<section class="browse-all-services">
+    <div class="container">
+        <section class="browse-service-segment" aria-labelledby="main-category-heading" role="group">
+            <div class="service-segment-description">
+                <h2 id="main-category-heading">Find Development Companies By Category</h2>
+                <p>Browse top-rated companies in software, web development, design, and more.</p>
+            </div>
+            <div class="service-segment-listing">
+                <section class="service-segment-element mobile-app-development" aria-labelledby="mobile-app-heading">
+                    <h3 class="segment-title" id="mobile-app-heading">
+                        <img alt="Mobile App Development" src="https://assets.goodfirms.co/static/mobile-app-development-icon.svg" loading="lazy" width="39" height="45"/>
+                        <a href="{{url('directory/platform/app-development')}}" title="Explore Mobile App Development Services">Mobile App Development</a>
+                    </h3>
+                    <div class="segment-links-division">
+                        <h4 id="mobile-services">Services</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="mobile-services">
+                            <li><a href="{{url('directory/platform/app-development/iphone')}}" title="iPhone App Development">iPhone</a></li>
+                            <li><a href="{{url('directory/platform/app-development/android')}}" title="Android App Development">Android</a></li>
+                            <li><a href="{{url('directory/frameworks/app-development/flutter')}}" title="Flutter App Development">Flutter</a></li>
+                            <li><a href="{{url('directory/frameworks/app-development/react-native')}}" title="React Native App Development">React Native</a></li>
+                            <li><a href="{{url('directory/platform/app-development/hybrid')}}" title="Hybrid App Development">Hybrid</a></li>
                         </ul>
                     </div>
-                    <div class="service-segment-element web-app-development open">
-                        <h3 class="segment-title"><span class="segment-img"><img alt="Web & App Development" src="" data-src="https://assets.goodfirms.co/static/img/h-web-app-development.svg" loading="lazy" class="lazy" width="20" height="18"/></span>Web & App Development</h3>
-                        <ul class="navigation-links">
-                            <li><a href="{{url('directory/platform/app-development')}}">Mobile App Development Companies</a></li>
-                            <li><a href="{{url('companies/web-development-agency')}}">Web Development Companies</a></li>
-                            <li><a href="{{url('ecommerce-development-companies')}}">eCommerce Development Companies</a></li>
-                            <li><a href="{{url('directory/platform/app-development/android')}}">Android App Developers</a></li>
-                            <li><a href="{{url('directory/platform/app-development/iphone')}}">iPhone App Developers</a></li>
-                            <li><a href="{{url('directory/frameworks/app-development/flutter')}}">Flutter Developers</a></li>
-                            <li><a href="{{url('companies/web-development-agency/wordpress')}}">WordPress Developers</a></li>
+                    <div class="segment-links-division">
+                        <h4 id="mobile-location">Locations</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="mobile-location">
+                            <li><a href="{{url('directory/country/app-development/us')}}" title="Mobile App Development Companies in the USA">USA</a></li>
+                            <li><a href="{{url('directory/country/app-development/gb')}}" title="Mobile App Development Companies in the UK">UK</a></li>
+                            <li><a href="{{url('directory/country/app-development/in')}}" title="Mobile App Development Companies in India">India</a></li>
+                            <li><a href="{{url('directory/country/app-development/ca')}}" title="Mobile App Development Companies in Canada">Canada</a></li>
+                            <li><a href="{{url('directory/country/app-development/au')}}" title="Mobile App Development Companies in Australia">Australia</a></li>
                         </ul>
                     </div>
-                    <div class="service-segment-element designing open">
-                        <h3 class="segment-title"><span class="segment-img"><img alt="Design" src="" data-src="https://assets.goodfirms.co/static/img/h-design.svg" loading="lazy" class="lazy" width="20" height="20"/></span>Design</h3>
-                        <ul class="navigation-links">
-                            <li><a href="{{url('directory/platforms/top-web-design-companies')}}">Web Design Companies</a></li>
-                            <li><a href="{{url('directory/services/top-web-design-companies/graphic')}}">Graphic Designers</a></li>
-                            <li><a href="{{url('directory/services/top-web-design-companies/user-experience')}}">UX Designers</a></li>
-                            <li><a href="{{url('directory/services/top-web-design-companies/product')}}">Product Designers</a></li>
-                            <li><a href="{{url('directory/services/top-web-design-companies/logo')}}">Logo Designers</a></li>
-                            <li><a href="{{url('directory/services/top-web-design-companies/digital')}}">Digital Design</a></li>
-                            <li><a href="{{url('directory/services/top-web-design-companies/illustration')}}">Illustrators</a></li>
+                    <a class="segment-company-count" href="{{url('directory/platform/app-development')}}" title="Explore Mobile App Development Services">23,000+ Companies</a>
+                </section>
+                <section class="service-segment-element software-development" aria-labelledby="software-dev-heading">
+                    <h3 class="segment-title" id="software-dev-heading">
+                        <img alt="Software Development" src="https://assets.goodfirms.co/static/software-development-icon.svg" loading="lazy" width="48" height="45"/>
+                        <a href="{{ url('directory/languages/top-software-development-companies') }}" title="Top Software Development Companies">Software Development</a>
+                    </h3>
+                    <div class="segment-links-division">
+                        <h4 id="software-dev-services">Services</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="software-dev-services">
+                            <li><a href="{{ url('directory/languages/top-software-development-companies/python') }}" title="Python Development Companies">Python</a></li>
+                            <li><a href="{{ url('directory/languages/top-software-development-companies/reactjs') }}" title="ReactJS Development Companies">ReactJS</a></li>
+                            <li><a href="{{ url('directory/languages/top-software-development-companies/angularjs') }}" title="AngularJS Development Companies">AngularJS</a></li>
+                            <li><a href="{{ url('directory/languages/top-software-development-companies/java') }}"  title="Java Development Companies">Java</a></li>
+                            <li><a href="{{ url('directory/languages/top-software-development-companies/php') }}" title="PHP Development Companies">PHP</a></li>
                         </ul>
                     </div>
-                    <div class="service-segment-element marketing open">
-                        <h3 class="segment-title"><span class="segment-img"><img alt="Marketing & Advertising" src="" data-src="https://assets.goodfirms.co/static/img/h-marketing-advertising.svg" loading="lazy" class="lazy" width="19" height="20"/></span>Marketing & Advertising</h3>
-                        <ul class="navigation-links">
-                            <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies')}}">Digital Marketing Companies</a></li>
-                            <li><a href="{{url('seo-agencies')}}">SEO Companies</a></li>
-                            <li><a href="{{url('advertising-companies')}}">Advertising Agencies</a></li>
-                            <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/social-media-marketing')}}">Social Media Marketing Companies</a></li>
-                            <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/content-marketing')}}">Content Marketing Agencies</a></li>
-                            <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/advertising-ppc')}}">PPC Agencies</a></li>
-                            <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/branding')}}">Branding Agencies</a></li>
+                    <div class="segment-links-division">
+                        <h4 id="software-dev-location">Locations</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="software-dev-location">
+                            <li><a href="{{ url('directory/country/top-software-development-companies/us') }}" title="Software Development Companies in the USA">USA</a></li>
+                            <li><a href="{{ url('directory/country/top-software-development-companies/in') }}" title="Software Development Companies in India">India</a></li>
+                            <li><a href="{{ url('directory/country/top-software-development-companies/gb') }}" title="Software Development Companies in the UK">UK</a></li>
+                            <li><a href="{{ url('directory/country/top-software-development-companies/ca') }}" title="Software Development Companies in Canada">Canada</a></li>
+                            <li><a href="{{ url('directory/country/top-software-development-companies/au') }}" title="Software Development Companies in Australia">Australia</a></li>
                         </ul>
                     </div>
-                    <div class="service-segment-element latest-tech open">
-                        <h3 class="segment-title"><span class="segment-img"><img alt="Latest Tech" src="" data-src="https://assets.goodfirms.co/static/img/h-latest-tech.svg" loading="lazy" class="lazy" width="20" height="21"/></span>Latest Tech</h3>
-                        <ul class="navigation-links">
-                            <li><a href="{{url('artificial-intelligence')}}">AI Companies</a></li>
-                            <li><a href="{{url('augmented-virtual-reality')}}">AR & Virtual Reality Companies</a></li>
-                            <li><a href="{{url('internet-of-things')}}">IoT Companies</a></li>
-                            <li><a href="{{url('bot-development')}}">Bot Development Companies</a></li>
-                            <li><a href="{{url('devops-companies')}}">DevOps Companies</a></li>
-                            <li><a href="{{url('progressive-web-app')}}">Progressive Web App</a></li>
-                            <li><a href="{{url('robotic-process-automation')}}">Robotic Process Automation</a></li>
+                    <a class="segment-company-count" href="{{ url('directory/languages/top-software-development-companies') }}" title="Top Software Development Companies">20,000+ Companies</a>
+                </section>
+                <section class="service-segment-element web-development open" aria-labelledby="web-dev-heading">
+                    <h3 class="segment-title" id="web-dev-heading">
+                        <img alt="Web Development" src="https://assets.goodfirms.co/static/web-development-icon.svg" loading="lazy" width="48" height="45"/>
+                        <a href="{{url('companies/web-development-agency')}}" title="Top Web Development Agencies">Web Development</a>
+                    </h3>
+                    <div class="segment-links-division">
+                        <h4 id="web-dev-services">Services</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="web-dev-services">
+                            <li><a href="{{url('companies/web-development-agency/wordpress')}}" title="WordPress Development Companies">WordPress</a></li>
+                            <li><a href="{{ url('companies/web-development-agency/asp-net') }}" title="ASP.NET Development Companies">ASP.NET</a></li>
+                            <li><a href="{{ url('companies/web-development-agency/vuejs') }}" title="VueJS Development Companies">VueJS</a></li>
+                            <li><a href="{{url('directory/frameworks/top-software-development-companies/laravel')}}" title="Laravel Development Companies">Laravel</a></li>
+                            <li><a href="{{ url('directory/languages/top-software-development-companies/node-js') }}" title="Node.js Development Companies">Node.js</a></li>
                         </ul>
                     </div>
-                    <div class="service-segment-element business-it-service open">
-                        <h3 class="segment-title"><span class="segment-img"><img alt="Business & IT Services" src="" data-src="https://assets.goodfirms.co/static/img/h-business-it-services.svg" loading="lazy" class="lazy" width="20" height="20"/></span>Business & IT Services</h3>
-                        <ul class="navigation-links">
-                            <li><a href="{{url('it-services')}}">IT Service Providers</a></li>
-                            <li><a href="{{url('web-hosting-companies')}}">Web Hosting</a></li>
-                            <li><a href="{{url('big-data-analytics')}}">Big Data Companies</a></li>
-                            <li><a href="{{url('implementation-services')}}">Implementation Services</a></li>
-                            <li><a href="{{url('cloud-computing-companies')}}">Cloud Computing Service Providers</a></li>
-                            <li><a href="{{url('business-services')}}">Business Services</a></li>
-                            <li><a href="{{url('bpo-services')}}">BPO Companies</a></li>
+                    <div class="segment-links-division">
+                        <h4 id="web-dev-location">Locations</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="web-dev-location">
+                            <li><a href="{{ url('companies/web-development-agency/us') }}" title="Web Development Companies in the USA">USA</a></li>
+                            <li><a href="{{ url('companies/web-development-agency/in') }}" title="Web Development Companies in India">India</a></li>
+                            <li><a href="{{ url('companies/web-development-agency/gb') }}" title="Web Development Companies in the UK">UK</a></li>
+                            <li><a href="{{ url('companies/web-development-agency/ca') }}" title="Web Development Companies in Canada">Canada</a></li>
+                            <li><a href="{{ url('companies/web-development-agency/au') }}" title="Web Development Companies in Australia">Australia</a></li>
                         </ul>
                     </div>
-                </div>
-            </section>
-        </div>
-    </section>
+                    <a class="segment-company-count" href="{{url('companies/web-development-agency')}}" title="Top Web Development Agencies">35,000+ Companies</a>
+                </section>
+                <section class="service-segment-element designing open" aria-labelledby="web-design-heading">
+                    <h3 class="segment-title" id="web-design-heading">
+                        <img alt="Web Design" src="https://assets.goodfirms.co/static/web-design-icon.svg" loading="lazy" width="45" height="45"/>
+                        <a href="{{url('directory/platforms/top-web-design-companies')}}" title="Top Web Design Companies">Web Design</a>
+                    </h3>
+                    <div class="segment-links-division">
+                        <h4 id="web-design-services">Services</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="web-design-services">
+                            <li><a href="{{url('directory/services/top-web-design-companies/graphic')}}" title="Graphic Web Design Services">Graphic</a></li>
+                            <li><a href="{{url('directory/services/top-web-design-companies/user-experience')}}" title="User Experience (UX) Design Services">UX</a></li>
+                            <li><a href="{{url('directory/services/top-web-design-companies/product')}}" title="Product Design Services">Product</a></li>
+                            <li><a href="{{url('directory/services/top-web-design-companies/logo')}}" title="Logo Design Services">Logo</a></li>
+                            <li><a href="{{url('directory/services/top-web-design-companies/digital')}}" title="Digital Design Services">Digital</a></li>
+                        </ul>
+                    </div>
+                    <div class="segment-links-division">
+                        <h4 id="web-design-location">Locations</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="web-design-location">
+                            <li><a href="{{ url('directory/country/top-web-design-companies/us') }}" title="Web Design Companies in the USA">USA</a></li>
+                            <li><a href="{{ url('directory/country/top-web-design-companies/in') }}" title="Web Design Companies in India">India</a></li>
+                            <li><a href="{{ url('directory/country/top-web-design-companies/gb') }}" title="Web Design Companies in the UK">UK</a></li>
+                            <li><a href="{{ url('directory/country/top-web-design-companies/ca') }}" title="Web Design Companies in Canada">Canada</a></li>
+                            <li><a href="{{ url('directory/country/top-web-design-companies/au') }}" title="Web Design Companies in Australia">Australia</a></li>
+                        </ul>
+                    </div>
+                    <a class="segment-company-count" href="{{url('directory/platforms/top-web-design-companies')}}" title="Top Web Design Companies">31,000+ Companies</a>
+                </section>
+                <section class="service-segment-element designing open" aria-labelledby="ecommerce-heading">
+                    <h3 class="segment-title" id="ecommerce-heading">
+                        <img alt="eCommerce Development" src="https://assets.goodfirms.co/static/ecommerce-development-icon.svg" loading="lazy" width="45" height="45"/>
+                        <a href="{{url('ecommerce-development-companies')}}" title="eCommerce Development Companies">eCommerce Development</a>
+                    </h3>
+                    <div class="segment-links-division">
+                        <h4 id="ecommerce-services">Services</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="ecommerce-services">
+                            <li><a href="{{url('ecommerce-development-companies/shopify')}}" title="Shopify Development Companies">Shopify</a></li>
+                            <li><a href="{{url('ecommerce-development-companies/magento')}}" title="Magento Development Companies">Magento</a></li>
+                            <li><a href="{{url('ecommerce-development-companies/woocommerce')}}" title="WooCommerce Development Companies">WooCommerce</a></li>
+                            <li><a href="{{url('ecommerce-development-companies/bigcommerce')}}" title="BigCommerce Development Companies">BigCommerce</a></li>
+                            <li><a href="{{url('ecommerce-development-companies/volusion')}}" title="Volusion Development Companies">Volusion</a></li>
+                        </ul>
+                    </div>
+                    <div class="segment-links-division">
+                        <h4 id="ecommerce-location">Locations</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="ecommerce-location">
+                            <li><a href="{{ url('ecommerce-development-companies/us') }}" title="eCommerce Development Companies in the USA">USA</a></li>
+                            <li><a href="{{ url('ecommerce-development-companies/in') }}" title="eCommerce Development Companies in India">India</a></li>
+                            <li><a href="{{ url('ecommerce-development-companies/gb') }}" title="eCommerce Development Companies in the UK">UK</a></li>
+                            <li><a href="{{ url('ecommerce-development-companies/ca') }}" title="eCommerce Development Companies in Canada">Canada</a></li>
+                            <li><a href="{{ url('ecommerce-development-companies/au') }}" title="eCommerce Development Companies in Australia">Australia</a></li>
+                        </ul>
+                    </div>
+                    <a class="segment-company-count" href="{{url('ecommerce-development-companies')}}" title="eCommerce Development Companies">15,000+ Companies</a>
+                </section>
+                <section class="service-segment-element marketing open" aria-labelledby="digital-marketing-heading">
+                    <h3 class="segment-title" id="digital-marketing-heading">
+                        <img alt="Digital Marketing" src="https://assets.goodfirms.co/static/digital-marketing-icon.svg" loading="lazy" width="41" height="45"/>
+                        <a href="{{url('directory/marketing-services/top-digital-marketing-companies')}}" title="Top Digital Marketing Companies">Digital Marketing</a>
+                    </h3>
+                    <div class="segment-links-division">
+                        <h4 id="marketing-services">Services</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="marketing-services">
+                            <li><a href="{{url('seo-agencies')}}" title="SEO Agencies">SEO</a></li>
+                            <li><a href="{{url('advertising-companies')}}" title="Advertising Companies">Advertising</a></li>
+                            <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/social-media-marketing')}}" title="Social Media Marketing Companies">SMM</a></li>
+                            <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/content-marketing')}}" title="Content Marketing Companies">Content Marketing</a></li>
+                            <li><a href="{{url('directory/marketing-services/top-digital-marketing-companies/advertising-ppc')}}" title="PPC Advertising Companies">PPC</a></li>
+                        </ul>
+                    </div>
+                    <div class="segment-links-division">
+                        <h4 id="marketing-location">Locations</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="marketing-location">
+                            <li><a href="{{ url('directory/country/top-digital-marketing-companies/us') }}" title="Digital Marketing Companies in the USA">USA</a></li>
+                            <li><a href="{{ url('directory/country/top-digital-marketing-companies/in') }}" title="Digital Marketing Companies in India">India</a></li>
+                            <li><a href="{{ url('directory/country/top-digital-marketing-companies/gb') }}" title="Digital Marketing Companies in the UK">UK</a></li>
+                            <li><a href="{{ url('directory/country/top-digital-marketing-companies/ca') }}" title="Digital Marketing Companies in Canada">Canada</a></li>
+                            <li><a href="{{ url('directory/country/top-digital-marketing-companies/au') }}" title="Digital Marketing Companies in Australia">Australia</a></li>
+                        </ul>
+                    </div>
+                    <a class="segment-company-count" href="{{url('directory/marketing-services/top-digital-marketing-companies')}}" title="Top Digital Marketing Companies">35,000+ Companies</a>
+                </section>
+                <section class="service-segment-element latest-tech open" aria-labelledby="ai-dev-heading">
+                    <h3 class="segment-title" id="ai-dev-heading">
+                        <img alt="AI Development" src="https://assets.goodfirms.co/static/ai-development-icon.svg" loading="lazy" width="38" height="45"/>
+                        <a href="{{url('artificial-intelligence')}}" title="AI Development Companies">AI Development</a>
+                    </h3>
+                    <div class="segment-links-division">
+                        <h4 id="ai-dev-services">Services</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="ai-dev-services">
+                            <li><a href="{{url('artificial-intelligence/large-language-model-development')}}" title="LLM Development Companies">LLM</a></li>
+                            <li><a href="{{url('artificial-intelligence/deep-learning')}}" title="Deep Learning Companies">Deep Learning</a></li>
+                            <li><a href="{{url('artificial-intelligence/machine-learning')}}" title="Machine Learning Companies">Machine Learning</a></li>
+                            <li><a href="{{url('artificial-intelligence/chatgpt-development')}}" title="ChatGPT Development Companies">ChatGPT</a></li>
+                            <li><a href="{{url('artificial-intelligence/generative-ai')}}" title="Generative AI Companies">Generative AI</a></li>
+                        </ul>
+                    </div>
+                    <div class="segment-links-division">
+                        <h4 id="ai-dev-location">Locations</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="ai-dev-location">
+                            <li><a href="{{ url('artificial-intelligence/usa') }}" title="AI Development Companies in the USA">USA</a></li>
+                            <li><a href="{{ url('artificial-intelligence/india') }}" title="AI Development Companies in Israel">Israel</a></li>
+                            <li><a href="{{ url('artificial-intelligence/uk') }}" title="AI Development Companies in the UK">UK</a></li>
+                            <li><a href="{{ url('artificial-intelligence/canada') }}" title="AI Development Companies in Canada">Canada</a></li>
+                            <li><a href="{{ url('artificial-intelligence/australia') }}" title="AI Development Companies in Australia">Australia</a></li>
+                        </ul>
+                    </div>
+                    <a class="segment-company-count" href="{{url('artificial-intelligence')}}" title="AI Development Companies">6,500+ Companies</a>
+                </section>
+                <section class="service-segment-element business-it-service open" aria-labelledby="it-services-heading">
+                    <h3 class="segment-title" id="it-services-heading">
+                        <img alt="IT Services" src="https://assets.goodfirms.co/static/it-services-icon.svg" loading="lazy" width="45" height="45"/>
+                        <a href="{{url('it-services')}}" title="IT Services Companies">IT Services</a>
+                    </h3>
+                    <div class="segment-links-division">
+                        <h4 id="it-services-categories">Services</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="it-services-categories">
+                            <li><a href="{{url('it-services/cyber-security')}}" title="Cyber Security Services">CyberSecurity</a></li>
+                            <li><a href="{{url('it-services/it-consulting')}}" title="IT Consulting Services">IT Consulting</a></li>
+                            <li><a href="{{url('it-services/outsourcing-companies')}}" title="IT Outsourcing Companies">Outsourcing</a></li>
+                            <li><a href="{{url('cloud-computing-companies')}}" title="Cloud Computing Service Providers">Cloud Computing</a></li>
+                            <li><a href="{{url('business-services')}}" title="Business Services Companies">Business Services</a></li>
+                            <li><a href="{{url('bpo-services')}}" title="BPO Companies">BPO</a></li>
+                        </ul>
+                    </div>
+                    <div class="segment-links-division">
+                        <h4 id="it-services-location">Locations</h4>
+                        <ul class="segment-links" role="list" aria-labelledby="it-services-location">
+                            <li><a href="{{ url('it-services/usa') }}" title="IT Services Companies in the USA">USA</a></li>
+                            <li><a href="{{ url('it-services/india') }}" title="IT Services Companies in India">India</a></li>
+                            <li><a href="{{ url('it-services/uk') }}" title="IT Services Companies in the UK">UK</a></li>
+                            <li><a href="{{ url('it-services/canada') }}" title="IT Services Companies in Canada">Canada</a></li>
+                            <li><a href="{{ url('it-services/australia') }}" title="IT Services Companies in Australia">Australia</a></li>
+                        </ul>
+                    </div>
+                    <a class="segment-company-count" href="{{url('it-services')}}" title="IT Services Companies">14,500+ Companies</a>
+                </section>
+            </div>
+            <a href="{{route('serviceDirectory')}}" class="view-all-services link-button" title="Explore all services">Explore All Services</a>
+        </section>
+    </div>
+</section>
 @endsection

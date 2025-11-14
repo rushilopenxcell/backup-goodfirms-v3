@@ -16,7 +16,7 @@
             <div class="article-content nofollow" itemprop="description">
                 <div class="col-md-12 no-padding researchwidth">
                     <p>
-                        Outsourcing to India? GoodFirms conducted in-depth research to find key outsourcing challenges faced by businesses. To successfully implement your outsourcing project & to address these below listed pressing challenges, pick a GoodFirms recommended outsourcing company.
+                        Outsourcing to India? Goodfirms conducted in-depth research to find key outsourcing challenges faced by businesses. To successfully implement your outsourcing project & to address these below listed pressing challenges, pick a Goodfirms recommended outsourcing company.
                     </p>
                     <div class="sections-main-title">
                         <h2>Research Survey: Challenges With Outsourcing to India</h2>
@@ -29,7 +29,7 @@
                             Large organizations continue to outsource their IT operations. Hiring technical expertise to manage your IT risk at low budgets, thus freeing up internal resources for more important and strategic work is a huge benefit of outsourcing. Whether outsourcing for short term or long term strategic objectives, businesses need to realise that this is a continuous process that requires constant evaluation in an ever evolving market. Despite the advantages mentioned, outsourcing IT functions is not everyone’s cup of tea. Outsourcing does have a number of drawbacks. This includes access by the service provider to the company’s confidential information posing security risks.
                         </p>
                         <p>
-                            In a survey conducted by GoodFirms, the focus was to identify the challenges whilst outsourcing work to India. With a huge participation from companies across the globe, we present the key arguments that have compeled organizations to rethink their decisions. As per our research findings, these concerns will not be a blocking stone if you pick the best agency from the GoodFirms recommended list of  <a href="{{ url('/directory/platform/app-development') }}" target="_blank">top mobile app development companies</a> for your app development project.
+                            In a survey conducted by Goodfirms, the focus was to identify the challenges whilst outsourcing work to India. With a huge participation from companies across the globe, we present the key arguments that have compeled organizations to rethink their decisions. As per our research findings, these concerns will not be a blocking stone if you pick the best agency from the Goodfirms recommended list of  <a href="{{ url('/directory/platform/app-development') }}" target="_blank">top mobile app development companies</a> for your app development project.
                         </p>
                     </div>
                     <div class="padding-top">

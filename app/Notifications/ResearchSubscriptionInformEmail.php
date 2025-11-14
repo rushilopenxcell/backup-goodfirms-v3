@@ -38,8 +38,8 @@ class ResearchSubscriptionInformEmail extends Notification implements ShouldQueu
     public function toMail(): MailMessage
     {
         return (new MailMessage)
-            ->from($this->researchSubscription->email   , 'GoodFirms Research')
-            ->subject('New subscriber is added in GoodFirms')
+            ->from($this->researchSubscription->email   , 'Goodfirms Research')
+            ->subject('New subscriber is added in Goodfirms')
             ->view('emails.research-subscription-inform', ['researchSubscription' => $this->researchSubscription])
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <body style="background-color: #F1F4FA; font-family: sans-serif; font-size: 15px; line-height: 1.7; border-top: 1px solid #E4E8F2; border-bottom: 1px solid #E4E8F2;">
-<table align="center" cellspacing="0" border="0" style="max-width:500px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
+<table align="center" cellspacing="0" border="0" style="max-width:500px; background-color:#fff; padding:30px 50px; color:#171923; border-top: 3px solid #c5a063;">
     <tr>
         <td>
             <a href="http://www.goodfirms.co" target="_blank"><img src="https://assets.goodfirms.co/static/img/logo.png" alt="logo" width="150px;" style="margin-bottom: 25px;"></a>
@@ -12,21 +12,21 @@
         <td>
             <img src="https://assets.goodfirms.co/static/img/tick.png">
             <h1 style="font-size: 20px; font-weight: 600; margin:0; margin-top: 10px;">Thanks for wanting to be on our Podcast!</h1>
-            <p style="margin-bottom: 25px;">We’ve received your request to participate in GoodFirms' <strong>Leaders Roundtable Podcast</strong>. Our team will get in touch with you shortly to share relevant details on our guest selection process and requirements.
+            <p style="margin-bottom: 25px;">We’ve received your request to participate in Goodfirms' <strong>Leaders Roundtable Podcast</strong>. Our team will get in touch with you shortly to share relevant details on our guest selection process and requirements.
             </p>
-            <p style="margin-bottom: 0;">Thanks,<br>Team GoodFirms</p>
+            <p style="margin-bottom: 0;">Thanks,<br>Team Goodfirms</p>
         </td>
     </tr>
 </table>
-<table cellspacing="0" align="center" style="width:500px; background-color:#F8FAFF; padding: 30px 50px; color:#00174A;">
+<table cellspacing="0" align="center" style="width:500px; background-color:#ececec; padding: 30px 50px; color:#171923;">
     <tr>
         <td colspan="2">
-            <p style="color: #7F8BA5; font-size:14px; margin:0 0 20px 0 ;">304 S. Jones Blvd #520 Las Vegas, NV 89107, United States</p>
+            <p style="color: #444b55; font-size:14px; margin:0 0 20px 0 ;">304 S. Jones Blvd #520 Las Vegas, NV 89107, United States</p>
         </td>
     </tr>
     <tr>
         <td>
-            <p style="color: #7F8BA5; font-size:14px; margin:0px;">© {{ date("Y") }} GoodFirms</p>
+            <p style="color: #444b55; font-size:14px; margin:0px;">© {{ date("Y") }} Goodfirms</p>
         </td>
         <td align="right">
             <a href="https://www.linkedin.com/company/goodfirms" target="_blank"><img style="vertical-align: middle;" src="{{ asset_url('static/img/linkedin.png', true, true) }}" alt="linkedin" width="20px;"></a>

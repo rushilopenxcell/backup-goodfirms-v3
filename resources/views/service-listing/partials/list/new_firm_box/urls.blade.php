@@ -1,4 +1,4 @@
-<div class="firm-urls {{$menu['category_id'] === 13?'full-firm-url':''}}">
+<div class="firm-urls {{ in_array($menu['category_id'], config('global.listing_new_design', []), true) ?'full-firm-url':''}}">
     @if(!in_array($menu['category_id'], config('global.listing_new_design', []), true))
     <a class="visit-profile transBG-link js-no-modal-overlay" href="{{$company->profile_url}}" target="_blank" title="See {{ $company->company_name }} Profile">View Profile</a>
     @endif

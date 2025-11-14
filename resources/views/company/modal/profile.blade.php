@@ -48,7 +48,7 @@
         <div class="firm-layer-nav-tabs-wrapper">
             <button type="button" class="tab-left tab-controls">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="14" fill="none">
-                    <path d="M7.922 2.124L6.399.602l-6.4 6.4 6.4 6.4 1.523-1.523-4.877-4.877 4.877-4.877z" fill="#3a7af3"/>
+                    <path d="M7.922 2.124L6.399.602l-6.4 6.4 6.4 6.4 1.523-1.523-4.877-4.877 4.877-4.877z" fill="#C5A063"/>
                 </svg>
             </button>
             <ul class="firm-layer-nav-tabs">
@@ -74,7 +74,7 @@
             </ul>
             <button type="button" class="tab-right tab-controls">
                 <svg xmlns="http://www.w3.org/2000/svg" width="8" height="14" fill="none">
-                    <path d="M.078 11.876l1.523 1.523 6.4-6.4-6.4-6.4L.078 2.121l4.877 4.877-4.877 4.877z" fill="#3a7af3"/>
+                    <path d="M.078 11.876l1.523 1.523 6.4-6.4-6.4-6.4L.078 2.121l4.877 4.877-4.877 4.877z" fill="#C5A063"/>
                 </svg>
             </button>
         </div>

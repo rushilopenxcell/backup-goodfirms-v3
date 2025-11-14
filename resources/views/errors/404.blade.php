@@ -20,7 +20,7 @@ $metaDescription = 'Error page';
                                 <p>Or explore our other helpful pages</p>
                                 <div class="pages-link">
                                     <a href="{{ route('serviceDirectory') }}">Services Categories</a>
-                                    <a href="{{ route('research') }}">GoodFirms Insights</a>
+                                    <a href="{{ route('research') }}">Goodfirms Insights</a>
                                     <a href="{{ route('softwareDirectory') }}">Software Categories</a>
                                     <a href="{{ route('blog') }}">Blog Articles</a>
                                 </div>

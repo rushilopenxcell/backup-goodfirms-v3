@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Contracts\View\Factory;
 use Symfony\Component\VarDumper\VarDumper;
@@ -25,8 +26,9 @@ class StaticPagesController extends Controller
        return view('static-pages.faqs');
     }
 
-    public function pricing(): Factory|View|Application
+    public function pricing(): Factory|View|RedirectResponse|Application
     {
+        return redirect()->route('static.sponsors', [], 301);
         return view('static-pages.pricing');
     }
 

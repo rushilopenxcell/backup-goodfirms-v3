@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Welcome To GoodFirms!</title>
+    <title>Welcome To Goodfirms!</title>
 </head>
 <body style="background-color:#e5e5e1; font-size:14px;">
     <div bgcolor="#e5e5e1" style="margin:0;padding:0">
@@ -31,12 +31,12 @@
                                             </tr>
                                             <tr>
                                                 <td style="font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#000; line-height:24px; word-spacing:1px;">
-                                                    New subscriber ({{ $researchSubscription->email }}) is added in GoodFirms.
+                                                    New subscriber ({{ $researchSubscription->email }}) is added in Goodfirms.
                                                 </td>
                                             </tr>
                                             <tr valign="middle">
                                                 <td  height="50" align="center" valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:14px; color:#000; line-height:24px; word-spacing:1px; padding-top:0px;">
-                                                    <div style="padding-bottom:10px"><strong>Follow GoodFirms</strong></div>
+                                                    <div style="padding-bottom:10px"><strong>Follow Goodfirms</strong></div>
                                                     <a href="https://www.facebook.com/goodfirms" target="_blank">
                                                         <img src="{{ asset_url('static/img/mail-facebook.png', true) }}" width="36" height="34" />
                                                     </a>

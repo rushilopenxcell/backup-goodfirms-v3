@@ -19,7 +19,7 @@
             </div>
             <div class="page-introduction">
                 <h1 itemprop="name">Press Releases & News</h1>
-                <p>Explore Press Releases & the Latest News Stories From GoodFirms</p>
+                <p>Explore Press Releases & the Latest News Stories From Goodfirms</p>
             </div>
         </div>
     </section>

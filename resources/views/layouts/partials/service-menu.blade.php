@@ -1,5 +1,5 @@
 <ul class="left-submenu category-menu-list" id="service-category-menu">
-    <li class="category-menu">
+    <li class="category-menu service-category-menu active-menu">
         <button type="button" name="Software Development" class="service-title">Software Development</button>
         <div class="mega-sub-menu">
             <ul>
@@ -14,6 +14,7 @@
                 <li><a href="{{ url('directory/frameworks/top-software-development-companies/net') }}">.Net Development</a></li>
                 <li><a href="{{ url('software-testing-companies') }}">Software Testing</a></li>
             </ul>
+            <a href="{{route('serviceDirectory')}}" class="explore-all-link">Explore all categories</a>
         </div>
     </li>
     <li class="category-menu">
@@ -31,6 +32,7 @@
                 <li><a href="{{ url('ecommerce-development-companies/shopify') }}">Shopify Development</a></li>
                 <li><a href="{{ url('ecommerce-development-companies/woocommerce') }}">WooCommerce Development</a></li>
             </ul>
+            <a href="{{route('serviceDirectory')}}" class="explore-all-link">Explore all categories</a>
         </div>
     </li>
     <li class="category-menu">
@@ -48,6 +50,7 @@
                 <li><a href="{{ url('directory/services/top-web-design-companies/print') }}">Print Design</a></li>
                 <li><a href="{{ url('animation-multimedia') }}">Animation & Multimedia</a></li>
             </ul>
+            <a href="{{route('serviceDirectory')}}" class="explore-all-link">Explore all categories</a>
         </div>
     </li>
     <li class="category-menu">
@@ -65,6 +68,7 @@
                 <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/market-research') }}">Market Research</a></li>
                 <li><a href="{{ url('directory/marketing-services/top-digital-marketing-companies/influencer') }}">Influencer Marketing</a></li>
             </ul>
+            <a href="{{route('serviceDirectory')}}" class="explore-all-link">Explore all categories</a>
         </div>
     </li>
     <li class="category-menu">
@@ -81,6 +85,7 @@
                 <li><a href="{{ url('artificial-intelligence/chatgpt-development') }}">ChatGPT Development</a></li>
                 <li><a href="{{ url('metaverse-development') }}">Metaverse Development</a></li>
             </ul>
+            <a href="{{route('serviceDirectory')}}" class="explore-all-link">Explore all categories</a>
         </div>
     </li>
     <li class="category-menu">
@@ -98,9 +103,7 @@
                 <li><a href="{{ url('translation-services-companies') }}">Translation Services</a></li>
                 <li><a href="{{ url('supply-chain-logistics-companies') }}">Supply Chain & Logistics</a></li>
             </ul>
+            <a href="{{route('serviceDirectory')}}" class="explore-all-link">Explore all categories</a>
         </div>
-    </li>
-    <li class="menu-browse-all category-menu">
-        <a href="{{route('serviceDirectory')}}" class="browse-all-menu-link">Browse all categories</a>
     </li>
 </ul>

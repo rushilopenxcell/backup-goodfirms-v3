@@ -5,7 +5,7 @@
             <button type="button" class="service-selection-btn">
                 <span class="selection-label">{{ $services->first()->category->name }}</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="10" height="11" fill="none">
-                    <path d="M1.928 3.023l-.952.952 4 4 4-4-.952-.952-3.048 3.048-3.048-3.048z" fill="#3a7af3"/>
+                    <path d="M1.928 3.023l-.952.952 4 4 4-4-.952-.952-3.048 3.048-3.048-3.048z" fill="#C5A063"/>
                 </svg>
             </button>
             <div class="services-list-scroll">
@@ -41,7 +41,7 @@
 @php
     $clients = $company->getAttribute('clients');
     $industries = $company->getAttribute('industries');
-    $emptyMessage = $company->company_name . ', ' . ((!empty($company->founded_year)) ? 'founded in ' . $company->founded_year . ', ' : '') . 'is backed by a professional team of ' . $company->total_employees . ' employees, ' . (($company->hourly_rate !== 'NA') ? ' offering services at ' . $company->hourly_rate . '/hour,' : '') . ' and has ' . $company->total_reviews . ' ' . \Illuminate\Support\Str::plural('review', $company->total_reviews) . ' and ' . $company->total_portfolio . ' case studies posted on GoodFirms.';
+    $emptyMessage = $company->company_name . ', ' . ((!empty($company->founded_year)) ? 'founded in ' . $company->founded_year . ', ' : '') . 'is backed by a professional team of ' . $company->total_employees . ' employees, ' . (($company->hourly_rate !== 'NA') ? ' offering services at ' . $company->hourly_rate . '/hour,' : '') . ' and has ' . $company->total_reviews . ' ' . \Illuminate\Support\Str::plural('review', $company->total_reviews) . ' and ' . $company->total_portfolio . ' case studies posted on Goodfirms.';
 
     if(is_null($clients)) {
         $clients = collect();
@@ -140,7 +140,7 @@
                     }],
                     legend: {
                         itemStyle: {
-                            color: '#7F8BA5',
+                            color: '#444B55',
                             fontWeight: 'normal',
                             fontSize: '15px',
                             textOverflow: "unset",
@@ -282,7 +282,7 @@
                 }],
                 legend: {
                     itemStyle: {
-                        color: '#7F8BA5',
+                        color: '#444B55',
                         fontWeight: 'normal',
                         fontSize: '15px',
                         borderRadius: 5,
@@ -389,7 +389,7 @@
                 }],
                 legend: {
                     itemStyle: {
-                        color: '#7F8BA5',
+                        color: '#444B55',
                         fontWeight: 'normal',
                         fontSize: '15px',
                         textOverflow: "unset",

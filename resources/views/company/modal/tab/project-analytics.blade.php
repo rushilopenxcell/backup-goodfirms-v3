@@ -21,7 +21,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none">
                 <path d="M.5 7a6.5 6.5 0 1 1 13 0 6.5 6.5 0 1 1-13 0z" stroke="#7f8ba5"/>
                 <path d="M7 3.5c.483 0 .875.392.875.875S7.483 5.25 7 5.25s-.875-.391-.875-.875S6.516 3.5 7 3.5zm1.094 7H7 5.906c-.361 0-.656-.293-.656-.656s.294-.656.656-.656h.438v-1.75h-.219c-.362 0-.656-.294-.656-.656a.66.66 0 0 1 .656-.656H7c.362 0 .656.294.656.656v2.406h.438c.362 0 .656.294.656.656s-.293.656-.656.656z" fill="#7f8ba5"/>
-            </svg>This information is based on data submitted on GoodFirms.
+            </svg>This information is based on data submitted on Goodfirms.
         </span>
     <script type="text/javascript">
         $(function () {
@@ -65,7 +65,7 @@
                         }],
                         legend: {
                             itemStyle: {
-                                color: '#7F8BA5',
+                                color: '#444B55',
                                 fontWeight: 'normal',
                                 fontSize: '15px'
                             },
@@ -134,7 +134,7 @@
                         }],
                         legend: {
                             itemStyle: {
-                                color: '#7F8BA5',
+                                color: '#444B55',
                                 fontWeight: 'normal',
                                 fontSize: '15px'
                             },
@@ -202,7 +202,7 @@
                         }],
                         legend: {
                             itemStyle: {
-                                color: '#7F8BA5',
+                                color: '#444B55',
                                 fontWeight: 'normal',
                                 fontSize: '15px'
                             },

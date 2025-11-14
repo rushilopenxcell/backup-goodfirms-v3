@@ -202,6 +202,24 @@ class UsersFocus extends App
                 }
 
                 return $query;
+            })
+            ->when(request()?->query('client_type'), function ($query) {
+
+                $clientTypeCondition = ServiceFilters::getOptimizeSelectedFilters('client_type', true);
+                if (!empty($clientTypeCondition)) {
+
+                    $filterClientCondition = array_slice($clientTypeCondition, 0, 3, true);
+                    foreach ($filterClientCondition as $iKey => $indId) {
+                        $query->rightJoin('company_clients AS CC' . $iKey, function ($join) use ($iKey, $indId) {
+                            $join->on('CC' . $iKey . '.company_profile_id', '=', 'users_foci.company_profile_id')
+                                ->where([
+                                    ['CC' . $iKey . '.'.$indId, '>', 0],
+                                ]);
+                        });
+                    }
+                }
+
+                return $query;
             });
     }
 
@@ -293,6 +311,14 @@ class UsersFocus extends App
 //                        ]);
 //                });
 //            })
+            ->when(
+                    (request()?->query('sort_by') === 'reviews' || request()?->query('sort_by') === 'rating'),
+                    function ($query) {
+                        return $query->leftJoin('average_reviews', function ($join) {
+                            $join->on('average_reviews.company_profile_id', '=', 'users_foci.company_profile_id');
+                        });
+
+                })
             ->locationQuery($queryParameter)
             ->filterQuery($queryParameter);
     }
@@ -369,6 +395,14 @@ class UsersFocus extends App
 //                        ]);
 //                });
 //            })
+            ->when(
+                    (request()?->query('sort_by') === 'reviews' || request()?->query('sort_by') === 'rating'),
+                    function ($query) {
+                        return $query->leftJoin('average_reviews', function ($join) {
+                            $join->on('average_reviews.company_profile_id', '=', 'users_foci.company_profile_id');
+                    });
+
+                })
             ->locationQuery($queryParameter)
             ->filterQuery($queryParameter);
     }
@@ -442,13 +476,31 @@ class UsersFocus extends App
                         ['company_industries.industry_id', $industryId]
                     ]);
             })
-            ->leftJoin('industry_custom_ranks', static function ($join) use ($categoryId, $industryId) {
-                $join->on('industry_custom_ranks.company_profile_id', '=', 'users_foci.company_profile_id')
-                    ->where([
-                        ['industry_custom_ranks.category_id', $categoryId],
-                        ['industry_custom_ranks.industry_id', $industryId]
-                    ]);
+//            ->leftJoin('industry_custom_ranks', static function ($join) use ($categoryId, $industryId) {
+//                $join->on('industry_custom_ranks.company_profile_id', '=', 'users_foci.company_profile_id')
+//                    ->where([
+//                        ['industry_custom_ranks.category_id', $categoryId],
+//                        ['industry_custom_ranks.industry_id', $industryId]
+//                    ]);
+//            })
+            ->when(
+                (request()?->query('sort_by') !== 'reviews' && request()?->query('sort_by') !== 'rating'), static function ($query) use ($categoryId, $industryId) {
+                return $query->leftJoin('industry_custom_ranks', static function ($join) use ($categoryId, $industryId) {
+                    $join->on('industry_custom_ranks.company_profile_id', '=', 'users_foci.company_profile_id')
+                        ->where([
+                            ['industry_custom_ranks.category_id', $categoryId],
+                            ['industry_custom_ranks.industry_id', $industryId]
+                        ]);
+                });
             })
+            ->when(
+                (request()?->query('sort_by') === 'reviews' || request()?->query('sort_by') === 'rating'),
+                function ($query) {
+                    return $query->leftJoin('average_reviews', function ($join) {
+                        $join->on('average_reviews.company_profile_id', '=', 'users_foci.company_profile_id');
+                    });
+
+                })
 
 //            ->leftJoin('company_sponsor_categories', static function ($join) use ($categoryId,$industryId) {
 //                $join->on('company_sponsor_categories.company_profile_id', '=', 'users_foci.company_profile_id')

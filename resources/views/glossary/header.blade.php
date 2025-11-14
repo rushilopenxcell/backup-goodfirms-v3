@@ -1,10 +1,10 @@
 @section('glossaryHeader')
     <section class="listHeader">
         <div class="container">
-            <h1>GoodFirms Glossary</h1>
+            <h1>Goodfirms Glossary</h1>
             <div class="glossary-search-box">
                 <form role="search" method="get" id="glossarySearch" action="{{ route('glossary') }}">
-                    <input type="text" placeholder="Search in GoodFirms Glossary" name="s" class="hunt" value="{{ request()->input('s', '') }}">
+                    <input type="text" placeholder="Search in Goodfirms Glossary" name="s" class="hunt" value="{{ request()->input('s', '') }}">
                 </form>
             </div>
         </div>

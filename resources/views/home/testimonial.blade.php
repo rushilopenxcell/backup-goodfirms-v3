@@ -4,7 +4,7 @@
             <div class="testimonial-container">
                 <div class="testimonial-control">
                     <div class="testimonial-head">
-                        <h2>Users call us responsible…</h2>
+                        <h2>Stories Of Trust & Success</h2>
                         <p class="gray">Here are a few testimonials to why we are the most admired B2B marketplace.</p>
                     </div>
                     <div id="controls">
@@ -14,59 +14,69 @@
                 <div class="testimonial-list" >
                     <div id="testimonialWrap">
                         <div class="single-testimonial">
-                            <div class="testimonial-image">
-                                <img property="image" alt="Ran Blayer" src="" data-src="https://assets.goodfirms.co/static/img/ran-blayer.png"
-                                     loading="lazy" class="lazy" width="348" height="208"/>
-                            </div>
                             <figure>
-                                <q>
-                                    GoodFirms is a great place mainly for agencies to find authentic client reviews and business partners, get targeted traffic and approaches from clients, and support their reputations.
-                                </q>
-                                <p>
-                                    <cite class="author">Ran Blayer</cite><cite class="company">CEO, Percepto</cite>
-                                </p>
+                                <q>Goodfirms has played a pivotal role in elevating AgileTech Vietnam's visibility in the competitive digital services market. By featuring our company on their respected platform, Goodfirms has helped us reach a wider audience of potential clients who value quality and reliability. The detailed reviews and ratings on Goodfirms provide prospective clients with a transparent view of our capabilities and successes, fostering trust even before the first conversation. This increased exposure has not only brought us more business opportunities but also reinforced our reputation as a leading provider of innovative tech solutions. We appreciate the value Goodfirms adds to our marketing efforts and look forward to continuing our partnership.</q>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-image">
+                                        <img alt="Nguyen Manh Thang" src="https://assets.goodfirms.co/static/ceo-agiletech-vietnam.jpg" loading="lazy" width="48" height="48"/>
+                                    </div>
+                                    <p><cite class="author">Nguyen Manh Thang</cite><cite class="company">CEO, AgileTech Vietnam</cite></p>
+                                </div>
                             </figure>
                         </div>
                         <div class="single-testimonial">
-                            <div class="testimonial-image">
-                                <img property="image" alt="Katya Vakulenko" src="" data-src="https://assets.goodfirms.co/static/img/katya-vakulenko.png"
-                                     loading="lazy" class="lazy" width="348" height="208"/>
-                            </div>
                             <figure>
-                                <q>
-                                    GoodFirms provides a valuable channel for business to not only establish a positive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.
-                                </q>
-                                <p>
-                                    <cite class="author">Katya Vakulenko</cite><cite class="company">Founder & CEO, Soup Agency</cite>
-                                </p>
+                                <q>I’d say Goodfirms has been exceptional in bridging the gap between potential clients and companies like ours. Platforms like such add credibility to a business and provide assurance to the visitor (or a potential client) about the authenticity and capabilities of the service provider. Keep up the good work, guys!</q>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-image">
+                                        <img alt="Assim Gupta" src="https://assets.goodfirms.co/static/ceo-closeloop-technologies.jpg" loading="lazy" width="48" height="48"/>
+                                    </div>
+                                    <p><cite class="author">Assim Gupta</cite><cite class="company">CEO, Closeloop Technologies</cite></p>
+                                </div>
                             </figure>
                         </div>
                         <div class="single-testimonial">
-                            <div class="testimonial-image">
-                                <img property="image" alt="Yashu Kapila" src="" data-src="https://assets.goodfirms.co/static/img/yashu-kapila.png"
-                                     loading="lazy" class="lazy" width="348" height="208"/>
-                            </div>
                             <figure>
-                                <q>
-                                    I think GoodFirms has always been a source of trust for any person or organization Fortunately, GoodFirms has always been there to recognize all those efforts and help us take to the masses, bringing us exposure in terms of better business opportunities.
-                                </q>
-                                <p>
-                                    <cite class="author">Yashu Kapila</cite><cite class="company">CEO Bugraptors</cite>
-                                </p>
+                                <q>Goodfirms has been a great inbound lead source for Labrys. We are very happy with our decision to list on Goodfirms.</q>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-image">
+                                        <img  alt="Lachlan Feeny" src="https://assets.goodfirms.co/static/ceo-labrys.jpg" loading="lazy" width="48" height="48"/>
+                                    </div>
+                                    <p><cite class="author">Lachlan Feeny</cite><cite class="company">CEO, Labrys</cite></p>
+                                </div>
                             </figure>
                         </div>
                         <div class="single-testimonial">
-                            <div class="testimonial-image">
-                                <img property="image" alt="Michael Atkinson" src="" data-src="https://assets.goodfirms.co/static/img/michael-atkinson.png"
-                                     loading="lazy" class="lazy" width="348" height="208"/>
-                            </div>
                             <figure>
-                                <q>
-                                    GoodFirms has been instrumental in helping us clarify our offerings, unique selling propositions, corporate culture, and success stories. The leading IT Review and Rating agency has given our potential prospects a viable platform to connect with us quickly and easily.
-                                </q>
-                                <p>
-                                    <cite class="author">Michael Atkinson</cite><cite class="company">AVP, Aspired</cite>
-                                </p>
+                                <q>The Goodfirms platform provides us with a reputable space to showcase our services, expertise, and client testimonials, boosting our exposure to prospective clients. In addition, having a detailed portfolio and verified reviews on our profile helps build trust in our capabilities with potential customers even before they contact us.</q>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-image">
+                                        <img  alt="Dror Har" src="https://assets.goodfirms.co/static/ceo-globaldev.jpg" loading="lazy"  width="48" height="48"/>
+                                    </div>
+                                    <p><cite class="author">Dror Har</cite><cite class="company">CEO, Globaldev</cite></p>
+                                </div>
+                            </figure>
+                        </div>
+                        <div class="single-testimonial">
+                            <figure>
+                                <q>I believe Goodfirms has performed fairly well. We at TRIARE consider it to be among the leading platforms that feature global software development talent.</q>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-image">
+                                        <img alt="Boris Abazher" src="https://assets.goodfirms.co/static/ceo-triare.jpg" loading="lazy" width="48" height="48"/>
+                                    </div>
+                                    <p><cite class="author">Boris Abazher</cite><cite class="company">CEO, TRIARE</cite></p>
+                                </div>
+                            </figure>
+                        </div>
+                        <div class="single-testimonial">
+                            <figure>
+                                <q> Goodfirms provides a valuable channel for business to not only establish a positive image but also connect with potential clients and partners. It is always invaluable to have a reputable online presence to establish credibility.</q>
+                                <div class="testimonial-author">
+                                    <div class="testimonial-image">
+                                        <img alt="Katya Vakulenko" src="https://assets.goodfirms.co/static/ceo-soup-agency.jpg" loading="lazy" width="48" height="48"/>
+                                    </div>
+                                    <p><cite class="author">Katya Vakulenko</cite><cite class="company">Founder & CEO, Soup Agency</cite></p>
+                                </div>
                             </figure>
                         </div>
                     </div>
@@ -97,10 +107,19 @@
             divWrapper.style.transform = `translateX(-${currentIndex * divWidth}px)`;
         }
         nextButton.addEventListener('click', () => {
-            if (currentIndex < swipeDivs.length - 2) { // Adjusted for showing 2 divs
+            showDivs = 2;
+            if ($(window).width() < 768){
+                showDivs = 1;
+            }
+            if (currentIndex < swipeDivs.length - showDivs) { // Adjusted for showing 2 divs
                 currentIndex++;
                 updateDivPosition();
-                if(currentIndex === 2)
+                screenBasedIndex = 4;
+                if ($(window).width() < 768){
+                    screenBasedIndex = 5;
+                }
+
+                if(currentIndex === screenBasedIndex)
                     $('button#next').prop('disabled', true);
                 else
                     $('button#prev').prop('disabled', false);

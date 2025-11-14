@@ -69,7 +69,7 @@ class SoftwareController extends Controller
             'reviewsSoftwareIds' => $reviewsSoftwareIds
         ] = $this->getReviews($software);
 
-        $metaTitle = $software['name'] . " Reviews & Pricing " . date("Y")." | GoodFirms";
+        $metaTitle = $software['name'] . " Reviews & Pricing " . date("Y")." | Goodfirms";
         $metaDescription = substr(strip_tags($software['summary']), 0, 160);
 
         if(request()->ajax()) {
