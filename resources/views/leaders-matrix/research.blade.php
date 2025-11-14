@@ -36,17 +36,12 @@
                                                 <a class="visit-profile" href="{{ route('company.profile', $company->slug) }}" target="_blank">{{ $company->company_name }}</a>
                                             </h3>
                                             <div class="tagline">{{ $company->tagline }}</div>
-                                            <div class="review-link-wrapper">
+                                            <div class="review-link-wrapper firm-rating">
+                                                <span class="rating-number">{{ number_format($company->final_average_rating, 1, '.', '') }}</span>
+                                                <span class="rating-star-container-base"><span class="rating-star-container"  style="width:{{ (number_format($company->final_average_rating, 1, '.', '')*100)/5 }}%"></span></span>
+                                                <span class="bar"></span>
                                                 <a target="_blank" href="{{ route('company.profile', $company->slug) }}#reviews" title="Review count of {{ $company->company_name }}" class="visit-profile">
-                                                    <span class="star-container">
-                                                        <span class="profile-star"></span>
-                                                        <span class="fstar" style="width:{{ (number_format($company->final_average_rating, 1, '.', '')*100)/5 }}%"></span>
-                                                    </span>
-                                                    <span class="review-rating">
-                                                        {{ number_format($company->final_average_rating, 1, '.', '') }}
-                                                        <span class="review-count">{{ $company->total_reviews }} {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }}</span>
-                                                    </span>
-                                                </a>
+                                                    {{ $company->total_reviews }} {{ \Illuminate\Support\Str::plural('Review', $company->total_reviews) }}</a>
                                             </div>
                                         </div>
                                         <a class="visit-website web-url list-blue-link" rel="nofollow" target="_blank" href="{{ $company->website }}">Visit website</a>

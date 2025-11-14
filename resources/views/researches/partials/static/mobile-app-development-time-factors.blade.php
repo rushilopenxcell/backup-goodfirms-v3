@@ -22,7 +22,7 @@
                         One of the most common questions that we often come across while growing in the mobile space is “How much does it cost to develop a mobile application?” The next thought doing rounds in the mind of the entrepreneurs is <span class="weight400">what is the average time to develop an app</span>. Would the process be complicated or would the app be ready to be published in the app store on time are some the concerns related to the development of a mobile application.
                     </p>
                     <p>
-                        To give an in-depth view of the factors that affect the development of a mobile application, GoodFirms conducted a research study to identify the key factors determining the time frame for developing a mobile application.
+                        To give an in-depth view of the factors that affect the development of a mobile application, Goodfirms conducted a research study to identify the key factors determining the time frame for developing a mobile application.
                     </p>
                 </div>
                 <div class="sections-main-title padding-top clear">
@@ -170,7 +170,7 @@
                 <div class="padding-top">
                     <h3>Conclusion</h3>
                     <p>
-                        Each of the above mentioned parameters are imperative to understand how long it takes for a mobile app to hit the market and be user ready. Mix of right focussed criterion would enable you to achieve the business objective at the right time with least hiccups. When developing a mobile app, along with an evaluation of requirements in terms of the platforms, features, and potential of the app one of the many things to consider is the budget and time to develop it. Learn more about the <a href="{{ url('/resources/mobile-app-development-cost-factors') }}">factors affecting the cost of developing a mobile application</a> in GoodFirms’ survey.
+                        Each of the above mentioned parameters are imperative to understand how long it takes for a mobile app to hit the market and be user ready. Mix of right focussed criterion would enable you to achieve the business objective at the right time with least hiccups. When developing a mobile app, along with an evaluation of requirements in terms of the platforms, features, and potential of the app one of the many things to consider is the budget and time to develop it. Learn more about the <a href="{{ url('/resources/mobile-app-development-cost-factors') }}">factors affecting the cost of developing a mobile application</a> in Goodfirms’ survey.
                     </p>
                 </div>
             </div>

@@ -288,18 +288,18 @@ class Software extends MongoApp
         return $softwares;
     }
 
-    public static function getSoftwareListByCategory(): array
+    public static function getSoftwareListByCategory(): object
     {
-        $normalSoftwareIds = config('global.static_software_url');
-        //dd($normalSoftwareIds);
-        $normalSoftwareIds = data_get($normalSoftwareIds, '*.list.*');
+//        $normalSoftwareIds = config('global.static_software_url');
+//        $normalSoftwareIds = data_get($normalSoftwareIds, '*.list.*');
+        $normalSoftwareIds = config('global.home_software_list');
 
-        $software = self::whereIn('id',$normalSoftwareIds)
-            ->get(['id','slug','name','total_reviews','average'])->toArray();
+        return self::whereIn('id',$normalSoftwareIds)
+            ->get(['id','slug','name','total_reviews','average','pricing_plan','package','trial','trial_period','is_featured','is_sponsored','logo','listing_logo','website']);
 
-        return Arr::mapWithKeys($software, function (array $item, int $key) {
-            return [$item['id'] => $item];
-        });
+//        return Arr::mapWithKeys($software, function (array $item, int $key) {
+//             [$item['id'] => $item];
+//        });
     }
 
     public static function getInterview(string $softwareId = '')

@@ -59,8 +59,8 @@ class ReviewSubmitted extends Notification
 
 
         return (new MailMessage())
-            ->from($adminEmail, 'GoodFirms Reviews')
-            ->subject('Thank you for submitting your review at GoodFirms!')
+            ->from($adminEmail, 'Goodfirms Reviews')
+            ->subject('Thank you for submitting your review at Goodfirms!')
             ->view('emails.user.review-submitted', ['name' => $this->review->client_name, 'organization' => $organization, 'slug' => $slug]);
     }
 }

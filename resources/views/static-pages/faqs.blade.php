@@ -82,7 +82,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">What is GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">What is Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -95,7 +95,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms is your trusted B2B review and rating platform, featuring hand picked lists of top companies backed by verified reviews from real users. We believe in empowering users to find the right partner based on client reviews and unbiased research. Millions of users trust GoodFirms to help them make the best partnership decisions.
+                                                <p>Goodfirms is your trusted B2B review and rating platform, featuring hand picked lists of top companies backed by verified reviews from real users. We believe in empowering users to find the right partner based on client reviews and unbiased research. Millions of users trust Goodfirms to help them make the best partnership decisions.
                                                 </p>
                                             </div>
                                         </div>
@@ -105,7 +105,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Is GoodFirms free?</span>
+                                                <span class="faq-questions-title" itemprop="name">Is Goodfirms free?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -118,7 +118,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>Yes, GoodFirms is a free platform where users can browse and choose top companies or software in various domains. With GoodFirms, businesses can create a free profile to showcase their portfolio, reviews and ratings.
+                                                <p>Yes, Goodfirms is a free platform where users can browse and choose top companies or software in various domains. With Goodfirms, businesses can create a free profile to showcase their portfolio, reviews and ratings.
                                                 </p>
                                             </div>
                                         </div>
@@ -128,7 +128,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Why trust GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">Why trust Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -141,7 +141,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms is a trusted B2B reviews and ratings platform featuring 130,000+ companies & software, 60,000+ verified
+                                                <p>Goodfirms is a trusted B2B reviews and ratings platform featuring 130,000+ companies & software, 60,000+ verified
                                                     reviews, 2500+ validated surveys and resources. We have our own <a
                                                         href="{{ route('static.research-methodology') }}"
                                                         target="_blank">research process</a> to calculate the merit of a
@@ -158,7 +158,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How does GoodFirms help users/clients/businesses looking out to hire IT companies?</span>
+                                                <span class="faq-questions-title" itemprop="name">How does Goodfirms help users/clients/businesses looking out to hire IT companies?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -171,7 +171,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms simplifies the task of finding the best IT company and software solutions for your business by ranking them based on an unbiased and accurate research methodology. Buyers can browse categories, compare prices and read verified reviews to make informed decisions.
+                                                <p>Goodfirms simplifies the task of finding the best IT company and software solutions for your business by ranking them based on an unbiased and accurate research methodology. Buyers can browse categories, compare prices and read verified reviews to make informed decisions.
                                                 </p>
                                             </div>
                                         </div>
@@ -181,7 +181,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How can IT companies or software products leverage GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">How can IT companies or software products leverage Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -194,7 +194,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>GoodFirms offers various features such as authentic client reviews, trusted ratings, and verified insights that service providers can use to boost their credibility, visibility, and reach the right audience for lead conversion. By <a href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login') . '?next=' . urlencode(url()->current())  }}" target="_blank">registering on GoodFirms</a>, companies can increase their market share, user acquisition, and brand visibility, resulting in increased sales and revenue.
+                                                <p>Goodfirms offers various features such as authentic client reviews, trusted ratings, and verified insights that service providers can use to boost their credibility, visibility, and reach the right audience for lead conversion. By <a href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login') . '?next=' . urlencode(url()->current())  }}" target="_blank">registering on Goodfirms</a>, companies can increase their market share, user acquisition, and brand visibility, resulting in increased sales and revenue.
 
                                                 </p>
                                             </div>
@@ -205,7 +205,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How is GoodFirms different from other listing platforms?</span>
+                                                <span class="faq-questions-title" itemprop="name">How is Goodfirms different from other listing platforms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -226,7 +226,7 @@
                                                     </li>
                                                     <li>In-depth Research: We research each listed company and analyse their expertise, experience, and market presence. This ensures that businesses get a thorough understanding of each service provider's capabilities.
                                                     </li>
-                                                    <li>Free and Transparent: GoodFirms is a completely free platform, and all information is transparently available to users. We don't have any hidden fees or biases.
+                                                    <li>Free and Transparent: Goodfirms is a completely free platform, and all information is transparently available to users. We don't have any hidden fees or biases.
                                                     </li>
                                                 </ul>
                                             </div>
@@ -253,8 +253,8 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>The term get listed refers to getting your company/software registered on GoodFirms. By registering your vendor profile on GoodFirms, your company/software will be added to our lists of relevant companies/software of the same category (internally referred to as ‘directories’).</p>
-                                                <p>You can learn more about getting listed on GoodFirms on our <a href="{{ route('static.vendors') }}"> Why Get Listed </a> page. Getting listed allows service providers to create a company/software profile on GoodFirms, which  involves providing basic information about your business (Name, services offered, location, and other details). Once the profile is verified and approved by our team, it becomes visible on our website across relevant directories.</p>
+                                                <p>The term get listed refers to getting your company/software registered on Goodfirms. By registering your vendor profile on Goodfirms, your company/software will be added to our lists of relevant companies/software of the same category (internally referred to as ‘directories’).</p>
+                                                <p>You can learn more about getting listed on Goodfirms on our <a href="{{ route('static.vendors') }}"> Why Get Listed </a> page. Getting listed allows service providers to create a company/software profile on Goodfirms, which  involves providing basic information about your business (Name, services offered, location, and other details). Once the profile is verified and approved by our team, it becomes visible on our website across relevant directories.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -263,7 +263,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Who can get listed on GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">Who can get listed on Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -276,7 +276,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>Since GoodFirms is a B2B review and rating platform, any business offering B2B services in a variety of sectors, including IT, marketing, design, development and business services is eligible to get listed on GoodFirms.  This includes small, mid-size, and large enterprises, startups, and agencies. Businesses undergo a rigorous verification process before getting listed on our platform and only the ones that meet our high review standards get onboard.</p>
+                                                <p>Since Goodfirms is a B2B review and rating platform, any business offering B2B services in a variety of sectors, including IT, marketing, design, development and business services is eligible to get listed on Goodfirms.  This includes small, mid-size, and large enterprises, startups, and agencies. Businesses undergo a rigorous verification process before getting listed on our platform and only the ones that meet our high review standards get onboard.</p>
                                             </div>
                                         </div>
                                     </details>
@@ -342,7 +342,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>To move up the directory lists without a sponsorship plan, we recommend that you focus on building your presence on GoodFirms by adding more reviews and portfolios to your GoodFirms profile. By doing so, you can showcase your expertise and capabilities to potential clients and demonstrate your track record of delivering successful projects.</p>
+                                                <p>To move up the directory lists without a sponsorship plan, we recommend that you focus on building your presence on Goodfirms by adding more reviews and portfolios to your Goodfirms profile. By doing so, you can showcase your expertise and capabilities to potential clients and demonstrate your track record of delivering successful projects.</p>
                                                 <p>It is also important to regularly update your profile with relevant information and highlight your key differentiators to stand out from your competitors.</p>
                                             </div>
                                         </div>
@@ -352,7 +352,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How to become a ‘Featured Partner’ on GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">How to become a ‘Featured Partner’ on Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -365,17 +365,17 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
-                                                <p>To become a Featured Partner on GoodFirms, you can follow these simple steps:</p>
+                                                <p>To become a Featured Partner on Goodfirms, you can follow these simple steps:</p>
                                                 <ul>
                                                     <li>Visit the <a href="{{ route('static.build-your-profile') }}"
-                                                                     target="_blank">Build Your Profile</a> page on GoodFirms.
+                                                                     target="_blank">Build Your Profile</a> page on Goodfirms.
                                                     </li>
                                                     <li>Choose the ‘Featured Partner’ tab.</li>
                                                     <li>Click on the ‘Get Featured’ button and you’ll be prompted to open your e-mail client.</li>
                                                     <li>Drop us a request to become a featured partner and our team will get back to you with further details.
                                                     </li>
                                                 </ul>
-                                                <p class="padding-top-10">That's it! becoming a Featured Partner is a free and an easy way to increase your company's visibility on GoodFirms.
+                                                <p class="padding-top-10">That's it! becoming a Featured Partner is a free and an easy way to increase your company's visibility on Goodfirms.
                                                 </p>
                                             </div>
                                         </div>
@@ -401,11 +401,11 @@
                                                 <ul>
                                                     <li>Get access to higher positions in the directory listing, which can help increase your visibility and attract more potential clients.
                                                     </li>
-                                                    <li>Get a GoodFirms badge that provides your company with special recognition in the market, helping you build your trust and reputation.
+                                                    <li>Get a Goodfirms badge that provides your company with special recognition in the market, helping you build your trust and reputation.
                                                     </li>
                                                     <li>Get access to our latest research and market insights.
                                                     </li>
-                                                    <li>You will also have the opportunity to participate in GoodFirms' research, which can help increase your visibility and establish you as an expert in the industry.
+                                                    <li>You will also have the opportunity to participate in Goodfirms' research, which can help increase your visibility and establish you as an expert in the industry.
                                                     </li>
                                                 </ul>
                                             </div>
@@ -430,10 +430,10 @@
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
                                                 <h4>Free Member</h4>
-                                                <p>This membership gives you access to a full company or software profile on GoodFirms, along with your ratings and reviews. You might also receive a mention in our Leaders Matrix if your company meets the necessary requirements.</p>
+                                                <p>This membership gives you access to a full company or software profile on Goodfirms, along with your ratings and reviews. You might also receive a mention in our Leaders Matrix if your company meets the necessary requirements.</p>
 
                                                 <h4>Featured Partner</h4>
-                                                <p>As a Featured Partner, you get all the advantages of a Free Member as well as extra benefits like improved listing positions in directories, a GoodFirms badge for your website, and to be on various GoodFirms initiatives.</p>
+                                                <p>As a Featured Partner, you get all the advantages of a Free Member as well as extra benefits like improved listing positions in directories, a Goodfirms badge for your website, and to be on various Goodfirms initiatives.</p>
 
                                                 <h4>Sponsor</h4>
                                                 <p> As a Sponsor, you have all the privileges of a Free Member and a Featured Partner, plus top positions across relevant directory listings above the Featured Partners and many more benefits.</p>
@@ -449,7 +449,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How can I claim my company/software profile on GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">How can I claim my company/software profile on Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -466,10 +466,10 @@
                                              itemtype="http://schema.org/Answer">
                                             <div itemprop="text">
                                                 <ul>
-                                                    <li>Head over to your business’ profile on GoodFirms and fill out the ‘Request Claim’ form at the bottom of the page.</li>
+                                                    <li>Head over to your business’ profile on Goodfirms and fill out the ‘Request Claim’ form at the bottom of the page.</li>
                                                     <li>Our representative will get in touch with you, verify your details and grant you access to your profile.</li>
                                                 </ul>
-                                                <p>By claiming access to your profile, you will be able to manage your profile, update your information, respond to reviews, and make other changes as needed. By owning your profile, you can ensure that your company or software is accurately represented on GoodFirms and make the most out of the platform's features.
+                                                <p>By claiming access to your profile, you will be able to manage your profile, update your information, respond to reviews, and make other changes as needed. By owning your profile, you can ensure that your company or software is accurately represented on Goodfirms and make the most out of the platform's features.
                                                 </p>
                                             </div>
                                         </div>
@@ -495,7 +495,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>If you want to give a new team member ownership of your business or software profile on GoodFirms</p>
+                                            <div itemprop="text"><p>If you want to give a new team member ownership of your business or software profile on Goodfirms</p>
                                                 <ul>
                                                     <li>
                                                         Send an email to <a
@@ -516,7 +516,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Can I remove my company/software profile from GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">Can I remove my company/software profile from Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -531,7 +531,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Yes, you can remove your company or software profile from GoodFirms if there has been no activity on your profile. However, if there has been any client engagement, such as receiving verified reviews and ratings, we are obligated to keep the profile on display as a B2B reviews and ratings platform. </p>
+                                            <div itemprop="text"><p>Yes, you can remove your company or software profile from Goodfirms if there has been no activity on your profile. However, if there has been any client engagement, such as receiving verified reviews and ratings, we are obligated to keep the profile on display as a B2B reviews and ratings platform. </p>
                                                 <p>For profile deletion related queries you can drop us a mail at <a
                                                         href="mailto:info@goodfirms.co?Subject=Remove%20Goodfirms%20Profile">info@goodfirms.co</a>. Our representative will assist you with the process.</p></div>
                                         </div>
@@ -545,7 +545,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How can my clients leave reviews on my GoodFirms profile?</span>
+                                                <span class="faq-questions-title" itemprop="name">How can my clients leave reviews on my Goodfirms profile?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -592,7 +592,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Businesses with more reviews and good ratings are more likely to be ranked higher in search results on GoodFirms, we place significant emphasis on the quantity and quality of reviews.</p></div>
+                                            <div itemprop="text"><p>Businesses with more reviews and good ratings are more likely to be ranked higher in search results on Goodfirms, we place significant emphasis on the quantity and quality of reviews.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -601,7 +601,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How does GoodFirms verify the reviews?</span>
+                                                <span class="faq-questions-title" itemprop="name">How does Goodfirms verify the reviews?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -616,7 +616,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>All reviews on GoodFirms are verified for their authenticity and quality. We require all reviewers to submit their linkedin profiles or company email addresses, which are verified by us before publishing reviews.</p></div>
+                                            <div itemprop="text"><p>All reviews on Goodfirms are verified for their authenticity and quality. We require all reviewers to submit their linkedin profiles or company email addresses, which are verified by us before publishing reviews.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -625,7 +625,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">My client doesn’t have a LinkedIn account. How can they review my company/software on GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">My client doesn’t have a LinkedIn account. How can they review my company/software on Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -664,13 +664,13 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>Yes,  you can edit your review on GoodFirms if it has not been published on the company or software profile and the status of your review shows as ‘pending’ in your user account. <br>Just follow this navigation: <span
+                                            <div itemprop="text"><p>Yes,  you can edit your review on Goodfirms if it has not been published on the company or software profile and the status of your review shows as ‘pending’ in your user account. <br>Just follow this navigation: <span
                                                         class="bold italic">My Account → My Reviews → Edit</span></p>
                                                 <p>However, if your review has already been published, you will need to contact us directly via email at <a
                                                         href="mailto:info@goodfirms.co?Subject=Edit%20Review">info@goodfirms.co</a> to request an edit.
                                                 </p>
                                                 <p><b><u>Note:</u></b> Only clients can edit the reviews, accessing
-                                                    their account on GoodFirms.</p></div>
+                                                    their account on Goodfirms.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -760,7 +760,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">How does GoodFirms conduct company research?</span>
+                                                <span class="faq-questions-title" itemprop="name">How does Goodfirms conduct company research?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -797,7 +797,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Does GoodFirms conduct multiple research?</span>
+                                                <span class="faq-questions-title" itemprop="name">Does Goodfirms conduct multiple research?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -864,7 +864,7 @@
                                     <details class="faq-expandable-details" open>
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">What is the advantage of browsing IT companies or software products on GoodFirms?</span>
+                                                <span class="faq-questions-title" itemprop="name">What is the advantage of browsing IT companies or software products on Goodfirms?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -879,7 +879,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>GoodFirms is a trusted reviews & ratings platform for IT companies, providing users with access to the best services and software solutions worldwide. With verified reviews and ratings, GoodFirms helps users easily shortlist, compare, and find the best company/software that suits their requirements and budget, without the hassle and time-consuming process of searching for the right fit themselves.</p></div>
+                                            <div itemprop="text"><p>Goodfirms is a trusted reviews & ratings platform for IT companies, providing users with access to the best services and software solutions worldwide. With verified reviews and ratings, Goodfirms helps users easily shortlist, compare, and find the best company/software that suits their requirements and budget, without the hassle and time-consuming process of searching for the right fit themselves.</p></div>
                                         </div>
                                     </details>
                                 </div>
@@ -888,7 +888,7 @@
                                     <details class="faq-expandable-details">
                                         <summary class="pointer">
                                             <div class="faq-questions-header">
-                                                <span class="faq-questions-title" itemprop="name">Does GoodFirms contact the service/software providers on behalf of visitors?</span>
+                                                <span class="faq-questions-title" itemprop="name">Does Goodfirms contact the service/software providers on behalf of visitors?</span>
                                                 <div class="faq-chevron-container">
                                                     <svg class="faq-chevron" viewBox="0 0 100 100">
                                                         <g class="faq-chevron-lines">
@@ -903,7 +903,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>No, GoodFirms does not contact service or software providers on behalf of its visitors or users. GoodFirms simply provides a platform where businesses or individuals can browse and select the right companies or software solutions according to their needs. GoodFirms is dedicated to providing unbiased reviews and ratings and other research tools to assist visitors in making informed decisions.
+                                            <div itemprop="text"><p>No, Goodfirms does not contact service or software providers on behalf of its visitors or users. Goodfirms simply provides a platform where businesses or individuals can browse and select the right companies or software solutions according to their needs. Goodfirms is dedicated to providing unbiased reviews and ratings and other research tools to assist visitors in making informed decisions.
                                                 </p></div>
                                         </div>
                                     </details>
@@ -931,7 +931,7 @@
                                         </summary>
                                         <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
                                              itemtype="http://schema.org/Answer">
-                                            <div itemprop="text"><p>GoodFirms provides IT Companies and Software vendors the opportunity to market their business to thousands of potential leads. Sponsored companies are ranked higher than featured and free partners on every directory page by default. As a result, our sponsored partners get maximum visibility and significantly higher conversion. The best part about being a sponsor at GoodFirms as compared to other listing platforms, apart from our highly attractive pricing, is the quality of our traffic. While most of our competitors focus on maximising their traffic, we are equally focused on targeting high-quality traffic that easily converts. Beyond generating quality leads for your business, buying a sponsorship also gets you a host of marketing services and features to further boost your branding. </p></div>
+                                            <div itemprop="text"><p>Goodfirms provides IT Companies and Software vendors the opportunity to market their business to thousands of potential leads. Sponsored companies are ranked higher than featured and free partners on every directory page by default. As a result, our sponsored partners get maximum visibility and significantly higher conversion. The best part about being a sponsor at Goodfirms as compared to other listing platforms, apart from our highly attractive pricing, is the quality of our traffic. While most of our competitors focus on maximising their traffic, we are equally focused on targeting high-quality traffic that easily converts. Beyond generating quality leads for your business, buying a sponsorship also gets you a host of marketing services and features to further boost your branding. </p></div>
                                         </div>
                                     </details>
                                 </div>

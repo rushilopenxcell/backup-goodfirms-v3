@@ -19,47 +19,47 @@ return [
     'research_authors' => [
         'Nathan Sebastian' => [
             'img' => 'images/nathan-sebastian.png',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'Sophia Jayden' => [
             'img' => 'images/sophia-jayden.jpg',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'Mark Raymond' => [
             'img' => 'images/mark-raymond.png',
-            'position' => 'Content Developer at GoodFirms'
+            'position' => 'Content Developer at Goodfirms'
         ],
         'Jennifer Warren' => [
             'img' => 'images/jennifer-warren.jpg',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'Kim Smith' => [
             'img' => 'images/kim-smith.jpg',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'Rachael Ray' => [
             'img' => 'images/rachael-ray.jpg',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'James Mordy' => [
             'img' => 'images/james-mordy.jpg',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'Jemimah Rodrigues' => [
             'img' => 'images/jemimah-rodrigues.jpg',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'Jason Adams' => [
             'img' => 'images/jason-adams2.jpg',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'Hailey Stewart' => [
             'img' => 'images/hailey-stewart.png',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ],
         'Darren Mathew' => [
             'img' => 'images/darren-mathew.jpg',
-            'position' => 'Content Writer at GoodFirms'
+            'position' => 'Content Writer at Goodfirms'
         ]
     ],
 
@@ -176,6 +176,11 @@ return [
             '10' => '10+',
             '15' => '15+',
             '20' => '20+'
+        ],
+        'client_type' => [
+            'small' => 'Small Business (<$10M)',
+            'midmarket' => 'Medium Business ($10M - $1B)',
+            'enterprise' => 'Large Business (>$1B)'
         ],
         'industry',
         'services'
@@ -299,13 +304,13 @@ return [
         'app-development' =>  ['name'=>'Mobile App Development','url'=>'directory/platform/app-development'],
         'top-software-development-companies' =>  ['name'=>'Software Development','url'=>'directory/languages/top-software-development-companies'],
         'top-website-development-companies' =>  ['name'=>'Web Development','url'=>'companies/web-development-agency'],
-        'ecommerce-development-companies' =>  ['name'=>'E-commerce Development','url'=>'ecommerce-development-companies'],
-        'list-blockchain-technology-companies' =>  ['name'=>'Blockchain Technology','url'=>'companies/blockchain-development-services'],
+        'ecommerce-development-companies' =>  ['name'=>'eCommerce Development','url'=>'ecommerce-development-companies'],
+       // 'list-blockchain-technology-companies' =>  ['name'=>'Blockchain Technology','url'=>'companies/blockchain-development-services'],
         'top-digital-marketing-companies' =>  ['name'=>'Digital Marketing','url'=>'directory/marketing-services/top-digital-marketing-companies'],
         'seo-agencies' =>  ['name'=>'SEO','url'=>'seo-agencies'],
-        'top-web-design-companies' =>  ['name'=>'Web Designing (UI/UX)','url'=>'directory/platforms/top-web-design-companies'],
-        'web-hosting-companies' =>  ['name'=>'Web Hosting','url'=>'web-hosting-companies'],
-        'artificial-intelligence' =>  ['name'=>'Artificial Intelligence','url'=>'artificial-intelligence'],
+        'top-web-design-companies' =>  ['name'=>'Web Designing','url'=>'directory/platforms/top-web-design-companies'],
+//        'web-hosting-companies' =>  ['name'=>'Web Hosting','url'=>'web-hosting-companies'],
+//        'artificial-intelligence' =>  ['name'=>'Artificial Intelligence','url'=>'artificial-intelligence'],
     ],
 
     'static_software_url' => [
@@ -316,7 +321,7 @@ return [
         'social-media-marketing-software' =>  ['name'=>'Social Media Marketing Software','list'=>['5c089b0c7d9dd007e9269b7f','5c8a187cec038f1d4048fbd3','5c90ce3fec038f04b4119bc2','5d774309ec038f648246c662','5c8a1a5fec038f1dff6f0413']],
         'property-management-software' =>  ['name'=>'Property Management Software','list'=>['6127aa9c61623806267caf3f','5c5c0bc07d9dd0734d060222','5c5c04ef7d9dd0701e3759a8','5c5bffc27d9dd06ee0547e12','60e556334fd2c80b3a737a8b']],
     ],
-
+    'home_software_list' => ['644a4d2f844eec1c13701822','5c089b1b7d9dd007e9269ba8','5c2efa217d9dd04a0f370685','5c089a8d7d9dd007e9269a30','5dc2549fec038f5f02466434','5c089b0c7d9dd007e9269b7f'],
     'device_color' => [
         'desktop' => '#3A7AF3',
         'mobile' => '#FF7042',

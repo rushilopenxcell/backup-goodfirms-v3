@@ -64,6 +64,6 @@
         @endif
     </div>
     <span class="analytics-note">
-            This information is based on data submitted on GoodFirms.
+            This information is based on data submitted on Goodfirms.
         </span>
 </details>

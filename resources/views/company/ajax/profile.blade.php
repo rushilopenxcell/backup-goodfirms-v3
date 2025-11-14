@@ -3,15 +3,15 @@
         <button type="button" class="model-close"><svg xmlns="http://www.w3.org/2000/svg" width="10" height="11" fill="none"><path d="M7.477 2.428l-.952-.952-4 4 4 4 .952-.952-3.048-3.048 3.048-3.048z" fill="#000000"/></svg> Back to company listing</button>
         <div class="firm-layer-header-right">
             <a href="{{ route('company.profile', ['slug' => $company->slug]) }}" class="transBG-link" target="_blank">View Profile</a>
-            <a href="{{ ($company->sponsor_type > 0 && (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY)))) ? $company->website . '?utm_source=GoodFirms&utm_medium=referral' : $company->website }}" class="visit-website blue-link" target="_blank" rel="nofollow">Visit Website</a>
+            <a href="{{ ($company->sponsor_type > 0 && (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY)))) ? $company->website . '?utm_source=Goodfirms&utm_medium=referral' : $company->website }}" class="visit-website blue-link" target="_blank" rel="nofollow">Visit Website</a>
         </div>
     </div>
     <div class="firm-layer-header">
-        <a class="{!! ($company->sponsor_type > 0) ? 'profile-logo visit-website' : 'profile-logo visit-profile' !!}" href="{{ ($company->sponsor_type > 0) ? (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY))) ? $company->website . '?utm_source=GoodFirms&utm_medium=referral' : $company->website : route('company.profile', ['slug' => $company->slug]) }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
+        <a class="{!! ($company->sponsor_type > 0) ? 'profile-logo visit-website' : 'profile-logo visit-profile' !!}" href="{{ ($company->sponsor_type > 0) ? (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY))) ? $company->website . '?utm_source=Goodfirms&utm_medium=referral' : $company->website : route('company.profile', ['slug' => $company->slug]) }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>
             <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="65" height="65">
         </a>
         <h3 class="{{ ($company->total_reviews > 0) ? '' : 'firm-layer-name-center' }}">
-            <a class="{!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ ($company->sponsor_type > 0) ? (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY))) ? $company->website . '?utm_source=GoodFirms&utm_medium=referral' : $company->website : route('company.profile', ['slug' => $company->slug]) }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>{{ $company->company_name }}</a>
+            <a class="{!! ($company->sponsor_type > 0) ? 'visit-website' : 'visit-profile' !!}" href="{{ ($company->sponsor_type > 0) ? (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY))) ? $company->website . '?utm_source=Goodfirms&utm_medium=referral' : $company->website : route('company.profile', ['slug' => $company->slug]) }}" target="_blank" {!! ($company->sponsor_type > 0) ? 'rel="nofollow"' : '' !!}>{{ $company->company_name }}</a>
         </h3>
 
         @if ($company->total_reviews > 0)
@@ -23,7 +23,7 @@
     </div>
     <div class="firm-layer-tab">
         <div class="firm-layer-nav-tabs-wrapper">
-            <button type="button" class="tab-left tab-controls"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="14" fill="none"><path d="M7.922 2.124L6.399.602l-6.4 6.4 6.4 6.4 1.523-1.523-4.877-4.877 4.877-4.877z" fill="#3a7af3"/></svg></button>
+            <button type="button" class="tab-left tab-controls"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="14" fill="none"><path d="M7.922 2.124L6.399.602l-6.4 6.4 6.4 6.4 1.523-1.523-4.877-4.877 4.877-4.877z" fill="#C5A063"/></svg></button>
             <ul class="firm-layer-nav-tabs">
             <li class="service-tab active tab">
                 <button class="tabLinks" data-tab="service">Services</button>
@@ -45,14 +45,14 @@
                 <button class="tabLinks" data-tab="overview">Overview</button>
             </li>
         </ul>
-            <button type="button" class="tab-right tab-controls"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="14" fill="none"><path d="M.078 11.876l1.523 1.523 6.4-6.4-6.4-6.4L.078 2.121l4.877 4.877-4.877 4.877z" fill="#3a7af3"/></svg></button>
+            <button type="button" class="tab-right tab-controls"><svg xmlns="http://www.w3.org/2000/svg" width="8" height="14" fill="none"><path d="M.078 11.876l1.523 1.523 6.4-6.4-6.4-6.4L.078 2.121l4.877 4.877-4.877 4.877z" fill="#C5A063"/></svg></button>
         </div>
 
         <section id="service" class="active firm-layer-section service-wrapper">
             <div class="section-description">Service Focus of Wheeler and Morris Business Management Consulting</div>
             <div class="service-list-graph-wrapper">
                 <div class="service-list-wrapper">
-                    <button type="button" class="service-selection-btn"><span class="selection-label">Mobile App Development</span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="11" fill="none"><path d="M1.928 3.023l-.952.952 4 4 4-4-.952-.952-3.048 3.048-3.048-3.048z" fill="#3a7af3"/></svg></button>
+                    <button type="button" class="service-selection-btn"><span class="selection-label">Mobile App Development</span><svg xmlns="http://www.w3.org/2000/svg" width="10" height="11" fill="none"><path d="M1.928 3.023l-.952.952 4 4 4-4-.952-.952-3.048 3.048-3.048-3.048z" fill="#C5A063"/></svg></button>
                     <div class="services-list-scroll">
                         <ul class="services-list">
                             @php
@@ -360,7 +360,7 @@
                     <div class="project-wrapper-description">"I was pleasantly surprised by their work style. Nowadays it's rare to meet such competent and pleasant specialists in terms."</div>
                 </div>
             </div>
-            <span class="product-info-note"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none"><path d="M.5 7a6.5 6.5 0 1 1 13 0 6.5 6.5 0 1 1-13 0z" stroke="#7f8ba5"/><path d="M7 3.5c.483 0 .875.392.875.875S7.483 5.25 7 5.25s-.875-.391-.875-.875S6.516 3.5 7 3.5zm1.094 7H7 5.906c-.361 0-.656-.293-.656-.656s.294-.656.656-.656h.438v-1.75h-.219c-.362 0-.656-.294-.656-.656a.66.66 0 0 1 .656-.656H7c.362 0 .656.294.656.656v2.406h.438c.362 0 .656.294.656.656s-.293.656-.656.656z" fill="#7f8ba5"/></svg>This information is based on data submitted on GoodFirms.</span>
+            <span class="product-info-note"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none"><path d="M.5 7a6.5 6.5 0 1 1 13 0 6.5 6.5 0 1 1-13 0z" stroke="#7f8ba5"/><path d="M7 3.5c.483 0 .875.392.875.875S7.483 5.25 7 5.25s-.875-.391-.875-.875S6.516 3.5 7 3.5zm1.094 7H7 5.906c-.361 0-.656-.293-.656-.656s.294-.656.656-.656h.438v-1.75h-.219c-.362 0-.656-.294-.656-.656a.66.66 0 0 1 .656-.656H7c.362 0 .656.294.656.656v2.406h.438c.362 0 .656.294.656.656s-.293.656-.656.656z" fill="#7f8ba5"/></svg>This information is based on data submitted on Goodfirms.</span>
         </section>
             <section id="portfolio" class="firm-layer-section portfolio-wrapper">
                 <div class="section-description">
@@ -460,7 +460,7 @@
                         <div class="location-header">
                             <div class="location-title">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="15">
-                                    <path d="M11.591 5.795C11.591 2.585 9.006 0 5.795 0S0 2.585 0 5.795 5.795 15 5.795 15s5.795-5.994 5.795-9.205zm-8.494-.114a2.72 2.72 0 0 1 2.699-2.699 2.7 2.7 0 0 1 2.699 2.699 2.7 2.7 0 0 1-2.699 2.699 2.72 2.72 0 0 1-2.699-2.699z" fill="#ff7042"></path>
+                                    <path d="M11.591 5.795C11.591 2.585 9.006 0 5.795 0S0 2.585 0 5.795 5.795 15 5.795 15s5.795-5.994 5.795-9.205zm-8.494-.114a2.72 2.72 0 0 1 2.699-2.699 2.7 2.7 0 0 1 2.699 2.699 2.7 2.7 0 0 1-2.699 2.699 2.72 2.72 0 0 1-2.699-2.699z" fill="#C5A063"></path>
                                 </svg>
                                 Locations
                             </div>

@@ -6,7 +6,7 @@
         <div class="container">
             <div class="flex space-between menu-container align-center">
                 <nav class="menu-wrapper">
-                    <ul class="navbar-nav flex space-between align-center">
+                    <ul class="navbar-nav flex align-center">
 
                         @if(isset($isEnableCategoryMenu) && $isEnableCategoryMenu === true)
                                 @include('layouts.partials.category-menu')
@@ -15,29 +15,29 @@
                         @if(isset($isEnableServiceCategoryMenu) && $isEnableServiceCategoryMenu === true)
                             <li class="navbar-nav-li">
                                 <button type="button" class="navbar-nav-button">Find Services</button>
-                                <div class="allMenu">
+                                <div class="allMenu fullWidthMenu">
                                     @include('layouts.partials.service-menu')
                                 </div>
                             </li>
                         @else
                             <li class="navbar-nav-li" data-list="menu_list">
                                 <button type="button" class="menu-request navbar-nav-button" data-request="/menu?v=main&t=service">Find Services</button>
-                                <div class="allMenu"></div>
+                                <div class="allMenu fullWidthMenu"></div>
                             </li>
                         @endif
-                        @if(isset($isEnableSoftwareCategoryMenu) && $isEnableSoftwareCategoryMenu === true)
-                            <li class="navbar-nav-li">
-                                <button type="button" class="navbar-nav-button">Find Software</button>
-                                <div class="allMenu softwareMenu">
-                                    @include('layouts.partials.software-menu')
-                                </div>
-                            </li>
-                        @else
-                            <li class="navbar-nav-li" data-list="menu_list">
-                                <button type="button" class="menu-request navbar-nav-button" data-request="/menu?v=main&t=software">Find Software</button>
-                                <div class="allMenu softwareMenu"></div>
-                            </li>
-                        @endif
+{{--                        @if(isset($isEnableSoftwareCategoryMenu) && $isEnableSoftwareCategoryMenu === true)--}}
+{{--                            <li class="navbar-nav-li">--}}
+{{--                                <button type="button" class="navbar-nav-button">Find Software</button>--}}
+{{--                                <div class="allMenu softwareMenu">--}}
+{{--                                    @include('layouts.partials.software-menu')--}}
+{{--                                </div>--}}
+{{--                            </li>--}}
+{{--                        @else--}}
+{{--                            <li class="navbar-nav-li" data-list="menu_list">--}}
+{{--                                <button type="button" class="menu-request navbar-nav-button" data-request="/menu?v=main&t=software">Find Software</button>--}}
+{{--                                <div class="allMenu softwareMenu"></div>--}}
+{{--                            </li>--}}
+{{--                        @endif--}}
                             <li class="navbar-nav-li">
                                 <button type="button" class="navbar-nav-button">Resources</button>
                                 <div class="allMenu otherMenu">
@@ -49,9 +49,12 @@
                                     </ul>
                                 </div>
                             </li>
-                            @if(!CheckSSO::checkAnyGuardLogin())
-                                <li class="navbar-nav-li get-started-li"><a class="get-started link-button" href="{{ route('static.get-listed') }}">Get Listed</a></li>
-                            @endif
+                    </ul>
+                    <ul class="mobile-bottom-menu {{!CheckSSO::checkAnyGuardLogin()?'mbm-full':'mbm-half'}}">
+                        <li  class="navbar-nav-li write-review-li"><a class="header-write-review" href="{{ route('writeReview') }}">Write a Review</a></li>
+                        <li  class="navbar-nav-li write-review-li"><a class="header-write-review" href="{{ route('companyRecommendation') }}">Post a Project</a></li>
+                        @if(!CheckSSO::checkAnyGuardLogin())
+                            <li class="navbar-nav-li get-started-li"> <a class="singIn gold-ghost-link ghost-link" href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login')}}">Sign In</a></li>@endif
                     </ul>
                 </nav>
             </div>

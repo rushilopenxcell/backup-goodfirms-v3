@@ -28,11 +28,10 @@ class HomeController extends Controller
      */
     public function index(): Renderable
     {
-
         $this->set('homeList', Cache::store(config('global.listing_cache_driver', 'memcached'))->remember('homeCategory', 86400, static function() {
             return [
                 'categoryProviderList' =>HomeCompany::getCompanyListByCategory(),
-                'categorySoftwareList'=>Software::getSoftwareListByCategory(),
+                'categoryHomeSoftwareList'=>Software::getSoftwareListByCategory(),
                 'serviceLatestReview'=>Review::getLatestCompanyReviews(),
                 'insights'=>Blog::latestBlogs(true),
                 'podcasts'=>Blog::latestPodcast()

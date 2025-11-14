@@ -54,7 +54,7 @@ class CompanyIndustry extends App
                 $industry->push([
                     'name' => $focusElement->industry->name . ' - ' . $focusElement->percentage . '%',
                     'y' => $focusElement->percentage,
-                    'color' => config('colors.' . $index, '#2BA5B2')
+                    'color' => config('colors.' . $index, '#A58757')
                 ]);
             }
 

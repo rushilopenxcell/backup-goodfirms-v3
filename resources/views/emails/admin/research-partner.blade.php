@@ -6,7 +6,7 @@
     <title>Verify blog subscriber email</title>
 </head>
 <body style="background-color: #F1F4FA; font-family: sans-serif; font-size: 15px; line-height: 1.7; border-top: 1px solid #E4E8F2; border-bottom: 1px solid #E4E8F2;">
-<table align="center" cellspacing="0" border="0" style="max-width:500px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
+<table align="center" cellspacing="0" border="0" style="max-width:500px; background-color:#fff; padding:30px 50px; color:#171923; border-top: 3px solid #c5a063;">
     <tr>
         <td style="margin-bottom: 25px;">
             <a href="{{ route('home') }}" target="_blank">
@@ -23,10 +23,10 @@
     </tr>
     <tr>
         <td>
-            <table style="background: #F8FAFF; padding: 30px; border:1px solid #E4E9EE; border-radius: 5px; min-width: 500px;">
+            <table style="background: #ececec; padding: 30px; border:1px solid #E4E9EE; border-radius: 5px; min-width: 500px;">
                 <tbody>
                 <tr>
-                    <td style="min-width: 140px; color: #7F8BA5; vertical-align: top; ">
+                    <td style="min-width: 140px; color: #444b55; vertical-align: top; ">
                         <p style="margin-top: 0;">Name</p>
                     </td>
                     <td style="vertical-align: top;">
@@ -34,7 +34,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td style="min-width: 140px; color: #7F8BA5; vertical-align: top; ">
+                    <td style="min-width: 140px; color: #444b55; vertical-align: top; ">
                         <p style="margin-top: 0;">Designation</p>
                     </td>
                     <td style="vertical-align: top;">
@@ -44,7 +44,7 @@
                 @if($researchPartner->is_registered)
                     @if($researchPartner->organization_type === 'company')
                         <tr>
-                            <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                            <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                                 <p style="margin-top: 0;">Organization</p>
                             </td>
                             <td>
@@ -53,7 +53,7 @@
                         </tr>
                     @elseif($researchPartner->organization_type === 'software')
                         <tr>
-                            <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                            <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                                 <p style="margin-top: 0;">Organization</p>
                             </td>
                             <td>
@@ -63,7 +63,7 @@
                     @endif
                 @endif
                 <tr>
-                    <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                    <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                         <p style="margin-top: 0;">Email</p>
                     </td>
                     <td>
@@ -71,7 +71,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                    <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                         <p style="margin-top: 0;">Website</p>
                     </td>
                     <td style="vertical-align: top;">
@@ -80,7 +80,7 @@
                 </tr>
                 @if(!empty($researchPartner->alternate_email))
                 <tr>
-                    <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                    <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                         <p style="margin-top: 0;">Alternate Email Address</p>
                     </td>
                     <td>
@@ -94,7 +94,7 @@
     <tr>
         <td>
             <p style="margin-top: 20px;">Kindly check the information above and do the needful</p>
-            <p style="margin-bottom: 0;">Thanks,<br>GoodFirms Admin</p>
+            <p style="margin-bottom: 0;">Thanks,<br>Goodfirms Admin</p>
         </td>
     </tr>
 </table>

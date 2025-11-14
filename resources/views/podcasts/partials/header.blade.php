@@ -19,7 +19,7 @@
             </div>
             <div class="page-introduction">
                 <h1 itemprop="name">
-                    GoodFirms Podcasts
+                    Goodfirms Podcasts
                 </h1>
                 <p>Explore Company Podcasts for Insights, Trends, and Growth.</p>
             </div>

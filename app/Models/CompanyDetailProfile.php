@@ -33,7 +33,7 @@ class CompanyDetailProfile extends App
             get: static function ($website, $attributes) {
 
                 if((isset($attributes['sponsor_type']) && $attributes['sponsor_type'] > 0) && (!empty($website) && empty(parse_url($website, PHP_URL_QUERY)))) {
-                    return $website . '?utm_source=GoodFirms&utm_medium=referral';
+                    return $website . '?utm_source=Goodfirms&utm_medium=referral';
                 }
 
                 return $website;
@@ -41,6 +41,15 @@ class CompanyDetailProfile extends App
         );
     }
 
+    protected function finalAverageRating(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value) {
+                $truncated_float = floor($value * pow(10, 1)) / pow(10, 1);
+                return (float) Number::format( $truncated_float,1);
+            }
+        );
+    }
     protected function isVerified(): Attribute
     {
         return Attribute::make(
@@ -324,7 +333,7 @@ class CompanyDetailProfile extends App
             ->get();
         if($userFoci->isNotEmpty()) {
             $serviceFoci = $userFoci->map(function ($item, $key) {
-                $item['color'] = config('colors.' . $key, '#2BA5B2');
+                $item['color'] = config('colors.' . $key, '#A58757');
                 //$item['url'] = 'javascript:';
                 return $item;
             })->toArray();
@@ -351,7 +360,7 @@ class CompanyDetailProfile extends App
                 foreach ($categoryFoci as $categoryId => $fociGroup) {
                     foreach ($fociGroup as $index => $focus) {
                         if(array_key_exists($categoryId, $serviceFoci)) {
-                            $focus['color'] = config('colors.' . $index, '#2BA5B2');
+                            $focus['color'] = config('colors.' . $index, '#A58757');
                             //$focus['url'] = 'javascript:';
                             $serviceFoci[$categoryId]['foci'][$index] = $focus->toArray();
                             unset($serviceFoci[$categoryId]['foci'][$index]['category_id']);
@@ -444,7 +453,7 @@ class CompanyDetailProfile extends App
                         $projectAnalytics[$pkey][] = [
                             'name' => $industries[$groupKeyId],
                             'percentage' => $percentage,
-                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                            'color' => config('colors.' . $colorIndex, '#A58757')
                         ];
                         $colorIndex++;
                     }
@@ -458,7 +467,7 @@ class CompanyDetailProfile extends App
                         $projectAnalytics[$pkey][] = [
                             'name' => $groupKeyId,
                             'percentage' => $percentage,
-                            'color' => config('colors.' . $colorIndex, '#2BA5B2')
+                            'color' => config('colors.' . $colorIndex, '#A58757')
                         ];
                         $colorIndex++;
                     }
@@ -468,32 +477,32 @@ class CompanyDetailProfile extends App
             if($notDisclosed > 0) {
                 $percentage = ($notDisclosed * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed', 'percentage' => $percentage, 'color' => config('colors.1', '#2BA5B2')];
+                $projectAnalytics['timeline'][] = ['name' => 'Not Disclosed', 'percentage' => $percentage, 'color' => config('colors.1', '#A58757')];
             }
             if($onGoing > 0) {
                 $percentage = ($onGoing * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => 'Ongoing', 'percentage' => $percentage, 'color' => config('colors.2', '#2698BB')];
+                $projectAnalytics['timeline'][] = ['name' => 'Ongoing', 'percentage' => $percentage, 'color' => config('colors.2', '#967B52')];
             }
             if($weeks1To25 > 0) {
                 $percentage = ($weeks1To25 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks', 'percentage' => $percentage, 'color' => config('colors.3', '#1C7DCE')];
+                $projectAnalytics['timeline'][] = ['name' => '1 to 25 Weeks', 'percentage' => $percentage, 'color' => config('colors.3', '#866F4C')];
             }
             if($weeks25To50 > 0) {
                 $percentage = ($weeks25To50 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks', 'percentage' => $percentage, 'color' => config('colors.4', '#1262E0')];
+                $projectAnalytics['timeline'][] = ['name' => '26 to 50 Weeks', 'percentage' => $percentage, 'color' => config('colors.4', '#766346')];
             }
             if($weeks50To100 > 0) {
                 $percentage = ($weeks50To100 * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks', 'percentage' => $percentage, 'color' => config('colors.5', '#1C5CC7')];
+                $projectAnalytics['timeline'][] = ['name' => '51 to 100 Weeks', 'percentage' => $percentage, 'color' => config('colors.5', '#665640')];
             }
             if($weeks100plus > 0) {
                 $percentage = ($weeks100plus * 100) / $companyPortfolio->count();
                 $percentage = number_format($percentage, 1, '.', '');
-                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks', 'percentage' => $percentage, 'color' => config('colors.6', '#2630A6')];
+                $projectAnalytics['timeline'][] = ['name' => '100+ Weeks', 'percentage' => $percentage, 'color' => config('colors.6', '#564A3A')];
             }
         }
 

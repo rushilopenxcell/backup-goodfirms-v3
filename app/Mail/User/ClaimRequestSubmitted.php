@@ -39,7 +39,7 @@ class ClaimRequestSubmitted extends Mailable
     public function build()
     {
         $contactEmail = $this->type === 'service' ? config('global.LISTING-CLAIM-PROFILE') : 'preeti@goodfirms.com';
-        return $this->subject("Your profile claim request at GoodFirms has been received")->view('emails.user.claim-request-submitted')
+        return $this->subject("Your profile claim request at Goodfirms has been received")->view('emails.user.claim-request-submitted')
             ->with('firstName', $this->firstName)
             ->with('companyLogo', $this->companyLogo)
             ->with('companyName', $this->companyName)

@@ -210,7 +210,7 @@ class CompanyPortfolio extends App
                     }));
                     $projectAnalytics[$companyId]['top_cost'] = Str::before(Arr::get(Arr::first($projectAnalytics[$companyId]['cost']), 'name', ''), ' - ');
                     if(!empty($projectAnalytics[$companyId]['top_cost']) && $projectAnalytics[$companyId]['top_cost'] !== 'Not Disclosed') {
-                        $projectAnalytics[$companyId]['top_cost'] = 'According to GoodFirms the company has done maximum projects in the ' . $projectAnalytics[$companyId]['top_cost'] . ' price range.';
+                        $projectAnalytics[$companyId]['top_cost'] = 'According to Goodfirms the company has done maximum projects in the ' . $projectAnalytics[$companyId]['top_cost'] . ' price range.';
                     } else {
                         $projectAnalytics[$companyId]['top_cost'] = 'The company has adopted a policy to not disclose their cost on majority of their projects';
                     }
@@ -225,7 +225,7 @@ class CompanyPortfolio extends App
 
                     $projectAnalytics[$companyId]['top_timeline'] = Str::before(Arr::get(Arr::first($projectAnalytics[$companyId]['timeline']), 'name', ''), ' - ');
                     if(!empty($projectAnalytics[$companyId]['top_timeline'])) {
-                        $projectAnalytics[$companyId]['top_timeline'] = 'The company’s average project completion time is ' . $projectAnalytics[$companyId]['top_timeline'] . ' as per GoodFirms data.';
+                        $projectAnalytics[$companyId]['top_timeline'] = 'The company’s average project completion time is ' . $projectAnalytics[$companyId]['top_timeline'] . ' as per Goodfirms data.';
                     } else {
                         $projectAnalytics[$companyId]['top_timeline'] = '';
                     }

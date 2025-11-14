@@ -13,7 +13,7 @@ return [
                 'Ionic App Development' => url('directory/frameworks/app-development/ionic'),
                 'Xamarin App Development' => url('directory/frameworks/app-development/xamarin'),
                 'Wearable App Development' => url('directory/platform/app-development/wearable'),
-                'Browse all' => route('serviceDirectory') . '#app-development&platforms'
+                'Explore all' => route('serviceDirectory') . '#app-development&platforms'
             ],
             'Countries' => [
                 'United States' => url('directory/country/app-development/us'),
@@ -25,7 +25,7 @@ return [
                 'Singapore' => url('directory/country/app-development/singapore'),
                 'Germany' => url('directory/country/app-development/de'),
                 'Saudi Arabia' => url('directory/country/app-development/saudi-arabia'),
-                'Browse all' => route('serviceDirectory') . '#app-development&countries'
+                'Explore all' => route('serviceDirectory') . '#app-development&countries'
             ],
             'States' => [
                 'New York' => url('directory/state/app-development/new-york'),
@@ -37,7 +37,7 @@ return [
                 'Michigan' => url('directory/state/app-development/michigan'),
                 'North Carolina' => url('directory/state/app-development/north-carolina'),
                 'Illinois' => url('directory/state/app-development/illinois'),
-                'Browse all' => route('serviceDirectory') . '#app-development&states'
+                'Explore all' => route('serviceDirectory') . '#app-development&states'
             ],
             'Cities' => [
                 'Los Angeles' => url('directory/city/app-development/los-angeles'),
@@ -49,7 +49,7 @@ return [
                 'Toronto' => url('directory/city/app-development/toronto'),
                 'Sydney' => url('directory/city/app-development/sydney'),
                 'Melbourne' => url('directory/city/app-development/melbourne'),
-                'Browse all' => route('serviceDirectory') . '#app-development&cities'
+                'Explore all' => route('serviceDirectory') . '#app-development&cities'
             ],
             'Industries' => [
                 'Startups' => url('app-development/startups'),
@@ -61,7 +61,7 @@ return [
                 'Real Estate' => url('app-development/real-estate'),
                 'Travel' => url('app-development/travel-lifestyle'),
                 'Business Intelligence' => url('app-development/business-intelligence'),
-                'Browse all' => route('serviceDirectory') . '#app-development&industries'
+                'Explore all' => route('serviceDirectory') . '#app-development&industries'
             ]
         ]
     ],
@@ -73,7 +73,7 @@ return [
                 'Drupal Development' => url('companies/web-development-agency/drupal'),
                 'Joomla Development' => url('companies/web-development-agency/joomla'),
                 'Sitecore Development' => url('companies/web-development-agency/sitecore'),
-                'Browse all' => route('serviceDirectory') . '#top-website-development-companies&cms'
+                'Explore all' => route('serviceDirectory') . '#top-website-development-companies&cms'
             ],
             'Countries' => [
                 'United States' => url('companies/web-development-agency/us'),
@@ -85,7 +85,7 @@ return [
                 'Germany' => url('companies/web-development-agency/de'),
                 'Saudi Arabia' => url('companies/web-development-agency/saudi-arabia'),
                 'Egypt' => url('companies/web-development-agency/egypt'),
-                'Browse all' => route('serviceDirectory') . '#top-website-development-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#top-website-development-companies&countries'
             ],
             'States' => [
                 'New York' => url('companies/web-development-agency/new-york'),
@@ -97,7 +97,7 @@ return [
                 'Virginia' => url('companies/web-development-agency/virginia'),
                 'Ohio' => url('companies/web-development-agency/ohio'),
                 'Washington' => url('companies/web-development-agency/washington'),
-                'Browse all' => route('serviceDirectory') . '#top-website-development-companies&states'
+                'Explore all' => route('serviceDirectory') . '#top-website-development-companies&states'
             ],
             'Cities' => [
                 'Chicago' => url('companies/web-development-agency/chicago'),
@@ -109,17 +109,17 @@ return [
                 'Vancouver' => url('companies/web-development-agency/vancouver'),
                 'Toronto' => url('companies/web-development-agency/toronto'),
                 'Melbourne' => url('companies/web-development-agency/melbourne'),
-                'Browse all' => route('serviceDirectory') . '#top-website-development-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#top-website-development-companies&cities'
             ],
             'Industries' => [
                 'Real Estate' => url('companies/web-development-agency/real-estate'),
                 'Healthcare' => url('companies/web-development-agency/healthcare'),
-                'Browse all' => route('serviceDirectory') . '#top-website-development-companies&industries'
+                'Explore all' => route('serviceDirectory') . '#top-website-development-companies&industries'
             ]
         ]
     ],
     3 => [
-        'name' => 'Custom Software Developers',
+        'name' => 'Custom Software Development',
         'sections' => [
             'Languages' => [
                 'Java Development' => url('directory/languages/top-software-development-companies/java'),
@@ -129,7 +129,7 @@ return [
                 'ReactJS Development' => url('directory/languages/top-software-development-companies/reactjs'),
                 'NodeJS Development' => url('directory/languages/top-software-development-companies/node-js'),
                 'AngularJS Development' => url('directory/languages/top-software-development-companies/angularjs'),
-                'Browse all' => route('serviceDirectory') . '#top-software-development-companies&languages'
+                'Explore all' => route('serviceDirectory') . '#top-software-development-companies&languages'
             ],
             'Frameworks' => [
                 '.NET Development' => url('directory/frameworks/top-software-development-companies/net'),
@@ -137,7 +137,7 @@ return [
                 'Laravel Development' => url('directory/frameworks/top-software-development-companies/laravel'),
                 'Ruby On Rails Development' => url('directory/frameworks/top-software-development-companies/ruby-on-rails'),
                 'Codeigniter Development' => url('directory/frameworks/top-software-development-companies/codeigniter'),
-                'Browse all' => route('serviceDirectory') . '#top-software-development-companies&frameworks'
+                'Explore all' => route('serviceDirectory') . '#top-software-development-companies&frameworks'
             ],
             'Countries' => [
                 'United States' => url('directory/country/top-software-development-companies/us'),
@@ -149,7 +149,7 @@ return [
                 'Egypt' => url('directory/country/top-software-development-companies/egypt'),
                 'Germany' => url('directory/country/top-software-development-companies/de'),
                 'South Africa' => url('directory/country/top-software-development-companies/south-africa'),
-                'Browse all' => route('serviceDirectory') . '#top-software-development-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#top-software-development-companies&countries'
             ],
             'States' => [
                 'New York' => url('directory/state/top-software-development-companies/new-york'),
@@ -161,7 +161,7 @@ return [
                 'Massachusetts' => url('directory/state/top-software-development-companies/massachusetts'),
                 'Georgia' => url('directory/state/top-software-development-companies/georgia'),
                 'Ohio' => url('directory/state/top-software-development-companies/ohio'),
-                'Browse all' => route('serviceDirectory') . '#top-software-development-companies&states'
+                'Explore all' => route('serviceDirectory') . '#top-software-development-companies&states'
             ],
             'Cities' => [
                 'Chicago' => url('directory/city/top-software-development-companies/chicago'),
@@ -173,7 +173,7 @@ return [
                 'Bangalore' => url('directory/city/top-software-development-companies/bangalore'),
                 'London' => url('directory/city/top-software-development-companies/london'),
                 'Sydney' => url('directory/city/top-software-development-companies/sydney'),
-                'Browse all' => route('serviceDirectory') . '#top-software-development-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#top-software-development-companies&cities'
             ],
             'Industries' => [
                 'Manufacturing' => url('top-software-development-companies/manufacturing'),
@@ -183,7 +183,7 @@ return [
                 'Automotive' => url('top-software-development-companies/automotive'),
                 'Hospitality' => url('top-software-development-companies/hospitality'),
                 'Banking' => url('top-software-development-companies/banking'),
-                'Browse all' => route('serviceDirectory') . '#top-software-development-companies&industries'
+                'Explore all' => route('serviceDirectory') . '#top-software-development-companies&industries'
             ]
         ]
     ],
@@ -199,7 +199,7 @@ return [
                 'Illustrators' => url('directory/services/top-web-design-companies/illustration'),
                 'Packaging Design' => url('directory/services/top-web-design-companies/packaging'),
                 'Print Design' => url('directory/services/top-web-design-companies/print'),
-                'Browse all' => route('serviceDirectory') . '#top-web-design-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-web-design-companies&services'
             ],
             'Countries' => [
                 'United States' => url('directory/country/top-web-design-companies/us'),
@@ -211,7 +211,7 @@ return [
                 'UAE' => url('directory/country/top-web-design-companies/ae'),
                 'Netherlands' => url('directory/country/top-web-design-companies/netherlands'),
                 'South Africa' => url('directory/country/top-web-design-companies/south-africa'),
-                'Browse all' => route('serviceDirectory') . '#top-web-design-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#top-web-design-companies&countries'
             ],
             'States' => [
                 'New York' => url('directory/state/top-web-design-companies/new-york'),
@@ -223,7 +223,7 @@ return [
                 'Pennsylvania' => url('directory/state/top-web-design-companies/pennsylvania'),
                 'Florida' => url('directory/state/top-web-design-companies/florida'),
                 'Ohio' => url('directory/state/top-web-design-companies/ohio'),
-                'Browse all' => route('serviceDirectory') . '#top-web-design-companies&states'
+                'Explore all' => route('serviceDirectory') . '#top-web-design-companies&states'
             ],
             'Cities' => [
                 'San Francisco' => url('directory/city/top-web-design-companies/san-francisco'),
@@ -235,14 +235,14 @@ return [
                 'Sydney' => url('directory/city/top-web-design-companies/sydney'),
                 'Toronto' => url('directory/city/top-web-design-companies/toronto'),
                 'Leeds' => url('directory/city/top-web-design-companies/leeds'),
-                'Browse all' => route('serviceDirectory') . '#top-web-design-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#top-web-design-companies&cities'
             ],
             'Industries' => [
                 'Healthcare' => url('top-web-design-companies/healthcare'),
                 'Real Estate' => url('top-web-design-companies/real-estate'),
                 'Automotive' => url('top-web-design-companies/automotive'),
                 'Manufacturing' => url('top-web-design-companies/manufacturing'),
-                'Browse all' => url('#top-web-design-companies&industries')
+                'Explore all' => url('#top-web-design-companies&industries')
             ]
         ]
     ],
@@ -254,7 +254,7 @@ return [
                 'Shopify Development' => url('ecommerce-development-companies/shopify'),
                 'WooCommerce Development' => url('ecommerce-development-companies/woocommerce'),
                 'BigCommerce Development' => url('ecommerce-development-companies/bigcommerce'),
-                'Browse all' => route('serviceDirectory') . '#ecommerce-development-companies&platforms'
+                'Explore all' => route('serviceDirectory') . '#ecommerce-development-companies&platforms'
             ],
             'Countries' => [
                 'United States' => url('ecommerce-development-companies/us'),
@@ -266,7 +266,7 @@ return [
                 'Saudi Arabia' => url('ecommerce-development-companies/saudi-arabia'),
                 'France' => url('ecommerce-development-companies/fr'),
                 'Egypt' => url('ecommerce-development-companies/egypt'),
-                'Browse all' => route('serviceDirectory') . '#ecommerce-development-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#ecommerce-development-companies&countries'
             ],
             'States' => [
                 'New Jersey' => url('ecommerce-development-companies/new-jersey'),
@@ -278,7 +278,7 @@ return [
                 'Georgia' => url('ecommerce-development-companies/georgia'),
                 'Texas' => url('ecommerce-development-companies/texas'),
                 'Michigan' => url('ecommerce-development-companies/michigan'),
-                'Browse all' => route('serviceDirectory') . '#ecommerce-development-companies&states'
+                'Explore all' => route('serviceDirectory') . '#ecommerce-development-companies&states'
             ],
             'Cities' => [
                 'San Francisco' => url('ecommerce-development-companies/san-francisco'),
@@ -290,7 +290,7 @@ return [
                 'Dubai' => url('ecommerce-development-companies/dubai'),
                 'Manchester' => url('ecommerce-development-companies/manchester'),
                 'Toronto' => url('ecommerce-development-companies/toronto'),
-                'Browse all' => route('serviceDirectory') . '#ecommerce-development-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#ecommerce-development-companies&cities'
             ]
         ]
     ],
@@ -307,7 +307,7 @@ return [
                 'Unit' => url('software-testing-companies/unit'),
                 'Security' => url('software-testing-companies/application-security'),
                 'Stress' => url('software-testing-companies/stress'),
-                'Browse all' => route('serviceDirectory') . '#software-testing-companies'
+                'Explore all' => route('serviceDirectory') . '#software-testing-companies'
             ],
             'Countries' => [
                 'United States' => url('software-testing-companies/usa'),
@@ -319,7 +319,7 @@ return [
                 'South Africa' => url('software-testing-companies/south-africa'),
                 'Netherlands' => url('software-testing-companies/netherlands'),
                 'UAE' => url('software-testing-companies/uae'),
-                'Browse all' => route('serviceDirectory') . '#software-testing-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#software-testing-companies&countries'
             ],
             'States' => [
                 'California' => url('software-testing-companies/california'),
@@ -331,7 +331,7 @@ return [
                 'Washington' => url('software-testing-companies/washington'),
                 'Pennsylvania' => url('software-testing-companies/pennsylvania'),
                 'Georgia' => url('software-testing-companies/georgia'),
-                'Browse all' => route('serviceDirectory') . '#software-testing-companies&states'
+                'Explore all' => route('serviceDirectory') . '#software-testing-companies&states'
             ],
             'Cities' => [
                 'San Francisco' => url('software-testing-companies/san-francisco'),
@@ -343,7 +343,7 @@ return [
                 'Bangalore' => url('software-testing-companies/bangalore'),
                 'Pune' => url('software-testing-companies/pune'),
                 'Toronto' => url('software-testing-companies/toronto'),
-                'Browse all' => route('serviceDirectory') . '#software-testing-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#software-testing-companies&cities'
             ]
         ]
     ],
@@ -360,7 +360,7 @@ return [
                 'System Administration' => url('it-services/system-administration'),
                 'VoIP' => url('it-services/voip'),
                 'IT & Networking' => url('it-services/it-networking-companies'),
-                'Browse all' => route('serviceDirectory') . '#it-services&services'
+                'Explore all' => route('serviceDirectory') . '#it-services&services'
             ],
             'Countries' => [
                 'United States' => url('it-services/usa'),
@@ -372,7 +372,7 @@ return [
                 'Poland' => url('it-services/poland'),
                 'Philippines' => url('it-services/philippines'),
                 'Ukraine' => url('it-services/ukraine'),
-                'Browse all' => route('serviceDirectory') . '#it-services&countries'
+                'Explore all' => route('serviceDirectory') . '#it-services&countries'
             ],
             'States' => [
                 'California' => url('it-services/california'),
@@ -382,7 +382,7 @@ return [
                 'Virginia' => url('it-services/virginia'),
                 'Washington' => url('it-services/washington'),
                 'Ohio' => url('it-services/ohio'),
-                'Browse all' => route('serviceDirectory') . '#it-services&states'
+                'Explore all' => route('serviceDirectory') . '#it-services&states'
             ],
             'Cities' => [
                 'London' => url('it-services/london'),
@@ -394,7 +394,7 @@ return [
                 'Atlanta' => url('it-services/atlanta'),
                 'Los Angeles' => url('it-services/los-angeles'),
                 'Seattle' => url('it-services/seattle'),
-                'Browse all' => route('serviceDirectory') . '#it-services&cities'
+                'Explore all' => route('serviceDirectory') . '#it-services&cities'
             ],
             'Industries' => [
                 'Banking' => url('it-services/banking'),
@@ -404,7 +404,7 @@ return [
                 'Retail' => url('it-services/retail'),
                 'Startups' => url('it-services/startups'),
                 'Hospitality' => url('it-services/hospitality'),
-                'Browse all' => route('serviceDirectory') . '#it-services&industries'
+                'Explore all' => route('serviceDirectory') . '#it-services&industries'
             ]
         ]
     ],
@@ -419,7 +419,7 @@ return [
                 'Data Warehousing' => url('big-data-analytics/data-warehousing'),
                 'Predictive Analytics' => url('big-data-analytics/predictive-analytics'),
                 'Text Analytics' => url('big-data-analytics/text-analytics'),
-                'Browse all' => route('serviceDirectory') . '#big-data-analytics&services'
+                'Explore all' => route('serviceDirectory') . '#big-data-analytics&services'
             ],
             'Countries' => [
                 'United States' => url('big-data-analytics/usa'),
@@ -431,7 +431,7 @@ return [
                 'Poland' => url('big-data-analytics/poland'),
                 'Germany' => url('big-data-analytics/germany'),
                 'Ukraine' => url('big-data-analytics/ukraine'),
-                'Browse all' => route('serviceDirectory') . '#big-data-analytics&countries'
+                'Explore all' => route('serviceDirectory') . '#big-data-analytics&countries'
             ],
             'States' => [
                 'California' => url('big-data-analytics/california'),
@@ -441,7 +441,7 @@ return [
                 'Virginia' => url('big-data-analytics/virginia'),
                 'Washington' => url('big-data-analytics/washington'),
                 'Ohio' => url('big-data-analytics/ohio'),
-                'Browse all' => route('serviceDirectory') . '#big-data-analytics&states'
+                'Explore all' => route('serviceDirectory') . '#big-data-analytics&states'
             ],
             'Cities' => [
                 'London' => url('big-data-analytics/london'),
@@ -453,7 +453,7 @@ return [
                 'Atlanta' => url('big-data-analytics/atlanta'),
                 'Los Angeles' => url('big-data-analytics/los-angeles'),
                 'Washington DC' => url('big-data-analytics/washington-dc'),
-                'Browse all' => route('serviceDirectory') . '#big-data-analytics&cities'
+                'Explore all' => route('serviceDirectory') . '#big-data-analytics&cities'
             ]
         ]
     ],
@@ -468,7 +468,7 @@ return [
                 'Private Cloud' => url('cloud-computing-companies/private'),
                 'Public Cloud' => url('cloud-computing-companies/public'),
                 'SaaS (Software as a Service)' => url('cloud-computing-companies/saas'),
-                'Browse all' => route('serviceDirectory') . '#cloud-computing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#cloud-computing-companies&services'
             ],
             'Countries' => [
                 'United States' => url('cloud-computing-companies/usa'),
@@ -480,7 +480,7 @@ return [
                 'Germany' => url('cloud-computing-companies/germany'),
                 'Singapore' => url('cloud-computing-companies/singapore'),
                 'Philippines' => url('cloud-computing-companies/philippines'),
-                'Browse all' => route('serviceDirectory') . '#cloud-computing-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#cloud-computing-companies&countries'
             ],
             'States' => [
                 'California' => url('cloud-computing-companies/california'),
@@ -490,7 +490,7 @@ return [
                 'Virginia' => url('cloud-computing-companies/virginia'),
                 'Washington' => url('cloud-computing-companies/washington'),
                 'Ohio' => url('cloud-computing-companies/ohio'),
-                'Browse all' => route('serviceDirectory') . '#cloud-computing-companies&states'
+                'Explore all' => route('serviceDirectory') . '#cloud-computing-companies&states'
             ],
             'Cities' => [
                 'London' => url('cloud-computing-companies/london'),
@@ -502,7 +502,7 @@ return [
                 'Atlanta' => url('cloud-computing-companies/atlanta'),
                 'Los Angeles' => url('cloud-computing-companies/los-angeles'),
                 'Washington DC' => url('cloud-computing-companies/washington-dc'),
-                'Browse all' => route('serviceDirectory') . '#cloud-computing-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#cloud-computing-companies&cities'
             ]
         ]
     ],
@@ -519,7 +519,7 @@ return [
                 'Affiliate Marketing' => url('directory/marketing-services/top-digital-marketing-companies/affiliate-marketing'),
                 'Event Marketing' => url('directory/marketing-services/top-digital-marketing-companies/event-marketing'),
                 'Social Media Marketing' => url('directory/marketing-services/top-digital-marketing-companies/social-media-marketing'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
             'Countries' => [
                 'United States' => url('directory/country/top-digital-marketing-companies/us'),
@@ -531,7 +531,7 @@ return [
                 'Germany' => url('directory/country/top-digital-marketing-companies/de'),
                 'New Zealand' => url('directory/country/top-digital-marketing-companies/new-zealand'),
                 'Ukraine' => url('directory/country/top-digital-marketing-companies/ua'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&countries'
             ],
             'States' => [
                 'California' => url('directory/state/top-digital-marketing-companies/california'),
@@ -541,7 +541,7 @@ return [
                 'Virginia' => url('directory/state/top-digital-marketing-companies/virginia'),
                 'Washington' => url('directory/state/top-digital-marketing-companies/washington'),
                 'Ohio' => url('directory/state/top-digital-marketing-companies/ohio'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&states'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&states'
             ],
             'Cities' => [
                 'London' => url('directory/city/top-digital-marketing-companies/london'),
@@ -553,7 +553,7 @@ return [
                 'Chicago' => url('directory/city/top-digital-marketing-companies/chicago'),
                 'Los Angeles' => url('directory/city/top-digital-marketing-companies/los-angeles'),
                 'Seattle' => url('directory/city/top-digital-marketing-companies/seattle'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&cities'
             ],
             'Industries' => [
                 'Automotive' => url('digital-marketing-companies/automotive'),
@@ -565,7 +565,7 @@ return [
                 'Retail' => url('digital-marketing-companies/retail'),
                 'Fashion' => url('digital-marketing-companies/fashion'),
                 'Food' => url('digital-marketing-companies/food'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&industries'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&industries'
             ]
         ]
     ],
@@ -583,7 +583,7 @@ return [
                 'Australia' => url('bot-development/australia'),
                 'UAE' => url('bot-development/uae'),
                 'Singapore' => url('bot-development/singapore'),
-                'Browse all' => route('serviceDirectory') . '#bot-development&countries'
+                'Explore all' => route('serviceDirectory') . '#bot-development&countries'
             ],
             'States' => [
                 'California' => url('bot-development/california'),
@@ -591,7 +591,7 @@ return [
                 'New Jersey' => url('bot-development/new-jersey'),
                 'Texas' => url('bot-development/texas'),
                 'Virginia' => url('bot-development/virginia'),
-                'Browse all' => route('serviceDirectory') . '#bot-development&states'
+                'Explore all' => route('serviceDirectory') . '#bot-development&states'
             ],
             'Cities' => [
                 'London' => url('bot-development/london'),
@@ -601,7 +601,7 @@ return [
                 'Hyderabad' => url('bot-development/hyderabad'),
                 'Dubai' => url('bot-development/dubai'),
                 'San Francisco' => url('bot-development/san-francisco'),
-                'Browse all' => route('serviceDirectory') . '#bot-development&cities'
+                'Explore all' => route('serviceDirectory') . '#bot-development&cities'
             ]
         ]
     ],
@@ -615,7 +615,7 @@ return [
                 'Crypto Wallet' => url('companies/blockchain-development-services/cryptocurrency-wallet'),
                 'Private Blockchain' => url('companies/blockchain-development-services/private-blockchain-development'),
                 'Crypto Exchange' => url('companies/blockchain-development-services/cryptocurrency-exchange'),
-                'Browse all' => route('serviceDirectory') . '#list-blockchain-technology-companies&services'
+                'Explore all' => route('serviceDirectory') . '#list-blockchain-technology-companies&services'
             ],
             'Countries' => [
                 'United States' => url('companies/blockchain-development-services/usa'),
@@ -627,7 +627,7 @@ return [
                 'Germany' => url('companies/blockchain-development-services/germany'),
                 'South Africa' => url('companies/blockchain-development-services/south-africa'),
                 'Sweden' => url('companies/blockchain-development-services/sweden'),
-                'Browse all' => route('serviceDirectory') . '#list-blockchain-technology-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#list-blockchain-technology-companies&countries'
             ],
             'States' => [
                 'Florida' => url('companies/blockchain-development-services/florida'),
@@ -639,7 +639,7 @@ return [
                 'Virginia' => url('companies/blockchain-development-services/virginia'),
                 'Ohio' => url('companies/blockchain-development-services/ohio'),
                 'Washington' => url('companies/blockchain-development-services/washington'),
-                'Browse all' => route('serviceDirectory') . '#list-blockchain-technology-companies&states'
+                'Explore all' => route('serviceDirectory') . '#list-blockchain-technology-companies&states'
             ],
             'Cities' => [
                 'Chicago' => url('companies/blockchain-development-services/chicago'),
@@ -651,7 +651,7 @@ return [
                 'London' => url('companies/blockchain-development-services/london'),
                 'Melbourne' => url('companies/blockchain-development-services/melbourne'),
                 'Vancouver' => url('companies/blockchain-development-services/vancouver'),
-                'Browse all' => route('serviceDirectory') . '#list-blockchain-technology-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#list-blockchain-technology-companies&cities'
             ],
             'Industries' => [
                 'Banking & Financial' => url('companies/blockchain-development-services/banking-financial'),
@@ -677,7 +677,7 @@ return [
                 'Germany' => url('augmented-virtual-reality/germany'),
                 'Israel' => url('augmented-virtual-reality/israel'),
                 'Malaysia' => url('augmented-virtual-reality/malaysia'),
-                'Browse all' => route('serviceDirectory') . '#augmented-virtual-reality&countries'
+                'Explore all' => route('serviceDirectory') . '#augmented-virtual-reality&countries'
             ],
             'States' => [
                 'California' => url('augmented-virtual-reality/california'),
@@ -688,7 +688,7 @@ return [
                 'Washington' => url('augmented-virtual-reality/washington'),
                 'Ohio' => url('augmented-virtual-reality/ohio'),
                 'Pennsylvania' => url('augmented-virtual-reality/pennsylvania'),
-                'Browse all' => route('serviceDirectory') . '#augmented-virtual-reality&states'
+                'Explore all' => route('serviceDirectory') . '#augmented-virtual-reality&states'
             ],
             'Cities' => [
                 'London' => url('augmented-virtual-reality/london'),
@@ -700,7 +700,7 @@ return [
                 'NYC' => url('augmented-virtual-reality/nyc'),
                 'Los Angeles' => url('augmented-virtual-reality/los-angeles'),
                 'Seattle' => url('augmented-virtual-reality/seattle'),
-                'Browse all' => route('serviceDirectory') . '#augmented-virtual-reality&cities'
+                'Explore all' => route('serviceDirectory') . '#augmented-virtual-reality&cities'
             ],
             'Industries' => [
                 'Education' => url('augmented-virtual-reality/education'),
@@ -712,7 +712,7 @@ return [
                 'Manufacturing' => url('augmented-virtual-reality/manufacturing'),
                 'Sports' => url('augmented-virtual-reality/sports'),
                 'Marketing' => url('augmented-virtual-reality/marketing'),
-                'Browse all' => route('serviceDirectory') . '#augmented-virtual-reality&industries'
+                'Explore all' => route('serviceDirectory') . '#augmented-virtual-reality&industries'
             ]
         ]
     ],
@@ -729,7 +729,7 @@ return [
                 'Germany' => url('internet-of-things/germany'),
                 'Singapore' => url('internet-of-things/singapore'),
                 'Malaysia' => url('internet-of-things/malaysia'),
-                'Browse all' => route('serviceDirectory') . '#internet-of-things&countries'
+                'Explore all' => route('serviceDirectory') . '#internet-of-things&countries'
             ],
             'States' => [
                 'California' => url('internet-of-things/california'),
@@ -740,7 +740,7 @@ return [
                 'Washington' => url('internet-of-things/washington'),
                 'Ohio' => url('internet-of-things/ohio'),
                 'Pennsylvania' => url('internet-of-things/pennsylvania'),
-                'Browse all' => route('serviceDirectory') . '#internet-of-things&states'
+                'Explore all' => route('serviceDirectory') . '#internet-of-things&states'
             ],
             'Cities' => [
                 'London' => url('internet-of-things/london'),
@@ -752,7 +752,7 @@ return [
                 'NYC' => url('internet-of-things/nyc'),
                 'Los Angeles' => url('internet-of-things/los-angeles'),
                 'Boston' => url('internet-of-things/boston'),
-                'Browse all' => route('serviceDirectory') . '#internet-of-things&cities'
+                'Explore all' => route('serviceDirectory') . '#internet-of-things&cities'
             ],
             'Industries' => [
                 'Logistics' => url('internet-of-things/logistics'),
@@ -775,7 +775,7 @@ return [
                 'OpenAI' => url('artificial-intelligence/openai'),
                 'RAG' => url('artificial-intelligence/retrieval-augmented-generation'),
                 'Natural Language Processing' => url('artificial-intelligence/natural-language-processing'),
-                'Browse all' => route('serviceDirectory') . '#artificial-intelligence&services'
+                'Explore all' => route('serviceDirectory') . '#artificial-intelligence&services'
             ],
             'Countries' => [
                 'United States' => url('artificial-intelligence/usa'),
@@ -787,7 +787,7 @@ return [
                 'Germany' => url('artificial-intelligence/germany'),
                 'New Zealand' => url('artificial-intelligence/new-zealand'),
                 'Singapore' => url('artificial-intelligence/singapore'),
-                'Browse all' => route('serviceDirectory') . '#artificial-intelligence&countries'
+                'Explore all' => route('serviceDirectory') . '#artificial-intelligence&countries'
             ],
             'States' => [
                 'California' => url('artificial-intelligence/california'),
@@ -797,7 +797,7 @@ return [
                 'Virginia' => url('artificial-intelligence/virginia'),
                 'Washington' => url('artificial-intelligence/washington'),
                 'Ohio' => url('artificial-intelligence/ohio'),
-                'Browse all' => route('serviceDirectory') . '#artificial-intelligence&states'
+                'Explore all' => route('serviceDirectory') . '#artificial-intelligence&states'
             ],
             'Cities' => [
                 'London' => url('artificial-intelligence/london'),
@@ -809,7 +809,7 @@ return [
                 'Chicago' => url('artificial-intelligence/chicago'),
                 'Los Angeles' => url('artificial-intelligence/los-angeles'),
                 'Seattle' => url('artificial-intelligence/seattle'),
-                'Browse all' => route('serviceDirectory') . '#artificial-intelligence&cities'
+                'Explore all' => route('serviceDirectory') . '#artificial-intelligence&cities'
             ],
             'Industries' => [
                 'Insurance' => url('artificial-intelligence/insurance'),
@@ -835,7 +835,7 @@ return [
                 'Financial Planning' => url('business-services/financial-planning'),
                 'HR (Human Resources)' => url('business-services/hr'),
                 'Management Consulting' => url('business-services/management-consulting'),
-                'Browse all' => route('serviceDirectory') . '#business-services&services'
+                'Explore all' => route('serviceDirectory') . '#business-services&services'
             ]
         ]
     ],
@@ -861,7 +861,7 @@ return [
                 'UAE' => url('bpo-services/uae'),
                 'South Africa' => url('bpo-services/south-africa'),
                 'Bangladesh' => url('bpo-services/bangladesh'),
-                'Browse all' => route('serviceDirectory') . '#bpo-services&countries'
+                'Explore all' => route('serviceDirectory') . '#bpo-services&countries'
             ],
             'States' => [
                 'California' => url('bpo-services/california'),
@@ -873,7 +873,7 @@ return [
                 'Michigan' => url('bpo-services/michigan'),
                 'North Carolina' => url('bpo-services/north-carolina'),
                 'Massachusetts' => url('bpo-services/massachusetts'),
-                'Browse all' => route('serviceDirectory') . '#bpo-services&states'
+                'Explore all' => route('serviceDirectory') . '#bpo-services&states'
             ],
             'Cities' => [
                 'Bangalore' => url('bpo-services/bangalore'),
@@ -883,7 +883,7 @@ return [
                 'Chennai' => url('bpo-services/chennai'),
                 'Manila' => url('bpo-services/manila'),
                 'Dubai' => url('bpo-services/dubai'),
-                'Browse all' => route('serviceDirectory') . '#bpo-services&cities'
+                'Explore all' => route('serviceDirectory') . '#bpo-services&cities'
             ]
         ]
     ],
@@ -900,7 +900,7 @@ return [
                 'Arabic Translation' => url('translation-services-companies/language-arabic'),
                 'French Translation' => url('translation-services-companies/language-french'),
                 'German Translation' => url('translation-services-companies/language-german'),
-                'Browse all' => route('serviceDirectory') . '#translation-services-companies&services'
+                'Explore all' => route('serviceDirectory') . '#translation-services-companies&services'
             ],
             'Countries' => [
                 'United States' => url('translation-services-companies/usa'),
@@ -912,7 +912,7 @@ return [
                 'Germany' => url('translation-services-companies/germany'),
                 'Nigeria' => url('translation-services-companies/nigeria'),
                 'Philippines' => url('translation-services-companies/philippines'),
-                'Browse all' => route('serviceDirectory') . '#translation-services-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#translation-services-companies&countries'
             ],
             'States' => [
                 'California' => url('translation-services-companies/california'),
@@ -921,7 +921,7 @@ return [
                 'Texas' => url('translation-services-companies/texas'),
                 'Virginia' => url('translation-services-companies/virginia'),
                 'Washington' => url('translation-services-companies/washington'),
-                'Browse all' => route('serviceDirectory') . '#translation-services-companies&states'
+                'Explore all' => route('serviceDirectory') . '#translation-services-companies&states'
             ],
             'Cities' => [
                 'Bangalore' => url('translation-services-companies/bangalore'),
@@ -933,7 +933,7 @@ return [
                 'NYC' => url('translation-services-companies/nyc'),
                 'San Francisco' => url('translation-services-companies/san-francisco'),
                 'Boston' => url('translation-services-companies/boston'),
-                'Browse all' => route('serviceDirectory') . '#translation-services-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#translation-services-companies&cities'
             ]
         ]
     ],
@@ -949,7 +949,7 @@ return [
                 'SAP ERP Consulting' => url('implementation-services/sap-erp-consulting'),
                 'Hubspot Consulting' => url('implementation-services/hubspot-consulting'),
                 'ECM Consulting' => url('implementation-services/ecm-consulting'),
-                'Browse all' => route('serviceDirectory') . '#implementation-services&services'
+                'Explore all' => route('serviceDirectory') . '#implementation-services&services'
             ]
         ]
     ],
@@ -959,7 +959,7 @@ return [
             'Services' => [
                 'DevOps as a Service' => url('devops-companies/devops-as-a-service'),
                 'Kubernetes' => url('devops-companies/kubernetes'),
-                'Browse all' => route('serviceDirectory') . '#devops-companies&services'
+                'Explore all' => route('serviceDirectory') . '#devops-companies&services'
             ],
             'Countries' => [
                 'United States' => url('devops-companies/usa'),
@@ -971,7 +971,7 @@ return [
                 'Ukraine' => url('devops-companies/ukraine'),
                 'Singapore' => url('devops-companies/singapore'),
                 'Ireland' => url('devops-companies/ireland'),
-                'Browse all' => route('serviceDirectory') . '#devops-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#devops-companies&countries'
             ],
             'States' => [
                 'California' => url('devops-companies/california'),
@@ -980,7 +980,7 @@ return [
                 'Texas' => url('devops-companies/texas'),
                 'Virginia' => url('devops-companies/virginia'),
                 'Washington' => url('devops-companies/washington'),
-                'Browse all' => route('serviceDirectory') . '#devops-companies&states'
+                'Explore all' => route('serviceDirectory') . '#devops-companies&states'
             ],
             'Cities' => [
                 'London' => url('devops-companies/london'),
@@ -992,7 +992,7 @@ return [
                 'San Francisco' => url('devops-companies/san-francisco'),
                 'Austin' => url('devops-companies/austin'),
                 'Los Angeles' => url('devops-companies/los-angeles'),
-                'Browse all' => route('serviceDirectory') . '#devops-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#devops-companies&cities'
             ]
         ]
     ],
@@ -1015,7 +1015,7 @@ return [
                 'Germany' => url('advertising-companies/germany'),
                 'New Zealand' => url('advertising-companies/new-zealand'),
                 'Singapore' => url('advertising-companies/singapore'),
-                'Browse all' => route('serviceDirectory') . '#advertising-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#advertising-companies&countries'
             ],
             'States' => [
                 'California' => url('advertising-companies/california'),
@@ -1026,7 +1026,7 @@ return [
                 'Washington' => url('advertising-companies/washington'),
                 'Ohio' => url('advertising-companies/ohio'),
                 'Illinois' => url('advertising-companies/illinois'),
-                'Browse all' => route('serviceDirectory') . '#advertising-companies&states'
+                'Explore all' => route('serviceDirectory') . '#advertising-companies&states'
             ],
             'Cities' => [
                 'London' => url('advertising-companies/london'),
@@ -1038,7 +1038,7 @@ return [
                 'Chicago' => url('advertising-companies/chicago'),
                 'Los Angeles' => url('advertising-companies/los-angeles'),
                 'Austin' => url('advertising-companies/austin'),
-                'Browse all' => route('serviceDirectory') . '#advertising-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#advertising-companies&cities'
             ],
             'Industries' => [
                 'Healthcare' => url('advertising-companies/healthcare'),
@@ -1047,7 +1047,7 @@ return [
                 'Finance' => url('advertising-companies/finance'),
                 'Real Estate' => url('advertising-companies/real-estate'),
                 'B2B' => url('advertising-companies/b2b'),
-                'Browse all' => route('serviceDirectory') . '#advertising-companies&industries'
+                'Explore all' => route('serviceDirectory') . '#advertising-companies&industries'
             ]
         ]
     ],
@@ -1064,7 +1064,7 @@ return [
                 'Trucking' => url('supply-chain-logistics-companies/trucking'),
                 'Shipping' => url('supply-chain-logistics-companies/shipping'),
                 'Third Party Logistics' => url('supply-chain-logistics-companies/3pl'),
-                'Browse all' => route('serviceDirectory') . '#supply-chain-logistics-companies&services'
+                'Explore all' => route('serviceDirectory') . '#supply-chain-logistics-companies&services'
             ],
             'Countries' => [
                 'United States' => url('supply-chain-logistics-companies/usa'),
@@ -1075,7 +1075,7 @@ return [
                 'UAE' => url('supply-chain-logistics-companies/uae'),
                 'China' => url('supply-chain-logistics-companies/china'),
                 'Malaysia' => url('supply-chain-logistics-companies/malaysia'),
-                'Browse all' => route('serviceDirectory') . '#supply-chain-logistics-companies&countries'
+                'Explore all' => route('serviceDirectory') . '#supply-chain-logistics-companies&countries'
             ],
             'States' => [
                 'California' => url('supply-chain-logistics-companies/california'),
@@ -1086,7 +1086,7 @@ return [
                 'Washington' => url('supply-chain-logistics-companies/washington'),
                 'Ohio' => url('supply-chain-logistics-companies/ohio'),
                 'Pennsylvania' => url('supply-chain-logistics-companies/pennsylvania'),
-                'Browse all' => route('serviceDirectory') . '#supply-chain-logistics-companies&states'
+                'Explore all' => route('serviceDirectory') . '#supply-chain-logistics-companies&states'
             ],
             'Cities' => [
                 'London' => url('supply-chain-logistics-companies/london'),
@@ -1098,7 +1098,7 @@ return [
                 'NYC' => url('supply-chain-logistics-companies/nyc'),
                 'Los Angeles' => url('supply-chain-logistics-companies/los-angeles'),
                 'Dallas' => url('supply-chain-logistics-companies/dallas'),
-                'Browse all' => route('serviceDirectory') . '#supply-chain-logistics-companies&cities'
+                'Explore all' => route('serviceDirectory') . '#supply-chain-logistics-companies&cities'
             ],
             'Industries' => [
                 'Government' => url('supply-chain-logistics-companies/government'),
@@ -1125,7 +1125,7 @@ return [
                 'Germany' => url('seo-agencies/germany'),
                 'New Zealand' => url('seo-agencies/new-zealand'),
                 'Ukraine' => url('seo-agencies/ukraine'),
-                'Browse all' => route('serviceDirectory') . '#seo-agencies&countries'
+                'Explore all' => route('serviceDirectory') . '#seo-agencies&countries'
             ],
             'States' => [
                 'California' => url('seo-agencies/california'),
@@ -1135,7 +1135,7 @@ return [
                 'Virginia' => url('seo-agencies/virginia'),
                 'Washington' => url('seo-agencies/washington'),
                 'Ohio' => url('seo-agencies/ohio'),
-                'Browse all' => route('serviceDirectory') . '#seo-agencies&states'
+                'Explore all' => route('serviceDirectory') . '#seo-agencies&states'
             ],
             'Cities' => [
                 'London' => url('seo-agencies/london'),
@@ -1147,7 +1147,7 @@ return [
                 'Chicago' => url('seo-agencies/chicago'),
                 'Los Angeles' => url('seo-agencies/los-angeles'),
                 'Seattle' => url('seo-agencies/seattle'),
-                'Browse all' => route('serviceDirectory') . '#seo-agencies&cities'
+                'Explore all' => route('serviceDirectory') . '#seo-agencies&cities'
             ]
         ]
     ],
@@ -1169,7 +1169,7 @@ return [
                 'Australia' => url('directory/country/top-digital-marketing-companies/social-media-marketing/australia'),
                 'UAE' => url('directory/country/top-digital-marketing-companies/social-media-marketing/uae'),
                 'Singapore' => url('directory/country/top-digital-marketing-companies/social-media-marketing/singapore'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
             'States' => [
                 'California' => url('directory/state/top-digital-marketing-companies/social-media-marketing/california'),
@@ -1179,7 +1179,7 @@ return [
                 'Virginia' => url('directory/state/top-digital-marketing-companies/social-media-marketing/virginia'),
                 'Illinois' => url('directory/state/top-digital-marketing-companies/social-media-marketing/illinois'),
                 'Arizona' => url('directory/state/top-digital-marketing-companies/social-media-marketing/arizona'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
             'Cities' => [
                 'London' => url('directory/city/top-digital-marketing-companies/social-media-marketing/london'),
@@ -1191,7 +1191,7 @@ return [
                 'NYC' => url('directory/city/top-digital-marketing-companies/social-media-marketing/nyc'),
                 'Los Angeles' => url('directory/city/top-digital-marketing-companies/social-media-marketing/los-angeles'),
                 'Austin' => url('directory/city/top-digital-marketing-companies/social-media-marketing/austin'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ]
         ]
     ],
@@ -1208,7 +1208,7 @@ return [
                 'Germany' => url('directory/country/top-digital-marketing-companies/branding/germany'),
                 'New Zealand' => url('directory/country/top-digital-marketing-companies/branding/new-zealand'),
                 'France' => url('directory/country/top-digital-marketing-companies/branding/france'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
             'States' => [
                 'California' => url('directory/state/top-digital-marketing-companies/branding/california'),
@@ -1219,7 +1219,7 @@ return [
                 'Washington' => url('directory/state/top-digital-marketing-companies/branding/washington'),
                 'Ohio' => url('directory/state/top-digital-marketing-companies/branding/ohio'),
                 'Illinois' => url('directory/state/top-digital-marketing-companies/branding/illinois'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
             'Cities' => [
                 'London' => url('directory/city/top-digital-marketing-companies/branding/london'),
@@ -1231,7 +1231,7 @@ return [
                 'San Francisco' => url('directory/city/top-digital-marketing-companies/branding/san-francisco'),
                 'NYC' => url('directory/city/top-digital-marketing-companies/branding/nyc'),
                 'Los Angeles' => url('directory/city/top-digital-marketing-companies/branding/los-angeles'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ]
         ]
     ],
@@ -1248,7 +1248,7 @@ return [
                 'Germany' => url('directory/country/top-digital-marketing-companies/market-research/germany'),
                 'New Zealand' => url('directory/country/top-digital-marketing-companies/market-research/new-zealand'),
                 'South Africa' => url('directory/country/top-digital-marketing-companies/market-research/south-africa'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
             'States' => [
                 'California' => url('directory/state/top-digital-marketing-companies/market-research/california'),
@@ -1259,7 +1259,7 @@ return [
                 'Washington' => url('directory/state/top-digital-marketing-companies/market-research/washington'),
                 'British Columbia' => url('directory/state/top-digital-marketing-companies/market-research/british-columbia'),
                 'Hawaii' => url('directory/state/top-digital-marketing-companies/market-research/hawaii'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ],
             'Cities' => [
                 'London' => url('directory/city/top-digital-marketing-companies/market-research/london'),
@@ -1271,7 +1271,7 @@ return [
                 'San Francisco' => url('directory/city/top-digital-marketing-companies/market-research/san-francisco'),
                 'NYC' => url('directory/city/top-digital-marketing-companies/market-research/nyc'),
                 'Los Angeles' => url('directory/city/top-digital-marketing-companies/market-research/los-angeles'),
-                'Browse all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
+                'Explore all' => route('serviceDirectory') . '#top-digital-marketing-companies&services'
             ]
         ]
     ],
@@ -1284,7 +1284,7 @@ return [
                 'Canada' => url('it-services/it-consulting/canada'),
                 'Australia' => url('it-services/it-consulting/australia'),
                 'Singapore' => url('it-services/it-consulting/singapore'),
-                'Browse all' => route('serviceDirectory') . '#it-services&countries'
+                'Explore all' => route('serviceDirectory') . '#it-services&countries'
             ],
             'States' => [
                 'California' => url('it-services/it-consulting/california'),
@@ -1292,7 +1292,7 @@ return [
                 'New Jersey' => url('it-services/it-consulting/new-jersey'),
                 'Texas' => url('it-services/it-consulting/texas'),
                 'Virginia' => url('it-services/it-consulting/virginia'),
-                'Browse all' => route('serviceDirectory') . '#it-services&states'
+                'Explore all' => route('serviceDirectory') . '#it-services&states'
             ],
             'Cities' => [
                 'London' => url('it-services/it-consulting/london'),
@@ -1304,7 +1304,7 @@ return [
                 'NYC' => url('it-services/it-consulting/nyc'),
                 'Los Angeles' => url('it-services/it-consulting/los-angeles'),
                 'Washington DC' => url('it-services/it-consulting/washington-dc'),
-                'Browse all' => route('serviceDirectory') . '#it-services&cities'
+                'Explore all' => route('serviceDirectory') . '#it-services&cities'
             ]
         ]
     ],

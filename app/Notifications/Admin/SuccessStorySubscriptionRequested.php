@@ -49,7 +49,7 @@ class SuccessStorySubscriptionRequested extends Notification implements ShouldQu
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->from($this->SuccessStorySubscriptions->email, 'GoodFirms Success Story Subscription')
+            ->from($this->SuccessStorySubscriptions->email, 'Goodfirms Success Story Subscription')
             ->subject('New Success Story Subscription Request Submitted')
             ->view('emails.admin.success-story-subscription-requested', ['successStorySubscription' => $this->SuccessStorySubscriptions,'organizationName' => $this->organizationName,'organizationSlug' => $this->organizationSlug])
             ->withSymfonyMessage(function (Email $message) {

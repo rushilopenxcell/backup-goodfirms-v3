@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Number;
 use JsonException;
 use Illuminate\Support\Collection;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +34,16 @@ class CompanyProfile extends App
     {
         return Attribute::make(
             get: static fn($value,$attributes) => ($attributes['company_pic'] === 'service.png' || $attributes['company_pic'] === '') ? asset_url('services/service.png', true) : asset_url('services/medium/' . rawurlencode($attributes['company_pic']), true),
+        );
+    }
+
+    protected function finalAverageRating(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($value) {
+                $truncated_float = floor($value * pow(10, 1)) / pow(10, 1);
+                return (float) Number::format( $truncated_float,1);
+            }
         );
     }
 
@@ -231,17 +242,17 @@ class CompanyProfile extends App
     public static function getCompanyMetaDetails(CompanyProfile|Builder|Model $companyProfile, $featuredReview, $nonFeaturedReviews): array
     {
         if (strlen($companyProfile->company_name . ' Reviews & Company Profile') <= 55) {
-            $metaTitle = $companyProfile->company_name . ' Reviews & Company Profile | GoodFirms';
+            $metaTitle = $companyProfile->company_name . ' Reviews & Company Profile | Goodfirms';
         }
         else {
             $metaTitle = $companyProfile->company_name . ' Reviews';
         }
 
         if (!$featuredReview && $nonFeaturedReviews->isEmpty()) {
-            $metaDescription = 'Discover more about the ' . $companyProfile->company_name . ' company details with trusted reviews on GoodFirms.';
+            $metaDescription = 'Discover more about the ' . $companyProfile->company_name . ' company details with trusted reviews on Goodfirms.';
         }
         else {
-            $metaDescription = 'Discover more about the ' . $companyProfile->company_name . ' company details with trusted reviews on GoodFirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
+            $metaDescription = 'Discover more about the ' . $companyProfile->company_name . ' company details with trusted reviews on Goodfirms. Read Reviews: \'' . ($featuredReview ? $featuredReview->conclusion : $nonFeaturedReviews[0]->conclusion) . '\' by ' . ($featuredReview ? $featuredReview->client_name : $nonFeaturedReviews[0]->client_name);
         }
 
         return [

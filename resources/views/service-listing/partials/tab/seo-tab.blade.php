@@ -1,5 +1,5 @@
 @section('tab')
-    @if( isset( $tablinks['research'] ) && !empty( $tablinks['research'] ) )
+    @if(!empty( $tablinks['research'] ) )
         @php
             $slug_exist = ( !empty( $slug ) ) ? '/' . $slug : '';
 

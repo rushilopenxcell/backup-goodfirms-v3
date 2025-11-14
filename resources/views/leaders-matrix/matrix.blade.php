@@ -7,7 +7,7 @@
         <div class="container">
             <div class="leaders-matrix-graph-container">
                 <div class="lm-header-wrapper">
-                    <h2>GoodFirms Leaders Matrix</h2>
+                    <h2>Goodfirms Leaders Matrix</h2>
                     <p>Explore our Leaders Matrix below or click a company for more details.</p>
                 </div>
                 <div class="lm-graph-wrapper">
@@ -41,7 +41,7 @@
                         @foreach($industryLeaders as $index => $company)
                             @php
                                 if(($company->sponsor_type > 0) && (!empty($company->company_profile->website) && empty(parse_url($company->company_profile->website, PHP_URL_QUERY)))) {
-                                    $companyWebsiteURL = $company->company_profile->website . '?utm_source=GoodFirms&utm_medium=referral';
+                                    $companyWebsiteURL = $company->company_profile->website . '?utm_source=Goodfirms&utm_medium=referral';
                                 } else {
                                     $companyWebsiteURL = $company->company_profile->website;
                                 }
@@ -145,7 +145,7 @@
                                                 <div class="lm-item-core-type">
                                                     <div class="client-review-core">Client Review</div>
                                                     <div class="market-presence-core">Market Presence</div>
-                                                    <div class="goodFirms-score-core">GoodFirms Score</div>
+                                                    <div class="goodFirms-score-core">Goodfirms Score</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -175,7 +175,7 @@
                         @foreach($industryContenders as $index => $company)
                             @php
                                 if(($company->sponsor_type > 0) && (!empty($company->company_profile->website) && empty(parse_url($company->company_profile->website, PHP_URL_QUERY)))) {
-                                    $companyWebsiteURL = $company->company_profile->website . '?utm_source=GoodFirms&utm_medium=referral';
+                                    $companyWebsiteURL = $company->company_profile->website . '?utm_source=Goodfirms&utm_medium=referral';
                                 } else {
                                     $companyWebsiteURL = $company->company_profile->website;
                                 }
@@ -281,7 +281,7 @@
                                                 <div class="lm-item-core-type">
                                                     <div class="client-review-core">Client Review</div>
                                                     <div class="market-presence-core">Market Presence</div>
-                                                    <div class="goodFirms-score-core">GoodFirms Score</div>
+                                                    <div class="goodFirms-score-core">Goodfirms Score</div>
                                                 </div>
                                             </div>
                                         </div>

@@ -4,7 +4,7 @@
             <div class="claim-profile-wrapper flex-column gap-20" id="claimed-form-wrapper">
                 <div class="section-title box-title">This profile is not claimed</div>
                 <div class="claim-profile-section flex-column gap-20">
-                    <p>Do you own or represent this business? Enter your business email to claim your GoodFirms profile.</p>
+                    <p>Do you own or represent this business? Enter your business email to claim your Goodfirms profile.</p>
                     <button type="button" class="claim-profile-btn d-flex align-items-center">Request Claim</button>
                 </div>
                 <div class="errorMsg error-msg-wrapper hide d-flex align-items-center"></div>

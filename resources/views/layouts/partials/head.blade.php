@@ -11,8 +11,8 @@
     <title>{{ $metaTitle }}</title>
     <meta property="og:title" content="{{ $metaTitle }}"/>
 @else
-    <title>{{ config('app.name', 'GoodFirms') }}</title>
-    <meta property="og:title" content="{{ config('app.name', 'GoodFirms') }}"/>
+    <title>{{ config('app.name', 'Goodfirms') }}</title>
+    <meta property="og:title" content="{{ config('app.name', 'Goodfirms') }}"/>
 @endif
 
 @if ( !empty( $metaDescription ) )
@@ -65,13 +65,9 @@
 <link rel="apple-touch-icon" href="{{ url('static/icons/favicon-180x180.png') }}" type="application/octet-stream"
       sizes="180x180">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
-@if(!empty($companiesList['alternateHrefLang']))
-    @foreach ($companiesList['alternateHrefLang'] as $hrefLink)<link rel="alternate" hreflang="{{ $hrefLink['lang'] }}" href="{{ $hrefLink['url'] }}"/>@endforeach
-@else
-    @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
-        @if($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))<link rel="alternate" hreflang="en" href="{{$canonicalUrl}}"><link rel="alternate" hreflang="x-default" href="{{$canonicalUrl}}">@endif
-    @endif
-@endif
+<link rel="preload" href="/static/font/sub-manrope-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/font/sub-roboto-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/font/sub-roboto-semi.woff2" as="font" type="font/woff2" crossorigin>
 <style>
     @include('layouts.partials.css.common')
     @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
@@ -79,16 +75,10 @@
             @include('layouts.partials.css.commonListing')
             @include('layouts.partials.css.softwareListing')
         @elseif($controller === 'ServiceListingController' && in_array($action, ['oldListing', 'seoListing', 'listing', 'industryListing', 'newListing', 'newIndustryListing']))
-            @if (!empty($menu['category_id']) && in_array($menu['category_id'], config('global.listing_old_design_categories', []), true))
-                @include('layouts.partials.css.newlisting')
-            @else
-                @include('layouts.partials.css.commonListing')
-                @include('layouts.partials.css.serviceListing')
-            @endif
+            @include('layouts.partials.css.commonListing')
+            @include('layouts.partials.css.serviceListing')
         @elseif($controller === 'HomeController' && $action === 'index')
             @include('layouts.partials.css.home')
-{{--        @elseif($controller === 'SoftwareController' && $action === 'view')--}}
-{{--            @include('layouts.partials.css.softwareProfile')--}}
         @endif
     @endif
 </style>

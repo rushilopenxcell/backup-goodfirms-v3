@@ -1,27 +1,92 @@
 @section('softwareProvider')
-    @if(!empty($homeList['categorySoftwareList']))
-    <section class="software-provider-category">
+    @if(!empty($homeList['categoryHomeSoftwareList']))
+    <section class="software-provider-category" aria-labelledby="main-software-heading">
         <div class="container">
-            <div class="provider-by-category-header">
-                <h2>Explore software solutions by category</h2>
-                <p class="gray">Quickly find, compare, and select the right tools for your business.</p>
-                <a href="{{route('softwareDirectory')}}" class="view-all-services">Check the list of all software<svg xmlns="http://www.w3.org/2000/svg" width="27" height="26" fill="none"><rect x="1" y=".5" width="25" height="25" rx="5.5" stroke="#3a7af3"/><path d="M18.324 13.48c.234-.265.234-.695 0-.96l-3.818-4.321a.55.55 0 0 0-.848 0c-.234.265-.234.695 0 .96L17.051 13l-3.394 3.841c-.234.265-.234.695 0 .96a.55.55 0 0 0 .848 0l3.818-4.321zM9.1 12.321c-.331 0-.6.304-.6.679s.269.679.6.679v-1.358zm8.8 0H9.1v1.358h8.8v-1.358z" fill="#3a7af3"/></svg></a>
-            </div>
-            <div class="software-segment-listing">
-                @php
-                    $staticSoftwareCategory = config('global.static_software_url');
-                @endphp
-                @foreach ($staticSoftwareCategory as $categorySlug => $softwareCategory)
-                    <div class="software-segment-element">
-                        <h3 class="segment-title"><span class="segment-img"><img alt="{{$softwareCategory['name']}}" src="" data-src="https://assets.goodfirms.co/static/img/h-{{$categorySlug}}.svg" loading="lazy" class="lazy" width="20" height="19"/></span>{{$softwareCategory['name']}}<a href="{{ url($categorySlug) }}/" title="{{$softwareCategory['name']}}"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="27" fill="none"><rect x=".5" y="1.125" width="25" height="25" rx="5.5" stroke="#fff"/><path d="M17.824 14.105c.234-.265.234-.695 0-.96l-3.818-4.321a.55.55 0 0 0-.848 0c-.234.265-.234.695 0 .96l3.394 3.841-3.394 3.841c-.234.265-.234.695 0 .96a.55.55 0 0 0 .848 0l3.818-4.321zM8.6 12.946c-.331 0-.6.304-.6.679s.269.679.6.679v-1.358zm8.8 0H8.6v1.358h8.8v-1.358z" fill="#fff"/></svg></a></h3>
-                        <ul class="navigation-links">
-                            @foreach ($softwareCategory['list'] as $softwareKey => $software)
-                                <li><a href="{{ url('software/'. $homeList['categorySoftwareList'][$software]['slug']) }}" class="custom_tooltip" data-content="<i>{{$homeList['categorySoftwareList'][$software]['name']}}</i>"><span class="segment-software-title">{{$homeList['categorySoftwareList'][$software]['name']}}</span><span class="review-highlight"><span class="review-highlight-rating">{{ number_format($homeList['categorySoftwareList'][$software]['average'], 1, '.', '') }}</span><span class="review-count">({{$homeList['categorySoftwareList'][$software]['total_reviews']}})</span></span></a></li>
-                           @endforeach
-                        </ul>
-                    </div>
-                @endforeach
-            </div>
+            <section class="software-provider-segment" aria-labelledby="software-provider-category-heading" role="group">
+                <div class="provider-by-category-header">
+                    <h2>Most Popular Software Solutions</h2>
+                    <p>With 30,000+ trusted and verified software, choosing the perfect solution for your needs has never been easier.</p>
+                </div>
+                <div class="software-segment-listing">
+                    @foreach ($homeList['categoryHomeSoftwareList'] as $softwareKey => $software)
+                        @php
+                            $review_counter = (!empty($software->total_reviews)) ? $software->total_reviews : 0;
+                            $average_rating = number_format($software->average, 1, '.', '');
+                            $fraction = ($average_rating * 100) / 5;
+                        @endphp
+                        <div class="software-segment-element">
+                            <div class="firm-provider">
+                                <div class="provider-logo">
+                                    <img loading="lazy" alt="{{ $software->name }}" src="{{ $software->listing_logo }}"  />
+                                </div>
+                                <div class="provider-info">
+                                    <h3 class="{{ ($review_counter > 0) ? 'firm-name' : 'firm-name name-center' }}">
+                                        @if($software->is_featured === 2 || $software->is_sponsored === true)
+                                            <a title="{{ $software->name }}" class="home-company-sponsor" target="_blank" rel="nofollow" href="{{ $software->website }}">{{ $software->name }}</a>
+                                        @else
+                                            <a title="{{ $software->name }}" class="home-company-profile" target="_blank" href="{{ route('software.profile', $software->slug) }}">{{ $software->name }}</a>
+                                        @endif
+                                    </h3>
+                                    @if($review_counter > 0)
+                                        <div class="review-wrapper">
+                                            <span class="rating-star-container-base">
+                                                <span class="rating-star-container" style="width: {{$fraction }}%"></span>
+                                            </span>
+                                            <span class="review-rating">{{ $average_rating }}</span>
+                                            <a class="review-count home-company-review-profile" target="_blank" title="{{ $software->name }}" href="{{ route('software.profile', $software->slug) }}#reviews">
+                                                {{ $review_counter }} {{ \Illuminate\Support\Str::plural('Review', $review_counter) }}
+                                            </a>
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="firm-services">
+                                <div class="firm-trial software-firm-service">
+                                    <span class="service-label">Free Trial</span>
+                                    <div class="firm-trial-answer"><b>
+                                            @if($software->pricing_plan === 'free')
+                                                Available
+                                            @else
+                                                @if($software->trial === 'yes')
+                                                    @php
+                                                        $software_trial_period = $software->trial_period;
+                                                    @endphp
+                                                    @if(!isset(config('global.trial_period_duration', [])[$software->trial_period]))
+                                                        @if($software->trial_period > 30)
+                                                            @php $software_trial_period = '30plus'; @endphp
+                                                        @else
+                                                            @php $software_trial_period = 'available'; @endphp
+                                                        @endif
+                                                    @endif
+                                                    {{ config('global.trial_period_duration.' . $software_trial_period, '') }}
+                                                @else
+                                                    N/A
+                                                @endif
+                                            @endif
+                                        </b>
+                                    </div>
+                                </div>
+                                <div class="firm-entry-level-pricing software-firm-service">
+                                    <span class="service-label">Entry Level Price</span>
+                                    <div class="firm-entry-level-pricing-answer"><b>
+                                        @if($software->pricing_plan === "free")
+                                            {{ "Free version" }}
+                                        @else
+                                            @if(isset($software->package['1']['price']))
+                                                {{ "$" . $software->package['1']['price'] . " " . \Illuminate\Support\Facades\Lang::get( 'listing.software_pricing.' . $software->package['1']['units'])}}
+                                            @else
+                                                {{ "Contact vendor" }}
+                                            @endif
+                                        @endif
+                                        </b>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+                <a href="{{route('softwareDirectory')}}" class="view-all-services link-button">Check The List Of All Software</a>
+            </section>
         </div>
     </section>
     @endif

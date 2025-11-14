@@ -106,7 +106,7 @@ class SoftwareCompareController extends Controller
 
         $metaTitle = implode( ' vs ', array_slice( ArrayUtility::extract( $softwares, '{n}.name' ), 0, 3 ) ) . ' - Comparison';
         $metaDescription = 'Compare ' . $metaTitle . ' software. Read more details about software with features, pricing and user reviews.';
-        $metaTitle .= ' | ' . config('name', 'GoodFirms');
+        $metaTitle .= ' | ' . config('name', 'Goodfirms');
 
         return view('software-compare.index', compact('softwares', 'softwareCategory','coreFeatures', 'recommendedSoftwares', 'isPopularComparisons', 'popularComparisons', 'metaTitle', 'metaDescription','matchPopularComparison','groupedReviews'));
     }

@@ -4,7 +4,6 @@
 @extends('layouts.default')
 @include('software-listing.partials.header')
 @include('software-listing.partials.list')
-@include('software-listing.partials.tab')
 @include('software-listing.partials.footer')
 {{--@if(in_array($softwareCategory->slug,['website-builder-software','ecommerce-software','accounting-software','law-practice-management-software']))--}}
 {{--    @include('software-listing.partials.banner')--}}
@@ -21,7 +20,6 @@
         <meta content="{{ Carbon::parse($last_update)->format('M j, Y') }}" itemprop="lastReviewed">
         <meta content="en" itemprop="inLanguage">
         @yield('softwareHeader')
-        @yield('softwareTab')
         @yield('softwareList')
         @yield('softwareFooter')
         @yield('compareTray')

@@ -729,10 +729,9 @@
                                                     data-container="body">{{ $software->name }}</h3>
                                                 <div class="product-review-wrapper">
                                                     <div class="review-rating">{{ number_format($software->average, 1, '.', '') }}</div>
-                                                    <div class="star-container small-star">
-                                                        <span class="profile-star"></span>
-                                                        <span class="fstar" style="width:{{ ($software->average * 100) / 5 }}%"></span>
-                                                    </div>
+                                                    <span class="rating-star-container-base">
+                                                         <span class="rating-star-container" style="width:{{ ($software->average * 100) / 5 }}%"></span>
+                                                    </span>
                                                 </div>
                                             </div>
                                         </div>

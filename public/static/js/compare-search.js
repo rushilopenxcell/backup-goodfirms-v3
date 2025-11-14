@@ -1225,7 +1225,7 @@
                         if (result[fields.average] !== undefined) {
                             var average = parseFloat(result[fields.average].toFixed(2)),
                                 fraction = (average * 100) / 5;
-                            html += '<div class="star-container small-star"><span class="profile-star"></span><span class="fstar" style="width:' + fraction + '%"></span></div>';
+                            html += '<span class="rating-star-container-base"><span class="rating-star-container" style="width:' + fraction + '%"></span></span>';
                             html += '<div class="review-rating">' + average + '</div>';
                         }
                         html += '</div>';

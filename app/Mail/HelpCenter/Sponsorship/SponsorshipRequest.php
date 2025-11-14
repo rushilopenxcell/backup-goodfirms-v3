@@ -40,7 +40,7 @@ class SponsorshipRequest extends Mailable
     {
         return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
             ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
-            ->subject('Become a Sponsor - Interested in becoming a Sponsor on GoodFirms!')
+            ->subject('Become a Sponsor - Interested in becoming a Sponsor on Goodfirms!')
             ->view('emails.help-center.sponsorship.sponsorship-request')
             ->with('helpCenterFormData')
             ->with('organizationName')

@@ -32,7 +32,7 @@ class ServiceEnquirySubmitted extends Mailable
     public function build()
     {
         return $this->view('emails.admin.service-enquiry-submitted')
-            ->from($this->enquiry->email, 'GoodFirms Shortlist')
+            ->from($this->enquiry->email, 'Goodfirms Shortlist')
             ->subject('Inquiry for Get Personalized Shortlist')
             ->with('enquiry', $this->enquiry);
     }
