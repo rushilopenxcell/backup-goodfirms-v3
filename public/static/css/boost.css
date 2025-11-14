@@ -6,8 +6,8 @@
     fill: var(--primary);
 }
 .submenu-disable {display: flex;align-items: center; min-width: 250px; gap: 10px; color: #BFC5D2; font-weight: 300; justify-content: left;}
-.submenu-disable::before{content: ""; border-bottom: 3px dotted #E4E8F2; display: inline-block; width: 100px; position: absolute; left: 130px;}
-.submenu-disable::after{content: ""; border-bottom: 3px dotted #E4E8F2; display: inline-block; width: 100px; position: absolute; right: 200px;}
+.submenu-disable::before{content: ""; border-bottom: 3px dotted #E4E8F2; display: inline-block; width: 100px; position: absolute; left: 140px;}
+.submenu-disable::after{content: ""; border-bottom: 3px dotted #E4E8F2; display: inline-block; width: 100px; position: absolute; right: 355px;}
 .submenu-disable:last-child{justify-content: right;}
 .submenu-act{display: flex;align-items: center; min-width: 300px;border-bottom: 3px solid var(--secondary); color: var(--primary); gap: 10px;font-weight: 300; justify-content: center;}
 .submenu h4, .submenu-disable h4, .submenu-act h4{font-size: 15px; font-weight: 300; margin: 15px 0;}
