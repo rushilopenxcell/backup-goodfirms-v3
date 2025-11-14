@@ -17,7 +17,7 @@ class ProfileFeaturedCompany extends App
             ->select( 'company_profile_id')
             ->distinct('company_profile_id')
             ->whereIn('category_id', $categoryIds)
-            ->limit(5)
+            ->limit(6)
             ->orderBy('special', 'desc')
             ->get();
 

@@ -7,9 +7,9 @@
                 <div class="container">
                     <div class="page-container">
                         <div class="page-info">
-                            <h1>GoodFirms Leaders Matrix Methodology</h1>
-                            <p>GoodFirms Leaders matrix methodology is the systematic process by which GoodFirms
-                                provides ranking to organizations on its various service listing pages. GoodFirms’
+                            <h1>Goodfirms Leaders Matrix Methodology</h1>
+                            <p>Goodfirms Leaders matrix methodology is the systematic process by which Goodfirms
+                                provides ranking to organizations on its various service listing pages. Goodfirms’
                                 flagship Leaders matrix is based on a Company Performance Algorithm. It works by
                                 evaluating the overall performance of any organization on various predefined metrics and
                                 competencies. The evaluation is used to decide the ranking on our listing pages for
@@ -69,11 +69,11 @@
         </section>
         <section id="performance-algorithm-section">
             <div class="container">
-                <h2>What Constitutes the GoodFirms’ Company Performance Algorithm?</h2>
-                <p>The Company Performance Algorithm is a functional algorithm designed by GoodFirms' Research and
+                <h2>What Constitutes the Goodfirms’ Company Performance Algorithm?</h2>
+                <p>The Company Performance Algorithm is a functional algorithm designed by Goodfirms' Research and
                     listing team. This optimally structured algorithm evaluates the organizations on two components:
                     Core Competencies and 360-Performance View.</p>
-                <p>GoodFirms Leaders Matrix is based on the Company performance algorithm, which constitutes -Core
+                <p>Goodfirms Leaders Matrix is based on the Company performance algorithm, which constitutes -Core
                     Competencies and 360-Performance View as the main components to rank any company. These two
                     components are key evaluation categories for the ranking purpose.</p>
                 <div class="performance-graph-container">
@@ -133,9 +133,9 @@
                         <p>The reviews submitted for the respective service are considered.</p>
                         <h3>Market Presence</h3>
                         <p>The overall presence of any company on the web is considered for ranking the company. It even
-                            takes the data that is available on GoodFirms.</p>
-                        <h3>GoodFirms Score</h3>
-                        <p>GoodFirms score tries to assess the credibility of a company. It considers the company's accolades and certifications that are readily available on various media platforms.</p>
+                            takes the data that is available on Goodfirms.</p>
+                        <h3>Goodfirms Score</h3>
+                        <p>Goodfirms score tries to assess the credibility of a company. It considers the company's accolades and certifications that are readily available on various media platforms.</p>
                     </div>
                 </div>
             </div>
@@ -264,7 +264,7 @@
                                             important role in ranking any company. Market presence, client reviews, and
                                             recognition awards are parameters that can provide a complete picture of a
                                             company’s performance. Here also, to audit the company's performance, we
-                                            have added GoodFirms Score as a cross-check process. GoodFirms Score is an
+                                            have added Goodfirms Score as a cross-check process. Goodfirms Score is an
                                             evaluation process to make sure that the company's presence is credible.
                                         </p>
                                     </div>
@@ -330,8 +330,8 @@
                                     <div itemprop="text">
                                         <p>Reviews are collected from various platforms while
                                             generating a review score of any company. Priority is given to the companies
-                                            that have the most reviews on the GoodFirms’ Platform. To improve your
-                                            review scoring, ensure your GoodFirms company profile is updated with the
+                                            that have the most reviews on the Goodfirms’ Platform. To improve your
+                                            review scoring, ensure your Goodfirms company profile is updated with the
                                             latest reviews.</p>
                                     </div>
                                 </div>
@@ -341,7 +341,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">How Does GoodFirms Score Work?</span>
+                                        <span class="faq-questions-title" itemprop="name">How Does Goodfirms Score Work?</span>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -355,9 +355,9 @@
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
                                         <p>After filtering the list of companies as per market presence
-                                            and review criteria, GoodFirms conducts a confidential assessment of the
+                                            and review criteria, Goodfirms conducts a confidential assessment of the
                                             companies on its platform. A call, inquiry, social media reach-out is
-                                            initiated by GoodFirms under the hidden identity of a prospective client, or
+                                            initiated by Goodfirms under the hidden identity of a prospective client, or
                                             an outreach professional. This can be a random inquiry, sales call, or
                                             normal conversation to assess customer-friendliness, professionalism, and
                                             other aspects related to the company.
@@ -384,8 +384,8 @@
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
                                         <p>Yes. If a company offers multiple services that stand out
-                                            and gets selected by the GoodFirms’ Research Analyst team, the company is
-                                            offered top-ranking positions in GoodFirms Leaders Matrix. The possibilities
+                                            and gets selected by the Goodfirms’ Research Analyst team, the company is
+                                            offered top-ranking positions in Goodfirms Leaders Matrix. The possibilities
                                             are very less though.
                                         </p>
                                     </div>
@@ -396,7 +396,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">When Does GoodFirms Update Its Company Rankings?</span>
+                                        <span class="faq-questions-title" itemprop="name">When Does Goodfirms Update Its Company Rankings?</span>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -410,7 +410,7 @@
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
                                         <p>The company research ranking is an ongoing process.
-                                            GoodFirms Research team keeps an eye on each company profile and global news
+                                            Goodfirms Research team keeps an eye on each company profile and global news
                                             updates to keep the ranking dynamic and exclusive.
                                         </p>
                                     </div>
@@ -436,7 +436,7 @@
                                     <div itemprop="text">
                                         <p>While companies cannot directly influence their position in
                                             reports, the best way to improve or get among the top ranking list is to
-                                            keep your GoodFirms Profile and portfolio updated and adding more
+                                            keep your Goodfirms Profile and portfolio updated and adding more
                                             reviews.
                                         </p>
                                     </div>

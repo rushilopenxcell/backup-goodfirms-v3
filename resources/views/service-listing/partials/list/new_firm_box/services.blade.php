@@ -35,7 +35,7 @@
 @if($company->total_reviews > 0 && !empty($company->review['conclusion']))
     <div class="review-highlight-information">
         <h4>Verified Client Review</h4>
-        <div class="review-highlight-text {{in_array($menu['category_id'], config('global.listing_new_design', []), true)?'verified-top-review':''}}">
+        <div class="review-highlight-text verified-top-review">
             <span class="review-highlight-rating">{{ $company->review['overall'] ? Number::format($company->review['overall'], 1) : '0' }}</span>
             - <q>{{ $company->review['conclusion'] }}</q>
             <span class="review-provider">reviewed by: {{ $company->review['title'] }}</span>

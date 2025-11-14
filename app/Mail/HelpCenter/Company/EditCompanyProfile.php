@@ -38,7 +38,7 @@ class EditCompanyProfile extends Mailable
     {
         return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
             ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
-            ->subject('Edit Profile - Request to update GoodFirms service listing profile!')
+            ->subject('Edit Profile - Request to update Goodfirms service listing profile!')
             ->view('emails.help-center.company.edit-company-profile')
             ->with('helpCenterFormData')
             ->with('organizationName')

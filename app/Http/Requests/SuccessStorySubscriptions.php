@@ -48,7 +48,7 @@ class SuccessStorySubscriptions extends FormRequest
             "fullName.required"                 => 'Please enter full name',
             "email.required"                    => 'Please enter your email address',
             "email.email"                       => 'Please enter valid email address',
-            'email.unique'                      => 'You’ve already applied for a success story with GoodFirms.',
+            'email.unique'                      => 'You’ve already applied for a success story with Goodfirms.',
             "email.regex"                       => 'Please enter valid email',
             "website.required"                  => 'Please enter website',
             "website.url"                       => 'Please enter a valid URL',

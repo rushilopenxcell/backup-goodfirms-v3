@@ -45,6 +45,7 @@
                             @include('service-listing.partials.filter_inputs.employee')
                             @include('service-listing.partials.filter_inputs.review')
                             @include('service-listing.partials.filter_inputs.industry')
+                            @include('service-listing.partials.filter_inputs.client')
 
                             @yield('locationFilterInput')
                             @yield('serviceFilterInput')
@@ -52,6 +53,7 @@
                             @yield('employeeFilterInput')
                             @yield('reviewFilterInput')
                             @yield('industryFilterInput')
+                            @yield('clientFilterInput')
                         </div>
                         <div class="filter-input-action">
                             <button type="button" class="apply-filter-action">Apply</button>

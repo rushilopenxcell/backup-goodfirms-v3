@@ -60,7 +60,11 @@ class Listing extends App
     protected function finalAverageRating(): Attribute
     {
         return Attribute::make(
-            set: static fn ($value) => (float) number_format($value, 1, '.', '')
+           // set: static fn ($value) => (float) number_format($value, 1, '.', '')
+            set: static function ($value) {
+                $truncated_float = floor($value * pow(10, 1)) / pow(10, 1);
+                return (float) Number::format( $truncated_float,1);
+            }
         );
     }
 
@@ -86,11 +90,15 @@ class Listing extends App
 
     public static function localOrderBYField($isFeatureCategoryShortEnable = false): array
     {
-//        if (request()?->query('sort_by') === '1') {
-//            $local['orderBy'] = '`average_review_categories`.`total` desc, `average_review_categories`.`final_average_rating` desc, `average_review_categories`.`total_reviews` desc, ';
-//            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
-//        }
-//        else {
+        if (request()?->query('sort_by') === 'rating') {
+            $local['orderBy'] = '`average_reviews`.`final_average_rating` desc, `average_reviews`.`total_reviews` desc, ';
+            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage',  'average_reviews.final_average_rating', 'average_reviews.total_reviews',  'average_reviews.updated as average_reviews_updated','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
+        }
+        else if (request()?->query('sort_by') === 'reviews') {
+            $local['orderBy'] = '`average_reviews`.`total_reviews` desc, `average_reviews`.`final_average_rating` desc,  ';
+            $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage',  'average_reviews.final_average_rating', 'average_reviews.total_reviews',  'average_reviews.updated as average_reviews_updated','users_foci.research_score','company_custom_research_scores.research_score AS custom_research_score');
+        }
+        else {
 
             if ($isFeatureCategoryShortEnable) {
                 $local['orderBy'] = '`company_sponsor_categories`.`is_sponsor` desc, `company_sponsor_categories`.`rank` asc, `company_sponsor_categories`.`global` asc, `company_feature_categories`.`featured` desc, case when `custom_research_score` > `users_foci`.`research_score` then `custom_research_score` else `users_foci`.`research_score` end desc, ';
@@ -99,30 +107,34 @@ class Listing extends App
             }
 
             $local['fields'] = array('company_sponsor_categories.is_sponsor', 'users_foci.company_profile_id', 'users_foci.percentage', 'users_foci.research_score', 'company_custom_research_scores.research_score as custom_research_score');
-        //}
+        }
 
         return $local;
     }
 
     public static function industryOrderBYField(): array
     {
-//        if (request()?->query('sort_by') === '1') {
-//            $local['orderBy'] = '`average_review_categories`.`total` desc, `average_review_categories`.`final_average_rating` desc, `average_review_categories`.`total_reviews` desc, `company_industries`.`percentage` desc, `users_foci`.`company_profile_id` asc';
-//            $local['fields'] = array('users_foci.company_profile_id', 'company_sponsor_categories.is_sponsor', 'company_sponsor_categories.rank', 'average_review_categories.total', 'average_review_categories.final_average_rating', 'average_review_categories.total_reviews', 'average_review_categories.research_score', 'average_review_categories.updated as average_review_categories_updated', 'users_foci.percentage');
-//        }
-//        else {
+        if (request()?->query('sort_by') === 'rating') {
+            $local['orderBy'] = '`average_reviews`.`final_average_rating` desc, `average_reviews`.`total_reviews` desc, `company_industries`.`percentage` desc, `users_foci`.`company_profile_id` asc';
+            $local['fields'] = array('users_foci.company_profile_id', 'company_sponsor_categories.is_sponsor', 'company_sponsor_categories.rank',  'average_reviews.final_average_rating', 'average_reviews.total_reviews',  'average_reviews.updated as average_reviews_updated', 'users_foci.percentage');
+        }
+        else if (request()?->query('sort_by') === 'reviews') {
+            $local['orderBy'] = '`average_reviews`.`total_reviews` desc, `average_reviews`.`final_average_rating` desc,  `company_industries`.`percentage` desc, `users_foci`.`company_profile_id` asc';
+            $local['fields'] = array('users_foci.company_profile_id', 'company_sponsor_categories.is_sponsor', 'company_sponsor_categories.rank',  'average_reviews.final_average_rating', 'average_reviews.total_reviews',  'average_reviews.updated as average_reviews_updated', 'users_foci.percentage');
+        }
+        else {
             $local['orderBy'] = '`company_sponsor_categories`.`is_sponsor` desc, `company_sponsor_categories`.`rank` asc, `company_sponsor_categories`.`global` asc, `industry_custom_ranks`.`rank` is null, `industry_custom_ranks`.`rank`, case when `custom_research_score` > `users_foci`.`research_score` then `custom_research_score` else `users_foci`.`research_score` end desc, `company_industries`.`percentage` desc';
             $local['fields'] = array('company_sponsor_categories.is_sponsor', 'company_sponsor_categories.rank', 'industry_custom_ranks.rank', 'users_foci.company_profile_id', 'company_industries.percentage', 'company_custom_research_scores.research_score as custom_research_score');
-    //    }
+        }
 
         return $local;
     }
 
     public static function regularListSearch($menu, $sectionSlug, $slug): array
     {
-        $limit = 50;
-        if($menu['category_id'] === 13)
-            $limit = 45;
+        $limit = 45;
+//        if($menu['category_id'] === 13)
+//            $limit = 45;
         $companiesList = [];
         $focusId = $menu['focus_id'];
         $parentFocusId = $focusId; // for main category, country, state and city it should be 0
@@ -396,7 +408,7 @@ class Listing extends App
 
     public static function industryListSearch($industryMenu): array
     {
-        $limit = 52;
+        $limit = 45;
         $categoryId = $industryMenu['category_id'];
         $industryId = $industryMenu['industry_id'];
         $condition  = [
@@ -455,14 +467,14 @@ class Listing extends App
         rsort($latestUpdatedRecord);
         $latestRecordDate = $latestUpdatedRecord[0] ?? '';
 
-//        if (request()?->query('sort_by', 'any') === '1') {
-//
-//            $latestSortUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.average_review_categories_updated');
-//            rsort($latestSortUpdatedRecord);
-//            $latestSortRecordDate = $latestSortUpdatedRecord[0];
-//
-//            return max($latestRecordDate, $latestSortRecordDate);
-//        }
+        if (request()?->query('sort_by', 'any') === '1') {
+
+            $latestSortUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.average_reviews_updated');
+            rsort($latestSortUpdatedRecord);
+            $latestSortRecordDate = $latestSortUpdatedRecord[0];
+
+            return max($latestRecordDate, $latestSortRecordDate);
+        }
 
         return $latestRecordDate;
     }
@@ -577,7 +589,8 @@ class Listing extends App
             ] = self::optimizeAndExtractCompaniesList($menu, $companiesList);
 
 
-            $serviceAndFocusPercentage  = ListingCompany::getServiceAndFocusPercentage($companiesListIds, $sponsorCompaniesIds, $menu, $sectionSlug);
+            $serviceAndFocusPercentage  = [];
+            //$serviceAndFocusPercentage  = ListingCompany::getServiceAndFocusPercentage($companiesListIds, $sponsorCompaniesIds, $menu, $sectionSlug);
             $selectedReviewCategoryWise = CompanyReviewCategory::whereIn('company_profile_id',$companiesListIds)->where('category_id',$menu['category_id'])->get()->toArray();
             $reviewSummaries            = ReviewSummary::getSummary($companiesListIds, $menu['category_id']);
             $selectedReviewId           = ArrayUtility::extract($selectedReviewCategoryWise, '{n}.review_id');
@@ -675,54 +688,6 @@ class Listing extends App
                 $company = Arr::collapse([$company, $extraParameters]);
                 return new ListingCompany((new Listing(Arr::prepend($company, ($index + 1), 'index')))->toArray());
             });
-
-            $alternateHrefLang = [];
-            if (($sectionSlug === 'country' && $menu['is_child'] === 0) ||   $menu['is_parent'] ===1 || $menu['focus_id'] ===99 || ($menu['parent_focus_id'] ===99 && $sectionSlug === 'country') )
-            {
-                if($menu['focus_id'] ===99 || $menu['parent_focus_id'] ===99)
-                {
-                    $alternateHrefLang = Menu::getActive()
-                        ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'url', 'tab', 'category_slug', 'name'])
-                        ->where('category_id', $menu['category_id'])
-                        ->where('tab', 'directory')
-                        ->where(function ($query) {
-                            // focus_id=99
-                            $query->where('focus_id', 99)
-                                // OR (`type` = 'country' AND parent_focus_id = 99)
-                                ->orWhere(function ($q) {
-                                    $q->where('type', 'country')
-                                        ->where('parent_focus_id', 99);
-                                });
-                        })
-                        ->orderBy('created')
-                        ->with('category:id,slug')
-                        ->with('section:id,slug')
-                        ->get()
-                        ->toArray();
-                }
-                else
-                {
-                    $alternateHrefLang = Menu::getActive()
-                        ->select(['id', 'is_child', 'is_parent', 'focus_id', 'parent_focus_id', 'category_id', 'section_id', 'parent_focus_slug', 'slug', 'url', 'tab', 'category_slug', 'name'])
-                        ->where('category_id', $menu['category_id'])
-                        ->where('is_child', 0)
-                        ->where('tab', 'directory')
-                        ->where(function ($query) {
-                            $query->where('type', 'country')
-                                ->orWhere('is_parent', 1);
-                        })
-                        ->orderByDesc('is_parent')
-                        ->with('category:id,slug')
-                        ->with('section:id,slug')
-                        ->get()
-                        ->toArray();
-                }
-                $hreflangService =app(\App\Services\HreflangService::class);
-                $alternateHrefLang = $hreflangService->generateLinks($alternateHrefLang);
-                // Process the data and return the clean links
-
-            }
-            $companiesList['alternateHrefLang'] = $alternateHrefLang;
 
             if(!empty($markupSchema = self::makeSchemaJson($companiesList, $menu, $companiesLocations))) {
                 $companiesList['schema'] = $markupSchema;

@@ -27,7 +27,7 @@
                         </div>
                     @endif
 
-                    <a href="{{ ($company->sponsor_type > 0 && (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY)))) ? $company->website . '?utm_source=GoodFirms&utm_medium=referral' : $company->website }}"
+                    <a href="{{ ($company->sponsor_type > 0 && (!empty($company->website) && empty(parse_url($company->website, PHP_URL_QUERY)))) ? $company->website . '?utm_source=Goodfirms&utm_medium=referral' : $company->website }}"
                        class="visit-website blue-link"
                        target="_blank"
                        rel="nofollow">Visit website

@@ -6,7 +6,7 @@
                     <div class="featured-companies-head">
                         <h3>Featured Companies</h3>
                         @if(isUserLoggedIn())
-                        <span class="remove-ad">To remove this ad, upgrade to <a href="{{ route('static.goodfirms-pro') }}">GoodFirms <span class="pro">Pro</span></a></span>
+                        <span class="remove-ad">To remove this ad, upgrade to <a href="{{ route('static.goodfirms-pro') }}">Goodfirms <span class="pro">Pro</span></a></span>
                         @endif
                     </div>
 {{--                    <div class="featured-companies">--}}

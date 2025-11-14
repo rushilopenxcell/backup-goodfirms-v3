@@ -66,7 +66,7 @@ body.modal-open {
     z-index: 1040;
     width: 100vw;
     height: 100vh;
-    background: var(--secondary);
+    background: var(--primary);
     opacity: 0.1;
     transition: opacity 5s linear;
 }
@@ -131,7 +131,6 @@ body.modal-open {
 }
 .blue-link:hover,
 .blue-link:focus {
-    background-color: var(--hover-color);
     color: var(--white);
 }
 .firm-layer-header {
@@ -182,12 +181,12 @@ body.modal-open {
     font-weight: 600;
 }
 .firm-layer-header .rating-star-container-base {
-    height: 18px;
-    width: 109px;
-    background: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='18'%3E%3Cpath d='M9.855.259l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791L14.6 11.35c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41L.141 7.317c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L9.023.259c.17-.345.662-.345.832 0zm22.241 0l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791L36.84 11.35c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41l-4.138-4.034c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L31.264.259c.17-.345.662-.345.832 0zm22.238 0l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791l-4.138 4.034c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41l-4.138-4.034c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L53.502.259c.17-.345.662-.345.832 0zm22.238 0l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791l-4.138 4.034c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41l-4.138-4.034c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L75.74.259c.17-.345.662-.345.832 0zm22.238 0l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791l-4.138 4.034c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41l-4.138-4.034c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L97.979.259c.17-.345.662-.345.832 0z' fill='%23ff7042'/%3E%3Cpath d='M9.439 3.031L7.901 6.149c-.301.609-.882 1.031-1.554 1.129l-3.442.499 2.491 2.428c.446.435.669 1.045.615 1.659l-.022.167-.588 3.426L8.48 13.84c.546-.286 1.188-.313 1.753-.078l.167.078 3.077 1.618-.588-3.427c-.105-.613.073-1.238.478-1.703l.116-.123 2.489-2.428-3.44-.499c-.616-.09-1.155-.452-1.473-.981l-.081-.148-1.539-3.118zm22.24 0l-1.538 3.118c-.301.609-.882 1.031-1.554 1.129l-3.442.499 2.492 2.428c.446.435.669 1.045.615 1.659l-.022.167-.589 3.427 3.08-1.618c.546-.286 1.188-.313 1.753-.078l.167.078 3.077 1.617-.587-3.426c-.105-.613.073-1.238.478-1.703l.116-.123 2.49-2.428-3.441-.499c-.616-.09-1.155-.452-1.473-.981l-.081-.148-1.54-3.118zm22.239 0l-1.539 3.118c-.301.609-.882 1.031-1.554 1.129l-3.441.499 2.491 2.428c.446.435.669 1.045.615 1.659l-.022.167-.588 3.426 3.079-1.617c.546-.286 1.188-.313 1.753-.078l.167.078 3.077 1.617-.587-3.426c-.105-.613.073-1.238.478-1.703l.116-.123 2.489-2.428-3.441-.499c-.616-.09-1.156-.452-1.473-.981l-.081-.148-1.539-3.118zm22.238 0l-1.539 3.118c-.301.609-.882 1.031-1.554 1.129l-3.442.499 2.49 2.427c.446.435.67 1.045.616 1.659l-.022.168-.588 3.426 3.079-1.617c.546-.287 1.189-.313 1.753-.078l.167.078 3.077 1.618-.588-3.426c-.105-.614.072-1.239.477-1.704l.116-.123 2.489-2.428-3.44-.499c-.616-.09-1.156-.452-1.473-.981l-.081-.148-1.539-3.118zm22.238 0l-1.538 3.118c-.301.609-.882 1.031-1.554 1.129l-3.442.499 2.491 2.427c.446.435.67 1.045.616 1.659l-.022.168-.588 3.426 3.079-1.617c.546-.287 1.189-.313 1.753-.078l.167.078 3.077 1.618-.587-3.426c-.105-.614.072-1.239.477-1.704l.116-.123 2.49-2.428-3.441-.499c-.616-.09-1.156-.452-1.473-.981l-.081-.148-1.539-3.118z' fill='%23fff'/%3E%3C/svg%3E")
-    no-repeat;
-    position: relative;
-    top: -1px;
+    /*height: 18px;*/
+    /*width: 109px;*/
+    /*background: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='108' height='18'%3E%3Cpath d='M9.855.259l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791L14.6 11.35c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41L.141 7.317c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L9.023.259c.17-.345.662-.345.832 0zm22.241 0l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791L36.84 11.35c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41l-4.138-4.034c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L31.264.259c.17-.345.662-.345.832 0zm22.238 0l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791l-4.138 4.034c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41l-4.138-4.034c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L53.502.259c.17-.345.662-.345.832 0zm22.238 0l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791l-4.138 4.034c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41l-4.138-4.034c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L75.74.259c.17-.345.662-.345.832 0zm22.238 0l2.558 5.182c.068.137.198.232.349.254l5.719.831c.38.055.532.523.257.791l-4.138 4.034c-.109.107-.159.26-.133.41l.977 5.696c.065.379-.333.668-.673.489l-5.115-2.689c-.135-.071-.297-.071-.432 0l-5.115 2.689c-.34.179-.738-.11-.673-.489l.977-5.696c.026-.15-.024-.304-.133-.41l-4.138-4.034c-.275-.268-.123-.736.257-.791l5.719-.831c.151-.022.282-.117.349-.254L97.979.259c.17-.345.662-.345.832 0z' fill='%23ff7042'/%3E%3Cpath d='M9.439 3.031L7.901 6.149c-.301.609-.882 1.031-1.554 1.129l-3.442.499 2.491 2.428c.446.435.669 1.045.615 1.659l-.022.167-.588 3.426L8.48 13.84c.546-.286 1.188-.313 1.753-.078l.167.078 3.077 1.618-.588-3.427c-.105-.613.073-1.238.478-1.703l.116-.123 2.489-2.428-3.44-.499c-.616-.09-1.155-.452-1.473-.981l-.081-.148-1.539-3.118zm22.24 0l-1.538 3.118c-.301.609-.882 1.031-1.554 1.129l-3.442.499 2.492 2.428c.446.435.669 1.045.615 1.659l-.022.167-.589 3.427 3.08-1.618c.546-.286 1.188-.313 1.753-.078l.167.078 3.077 1.617-.587-3.426c-.105-.613.073-1.238.478-1.703l.116-.123 2.49-2.428-3.441-.499c-.616-.09-1.155-.452-1.473-.981l-.081-.148-1.54-3.118zm22.239 0l-1.539 3.118c-.301.609-.882 1.031-1.554 1.129l-3.441.499 2.491 2.428c.446.435.669 1.045.615 1.659l-.022.167-.588 3.426 3.079-1.617c.546-.286 1.188-.313 1.753-.078l.167.078 3.077 1.617-.587-3.426c-.105-.613.073-1.238.478-1.703l.116-.123 2.489-2.428-3.441-.499c-.616-.09-1.156-.452-1.473-.981l-.081-.148-1.539-3.118zm22.238 0l-1.539 3.118c-.301.609-.882 1.031-1.554 1.129l-3.442.499 2.49 2.427c.446.435.67 1.045.616 1.659l-.022.168-.588 3.426 3.079-1.617c.546-.287 1.189-.313 1.753-.078l.167.078 3.077 1.618-.588-3.426c-.105-.614.072-1.239.477-1.704l.116-.123 2.489-2.428-3.44-.499c-.616-.09-1.156-.452-1.473-.981l-.081-.148-1.539-3.118zm22.238 0l-1.538 3.118c-.301.609-.882 1.031-1.554 1.129l-3.442.499 2.491 2.427c.446.435.67 1.045.616 1.659l-.022.168-.588 3.426 3.079-1.617c.546-.287 1.189-.313 1.753-.078l.167.078 3.077 1.618-.587-3.426c-.105-.614.072-1.239.477-1.704l.116-.123 2.49-2.428-3.441-.499c-.616-.09-1.156-.452-1.473-.981l-.081-.148-1.539-3.118z' fill='%23fff'/%3E%3C/svg%3E")*/
+    /*no-repeat;*/
+    /*position: relative;*/
+    /*top: -1px;*/
 }
 .firm-layer-header .verified-tag {
     background: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='17' fill='none'%3E%3Cpath fill-rule='evenodd' d='M8.904.3a8 8 0 0 1 8 8 8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8zm4.246 5.148c-.128-.124-.299-.194-.478-.194s-.35.069-.478.194L7.674 9.878l-2.06-2.019c-.128-.124-.299-.194-.478-.194s-.35.069-.478.194a.65.65 0 0 0-.198.468.65.65 0 0 0 .052.254c.034.08.084.153.147.214l2.538 2.486a.68.68 0 0 0 .478.194.68.68 0 0 0 .478-.194l4.998-4.898c.063-.061.112-.134.146-.214a.65.65 0 0 0 0-.508c-.034-.08-.084-.153-.146-.214z' fill='%2324d790'/%3E%3C/svg%3E")
@@ -225,8 +224,8 @@ body.modal-open {
 .firm-layer-nav-tabs li.active button,
 .firm-layer-nav-tabs li button:hover,
 .firm-layer-nav-tabs li button:focus {
-    color: var(--primary);
-    border-bottom: 2px solid var(--primary);
+    color: var(--secondary);
+    border-bottom: 2px solid var(--secondary);
     display: flex;
 }
 .tab-controls {
@@ -245,6 +244,7 @@ body.modal-open {
     color: var(--gray);
     padding: 20px 30px;
     font-style: italic;
+    font-size:15px;
 }
 .firm-layer-section {
     padding: 0;
@@ -283,12 +283,11 @@ body.modal-open {
     width: 100%;
     height: 49px;
     gap: 8px;
-    border-radius: 6px;
-    border: 1px solid var(--light-border-color);
+
 }
 .services-list li button,
 .service-selection-btn {
-    color: var(--secondary);
+    color: var(--primary);
     font-size: 16px;
     font-weight: 600;
     width: 100%;
@@ -296,17 +295,19 @@ body.modal-open {
     text-align: left;
     padding-left: 10px;
     height: 47px;
-    background: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='11' fill='none'%3E%3Cpath d='M2.523 8.572l.952.952 4-4-4-4-.952.952 3.048 3.048-3.048 3.048z' fill='%233a7af3'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%0A%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='11' fill='none'%3E%3Cpath d='M2.523 8.572l.952.952 4-4-4-4-.952.952 3.048 3.048-3.048 3.048z' fill='%23C5A063'/%3E%3C/svg%3E")
     no-repeat calc(100% - 10px) 50%;
     border-radius: 6px;
+    border: 1px solid var(--border-color);
 }
 .services-list li button.active,
 .services-list li button:hover {
-    background-color: var(--background);
+    border-color: var(--secondary);
+    background-color: #FDF6E9;
 }
 
 .service-selection-btn {
-    background-color: var(--background);
+    background-color: #FDF6E9;
     display: none;
     align-items: center;
     justify-content: space-between;
@@ -317,7 +318,7 @@ body.modal-open {
     background: #fff;
 }
 .services-list-scroll::-webkit-scrollbar-thumb {
-    background-color: var(--primary);
+    background-color: var(--secondary);
     border-radius: 0;
     outline: 1px solid transparent;
     border: 0;
@@ -338,6 +339,8 @@ body.modal-open {
 .focus-graph-wrapper h4,
 .single-graph-wrapper h4 {
     margin-top: 0;
+    color: var(--primary);
+    font-size: 15px;
 }
 .single-graph-wrapper h4 {
     margin-bottom: 0;
@@ -363,130 +366,130 @@ body.modal-open {
 }
 /* Colors for data series and points */
 .highcharts-color-0 {
-    fill: #2ba5b2;
+    fill: #A58757;
 }
 .highcharts-color-1 {
-    fill: #2698bb;
+    fill: #967B52;
 }
 .highcharts-color-2 {
-    fill: #1c7dce;
+    fill: #866F4C;
 }
 .highcharts-color-3 {
-    fill: #1262e0;
+    fill: #766346;
 }
 .highcharts-color-4 {
-    fill: #1c5cc7;
+    fill: #665640;
 }
 .highcharts-color-5 {
-    fill: #2630a6;
+    fill: #564A3A;
 }
 .highcharts-color-6 {
-    fill: #4426a6;
+    fill: #463E34;
 }
 .highcharts-color-7 {
-    fill: #2630a6;
+    fill: #564A3A;
 }
 .highcharts-color-8 {
-    fill: #1c5cc7;
+    fill: #665640;
 }
 .highcharts-color-9 {
-    fill: #1262e0;
+    fill: #766346;
 }
 .highcharts-color-10 {
-    fill: #1c7dce;
+    fill: #866F4C;
 }
 .highcharts-color-11 {
-    fill: #2698bb;
+    fill: #967B52;
 }
 .highcharts-color-12 {
-    fill: #2ba5b2;
+    fill: #A58757;
 }
 .highcharts-color-13 {
-    fill: #2698bb;
+    fill: #967B52;
 }
 .highcharts-color-14 {
-    fill: #1c7dce;
+    fill: #866F4C;
 }
 .highcharts-color-15 {
-    fill: #1262e0;
+    fill: #766346;
 }
 .highcharts-color-16 {
-    fill: #1c5cc7;
+    fill: #665640;
 }
 .highcharts-color-17 {
-    fill: #2630a6;
+    fill: #564A3A;
 }
 .highcharts-color-18 {
-    fill: #4426a6;
+    fill: #463E34;
 }
 .highcharts-color-19 {
-    fill: #2630a6;
+    fill: #564A3A;
 }
 .highcharts-color-20 {
-    fill: #1c5cc7;
+    fill: #665640;
 }
 .highcharts-color-21 {
-    fill: #1262e0;
+    fill: #766346;
 }
 .highcharts-color-22 {
-    fill: #1c7dce;
+    fill: #866F4C;
 }
 .highcharts-color-23 {
-    fill: #2698bb;
+    fill: #967B52;
 }
 .highcharts-color-24 {
-    fill: #2ba5b2;
+    fill: #A58757;
 }
 .highcharts-color-25 {
-    fill: #2698bb;
+    fill: #967B52;
 }
 .highcharts-color-26 {
-    fill: #1c7dce;
+    fill: #866F4C;
 }
 .highcharts-color-27 {
-    fill: #1262e0;
+    fill: #766346;
 }
 .highcharts-color-28 {
-    fill: #1c5cc7;
+    fill: #665640;
 }
 .highcharts-color-29 {
-    fill: #2630a6;
+    fill: #564A3A;
 }
 .highcharts-color-30 {
-    fill: #4426a6;
+    fill: #463E34;
 }
 .highcharts-color-31 {
-    fill: #2630a6;
+    fill: #564A3A;
 }
 .highcharts-color-32 {
-    fill: #1c5cc7;
+    fill: #665640;
 }
 .highcharts-color-33 {
-    fill: #1c7dce;
+    fill: #866F4C;
 }
 .highcharts-color-34 {
-    fill: #2698bb;
+    fill: #967B52;
 }
 .highcharts-color-35 {
-    fill: #2630a6;
+    fill: #564A3A;
 }
 .highcharts-color-36 {
-    fill: #4426a6;
+    fill: #463E34;
 }
 .highcharts-color-37 {
-    fill: #2630a6;
+    fill: #564A3A;
 }
 .highcharts-color-38 {
-    fill: #1c5cc7;
+    fill: #665640;
 }
 .highcharts-color-39 {
-    fill: #1262e0;
+    fill: #766346;
 }
 .highcharts-color-40 {
-    fill: #1c7dce;
+    fill: #866F4C;
 }
 .highcharts-color-41 {
-    fill: #2698bb;
+    fill: #967B52;
 }
 .no-focus-data {
     height: inherit;
@@ -583,7 +586,7 @@ body.modal-open {
     max-width: 40px;
 }
 .reviewer-name {
-    color: var(--secondary);
+    color: var(--primary);
 }
 .review-date {
     font-size: 14px;
@@ -653,12 +656,12 @@ body.modal-open {
     width: fit-content;
 }
 .down-arrow::after {
-    background: url(https://assets.goodfirms.co/images/firm-arrow-down.svg)
+    background: url("data:image/svg+xml,%3Csvg width='10px' height='6px' viewBox='0 0 10 6' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cpath d='M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z' fill='%23C5A063'%3E%3C/path%3E%3C/svg%3E")
     no-repeat 0 0;
     content: "";
-    height: 5px;
-    width: 8px;
-    margin: 2px 0 0 5px;
+    height: 6px;
+    width: 10px;
+    margin: 2px 0 0 0;
 }
 .review-details .summary {
     word-break: break-word;
@@ -669,6 +672,7 @@ body.modal-open {
     flex-direction: column;
     gap: 20px;
     padding: 0 20px;
+    color: var(--primary);
 }
 .short .summary {
     display: -webkit-box;
@@ -700,13 +704,14 @@ body.modal-open {
     padding: 0 10px;
     align-items: center;
     gap: 10px;
-    border: 1px solid var(--border-color);
+    border: 1px solid var(--secondary);
     border-radius: var(--border-radius);
     font-size: 14px;
     font-weight: 600;
+    color: var(--primary);
 }
 .arrow-link::after {
-    background: url(https://assets.goodfirms.co/images/firm-arrow-right.svg)
+    background: url("data:image/svg+xml,%3Csvg width='10px' height='6px' viewBox='0 0 10 6' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cpath d='M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z' fill='%23C5A063'%3E%3C/path%3E%3C/svg%3E")
     no-repeat 0 0;
     content: "";
     height: 10px;
@@ -719,15 +724,26 @@ body.modal-open {
 .plus-btn-link:focus,
 .btn-link:hover,
 .btn-link:focus {
-    background: #eef5fc;
-    border-color: #eef5fc;
+    background: #FDF6E9;
+    color:var(--primary)
 }
+
+.arrow-link:hover::after ,
+.arrow-link:focus::after,
+.plus-btn-link:hover::after,
+.plus-btn-link:focus::after,
+.btn-link:hover::after,
+.btn-link:focus::after {
+    background: url("data:image/svg+xml,%3Csvg width='10px' height='6px' viewBox='0 0 10 6' version='1.1' xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink'%3E%3Cpath d='M1.073.25L-.018 1.341l4.586 4.586 4.586-4.586L8.063.25 4.568 3.745z' fill='%23C5A063'%3E%3C/path%3E%3C/svg%3E")
+}
+
 .user-says-container,
 .ratings-breakdown-container {
     padding: 0 20px 30px 20px;
     display: flex;
     flex-direction: column;
     gap: 15px;
+    color: var(--primary);
 }
 .show-full-profile {
     margin: 10px auto 30px;
@@ -742,6 +758,7 @@ body.modal-open {
     margin: 0;
     font-weight: 600;
     font-size: 16px;
+    color: var(--primary);
 }
 .user-conclusion-wrapper {
     display: flex;
@@ -795,7 +812,7 @@ body.modal-open {
 .breakdown-percentage {
     height: 4px;
     border-radius: var(--border-radius);
-    background: var(--orange);
+    background: var(--secondary);
     display: flex;
 }
 .breakdown-wrapper p {
@@ -832,7 +849,7 @@ body.modal-open {
     list-style: none !important;
 }
 .strength-weakness-wrapper li::before {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='11' fill='none'%3E%3Cpath d='M0 10.801l7-5-7-5 2.555 5-2.555 5z' fill='%233a7af3'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='11' fill='none'%3E%3Cpath d='M0 10.801l7-5-7-5 2.555 5-2.555 5z' fill='%23C5A063'/%3E%3C/svg%3E")
     0 1px no-repeat;
     height: 11px;
     width: 7px;
@@ -1065,6 +1082,7 @@ body.modal-open {
     display: flex;
     align-items: center;
     gap: 8px;
+    color: var(--primary);
 }
 .profile-location {
     padding: 20px;
@@ -1077,7 +1095,7 @@ body.modal-open {
     width: 250px;
 }
 .profile-location-country {
-    color: var(--secondary);
+    color: var(--primary);
     padding-bottom: 5px;
     font-weight: 600;
     display: flex;
@@ -1201,7 +1219,7 @@ body.modal-open {
     }
     .service-selection-btn {
         display: flex;
-        border: 1px solid var(--border-color);
+        border: 1px solid var(--secondary);
     }
     .services-list-scroll {
         position: absolute;

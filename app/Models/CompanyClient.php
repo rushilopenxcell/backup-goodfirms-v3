@@ -50,7 +50,7 @@ class CompanyClient extends App
                 $focus->push([
                     'name' => 'Large Business(> $1B)' . ' - ' . $clientFocus->enterprise . '%',
                     'y' => $clientFocus->enterprise,
-                    'color' => '#2630A6',
+                    'color' => '#564A3A',
                 ]);
             }
 
@@ -58,7 +58,7 @@ class CompanyClient extends App
                 $focus->push([
                     'name' => 'Medium Business($10M - $1B)' . ' - ' . $clientFocus->midmarket . '%',
                     'y' => $clientFocus->midmarket,
-                    'color' => '#1262E0',
+                    'color' => '#766346',
                 ]);
             }
 
@@ -66,7 +66,7 @@ class CompanyClient extends App
                 $focus->push([
                     'name' => 'Small Business(< $10M)' . ' - ' . $clientFocus->small . '%',
                     'y' => $clientFocus->small,
-                    'color' => '#2BA5B2',
+                    'color' => '#A58757',
                 ]);
             }
         }

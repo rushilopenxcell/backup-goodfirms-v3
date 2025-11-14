@@ -32,7 +32,7 @@ class BlogSubscribeAdd extends Mailable
      */
     public function build()
     {
-        $this->subject('New subscriber is added in GoodFirms')
+        $this->subject('New subscriber is added in Goodfirms')
             ->view('emails.user.blog.subscribe-add')
             ->with('subscriptionEmail');
         $this->withSymfonyMessage( function (Email $message) {

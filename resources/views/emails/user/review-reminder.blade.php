@@ -5,7 +5,7 @@
     <title>Incomplete Review</title>
 </head>
 <body style="background-color: #F1F4FA; font-family: sans-serif; font-size: 15px; line-height: 1.7; border-top: 1px solid #E4E8F2; border-bottom: 1px solid #E4E8F2;">
-<table align="center" cellspacing="0" border="0" style="max-width:550px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
+<table align="center" cellspacing="0" border="0" style="max-width:550px; background-color:#fff; padding:30px 50px; color:#171923; border-top: 3px solid #c5a063;">
     <tbody><tr>
         <td style="margin-bottom: 25px;">
             <a href="http://www.goodfirms.co" target="_blank"><img src="https://assets.goodfirms.co/static/img/logo.png" alt="logo" width="150px;"></a>
@@ -15,7 +15,7 @@
         <td>
             <p style="font-size: 15px; font-weight: 500; margin-bottom:15px;">Hello, {{ $review->client_name }}</p>
             <h1 style="font-size: 24px; font-weight: 500; margin:0; font-weight: 600;">Your review for {{ $organization }} needs to be completed.</h1>
-            <p style="margin-bottom: 10px;">We noticed you didn’t complete your review for {{ $organization }}. Leaving a review on GoodFirms takes less than five minutes and can help other service and software buyers like you make an informed decision.</p>
+            <p style="margin-bottom: 10px;">We noticed you didn’t complete your review for {{ $organization }}. Leaving a review on Goodfirms takes less than five minutes and can help other service and software buyers like you make an informed decision.</p>
             <p style="margin-bottom: 25px;">Your details and previously submitted responses have already been saved, so you can continue with your review right where you left off.</p>
             <a href="{{ $url }}" target="_blank" style="text-decoration: none; background-color: #3A7AF3; color: #fff; padding: 10px 20px; border-radius: 5px;  ">Complete Your Review</a>
         </td>
@@ -38,19 +38,19 @@
     </tr>
     <tr>
         <td>
-            <p style="margin-bottom: 0;padding-top: 15px;">Thanks,<br>Team GoodFirms</p>
+            <p style="margin-bottom: 0;padding-top: 15px;">Thanks,<br>Team Goodfirms</p>
         </td>
     </tr>
     </tbody></table>
-<table cellspacing="0" align="center" style="max-width:550px; width: 100%; background-color:#F8FAFF; padding: 30px 50px; color:#00174A;">
+<table cellspacing="0" align="center" style="max-width:550px; width: 100%; background-color:#ececec; padding: 30px 50px; color:#171923;">
     <tbody><tr>
         <td colspan="2">
-            <p style="color: #7F8BA5; font-size:14px; margin:0 0 20px 0 ;">304 S. Jones Blvd #520 Las Vegas, NV 89107, United States</p>
+            <p style="color: #444b55; font-size:14px; margin:0 0 20px 0 ;">304 S. Jones Blvd #520 Las Vegas, NV 89107, United States</p>
         </td>
     </tr>
     <tr>
         <td>
-            <p style="color: #7F8BA5; font-size:14px; margin:0px;">© 2023 GoodFirms</p>
+            <p style="color: #444b55; font-size:14px; margin:0px;">© 2023 Goodfirms</p>
         </td>
         <td align="right">
             <a href="https://www.linkedin.com/company/goodfirms" target="_blank"><img style="vertical-align: middle;" src="{{ asset_url('static/img/linkedin.png', true, true) }}" alt="linkedin" width="20px;"></a>

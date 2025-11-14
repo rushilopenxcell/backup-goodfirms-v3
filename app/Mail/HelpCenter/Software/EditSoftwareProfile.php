@@ -38,7 +38,7 @@ class EditSoftwareProfile extends Mailable
     {
         return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
             ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
-            ->subject('Edit Profile - Request to update GoodFirms software listing profile!')
+            ->subject('Edit Profile - Request to update Goodfirms software listing profile!')
             ->view('emails.help-center.software.edit-software-profile')
             ->with('helpCenterFormData')
             ->with('organizationName')

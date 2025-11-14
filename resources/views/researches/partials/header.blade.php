@@ -33,7 +33,7 @@
                 </ul>
             </div>
             <div class="page-introduction">
-                <h1 itemprop="name">{{ (isset($category) && !empty($category)) ? $category->name : 'GoodFirms Insights' }}</h1>
+                <h1 itemprop="name">{{ (isset($category) && !empty($category)) ? $category->name : 'Goodfirms Insights' }}</h1>
                 <p>Future-focused Insights for the modern business leaders.</p>
             </div>
         </div>

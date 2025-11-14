@@ -46,7 +46,7 @@
                             </tr>
                             <tr>
                                 <td style="font-size:20px;">
-                                    GoodFirms is a place to share insights, reviews and better understand software
+                                    Goodfirms is a place to share insights, reviews and better understand software
                                     products and services.
                                 </td>
                             </tr>
@@ -59,7 +59,7 @@
                         <table width="100%" cellspacing="0" cellpadding="0">
                             <tbody>
                             <tr>
-                                <td style="color: #3574e3; width: 100%; text-align:center; font-size:22px; font-weight: 300; padding:0 0 15px;">GoodFirms Reviews</td>
+                                <td style="color: #3574e3; width: 100%; text-align:center; font-size:22px; font-weight: 300; padding:0 0 15px;">Goodfirms Reviews</td>
                             </tr>
                             </tbody>
                         </table>
@@ -123,7 +123,7 @@
                 </tr>
                 <tr>
                     <td style="text-align:center; font-size:12px; color: #23496d; padding: 0 25px 25px;">
-                        GoodFirms, 304 S. Jones Blvd #520 Las Vegas, NV 89107, United States
+                        Goodfirms, 304 S. Jones Blvd #520 Las Vegas, NV 89107, United States
                     </td>
                 </tr>
                 </tfoot>

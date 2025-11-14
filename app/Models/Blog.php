@@ -601,7 +601,7 @@ class Blog extends App
             ->where('category_id', '>', 0)
             ->orderByRaw('FIELD(category_id,"'.$id.'") DESC,id desc')
             ->take(3)
-            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description','meta_description']);
+            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description','meta_description','modified_blog']);
     }
     public static function latestPodcast():Collection|array
     {

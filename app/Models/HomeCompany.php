@@ -18,7 +18,12 @@ class HomeCompany extends App
     public static function getCompanyListByCategory(): array
     {
         $companies = self::with(['company:id,slug,company_name,total_reviews,final_average_rating,company_pic,sponsor_type,website'])
-            ->orderByRaw('FIELD(slug,"app-development") DESC, FIELD(slug,"top-software-development-companies") DESC, FIELD(slug,"top-website-development-companies") DESC, FIELD(slug,"ecommerce-development-companies") DESC, FIELD(slug,"list-blockchain-technology-companies") DESC, FIELD(slug,"top-digital-marketing-companies") DESC, FIELD(slug,"seo-agencies") DESC, FIELD(slug,"top-web-design-companies") DESC, FIELD(slug,"web-hosting-companies") DESC, FIELD(slug,"artificial-intelligence") DESC, position asc')
+            ->whereNotIn('slug', [
+                'web-hosting-companies',
+                'artificial-intelligence',
+                'list-blockchain-technology-companies',
+            ])
+            ->orderByRaw('FIELD(slug,"app-development") DESC, FIELD(slug,"top-software-development-companies") DESC, FIELD(slug,"top-website-development-companies") DESC, FIELD(slug,"ecommerce-development-companies") DESC, FIELD(slug,"top-digital-marketing-companies") DESC, FIELD(slug,"seo-agencies") DESC, FIELD(slug,"top-web-design-companies") DESC,  position asc')
             ->select('slug', 'company_profile_id')
             ->get()
             ->groupBy('slug');

@@ -42,7 +42,7 @@ class SuccessStorySubscriptionRequestSubmitted extends Notification implements S
      */
     public function toMail($notifiable)
     {
-        return (new MailMessage)->from(config('global.mail_addresses.SuccessStorySubscriptions', 'info@goodfirms.co'), 'GoodFirms Success Story Subscription')
+        return (new MailMessage)->from(config('global.mail_addresses.SuccessStorySubscriptions', 'info@goodfirms.co'), 'Goodfirms Success Story Subscription')
             ->subject('Success Story Subscription Request Received')
             ->view('emails.user.success-story-subscription-request-submitted')
             ->withSymfonyMessage(function (Email $message) {

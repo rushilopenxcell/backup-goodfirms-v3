@@ -7,7 +7,7 @@
     <title>Inquiry</title>
 </head>
 <body style="background-color: #F1F4FA; font-family: sans-serif; font-size: 15px; line-height: 1.7; border-top: 1px solid #E4E8F2; border-bottom: 1px solid #E4E8F2;">
-<table align="center" style="max-width:600px; background-color:#fff; padding:30px 50px; color:#00174A; border-top: 3px solid #3A7AF3;">
+<table align="center" style="max-width:600px; background-color:#fff; padding:30px 50px; color:#171923; border-top: 3px solid #c5a063;">
     <tr>
         <td style="margin-bottom: 25px;">
             <a href="https://www.goodfirms.co" target="_blank"><img src="https://assets.goodfirms.co/static/img/logo.png" alt="logo" width="150px;"></a>
@@ -22,11 +22,11 @@
     </tr>
     <tr>
         <td>
-            <table style="background: #F8FAFF; padding: 30px; border:1px solid #E4E9EE; border-radius: 5px; min-width: 500px;">
+            <table style="background: #ececec; padding: 30px; border:1px solid #E4E9EE; border-radius: 5px; min-width: 500px;">
 
                 @if( isset($organizationName) && !empty($organizationSlug))
                     <tr>
-                        <td style="min-width: 140px; color: #7F8BA5; vertical-align: top; ">
+                        <td style="min-width: 140px; color: #444b55; vertical-align: top; ">
                             <p style="margin-top: 0;">Organisation</p>
                         </td>
                         <td style="vertical-align: top;">
@@ -37,7 +37,7 @@
 
                 @if( isset($helpCenterFormData->fullName) && !empty($helpCenterFormData->fullName))
                     <tr>
-                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                        <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                             <p style="margin-top: 0;">Full Name</p>
                         </td>
                         <td>
@@ -48,18 +48,18 @@
 
                 @if( isset($helpCenterFormData->email) && !empty($helpCenterFormData->email))
                     <tr>
-                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                        <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                             <p style="margin-top: 0;">Email Address</p>
                         </td>
                         <td>
-                            <p style="margin-top: 0; color: #00174A;">{{ $helpCenterFormData->email }}</p>
+                            <p style="margin-top: 0; color: #171923;">{{ $helpCenterFormData->email }}</p>
                         </td>
                     </tr>
                 @endif
 
                 @if( isset($helpCenterFormData->phone) && !empty($helpCenterFormData->phone))
                     <tr>
-                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                        <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                             <p style="margin-top: 0;">Phone No.</p>
                         </td>
                         <td>
@@ -72,7 +72,7 @@
                     <?php $count = 1 ?>
                     @foreach($helpCenterFormData->profile_changes as $key => $changes)
                         <tr>
-                            <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                            <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                                 @if($count == 1)
                                     <p style="margin-top: 0;margin-bottom: 0;">Change Type</p>
                                 @endif
@@ -87,7 +87,7 @@
 
                 @if( isset($helpCenterFormData->website) && !empty($helpCenterFormData->website))
                     <tr>
-                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                        <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                             <p style="margin-top: 0;">Website</p>
                         </td>
                         <td style="vertical-align: top;">
@@ -98,7 +98,7 @@
 
                 @if( isset($helpCenterFormData->mail_message) && !empty($helpCenterFormData->mail_message))
                     <tr>
-                        <td style="min-width: 140px; color: #7F8BA5;vertical-align: top;">
+                        <td style="min-width: 140px; color: #444b55;vertical-align: top;">
                             <p style="margin: 0;">Message</p>
                         </td>
                         <td>
@@ -112,7 +112,7 @@
     <tr>
         <td>
             <p style="margin-top: 20px;">Kindly check the information above and do the needful </p>
-            <p style="margin-bottom: 0;">Thanks,<br>GoodFirms Admin</p>
+            <p style="margin-bottom: 0;">Thanks,<br>Goodfirms Admin</p>
         </td>
     </tr>
 </table>

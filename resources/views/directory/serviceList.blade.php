@@ -30,7 +30,7 @@
                                         <li class="{{ $key === 0 ? "active" : "" }}"
                                             id="{{ $menu['category_slug'] }}-parent"
                                             data-testId="{{ $menu['category_id'] }}">
-                                            <a class="explore-title" 
+                                            <a class="explore-title"
                                                href="{{ $parentMenuLink }}">{{ $menu['name'] }}</a>
                                         </li>
                                     @endif
@@ -67,7 +67,7 @@
                                             <a href="{{ $parentMenuLink }}" target="_blank" class="view-all-menu">View all
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="7" height="10">
                                                     <path d="M.347 8.694L1.5 9.847 6.347 5 1.5.153.347 1.306 4.041 5z"
-                                                          fill="#3a7af3"/>
+                                                          fill="#C5A063"/>
                                                 </svg>
                                             </a>
                                         </div>
@@ -107,7 +107,7 @@
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="12"
                                                                  height="8">
                                                                 <path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z"
-                                                                      fill="#3a7af3"/>
+                                                                      fill="#C5A063"/>
                                                             </svg>
                                                         </button>
                                                     </div>
@@ -218,7 +218,7 @@
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="12"
                                                                  height="8">
                                                                 <path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z"
-                                                                      fill="#3a7af3"/>
+                                                                      fill="#C5A063"/>
                                                             </svg>
                                                         </button>
                                                     </div>
@@ -258,7 +258,7 @@
                                                class="view-all-menu">View all
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="7" height="10">
                                                     <path d="M.347 8.694L1.5 9.847 6.347 5 1.5.153.347 1.306 4.041 5z"
-                                                          fill="#3a7af3"/>
+                                                          fill="#C5A063"/>
                                                 </svg>
                                             </a>
                                         </div>
@@ -277,7 +277,7 @@
                                                             <svg xmlns="http://www.w3.org/2000/svg" width="12"
                                                                  height="8">
                                                                 <path d="M1.427 0L0 1.427l6 6 6-6L10.573 0 6 4.572z"
-                                                                      fill="#3a7af3"/>
+                                                                      fill="#C5A063"/>
                                                             </svg>
                                                         </button>
                                                     </div>

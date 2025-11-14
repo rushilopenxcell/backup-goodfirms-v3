@@ -11,11 +11,11 @@
 
                     <div class="prNews-author">
                         <div class="author-image-name">
-                            <div class="author-name">About GoodFirms</div>
+                            <div class="author-name">About Goodfirms</div>
                         </div>
                         <div class="author-information">
                             <div
-                                class="author-position">{!! !empty($prNews->about_goodfirms)? $prNews->about_goodfirms : '<p>GoodFirms is a B2B reviews and ratings platform that helps buyers make informed decisions by providing detailed insights into IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility. GoodFirms presently feature '.config("global.company_software_count","").' companies & software, '.config("global.review_count","").' verified client reviews, and 2500+ validated surveys and resources.</p>' !!}</div>
+                                class="author-position">{!! !empty($prNews->about_goodfirms)? $prNews->about_goodfirms : '<p>Goodfirms is a B2B reviews and ratings platform that helps buyers make informed decisions by providing detailed insights into IT companies and software solutions. Simultaneously, it assists IT companies and software vendors boost user acquisition, market share, and brand visibility. Goodfirms presently feature '.config("global.company_software_count","").' companies & software, '.config("global.review_count","").' verified client reviews, and 2500+ validated surveys and resources.</p>' !!}</div>
                         </div>
                     </div>
 
@@ -87,12 +87,13 @@
             $(document).on("click", ".sharing-button", function (e) {
                 let title = $(this).parents('.prNewsHeader').find('h1').text();
                 let url = $(location).attr('href');
-                let lnkUrl = 'https://linkedin.com/shareArticle?mini=true&amp;url=' + url + '&amp;title=' + title + '%20%7C%20GoodFirms.co';
-                let fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + url + '&amp;description=' + title + 's%20%7C%20GoodFirms.co';
-                let twUrl = 'https://twitter.com/intent/tweet?text=' + title + 's%20%7C%20GoodFirms.co&amp;url=' + url;
-                let mailTo = 'subject=' + title + ' | GoodFirms.co&amp;body=' + url
-                let sharePopUp = '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Share this {{ $prNews->is_pr ? "press release" : "news" }}</h4><p class="model-title">' + title + '</p><div class="input-wrapper"><input type="text" value="' + url + '" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share GoodFirms review via email or social media</p><div class="sharing-modal-social-buttons"><a href="' + lnkUrl + '" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="' + fbUrl + '" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="' + twUrl + '" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?' + mailTo + '" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
-                document.body.innerHTML += sharePopUp;
+                let lnkUrl = 'https://linkedin.com/shareArticle?mini=true&amp;url=' + url + '&amp;title=' + title + '%20%7C%20Goodfirms.co';
+                let fbUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + url + '&amp;description=' + title + 's%20%7C%20Goodfirms.co';
+                let twUrl = 'https://twitter.com/intent/tweet?text=' + title + 's%20%7C%20Goodfirms.co&amp;url=' + url;
+                let mailTo = 'subject=' + title + ' | Goodfirms.co&amp;body=' + url
+                let sharePopUp = '<div id="sharingModal" class="share-modal modal"><div class="modal-dialog"><div class="modal-content"><h4 class="modal-heading">Share this {{ $prNews->is_pr ? "press release" : "news" }}</h4><p class="model-title">' + title + '</p><div class="input-wrapper"><input type="text" value="' + url + '" name="Sharing link" class="sharing-input" readonly="readonly"><button aria-label="Sharing Link Copy" class="sharing-button-copy" type="button">Copy</button></div><div>OR</div><p>Share Goodfirms review via email or social media</p><div class="sharing-modal-social-buttons"><a href="' + lnkUrl + '" target="_blank" class="sharing-linkedin" title="LinkedIn Sharing"></a><a href="' + fbUrl + '" target="_blank" class="sharing-facebook" title="Facebook Sharing"></a><a href="' + twUrl + '" target="_blank" class="sharing-twitter" title="Twitter Sharing"></a><a href="mailto:?' + mailTo + '" class="sharing-mail" title="Sharing Email"></a></div></div></div></div>';
+                //document.body.innerHTML += sharePopUp;
+                $(sharePopUp).appendTo('body');
                 $('.backdrop-transparent').removeClass('hide');
             });
 
@@ -156,7 +157,7 @@
             ],
             "publisher" => [
                 "@type" => "Organization",
-                "name" => "GoodFirms"
+                "name" => "Goodfirms"
             ],
             "description" => strip_tags($prNews->meta_description)
         ];

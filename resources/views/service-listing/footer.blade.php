@@ -77,67 +77,30 @@
                     <h2>Frequently Asked Questions</h2>
                     <div class="nofollow faqs-container">
                         <div class="faq-questions-group">
-
-                            @php
-                                $count = count($faqQuestions);
-                                $half = ceil($count / 2); // Round up to handle odd-length arrays
-                                $firstFaqs = array_slice($faqQuestions, 0, $half);
-                                $secondFaqs = array_slice($faqQuestions, $half);
-                                $firstFaqsAns = array_slice($faqAnswers, 0, $half);
-                                $secondFaqsAns = array_slice($faqAnswers, $half);
-                            @endphp
-                            <div class="faqs-column">
-                                @foreach($firstFaqs as $key => $question)
-                                    <div class="faq-question">
-                                        <details class="faq-expandable-details" {{ ($loop->first) ? 'open' : '' }}>
-                                            <summary class="pointer">
-                                                <div class="faq-questions-header">
-                                                    <h3 class="faq-questions-title">{{ $question }}</h3>
-                                                    <div class="faq-chevron-container">
-                                                        <svg class="faq-chevron" viewBox="0 0 100 100">
-                                                            <g class="faq-chevron-lines">
-                                                                <path class="faq-chevron-line faq-chevron-line-left"
-                                                                      d="M10 50h40"></path>
-                                                                <path class="faq-chevron-line faq-chevron-line-right"
-                                                                      d="M90 50H50"></path>
-                                                            </g>
-                                                        </svg>
-                                                    </div>
+                            @foreach( $faqQuestions as $key => $question )
+                                <div class="faq-question">
+                                    <details class="faq-expandable-details" {{ ($loop->first) ? 'open' : '' }}>
+                                        <summary class="pointer">
+                                            <div class="faq-questions-header">
+                                                <h3 class="faq-questions-title">{{ $question }}</h3>
+                                                <div class="faq-chevron-container">
+                                                    <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                        <g class="faq-chevron-lines">
+                                                            <path class="faq-chevron-line faq-chevron-line-left"
+                                                                  d="M10 50h40"></path>
+                                                            <path class="faq-chevron-line faq-chevron-line-right"
+                                                                  d="M90 50H50"></path>
+                                                        </g>
+                                                    </svg>
                                                 </div>
-                                            </summary>
-                                            <div class="faq-questions-description">
-                                                <div class="faq-answer-text">{!! clean_html($firstFaqsAns[$key],false) !!}</div>
                                             </div>
-                                        </details>
-                                    </div>
-                                @endforeach
-                            </div>
-                            <div class="faqs-column">
-                                @foreach($secondFaqs as $key => $question)
-                                    <div class="faq-question">
-                                        <details class="faq-expandable-details">
-                                            <summary class="pointer">
-                                                <div class="faq-questions-header">
-                                                    <h3 class="faq-questions-title">{{ $question }}</h3>
-                                                    <div class="faq-chevron-container">
-                                                        <svg class="faq-chevron" viewBox="0 0 100 100">
-                                                            <g class="faq-chevron-lines">
-                                                                <path class="faq-chevron-line faq-chevron-line-left"
-                                                                      d="M10 50h40"></path>
-                                                                <path class="faq-chevron-line faq-chevron-line-right"
-                                                                      d="M90 50H50"></path>
-                                                            </g>
-                                                        </svg>
-                                                    </div>
-                                                </div>
-                                            </summary>
-                                            <div class="faq-questions-description">
-                                                <div class="faq-answer-text">{!! clean_html($secondFaqsAns[$key],false) !!}</div>
-                                            </div>
-                                        </details>
-                                    </div>
-                                @endforeach
-                            </div>
+                                        </summary>
+                                        <div class="faq-questions-description">
+                                            <div class="faq-answer">{!! clean_html($faqAnswers[$key],false) !!}</div>
+                                        </div>
+                                    </details>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
@@ -228,9 +191,10 @@
     @if(!empty($insights))
         <section id="insights" class="insights-wrapper fbg{{$footerBG}}">
             <div class="container">
+                <section class="insights-segment" aria-labelledby="insights-heading" role="group">
                 <div class="insights-wrapper-header">
-                    <h2>Trending insights from GoodFirms</h2>
-                    <a href="{{ route('blog') }}" class="view-all-services">Read all research articles<svg xmlns="http://www.w3.org/2000/svg" width="27" height="26" fill="none"><rect x="1" y=".5" width="25" height="25" rx="5.5" stroke="#3a7af3"/><path d="M18.324 13.48c.234-.265.234-.695 0-.96l-3.818-4.321a.55.55 0 0 0-.848 0c-.234.265-.234.695 0 .96L17.051 13l-3.394 3.841c-.234.265-.234.695 0 .96a.55.55 0 0 0 .848 0l3.818-4.321zM9.1 12.321c-.331 0-.6.304-.6.679s.269.679.6.679v-1.358zm8.8 0H9.1v1.358h8.8v-1.358z" fill="#3a7af3"/></svg></a>
+                    <h2>Trending insights from Goodfirms</h2>
+                    <p>Valuable insights from top experts accelerate decision-making.</p>
                 </div>
                 <div class="latest-articles-list">
                     @foreach($insights as $blog)
@@ -240,23 +204,28 @@
                                      data-src="{{ asset_url('blog/' . $blog->picture, true) }}"
                                      class="lazy" src=""
                                      width="100%" height="100%" />
-                                @if(!empty($blog->category))
-                                    <span class="tag">{{ $blog->category->name }}</span>
-                                @endif
                             </a>
                             <div class="article-information">
+                                <div class="resource-tags">
+                                    @if(!empty($blog->category))
+                                        <span class="tag">{{ $blog->category->name }}</span>
+                                    @endif
+                                </div>
                                 <h3 class="article-title">
                                     <a href="{{ (!empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">{{ $blog->title }}</a>
                                 </h3>
                                 <div class="article-short-description">
                                     <p>
-                                        {!! !empty($blog->listing_short_description)?$blog->listing_short_description:$blog->listing_description !!} ... <a href="{{ (!empty($blog->softwareCategory)) ? route('blog.view.software', ['categorySlug' => $blog->softwareCategory->slug, 'slug' => $blog->slug]) :  route('blog.view', ['slug' => $blog->slug]) }}">Read research article</a>
+                                        {!! $blog->meta_description !!}
                                     </p>
                                 </div>
+                                <div class="updated-on">Updated on : {{ date('F d, Y', strtotime($blog->modified_blog)) }}</div>
                             </div>
                         </div>
                     @endforeach
                 </div>
+                <a href="{{ route('blog') }}" class="view-all-services link-button">Read All Research Articles</a>
+                </section>
             </div>
         </section>
     @endif

@@ -38,7 +38,7 @@ class CompanyActivationStatus extends Mailable
     {
         return $this->from(env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'), $this->helpCenterFormData->fullName ?? $this->organizationName)
             ->replyTo($this->helpCenterFormData->email ?? env('MAIL_FROM_ADDRESS', 'no-reply@goodfirms.email'))
-            ->subject('Listing Activation status - Interested in inquiring the status of GoodFirms service listing profile!')
+            ->subject('Listing Activation status - Interested in inquiring the status of Goodfirms service listing profile!')
             ->view('emails.help-center.company.company-activation-status')
             ->with('helpCenterFormData')
             ->with('organizationName')

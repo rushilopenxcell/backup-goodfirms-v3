@@ -8,7 +8,7 @@
                     <div class="page-container">
                         <div class="page-info">
                             <h1>Sponsorship Pricing</h1>
-                            <p>GoodFirms offers unmatched opportunity for your company to connect with thousands of
+                            <p>Goodfirms offers unmatched opportunity for your company to connect with thousands of
                                 potential clients from all across the globe. Choose a premium plan and join us as a sponsor.</p>
                         </div>
                         <div class="static-price-image static-image">
@@ -200,7 +200,7 @@
         </section>
         <section id="sponsor-detail-section">
             <div class="container">
-                <div class="offering-text"><p>GoodFirms is one of the largest and most trusted B2B reviews and ratings platform allowing service and software vendors gain visibility, build trust and attract quality leads.</p></div>
+                <div class="offering-text"><p>Goodfirms is one of the largest and most trusted B2B reviews and ratings platform allowing service and software vendors gain visibility, build trust and attract quality leads.</p></div>
                 <div class="sponsor_info">
                     <div class="sponsor_parts">
                         <div class="sponsor_partner">
@@ -244,7 +244,7 @@
                             <div class="pricing-category">
                                 <div class="pricing-category-info">
                                     <h3>Category</h3>
-                                    <p>GoodFirms is growing day by day in terms of listing categories.</p>
+                                    <p>Goodfirms is growing day by day in terms of listing categories.</p>
                                 </div>
                                 <div class="category-selection">
                                     <button type="button" class="filter-selection"><span class="selected">Mobile App Development</span>
@@ -434,7 +434,7 @@
                             <div class="pricing-category">
                                 <div class="pricing-category-info">
                                     <h3>For Any Product Category</h3>
-                                    <p>GoodFirms is growing day by day in terms of listing categories.</p>
+                                    <p>Goodfirms is growing day by day in terms of listing categories.</p>
                                 </div>
                             </div>
                             <div id="software-pricing-content" class="pricing_div">
@@ -503,7 +503,7 @@
                 <div class="plan-container">
                     <div class="plan-details">
                         <h2>Not sure which plan to choose for your business?</h2>
-                        <p>Get in touch with a GoodFirms expert to learn more and select the best plan for you</p>
+                        <p>Get in touch with a Goodfirms expert to learn more and select the best plan for you</p>
                         <a class="link-button" target="_blank" rel="nofollow" href="https://calendly.com/connect-with-goodfirms-team">Schedule a call</a>
                     </div>
                     <div class="plan-image">

@@ -76,7 +76,6 @@ class CompanyProfileController extends Controller
         }
 
         ['metaTitle' => $metaTitle, 'metaDescription' => $metaDescription] = $this->getCompanyMetaDetails($company);
-
         return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'metaTitle', 'metaDescription','mainCategoryMenuURL','featuredCompany'));
     }
 
@@ -127,13 +126,13 @@ class CompanyProfileController extends Controller
     protected function getCompanyMetaDetails(CompanyDetailProfile $company): array
     {
         if (strlen($company->company_name . ' Reviews & Ratings') <= 55) {
-            $metaTitle = $company->company_name . ' Reviews & Ratings | GoodFirms';
+            $metaTitle = $company->company_name . ' Reviews & Ratings | Goodfirms';
         }
         else {
-            $metaTitle = $company->company_name . ' Reviews & Ratings | GoodFirms';
+            $metaTitle = $company->company_name . ' Reviews & Ratings | Goodfirms';
         }
 
-        $metaDescription = "Find trusted ".$company->company_name . " reviews & rankings on GoodFirms. Explore the company profile, top-notch services, and client testimonials to evaluate for your next project.";
+        $metaDescription = "Find trusted ".$company->company_name . " reviews & rankings on Goodfirms. Explore the company profile, top-notch services, and client testimonials to evaluate for your next project.";
 
         return [
             'metaTitle' => $metaTitle,

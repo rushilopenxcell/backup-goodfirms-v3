@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,minimal-ui">
 
 @php
-    $author = 'GoodFirms';
+    $author = 'Goodfirms';
     $canonicalUrl = rtrim(url()->current(), '/');
     $ampPosition = strpos($canonicalUrl, '/amp');
 
@@ -18,7 +18,7 @@
 @if ( isset($metaTitle) && !empty( $metaTitle ) )
     <title>{{ $metaTitle }}</title>
 @else
-    <title>{{ config('app.name', 'GoodFirms') }}</title>
+    <title>{{ config('app.name', 'Goodfirms') }}</title>
 @endif
 
 @if ( isset($metaDescription) && !empty( $metaDescription ) )
@@ -108,12 +108,12 @@
         "inLanguage" => "en",
             "author" => [
                 "@type" => "Person",
-                "name" => !empty($blog->author) ? $blog->author : 'GoodFirms',
+                "name" => !empty($blog->author) ? $blog->author : 'Goodfirms',
                 "url" => url('/')
             ],
         "publisher" => [
             "@type" => "Organization",
-            "name" => "GoodFirms",
+            "name" => "Goodfirms",
             "logo" => [
                 "@type" => "ImageObject",
                 "url" => "https://assets.goodfirms.co/images/goodfirms.png"

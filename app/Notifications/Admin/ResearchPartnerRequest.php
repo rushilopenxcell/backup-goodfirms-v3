@@ -43,8 +43,8 @@ class ResearchPartnerRequest extends Notification
     public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->from($this->researchPartner->email, 'GoodFirms Research')
-            ->subject('New research partner is added in GoodFirms')
+            ->from($this->researchPartner->email, 'Goodfirms Research')
+            ->subject('New research partner is added in Goodfirms')
             ->view('emails.admin.research-partner', ['researchPartner' => $this->researchPartner])
             ->withSymfonyMessage(function (Email $message) {
                 $message->getHeaders()->addTextHeader( 'X-Mailgun-Track', 'no');
