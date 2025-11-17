@@ -467,7 +467,8 @@ class Listing extends App
         rsort($latestUpdatedRecord);
         $latestRecordDate = $latestUpdatedRecord[0] ?? '';
 
-        if (request()?->query('sort_by', 'any') === '1') {
+        //if (request()?->query('sort_by', 'any') === '1') {
+        if (request()?->query('sort_by') === 'reviews' || request()?->query('sort_by') === 'rating') {
 
             $latestSortUpdatedRecord = ArrayUtility::extract($companiesList, '{n}.average_reviews_updated');
             rsort($latestSortUpdatedRecord);
