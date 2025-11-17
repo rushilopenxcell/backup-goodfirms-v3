@@ -321,7 +321,7 @@ return [
         'social-media-marketing-software' =>  ['name'=>'Social Media Marketing Software','list'=>['5c089b0c7d9dd007e9269b7f','5c8a187cec038f1d4048fbd3','5c90ce3fec038f04b4119bc2','5d774309ec038f648246c662','5c8a1a5fec038f1dff6f0413']],
         'property-management-software' =>  ['name'=>'Property Management Software','list'=>['6127aa9c61623806267caf3f','5c5c0bc07d9dd0734d060222','5c5c04ef7d9dd0701e3759a8','5c5bffc27d9dd06ee0547e12','60e556334fd2c80b3a737a8b']],
     ],
-    'home_software_list' => ['644a4d2f844eec1c13701822','5c089b1b7d9dd007e9269ba8','5c2efa217d9dd04a0f370685','5c089a8d7d9dd007e9269a30','5dc2549fec038f5f02466434','5c089b0c7d9dd007e9269b7f'],
+    'home_software_list' => ['5c089be17d9dd007e9269cde','5e413404ec038f7efb4fcde5','644a4d2f844eec1c13701822','6127aa9c61623806267caf3f','5c089bd87d9dd007e9269ccc','5c089bd67d9dd007e9269cc6'],
     'device_color' => [
         'desktop' => '#3A7AF3',
         'mobile' => '#FF7042',
