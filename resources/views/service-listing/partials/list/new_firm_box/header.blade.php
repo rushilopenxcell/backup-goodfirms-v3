@@ -9,7 +9,7 @@
            aria-label="See {{ $company->company_name }} Website">
             @if($loop->iteration <= 1)
                 <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
-                     height="60" fetchpriority="high"/>
+                     height="60" loading="lazy"/>
             @else
                 <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}"
                      loading="lazy"  width="60" height="60"/>
@@ -27,7 +27,7 @@
            title="See {{ $company->company_name }} Profile" aria-label="See {{ $company->company_name }} Profile">
             @if($loop->iteration <= 1)
                 <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}" width="60"
-                     height="60" fetchpriority="high"/>
+                     height="60" loading="lazy"/>
             @else
                 <img alt="{{ $company->company_name }}" src="{{ $company->company_pic }}"
                      loading="lazy"  width="60" height="60"/>
