@@ -3,7 +3,7 @@
         <button type="button" name="Software Development" class="service-title">Software Development</button>
         <div class="mega-sub-menu">
             <ul>
-                <li><a href="{{ url('directory/languages/top-software-development-companies') }}">Custom Software Developers</a></li>
+                <li><a href="{{ url('directory/languages/top-software-development-companies') }}">Custom Software Development</a></li>
                 <li><a href="{{ url('companies/blockchain-development-services') }}">Blockchain Development</a></li>
                 <li><a href="{{ url('directory/languages/top-software-development-companies/java') }}">Java Development</a></li>
                 <li><a href="{{ url('directory/languages/top-software-development-companies/php') }}">PHP Development</a></li>
