@@ -25,7 +25,7 @@
                                 Profile</a>
                         @endif
                     </div>
-                    <div class="profile-interview-qna-wrap flex-column gap-20">
+                    <div class="profile-interview-qna-wrap flex-column gap-5">
                         @php
                             try {
 
@@ -38,7 +38,7 @@
                                             {!! nl2br(json_decode($software->interview->answer, false, 512, JSON_THROW_ON_ERROR)[$loop->index]) !!}
                                         </div>
                                     @else
-                                        <div class="more-interview-qna flex-column gap-20">
+                                        <div class="more-interview-qna flex-column gap-5">
                                             <div class="interview-question">{{ $question }}</div>
                                             <div
                                                 class="interview-answer">{!! nl2br(json_decode($software->interview->answer, false, 512, JSON_THROW_ON_ERROR)[$loop->index]) !!}</div>

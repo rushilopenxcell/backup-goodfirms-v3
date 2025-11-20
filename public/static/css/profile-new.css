@@ -1010,7 +1010,6 @@ main{color: var(--primary)}
 }
 .project-all-information .project-info h4 {
     font-size: 15px;
-    font-weight: 400;
     line-height: 1.5;
     margin: 0;
     color: var(--primary);
@@ -1384,11 +1383,16 @@ main{color: var(--primary)}
 }
 .interview-question {
     font-weight: 600;
+    font-size:20px;
     color: var(--primary);
 }
 .interview-answer {
     color: var(--gray);
     line-height: 1.6;
+    padding-bottom:15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 .profile-interview-show-more-btn:before {
     content: "Read Full Interview";
