@@ -64,47 +64,47 @@
     @endif
 
     @if($isFaqs === true)
-            <section id="faqs" class="faqs-wrapper fbg{{$footerBG}}">
-                <div class="container">
-                    <div class="footer-frame">
-                        <h2>Frequently Asked Questions</h2>
-                        <div class="nofollow faqs-container">
-                            <div class="faq-questions-group" itemscope="" itemtype="https://schema.org/FAQPage">
-                                @foreach($faqQuestions as $key => $question)
-                                    <div class="faq-question" itemprop="mainEntity" itemscope=""
-                                         itemtype="https://schema.org/Question">
-                                        <details class="faq-expandable-details" {{ ($loop->first) ? 'open' : '' }}>
-                                            <summary class="pointer faq-questions-header">
-                                                <div class="faq-questions-header">
-                                                    <h3 class="faq-questions-title" itemprop="name">{{ $question }}</h3>
-                                                    <div class="faq-chevron-container">
-                                                        <svg class="faq-chevron" viewBox="0 0 100 100">
-                                                            <g class="faq-chevron-lines">
-                                                                <path class="faq-chevron-line faq-chevron-line-left"
-                                                                      d="M10 50h40"></path>
-                                                                <path class="faq-chevron-line faq-chevron-line-right"
-                                                                      d="M90 50H50"></path>
-                                                            </g>
-                                                        </svg>
-                                                    </div>
+        <section id="faqs" class="faqs-wrapper fbg{{$footerBG}}">
+            <div class="container">
+                <div class="footer-frame">
+                    <h2>Frequently Asked Questions</h2>
+                    <div class="nofollow faqs-container">
+                        <div class="faq-questions-group" itemscope="" itemtype="https://schema.org/FAQPage">
+                            @foreach($faqQuestions as $key => $question)
+                                <div class="faq-question" itemprop="mainEntity" itemscope=""
+                                     itemtype="https://schema.org/Question">
+                                    <details class="faq-expandable-details" {{ ($loop->first) ? 'open' : '' }}>
+                                        <summary class="pointer faq-questions-header">
+                                            <div class="faq-questions-header">
+                                                <h3 class="faq-questions-title" itemprop="name">{{ $question }}</h3>
+                                                <div class="faq-chevron-container">
+                                                    <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                        <g class="faq-chevron-lines">
+                                                            <path class="faq-chevron-line faq-chevron-line-left"
+                                                                  d="M10 50h40"></path>
+                                                            <path class="faq-chevron-line faq-chevron-line-right"
+                                                                  d="M90 50H50"></path>
+                                                        </g>
+                                                    </svg>
                                                 </div>
-                                            </summary>
-                                            <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
-                                                 itemtype="https://schema.org/Answer">
-                                                <div class="faq-answer">{!! clean_html($faqAnswers[$key],false) !!}</div>
                                             </div>
-                                        </details>
-                                    </div>
-                                @endforeach
-                            </div>
+                                        </summary>
+                                        <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope=""
+                                             itemtype="https://schema.org/Answer">
+                                            <div class="faq-answer" itemprop="text">{!! clean_html($faqAnswers[$key],false) !!}</div>
+                                        </div>
+                                    </details>
+                                </div>
+                            @endforeach
                         </div>
                     </div>
                 </div>
-            </section>
-            @php
-                $footerBG++;
-            @endphp
-        @endif
+            </div>
+        </section>
+        @php
+            $footerBG++;
+        @endphp
+    @endif
 
     @if(isset($relatedCategories))
         <section class="related-services-wrapper fbg{{$footerBG}}">

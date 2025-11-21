@@ -19,7 +19,7 @@
                 @yield('softwareFilter')
                 <div class="directory-list">
                     @yield('softwareListHeader')
-                    @if(isset($softwares) && !$softwares->isEmpty())
+                    @if(!empty($softwares))
                         <meta content="<?= $softwares->total() ?>" itemprop="numberOfItems" />
                         <h2>{{ $softwareCategory->h2 }}</h2>
                         <ul class="firm-directory-list">

@@ -4,8 +4,8 @@
         <div class="container">
             <section class="insights-segment" aria-labelledby="insights-heading" role="group">
                 <div class="insights-wrapper-header">
-                    <h2>Trending Insights From Goodfirms</h2>
-                    <p class="gray">Valuable insights from top experts accelerate decision-making.</p>
+                    <h2> Latest insights & expert perspectives</h2>
+                    <p class="gray">Explore data-backed survey with inputs from top industry experts.</p>
                 </div>
                 <div class="popular-list-of-blogs">
                     @foreach($homeList['insights'] as $research)
@@ -78,13 +78,13 @@
                         @endif
                     @endforeach
                 </div>
-                <a href="{{ route('research') }}" class="view-all-services link-button">Read All Research Articles</a>
+                <a href="{{ route('research') }}" class="view-all-services link-button">Read all research articles</a>
                 <div class="pro-bar get-listed-bar">
                     <div class="pro-text">
-                        <h2>Bring Your Business Where Your Customers Are</h2>
-                        <p>Millions of people are finding their next business partner on Goodfirms, make sure they can find you.</p>
+                        <h2>Connect with your next customer on Goodfirms</h2>
+                        <p>Join the marketplace where millions search, compare, and choose their next partner.</p>
                     </div>
-                    <a class="link-button" href="{{ get_user_signup_url() }}">Get Listed</a>
+                    <a class="link-button" href="{{ get_user_signup_url() }}">Create a profile</a>
                 </div>
             </section>
         </div>

@@ -1,6 +1,6 @@
 @section('shortlist')
     <section class="shortlist-company-process">
-        <p class="shortlist-text">We are recognized around the globe</p>
+        <p class="shortlist-text">Recognized by companies across the globe</p>
         <div class="process-section">
             <img loading="lazy" alt="Forbes"  width="130" height="36" src="https://assets.goodfirms.co/static/forbes.svg">
             <img loading="lazy" alt="Business Insider"  width="130" height="42" src="https://assets.goodfirms.co/static/business-insider.svg">

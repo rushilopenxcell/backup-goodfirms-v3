@@ -18,7 +18,7 @@ use Symfony\Component\VarDumper\VarDumper;
 
 class SoftwareListingController extends Controller
 {
-    public function index(string $categorySlug = '', string $extra = ''): View|Factory|Redirector|RedirectResponse|Application
+    public function index(Request $request,string $categorySlug = '', string $extra = ''): View|Factory|Redirector|RedirectResponse|Application
     {
         if( $extra ) {
             return redirect('/software/' . $extra);
@@ -33,6 +33,18 @@ class SoftwareListingController extends Controller
             ->listingOrderBy($categorySlug)
             ->with('softwareUrl')
             ->paginate(30);
+
+        $currentPage = $request->get('page');
+        // Get the last available page number
+        $lastPage = $softwares->lastPage();
+
+        if ($currentPage > $lastPage) {
+            $baseUrl = route('software.listing', ['slug' => $categorySlug]);
+            if (!str_ends_with($baseUrl, '/')) {
+                $baseUrl .= '/';
+            }
+            return redirect($baseUrl);
+        }
 
         $softwares = Software::getIntegrateSoftware($softwares);
         $softwareReviews = SoftwareReview::getListingReviews($softwares);

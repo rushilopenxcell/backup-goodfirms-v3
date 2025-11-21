@@ -104,7 +104,7 @@
                             <h4>All benefits of Basic, and:</h4>
                             <div class="spo_spe_feature">
                                 <div class="spo_spe_right_icon">Customized badge & widget</div>
-                                <div class="spo_spe_right_icon">Individual Review sharebility</div>
+                                <div class="spo_spe_right_icon">Individual Review Shareability</div>
                                 <div class="spo_spe_right_icon">Eligible to participate in Podcasts</div>
                                 <div class="spo_spe_right_icon">Insertion of UTM link</div>
                                 <div class="spo_spe_right_icon">Priority review submission</div>
