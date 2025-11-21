@@ -4,8 +4,8 @@
         <div class="container">
             <section class="software-provider-segment" aria-labelledby="software-provider-category-heading" role="group">
                 <div class="provider-by-category-header">
-                    <h2>Most Popular Software Solutions</h2>
-                    <p>With 30,000+ trusted and verified software, choosing the perfect solution for your needs has never been easier.</p>
+                    <h2>Most popular software solutions</h2>
+                    <p>Browse from 30,000+ verified software backed by real user reviews, so you can find the perfect fit for your business without the guesswork.</p>
                 </div>
                 <div class="software-segment-listing">
                     @foreach ($homeList['categoryHomeSoftwareList'] as $softwareKey => $software)
@@ -85,7 +85,7 @@
                         </div>
                     @endforeach
                 </div>
-                <a href="{{route('softwareDirectory')}}" class="view-all-services link-button">Check The List Of All Software</a>
+                <a href="{{route('softwareDirectory')}}" class="view-all-services link-button">Find your software</a>
             </section>
         </div>
     </section>

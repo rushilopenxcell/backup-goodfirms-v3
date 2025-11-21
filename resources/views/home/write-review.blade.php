@@ -1,7 +1,7 @@
 @section('writeReview')
     @if(!empty($homeList['serviceLatestReview']))
     <section class="write-review" role="region" aria-labelledby="new-reviews-heading">
-        <h2 id="new-reviews-heading">Check These Newly Added Reviews</h2>
+        <h2 id="new-reviews-heading">New reviews from verified customers</h2>
         <div class="new-review-list scrolling-container" role="feed">
             <div class="scrolling-content">@foreach ($homeList['serviceLatestReview'] as $lKey => $review)
                     <div class="review-block" role="article">
@@ -71,7 +71,7 @@
                 @endforeach
             </div>
         </div>
-        <a href="{{ route('writeReview') }}" class="link-button review-link">Add Review Easily</a>
+        <a href="{{ route('writeReview') }}" class="link-button review-link">Write a review</a>
     </section>
     @push('inline_js')
         const scrollingContainer = document.querySelector('.scrolling-container');

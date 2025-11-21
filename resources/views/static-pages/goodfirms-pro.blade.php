@@ -136,7 +136,7 @@
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
                         <div class="cgl-entity">
-                            <div class="cgl-feature">Individual Review sharebility</div>
+                            <div class="cgl-feature">Individual Review Shareability</div>
                             <div class="cgl-basic"><span class="false"></span> </div>
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>

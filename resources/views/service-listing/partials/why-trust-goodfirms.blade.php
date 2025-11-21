@@ -10,7 +10,7 @@
                 <p>Our researchers have personally vouched for the authenticity of {{config("global.review_count","")}} client reviews by speaking directly with clients, cross-checking project details, timelines, and results to ensure 100% credibility.</p>
             </div>
             <div class="trust-detail">
-                <h3>Data-driven Rankings</h3>
+                <h3>Data-Driven Rankings</h3>
                 <p>Data powers our company listings. Every company listed is evaluated based on its expertise, experience, market presence, reviews, and client satisfaction rate, which helps buyers confidently choose the right tech partner.</p>
             </div>
             <div class="trust-detail">
