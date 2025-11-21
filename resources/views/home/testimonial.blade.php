@@ -4,8 +4,8 @@
             <div class="testimonial-container">
                 <div class="testimonial-control">
                     <div class="testimonial-head">
-                        <h2>Stories Of Trust & Success</h2>
-                        <p class="gray">Here are a few testimonials to why we are the most admired B2B marketplace.</p>
+                        <h2>Stories of trust & success</h2>
+                        <p class="gray">Hear from businesses who found their ideal partners on Goodfirms.</p>
                     </div>
                     <div id="controls">
                         <button type="button" disabled="disabled" id="prev" aria-label="Previous testimonial"></button><button type="button" id="next" aria-label="Next testimonial"></button>

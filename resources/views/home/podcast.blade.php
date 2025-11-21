@@ -4,8 +4,8 @@
         <div class="container">
             <section class="podcast-segment" aria-labelledby="podcast-heading" role="group">
                 <div class="insights-wrapper-header">
-                    <h2>Trending Podcasts From Goodfirms</h2>
-                    <p class="gray">Company podcasts sharing real stories and strategies.</p>
+                    <h2>Top podcasts from Goodfirms</h2>
+                    <p class="gray">Hear from founders and teams about their journey, challenges, and wins.</p>
                 </div>
                 <div class="main-page-blogs-list">
                     @foreach($homeList['podcasts'] as $index => $blog)
@@ -23,7 +23,7 @@
                         </div>
                     @endforeach
                 </div>
-                <a href="{{ route('podcast') }}" class="view-all-services link-button">Explore All Podcasts</a>
+                <a href="{{ route('podcast') }}" class="view-all-services link-button">Listen now</a>
             </section>
         </div>
     </section>

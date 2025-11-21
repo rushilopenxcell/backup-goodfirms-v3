@@ -2,7 +2,7 @@
     <section class="why-trust">
         <div class="container">
             <div class="why-trust-wrap">
-                <h2>Why Trust Goodfirms</h2>
+                <h2>Why trust Goodfirms</h2>
                 <ul>
                     <li>
                         <img loading="lazy" alt="Companies Trusy" src="https://assets.goodfirms.co/static/trust-1.svg" height="40" width="40">All companies on Goodfirms are verified for authenticity.</li>

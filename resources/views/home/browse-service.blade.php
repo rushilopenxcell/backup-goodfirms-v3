@@ -3,8 +3,8 @@
     <div class="container">
         <section class="browse-service-segment" aria-labelledby="main-category-heading" role="group">
             <div class="service-segment-description">
-                <h2 id="main-category-heading">Find Development Companies By Category</h2>
-                <p>Browse top-rated companies in software, web development, design, and more.</p>
+                <h2 id="main-category-heading">Choose the right development partner for your project</h2>
+                <p>Find verified firms specializing in software, web development, UI/UX, mobile apps, and other key services.</p>
             </div>
             <div class="service-segment-listing">
                 <section class="service-segment-element mobile-app-development" aria-labelledby="mobile-app-heading">
@@ -225,7 +225,7 @@
                     <a class="segment-company-count" href="{{url('it-services')}}" title="IT Services Companies">14,500+ Companies</a>
                 </section>
             </div>
-            <a href="{{route('serviceDirectory')}}" class="view-all-services link-button" title="Explore all services">Explore All Services</a>
+            <a href="{{route('serviceDirectory')}}" class="view-all-services link-button" title="Explore all services">Explore all services</a>
         </section>
     </div>
 </section>

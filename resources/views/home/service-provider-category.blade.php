@@ -4,8 +4,8 @@
         <div class="container">
             <section class="service-provider-segment" aria-labelledby="service-provider-category-heading" role="group">
                 <div class="provider-by-category-header">
-                    <h2>Browse And Find The Top-Ranked Companies Across All Service Categories</h2>
-                    <p class="shortlist-text">Goodfirms can connect you with the right service provider for your project</p>
+                    <h2>Find the top-rated companies in every service category</h2>
+                    <p class="shortlist-text">Goodfirms helps you connect with top-ranked companies backed by trusted research and verified reviews.</p>
                 </div>
                 <div class="provider-by-category-all-list">
                     <ul class="category-all-list">

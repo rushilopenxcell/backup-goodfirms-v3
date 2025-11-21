@@ -24,10 +24,10 @@
                                     <li class="call-to-action-banner">
                                         <div class="cta-wrapper firm-wrapper">
                                             <div class="cta-information">
-                                                <h4>Need assistance in finding the best match for your requirements?</h4>
-                                                <p>Let experts help you find the top industry players.</p>
+                                                <h4>Want experts to shortlist the right partners for you?</h4>
+                                                <p>Our experts review your needs and recommend trusted companies tailored to your project.</p>
                                             </div>
-                                            <a href="{{ route('companyRecommendation') }}" class="cta-link">Get a Personalized Shortlist</a>
+                                            <a href="{{ route('companyRecommendation') }}" class="cta-link">Request a Shortlist</a>
                                         </div>
                                     </li>
                                     @php
