@@ -24,7 +24,7 @@ $totalFirms = $total_firms ? '<strong>' . $total_firms . '</strong> Companies' :
                     <button type="button" class="read-more-intro" aria-label="Toggle expanded description" aria-expanded="false">Read more</button>
                 @endif
             @endif
-                <div class="disclaimer">Goodfirms follows a total trust approach to verify reviews and evaluate companies—helping you make the right choice every time. Select placements go for our sponsors. <a href="#why-trust">[How Goodfirms ensures trust]</a></a></div>
+                <div class="disclaimer">Goodfirms conducts a thorough review and verification process before including any company in the listings. Some listings may involve fees. <a href="#why-trust">[How Goodfirms ensures trust]</a></a></div>
                 <div class="firms-navbar">
                     <div class="firms_count_update"><span content="{{$total_firms}}" class="total-firms">{!! $totalFirms !!}</span><span>|</span><span class="last_update">Rankings updated: {{ Carbon::parse($companiesList['last_update'] ?? now())->format('M j, Y') }}</span></div>
                     @if(!empty($menu->tab_url))

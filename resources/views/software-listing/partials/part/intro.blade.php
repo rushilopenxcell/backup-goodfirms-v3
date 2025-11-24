@@ -15,7 +15,7 @@
                     <button type="button" class="read-more-intro">Read more</button>
                 @endif
             @endif
-            <div class="disclaimer">Goodfirms follows a total trust approach to verify reviews and evaluate companies—helping you make the right choice every time. Select placements go for our sponsors. <a href="#why-trust">[How Goodfirms ensures trust]</a></div>
+            <div class="disclaimer">Goodfirms conducts a thorough review and verification process before including any company in the listings. Some listings may involve fees. <a href="#why-trust">[How Goodfirms ensures trust]</a></div>
             <div class="firms-navbar">
                 <div class="last_update">{!! __('listing.last_updated', ['date' => Carbon::parse($last_update)->format('M j, Y')]) !!}</div>
             </div>
