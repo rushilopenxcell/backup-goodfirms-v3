@@ -5,7 +5,7 @@
             <section class="podcast-segment" aria-labelledby="podcast-heading" role="group">
                 <div class="insights-wrapper-header">
                     <h2>Top podcasts from Goodfirms</h2>
-                    <p class="gray">Hear from founders and teams about their journey, challenges, and wins.</p>
+                    <p class="gray">Listen to real stories from founders and teams as they talk about their journey, challenges, and the successes along the way.</p>
                 </div>
                 <div class="main-page-blogs-list">
                     @foreach($homeList['podcasts'] as $index => $blog)

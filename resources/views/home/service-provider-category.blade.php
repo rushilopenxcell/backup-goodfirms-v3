@@ -48,7 +48,7 @@
                                         </li>
                                     @endforeach
                                 </ul>
-                                <a href="{{ url(config('global.static_categories_url')[$categorySlug]['url']) }}" class="view-all-services link-button" title="Explore all services">View All {{ config('global.static_categories_url')[$categorySlug]['name'] }} Firms</a>
+                                <a href="{{ url(config('global.static_categories_url')[$categorySlug]['url']) }}" class="view-all-services link-button" title="Explore all services">View all {{ config('global.static_categories_url')[$categorySlug]['name'] }} firms</a>
                             </div>
                         @endforeach
                     </div>
