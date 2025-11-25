@@ -27,7 +27,7 @@
                                                 <h4>Want experts to shortlist the right partners for you?</h4>
                                                 <p>Our experts review your needs and recommend trusted companies tailored to your project.</p>
                                             </div>
-                                            <a href="{{ route('companyRecommendation') }}" class="cta-link">Request a Shortlist</a>
+                                            <a href="{{ route('companyRecommendation') }}" class="cta-link">Request a shortlist</a>
                                         </div>
                                     </li>
                                     @php
