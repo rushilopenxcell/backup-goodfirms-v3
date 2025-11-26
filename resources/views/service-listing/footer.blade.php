@@ -10,10 +10,6 @@
         elseif((!empty($menu['question'])) && (!empty($menu['answer']))){
             $buyersQuestions = json_decode($menu['question'], false, 512, JSON_THROW_ON_ERROR);
             $buyersAnswers = json_decode($menu['answer'], false, 512, JSON_THROW_ON_ERROR);
-            if(($menu['category_id'] === 3 && $menu['is_parent'] ===1 ) || ($menu['category_id'] === 1 && $menu['is_parent'] ===1))
-            {
-                $buyersQuestions = $buyersAnswers = [];
-            }
             if(!empty($buyersQuestions) && !empty($buyersAnswers))
                 $isBuyersGuide = true;
         }
@@ -224,7 +220,7 @@
                         </div>
                     @endforeach
                 </div>
-                <a href="{{ route('blog') }}" class="view-all-services link-button">Read All Research Articles</a>
+                <a href="{{ route('blog') }}" class="view-all-services link-button">Read all research articles</a>
                 </section>
             </div>
         </section>
