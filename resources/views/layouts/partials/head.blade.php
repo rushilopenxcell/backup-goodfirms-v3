@@ -55,14 +55,14 @@
 
 <meta property="fb:app_id" content="208589359595574"/>
 
-<link rel="shortcut icon" href="{{ url('static/icons/favicon.png') }}" type="image/png">
-<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-120x120.png') }}" type="application/octet-stream"
+<link rel="shortcut icon" href="{{ url('static/favicon.png') }}" type="image/png">
+<link rel="apple-touch-icon" href="{{ url('static/favicon-120x120.png') }}" type="application/octet-stream"
       sizes="120x120">
-<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-152x152.png') }}" type="application/octet-stream"
+<link rel="apple-touch-icon" href="{{ url('static/favicon-152x152.png') }}" type="application/octet-stream"
       sizes="152x152">
-<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-167x167.png') }}" type="application/octet-stream"
+<link rel="apple-touch-icon" href="{{ url('static/favicon-167x167.png') }}" type="application/octet-stream"
       sizes="167x167">
-<link rel="apple-touch-icon" href="{{ url('static/icons/favicon-180x180.png') }}" type="application/octet-stream"
+<link rel="apple-touch-icon" href="{{ url('static/favicon-180x180.png') }}" type="application/octet-stream"
       sizes="180x180">
 <link rel='shortlink' href='https://www.goodfirms.co/'/>
 <link rel="preload" href="/static/font/sub-manrope-bold.woff2" as="font" type="font/woff2" crossorigin>
