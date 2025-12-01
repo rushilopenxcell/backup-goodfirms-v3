@@ -26,7 +26,8 @@ h1{font-size:46px;margin-bottom:15px;line-height: normal;}
 .plan_sponsored .plan_value::before{display: none}
 .plan_tagline{font-weight:600}
 .plan_details{margin-top:25px;border-top:1px solid var(--border-color);padding-top:30px}
-
+.staticDetailWrapper a,.faq-questions-description a{color: var(--blue)}
+.staticDetailWrapper a:hover,.faq-questions-description a:hover{color: var(--blue-hover)}
 .listing_priority_box{display: flex;padding: 20px 0 40px 0;flex-direction: column;gap: 4px;justify-content: center;font-weight: 600}
 .lp_ele,.lp_active_ele{height:36px;display: flex;align-items: center;border-radius: var(--border-radius);background:#EEF5FC;justify-content: center}
 .lp_active_ele{background:var(--primary);color: var(--white)}
