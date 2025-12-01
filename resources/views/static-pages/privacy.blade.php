@@ -97,7 +97,7 @@
                         <h3>Changes to the Privacy Policy</h3>
                         <p>This Privacy Policy may change from time-to-time as our business practices and legal requirements change. We will provide appropriate notice, including the updated date if there are any changes in the Privacy Policy. Please review it carefully. If you disagree with the privacy policy, please stop using our services. We will assume that you consent to our changes if you continue to use GoodFirm's services after we have published or communicated the changes to our Privacy Policy. </p>
                         <h3>Get in Touch With Us</h3>
-                        <p>For any queries about this Privacy Policy or if you want to communicate with our Data Protection Officer, please contact us at Goodfirms.com </p>
+                        <p>For any queries about this Privacy Policy or if you want to communicate with our Data Protection Officer, please contact us at <a href="mailto:info@goodfirms.co">info@goodfirms.co</a> </p>
                         <p>Or</p>
                         <p>Goodfirms US Office<br>304 S. Jones Blvd #520<br>Las Vegas, NV 89107<br>United States</p>
                         <p>Please provide your identification and contact details, including your email address used to register with the Site, and a complete explanation of your concern.</p>
