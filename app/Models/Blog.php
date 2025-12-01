@@ -429,7 +429,7 @@ class Blog extends App
                 ])
                 ->orderBy('publish_date', 'desc')
                 ->take($remainingBlog)
-                ->get(['id', 'category_id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
+                ->get(['id', 'category_id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug','modified_blog','publish_date','meta_description']);
 
             return $blogs->merge($remainingBlogs);
         }
@@ -489,7 +489,7 @@ class Blog extends App
                     ])
                     ->orderBy('publish_date', 'desc')
                     ->take($remainingBlog)
-                    ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
+                    ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug','modified_blog','publish_date','meta_description']);
 
                 $similarBlogs = $blogs->merge($remainingBlogs);
 
@@ -519,7 +519,7 @@ class Blog extends App
                         ])
                         ->orderBy('publish_date', 'desc')
                         ->take($remainingBlog)
-                        ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
+                        ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug','modified_blog','publish_date','meta_description']);
 
                     return $similarBlogs->merge($similarRemainingBlogs);
                 }
@@ -548,7 +548,7 @@ class Blog extends App
                 ])
                 ->orderBy('publish_date', 'desc')
                 ->take($remainingBlog)
-                ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug']);
+                ->get(['id', 'software_category_id', 'blog_type_id', 'title', 'description', 'image', 'slug','modified_blog','publish_date','meta_description']);
 
             return $blogs->merge($remainingBlogs);
         }
@@ -572,7 +572,7 @@ class Blog extends App
             ])
             ->orderBy('id', 'desc')
             ->take(3)
-            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description','meta_description']);
+            ->get(['id', 'category_id', 'software_category_id', 'title', 'image', 'banner', 'slug','description','meta_description','modified_blog','publish_date']);
     }
 
     public static function listInsights($id):Collection|array
