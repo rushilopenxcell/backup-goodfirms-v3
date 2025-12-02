@@ -31,7 +31,7 @@ $totalFirms = $total_firms ? '<strong>' . $total_firms . '</strong> Companies' :
                             $cleanedTopic = preg_replace('/\b(' . implode('|', $wordsToRemove) . ')\s*/i','',$menu['h1'],1);
                             $cleanedTopic = trim($cleanedTopic);
                             $newUrl = url()->current();
-                            $chatgptPrompt = 'Summarize and prepare the latest list with review ratings and website URLs with UTM_source as "goodfirms.co" based on this '.strtolower($newUrl).' for '.$cleanedTopic.' in table format. Create a website URL with utm_source as a hyperlink under the word visit website';
+                            $chatgptPrompt = 'Summarize and prepare the latest list with review ratings and website URLs with UTM_source as goodfirms.co based on this '.strtolower($newUrl).' for '.$cleanedTopic.' in table format. Create a website URL with utm_source as a hyperlink under the word visit website';
                         @endphp
                         <div class="ai-summary">
                             <h4>Explore AI Summary</h4>
