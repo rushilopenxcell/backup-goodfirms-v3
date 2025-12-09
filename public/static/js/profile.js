@@ -81,7 +81,7 @@ class ProfilePageInteractions {
      * Handles smooth scrolling when navigation items are clicked.
      */
     setupNavigation() {
-        this.menuItems.filter('a[href^="#"]').on('click', (event) => {
+        this.menuItems.filter('a[href^="#"]').add('.unclaimed-profile[href^="#"]').on('click', (event) => {
             event.preventDefault(); // Prevent default anchor behavior
 
             const clickedItem = $(event.currentTarget); // Access the clicked item
