@@ -50,7 +50,7 @@ class AddHeaders
                         $preloadAssets .= ' <' . $image . '>; rel=preload; as=image';*/
 
                 } elseif ($controller === 'CompanyProfileController' && $action === 'index') {
-                    $preloadAssets .= ' </static/css/profile-new.css?v=' . filemtime('static/css/profile-new.css') . '>; rel=preload; as=style, </static/js/profile.min.js>; rel=preload; as=script';
+                    $preloadAssets .= ' </static/css/profile-new.css?v=' . filemtime('static/css/profile-new.css') . '>; rel=preload; as=style';
                 } elseif (
                     ($controller === 'ResearchesController' && in_array($action, ['index', 'resourceByCategory', 'resourceBySoftwareCategory', 'view'])) ||
                     ($controller === 'BlogsController' && in_array($action, ['index', 'blogTopic', 'blogCategory', 'blogSoftwareCategory', 'view']))
