@@ -650,14 +650,15 @@ class ResourcesInteractions {
 class ClaimProfileInteractions {
     constructor() {
         this.setupClaimProfileForm();
-        this.setupClaimProfileFormValidation();
+        //this.setupClaimProfileFormValidation();
     }
 
     setupClaimProfileForm() {
-        $(document).on('click', '.claim-profile-btn', function () {
+        $(document).on('click', '.claim-profile-btn', function (event) {
             $('.claim-profile-form').removeClass('hide');
-            $(this).remove();
-        });
+            $(event.currentTarget).remove();
+            this.setupClaimProfileFormValidation();
+        }.bind(this));
     }
 
     setupClaimProfileFormValidation() {
