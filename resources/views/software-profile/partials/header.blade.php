@@ -50,7 +50,7 @@
                     @if(!empty($software->is_claimed) &&  $software->is_claimed === 1)
                         <span class="claimed-profile d-flex align-items-center gap-10">Claimed Profile</span>
                     @else
-                        <span class="unclaimed-profile d-flex align-items-center gap-10">Unclaimed Profile</span>
+                        <a class="unclaimed-profile d-flex align-items-center gap-10" href="#notClaimed" title="Unclaimed Profile">Unclaimed Profile</a>
                     @endif
                 </div>
             </div>
