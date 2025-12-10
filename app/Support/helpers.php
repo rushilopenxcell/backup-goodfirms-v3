@@ -99,7 +99,7 @@ if (!function_exists('listing_company_description')) {
         if($menu['category_id'] === 6)
         {
             if (Str::wordCount($description) > 40) {
-                return Str::words($description, 40, ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank" title="read ' . $company['company_name'] . ' reviews & insights" aria-label="read more about ' . $company['company_name'] . '">read ' . $company['company_name'] . ' reviews & insights</a>');
+                return Str::words($description, 40, ' ... <a class="profile-link js-modal-overlay-open" href="' . route('company.profile', ['slug' => $company['slug']]) . '" target="_blank" title="read ' . $company['company_name'] . ' reviews & insights" aria-label="read more about ' . $company['company_name'] . '">view ' . $company['company_name'] . ' profile</a>');
             }
         }
         else if (Str::wordCount($description) > config('global.new_listing_company_description_length', 35)) {
