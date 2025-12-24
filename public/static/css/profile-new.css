@@ -1555,7 +1555,7 @@ button.collapse::after{border: solid var(--primary);border-width: 0 2px 2px 0;di
 }
 .call-to-action-slide {
     width: 364px;
-    height: 220px;
+    height: 240px;
 }
 .call-to-action-slide h4 {
     margin-bottom: 20px;
