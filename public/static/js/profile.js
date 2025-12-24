@@ -200,9 +200,9 @@ class ProfilePageInteractions {
                     <span class="icon-bar"></span>
                     <span class="icon-bar"></span>
                 </button>
-                <h4>Get a Free Personalized Shortlist</h4>
-                <p>Click below to get a curated list of companies that best-fit your project requirements.</p>
-                <a class="cta-link" href="${COMPANY_RECOMMENDATION_ACTION}">Get Free Shortlist</a>
+                <h4>Narrow down your search</h4>
+                <p>Tell us what you are looking for and receive a curated list of companies that fit your requirements.</p>
+                <a class="cta-link" href="${COMPANY_RECOMMENDATION_ACTION}">Get expert recommendations</a>
             </div>
         `;
 
