@@ -186,11 +186,6 @@
                             <div class="cgl-pro"><span class="true"></span></div>
                         </div>
                         <div class="cgl-entity">
-                            <div class="cgl-feature">Get listed for free on Goodtal.com</div>
-                            <div class="cgl-basic"><span class="false"></span> </div>
-                            <div class="cgl-pro"><span class="true"></span></div>
-                        </div>
-                        <div class="cgl-entity">
                             <div class="cgl-feature">Company can add category wise content</div>
                             <div class="cgl-basic"><span class="false"></span> </div>
                             <div class="cgl-pro"><span class="true"></span></div>
