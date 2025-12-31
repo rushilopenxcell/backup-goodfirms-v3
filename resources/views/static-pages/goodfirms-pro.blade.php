@@ -10,7 +10,7 @@
                             <h1>Stay Ahead with Goodfirms<span class="pro">PRO</span></h1>
                             <p>Over thousands of vendors are opting for Goodfirms Pro to build a strong brand reputation, establish brand value, improve validity, foster trust, and explore their business organically. Now, you can join them by just signing up for Goodfirms Pro.</p>
 
-                            <a href="https://subscriptions.zoho.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFPro?cf_category=All Categories" target="_blank" rel="nofollow" class="orange-link link-button">Buy Goodfirms PRO</a>
+                            <a href="https://billing.zohosecure.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFR?cf_category=All Categories" target="_blank" rel="nofollow" class="orange-link link-button trackProClick" >Buy Goodfirms PRO</a>
                         </div>
                         <div class="banner-img">
                             <img data-src="{{ asset_url('static/recommends-goodFirms-pro.svg', true) }}"
@@ -210,7 +210,7 @@
                 <h2>Buy Goodfirms<span class="pro">PRO</span></h2>
                 <p>Goodfirms Pro is not just a ''future-growing'' package presenting business possibilities. Instead, the plan will help businesses improve visibility, uplift trust, enhance brand performance, optimize customer experience, and improve business growth. So, contact the experts at Goodfirms to buy Goodfirms Pro RIGHT NOW.</p>
                 <div class="static-flex-center">
-                <a href="https://subscriptions.zoho.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFPro?cf_category=All Categories" target="_blank" rel="nofollow" class="orange-link link-button">Buy Goodfirms PRO</a>
+                <a href="https://billing.zohosecure.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFR?cf_category=All Categories" target="_blank" rel="nofollow" class="orange-link link-button trackProClick" >Buy Goodfirms PRO</a>
                 <a href="https://calendly.com/connect-with-goodfirms-team?utm_source=frontend&utm_medium=goodfirms+pro" target="_blank" rel="nofollow" class="transparent-btn" >Schedule a call<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><path d="M2.857 0a.67.67 0 0 1 .714.714.67.67 0 0 1-.714.714h-1c-.214 0-.429.214-.429.429v6.286c0 .214.214.429.429.429h6.286c.214 0 .429-.214.429-.429v-1a.67.67 0 0 1 .714-.714.67.67 0 0 1 .714.714v1c0 1-.857 1.857-1.857 1.857H1.857C.857 10 0 9.143 0 8.143V1.857C0 .857.857 0 1.857 0h1zm6.429 0c.393 0 .666.24.708.61L10 .714v3.214a.67.67 0 0 1-.714.714c-.393 0-.666-.24-.708-.61l-.006-.104v-1.5L6.071 5c-.143.143-.429.214-.571.214S5.143 5.143 5 5c-.19-.254-.212-.677-.063-.969L5 3.929l2.571-2.5h-1.5a.67.67 0 0 1-.714-.714c0-.393.24-.666.61-.708L6.071 0h3.214z" fill="#171923"></path></svg></a>
                 </div>
             </div>
@@ -364,4 +364,46 @@
 
 @section('css')
     <link rel="stylesheet" href="{{ url('static/css/static.css') }}?v={{filemtime('static/css/static.css')}}">
+@endsection
+@section('js')
+<script src="https://cdn.brevo.com/js/sdk-loader.js" async></script>
+<script>
+    $(document).ready(function() {
+    // Version: 2.0
+    window.Brevo = window.Brevo || [];
+    Brevo.push([
+        "init",
+        {
+            client_key: "uph3vgyxj1vpp160tji16duv",
+            // Optional: Add other initialization options, see documentation
+        }
+    ]);
+    $('.trackProClick').on('click', function(e) {
+        e.preventDefault(); // stop immediate navigation
+
+        let link = $(this).attr('href');
+
+        $.ajax({
+            url: "{{ url('/brevo/event') }}",
+            method: "POST",
+            dataType: "json",
+            headers: {
+                'X-CSRF-TOKEN': "{{ csrf_token() }}"
+            },
+            data: JSON.stringify({
+                event_name: "buy_goodfirms_pro_click",
+                properties: {
+                    page_url: window.location.href,
+                }
+            }),
+            contentType: "application/json",
+            processData: false,
+
+        });
+        setTimeout(function () {
+            window.open(link, "_blank");
+        }, 80);
+    });
+    });
+</script>
 @endsection

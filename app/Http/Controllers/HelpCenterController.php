@@ -132,8 +132,12 @@ class HelpCenterController extends Controller
                 $helpCenter->sponsorType = true;
             }
             $response = $this->sendMail($request->get('type'), $helpCenter);
-            if ($response)
-                return redirect()->route('help-center')->with('success', trans('messages.THANKS_FOR_SUBMITTING_THE_FORM'));
+            if ($response) {
+                if (empty($request->get('route', '')))
+                    return redirect()->route('help-center')->with('success', trans('messages.THANKS_FOR_SUBMITTING_THE_FORM'));
+                else
+                    return redirect()->route('static.get-listed')->with('success', trans('messages.THANKS_FOR_SUBMITTING_THE_FORM'));
+            }
             else
                 return redirect()->route('help-center')->with('error', trans('messages.SOMETHING_WENT_WRONG'));
         } else
