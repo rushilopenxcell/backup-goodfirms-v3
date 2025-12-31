@@ -546,6 +546,7 @@ main .singIn-link svg{display: none}
 .way-to-get-listed h1{margin:0;padding-right:50px}
 .way-to-get-listed .headline-wrapper p{padding-top:0}
 .way-to-get-listed h3{font-size:20px}
+.way-to-get-listed .pb-header h3{font-size:28px}
 .way-to-get-listed h2{margin: 0}
 .way-to-get-listed p{color: var(--gray)}
 .primary-link{background-color: var(--primary);border: 1px solid var(--primary);color: var(--white);font-size:18px}
@@ -951,6 +952,7 @@ b.font28{font-size:28px}
     .leading-companies-wrap{padding-top:40px}
     #sponsorship_become_a_sponsor{padding: 20px;max-width: none;}
     .clarity-overview{flex-direction: column;gap: 20px;align-items: center;}
+    .way-to-get-listed .pb-header h3{font-size:24px}
 }
 
 @media (max-width:599px) {
