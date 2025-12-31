@@ -32,7 +32,7 @@ class SoftwareListingController extends Controller
             ->filterQuery($categorySlug)
             ->listingOrderBy($categorySlug)
             ->with('softwareUrl')
-            ->paginate(30);
+            ->paginate(35);
 
         $currentPage = $request->get('page');
         // Get the last available page number
