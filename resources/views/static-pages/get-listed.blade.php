@@ -264,7 +264,7 @@
                                 <div class="pb-header-info">$1500<span>/Year</span></div>
                             </div>
                             <a href="https://billing.zohosecure.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFR?cf_category=All Categories" target="_blank" rel="nofollow" class="signup-button link-button">Pay now</a>
-                            <div class="center">
+                            <div class="center1">
                                 <p>Build visibility & establish viable business presence.</p>
                             </div>
                             <div class="spo_spe_feature">
@@ -276,11 +276,11 @@
                         </div>
                         <div class="p-box pro-profile">
                             <div class="pb-header">
-                                <h3>Goodfirms Pro +</h3>
+                                <h3>Goodfirms Pro+</h3>
                                 <div class="pb-header-info">$2000<span>/Year</span></div>
                             </div>
                             <a href="https://billing.zohosecure.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/PAdv?cf_category=All Categories" target="_blank" rel="nofollow" class="signup-button link-button">Pay now</a>
-                            <div class="center">
+                            <div class="center1">
                                 <p>Expand visibility further to reach broader audiences.</p>
                             </div>
                             <div class="spo_spe_feature">
@@ -296,11 +296,11 @@
                                 <div class="pb-header-info"><span>Pricing Available on Request</span></div>
                             </div>
                             <a href="javascript:;" id="sponsorship-form" class="signup-button link-button">Get a Quote</a>
-                            <div class="center">
+                            <div class="center1">
                                 <p>Maximize exposure to drive qualified leads.</p>
                             </div>
                             <div class="spo_spe_feature">
-                                <div class="spo_spe_right_icon">Includes all Pro + benefits.</div>
+                                <div class="spo_spe_right_icon">Includes all Pro+ benefits.</div>
                                 <div class="spo_spe_right_icon">Secure priority placement based on your chosen plan.</div>
                                 <div class="spo_spe_right_icon">Feature your profile in the FREE listings for added visibility.</div>
                                 <div class="spo_spe_right_icon">Expand your global reach without location restrictions.</div>
@@ -502,7 +502,7 @@
                                     </div>
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer">
-                                    <div itemprop="text">A free GoodFirms profile is eligible to be indexed and discovered on the platform and through search engines. However, enhanced visibility, including stronger AI search presence, comes from optimized, verified profiles and visibility plans.
+                                    <div itemprop="text">A free Goodfirms profile is eligible to be indexed and discovered on the platform and through search engines. However, enhanced visibility, including stronger AI search presence, comes from optimized, verified profiles and visibility plans.
                                     </div>
                                 </div>
                             </details>
