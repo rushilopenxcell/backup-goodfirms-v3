@@ -74,7 +74,7 @@
                                 </li>
                                 <li>
                                     <h3>Competitors are already visible</h3>
-                                    <p>Businesses listed on Goodfirms are gaining visibility in AI-driven search, while you remain unseen.</p>
+                                    <p>Businesses listed on Goodfirms are gaining visibility in AI-driven search, while your business remain unseen.</p>
                                 </li>
                             </ul>
                         </div>
@@ -612,7 +612,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>Other than prioritized ranking, as our sponsor partner, you can boost your online presence and gain better visibility through our podcast, review widgets, research partnerships, and more. Moreover, you will get all the benefits of Goodfirms Pro. You can feature your brand across our social media accounts, get banner ads, benefit from geographical targeting, and get a unique chance to appear in our press release. The benefits are only going to increase.</p>
+                                        <p>Other than prioritized ranking, as our sponsor partner, you can boost your online presence and gain better visibility through our podcast, review widgets, research partnerships, and more. Moreover, you will get all the benefits of Goodfirms Pro. You can feature your brand across our social media accounts, get banner ads, benefit from geographical targeting, and get a unique chance to appear in our press release. Benefits will continue to expand as Goodfirms introduces new visibility and promotion opportunities.</p>
                                     </div>
                                 </div>
                             </details>
@@ -634,7 +634,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="https://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>Goodfirms’ sponsorship plans are built on a research-driven directory that combines verified reviews, structured company data, and performance criteria to enhance visibility. Sponsors earn credibility within categories and geographic areas. They appear above non-sponsors in priority placements, and benefit from additional promotional channels unique to Goodfirms.</p>
+                                        <p>Unlike platforms, Goodfirms’ sponsorship plans are built on a research-driven directory that combines verified reviews, structured company data, and performance criteria to enhance visibility. Sponsors earn credibility within categories and geographic areas. They appear above non-sponsors in priority placements, and benefit from additional promotional channels unique to Goodfirms.</p>
                                     </div>
                                 </div>
                             </details>
