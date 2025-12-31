@@ -46,7 +46,7 @@ return [
             'phone'                => 'nullable|regex:/^[+1-9]{2,}[0-9-\s]+$/i',
             'category_id'          => 'required_if:organization,==,company',
             'software_category_id' => 'required_if:organization,==,software',
-            'plan'                 => 'required',
+            'plan'                 => 'nullable',
             'message'              => 'required',
             'hiddenRecaptcha'      => 'required'
         ],

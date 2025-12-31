@@ -25,7 +25,7 @@
 @endsection
 
 @section('js')
-    <script type="application/ld+json">@verbatim{"@context": "https://schema.org","@type": "WebSite","name": "Goodfirms - B2B Reviews of IT Companies & Research","url": "https://www.goodfirms.co/","description": "Goodfirms is your trusted B2B Reviews & Rating platform, helping you choose the right partner from hand-picked lists of vetted companies using credible, verified reviews from real users.","sameAs": ["https://www.linkedin.com/company/goodfirms", "https://www.facebook.com/goodfirms", "https://twitter.com/GoodFirms"],"potentialAction": {"@type": "SearchAction","target": {"@type": "EntryPoint","urlTemplate": "https://www.goodfirms.co/search?query={search_term_string}"},"query-input": "required name=search_term_string"}}@endverbatim</script>
+    <script type="application/ld+json">@verbatim{"@context": "https://schema.org","@type": "WebSite","name": "Goodfirms - B2B Reviews & Ratings you can trust","url": "https://www.goodfirms.co/","description": "Goodfirms is your trusted B2B Reviews & Rating platform, helping you choose the right partner from hand-picked lists of vetted companies using credible, verified reviews from real users.","sameAs": ["https://www.linkedin.com/company/goodfirms", "https://www.facebook.com/goodfirms", "https://twitter.com/GoodFirms"],"potentialAction": {"@type": "SearchAction","target": {"@type": "EntryPoint","urlTemplate": "https://www.goodfirms.co/search?query={search_term_string}"},"query-input": "required name=search_term_string"}}@endverbatim</script>
     @include('layouts.partials.js.home')
     <script data-cfasync="false" defer type="text/javascript">
         (function(c,l,a,r,i,t,y){

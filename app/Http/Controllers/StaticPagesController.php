@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
+use App\Models\SoftwareCategory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
@@ -59,7 +61,9 @@ class StaticPagesController extends Controller
 
     public function getListed(): Factory|View|Application
     {
-        return view('static-pages.get-listed');
+        $categories = Category::where('is_hide', 0)->pluck('name', 'id')->toArray();
+        $softwareCategories = SoftwareCategory::get(array('id', 'name', 'slug'))->pluck('name', 'id')->toArray();
+        return view('static-pages.get-listed',compact('categories', 'softwareCategories'));
     }
 
     public function goodfirmsPro(): Factory|View|Application
@@ -98,5 +102,15 @@ class StaticPagesController extends Controller
             $isCleared = Cache::store(env('LISTING_CACHE_DRIVER', 'listingMemcached'))->forget(hash('sha256', app('request')->query('url')));
             VarDumper::dump($isCleared);
         }
+    }
+
+    public function proThankYou(): Factory|View|Application
+    {
+        return view('static-pages.pro-thank-you');
+    }
+
+    public function schedulingThankYou(): Factory|View|Application
+    {
+        return view('static-pages.scheduling-thank-you');
     }
 }
