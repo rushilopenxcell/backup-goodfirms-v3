@@ -7,7 +7,7 @@
                 <div class="page-container">
                     <div class="headline-wrapper">
                         <h1>Be visible on Google and AI Search with Goodfirms</h1>
-                        <p>Clients no longer Google search — they ask AI. Goodfirms boosts your visibility across Google Search and AI platforms like GPT, Gemini, and Perplexity. We strategically position you as a brand that AI recommends.</p>
+                        <p>Clients don’t just rely on Google search - they ask AI. Goodfirms boosts your visibility across Google Search and AI platforms like GPT, Gemini, and Perplexity. We strategically position you as a brand that AI recommends.</p>
                         <div class="banner-button">
                             @php
                                 $userSignupUrl = get_user_signup_url();
@@ -107,7 +107,7 @@
                                     </li>
                                     <li>
                                         <h3>Multi-platform AI distribution</h3>
-                                        <p>Your Goodfirms profile is distributed as a trusted authority signal across AI platforms like Gemini, Perplexity, and other emerging AI platforms through our trusted data partnerships.</p>
+                                        <p>Your Goodfirms profile is distributed as a trusted authority signal across AI platforms like GPT, Gemini, Perplexity, and other emerging AI platforms through our trusted data partnerships.</p>
                                     </li>
                                 </ul>
                             </div>
@@ -250,7 +250,7 @@
                 </div>
             </div>
         </section>
-        <section class="types-of-profiles" id="types-of-profiles">
+        <section class="types-of-profiles">
             <div class="container">
                 <div class="types-of-profiles-wrap">
                     <div class="types-of-profiles-head gl-header">
