@@ -284,7 +284,7 @@
                                 </summary>
                                 <div class="faq-questions-description" itemprop="acceptedAnswer" itemscope="" itemtype="http://schema.org/Answer">
                                     <div itemprop="text">
-                                        <p>You can sign in for Goodfirms Pro for just $100/ month which will be billed annually.</p>
+                                        <p>You can sign in for Goodfirms Pro for just $1500/yearly which will be billed annually.</p>
                                     </div>
                                 </div>
                             </details>
