@@ -91,8 +91,8 @@ class SearchController extends Controller
             $software_category_id = array_unique($software_category_id);
             $softwareCategorySlugs = SoftwareCategory::whereIn('id', $software_category_id)->pluck('slug', 'id')->toArray();
         }
-
-        return view('search.index', compact('searchIn', 'companyResult', 'softwareResult', 'blogResult', 'researchResult', 'menuResult', 'companyCount', 'softwareCount', 'menuCount', 'blogCount', 'researchCount', 'allCount', 'query', 'softwareCategorySlugs'));
+        $metaTitle = "Goodfirms Search";
+        return view('search.index', compact('metaTitle', 'searchIn', 'companyResult', 'softwareResult', 'blogResult', 'researchResult', 'menuResult', 'companyCount', 'softwareCount', 'menuCount', 'blogCount', 'researchCount', 'allCount', 'query', 'softwareCategorySlugs'));
     }
 
     public function live(Request $request): JsonResponse|Redirector|RedirectResponse|Application
