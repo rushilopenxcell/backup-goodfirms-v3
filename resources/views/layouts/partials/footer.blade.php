@@ -37,7 +37,6 @@
                         <div class="list-title">About</div>
                         <ul class="no-padding">
                             <li><a href="{{ route('static.why-goodfirms') }}">Why Goodfirms</a></li>
-                            <li><a href="{{ route('help-center') }}">Contact Us</a></li>
                             <li><a href="{{ route('glossary') }}" target="_blank">Glossary</a></li>
                             <li><a href="{{ route('blog') }}">Blogs</a></li>
                             <li><a class="help-center-link" target="_blank" href="https://help.goodfirms.co/">Help Center</a></li>
@@ -66,12 +65,10 @@
                             @endphp
                             <li><a href="{{ route('static.get-listed') }}">Get Listed</a></li>
                             <li><a href="{{ $userLoginUrl }}" class="{{ ($userLoginUrl === 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Vendor Login</a></li>
-                            <li><a href="{{ route('static.vendors') }}">Why Get Listed?</a></li>
-                            <li><a href="{{ route('static.goodfirms-pro') }}">Buy Goodfirms <span class="pro">Pro</span></a></li>
                             <li><a href="{{ route('static.sponsors') }}">Sponsorship Pricing</a></li>
+                            <li><a href="{{ route('help-center') }}">Contact Us</a></li>
                         </ul>
                     </div>
-
                 </div>
             </div>
         </div>
