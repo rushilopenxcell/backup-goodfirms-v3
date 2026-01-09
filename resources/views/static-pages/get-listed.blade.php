@@ -657,7 +657,7 @@
                             @csrf
                             @method('POST')
                             <input name="type" type="hidden" value="sponsorship-become-a-sponsor">
-                            <input name="route" type="hidden" value="get-list">
+                            <input name="route" type="hidden" value="static.get-listed" >
 
                             <div class="form-group">
                                 <label class="required">Select organisation type</label>
