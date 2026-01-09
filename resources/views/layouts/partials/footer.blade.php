@@ -68,7 +68,7 @@
                             <li><a href="{{ $userLoginUrl }}" class="{{ ($userLoginUrl === 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">Vendor Login</a></li>
                             <li><a href="{{ route('static.vendors') }}">Why Get Listed?</a></li>
                             <li><a href="{{ route('static.goodfirms-pro') }}">Buy Goodfirms <span class="pro">Pro</span></a></li>
-                            <li><a href="{{ route('static.sponsors') }}">Become a Sponsor</a></li>
+                            <li><a href="{{ route('static.sponsors') }}">Sponsorship Pricing</a></li>
                         </ul>
                     </div>
 
