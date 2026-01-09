@@ -44,9 +44,10 @@ class StaticPagesController extends Controller
         return view('static-pages.privacy');
     }
 
-    public function vendors(): Factory|View|Application
+    public function vendors(): Factory|View|Application|RedirectResponse
     {
-        return view('static-pages.vendors');
+        return redirect()->route('static.get-listed', [], 301);
+        //return view('static-pages.vendors');
     }
 
     public function buildYourProfile(): Factory|View|Application
@@ -66,9 +67,10 @@ class StaticPagesController extends Controller
         return view('static-pages.get-listed',compact('categories', 'softwareCategories'));
     }
 
-    public function goodfirmsPro(): Factory|View|Application
+    public function goodfirmsPro(): Factory|View|Application|RedirectResponse
     {
-        return view('static-pages.goodfirms-pro');
+        return redirect()->route('static.sponsors', [], 301);
+        //return view('static-pages.goodfirms-pro');
     }
 
     public function sponsors(): Factory|View|Application
