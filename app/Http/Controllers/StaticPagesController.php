@@ -73,7 +73,9 @@ class StaticPagesController extends Controller
 
     public function sponsors(): Factory|View|Application
     {
-        return view('static-pages.sponsors');
+        $categories = Category::where('is_hide', 0)->pluck('name', 'id')->toArray();
+        $softwareCategories = SoftwareCategory::get(array('id', 'name', 'slug'))->pluck('name', 'id')->toArray();
+        return view('static-pages.sponsors',compact('categories', 'softwareCategories'));
     }
 
     public function menu(): View|Factory|string|Application
