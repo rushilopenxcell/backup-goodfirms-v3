@@ -537,10 +537,11 @@ main .singIn-link svg{display: none}
 }
 .transparent-btn:hover{background: var(--primary);color:#fff}
 .transparent-btn:hover svg path{fill: var(--white)}
-.way-to-get-listed{background: var(--white)}
+.way-to-get-listed,.goodfirms-sponsorship{background: var(--white)}
 .way-to-get-listed section{padding:80px 0}
+.goodfirms-sponsorship section{padding:100px 0}
 .way-to-get-listed section.banner{padding:100px 0}
-.way-to-get-listed section.getListed-clarity{padding:40px 0}
+section.getListed-clarity{padding:40px 0}
 .way-to-get-listed .page-container{gap: 50px;align-items: center}
 .way-to-get-listed .headline-wrapper{max-width: calc(100% - 637px);display: grid;gap: 20px;}
 .way-to-get-listed h1{margin:0;padding-right:50px}
@@ -551,7 +552,7 @@ main .singIn-link svg{display: none}
 .way-to-get-listed p{color: var(--gray)}
 .primary-link{background-color: var(--primary);border: 1px solid var(--primary);color: var(--white);font-size:18px}
 .primary-link:hover,.primary-link:focus{background-color: var(--black-hover);color: var(--white);}
-.way-to-get-listed .banner-button{display: flex;gap: 20px;}
+.banner-button{display: flex;gap: 20px;}
 .white-link{border: 1px solid var(--primary);background: var(--white);color: var(--primary);font-size:18px}
 .white-link:hover,.white-link:focus{background: var(--primary);color: var(--white);}
 .achieve{display: flex;gap: 20px;color: var(--primary);font-size: 20px;font-weight: 600;}
@@ -634,7 +635,7 @@ code.code{width: 190px;display: grid;}
 .sponsorship-form{background: var(--primary);color: var(--white);}
 .sponsorship-head.gl-header p{color: var(--white)}
 .sponsorship-head.gl-header{gap:20px}
-.sponsorship-form-wrap{display: grid;gap: 40px;}
+.sponsorship-form-wrap{display: flex;gap: 40px;flex-direction: column}
 #sponsorship_become_a_sponsor{background: var(--white);padding: 60px;border: 1px solid var(--border-color);border-radius: var(--border-radius);color: var(--primary);max-width: 842px;margin: 0 auto;}
 
 #sponsorship_become_a_sponsor .submit-button{width: 266px;height: 36px;background: var(--primary);color: var(--white);}
@@ -648,6 +649,47 @@ code.code{width: 190px;display: grid;}
 .user-conclusion-wrap .testimonial-content{margin: 0;display: flex;flex-direction: column;gap: 15px;}
 .user-conclusion-wrap .testimonial-content p{color: var(--primary)}
 b.font28{font-size:28px}
+.goodfirms-sponsorship .headline-wrapper{max-width:915px;text-align: center;display: grid;gap: 20px;justify-items: center;margin: 0 auto;}
+.goodfirms-sponsorship .headline-wrapper h1{max-width:580px}
+.goodfirms-sponsorship h1,.goodfirms-sponsorship h2,.goodfirms-sponsorship h3{margin-bottom:0;color: var(--primary)}
+.types-of-profiles-head h2{color: var(--white)}
+.goodfirms-sponsorship,.goodfirms-sponsorship p{color: var(--gray)}
+.goodfirms-sponsorship .banner-button{padding: 20px 0;}
+.goodfirms-sponsorship .banner-tag{padding-top:20px;display:flex;gap: 60px;flex-wrap: wrap;}
+.goodfirms-sponsorship .banner-tag span{display: flex;gap: 10px;align-items: center;}
+.why-sponsor-head{max-width: 680px;margin: 0 auto;}
+.gl-four-section{display: flex;gap: 20px;}
+.gl-four-section div{width: calc(25% - 15px);background: var(--white);border:1px solid var(--border-color);border-radius: var(--border-radius);padding:30px;display: flex;flex-direction: column;gap: 20px;}
+.why-sponsor-top div h3{padding-top:40px}
+.why-sponsor{background: var(--background);}
+.why-sponsor-wrap{display: flex;flex-direction: column;gap: 40px;}
+.why-sponsor-overview-wrap{display: flex;flex-direction: column;gap: 20px;}
+.why-sponsor-bottom{background: var(--white);border: 1px solid var(--border-color);border-radius: var(--border-radius);padding: 20px;justify-content: space-between;display: flex;}
+.why-sponsor-count-text{display: flex;flex-direction: column;justify-content: space-between;text-align: right;padding: 8px 0;}
+.why-sponsor-count-text span{color: var(--primary);font-weight:600}
+.why-sponsor-count{display: flex;gap: 15px;}
+.why-sponsor-count div{background: var(--gray);border-radius: 4px;color: var(--white);display: flex;flex-direction: column;padding: 10px;text-align: center;gap: 4px;font-size: 13px;}
+.why-sponsor-count div h4{font-size: 22px;text-align: left}
+.goodfirms-sponsorship h3{font-size:20px}
+.sponsor-benefits-wrap{display: flex;flex-direction: column;gap: 40px;}
+.sponsor-benefits-list{display: flex;flex-wrap: wrap;gap:40px 50px;}
+.sponsor-benefits-list li{width: calc(50% - 25px);display: grid;grid-template-columns: 1fr auto;gap: 15px;}
+.sponsor-benefits-list li div{display: grid;gap:10px;}
+.sponsor-benefits-list li div p{color: var(--primary)}
+.sponsor-opportunities {background: var(--primary)}
+.sponsor-opportunities p,.sponsor-opportunities h2, .sponsor-opportunities h3{color: var(--white)}
+.sponsor-opportunities-wrap{display: flex;flex-direction: column;gap: 40px;}
+.sponsor-opportunities-overview{display: flex;flex-wrap: wrap;gap: 40px;}
+.sponsor-opportunities-overview div{width: calc(33.33% - 26.67px);background: #2A2D3D;display: flex;flex-direction: column;gap: 10px;padding: 30px;border-radius: 6px;}
+.sponsor-opportunities-overview div h3{padding-top:20px}
+.sponsorship-form h2{color: var(--white)}
+.getListed-clarity .sponsorship-head.gl-header p{color: var(--gray)}
+.goodfirms-sponsorship .profiles-box-wrapper .sponsor-profile{border: 1px solid #282b39;}
+.goodfirms-sponsorship .sponsor-profile .special-sponsor-bg{padding: 30px;background: var(--secondary);margin: -30px -30px 0 -30px;}
+.goodfirms-sponsorship .sponsor-profile a.signup-button{background: var(--primary);color: var(--white)}
+.goodfirms-sponsorship .sponsor-profile a.signup-button:hover,.goodfirms-sponsorship .sponsor-profile a.signup-button:focus{background:var(--black-hover)}
+.goodfirms-sponsorship .sponsor-profile .pb-header{gap:0}
+.goodfirms-sponsorship .sponsor-profile .pb-header-info{margin-bottom:20px}
 @media (min-width:1301px) {
     .way-to-get-listed .banner-img{width:587px;}
 }
@@ -699,6 +741,9 @@ b.font28{font-size:28px}
 @media (min-width:1025px) {
     .profiles-box-wrapper .p-box{flex-grow: 1;flex-basis: 0;}
     .benefits-block{flex-grow: 1;flex-basis: 0;position: relative}
+
+    .goodfirms-sponsorship .profiles-box-wrapper .p-box{height: fit-content;min-height: 600px;}
+    .goodfirms-sponsorship .profiles-box-wrapper{align-items: center;}
 }
 @media (max-width:1024px) {
     .staticHeader{padding:50px 0}
@@ -799,6 +844,12 @@ b.font28{font-size:28px}
     .business-ai-search{order:1}
     .gl-three-section div{padding:20px}
     .sponsor-profile .pb-header-info{height: auto}
+
+    .goodfirms-sponsorship .profiles-box-wrapper .basic-profile,.goodfirms-sponsorship .profiles-box-wrapper .pro-profile,.gl-four-section div{width: calc(50% - 10px)}
+    .gl-four-section{flex-wrap: wrap}
+    .sponsor-opportunities-overview{gap:20px}
+    .sponsor-opportunities-overview div{width: calc(33.33% - 13.33px);}
+    .goodfirms-sponsorship  .sponsor-profile .pb-header-info{height: 50px;}
 
 }
 @media (max-width:1023px){
@@ -937,9 +988,9 @@ b.font28{font-size:28px}
     .goodfirms-analytics .spec-info{margin:0 auto}
     .benefits-block{width:100%;text-align: center}
 
-    .way-to-get-listed section,.way-to-get-listed section.banner{padding:40px 0}
+    .way-to-get-listed section,.way-to-get-listed section.banner,.goodfirms-sponsorship .banner,.goodfirms-sponsorship section{padding:40px 0}
     .way-to-get-listed h1{padding-right:0}
-    .way-to-get-listed .banner-button{flex-direction: column}
+    .banner-button{flex-direction: column}
     .way-to-get-listed .primary-link{font-size:16px;padding:0 20px !important;}
     .achieve{flex-direction: column}
     .achieve .research{width:100%}
@@ -953,6 +1004,12 @@ b.font28{font-size:28px}
     #sponsorship_become_a_sponsor{padding: 20px;max-width: none;}
     .clarity-overview{flex-direction: column;gap: 20px;align-items: center;}
     .way-to-get-listed .pb-header h3{font-size:24px}
+    .goodfirms-sponsorship .banner .link-button{width:240px}
+    .goodfirms-sponsorship .banner-tag{gap:10px;justify-content: center;padding-top: 0;}
+    .goodfirms-sponsorship .profiles-box-wrapper .basic-profile, .goodfirms-sponsorship .profiles-box-wrapper .pro-profile, .gl-four-section div,.sponsor-benefits-list li,.sponsor-opportunities-overview div{width:100%}
+    .why-sponsor-bottom{flex-direction: column;gap: 20px;}
+    .why-sponsor-count-text{gap:10px;text-align: left;}
+    .sponsor-benefits-list{gap:30px}
 }
 
 @media (max-width:599px) {
