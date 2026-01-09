@@ -136,13 +136,13 @@
             <div class="container">
                 <div class="sponsor-benefits-wrap">
                     <div class="sponsor-benefits-head gl-header">
-                        <h2>Sponsorship Benefits</h2>
+                        <h2>Sponsorship benefits</h2>
                         <p>More visibility. Better placement. Immediate connection with decision-makers</p>
                     </div>
                     <ul class="sponsor-benefits-list">
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" fill="none"><rect width="46" height="46" fill="#444B55" rx="3.735"/><path fill="#ECECEC" d="M34.185 22.696c-.032-.074-.827-1.835-2.592-3.6C29.241 16.742 26.27 15.5 23 15.5s-6.24 1.243-8.593 3.595c-1.765 1.766-2.563 3.53-2.592 3.601a.75.75 0 0 0 0 .61c.033.074.827 1.834 2.592 3.6C16.759 29.256 19.73 30.5 23 30.5s6.24-1.243 8.593-3.594c1.765-1.766 2.56-3.526 2.592-3.6a.75.75 0 0 0 0-.61M23 26.75a3.75 3.75 0 1 1 0-7.5 3.75 3.75 0 0 1 0 7.5"/></svg>
-                            <div><h3>Premium platform visibility</h3><p>Secure premium placement across high-traffic categories and key sections of the Goodfirms platform..</p></div></li>
+                            <div><h3>Premium platform visibility</h3><p>Secure premium placement across high-traffic categories and key sections of the Goodfirms platform.</p></div></li>
                         <li>
                             <svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" fill="none"><rect width="46" height="46" fill="#444B55" rx="3.735"/><path fill="#ECECEC" d="M30.407 15.711a8.2 8.2 0 0 0-5.85-2.461h-.03a8.2 8.2 0 0 0-5.838 2.42l-5.756 5.83a1.5 1.5 0 0 0 .006 2.115l2.687 2.687a1.5 1.5 0 0 0 1.061.44h.009a1.5 1.5 0 0 0 1.065-.452l5.709-5.85a1.51 1.51 0 0 1 2.1-.02 1.46 1.46 0 0 1 .444 1.05 1.58 1.58 0 0 1-.454 1.124l-5.84 5.645a1.5 1.5 0 0 0-.016 2.136l2.687 2.687a1.506 1.506 0 0 0 2.111.012l5.794-5.668c3.23-3.234 3.28-8.478.111-11.695m-13.72 9.529-2.686-2.686 2.758-2.795 2.67 2.67zM23.45 32l-2.688-2.686 2.824-2.73 2.671 2.67z"/></svg><div><h3>Quality lead generation</h3><p>Connect with high-intent businesses actively searching for verified service providers.</p></div></li>
                         <li>
