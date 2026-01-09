@@ -40,6 +40,7 @@ use App\Mail\HelpCenter\Sponsorship\SponsorshipCancellationRequest;
 use App\Mail\HelpCenter\Software\ClaimProfile as ClaimSoftwareProfile;
 use App\Mail\HelpCenter\Software\ChangeLoginEmail as ChangeSoftwareLoginEmail;
 use App\Mail\HelpCenter\Company\CompanyProfileAccessRequest;
+use App\Mail\ThankYouForSponserReaching;
 
 class HelpCenterController extends Controller
 {
@@ -136,7 +137,7 @@ class HelpCenterController extends Controller
                 if (empty($request->get('route', '')))
                     return redirect()->route('help-center')->with('success', trans('messages.THANKS_FOR_SUBMITTING_THE_FORM'));
                 else
-                    return redirect()->route('static.get-listed')->with('success', trans('messages.THANKS_FOR_SUBMITTING_THE_FORM'));
+                    return redirect()->route($request->get('route'))->with('success', trans('messages.THANKS_FOR_SUBMITTING_THE_FORM'));
             }
             else
                 return redirect()->route('help-center')->with('error', trans('messages.SOMETHING_WENT_WRONG'));
@@ -443,7 +444,12 @@ class HelpCenterController extends Controller
         }
 
         if (isset($helpCenter->email)) {
-            Mail::to($helpCenter->email)->send(new ThankYouForReaching($helpCenter));
+            if($slug === 'sponsorship-become-a-sponsor'){
+                Mail::to($helpCenter->email)->send(new ThankYouForSponserReaching($helpCenter));
+            } else {
+                Mail::to($helpCenter->email)->send(new ThankYouForReaching($helpCenter));
+            }
+            
         }
 
         return $response;
