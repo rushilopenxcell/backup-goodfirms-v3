@@ -50,14 +50,16 @@ class StaticPagesController extends Controller
         //return view('static-pages.vendors');
     }
 
-    public function buildYourProfile(): Factory|View|Application
+    public function buildYourProfile(): Factory|View|Application|RedirectResponse
     {
-        return view('static-pages.build-your-profile');
+        return redirect()->route('static.get-listed', [], 301);
+        //return view('static-pages.build-your-profile');
     }
 
-    public function boostYourProfile(): Factory|View|Application
+    public function boostYourProfile(): Factory|View|Application|RedirectResponse
     {
-        return view('static-pages.boost-your-profile');
+        return redirect()->route('static.get-listed', [], 301);
+        //return view('static-pages.boost-your-profile');
     }
 
     public function getListed(): Factory|View|Application

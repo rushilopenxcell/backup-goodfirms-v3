@@ -39,14 +39,10 @@ class SitemapController extends Controller
             ['url' => 'research-methodology', 'name' => 'static.research-methodology'],
             ['url' => 'directories', 'name' => 'serviceDirectory'],
             ['url' => 'directories/software', 'name' => 'softwareDirectory'],
-            ['url' => 'vendors', 'name' => 'static.vendors'],
-            ['url' => 'build-your-profile', 'name' => 'static.build-your-profile'],
-            ['url' => 'boost-your-profile', 'name' => 'static.boost-your-profile'],
             ['url' => 'company-recommendation', 'name' => 'companyRecommendation'],
             ['url' => 'press-releases', 'name' => 'pressRelease'],
             ['url' => 'get-listed', 'name' => 'static.get-listed'],
-            ['url' => 'sponsors', 'name' => 'static.sponsors'],
-            ['url' => 'sponsors/goodfirms-pro', 'name' => 'static.goodfirms-pro']
+            ['url' => 'sponsors', 'name' => 'static.sponsors']
         ];
     }
 
