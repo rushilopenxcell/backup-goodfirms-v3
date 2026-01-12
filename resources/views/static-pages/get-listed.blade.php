@@ -14,7 +14,7 @@
                             @endphp
                             <a href="{{ $userSignupUrl }}" class="link-button primary-link {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">
                                 @if(!isUserLoggedIn())
-                                    List Your Company for Free
+                                    List your company for free
                                 @else
                                     View dashboard
                                 @endif
