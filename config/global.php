@@ -138,7 +138,7 @@ return [
     */
     'listing_old_design_categories' => [],
     'listing_company_description_length' => 320,
-    'new_listing_company_description_length' => 50,
+    'new_listing_company_description_length' => 55,
     'new_listing_software_description_length' => 32,
     'new_listing_software_review_description_length' => 35,
     'listing_popup_categories' => [5,11, 19],
