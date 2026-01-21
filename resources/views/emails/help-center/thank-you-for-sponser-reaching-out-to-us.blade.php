@@ -110,10 +110,10 @@
     <!-- Terms & Privacy -->
     <tr>
         <td align="center" style="padding:15px 0;">
-            <a href="https://www.goodfirms.co/privacy/" style="font-size:12px; color:#ffffff; text-decoration:none; margin-right:15px;">
+            <a href="https://www.goodfirms.co/privacy" style="font-size:12px; color:#ffffff; text-decoration:none; margin-right:15px;">
                 Privacy
             </a>
-            <a href="https://www.goodfirms.co/terms-of-use/" style="font-size:12px; color:#ffffff; text-decoration:none;">
+            <a href="https://www.goodfirms.co/terms-of-use" style="font-size:12px; color:#ffffff; text-decoration:none;">
                 Terms of Use
             </a>
         </td>
