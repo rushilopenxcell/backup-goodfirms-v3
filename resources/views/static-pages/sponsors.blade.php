@@ -686,8 +686,17 @@
                         regex: /^\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]+\b$/i
                     },
 
-                    category_id: {
+                    'category_id[]': {
                         required: true
+                    },
+                    'software_category_id[]':{
+                        required: function (element) {
+                            if ($('#software').is(':checked')) {
+                                let e = document.getElementById('software_id');
+                                return e.options[e.selectedIndex].value == '';
+                            } else
+                                return false;
+                        }
                     },
 
                     message: {
@@ -731,9 +740,11 @@
                         email: 'Please enter valid email',
                         regex: 'Please enter valid email'
                     },
-
-                    category_id: {
-                        required: 'Please enter category_id'
+                    'category_id[]': {
+                        required: 'Please select category id'
+                    },
+                    'software_category_id[]': {
+                        required: 'Please select category id'
                     },
 
                     message: {
