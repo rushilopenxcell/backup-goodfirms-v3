@@ -117,9 +117,7 @@
                         ],
                         "datePublished"=> date('Y-m-d\TH:i:s\Z', strtotime($menu['created'])),
                         "dateModified"=>  date('Y-m-d\TH:i:s\Z', strtotime($lastUpdated)),
-                        "mainEntity"=>[
-                            "@id"=> url()->current()."#itemlist"
-                        ]
+
                     ],
                     $companiesList['schema']
                 ]
