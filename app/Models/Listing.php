@@ -875,7 +875,7 @@ class Listing extends App
                 "description" => (!empty($menu['heading_description'])) ? strip_tags($menu['heading_description']) : (!empty($menu['description']) ? strip_tags($menu['description']) : strip_tags($menu['meta_description'])),
                 "numberOfItems" => count($companiesList['data']),
                 //"numberOfItems" => !empty($companiesList['total']) ? $companiesList['total'] : 0,
-                "itemListOrder"=> "https://schema.org/ItemListOrderAscending",
+                //"itemListOrder"=> "https://schema.org/ItemListOrderAscending",
                 "itemListElement" => $companyListJson
             ];
         }
