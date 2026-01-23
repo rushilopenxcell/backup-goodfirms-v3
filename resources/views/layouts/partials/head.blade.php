@@ -27,6 +27,13 @@
 @if ( !empty( $canonicalUrl ) )
     <link rel="canonical" href="{{ $canonicalUrl }}"/>
 @endif
+@if(!empty($companiesList['prevPageUrl']))
+    <link rel="prev" href="{{ $companiesList['prevPageUrl'] }}">
+@endif
+
+@if(!empty($companiesList['nextPageUrl']))
+    <link rel="next" href="{{ $companiesList['nextPageUrl'] }}">
+@endif
 <link rel="preconnect" href="https://www.goodfirms.co">
 @if ( !empty( $ampUrl ) )
     <link rel="amphtml" href="{{ $ampUrl }}"/>

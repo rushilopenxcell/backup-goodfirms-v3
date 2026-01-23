@@ -17,7 +17,7 @@ if (!empty($queryString) && sizeof($queryString) > 0) {
         $targetPage = $site . "?";
     } else { //If url consists of other parameters
         //$link = preg_replace('~page=[^&]*~', '$1', $fullUrl);
-        $link = preg_replace('~&page=[^&]*~','$1',$fullUrl);
+        $link = preg_replace('~&page=[^&]*|page=[^&]*&~', '', $fullUrl);
         //$link = preg_replace('~[&]?page=[^&]*[&]?~', '$1', $fullUrl); //Matches pages parameter with preceding or trailing & and removes it from the-+ url
 
         $currentUrl = $link;
