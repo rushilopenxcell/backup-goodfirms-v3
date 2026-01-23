@@ -577,8 +577,25 @@ class Listing extends App
     {
         if (!empty($companiesList['data'])) {
 
+            $totalCount = $companiesList['total'] ?? 0;
             $pageNo = $companiesList['current_page'] ?? 0;
             $limitNo = $companiesList['per_page'] ?? 0;
+            /* Next Previous page Logic */
+            $totalPages = ceil($totalCount / $limitNo);
+           $baseUrl = url()->current();
+
+            // 4. Calculate Previous URL
+            if ($pageNo > 1) {
+                // Page 2 links back to the clean root URL; Page 3+ links to ?page=X
+                $companiesList['prevPageUrl'] = ($pageNo === 2) ? $baseUrl : $baseUrl . "?page=" . ($pageNo - 1);
+            }
+
+            // 5. Calculate Next URL
+            if ($pageNo < $totalPages) {
+                $companiesList['nextPageUrl'] = $baseUrl . "?page=" . ($pageNo + 1);
+            }
+
+            /* End Next Previous page Logic */
             $position = ($pageNo * $limitNo) - $limitNo + 1;
             $cities = $tabs = [];
 
