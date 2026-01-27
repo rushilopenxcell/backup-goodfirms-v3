@@ -256,8 +256,8 @@
                 // }
             });
 
-            $( "form#service_enquiry" ).keypress(function() {
-                $('form#service_enquiry').find('.submit_btn').prop('disabled', false);
+            $("form#service_enquiry").on("input", function () {
+                $(this).find(".submit_btn").prop("disabled", false);
             });
             $('form#service_enquiry').submit(function(){
                 $(this).find('.submit_btn').prop('disabled', true);
