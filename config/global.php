@@ -328,7 +328,7 @@ return [
         'tablet' => '#FFC861'
     ],
     'blog_banner'=>[
-        148=>'https://www.freshworks.com/freshdesk/lp/home?utm_source=goodfirms&utm_medium=blogs&utm_term=banner&utm_content=free-open-source-help-desk-tool',
-        1233=>'https://www.freshworks.com/freshdesk/lp/home?utm_source=goodfirms&utm_medium=blogs&utm_term=banner&utm_content=ultimate-guide-cost-feature-comparison-top-help-desk-software-systems'
+        //148=>'https://www.freshworks.com/freshdesk/lp/home?utm_source=goodfirms&utm_medium=blogs&utm_term=banner&utm_content=free-open-source-help-desk-tool',
+        //1233=>'https://www.freshworks.com/freshdesk/lp/home?utm_source=goodfirms&utm_medium=blogs&utm_term=banner&utm_content=ultimate-guide-cost-feature-comparison-top-help-desk-software-systems'
     ]
 ];
