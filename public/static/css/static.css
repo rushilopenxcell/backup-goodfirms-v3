@@ -1097,3 +1097,12 @@ b.font28{font-size:28px}
     #client-wrapper blockquote{min-height: 230px;}
     .write-review-image svg{max-width: 320px;}
 }
+
+.way-to-get-listed .page-container .banner-img{position: relative;}
+.way-to-get-listed .page-container .banner-img video{display: block;border-radius: 16px;width: 100%;max-width: 580px;margin: 0 auto;height: auto;}
+.banner-img .play-button-wrapper{position: absolute;inset: 0;display: flex;align-items: center;justify-content: center;pointer-events: none;}
+.banner-img .play-button-wrapper .play-gif{width: 80px;height: 80px;background: var(--white);border-radius: 50%;cursor: pointer;pointer-events: all;transition: transform 0.2s ease;}
+.banner-img .play-button-wrapper .play-gif svg,
+.banner-img .play-button-wrapper .play-gif svg * {pointer-events: none;}
+.banner-img .play-button-wrapper .play-gif:hover{transform: scale(1.1);}
+.banner-img .play-button-wrapper svg{fill: var(--gray);}
