@@ -8,7 +8,7 @@
                     <div class="headline-overview">
                         <div class="headline-head">
                             <h1>Be visible on Google and AI Search with Goodfirms</h1>
-                            <p>Clients no longer Google search — they ask AI. Goodfirms boosts your visibility across Google Search and AI platforms like GPT, Gemini, and Perplexity. We strategically position you as a brand that AI recommends.</p>
+                            <p>Clients don’t just rely on Google search - they ask AI. Goodfirms boosts your visibility across Google Search and AI platforms like GPT, Gemini, and Perplexity. We strategically position you as a brand that AI recommends.</p>
                         </div>
                         <div class="banner-button">
                             @php
@@ -16,7 +16,7 @@
                             @endphp
                             <a href="{{ $userSignupUrl }}" class="link-button primary-link {{ ($userSignupUrl == 'javascript:;') ? 'reviewer-logged-in-error' : '' }}">
                                 @if(!isUserLoggedIn())
-                                    List your company for dual visibility
+                                    List your company for free
                                 @else
                                     View dashboard
                                 @endif
@@ -29,10 +29,8 @@
                         <div class="">160+<span>Countries reached</span></div>
                         <div class="">10M+<span>Monthly users</span></div>
                     </div>
-                    
                 </div>
             </div>
-            
         </section>
         <section class="video-get-listed">
             <div class="container">
@@ -42,7 +40,6 @@
             </div>
         </section>
         <section class="ai-market-section">
-            
             <div class="container">
                 <div class="ai-market-wrap">
                     <div class="ai-market-head gl-header">
