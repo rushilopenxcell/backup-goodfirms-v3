@@ -59,16 +59,16 @@ class IndustryMenu extends App
 
     public static function menuList()
     {
-        if (!Cache::get('industryMenuItems')) {
+        //if (!Cache::get('industryMenuItems')) {
 
             $industryMenu = self::getActive()->get()->toArray();
-            $industryMenu = ArrayUtility::combine($industryMenu, '{n}.id', '{n}', '{n}.category_id');
+            return ArrayUtility::combine($industryMenu, '{n}.id', '{n}', '{n}.category_id');
 
-            Cache::put('industryMenuItems', $industryMenu);
-            return $industryMenu;
-        }
+            //Cache::put('industryMenuItems', $industryMenu);
+           // return $industryMenu;
+       // }
 
-        return Cache::get('industryMenuItems');
+       // return Cache::get('industryMenuItems');
 
     }
 }
