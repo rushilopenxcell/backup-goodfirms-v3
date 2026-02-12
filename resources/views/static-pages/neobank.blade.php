@@ -318,7 +318,7 @@
                                     <span class="phase">Phase 2</span>
                                 </div>
                                 <div class="head-bottom">
-                                    <h3>Card Procrssinng Partners</h3>
+                                    <h3>Card Processing Partners</h3>
                                     <p>Browse providers to handle transaction authorization, clearing, and settlement for card programs.</p>
                                 </div>
                             </div>
@@ -326,7 +326,7 @@
                                 <div class="provider-neobank-category"><span> 21 Provider</span></div>
                                 <div class="review-neobank-category"><span>AVG 4.6</span></div>
                             </div>
-                            <a href="{{url('/business-services/card-processing-companies')}}" target="_blank" title="Card Procrssinng Partners" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/business-services/card-processing-companies')}}" target="_blank" title="Card Processing Partners" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
