@@ -42,7 +42,8 @@ class SitemapController extends Controller
             ['url' => 'company-recommendation', 'name' => 'companyRecommendation'],
             ['url' => 'press-releases', 'name' => 'pressRelease'],
             ['url' => 'get-listed', 'name' => 'static.get-listed'],
-            ['url' => 'sponsors', 'name' => 'static.sponsors']
+            ['url' => 'sponsors', 'name' => 'static.sponsors'],
+            ['url' => 'solutions/neobank-development', 'name' => 'static.neobank' ,'slug'=>'neobank-development']
         ];
     }
 

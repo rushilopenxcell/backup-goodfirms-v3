@@ -70,6 +70,10 @@ return [
         'sponsors' => [
             'title' => 'Sponsorship on Goodfirms - Boost Your Brand’s Visibility',
             'description' => 'Boost your brand’s presence with exclusive Goodfirms Sponsorship. Gain priority placement, build credibility, and connect with valuable clients. Sponsor with Goodfirms to elevate your brand to new heights.'
+        ],
+        'neobank' => [
+            'title' => 'Neobank Development: Vendors Directory & Tech Stack Guide | Goodfirms',
+            'description' => 'Find trusted neobank development vendors by phase—licensing, BaaS, KYC, card issuing, apps, and compliance. Build your fintech stack with confidence.'
         ]
     ],
 

@@ -251,7 +251,10 @@ Route::get('export-menu', [ExportController::class, 'menu']);
 Route::get('get-listed', [StaticPagesController::class, 'getListed'])->name('static.get-listed');
 Route::get('sponsors/goodfirms-pro', [StaticPagesController::class, 'goodfirmsPro'])->name('static.goodfirms-pro');
 Route::get('sponsors', [StaticPagesController::class, 'sponsors'])->name('static.sponsors');
-Route::get('/neobank-development', [StaticPagesController::class, 'neobank'])->name('static.neobank');
+Route::get('/solutions/{slug}', [StaticPagesController::class, 'neobank'])->where('slug', 'neobank-development')->name('static.neobank');
+Route::get('/solutions',function(){
+        return redirect('/');
+});
 /*
  * Help Centers
  * 1). Contact Us
