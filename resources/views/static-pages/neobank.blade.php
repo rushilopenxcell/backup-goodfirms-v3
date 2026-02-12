@@ -392,7 +392,7 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 24 Provider</span></div>
+                                <div class="provider-neobank-category"><span>56 Provider</span></div>
                                 <div class="review-neobank-category"><span>AVG 4.6</span></div>
                             </div>
                             <a href="{{url('/kyc-software')}}" target="_blank" title="KYC/ KYB Platforms" class="neobank-brs-provider">Browse Provider</a>
@@ -461,7 +461,7 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 24 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 23 Provider</span></div>
                                 <div class="review-neobank-category"><span>AVG 4.6</span></div>
                             </div>
                             <a href="{{url('/aml-software')}}" target="_blank" title="AML Screening & Transaction Monitoring" class="neobank-brs-provider">Browse Provider</a>
@@ -519,7 +519,7 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 24 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 61 Provider</span></div>
                                 <div class="review-neobank-category"><span>AVG 4.6</span></div>
                             </div>
                             <a href="{{url('/fraud-detection-software')}}" target="_blank" title="Fraud & Risk Management" class="neobank-brs-provider">Browse Provider</a>
