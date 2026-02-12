@@ -7,10 +7,9 @@
 @section('content')
     @yield('detailHeader')
     <main class="blog-content-wrapper" itemscope itemtype="https://schema.org/BlogPosting">
-        <div class="outer-container banner-outer-container">
+        <div class="outer-container toc-banner-outer-container">
             <div class="container">
                 <div class="schema-meta">
-
                     <meta itemprop="headline" content="{{ $blog->title }}"/>
                     <div itemprop="image" itemscope itemtype="https://schema.org/ImageObject">
                         <meta itemprop="url" content="{{ asset_url('blog/'. $blog->image, true) }}">
@@ -49,10 +48,30 @@
                     <meta itemprop="abstract" content="{{ $blog->meta_description }}"/>
                 </div>
                 <div class="blog-content nofollow" >
-                    <div class="nofollow" itemprop="articleBody"> {!! $blog->detail_description !!}</div>
+                    <div class="nofollow content-container" itemprop="articleBody"> {!! $blog->detail_description !!}</div>
                 </div>
             </div>
-            <div class="article-sponsor-banner">
+            <div class="article-sponsor-banner" id="sidebar-container">
+                <div class="sidebar-content" id="sidebar-element">
+                @if($blog->blog_type_id != 4 && $blog->toc)
+                    <div class="toc">
+                        <div class="nav-menu" id="navMenu">
+                            <h3 id="tocBtn">Table of contents</h3>
+                            <div id="tocDrawer" class="tocInner">
+                                <ul>
+                                    @foreach($blog->toc as $item)
+                                        <li class="toc-{{ $item['level'] }}">
+                                            <a href="#{{ $item['id'] }}">
+                                                {{ $item['title'] }}
+                                            </a>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                @endif
+
                 @if(isset(config('global.blog_banner')[$blog->id]))
                     <a href="{{ config('global.blog_banner')[$blog->id]}}" target="_blank" class="banner-event" rel="nofollow">
                         <img alt="Freshworks Banner"  data-src="https://assets.goodfirms.co/static/img/freshworks-service-list.png" loading="lazy" class="lazy bHeader"  width="266" height="150" />
@@ -63,27 +82,25 @@
                 @else
                     @if(!empty($insightsCompanies))
                         <div class="article-sponsor-companies">
-                            <h3>Top Companies</h3>
+                            <h3>Companies to Consider</h3>
                             <ul class="provider-list">
                                 @foreach ($insightsCompanies as $companyKey => $company)
                                     <li class="firm-provider-section">
                                         @if(!empty($company['company']['sponsor_type']) && $company['company']['sponsor_type']>0)
                                             <a target="_blank" rel="nofollow" title="{{ $company['company']['company_name'] }}" class="blog-company-sponsor" href="{{ $company['company']['website'] }}">
                                         @else
-                                            <a target="_blank" title="{{ $company['company']['company_name'] }}" class="blog-company-profile" href="{{ $company['company']['profile_url'] }}">
+                                            <span target="_blank" title="{{ $company['company']['company_name'] }}" class="blog-company-profile" href="{{ $company['company']['profile_url'] }}">
                                         @endif
 
                                             <div class="firm-provider">
                                                 <div class="provider-logo">
-                                                    <img property="image" loading="lazy" alt="{{ $company['company']['company_name'] }}" data-src="{{ $company['company']['listing_logo'] }}" class="lazy" width="36" height="36" />
+                                                    <img property="image" loading="lazy" alt="{{ $company['company']['company_name'] }}" data-src="{{ $company['company']['listing_logo'] }}" class="lazy" width="52" height="52" />
                                                 </div>
                                                 <div class="provider-info">
                                                     <h4>{{ $company['company']['company_name'] }}</h4>
                                                     <div class="review-wrapper">
                                                         <span class="review-rating">{{ number_format($company['company']['final_average_rating'], 1, '.', '') }}</span>
-                                                        <span class="rating-star-container-base">
-                                                        <span class="rating-star-container" style="width: {{ ($company['company']['final_average_rating'] * 100) / 5 }}%"></span>
-                                                    </span>
+                                                        <span class="review-number">({{$company['company']['total_reviews']}})</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -94,13 +111,6 @@
                         </div>
                     @endif
                 @endif
-
-                <div class="pro-banner">
-                    <div class="banner-img">
-                        <img data-src="https://assets.goodfirms.co/static/img/join-goodfirms-pro-now.svg" alt="Join Goodfirms Pro" loading="lazy" class="lazy" property="image" width="191px" height="116px" src="" />
-                    </div>
-                    <p>Upgrade to <strong>Goodfirms Pro</strong>, attract clients and grow fast</p>
-                    <a class="banner-link" target="_blank" href="{{ route('static.goodfirms-pro') }}">Join Pro Now</a>
                 </div>
             </div>
         </div>
@@ -151,6 +161,137 @@
             //     }
             // });
 
+
+            const sidebar = document.getElementById('sidebar-element');
+            const parent = document.getElementById('sidebar-container');
+            const container = document.querySelector('.blog-content-wrapper');
+
+            let lastScrollY = window.pageYOffset;
+            let sidebarTop = 0;
+
+            function updateSidebar() {
+                const scrollY = window.pageYOffset;
+                const windowHeight = window.innerHeight;
+                const sidebarHeight = sidebar.offsetHeight;
+
+                const containerRect = container.getBoundingClientRect();
+                const containerTop = containerRect.top + scrollY;
+                const containerBottom = containerTop + container.offsetHeight;
+
+                const diff = scrollY - lastScrollY;
+
+                // --- NEW LOGIC FOR SHORT SIDEBARS ---
+                if (sidebarHeight + 40 < windowHeight) {
+                    // If sidebar is shorter than screen, use standard top-sticking logic
+                    if (scrollY > containerTop - 20) {
+                        const stopPoint = container.offsetHeight - sidebarHeight - 20;
+                        if (scrollY > containerTop + stopPoint) {
+                            sidebar.style.position = 'absolute';
+                            sidebar.style.top = stopPoint + 'px';
+                        } else {
+                            sidebar.style.position = 'fixed';
+                            sidebar.style.top = '20px';
+                            sidebar.style.width = parent.offsetWidth + 'px';
+                        }
+                    } else {
+                        sidebar.style.position = 'absolute';
+                        sidebar.style.top = '0px';
+                    }
+                } else {
+                    // --- EXISTING LOGIC FOR TALL SIDEBARS ---
+                    sidebarTop -= diff;
+                    const topLimit = 20;
+                    const bottomLimit = windowHeight - sidebarHeight - 20;
+
+                    if (diff > 0) { // Down
+                        if (sidebarTop < bottomLimit) sidebarTop = bottomLimit;
+                    } else { // Up
+                        if (sidebarTop > topLimit) sidebarTop = topLimit;
+                    }
+
+                    const currentSidebarGlobalBottom = scrollY + sidebarTop + sidebarHeight;
+
+                    if (currentSidebarGlobalBottom > containerBottom - 20) {
+                        sidebar.style.position = 'absolute';
+                        sidebar.style.top = (container.offsetHeight - sidebarHeight - 20) + 'px';
+                    } else if (scrollY + sidebarTop < containerTop) {
+                        sidebar.style.position = 'absolute';
+                        sidebar.style.top = '0px';
+                    } else {
+                        sidebar.style.position = 'fixed';
+                        sidebar.style.top = sidebarTop + 'px';
+                        sidebar.style.width = parent.offsetWidth + 'px';
+                    }
+                }
+
+                lastScrollY = scrollY;
+            }
+
+            window.addEventListener('scroll', updateSidebar, { passive: true });
+            window.addEventListener('resize', () => {
+                sidebar.style.width = parent.offsetWidth + 'px';
+                updateSidebar();
+            });
+            if ($('#tocBtn').length > 0) {
+                document.getElementById('tocBtn').addEventListener('click', function () {
+                    this.classList.toggle('is-open');
+                    document.getElementById('tocDrawer').classList.toggle('is-open');
+                });
+            }
+            let lastId,
+                buyerGuidesItems = $('#navMenu').find("ul li a"),
+                // Anchors corresponding to menu items
+                scrollItems = buyerGuidesItems.map(function(){
+                    let item = $($(this).attr("href"));
+                    if (item.length) { return item; }
+                });
+            $(window).scroll(function(){
+                if ($(window).width() > 1024) {
+
+                    let fromTop = $(this).scrollTop()+(21);
+
+                    let cur = scrollItems.map(function(){
+                        if ($(this).offset().top < fromTop)
+                            return this;
+                    });
+
+                    cur = cur[cur.length-1];
+
+                    let id = cur && cur.length ? cur[0].id : "";
+                    if(!id)
+                        id = 'bgtopic0';
+                    if (lastId !== id) {
+                        lastId = id;
+
+                        let $activeLink = buyerGuidesItems.filter("[href='#" + id + "']");
+                        let $activeListItem = $activeLink.parent();
+                        let $scrollableContainer = $activeListItem.closest('#navMenu ul');
+
+                        if ($scrollableContainer.length) {
+                            let containerTop = $scrollableContainer.offset().top;
+                            let containerBottom = containerTop + $scrollableContainer.height();
+                            let itemTop = $activeListItem.offset().top;
+                            let itemBottom = itemTop + $activeListItem.outerHeight();
+
+                            if (itemTop < containerTop) {
+                                $scrollableContainer.animate({
+                                    scrollTop: $scrollableContainer.scrollTop() + (itemTop - containerTop) - 10 // Adjust buffer as needed
+                                }, 300); // Add animation
+                            } else if (itemBottom > containerBottom) {
+                                $scrollableContainer.animate({
+                                    scrollTop: $scrollableContainer.scrollTop() + (itemBottom - containerBottom) + 10 // Adjust buffer as needed
+                                }, 300); // Add animation
+                            }
+                        }
+
+                        buyerGuidesItems
+                            .parent().removeClass("active")
+                            .end().filter("[href='#"+id+"']").parent().addClass("active");
+                    }
+
+                }
+            });
+
             $(".nofollow a,#researchModal a").each(function() {
                 if(validURL($(this).attr('href'))) {
                     let href = $(this).attr('href');
@@ -167,19 +308,9 @@
             });
 
             $('.access-data a[href^="#"]').on('click', function (e) {
-                $("#blog-author-wrapper").css("content-visibility", "visible");
-                $(".blog-content blockquote").css("content-visibility", "visible");
-                $(".blog-content table").css("content-visibility", "visible");
-                $(".blog-content .responsive-table").css("content-visibility", "visible");
-                $(".blog-content .access-data").css("content-visibility", "visible");
-                $(".blog-content .scrollmove").css("content-visibility", "visible");
-                $(".latest-blog-wrapper").css("content-visibility", "visible");
-                $(".blog-content p").css("content-visibility", "visible");
-                $(".blog-content h2").css("content-visibility", "visible");
-                $(".blog-content h3").css("content-visibility", "visible");
-                $(".blog-content ol, .blog-content ul").css("content-visibility", "visible");
-                $(".blog-content h4").css("content-visibility", "visible");
-                $(".blog-content iframe").css("content-visibility", "visible");
+                $('.blog-content img').each(function () {
+                    this.loading = 'eager';
+                });
                 e.preventDefault();
                 $(document).off("scroll");
                 let target = this.hash.substring(1);
@@ -194,19 +325,9 @@
             });
 
             $('.scrollmove a[href^="#"]').on('click', function (e) {
-                $("#blog-author-wrapper").css("content-visibility", "visible");
-                $(".blog-content blockquote").css("content-visibility", "visible");
-                $(".blog-content table").css("content-visibility", "visible");
-                $(".blog-content .responsive-table").css("content-visibility", "visible");
-                $(".blog-content .access-data").css("content-visibility", "visible");
-                $(".blog-content .scrollmove").css("content-visibility", "visible");
-                $(".latest-blog-wrapper").css("content-visibility", "visible");
-                $(".blog-content p").css("content-visibility", "visible");
-                $(".blog-content h2").css("content-visibility", "visible");
-                $(".blog-content h3").css("content-visibility", "visible");
-                $(".blog-content ol, .blog-content ul").css("content-visibility", "visible");
-                $(".blog-content h4").css("content-visibility", "visible");
-                $(".blog-content iframe").css("content-visibility", "visible");
+                $('.blog-content img').each(function () {
+                    this.loading = 'eager';
+                });
                 e.preventDefault();
                 $(document).off("scroll");
                 let target = $(this).attr('id');
@@ -220,10 +341,27 @@
                 });
             });
 
+            $('#navMenu a[href^="#"]').on('click', function (e) {
+                $('.article-content img').each(function () {
+                    this.loading = 'eager';
+                });
+                e.preventDefault();
+                $(document).off('scroll');
+                $(this).parents('ul').find('li').removeClass('active');
+                $(this).parents('li').addClass('active');
+                let $target = $('#' + this.hash.substring(1)),
+                    scrollUpTo = $target.offset().top - 20;
+
+                $('html, body').stop().animate({
+                    'scrollTop': scrollUpTo,
+                }, 1000, 'swing', function () {
+                    $('html,body').scrollTop(scrollUpTo);
+                });
+            });
+
             $.post('{{ route('blog.view.log', ['slug' => $blog->slug]) }}', {
                 _token: $('meta[name="csrf-token"]').attr('content')
             });
-
 
             $(document).on("click",".sharing-button", function(e) {
                 let title = $('.blog-header-info').find('h1').text();
