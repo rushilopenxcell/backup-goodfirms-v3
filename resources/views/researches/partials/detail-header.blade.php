@@ -30,7 +30,6 @@
                         <div class="article-publish">
                             <span>Updated on :</span>{{ date('F d, Y', strtotime($research->modified_blog)) }}
                         </div>
-                        <span class="separator"></span>
                         <div class="article-author-name">
                             <span>By :</span>{{ $research->author }}
                         </div>

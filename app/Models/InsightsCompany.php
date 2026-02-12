@@ -13,10 +13,10 @@ class InsightsCompany extends App
 
     public static function getCompanyList(): array
     {
-        $companies =  self::with(['company:id,slug,company_name,final_average_rating,company_pic,sponsor_type,website'])
+        $companies =  self::with(['company:id,slug,company_name,final_average_rating,company_pic,sponsor_type,website,total_reviews'])
             ->select( 'company_profile_id')
             ->inRandomOrder()
-            ->limit(5)
+            ->limit(4)
             ->get();
 
         return $companies->transform(function ($company) {
