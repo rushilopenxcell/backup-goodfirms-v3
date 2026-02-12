@@ -25,9 +25,9 @@
                         </div>
                     </div>
                     <div class="achieve">
-                        <div class="">10+ yrs<span>Years of research</span></div>
-                        <div class="">160+<span>Countries reached</span></div>
-                        <div class="">10M+<span>Monthly users</span></div>
+                        <div>10+ yrs<span>Years of research</span></div>
+                        <div>160+<span>Countries reached</span></div>
+                        <div>10M+<span>Monthly users</span></div>
                     </div>
                 </div>
             </div>
@@ -428,7 +428,7 @@
                             <details class="faq-expandable-details" open="">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">How can potential clients find my Goodfirms profile?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">How can potential clients find my Goodfirms profile?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -451,7 +451,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">What does it mean to be visible in AI search?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">What does it mean to be visible in AI search?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -474,7 +474,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">How is AI search visibility different from traditional SEO?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">How is AI search visibility different from traditional SEO?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -496,7 +496,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">Will my free Goodfirms profile appear in AI search results?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">Will my free Goodfirms profile appear in AI search results?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -517,7 +517,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">How long does it take to see results from AI visibility?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">How long does it take to see results from AI visibility?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -539,7 +539,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">Who can sign up for the Goodfirms Sponsor Plan?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">Who can sign up for the Goodfirms Sponsor Plan?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -562,7 +562,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">What are the different levels of sponsorship and featured listings?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">What are the different levels of sponsorship and featured listings?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -584,7 +584,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">What do I get with a Goodfirms Pro subscription?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">What do I get with a Goodfirms Pro subscription?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -605,7 +605,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">What are the benefits of a sponsorship plan other than top rankings?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">What are the benefits of a sponsorship plan other than top rankings?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
@@ -627,7 +627,7 @@
                             <details class="faq-expandable-details">
                                 <summary class="pointer">
                                     <div class="faq-questions-header">
-                                        <span class="faq-questions-title" itemprop="name">How is Goodfirms’ sponsorship plan different from other review platforms?</span>
+                                        <h3 class="faq-questions-title" itemprop="name">How is Goodfirms’ sponsorship plan different from other review platforms?</h3>
                                         <div class="faq-chevron-container">
                                             <svg class="faq-chevron" viewBox="0 0 100 100">
                                                 <g class="faq-chevron-lines">
