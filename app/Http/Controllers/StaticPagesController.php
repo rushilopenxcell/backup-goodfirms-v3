@@ -119,4 +119,9 @@ class StaticPagesController extends Controller
     {
         return view('static-pages.scheduling-thank-you');
     }
+
+    public function neobank($solutionSlug)
+    {
+        return view('static-pages.neobank');
+    }
 }
