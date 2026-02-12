@@ -947,7 +947,7 @@
                     <div class="head-title-step">
                         <div class="recipe-head gl-header">
                             <h2>How the Neobank Recipe Works</h2>
-                            <p>Understanding the dependencies and relationships between categories is crucial for successful neobank launch</p>
+                            <p>Understand the dependencies and relationships between categories to avoid compliance delays, rework, and integration issues.</p>
                         </div>
                         <div class="recipe-work-overview-grid">
                             <div class="main-overview-step">
