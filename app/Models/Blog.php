@@ -13,6 +13,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class Blog extends App
 {
+    protected array $generatedToc = [];
     use HybridRelations;
 
     /**
@@ -111,13 +112,15 @@ class Blog extends App
 
             $dom = get_dom_document(clean_html($this->description,false));
             $images = $dom->getElementsByTagName('img');
+            $xpath = new \DOMXPath($dom);
 
             foreach ($images as $image) {
 
                 $src = $image->getAttribute('src');
-                $image->setAttribute('src', '');
-                $image->setAttribute('data-src', $src);
-                $image->setAttribute('class', 'lazy');
+//                $image->setAttribute('src', '');
+//                $image->setAttribute('data-src', $src);
+//                $image->setAttribute('class', 'lazy');
+                $image->setAttribute('src', $src);
                 $image->setAttribute('loading', 'lazy');
 
                 if ($image->hasAttribute('style') && !empty($image->getAttribute('style'))) {
@@ -142,6 +145,35 @@ class Blog extends App
                 }
 
                 $image->removeAttribute('style');
+            }
+
+            // --- 2. NEW: PROCESS HEADINGS (H2 & H3) ---
+            //$headings = $xpath->query('//h2 | //h3');
+            $headings = $xpath->query('//h2 ');
+            $this->generatedToc = [];
+            $slugCounts = [];
+
+            foreach ($headings as $heading) {
+                $title = trim($heading->nodeValue);
+                $id = Str::slug($title);
+
+                // Handle duplicate headings
+                if (isset($slugCounts[$id])) {
+                    $slugCounts[$id]++;
+                    $id = "{$id}-" . $slugCounts[$id];
+                } else {
+                    $slugCounts[$id] = 0;
+                }
+
+                // Set the ID in the HTML
+                $heading->setAttribute('id', $id);
+
+                // Save link to the TOC property
+                $this->generatedToc[] =  [
+                    'level' => $heading->tagName, // h2 or h3
+                    'title' => $title,
+                    'id'    => $id
+                ];
             }
 
             return extract_dom_html($dom);
@@ -265,6 +297,20 @@ class Blog extends App
         }
 
         return '';
+    }
+
+    /**
+     * Get blog's h2 list for table of content
+     * @return array
+     */
+    protected function getTocAttribute(): array
+    {
+        // Force detail_description to be processed first
+        if (empty($this->generatedToc)) {
+            $this->detail_description;
+        }
+
+        return $this->generatedToc;
     }
 
     public function getTopic(): HasOne
@@ -399,10 +445,10 @@ class Blog extends App
                 }
             ])
             ->orderBy('publish_date', 'desc')
-            ->take(3)
+            ->take(4)
             ->get();
 
-        $remainingBlog = 3 - $blogs->count();
+        $remainingBlog = 4 - $blogs->count();
 
         if ($remainingBlog > 0) {
 
@@ -455,10 +501,10 @@ class Blog extends App
                 }
             ])
             ->orderBy('publish_date', 'desc')
-            ->take(3)
+            ->take(4)
             ->get();
 
-        $remainingBlog = 3 - $blogs->count();
+        $remainingBlog = 4 - $blogs->count();
 
         if ($remainingBlog > 0) {
 
@@ -493,7 +539,7 @@ class Blog extends App
 
                 $similarBlogs = $blogs->merge($remainingBlogs);
 
-                $remainingBlog = 3 - $similarBlogs->count();
+                $remainingBlog = 4 - $similarBlogs->count();
 
                 if ($remainingBlog > 0) {
 

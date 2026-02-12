@@ -195,7 +195,7 @@ class ResearchesController extends Controller
                 }
             ])
             ->orderBy('id', 'desc')
-            ->take(3)
+            ->take(4)
             ->get();
 
         if (in_array($slug, config('global.static_researches', []), true)) {
