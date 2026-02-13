@@ -83,7 +83,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 18 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.9</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.0</span></div>
                             </div>
                             <a href="{{url('/business-services/regulatory-compliance')}}" target="_blank" class="neobank-brs-provider" title="Licensing & Regulatory Advisory">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -91,13 +91,13 @@
                                 <div class="provider-main-list">
                                     <div class="provider">
                                         <div class="logo-details">
-                                            <img src="https://assets.goodfirms.co/static/img/metricstream.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                            <img src="https://assets.goodfirms.co/static/img/mbanq.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                         </div>
                                         <div class="provider-details">
-                                            <a href="https://www.metricstream.com/" target="_blank" rel="nofollow" title="Metricstream" class="company-name">Metricstream</a>
+                                            <a href="https://www.mbanq.com/regulatory-as-a-service/" target="_blank" rel="nofollow" title="Metricstream" class="company-name">Mbanq</a>
                                             <div class="rating">
-                                                <span>4.9</span>
-                                                <span class="count">(8)</span>
+                                                <span>4.0</span>
+                                                <span class="count">(4)</span>
                                             </div>
                                         </div>
                                     </div>
@@ -141,7 +141,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 14 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.2</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.2</span></div>
                             </div>
                             <a href="{{url('/business-services/bin-sponsors')}}" target="_blank" title="BIN Sponsor Partners" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -199,7 +199,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 26 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.9</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.9</span></div>
                             </div>
                             <a href="{{url('/it-services/banking-as-a-service')}}" target="_blank" title="BaaS Platform Provider" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -262,7 +262,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 18 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.6</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.6</span></div>
                             </div>
                             <a href="{{url('/card-issuing-platforms')}}" target="_blank" title="Card Issuing Platforms" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -324,7 +324,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 21 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 3.5</span></div>
+                                <div class="review-neobank-category"><span>Avg 3.5</span></div>
                             </div>
                             <a href="{{url('/business-services/card-processing-companies')}}" target="_blank" title="Card Processing Partners" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -332,13 +332,13 @@
                                 <div class="provider-main-list">
                                     <div class="provider">
                                         <div class="logo-details">
-                                            <img src="https://assets.goodfirms.co/static/img/stripe.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                            <img src="https://assets.goodfirms.co/static/img/worldpay.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                         </div>
                                         <div class="provider-details">
-                                            <a href="https://stripe.com/" class="company-name" target="_blank" rel="nofollow" title="Stripe">Stripe</a>
+                                            <a href="https://www.worldpay.com/en" class="company-name" target="_blank" rel="nofollow" title="Stripe">WorldPay</a>
                                             <div class="rating">
-                                                <span>3.5</span>
-                                                <span class="count">(722)</span>
+                                                <span>4.3</span>
+                                                <span class="count">(5)</span>
                                             </div>
                                         </div>
                                     </div>
@@ -393,7 +393,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span>56 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.3</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.3</span></div>
                             </div>
                             <a href="{{url('/kyc-software')}}" target="_blank" title="KYC/ KYB Platforms" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -462,7 +462,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 23 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.4</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.4</span></div>
                             </div>
                             <a href="{{url('/aml-software')}}" target="_blank" title="AML Screening & Transaction Monitoring" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -520,7 +520,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 61 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.2</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.2</span></div>
                             </div>
                             <a href="{{url('/fraud-detection-software')}}" target="_blank" title="Fraud & Risk Management" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -578,7 +578,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 72 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.2</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.2</span></div>
                             </div>
                             <a href="{{url('/app-development/neobank')}}" target="_blank" title="Neobank/Fintech App Development" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -641,7 +641,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 1153 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 3.6</span></div>
+                                <div class="review-neobank-category"><span>Avg 3.6</span></div>
                             </div>
                             <a href="{{url('/directory/focus/top-software-development-companies/api')}}" target="_blank" title="Backend/API + Integrations" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -699,7 +699,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 8084 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 5.0</span></div>
+                                <div class="review-neobank-category"><span>Avg 5.0</span></div>
                             </div>
                             <a href="{{url('/top-web-design-companies/fintech')}}" target="_blank" title="Fintech UI/UX Design" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -761,7 +761,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 68 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 4.6</span></div>
+                                <div class="review-neobank-category"><span>Avg 4.6</span></div>
                             </div>
                             <a href="{{url('/it-services/fintech')}}" target="_blank" title="Fintech CyberSecurity" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -826,7 +826,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 8084 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 5.0</span></div>
+                                <div class="review-neobank-category"><span>Avg 5.0</span></div>
                             </div>
                             <a href="{{url('/digital-marketing-companies/fintech')}}" target="_blank" title="Digital Marketing + Advertising" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
@@ -884,7 +884,7 @@
                             </div>
                             <div class="neobank-provider-review">
                                 <div class="provider-neobank-category"><span> 1225 Provider</span></div>
-                                <div class="review-neobank-category"><span>AVG 3.9</span></div>
+                                <div class="review-neobank-category"><span>Avg 3.9</span></div>
                             </div>
                             <a href="{{url('/bpo-services/fintech')}}" target="_blank" title="Customer Support" class="neobank-brs-provider">Browse Provider</a>
                             <div class="neobank-provider-list">
