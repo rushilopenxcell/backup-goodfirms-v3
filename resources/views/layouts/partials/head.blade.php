@@ -75,6 +75,7 @@
 <link rel="preload" href="/static/font/sub-manrope-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/font/sub-roboto-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/font/sub-roboto-semi.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <style>
     @include('layouts.partials.css.common')
     @if ((!is_null(request()->route()) && !is_null(request()->route()->controller)) && (!empty($controller = class_basename(request()->route()->getControllerClass())) && !empty($action = request()->route()->getActionMethod())))
