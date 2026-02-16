@@ -74,7 +74,7 @@
         <div class="review-details">
             <div class="review-details-info-rating-wrapper d-flex flex-wrap">
                 <div class="review-info-wrapper flex-column gap-20">
-                    <div class="review-summary">
+                    <div class="review-summary" data-nosnippet>
                         @if($review->youtube_video_id)
                             <div class="youtube-player" data-id="{{ $review->youtube_video_id }}"></div>
                         @elseif($review->video)
