@@ -34,7 +34,7 @@
         </section>
         <section class="video-get-listed">
             <div class="container">
-                <div class="video-container">
+                <div class="video-container" data-nosnippet>
                     <iframe src="https://www.youtube.com/embed/2XmiomAelC4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             </div>
