@@ -20,10 +20,10 @@ class HomeCompany extends App
         $companies = self::with(['company:id,slug,company_name,total_reviews,final_average_rating,company_pic,sponsor_type,website'])
             ->whereNotIn('slug', [
                 'web-hosting-companies',
-                'artificial-intelligence',
+                'ecommerce-development-companies',
                 'list-blockchain-technology-companies',
             ])
-            ->orderByRaw('FIELD(slug,"app-development") DESC, FIELD(slug,"top-software-development-companies") DESC, FIELD(slug,"top-website-development-companies") DESC, FIELD(slug,"ecommerce-development-companies") DESC, FIELD(slug,"top-digital-marketing-companies") DESC, FIELD(slug,"seo-agencies") DESC, FIELD(slug,"top-web-design-companies") DESC,  position asc')
+            ->orderByRaw('FIELD(slug,"app-development") DESC, FIELD(slug,"top-software-development-companies") DESC, FIELD(slug,"top-website-development-companies") DESC, FIELD(slug,"artificial-intelligence") DESC, FIELD(slug,"top-digital-marketing-companies") DESC, FIELD(slug,"seo-agencies") DESC, FIELD(slug,"top-web-design-companies") DESC,  position asc')
             ->select('slug', 'company_profile_id')
             ->get()
             ->groupBy('slug');
