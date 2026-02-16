@@ -304,13 +304,14 @@ return [
         'app-development' =>  ['name'=>'mobile app development','url'=>'directory/platform/app-development'],
         'top-software-development-companies' =>  ['name'=>'software development','url'=>'directory/languages/top-software-development-companies'],
         'top-website-development-companies' =>  ['name'=>'web development','url'=>'companies/web-development-agency'],
-        'ecommerce-development-companies' =>  ['name'=>'eCommerce development','url'=>'ecommerce-development-companies'],
+        'artificial-intelligence' =>  ['name'=>'Artificial Intelligence','url'=>'artificial-intelligence'],
+        //'ecommerce-development-companies' =>  ['name'=>'eCommerce development','url'=>'ecommerce-development-companies'],
        // 'list-blockchain-technology-companies' =>  ['name'=>'Blockchain Technology','url'=>'companies/blockchain-development-services'],
         'top-digital-marketing-companies' =>  ['name'=>'digital marketing','url'=>'directory/marketing-services/top-digital-marketing-companies'],
         'seo-agencies' =>  ['name'=>'SEO','url'=>'seo-agencies'],
-        'top-web-design-companies' =>  ['name'=>'web designing','url'=>'directory/platforms/top-web-design-companies'],
+        'top-web-design-companies' =>  ['name'=>'web designing','url'=>'directory/platforms/top-web-design-companies']
 //        'web-hosting-companies' =>  ['name'=>'Web Hosting','url'=>'web-hosting-companies'],
-//        'artificial-intelligence' =>  ['name'=>'Artificial Intelligence','url'=>'artificial-intelligence'],
+
     ],
 
     'static_software_url' => [
