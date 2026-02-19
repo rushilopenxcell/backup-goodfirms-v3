@@ -212,7 +212,16 @@ class ResearchesController extends Controller
 
         $metaTitle = $research->meta_title;
         $metaDescription = $research->meta_description;
-        $insightsCompanies = InsightsCompany::getCompanyList();
+        //$insightsCompanies = InsightsCompany::getCompanyList();
+
+        if(!empty($research->Category)){
+            $insightsCompanies = InsightsCompany::getCompanyList($research->Category->id,'company');
+        }
+        else
+        {
+            $insightsCompanies = InsightsCompany::getCompanyList();
+        }
+
         return view($view, compact('research', 'recentResearches', 'metaTitle', 'metaDescription','insightsCompanies'));
     }
 
