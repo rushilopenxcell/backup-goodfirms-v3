@@ -229,11 +229,18 @@ class BlogsController extends Controller
         $metaDescription = $blog->meta_description;
         $metaKeywords = $blog->meta_keywords;
 
-
         if($request->route()?->parameter('amp', '') === 'amp') {
             return view('blogs.view-amp', compact('blog', 'metaTitle', 'metaDescription', 'metaKeywords'));
         }
-        $insightsCompanies = InsightsCompany::getCompanyList();
+
+        if(!empty($blog->Category)){
+            $insightsCompanies = InsightsCompany::getCompanyList($blog->Category->id,'company');
+        }
+        else
+        {
+            $insightsCompanies = InsightsCompany::getCompanyList();
+        }
+
         return view('blogs.view', compact('blog', 'similarBlogs', 'metaTitle', 'metaDescription', 'metaKeywords','insightsCompanies'));
     }
 
