@@ -18,7 +18,6 @@
             @yield('softwareProvider')
             @yield('testimonial')
             @yield('newCompanies')
-            @yield('podcast')
             @yield('insights')
         </article>
     </main>
