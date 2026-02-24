@@ -82,10 +82,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 18 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 18 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.0</span></div>
                             </div>
-                            <a href="{{url('/business-services/regulatory-compliance')}}" target="_blank" class="neobank-brs-provider" title="Licensing & Regulatory Advisory">Browse Provider</a>
+                            <a href="{{url('/business-services/regulatory-compliance')}}" target="_blank" class="neobank-brs-provider" title="Licensing & Regulatory Advisory">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -140,10 +140,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 14 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 14 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.2</span></div>
                             </div>
-                            <a href="{{url('/business-services/bin-sponsors')}}" target="_blank" title="BIN Sponsor Partners" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/business-services/bin-sponsors')}}" target="_blank" title="BIN Sponsor Partners" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -193,15 +193,15 @@
                                     <span class="phase">Phase 1</span>
                                 </div>
                                 <div class="head-bottom">
-                                    <h3>BaaS Platform Provider</h3>
+                                    <h3>BaaS Platform Providers</h3>
                                     <p>Find an all-in-one banking infrastructure platform offering compliance, ledger, and API layers.</p>
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 26 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 26 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.9</span></div>
                             </div>
-                            <a href="{{url('/it-services/banking-as-a-service')}}" target="_blank" title="BaaS Platform Provider" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/it-services/banking-as-a-service')}}" target="_blank" title="BaaS Platform Provider" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -261,10 +261,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 18 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 18 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.6</span></div>
                             </div>
-                            <a href="{{url('/card-issuing-platforms')}}" target="_blank" title="Card Issuing Platforms" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/card-issuing-platforms')}}" target="_blank" title="Card Issuing Platforms" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -323,10 +323,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 21 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 21 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 3.5</span></div>
                             </div>
-                            <a href="{{url('/business-services/card-processing-companies')}}" target="_blank" title="Card Processing Partners" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/business-services/card-processing-companies')}}" target="_blank" title="Card Processing Partners" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -392,10 +392,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span>56 Provider</span></div>
+                                <div class="provider-neobank-category"><span>56 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.3</span></div>
                             </div>
-                            <a href="{{url('/kyc-software')}}" target="_blank" title="KYC/ KYB Platforms" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/kyc-software')}}" target="_blank" title="KYC/ KYB Platforms" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -441,18 +441,7 @@
                         <div class="neobank-category">
                             <div class="category-head">
                                 <div class="head-top">
-                                    <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <rect width="44" height="44" rx="6" fill="#444B55"/>
-                                        <g clip-path="url(#clip0_3469_3808)">
-                                        <path d="M30.6218 28.7087L26.8091 24.896C26.2827 25.6344 25.637 26.2801 24.8984 26.8065L28.7112 30.6193C29.2472 31.1384 30.1027 31.1248 30.6218 30.5887C31.1293 30.0648 31.1293 29.2326 30.6218 28.7087Z" fill="white"/>
-                                        <path d="M20.2061 13C24.1858 13.0001 27.4122 16.2263 27.4121 20.2061C27.4077 24.0595 24.3826 27.2052 20.5771 27.4023L20.2061 27.4121C16.2264 27.412 13 24.1857 13 20.2061C13.0001 16.2264 16.2264 13.0001 20.2061 13ZM23.6289 20.1289C23.4431 20.3222 23.2115 20.462 22.9502 20.5381C20.5162 21.2467 20.5476 21.2617 20.2314 21.2617C19.9174 21.2617 19.992 21.2599 17.5127 20.5381C17.2514 20.462 17.0197 20.3222 16.834 20.1289V22.1992C16.834 22.5721 17.1369 22.8758 17.5098 22.876H22.9521C23.3252 22.876 23.6289 22.5722 23.6289 22.1992V20.1289ZM19.4834 16.9639C19.2028 16.9641 18.9748 17.192 18.9746 17.4727V18.0635H17.5098C17.137 18.0637 16.8341 18.3665 16.834 18.7393C16.834 19.078 16.799 19.3825 17.0557 19.7246C17.2009 19.9181 17.4005 20.0563 17.6328 20.124L19.8896 20.7812C20.1131 20.8463 20.3498 20.8463 20.5732 20.7812L22.8301 20.124C23.0623 20.0563 23.262 19.9181 23.4072 19.7246C23.6649 19.381 23.6289 19.0733 23.6289 18.7393C23.6288 18.3664 23.3251 18.0635 22.9521 18.0635H21.4883V17.4727C21.4881 17.1919 21.2593 16.9639 20.9785 16.9639H19.4834ZM20.9785 17.3955C21.0214 17.3955 21.0565 17.4298 21.0566 17.4727V18.0635H19.4062V17.4727C19.4064 17.43 19.4408 17.3958 19.4834 17.3955H20.9785Z" fill="white"/>
-                                        </g>
-                                        <defs>
-                                        <clipPath id="clip0_3469_3808">
-                                        <rect width="18" height="18" fill="white" transform="translate(13 13)"/>
-                                        </clipPath>
-                                        </defs>
-                                    </svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M22 27.146c-4.865 0-8.682-4.491-8.832-4.716a.79.79 0 0 1 0-.973c.15-.224 3.967-4.715 8.832-4.715s8.607 4.49 8.832 4.715c.224.3.224.674 0 .973-.225.225-3.967 4.715-8.832 4.715m0-8.757c-1.946 0-3.593 1.646-3.593 3.592A3.593 3.593 0 0 0 22 25.574c2.02 0 3.593-1.572 3.593-3.593A3.593 3.593 0 0 0 22 18.39"/><path fill="#fff" d="M21.998 23.703h-.075c.075-.15.075-.375.075-.524 0-.898-.748-1.647-1.646-1.722.224-.748.973-1.197 1.646-1.197.973 0 1.721.748 1.721 1.721s-.748 1.722-1.72 1.722M13.764 17.79c-.449 0-.748-.3-.748-.748v-3.294c0-.449.299-.748.748-.748h3.293c.45 0 .749.3.749.748 0 .45-.3.749-.749.749h-2.544v2.545c0 .449-.3.748-.749.748M13.764 26.172c.45 0 .749.3.749.749v2.544h2.544c.45 0 .749.3.749.749s-.3.748-.749.748h-3.293c-.449 0-.748-.299-.748-.748v-3.293c0-.45.299-.749.748-.749M30.23 26.172c.448 0 .747.3.747.749v3.293c0 .449-.299.748-.748.748h-3.293c-.45 0-.748-.299-.748-.748 0-.45.299-.748.748-.748h2.545V26.92c0-.45.299-.749.748-.749M30.23 13c.448 0 .747.3.747.748v3.294c0 .449-.299.748-.748.748s-.748-.3-.748-.748v-2.545h-2.545c-.45 0-.748-.3-.748-.749s.299-.748.748-.748z"/></svg>
                                     <span class="phase">Phase 2</span>
                                 </div>
                                 <div class="head-bottom">
@@ -461,10 +450,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 23 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 23 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.4</span></div>
                             </div>
-                            <a href="{{url('/aml-software')}}" target="_blank" title="AML Screening & Transaction Monitoring" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/aml-software')}}" target="_blank" title="AML Screening & Transaction Monitoring" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -519,10 +508,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 61 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 61 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.2</span></div>
                             </div>
-                            <a href="{{url('/fraud-detection-software')}}" target="_blank" title="Fraud & Risk Management" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/fraud-detection-software')}}" target="_blank" title="Fraud & Risk Management" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -577,10 +566,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 72 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 72 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.2</span></div>
                             </div>
-                            <a href="{{url('/app-development/neobank')}}" target="_blank" title="Neobank/Fintech App Development" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/app-development/neobank')}}" target="_blank" title="Neobank/Fintech App Development" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -640,10 +629,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 1153 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 1153 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 3.6</span></div>
                             </div>
-                            <a href="{{url('/directory/focus/top-software-development-companies/api')}}" target="_blank" title="Backend/API + Integrations" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/directory/focus/top-software-development-companies/api')}}" target="_blank" title="Backend/API + Integrations" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -698,10 +687,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 8084 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 8084 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 5.0</span></div>
                             </div>
-                            <a href="{{url('/top-web-design-companies/fintech')}}" target="_blank" title="Fintech UI/UX Design" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/top-web-design-companies/fintech')}}" target="_blank" title="Fintech UI/UX Design" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -760,10 +749,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 68 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 68 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.6</span></div>
                             </div>
-                            <a href="{{url('/it-services/fintech')}}" target="_blank" title="Fintech CyberSecurity" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/it-services/fintech')}}" target="_blank" title="Fintech CyberSecurity" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -825,10 +814,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 8084 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 8084 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 5.0</span></div>
                             </div>
-                            <a href="{{url('/digital-marketing-companies/fintech')}}" target="_blank" title="Digital Marketing + Advertising" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/digital-marketing-companies/fintech')}}" target="_blank" title="Digital Marketing + Advertising" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -883,10 +872,10 @@
                                 </div>
                             </div>
                             <div class="neobank-provider-review">
-                                <div class="provider-neobank-category"><span> 1225 Provider</span></div>
+                                <div class="provider-neobank-category"><span> 1225 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 3.9</span></div>
                             </div>
-                            <a href="{{url('/bpo-services/fintech')}}" target="_blank" title="Customer Support" class="neobank-brs-provider">Browse Provider</a>
+                            <a href="{{url('/bpo-services/fintech')}}" target="_blank" title="Customer Support" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -1383,15 +1372,24 @@
                             <h2 class="section-title">Vendor Selection Checklists</h2>
                             <p>Critical questions to ask and red flags to watch for when evaluating vendors in each category.</p>
                         </div>
-                        <div class="tabs vendor-tabing">
-                            <button class="tab active" data-tab="bank">Sponsor Bank Selection</button>
-                            <button class="tab" data-tab="baas">BaaS Platform</button>
-                            <button class="tab" data-tab="kyc">KYC/KYB Provider</button>
+                        <div class="vendor-dropdown">
+                            <div class="vendor-selected">
+                                Sponsor Bank Selection
+                            </div>
+                            <ul class="vendor-tabing">
+                                <li class="tab active" data-tab="bank">Sponsor Bank Selection</li>
+                                <li class="tab" data-tab="baas">BaaS Platform</li>
+                                <li class="tab" data-tab="kyc">KYC/KYB Provider</li>
+                            </ul>
                         </div>
                     </div>
-                   <div class="tab-content vendor-tabing-content">
+                    <div class="tab-content vendor-tabing-content">
                         <div class="content active" data-tab="bank">
-                            <div class="cards">
+                            <div class="accordion-header active">
+                                <h3>Sponsor Bank Selection</h3>
+                                <span class="arrow"></span>
+                            </div>
+                            <div class="cards active">
                                 <div class="card">
                                     <div class="card-head"><h3>Questions to Ask</h3></div>
                                     <div class="list-section-main">
@@ -1481,6 +1479,10 @@
                             </div>
                         </div>
                         <div class="content" data-tab="baas">
+                            <div class="accordion-header">
+                                <h3>BaaS Platform</h3>
+                                <span class="arrow"></span>
+                            </div>
                             <div class="cards">
                                 <div class="card">
                                     <div class="card-head"><h3>Questions to Ask</h3></div>
@@ -1576,6 +1578,10 @@
                             </div>
                         </div>
                         <div class="content" data-tab="kyc">
+                            <div class="accordion-header">
+                                <h3>KYC/KYB Provider</h3>
+                                <span class="arrow"></span>
+                            </div>
                             <div class="cards">
                                 <div class="card">
                                     <div class="card-head"><h3>Questions to Ask</h3></div>
@@ -1683,28 +1689,64 @@
 @section('js')
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+
     const tabs = document.querySelectorAll(".vendor-tabing .tab");
     const contents = document.querySelectorAll(".vendor-tabing-content .content");
+    const headers = document.querySelectorAll(".accordion-header");
 
+    /* ========================= */
+    /* DESKTOP TAB SWITCHING */
+    /* ========================= */
     tabs.forEach(tab => {
         tab.addEventListener("click", function () {
-            const target = this.getAttribute("data-tab");
 
-            // Remove active from all tabs
-            tabs.forEach(t => t.classList.remove("active"));
+            if (window.innerWidth > 1024) {
 
-            // Hide all contents
-            contents.forEach(c => c.classList.remove("active"));
+                const target = this.dataset.tab;
 
-            // Activate clicked tab
-            this.classList.add("active");
+                tabs.forEach(t => t.classList.remove("active"));
+                contents.forEach(c => c.classList.remove("active"));
 
-            // Show matching content
-            document
-                .querySelector(`.tab-content .content[data-tab="${target}"]`)
-                .classList.add("active");
+                this.classList.add("active");
+                document.querySelector('.content[data-tab="'+target+'"]').classList.add("active");
+            }
+
         });
     });
+
+
+    /* ========================= */
+    /* MOBILE ACCORDION */
+    /* ========================= */
+    headers.forEach(header => {
+        header.addEventListener("click", function () {
+
+            if (window.innerWidth <= 1024) {
+
+                const content = this.closest(".content");
+                const cards = content.querySelector(".cards");
+
+                const isOpen = cards.classList.contains("active");
+
+                // Close all cards + arrows
+                document.querySelectorAll(".vendor-tabing-content .cards")
+                    .forEach(c => c.classList.remove("active"));
+
+                document.querySelectorAll(".accordion-header")
+                    .forEach(h => h.classList.remove("active"));
+
+                // If it was NOT open, open it
+                if (!isOpen) {
+                    cards.classList.add("active");
+                    this.classList.add("active");
+                }
+
+            }
+
+        });
+    });
+
 });
+
 </script>
 @endsection
