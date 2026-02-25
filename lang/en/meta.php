@@ -74,6 +74,14 @@ return [
         'neobank' => [
             'title' => 'Neobank Development: Vendors Directory & Tech Stack Guide | Goodfirms',
             'description' => 'Find trusted neobank development vendors by phase—licensing, BaaS, KYC, card issuing, apps, and compliance. Build your fintech stack with confidence.'
+        ],
+        'proThankYou' => [
+            'title' => 'Thanks for choosing Goodfirms - We’ve got your message.',
+            'description' => 'We have received your message and will get back to you shortly. Stay connected with us to explore our top-rated services and software to grow your business online.'
+        ],
+        'schedulingThankYou' => [
+            'title' => 'Thanks for choosing Goodfirms - We’ve got your message.',
+            'description' => 'We have received your message and will get back to you shortly. Stay connected with us to explore our top-rated services and software to grow your business online.'
         ]
     ],
 

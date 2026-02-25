@@ -11,7 +11,7 @@
                     </div>
                     <div class="banner-button">
                         <a id="types-of-profiles" href="javascript:;" class="link-button primary-link ">View sponsorship plans</a>
-                        <a href="https://calendly.com/connect-with-goodfirms-team?utm_source=frontend&utm_medium=become+a+sponsor" target="_blank" rel="nofollow" class="link-button white-link">Schedule a call</a>
+                        <a data-event="schedule_call_sponsors_page" href="https://calendly.com/connect-with-goodfirms-team?utm_source=frontend&utm_medium=become+a+sponsor" target="_blank" rel="nofollow" class="link-button white-link trackProClick">Schedule a call</a>
                     </div>
                     <div class="banner-tag">
                         <span><svg xmlns="http://www.w3.org/2000/svg" width="13" height="10" fill="none"><path fill="#444B55" d="M13 1.614 4.622 10 0 5.376 1.616 3.76 4.62 6.764 11.386 0z"/></svg>Premium placement</span>
@@ -34,7 +34,7 @@
                                 <h3>Goodfirms Pro</h3>
                                 <div class="pb-header-info">$1500<span>/Year</span></div>
                             </div>
-                            <a href="https://billing.zohosecure.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFR?cf_category=All Categories" target="_blank" rel="nofollow" class="signup-button link-button">Pay now</a>
+                            <a data-event="pay_now_gf_pro_sponsors_page" href="https://billing.zohosecure.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/GFR?cf_category=All Categories" target="_blank" rel="nofollow" class="signup-button link-button trackProClick">Pay now</a>
                             <div class="center1">
                                 <p>Build visibility & establish viable business presence.</p>
                             </div>
@@ -50,7 +50,7 @@
                                 <h3>Goodfirms Pro+</h3>
                                 <div class="pb-header-info">$2000<span>/Year</span></div>
                             </div>
-                            <a href="https://billing.zohosecure.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/PAdv?cf_category=All Categories" target="_blank" rel="nofollow" class="signup-button link-button">Pay now</a>
+                            <a data-event="pay_now_gf_pro_plus_sponsors_page" href="https://billing.zohosecure.com/subscribe/7d4e0bf71dd28526ea95318ab38dcf506a2bba0f6b053217afe8ded60e8a6aa6/PAdv?cf_category=All Categories" target="_blank" rel="nofollow" class="signup-button link-button trackProClick">Pay now</a>
                             <div class="center1">
                                 <p>Expand visibility further to reach broader audiences.</p>
                             </div>
@@ -474,8 +474,8 @@
                         <p>Join hundreds of growing companies that use Goodfirms sponsorship to increase visibility, attract qualified leads, and strengthen their market presence.</p>
                     </div>
                     <div class="clarity-overview">
-                        <a href="https://calendly.com/connect-with-goodfirms-team" target="_blank" rel="nofollow"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none"><path d="M34.14 5.856c-7.812-7.809-20.475-7.807-28.284.004s-7.807 20.475.004 28.284 20.475 7.807 28.284-.004a20 20 0 0 0-.004-28.284zM30.289 27.86l-.003-.004-1.013 1.007c-1.311 1.327-3.219 1.873-5.033 1.44-1.828-.489-3.565-1.268-5.147-2.307a23.78 23.78 0 0 1-4.06-3.273A23.96 23.96 0 0 1 12 21.042c-.969-1.425-1.737-2.978-2.28-4.613-.623-1.922-.107-4.03 1.333-5.447l1.187-1.187c.33-.331.866-.333 1.197-.003l3.749 3.749c.331.33.333.866.003 1.197l-2.203 2.203c-.631.624-.711 1.617-.187 2.333a25.73 25.73 0 0 0 2.633 3.073c1.067 1.072 2.227 2.047 3.467 2.913.716.5 1.687.415 2.307-.2l2.127-2.16c.33-.331.866-.333 1.197-.003l3.756 3.763c.331.33.333.866.003 1.197z" fill="#000"/></svg>Schedule a demo</a>
-                        <a href="{{ route('help-center') }}"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none"><path d="M20 0C8.954 0 0 8.955 0 20s8.954 20 20 20 20-8.955 20-20S31.045 0 20 0zm0 7.025l11.835 7.38H8.165L20 7.025zM31.983 26.19h-.001c0 1.184-.959 2.143-2.143 2.143H10.161c-1.184 0-2.143-.959-2.143-2.143V14.875a2.13 2.13 0 0 1 .034-.366l11.308 7.051c.014.009.029.014.043.023a1.15 1.15 0 0 0 .045.024c.08.041.162.074.246.096.009.002.017.004.026.006a1.22 1.22 0 0 0 .279.035H20a1.2 1.2 0 0 0 .28-.035c.009-.002.017-.003.026-.006.084-.022.166-.055.246-.096a1.15 1.15 0 0 0 .045-.024c.014-.008.029-.014.043-.023l11.308-7.051a2.13 2.13 0 0 1 .034.366V26.19z" fill="#000"/></svg>Contact sales</a>
+                        <a class="trackProClick" data-event="schedule_demo_sponsors_page" href="https://calendly.com/connect-with-goodfirms-team" target="_blank" rel="nofollow"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none"><path d="M34.14 5.856c-7.812-7.809-20.475-7.807-28.284.004s-7.807 20.475.004 28.284 20.475 7.807 28.284-.004a20 20 0 0 0-.004-28.284zM30.289 27.86l-.003-.004-1.013 1.007c-1.311 1.327-3.219 1.873-5.033 1.44-1.828-.489-3.565-1.268-5.147-2.307a23.78 23.78 0 0 1-4.06-3.273A23.96 23.96 0 0 1 12 21.042c-.969-1.425-1.737-2.978-2.28-4.613-.623-1.922-.107-4.03 1.333-5.447l1.187-1.187c.33-.331.866-.333 1.197-.003l3.749 3.749c.331.33.333.866.003 1.197l-2.203 2.203c-.631.624-.711 1.617-.187 2.333a25.73 25.73 0 0 0 2.633 3.073c1.067 1.072 2.227 2.047 3.467 2.913.716.5 1.687.415 2.307-.2l2.127-2.16c.33-.331.866-.333 1.197-.003l3.756 3.763c.331.33.333.866.003 1.197z" fill="#000"/></svg>Schedule a demo</a>
+                        <a class="trackProClick" data-event="contact_sales_sponsors_page" href="{{ route('help-center',request()->query()) }}"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="none"><path d="M20 0C8.954 0 0 8.955 0 20s8.954 20 20 20 20-8.955 20-20S31.045 0 20 0zm0 7.025l11.835 7.38H8.165L20 7.025zM31.983 26.19h-.001c0 1.184-.959 2.143-2.143 2.143H10.161c-1.184 0-2.143-.959-2.143-2.143V14.875a2.13 2.13 0 0 1 .034-.366l11.308 7.051c.014.009.029.014.043.023a1.15 1.15 0 0 0 .045.024c.08.041.162.074.246.096.009.002.017.004.026.006a1.22 1.22 0 0 0 .279.035H20a1.2 1.2 0 0 0 .28-.035c.009-.002.017-.003.026-.006.084-.022.166-.055.246-.096a1.15 1.15 0 0 0 .045-.024c.014-.008.029-.014.043-.023l11.308-7.051a2.13 2.13 0 0 1 .034.366V26.19z" fill="#000"/></svg>Contact sales</a>
                     </div>
                 </div>
             </div>
@@ -495,6 +495,8 @@
     <script type="text/javascript" src="{{ asset_url('static/js/customSelectionAdapter.min.js', true) }}"></script>
     <script type="text/javascript" src="{{ asset_url('static/js/jquery.validate.min.js', true) }}"></script>
     <script src="https://www.google.com/recaptcha/api.js?onload=recaptchaOnload&render=explicit"></script>
+    <script src="https://cdn.brevo.com/js/sdk-loader.js" async></script>
+
     <script type="text/javascript">
         let CustomSelectionAdapter = $.fn.select2.amd.require("select2/selection/customSelectionAdapter");
 
@@ -537,12 +539,77 @@
             return markup;
         }
 
+        window.Brevo = window.Brevo || [];
+        Brevo.push([
+            "init",
+            {
+                client_key: "uph3vgyxj1vpp160tji16duv",
+                // Optional: Add other initialization options, see documentation
+            }
+        ]);
+
+        let brevoEmail = '';
+        const urlParams = new URLSearchParams(window.location.search);
+        brevoEmail = urlParams.get('email');
+
+        $('.trackProClick').on('click', function(e) {
+            e.preventDefault(); // stop immediate navigation
+
+            let link = $(this).attr('href');
+
+            $.ajax({
+                url: "{{ url('/brevo/event') }}",
+                method: "POST",
+                dataType: "json",
+                headers: {
+                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                },
+                data: JSON.stringify({
+                    event_name: $(this).attr('data-event'),
+                    identifiers: {
+                        email: brevoEmail
+                    },
+                    properties: {
+                        page_url: window.location.href,
+                    }
+                }),
+                contentType: "application/json",
+                processData: false,
+            });
+
+            setTimeout(function () {
+                window.open(link, "_blank");
+            }, 80);
+        });
+
         $('a#types-of-profiles,a#sponsorship-form').on('click', function (e) {
             e.preventDefault();
             $(document).off('scroll');
 
             let $target = $('.' + $(this).attr('id')),
                 scrollUpTo = $target.offset().top - 20;
+
+            if($(this).attr('id') == 'types-of-profiles') {
+                $.ajax({
+                    url: "{{ url('/brevo/event') }}",
+                    method: "POST",
+                    dataType: "json",
+                    headers: {
+                        'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                    },
+                    data: JSON.stringify({
+                        event_name: 'view_sponsorship_plans_sponsors_page',
+                        identifiers: {
+                            email: brevoEmail
+                        },
+                        properties: {
+                            page_url: window.location.href,
+                        }
+                    }),
+                    contentType: "application/json",
+                    processData: false,
+                });
+            }
 
             $('html, body').stop().animate({
                 'scrollTop': scrollUpTo,
@@ -717,12 +784,35 @@
                 },
                 submitHandler: function(form) {
                     // 1. Trigger the Google Event
-                    gtag('event', 'Get Listed - Sponsorship Form Submit', {
-                        'event_category': 'Get Listed - Sponsorship Form Submit',
-                        'event_label': 'Get Listed - Sponsorship Form Submit'
+                    gtag('event', 'Sponsor - Sponsorship Form Submit', {
+                        'event_category': 'Sponsor - Sponsorship Form Submit',
+                        'event_label': 'Sponsor - Sponsorship Form Submit'
                     });
 
-                    form.submit();
+                    $.ajax({
+                        url: "{{ url('/brevo/event') }}",
+                        method: "POST",
+                        dataType: "json",
+                        headers: {
+                            'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                        },
+                        data: JSON.stringify({
+                            event_name: 'get_quote_'+$('input[name="organization"]:checked').val()+'_form_sub_sponsors_page',
+                            identifiers: {
+                                email: brevoEmail
+                            },
+                            properties: {
+                                page_url: window.location.href,
+                            }
+                        }),
+                        contentType: "application/json",
+                        processData: false,
+                    });
+
+                    setTimeout(function () {
+                        form.submit();
+                    }, 80);
+
                 },
                 messages: {
                     company_profile_id: {

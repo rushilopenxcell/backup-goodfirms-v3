@@ -247,6 +247,8 @@
     <script type="text/javascript" src="{{ asset_url('static/js/select2.min.js', true) }}"></script>
     <script type="text/javascript" src="{{ asset_url('static/js/jquery.validate.min.js', true) }}"></script>
     <script src="https://www.google.com/recaptcha/api.js?onload=recaptchaOnload&render=explicit"></script>
+    <script src="https://cdn.brevo.com/js/sdk-loader.js" async></script>
+
     <script type="text/javascript">
         function recaptchaOnload() {
             grecaptcha.render('gc_element', {
@@ -265,6 +267,10 @@
                 clearInterval(interval);
             }, 100);
         }
+
+        let brevoEmail = '';
+        const urlParams = new URLSearchParams(window.location.search);
+        brevoEmail = urlParams.get('email');
 
        $(document).ready(function () {
 
@@ -320,6 +326,33 @@
                         element.next().append(error);
                     else
                         error.insertAfter(element);
+                },
+                submitHandler: function(form) {
+
+                    $.ajax({
+                        url: "{{ url('/brevo/event') }}",
+                        method: "POST",
+                        dataType: "json",
+                        headers: {
+                            'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                        },
+                        data: JSON.stringify({
+                            event_name: 'contact_us_form_submission',
+                            identifiers: {
+                                email: brevoEmail
+                            },
+                            properties: {
+                                page_url: window.location.href,
+                            }
+                        }),
+                        contentType: "application/json",
+                        processData: false,
+                    });
+
+                    setTimeout(function () {
+                        form.submit();
+                    }, 80);
+
                 },
                 messages: {
                     fullName: {

@@ -10,6 +10,7 @@ use App\Models\Country;
 use App\Models\Industry;
 use App\Models\Software;
 use App\Models\UsersFocus;
+use App\Services\BrevoService;
 use Illuminate\Http\Request;
 use App\Models\CompanyProfile;
 use App\Models\SoftwareReview;
@@ -367,7 +368,7 @@ class ServiceReviewController extends Controller
     {
         return view('service-review.review-submit', compact('company', 'companyId', 'software', 'softwareId', 'id'));
     }
-    public function companyReviewManage(ServiceProjectForm $request, $companyId, $id = ''): RedirectResponse
+    public function companyReviewManage(ServiceProjectForm $request,BrevoService $brevo, $companyId, $id = ''): RedirectResponse
     {
         $companyProfile = CompanyProfile::find($companyId);
         $token = null;
@@ -394,6 +395,11 @@ class ServiceReviewController extends Controller
         $user = CheckSSO::user();
 
         $review->addOrUpdate($data, $user, $companyProfile);
+        if(!$id)
+        {
+            $attributes = ["REVIEWER" => true];
+            $brevo->updateContact($user->email,$attributes);
+        }
 
         if ($token) {
             $token->review_id = $review->id;
