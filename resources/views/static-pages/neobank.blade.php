@@ -395,7 +395,7 @@
                                 <div class="provider-neobank-category"><span>56 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.3</span></div>
                             </div>
-                            <a href="{{url('/kyc-software/')}}" target="_blank" title="KYC/ KYB Platforms" class="neobank-brs-provider">Browse Providers</a>
+                            <a href="{{url('/kyc-software/'). '/'}}" target="_blank" title="KYC/ KYB Platforms" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -453,7 +453,7 @@
                                 <div class="provider-neobank-category"><span> 23 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.4</span></div>
                             </div>
-                            <a href="{{url('/aml-software/')}}" target="_blank" title="AML Screening & Transaction Monitoring" class="neobank-brs-provider">Browse Providers</a>
+                            <a href="{{url('/aml-software/'). '/'}}" target="_blank" title="AML Screening & Transaction Monitoring" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
@@ -511,7 +511,7 @@
                                 <div class="provider-neobank-category"><span> 61 Providers</span></div>
                                 <div class="review-neobank-category"><span>Avg 4.2</span></div>
                             </div>
-                            <a href="{{url('/fraud-detection-software/')}}" target="_blank" title="Fraud & Risk Management" class="neobank-brs-provider">Browse Providers</a>
+                            <a href="{{url('/fraud-detection-software/'). '/'}}" target="_blank" title="Fraud & Risk Management" class="neobank-brs-provider">Browse Providers</a>
                             <div class="neobank-provider-list">
                                 <h4>Top Providers</h4>
                                 <div class="provider-main-list">
