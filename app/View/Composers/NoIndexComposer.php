@@ -19,7 +19,7 @@ class NoIndexComposer
 
         if(!is_null(request()?->route())) {
 
-            $routeNameList = ['blog.service.category', 'blog.software.category', 'software.compare', 'software.compare.search', 'service.filter', 'software.filter', 'research.service.category', 'research.software.category', 'leaderMatrix.researchListing', 'leaderMatrix.research', 'leaderMatrix.oldResearchListing'];
+            $routeNameList = ['blog.service.category', 'blog.software.category', 'software.compare', 'software.compare.search', 'service.filter', 'software.filter', 'research.service.category', 'research.software.category', 'leaderMatrix.researchListing', 'leaderMatrix.research', 'leaderMatrix.oldResearchListing','proPaymentSuccess','schedulingCallSuccess'];
             if(in_array(request()?->route()?->getName(), $routeNameList, true)) {
                 $isNoFollow = !Arr::get($view->gatherData(), 'isPopularComparisons', false);
             }

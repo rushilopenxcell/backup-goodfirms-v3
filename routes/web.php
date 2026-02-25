@@ -29,6 +29,7 @@ use App\Http\Controllers\SoftwareCompareController;
 use App\Http\Controllers\InterviewsController;
 use App\Http\Controllers\PortfoliosController;
 use App\Http\Controllers\PodcastController;
+use App\Http\Controllers\BrevoEventController;
 
 /*
 |--------------------------------------------------------------------------
@@ -255,6 +256,9 @@ Route::get('/solutions/{slug}', [StaticPagesController::class, 'neobank'])->wher
 Route::get('/solutions',function(){
         return redirect('/');
 });
+Route::post('/brevo/event', [BrevoEventController::class, 'store']);
+Route::get('/pro-thank-you-for-your-payment', [StaticPagesController::class, 'proThankYou'])->name('proPaymentSuccess');
+Route::get('/thank-you-for-scheduling-a-call', [StaticPagesController::class, 'schedulingThankYou'])->name('schedulingCallSuccess');
 /*
  * Help Centers
  * 1). Contact Us
