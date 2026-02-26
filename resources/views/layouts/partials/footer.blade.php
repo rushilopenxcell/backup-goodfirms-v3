@@ -58,13 +58,13 @@
                             <a title="Facebook" rel="nofollow noopener" href="https://www.facebook.com/goodfirms" target="_blank">
                                 <img alt="Goodfirms Facebook" src="https://assets.goodfirms.co/static/social-fb.svg" loading="lazy" width="25" height="25">
                             </a>
-                            <a title="Twitter" rel="nofollow noopener" href="https://x.com/GoodFirms" target="_blank">
+                            <a title="Twitter" rel="nofollow noopener" href="https://x.com/Goodfirms" target="_blank">
                                 <img alt="Goodfirms Twitter" src="https://assets.goodfirms.co/static/social-x.svg" loading="lazy" width="25" height="25">
                             </a>
                             <a title="Instagram" rel="nofollow noopener" href="https://www.instagram.com/goodfirms_/" target="_blank">
                                 <img alt="Goodfirms Instagram" src="https://assets.goodfirms.co/static/insta.svg" loading="lazy" width="25" height="25">
                             </a>
-                            <a title="Youtube" rel="nofollow noopener" href="https://www.youtube.com/@GoodFirms" target="_blank">
+                            <a title="Youtube" rel="nofollow noopener" href="https://www.youtube.com/@Goodfirms" target="_blank">
                                 <img alt="Goodfirms Youtube" src="https://assets.goodfirms.co/static/social-yt.svg" loading="lazy" width="25" height="25">
                             </a>
                         </div>

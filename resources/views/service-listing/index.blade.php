@@ -109,10 +109,10 @@
                             ],
                             "sameAs"=> [
                                 "https://www.facebook.com/goodfirms",
-                                "https://x.com/GoodFirms",
+                                "https://x.com/Goodfirms",
                                 "https://www.linkedin.com/company/goodfirms",
                                 "https://www.instagram.com/goodfirms_/",
-                                "https://www.youtube.com/@GoodFirms"
+                                "https://www.youtube.com/@Goodfirms"
                               ]
                         ],
                         "datePublished"=> date('Y-m-d\TH:i:s\Z', strtotime($menu['created'])),
