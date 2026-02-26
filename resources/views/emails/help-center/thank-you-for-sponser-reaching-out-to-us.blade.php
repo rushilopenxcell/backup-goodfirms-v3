@@ -18,14 +18,14 @@
             <!-- Greeting -->
             <!-- <p><img src="https://assets.goodfirms.co/static/img/tick.png" alt="Verified" style="vertical-align:middle; margin-left:5px;"></p> -->
             <span style="margin:0 0 20px 0; font-size:14px; line-height:1.6;">Hi {{$name}}, </span>
-            
+
 
             <!-- Heading -->
             <!-- <h1 style="font-size:20px; font-weight:600; margin:10px 0 15px 0;">
                 Thank you for reaching out to Goodfirms. We’ve received your request for our sponsorship plans.
             </h1> -->
             <h1 style="font-size:20px; font-weight:600; margin:10px 0 15px 0;">
-                Thank you for reaching out to Goodfirms. 
+                Thank you for reaching out to Goodfirms.
             </h1>
             <p>We’ve received your request for our sponsorship plans.</p>
             <!-- Content -->
@@ -85,7 +85,7 @@
                         </a>
                     </td>
                     <td style="padding:0 8px;">
-                        <a href="https://x.com/GoodFirms" target="_blank">
+                        <a href="https://x.com/Goodfirms" target="_blank">
                             <img src="https://assets.goodfirms.co/static/email-x.png"
                                 alt="Twitter" width="20" height="20" style="display:block;">
                         </a>
@@ -97,7 +97,7 @@
                         </a>
                     </td>
                     <td style="padding:0 8px;">
-                        <a href="https://www.youtube.com/@GoodFirms" target="_blank">
+                        <a href="https://www.youtube.com/@Goodfirms" target="_blank">
                             <img src="https://assets.goodfirms.co/static/email-youtube.png"
                                 alt="YouTube" width="20" height="20" style="display:block;">
                         </a>

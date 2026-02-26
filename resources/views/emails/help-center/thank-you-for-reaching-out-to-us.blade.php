@@ -36,9 +36,9 @@
         <td align="right">
             <a title="Linkedin" rel="nofollow noopener" href="https://www.linkedin.com/company/goodfirms" target="_blank"><img style="vertical-align:middle" src="{{ asset_url('static/img/linkedin-template.png', true, true) }}" alt="Linkedin" width="20px" height="20px"></a>
             <a title="Facebook" rel="nofollow noopener" href="https://www.facebook.com/goodfirms" target="_blank" ><img style="vertical-align:middle;margin-left:10px" src="{{ asset_url('static/img/facebook-template.png', true, true) }}" alt="facebook" width="20px" height="20px"></a>
-            <a title="Twitter" rel="nofollow noopener" href="https://x.com/GoodFirms" target="_blank"><img style="vertical-align:middle;margin-left:10px" src="{{ asset_url('static/img/x-template.png', true, true) }}" alt="Twitter" width="20px" height="20px"></a>
+            <a title="Twitter" rel="nofollow noopener" href="https://x.com/Goodfirms" target="_blank"><img style="vertical-align:middle;margin-left:10px" src="{{ asset_url('static/img/x-template.png', true, true) }}" alt="Twitter" width="20px" height="20px"></a>
             <a title="Instagram" rel="nofollow noopener" href="https://www.instagram.com/goodfirms_/" target="_blank"><img style="vertical-align:middle;margin-left:10px" src="{{ asset_url('static/img/inta-template.png', true, true) }}" alt="Instagram" width="20px" height="20px"></a>
-            <a title="Youtube" rel="nofollow noopener" href="https://www.youtube.com/@GoodFirms" target="_blank"><img style="vertical-align:middle;margin-left:10px" src="{{ asset_url('static/img/youtube-template.png', true, true) }}" alt="Youtube" width="20px" height="20px"></a>
+            <a title="Youtube" rel="nofollow noopener" href="https://www.youtube.com/@Goodfirms" target="_blank"><img style="vertical-align:middle;margin-left:10px" src="{{ asset_url('static/img/youtube-template.png', true, true) }}" alt="Youtube" width="20px" height="20px"></a>
         </td>
     </tr>
 </table>
