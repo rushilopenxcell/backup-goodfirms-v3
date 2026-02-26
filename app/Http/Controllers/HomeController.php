@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Blog;
+use App\Models\CompanyLocationUrl;
 use App\Models\CompanyProfile;
 use App\Models\HomeCompany;
 use App\Models\Review;
@@ -30,7 +31,8 @@ class HomeController extends Controller
     {
         $this->set('homeList', Cache::store(config('global.listing_cache_driver', 'memcached'))->remember('homeCategory', 86400, static function() {
             return [
-                'categoryProviderList' =>HomeCompany::getCompanyListByCategory(),
+                'categoryProviderList' => HomeCompany::getCompanyListByCategory(),
+                'companyLocationUrl' => CompanyLocationUrl::getCompanyLocationsUrls(),
                 'categoryHomeSoftwareList'=>Software::getSoftwareListByCategory(),
                 'serviceLatestReview'=>Review::getLatestCompanyReviews(),
                 'insights'=>Blog::latestBlogs(true),

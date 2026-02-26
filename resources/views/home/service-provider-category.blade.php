@@ -27,8 +27,14 @@
                                                 </div>
                                                 <div class="provider-info">
                                                     <h3>
-                                                        @if(!empty($company['sponsor_type']) && $company['sponsor_type']>0)
-                                                            <a title="{{ $company['company_name'] }}" class="home-company-sponsor" target="_blank" rel="nofollow" href="{{ $company['website'] }}">{{ $company['company_name'] }}</a>
+                                                        @if(!empty($company['sponsor_type']) && $company['sponsor_type'] > 0)
+                                                            @if(!empty($homeList['companyLocationUrl']['companyFociZero'][$categorySlug][$company['id']]) && $categorySlug != 'seo-agencies')
+                                                                <a title="{{ $company['company_name'] }}" class="home-company-sponsor" target="_blank" rel="nofollow" href="{{ $homeList['companyLocationUrl']['companyFociZero'][$categorySlug][$company['id']] }}">{{ $company['company_name'] }}</a>
+                                                            @elseif(!empty($homeList['companyLocationUrl']['companyFoci'][$categorySlug][$company['id']]) && $categorySlug == 'seo-agencies')
+                                                                <a title="{{ $company['company_name'] }}" class="home-company-sponsor" target="_blank" rel="nofollow" href="{{ $homeList['companyLocationUrl']['companyFoci'][$categorySlug][$company['id']] }}">{{ $company['company_name'] }}</a>
+                                                            @else
+                                                                <a title="{{ $company['company_name'] }}" class="home-company-sponsor no-location" target="_blank" rel="nofollow" href="{{$company['website']}}">{{ $company['company_name'] }}</a>
+                                                            @endif
                                                         @else
                                                             <a title="{{ $company['company_name'] }}" class="home-company-profile" target="_blank" href="{{ $company['profile_url'] }}">{{ $company['company_name'] }}</a>
                                                         @endif
