@@ -16,8 +16,6 @@
                         @endforeach
                     </ul>
                     <div class="provider-all-list">
-                        
-                        {{dd($homeList['companyLocationUrl'])}}
                         @foreach ($homeList['categoryProviderList'] as $categorySlug => $companies)
                             <div class="provider {{ $categorySlug }} {{ $categorySlug === "app-development" ? 'active' : '' }}">
                                 <ul class="provider-list">
