@@ -36,6 +36,20 @@ class CompanyProfile extends App
             get: static fn($value,$attributes) => ($attributes['company_pic'] === 'service.png' || $attributes['company_pic'] === '') ? asset_url('services/service.png', true) : asset_url('services/medium/' . rawurlencode($attributes['company_pic']), true),
         );
     }
+    
+    protected function website(): Attribute
+    {
+        return Attribute::make(
+            get: static function ($website, $attributes) {
+
+                if((isset($attributes['sponsor_type']) && $attributes['sponsor_type'] > 0) && (!empty($website) && empty(parse_url($website, PHP_URL_QUERY)))) {
+                    return $website . '?utm_source=Goodfirms&utm_medium=referral';
+                }
+
+                return $website;
+            }
+        );
+    }
 
     protected function finalAverageRating(): Attribute
     {
