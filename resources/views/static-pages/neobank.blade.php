@@ -14,7 +14,7 @@
                         </div>
                         <div class="banner-button">
                             {{-- <a id="types-of-profiles" href="javascript:;" class="link-button primary-link ">Browse Recipe Categories <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="none"><path fill="#171923" d="M2.502 0h5.823c.424 0 .774.317.826.728l.006.104v5.823A.832.832 0 0 1 7.5 6.76l-.007-.105V2.757L1.42 8.83A.832.832 0 0 1 .244 7.653l5.988-5.989h-3.73a.832.832 0 1 1 0-1.664"/></svg></a> --}}
-                            <a data-event="schedule_call_sponsors_page" href="{{route('help-center')}}" target="_blank" title="Get Personalized Stack" class="link-button white-link trackProClick">Get Personalized Stack</a>
+                            <a data-event="schedule_call_sponsors_page" href="{{route('help-center')}}" target="_blank" title="Get Personalized Stack" class="link-button white-link trackProClick get-personalized-tracking">Get Personalized Stack</a>
                         </div>
                     </div>
                     <div class="headline-brand">
@@ -925,7 +925,7 @@
                             <h3>Get expert help with your neobank stack</h3>
                             <p>Receive a tailored shortlist of vendors aligned with your requirements, budget, and development timeline.</p>
                         </div>
-                        <a class="link-button" href="{{route('help-center')}}" target="_blank" title="Get Personalized Stack" >Get Personalized Stack</a>
+                        <a class="link-button footer-get-personalized-tracking" href="{{route('help-center')}}" target="_blank" title="Get Personalized Stack" >Get Personalized Stack</a>
                     </div>
                 </div>
             </div>

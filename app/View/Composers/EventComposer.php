@@ -1057,6 +1057,33 @@ class EventComposer
                         });
                     });";
             }
+            else if ($controller === 'StaticPagesController' && $action === 'neobank') {
+                $pageViseEvent = "
+                    $(document).on('click', 'a.get-personalized-tracking', function () {
+                        gtag('event', 'Neobank - Get Personalized Stack', {
+                            'event_category': 'Neobank - Get Personalized Stack',
+                            'event_label': 'Neobank - Get Personalized Stack',
+                        });
+                    });
+                    $(document).on('click', 'a.neobank-brs-provider', function () {
+                        gtag('event', 'Neobank - Categories', {
+                            'event_category': 'Neobank - Categories',
+                            'event_label': $(this).attr('title'),
+                        });
+                    });
+                    $(document).on('click', 'a.company-name', function () {
+                        gtag('event', 'Neobank - Company Name', {
+                            'event_category': 'Neobank - Company Name',
+                            'event_label': $(this).attr('title'),
+                        });
+                    });
+                    $(document).on('click', 'a.footer-get-personalized-tracking', function () {
+                        gtag('event', 'Neobank Footer - Get Personalized Stack', {
+                            'event_category': 'Neobank Footer - Get Personalized Stack',
+                            'event_label': 'Neobank Footer - Get Personalized Stack',
+                        });
+                    });";
+            }
         }
 
         $view->with([
