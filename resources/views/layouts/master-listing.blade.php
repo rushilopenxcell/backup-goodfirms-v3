@@ -11,6 +11,13 @@
     @yield('body')
     @include('google-event')
     <script data-cfasync="false" async src="https://www.googletagmanager.com/gtag/js?id=G-Y4LXXPPS4N"></script>
+    <script data-cfasync="false" async  src="https://www.googletagmanager.com/gtag/js?id=AW-17924465822"></script>
+    <script data-cfasync="false" async type="text/javascript">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-17924465822');
+    </script>
     <script data-cfasync="false" async type="text/javascript">
         const POPUPCSS = {{filemtime('static/css/listingpopup.css')}},APP_URL = '{{ env('APP_URL', 'https://www.goodfirms.co') }}',STATIC_ASSET_URL = '{{ env('STATIC_ASSET_URL', 'https://assets.goodfirms.co') }}',DEFAULT_SEARCH_ACTION = '{{ route('search') }}',DEFAULT_SEARCH_ALGOLIA_ACTION = '{{ route('search.algolia') }}',DEFAULT_SEARCH_CATEGORY_ACTION = '{{ route('search.category') }}',DEFAULT_SEARCH_LOCATION_ACTION = '{{ route('search.location') }}',COMPANY_RECOMMENDATION_ACTION = '{{ route('companyRecommendation') }}';
         function gtag(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],gtag("js",new Date),gtag("config","G-Y4LXXPPS4N");
