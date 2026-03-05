@@ -1,6 +1,5 @@
 @include('company-profile.partials.sections.overview')
 @include('company-profile.partials.sections.service-focus')
-@include('company-profile.partials.sections.overview')
 
 @section('profile-sections')
     @yield('profile-sections-overview')
