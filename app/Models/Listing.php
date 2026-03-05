@@ -763,7 +763,10 @@ class Listing extends App
                     'founded_year',
                     'new_key_clients',
                     'top_review_id',
-                    'modified_date'
+                    'modified_date',
+                    'choice_reason_1',
+                    'choice_reason_2',
+                    'choice_reason_3'
                 ])
                     ->where('is_active', 1)
                     ->whereIn('id', $companyIds)

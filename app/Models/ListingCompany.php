@@ -32,7 +32,10 @@ class ListingCompany extends App
         'new_key_clients',
         'service_focus',
         'address',
-        'tabs'
+        'tabs',
+        'choice_reason_1',
+        'choice_reason_2',
+        'choice_reason_3'
     ];
 
     public static function getNonSponsorCompaniesServiceAndFocusPercentage(array $companiesListIds = [], array|Menu|IndustryMenu $menu = [], bool $isOnlyParent = false): array
