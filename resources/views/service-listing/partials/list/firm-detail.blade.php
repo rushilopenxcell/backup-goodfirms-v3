@@ -16,6 +16,7 @@
                 @include('service-listing.partials.list.new_firm_box.tab.index')
             @endif
             @include('service-listing.partials.list.new_firm_box.urls')
+            @include('service-listing.partials.list.new_firm_box.why')
         </div>
     </li>
 

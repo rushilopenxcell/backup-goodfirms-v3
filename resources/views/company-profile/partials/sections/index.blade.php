@@ -1,8 +1,14 @@
 @include('company-profile.partials.sections.overview')
 @include('company-profile.partials.sections.service-focus')
+@include('company-profile.partials.sections.overview')
 
 @section('profile-sections')
     @yield('profile-sections-overview')
+
+    @if($company->choice_reason_1 || $company->choice_reason_2  || $company->choice_reason_3)
+        @include('company-profile.partials.sections.why')
+        @yield('profile-sections-why')
+    @endif
 
     @if($featuredCompany)
         @include('company-profile.partials.sections.featured-company')
