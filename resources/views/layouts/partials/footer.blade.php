@@ -49,7 +49,7 @@
                             @endif
                         @endif
                         <div class="goodfirms_office_address">
-                            304 S. Jones Blvd #520<br>Las Vegas, NV 89107<br>United States
+                            <span class="bold">ALPHAZERO TECHNOLOGIES INC</span>205 E Harmon Ave APT 904<br>Las Vegas, NV 89169<br>United States
                         </div>
                         <div class="footer-social">
                             <a title="Linkedin" target="_blank" rel="nofollow noopener" href="https://www.linkedin.com/company/goodfirms">

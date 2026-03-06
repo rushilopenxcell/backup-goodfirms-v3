@@ -103,7 +103,7 @@
                         <p>Our failure to act with respect to a breach of these user terms does not waive our right to act with respect to that or subsequent similar or other breaches. If any of these terms get deemed invalid or unenforceable under applicable law, the terms remain servable and do not affect the enforceability and validity of any remaining terms mentioned in these terms and conditions.</p>
                         <h3>Help</h3>
                         <p>For any help, reach out to us at <a href="mailto:info@goodfirms.co">info@goodfirms.co.</a></p>
-                        <p>304 S. Jones Blvd #520<br>Las Vegas, NV 89107<br>United States</p>
+                        <p>205 E Harmon Ave APT 904<br>Las Vegas, NV 89169<br>United States</p>
 
 
 
