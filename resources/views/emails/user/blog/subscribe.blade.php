@@ -44,7 +44,7 @@
 <table cellspacing="0" align="center" style="width:550px; background-color:#ececec; padding: 30px 50px; color:#171923;">
     <tr>
         <td colspan="3">
-            <p style="color: #444b55; font-size:14px; margin:0 0 20px 0 ;">304 S. Jones Blvd #520 Las Vegas, NV 89107, United States</p>
+            <p style="color: #444b55; font-size:14px; margin:0 0 20px 0 ;">205 E Harmon Ave APT 904, Las Vegas, NV 89169, United States</p>
         </td>
     </tr>
     <tr>
