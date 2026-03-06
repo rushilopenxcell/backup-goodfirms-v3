@@ -56,7 +56,7 @@
                 </tr>
                 <tr>
                     <td style="text-align:center; font-size:12px; color: #23496d;">
-                        Goodfirms, 304 S. Jones Blvd #520 Las Vegas, NV 89107, United States
+                        Goodfirms, 205 E Harmon Ave APT 904, Las Vegas, NV 89169, United States
                     </td>
                 </tr>
                 </tfoot>

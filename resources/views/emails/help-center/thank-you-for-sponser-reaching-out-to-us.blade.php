@@ -62,7 +62,7 @@
             <img src="https://assets.goodfirms.co/static/email-logo.png" alt="Goodfirms" width="120" style="display:block; margin-bottom:20px;">
 
             <p style="margin:0; font-size:13px; line-height:1.6; color:#ffffff;">
-                304 S. Jones Blvd #520, Las Vegas, NV 89107, United States
+                205 E Harmon Ave APT 904, Las Vegas, NV 89169, United States
             </p>
         </td>
     </tr>

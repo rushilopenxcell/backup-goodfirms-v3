@@ -17,7 +17,7 @@
 
                         <h3>How to Contact Us?</h3>
                         <p>If you have any queries, requests, or comments regarding our privacy policy, please get in touch with our team on: </p>
-                        <p>Goodfirms US Office <br>304 S. Jones Blvd #520<br>Las Vegas, NV 89107<br>United States</p>
+                        <p>Goodfirms US Office <br>205 E Harmon Ave APT 904<br>Las Vegas, NV 89169<br>United States</p>
                         <h3>About Goodfirms</h3>
                         <p>We are a B2B rating and review platform that aims to help clients get the best software development services. Goodfirms ensures that customers get the best deal that fulfills their requirements by providing categorized directories, genuine client reviews, detailed company info, and much more.</p>
                         <h3>How Goodfirms Collects Data and Uses It </h3>
@@ -99,7 +99,7 @@
                         <h3>Get in Touch With Us</h3>
                         <p>For any queries about this Privacy Policy or if you want to communicate with our Data Protection Officer, please contact us at <a href="mailto:info@goodfirms.co">info@goodfirms.co</a> </p>
                         <p>Or</p>
-                        <p>Goodfirms US Office<br>304 S. Jones Blvd #520<br>Las Vegas, NV 89107<br>United States</p>
+                        <p>Goodfirms US Office<br>205 E Harmon Ave APT 904<br>Las Vegas, NV 89169<br>United States</p>
                         <p>Please provide your identification and contact details, including your email address used to register with the Site, and a complete explanation of your concern.</p>
                     </div>
                 </article>
