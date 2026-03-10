@@ -12,6 +12,9 @@ Disallow: /administrator
 Disallow: /temp.php
 Disallow: /*?__hstc=*
 Disallow: /cdn-cgi/
+Allow: /*?page=*
+Disallow: /*?page=*&
+Disallow: *?*
 
 
 # Sitemap
