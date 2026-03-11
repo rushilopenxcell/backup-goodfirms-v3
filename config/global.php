@@ -116,7 +116,7 @@ return [
             'LISTING-CHANGE-USERNAME'               => config('app.debug') ? 'lakhan@goodfirms.com' : 'listing@goodfirms.com',
             'SOFTWARE-LISTING-CHANGE-USERNAME'      => config('app.debug') ? 'lakhan@goodfirms.com' : 'listing@goodfirms.com',
             'SPONSOR-EMAIL'                         => config('app.debug') ? 'lakhan@goodfirms.com' : 'info@goodfirms.co',
-            'GENERAL-CONTACT-FORM'                  => config('app.debug') ? 'lakhan@goodfirms.com' : 'info@goodfirms.co'
+            'GENERAL-CONTACT-FORM'                  => config('app.debug') ? 'lakhan@goodfirms.com' : 'listing@goodfirms.com'
         ]
     ],
 
