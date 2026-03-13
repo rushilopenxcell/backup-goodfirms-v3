@@ -1632,7 +1632,7 @@
             <div class="time-launch-wrapper">
                 <div class="time-launch gl-header">
                     <h2>Total Time to Launch: 7-14 Months</h2>
-                    <p>Timelines vary based on regulatory complexity, technical scope, and available resources. Using a BaaS platform can reduce launch time by 2–4 months compared to building from scratch.</p>
+                    <p>Timelines vary based on regulatory complexity, technical scope, and available resources.</p>
                 </div>
             </div>
         </div>
