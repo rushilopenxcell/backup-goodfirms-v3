@@ -124,4 +124,9 @@ class StaticPagesController extends Controller
     {
         return view('static-pages.neobank');
     }
+
+    public function gaming()
+    {
+        return view('static-pages.gaming');
+    }
 }
