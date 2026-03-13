@@ -256,7 +256,7 @@ Route::get('/solutions/{slug}', [StaticPagesController::class, 'neobank'])->wher
 Route::get('/solutions',function(){
         return redirect('/');
 });
-Route::get('igaming-casino-platforms',[StaticPagesController::class,'gaming'])->name('static.gaming');
+Route::get('/solutions/igaming-casino-platforms',[StaticPagesController::class,'gaming'])->name('static.gaming');
 Route::post('/brevo/event', [BrevoEventController::class, 'store']);
 Route::get('/pro-thank-you-for-your-payment', [StaticPagesController::class, 'proThankYou'])->name('proPaymentSuccess');
 Route::get('/thank-you-for-scheduling-a-call', [StaticPagesController::class, 'schedulingThankYou'])->name('schedulingCallSuccess');
