@@ -54,7 +54,7 @@
                         
                         <div class="banner-tag">
                             <span>100+ Verified Vendors</span>
-                            <span>25+ Categories</span>
+                            <span>10+ Categories</span>
                             <span>50+ Regions</span>
                         </div>
                     </div>
