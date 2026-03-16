@@ -1082,7 +1082,7 @@
                                 </div>
                                 <div class="provider">
                                     <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/nogood.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                        <img src="https://assets.goodfirms.co/static/img/solulab.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
                                         <a href="https://www.solulab.com" class="company-name" target="_blank" rel="nofollow" title="NoGood">Solulab</a>
