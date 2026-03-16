@@ -727,8 +727,8 @@
                                     <div class="provider-details">
                                         <a href="https://www.tryspeed.com/" class="company-name" target="_blank" rel="nofollow" title="Speed">Speed</a>
                                         <div class="rating">
-                                            <span>4.6</span>
-                                            <span class="count">(9)</span>
+                                            <span>4.8</span>
+                                            <span class="count">(2)</span>
                                         </div>
                                     </div>
                                 </div>
