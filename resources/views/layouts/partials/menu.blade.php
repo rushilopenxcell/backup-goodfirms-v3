@@ -38,6 +38,13 @@
 {{--                                <div class="allMenu softwareMenu"></div>--}}
 {{--                            </li>--}}
 {{--                        @endif--}}
+
+                            <li class="navbar-nav-li">
+                                <button type="button" class="navbar-nav-button">Find By Solutions</button>
+                                <div class="allMenu fullWidthMenu">
+                                    @include('layouts.partials.solutions-menu')
+                                </div>
+                            </li>
                             <li class="navbar-nav-li">
                                 <button type="button" class="navbar-nav-button">Resources</button>
                                 <div class="allMenu otherMenu">

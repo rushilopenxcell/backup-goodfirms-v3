@@ -252,11 +252,10 @@ Route::get('export-menu', [ExportController::class, 'menu']);
 Route::get('get-listed', [StaticPagesController::class, 'getListed'])->name('static.get-listed');
 Route::get('sponsors/goodfirms-pro', [StaticPagesController::class, 'goodfirmsPro'])->name('static.goodfirms-pro');
 Route::get('sponsors', [StaticPagesController::class, 'sponsors'])->name('static.sponsors');
-Route::get('/solutions/{slug}', [StaticPagesController::class, 'neobank'])->where('slug', 'neobank-development')->name('static.neobank');
+Route::get('/solutions/{slug}', [StaticPagesController::class, 'solutions'])->where('slug', 'neobank-development|igaming-casino-platforms')->name('static.solutions');
 Route::get('/solutions',function(){
         return redirect('/');
 });
-Route::get('/solutions/igaming-casino-platforms',[StaticPagesController::class,'gaming'])->name('static.gaming');
 Route::post('/brevo/event', [BrevoEventController::class, 'store']);
 Route::get('/pro-thank-you-for-your-payment', [StaticPagesController::class, 'proThankYou'])->name('proPaymentSuccess');
 Route::get('/thank-you-for-scheduling-a-call', [StaticPagesController::class, 'schedulingThankYou'])->name('schedulingCallSuccess');
