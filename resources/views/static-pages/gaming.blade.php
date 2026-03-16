@@ -122,7 +122,7 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="m13.568 28.17 4.015-3.398-1.645-1.646a.58.58 0 0 1-.823 0l-.823-.823a.58.58 0 0 1 0-.823l4.114-4.114a.58.58 0 0 1 .823 0l.823.823a.58.58 0 0 1 0 .823l4.937 4.937a.58.58 0 0 1 .822 0l.823.822a.58.58 0 0 1 0 .823l-4.114 4.114a.58.58 0 0 1-.823 0l-.822-.822a.58.58 0 0 1 0-.823l-1.646-1.646-3.398 4.016a1.604 1.604 0 0 1-2.72-.454 1.61 1.61 0 0 1 .457-1.81"/><path fill="#fff" d="M19.946 13h9.309A1.75 1.75 0 0 1 31 14.745v12.8a1.75 1.75 0 0 1-1.745 1.746h-4.672l2.874-2.874a1.743 1.743 0 0 0 0-2.467l-.474-.477h1.108a.582.582 0 0 0 0-1.164h-1.164a.58.58 0 0 0-.581.582v.002a1.8 1.8 0 0 0-1.042-.276l-1.529-1.528a.6.6 0 0 0 .243.056h4.073a.582.582 0 0 0 0-1.163h-4.073a.58.58 0 0 0-.582.582q.002.128.057.243l-2.11-2.111a1.78 1.78 0 0 0-.507-1.332l-.826-.82a1.75 1.75 0 0 0-1.85-.402v-1.397A1.75 1.75 0 0 1 19.945 13m2.327 5.818h5.818a.582.582 0 0 0 0-1.164h-5.818a.582.582 0 0 0 0 1.164m-1.164-2.327h6.982a.582.582 0 0 0 0-1.164h-6.982a.582.582 0 0 0 0 1.164"/></svg>
-                                <span class="phase">PHASE 1</span>
+                                <span class="phase">Compliance</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>iGaming Licensing</h3>
@@ -180,7 +180,7 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M22.616 17.781C22.883 20.148 24.872 22 27.31 22c.975 0 1.881-.297 2.636-.804v7.66c0 .872-.71 1.581-1.582 1.581H14.582c-.872 0-1.582-.71-1.582-1.582v-9.492c0-.872.71-1.582 1.582-1.582zm-4.87 3.164c-1.163 0-2.11.946-2.11 2.11 0 .59.245 1.122.637 1.506a2.64 2.64 0 0 0-1.164 2.185v1.055c0 .291.236.527.528.527h4.218a.527.527 0 0 0 .528-.527v-1.055c0-.908-.462-1.711-1.163-2.185.391-.384.636-.916.636-1.506 0-1.164-.947-2.11-2.11-2.11m5.344 6.328a.527.527 0 1 0 0 1.055h4.219a.527.527 0 1 0 0-1.055zm-5.344-2.109c.873 0 1.582.71 1.582 1.582v.527h-3.164v-.527c0-.872.71-1.582 1.582-1.582m5.344 0a.527.527 0 1 0 0 1.055h4.219a.527.527 0 1 0 0-1.055zM17.746 22c.582 0 1.055.473 1.055 1.055 0 .581-.473 1.054-1.055 1.054a1.056 1.056 0 0 1-1.055-1.054c0-.582.474-1.055 1.055-1.055m5.344 1.055a.527.527 0 1 0 0 1.054.527.527 0 0 0 0-1.054m2.11 0a.527.527 0 1 0 0 1.054.527.527 0 0 0 0-1.054m2.109 0a.527.527 0 1 0 0 1.055.527.527 0 0 0 0-1.055m-.036-9.492c2.036 0 3.727 1.656 3.727 3.69a3.696 3.696 0 0 1-3.691 3.692 3.696 3.696 0 0 1-3.692-3.691c0-2.035 1.621-3.692 3.656-3.692m1.99 2.263a.53.53 0 0 0-.745 0l-1.737 1.736-.681-.681a.528.528 0 0 0-.747.746l1.055 1.055c.206.206.54.206.746 0l2.11-2.11a.53.53 0 0 0 0-.746"/></svg>
-                                <span class="phase">PHASE 1</span>
+                                <span class="phase">Compliance</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>KYC Software</h3>
@@ -239,7 +239,7 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M14.055 28.766h2.144v1.054H13v-3.164h1.055zM27.836 28.766h2.11v-2.11H31v3.164h-3.164zM29.945 15.055h-2.11V14H31v3.164h-1.055zM16.2 15.055h-2.145v2.11H13V14h3.2zM21.996 24.547a2.64 2.64 0 0 1-2.637-2.637 2.64 2.64 0 0 1 2.637-2.637 2.64 2.64 0 0 1 2.637 2.637 2.64 2.64 0 0 1-2.637 2.637m0-4.219c-.872 0-1.582.71-1.582 1.582s.71 1.582 1.582 1.582 1.582-.71 1.582-1.582-.71-1.582-1.582-1.582"/><path fill="#fff" d="M21.996 22.438a.528.528 0 1 1 0-1.056.528.528 0 0 1 0 1.055"/><path fill="#fff" d="M22 27.71c-3.581 0-6.879-2.878-9-5.8 2.12-2.921 5.418-5.8 9-5.8s6.878 2.878 9 5.8c-2.12 2.921-5.418 5.8-9 5.8m0-9.491a3.696 3.696 0 0 0-3.691 3.691A3.696 3.696 0 0 0 22 25.602a3.696 3.696 0 0 0 3.691-3.692A3.696 3.696 0 0 0 22 18.22"/></svg>
-                                <span class="phase">PHASE 1</span>
+                                <span class="phase">Compliance</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>AML Software</h3>
@@ -297,7 +297,7 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="m19.491 29.687 5.257-3.564-1.076-.475-.445.643a1.51 1.51 0 0 1-2.484 0 58 58 0 0 1-1.236-1.83l-.149-.038h-4.542a.5.5 0 0 0-.479.38l-.251 1.061zM24.008 25.142l6.368 2.81-.746-3.149a.49.49 0 0 0-.483-.38h-4.664q-.238.365-.475.719M16.829 28.539l-1.712 2.457h5.193zM13.937 26.492l-.928 3.926a.5.5 0 0 0 .487.582h.89l1.951-2.808zM30.952 30.391l-.403-1.708-5.155-2.274-5.378 3.648 1.331.943h9.122c.329 0 .554-.298.483-.609"/><path fill="#fff" d="M22.755 25.964c1.373-1.96 4.085-6.09 4.085-8.099A4.864 4.864 0 0 0 21.979 13a4.864 4.864 0 0 0-4.862 4.865c0 2.009 2.716 6.14 4.09 8.099a.942.942 0 0 0 1.548 0m-.776-10.62c1.358 0 2.453 1.098 2.453 2.457a2.455 2.455 0 1 1-2.453-2.457"/></svg>
-                                <span class="phase">PHASE 1</span>
+                                <span class="phase">Compliance</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>Geolocation & Geo-Compliance solutions</h3>
@@ -356,11 +356,11 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M22.049 22.708a1.205 1.205 0 1 0 0-2.41 1.205 1.205 0 0 0 0 2.41M26.305 30.078h-.493l-.5-1.495a7.79 7.79 0 0 1-6.521 0l-.497 1.495H17.8a.496.496 0 0 0 0 .992h8.504a.496.496 0 1 0 0-.992M20.187 20.341l-3.285-3.284a6.78 6.78 0 0 0-1.636 3.95h4.644c.055-.235.149-.46.277-.666M23.914 22.666 27.2 25.95A6.77 6.77 0 0 0 28.836 22H24.19a2.2 2.2 0 0 1-.277.666M19.91 22h-4.644a6.77 6.77 0 0 0 1.636 3.95l3.285-3.284A2.2 2.2 0 0 1 19.91 22M23.213 23.367c-.205.128-.43.222-.666.277v4.645a6.78 6.78 0 0 0 3.95-1.637zM24.191 21.008h4.645a6.78 6.78 0 0 0-1.637-3.951l-3.285 3.284q.194.31.277.667M17.602 26.652a6.78 6.78 0 0 0 3.95 1.636v-4.644a2.2 2.2 0 0 1-.665-.277zM21.607 15.63a.496.496 0 0 0 .887 0l.921-1.842a.496.496 0 0 0-.444-.718H21.13a.496.496 0 0 0-.444.718zM22.547 16.813v2.551q.355.083.666.277l3.285-3.286a6.8 6.8 0 0 0-2.562-1.39l-.553 1.11a1.48 1.48 0 0 1-.836.738M21.553 19.363v-2.551a1.48 1.48 0 0 1-.836-.737l-.554-1.11a6.8 6.8 0 0 0-2.561 1.39l3.284 3.285q.31-.194.666-.277"/></svg>
-                                <span class="phase">PHASE 1</span>
+                                <span class="phase">Compliance</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>iGaming Compliance & Certification Providers</h3>
-                                <p>Deposit limits, loss limits, self-exclusion, cooling-off periods, reality checks, session timers.</p>
+                                <p>Responsible gambling controls, regulatory audits, certification reports, compliance monitoring.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -418,7 +418,7 @@
                             </div>
                             <div class="head-bottom">
                                 <h3>iGaming Platform Providers</h3>
-                                <p>Content management, lobby layout, game tagging, banners and promos, personalization rules.</p>
+                                <p>Core platform stack, game integrations, wallet systems, back-office tools, operator controls.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -476,7 +476,7 @@
                             </div>
                             <div class="head-bottom">
                                 <h3>Player Account Management</h3>
-                                <p>Player accounts, wallet ledger, session control, bonus engine, multi-brand management.</p>
+                                <p>Player accounts, wallet ledger, session management, bonus engine, multi-brand controls.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -534,7 +534,7 @@
                             </div>
                             <div class="head-bottom">
                                 <h3>Game Aggregator Platforms</h3>
-                                <p>Single aggregator integration, direct RGS connections, unified wallet and reporting, multi-studio games.</p>
+                                <p>Aggregator APIs, multi-studio game access, RGS integrations, catalog management, unified reporting.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -589,11 +589,11 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M27.368 31a1.52 1.52 0 0 0 1.516-1.516v-1.678a1.52 1.52 0 0 0-1.516-1.516H14.516A1.52 1.52 0 0 0 13 27.807v1.677A1.52 1.52 0 0 0 14.516 31zM31.265 15.807h-1.914a.766.766 0 1 0 0 1.532h.191v3.103l-2.04.49V15.03c0-1.119-.912-2.03-2.037-2.03h-9.06c-1.119 0-2.03.911-2.03 2.03v9.634h13.127v-2.158l2.985-.716a.766.766 0 0 0 .587-.745V17.34h.191a.766.766 0 1 0 0-1.532m-9.13 1.98v4.87h-2.391v-4.87zm-6.22 4.373v-3.876c0-.275.222-.497.49-.497h1.807v4.87h-1.808a.495.495 0 0 1-.49-.497m10.055 0a.497.497 0 0 1-.498.497h-1.805v-4.87h1.805c.276 0 .498.222.498.497z"/></svg>
-                                <span class="phase">CONTENT</span>
+                                <span class="phase">CORE</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>Online Casino Game Providers</h3>
-                                <p>Certified slots and table games, studio integrations, RTP settings, volatility models.</p>
+                                <p>Certified slots & table games, studio integrations, RTP configuration, volatility models.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -709,7 +709,7 @@
                             </div>
                             <div class="head-bottom">
                                 <h3>Cryptocurrency Payment Gateways</h3>
-                                <p>On-chain payments, wallet integration, deposit monitoring, multi-chain support, withdrawals.</p>
+                                <p>On-chain payments, crypto wallet integration, deposit monitoring, multi-chain support, withdrawals.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -722,6 +722,18 @@
                             <div class="provider-main-list">
                                 <div class="provider">
                                     <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/speed.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://www.tryspeed.com/" class="company-name" target="_blank" rel="nofollow" title="Speed">Speed</a>
+                                        <div class="rating">
+                                            <span>4.8</span>
+                                            <span class="count">(2)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="provider">
+                                    <div class="logo-details">
                                         <img src="https://assets.goodfirms.co/static/img/bitPay.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
@@ -729,18 +741,6 @@
                                         <div class="rating">
                                             <span>5.0</span>
                                             <span class="count">(12)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/nowpayments.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://nowpayments.io" class="company-name" target="_blank" rel="nofollow" title="NOWPayments">NOWPayments</a>
-                                        <div class="rating">
-                                            <span>4.6</span>
-                                            <span class="count">(9)</span>
                                         </div>
                                     </div>
                                 </div>
@@ -767,7 +767,7 @@
                             </div>
                             <div class="head-bottom">
                                 <h3>iGaming Payment Gateways</h3>
-                                <p>Fiat-crypto on/off ramps, exchange API integrations, liquidity sources, rate feeds, conversion records.</p>
+                                <p>Card processing, bank transfers, local payment rails, alternative payment methods, payout routing.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -825,7 +825,7 @@
                             </div>
                             <div class="head-bottom">
                                 <h3>iGaming Payment Solutions Providers</h3>
-                                <p>Fiat-crypto on/off ramps, exchange API integrations, liquidity sources, rate feeds, conversion records.</p>
+                                <p>Payment orchestration, PSP integrations, multi-currency processing, routing controls, transaction reporting.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -878,186 +878,12 @@
                     <div class="neobank-category">
                         <div class="category-head">
                             <div class="head-top">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M31.852 21a2 2 0 0 1-2 2h-16a2 2 0 1 1 0-4h.322c.493-3.802 3.744-6.75 7.678-6.75s7.185 2.948 7.678 6.75h.322a2 2 0 0 1 2 2m-2 3.5c.26 0 .51-.03.75-.08v2.34c0 2.75-2.24 4.99-4.99 4.99-1.34 0-2.59-.52-3.53-1.46l-.23-.23-.23.23c-.94.94-2.19 1.46-3.53 1.46-2.75 0-4.99-2.24-4.99-4.99v-2.34c.24.05.49.08.75.08zM19.602 28a.75.75 0 0 0-.75-.75h-2a.75.75 0 0 0 0 1.5h2a.75.75 0 0 0 .75-.75m8 0a.75.75 0 0 0-.75-.75h-2a.75.75 0 0 0 0 1.5h2a.75.75 0 0 0 .75-.75"/></svg>
-                                <span class="phase">BUILD</span>
-                            </div>
-                            <div class="head-bottom">
-                                <h3>Fraud Detection Software</h3>
-                                <p>Casino UX, responsive UI, cashier flows, mobile app, multi-language support.</p>
-                            </div>
-                        </div>
-                        <div class="neobank-provider-review">
-                            <div class="provider-neobank-category"><span> 61 Providers</span></div>
-                            <div class="review-neobank-category"><span>Avg 4.2</span></div>
-                        </div>
-                        <a href="{{url('/fraud-detection-software/'). '/'}}" target="_blank" title="Fraud Detection Software" class="neobank-brs-provider">Browse Providers</a>
-                        <div class="neobank-provider-list">
-                            <h4>Top Providers</h4>
-                            <div class="provider-main-list">
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/sardine.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://www.sardine.ai/" class="company-name" target="_blank" rel="nofollow" title="Nice Actimize">Sardine</a>
-                                        <div class="rating">
-                                            <span>4.4</span>
-                                            <span class="count">(27)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/feedzai.jpg" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://www.feedzai.com/" class="company-name" target="_blank" rel="nofollow" title="Unit21">Feedzai</a>
-                                        <div class="rating">
-                                            <span>4.7</span>
-                                            <span class="count">(3)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/seon.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://seon.io/" class="company-name" target="_blank" rel="nofollow" title="Seon">Seon</a>
-                                        <div class="rating">
-                                            <span>4.0</span>
-                                            <span class="count">(9)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="neobank-category">
-                        <div class="category-head">
-                            <div class="head-top">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="m25.553 20.341-1.303-.434v-1.282c0-1.24-1.01-2.25-2.25-2.25s-2.25 1.01-2.25 2.25v1.282l-1.303.434a.56.56 0 0 0-.384.534 7.75 7.75 0 0 0 2.795 5.968l.782.651a.56.56 0 0 0 .72 0l.782-.651a7.75 7.75 0 0 0 2.796-5.968.56.56 0 0 0-.385-.534m-2.99 2.784a.563.563 0 0 1-1.125 0v-.562a.563.563 0 0 1 1.125 0zm.562-3.593-.947-.316a.56.56 0 0 0-.356 0l-.947.316v-.907a1.126 1.126 0 0 1 2.25 0zM16.744 17.54a.559.559 0 0 0 .194 1.085h1.125c.31 0 .562-.252.562-.562v-1.125a.559.559 0 0 0-1.086-.194l-2.454-2.454a.562.562 0 1 0-.795.795zM18.063 25.375h-1.125a.559.559 0 0 0-.194 1.086l-2.454 2.454a.562.562 0 1 0 .795.795l2.454-2.454a.559.559 0 0 0 1.086-.194v-1.125a.563.563 0 0 0-.562-.562M25.938 18.625h1.125a.559.559 0 0 0 .194-1.086l2.453-2.454a.562.562 0 1 0-.795-.795l-2.454 2.454a.559.559 0 0 0-1.086.194v1.125c0 .31.252.562.563.562M27.256 26.46a.559.559 0 0 0-.194-1.085h-1.125a.563.563 0 0 0-.562.563v1.125a.559.559 0 0 0 1.086.194l2.454 2.453a.56.56 0 0 0 .795 0 .56.56 0 0 0 0-.795z"/></svg>
-                                <span class="phase">RISK</span>
-                            </div>
-                            <div class="head-bottom">
-                                <h3>Game Testing Companies</h3>
-                                <p>Platform hardening, penetration testing, code audits, wallet security, smart contract audits.</p>
-                            </div>
-                        </div>
-                        <div class="neobank-provider-review">
-                            <div class="provider-neobank-category"><span> 1225 Providers</span></div>
-                            <div class="review-neobank-category"><span>Avg 3.9</span></div>
-                        </div>
-                        <a href="{{url('/software-testing-companies/game-testing')}}" target="_blank" title="Game Testing Companies" class="neobank-brs-provider">Browse Providers</a>
-                        <div class="neobank-provider-list">
-                            <h4>Top Providers</h4>
-                            <div class="provider-main-list">
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/snoopgame.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://snoopgame.com/" class="company-name" target="_blank" rel="nofollow" title="Snoopgame">Snoopgame</a>
-                                        <div class="rating">
-                                            <span>3.9</span>
-                                            <span class="count">(949)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/bmm-testlabs.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://bmm.com/" class="company-name" target="_blank" rel="nofollow" title="BMM Testlabs">BMM Testlabs</a>
-                                        <div class="rating">
-                                            <span>3.9</span>
-                                            <span class="count">(1110)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/globalstep.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://globalstep.com/" class="company-name" target="_blank" rel="nofollow" title="Globalstep">Globalstep</a>
-                                        <div class="rating">
-                                            <span>5.0</span>
-                                            <span class="count">(11)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="neobank-category">
-                        <div class="category-head">
-                            <div class="head-top">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" fill-rule="evenodd" d="M21.873 31h.124a.7.7 0 0 0 .259-.073c5.384-2.813 7.754-7.417 7.564-13.54v-.002a1.284 1.284 0 0 0-1.105-1.23c-2.829-.394-4.879-1.403-6.281-2.945a.65.65 0 0 0-.496-.21h-.045a.64.64 0 0 0-.495.21c-1.403 1.542-3.452 2.551-6.281 2.945a1.28 1.28 0 0 0-1.107 1.23v.001c-.189 6.124 2.182 10.728 7.566 13.541a.65.65 0 0 0 .297.073m2.682-11.576a3.85 3.85 0 0 0-2.869-1.28A3.86 3.86 0 0 0 17.83 22a3.86 3.86 0 0 0 3.857 3.858 3.86 3.86 0 0 0 3.563-5.338l.59-.494a.644.644 0 0 0-.828-.985zm-.365 1.987q.067.285.068.59a2.573 2.573 0 0 1-5.143 0 2.573 2.573 0 0 1 4.456-1.75l-1.696 1.425-.619-.705a.643.643 0 0 0-.966.848l1.034 1.178c.231.262.629.293.897.068z" clip-rule="evenodd"/></svg>
-                                <span class="phase">RISK</span>
-                            </div>
-                            <div class="head-bottom">
-                                <h3>Cybersecurity Companies</h3>
-                                <p>Platform hardening, penetration testing, code audits, wallet security, smart contract audits.</p>
-                            </div>
-                        </div>
-                        <div class="neobank-provider-review">
-                            <div class="provider-neobank-category"><span> 68 Providers</span></div>
-                            <div class="review-neobank-category"><span>Avg 4.6</span></div>
-                        </div>
-                        <a href="{{url('/it-services/fintech')}}" target="_blank" title="Cybersecurity Companies" class="neobank-brs-provider">Browse Providers</a>
-                        <div class="neobank-provider-list">
-                            <h4>Top Providers</h4>
-                            <div class="provider-main-list">
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/palo-alto-networks.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://www.paloaltonetworks.com/industry/financial-services" class="company-name" target="_blank" rel="nofollow" title="Palo Alto Networks">Palo Alto Networks</a>
-                                        <div class="rating">
-                                            <span>4.6</span>
-                                            <span class="count">(78)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/crowdstrike.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://www.crowdstrike.com/en-us/solutions/financial-services/" class="company-name" target="_blank" rel="nofollow" title="Crowdstrike">Crowdstrike</a>
-                                        <div class="rating">
-                                            <span>4.0</span>
-                                            <span class="count">(4)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/fortinet.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://www.fortinet.com/uk/solutions/industries/financial-services" class="company-name" target="_blank" rel="nofollow" title="Fortinet">Fortinet</a>
-                                        <div class="rating">
-                                            <span>4.3</span>
-                                            <span class="count">(27)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="neobank-category">
-                        <div class="category-head">
-                            <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M23.674 13a1.97 1.97 0 0 1 1.964 1.963v1.145H24.51v-.9h-8.385v12.03h8.387v-.021h1.125v1.82A1.97 1.97 0 0 1 23.674 31h-6.71A1.97 1.97 0 0 1 15 29.036V14.963A1.97 1.97 0 0 1 16.964 13zm-3.357 15.219a.898.898 0 1 0 0 1.799.9.9 0 1 0 0-1.8m5.5-11.195v1.279c.464.09.896.267 1.27.523l.901-.901.922.919-.902.902a3.4 3.4 0 0 1 .523 1.272h1.28v1.302h-1.277a3.4 3.4 0 0 1-.524 1.272l.902.901-.92.918-.902-.9a3.4 3.4 0 0 1-1.27.523v1.277h-1.304v-1.276a3.4 3.4 0 0 1-1.272-.525l-.901.9-.922-.917.902-.901a3.4 3.4 0 0 1-.523-1.27h-1.277v-1.304H21.8c.089-.465.268-.895.522-1.27l-.901-.904.922-.92.9.902a3.4 3.4 0 0 1 1.27-.523v-1.279zm-6.215 8.963h-2.515v-1.533h2.515zm5.565-5.739a1.419 1.419 0 1 0-.004 2.84 1.419 1.419 0 0 0 .004-2.84m-5.565 1.63h-2.515v-1.534h2.515zm0-3.928h-2.515v-1.534h2.515z"/></svg>
                                 <span class="phase">BUILD</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>Casino Game Development</h3>
-                                <p>Casino UX, responsive UI, cashier flows, mobile app, multi-language support.</p>
+                                <p>Custom slot and table game development, game math design, UI development, RNG integration.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -1115,7 +941,7 @@
                             </div>
                             <div class="head-bottom">
                                 <h3>iGaming Hosting Providers</h3>
-                                <p>Uptime monitoring, peak load scaling, incident response, infrastructure automation</p>
+                                <p>Cloud hosting, uptime monitoring, load balancing, peak traffic scaling, infrastructure automation.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -1168,12 +994,187 @@
                     <div class="neobank-category">
                         <div class="category-head">
                             <div class="head-top">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M31.852 21a2 2 0 0 1-2 2h-16a2 2 0 1 1 0-4h.322c.493-3.802 3.744-6.75 7.678-6.75s7.185 2.948 7.678 6.75h.322a2 2 0 0 1 2 2m-2 3.5c.26 0 .51-.03.75-.08v2.34c0 2.75-2.24 4.99-4.99 4.99-1.34 0-2.59-.52-3.53-1.46l-.23-.23-.23.23c-.94.94-2.19 1.46-3.53 1.46-2.75 0-4.99-2.24-4.99-4.99v-2.34c.24.05.49.08.75.08zM19.602 28a.75.75 0 0 0-.75-.75h-2a.75.75 0 0 0 0 1.5h2a.75.75 0 0 0 .75-.75m8 0a.75.75 0 0 0-.75-.75h-2a.75.75 0 0 0 0 1.5h2a.75.75 0 0 0 .75-.75"/></svg>
+                                <span class="phase">SECURITY</span>
+                            </div>
+                            <div class="head-bottom">
+                                <h3>Fraud Detection Software</h3>
+                                <p>Device fingerprinting, behavior analysis, multi-account detection, bonus abuse prevention, chargeback monitoring.</p>
+                            </div>
+                        </div>
+                        <div class="neobank-provider-review">
+                            <div class="provider-neobank-category"><span> 61 Providers</span></div>
+                            <div class="review-neobank-category"><span>Avg 4.2</span></div>
+                        </div>
+                        <a href="{{url('/fraud-detection-software/'). '/'}}" target="_blank" title="Fraud Detection Software" class="neobank-brs-provider">Browse Providers</a>
+                        <div class="neobank-provider-list">
+                            <h4>Top Providers</h4>
+                            <div class="provider-main-list">
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/sardine.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://www.sardine.ai/" class="company-name" target="_blank" rel="nofollow" title="Nice Actimize">Sardine</a>
+                                        <div class="rating">
+                                            <span>4.4</span>
+                                            <span class="count">(27)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/feedzai.jpg" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://www.feedzai.com/" class="company-name" target="_blank" rel="nofollow" title="Unit21">Feedzai</a>
+                                        <div class="rating">
+                                            <span>4.7</span>
+                                            <span class="count">(3)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/seon.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://seon.io/" class="company-name" target="_blank" rel="nofollow" title="Seon">Seon</a>
+                                        <div class="rating">
+                                            <span>4.0</span>
+                                            <span class="count">(9)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="neobank-category">
+                        <div class="category-head">
+                            <div class="head-top">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="m25.553 20.341-1.303-.434v-1.282c0-1.24-1.01-2.25-2.25-2.25s-2.25 1.01-2.25 2.25v1.282l-1.303.434a.56.56 0 0 0-.384.534 7.75 7.75 0 0 0 2.795 5.968l.782.651a.56.56 0 0 0 .72 0l.782-.651a7.75 7.75 0 0 0 2.796-5.968.56.56 0 0 0-.385-.534m-2.99 2.784a.563.563 0 0 1-1.125 0v-.562a.563.563 0 0 1 1.125 0zm.562-3.593-.947-.316a.56.56 0 0 0-.356 0l-.947.316v-.907a1.126 1.126 0 0 1 2.25 0zM16.744 17.54a.559.559 0 0 0 .194 1.085h1.125c.31 0 .562-.252.562-.562v-1.125a.559.559 0 0 0-1.086-.194l-2.454-2.454a.562.562 0 1 0-.795.795zM18.063 25.375h-1.125a.559.559 0 0 0-.194 1.086l-2.454 2.454a.562.562 0 1 0 .795.795l2.454-2.454a.559.559 0 0 0 1.086-.194v-1.125a.563.563 0 0 0-.562-.562M25.938 18.625h1.125a.559.559 0 0 0 .194-1.086l2.453-2.454a.562.562 0 1 0-.795-.795l-2.454 2.454a.559.559 0 0 0-1.086.194v1.125c0 .31.252.562.563.562M27.256 26.46a.559.559 0 0 0-.194-1.085h-1.125a.563.563 0 0 0-.562.563v1.125a.559.559 0 0 0 1.086.194l2.454 2.453a.56.56 0 0 0 .795 0 .56.56 0 0 0 0-.795z"/></svg>
+                                <span class="phase">SECURITY</span>
+                            </div>
+                            <div class="head-bottom">
+                                <h3>Game Testing Companies</h3>
+                                <p>RNG testing, game fairness audits, certification reports, compliance validation.</p>
+                            </div>
+                        </div>
+                        <div class="neobank-provider-review">
+                            <div class="provider-neobank-category"><span> 1225 Providers</span></div>
+                            <div class="review-neobank-category"><span>Avg 3.9</span></div>
+                        </div>
+                        <a href="{{url('/software-testing-companies/game-testing')}}" target="_blank" title="Game Testing Companies" class="neobank-brs-provider">Browse Providers</a>
+                        <div class="neobank-provider-list">
+                            <h4>Top Providers</h4>
+                            <div class="provider-main-list">
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/snoopgame.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://snoopgame.com/" class="company-name" target="_blank" rel="nofollow" title="Snoopgame">Snoopgame</a>
+                                        <div class="rating">
+                                            <span>3.9</span>
+                                            <span class="count">(949)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/bmm-testlabs.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://bmm.com/" class="company-name" target="_blank" rel="nofollow" title="BMM Testlabs">BMM Testlabs</a>
+                                        <div class="rating">
+                                            <span>3.9</span>
+                                            <span class="count">(1110)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/globalstep.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://globalstep.com/" class="company-name" target="_blank" rel="nofollow" title="Globalstep">Globalstep</a>
+                                        <div class="rating">
+                                            <span>5.0</span>
+                                            <span class="count">(11)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="neobank-category">
+                        <div class="category-head">
+                            <div class="head-top">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" fill-rule="evenodd" d="M21.873 31h.124a.7.7 0 0 0 .259-.073c5.384-2.813 7.754-7.417 7.564-13.54v-.002a1.284 1.284 0 0 0-1.105-1.23c-2.829-.394-4.879-1.403-6.281-2.945a.65.65 0 0 0-.496-.21h-.045a.64.64 0 0 0-.495.21c-1.403 1.542-3.452 2.551-6.281 2.945a1.28 1.28 0 0 0-1.107 1.23v.001c-.189 6.124 2.182 10.728 7.566 13.541a.65.65 0 0 0 .297.073m2.682-11.576a3.85 3.85 0 0 0-2.869-1.28A3.86 3.86 0 0 0 17.83 22a3.86 3.86 0 0 0 3.857 3.858 3.86 3.86 0 0 0 3.563-5.338l.59-.494a.644.644 0 0 0-.828-.985zm-.365 1.987q.067.285.068.59a2.573 2.573 0 0 1-5.143 0 2.573 2.573 0 0 1 4.456-1.75l-1.696 1.425-.619-.705a.643.643 0 0 0-.966.848l1.034 1.178c.231.262.629.293.897.068z" clip-rule="evenodd"/></svg>
+                                <span class="phase">SECURITY</span>
+                            </div>
+                            <div class="head-bottom">
+                                <h3>Cybersecurity Companies</h3>
+                                <p>Security assessments, penetration testing, vulnerability scanning, application security audits.</p>
+                            </div>
+                        </div>
+                        <div class="neobank-provider-review">
+                            <div class="provider-neobank-category"><span> 68 Providers</span></div>
+                            <div class="review-neobank-category"><span>Avg 4.6</span></div>
+                        </div>
+                        <a href="{{url('/it-services/cyber-security')}}" target="_blank" title="Cybersecurity Companies" class="neobank-brs-provider">Browse Providers</a>
+                        <div class="neobank-provider-list">
+                            <h4>Top Providers</h4>
+                            <div class="provider-main-list">
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/palo-alto-networks.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://www.paloaltonetworks.com/industry/financial-services" class="company-name" target="_blank" rel="nofollow" title="Palo Alto Networks">Palo Alto Networks</a>
+                                        <div class="rating">
+                                            <span>4.6</span>
+                                            <span class="count">(78)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/crowdstrike.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://www.crowdstrike.com/en-us/solutions/financial-services/" class="company-name" target="_blank" rel="nofollow" title="Crowdstrike">Crowdstrike</a>
+                                        <div class="rating">
+                                            <span>4.0</span>
+                                            <span class="count">(4)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="provider">
+                                    <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/fortinet.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://www.fortinet.com/uk/solutions/industries/financial-services" class="company-name" target="_blank" rel="nofollow" title="Fortinet">Fortinet</a>
+                                        <div class="rating">
+                                            <span>4.3</span>
+                                            <span class="count">(27)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="neobank-category">
+                        <div class="category-head">
+                            <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" fill-rule="evenodd" d="m27.74 26.881-2.403-1.387a.98.98 0 0 0-1.338.359l-.095.164c-.24.416-.61.682-1.08.778a1.58 1.58 0 0 1-1.299-.292 21 21 0 0 1-2.222-1.934 21 21 0 0 1-1.934-2.222 1.58 1.58 0 0 1-.292-1.3c.096-.47.362-.838.778-1.079l.164-.094a.97.97 0 0 0 .456-.596.97.97 0 0 0-.097-.743l-1.387-2.402a.98.98 0 0 0-1.211-.42l-.03.011c-.472.181-1.77.655-2.12 1.004-1.032 1.033-.59 2.9-.13 4.088.807 2.081 2.337 4.084 3.904 5.652 1.568 1.567 3.57 3.097 5.652 3.904.722.28 1.534.5 2.313.5.653 0 1.302-.158 1.775-.63.333-.333.826-1.673 1.007-2.128l.012-.029a.97.97 0 0 0-.424-1.204M27 17.458a.57.57 0 0 1 .378.538v2.735h.107a.572.572 0 0 1 0 1.143h-.107v.633a.571.571 0 0 1-1.143 0v-.633h-2.15a.572.572 0 0 1-.441-.934l2.721-3.307a.57.57 0 0 1 .635-.175m-.765 3.273h-.94l.94-1.141zm-3.873-1.128q.157-.58-.184-.851a.98.98 0 0 0-1.004-.084c-.215.117-.306.314-.278.603a.57.57 0 1 1-1.138.11c-.072-.751.245-1.377.869-1.717a2.11 2.11 0 0 1 2.26.192c.594.47.805 1.216.577 2.048-.154.567-.69.984-1.255 1.426-.242.188-.499.389-.732.605h1.661a.571.571 0 0 1 0 1.143h-2.824a.57.57 0 0 1-.514-.82c.389-.802 1.119-1.371 1.705-1.83.358-.278.802-.625.857-.825m8.638.84a7.4 7.4 0 0 1-2.18 5.263.571.571 0 1 1-.808-.809 6.26 6.26 0 0 0 1.845-4.454c0-3.474-2.826-6.3-6.3-6.3a6.26 6.26 0 0 0-4.454 1.845.572.572 0 0 1-.809-.808A7.4 7.4 0 0 1 23.557 13C27.66 13 31 16.339 31 20.443" clip-rule="evenodd"/></svg>
-                                <span class="phase">OPS</span>
+                                <span class="phase">GROWTH</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>Customer service software</h3>
-                                <p>24/7 ticket support, dispute handling, verification operations, live chat, multilingual support.</p>
+                                <p>24/7 ticket management, dispute handling, verification workflows, live chat tools, multilingual support.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -1227,11 +1228,11 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" fill-rule="evenodd" d="M15.186 13.01a2.2 2.2 0 0 0-1.063.298 2.26 2.26 0 0 0-.824 3.075 2.26 2.26 0 0 0 3.076.824 2.26 2.26 0 0 0 .824-3.076 2.26 2.26 0 0 0-2.013-1.122M18.783 19.434A5.793 5.793 0 0 0 13 25.217c0 1.793.822 3.4 2.11 4.462.079.122.2.217.347.263A5.75 5.75 0 0 0 18.783 31c1.289 0 2.48-.425 3.444-1.142a.6.6 0 0 0 .145-.113 5.78 5.78 0 0 0 2.194-4.528 5.793 5.793 0 0 0-5.783-5.783m0 1.285a4.49 4.49 0 0 1 4.498 4.498 4.48 4.48 0 0 1-1.116 2.969 3.88 3.88 0 0 0-1.742-1.64c.567-.472.93-1.182.93-1.972a2.58 2.58 0 0 0-2.57-2.57 2.58 2.58 0 0 0-2.57 2.57c0 .79.363 1.5.93 1.973a3.88 3.88 0 0 0-1.74 1.64 4.48 4.48 0 0 1-1.118-2.97 4.49 4.49 0 0 1 4.498-4.498M28.022 13a2.86 2.86 0 0 0-1.367.385 2.905 2.905 0 0 0-1.059 3.954 2.904 2.904 0 0 0 3.953 1.06 2.904 2.904 0 0 0 1.06-3.954 2.91 2.91 0 0 0-2.587-1.444M28.679 26.502a2.2 2.2 0 0 0-1.063.298 2.26 2.26 0 0 0-.825 3.076 2.26 2.26 0 0 0 3.076.824 2.26 2.26 0 0 0 .825-3.075 2.26 2.26 0 0 0-2.014-1.123" clip-rule="evenodd"/><path fill="#fff" fill-rule="evenodd" d="M16.112 16.223a.643.643 0 0 0-.835.844l1.432 3.397a.642.642 0 1 0 1.185-.5l-1.433-3.396a.64.64 0 0 0-.35-.346M23.887 26.822a.642.642 0 1 0-.286 1.254l3.464.789a.643.643 0 0 0 .286-1.253zM25.99 17.076 21.87 20.9a.642.642 0 0 0 .66 1.074.6.6 0 0 0 .214-.131l4.12-3.824a.642.642 0 1 0-.874-.943M28.679 20.737a2.2 2.2 0 0 0-1.063.299 2.26 2.26 0 0 0-.825 3.074 2.26 2.26 0 0 0 3.076.825 2.26 2.26 0 0 0 .823-3.076 2.26 2.26 0 0 0-2.011-1.122" clip-rule="evenodd"/><path fill="#fff" fill-rule="evenodd" d="m26.902 22.786-3.209.57a.642.642 0 0 0 .225 1.265l3.208-.569a.642.642 0 0 0 .256-1.16.64.64 0 0 0-.48-.106" clip-rule="evenodd"/></svg>
-                                <span class="phase">OPS</span>
+                                <span class="phase">GROWTH</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>Affiliate Software</h3>
-                                <p>Affiliate portal, attribution tracking, commission management, fraud controls, reporting.</p>
+                                <p>Affiliate portals, referral tracking, attribution logic, commission management, partner reporting.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -1285,11 +1286,11 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M28.923 13.923H15.077A2.077 2.077 0 0 0 13 16v9.23a2.077 2.077 0 0 0 2.077 2.078h3.461v1.384h-1.153a.692.692 0 1 0 0 1.385h9.23a.692.692 0 1 0 0-1.385h-1.153v-1.384h3.461A2.077 2.077 0 0 0 31 25.23V16a2.077 2.077 0 0 0-2.077-2.077M16.535 22.23h1.542a.693.693 0 0 1 0 1.384h-1.542a1.46 1.46 0 0 1-1.458-1.458v-3.083a1.46 1.46 0 0 1 1.458-1.459h1.542a.693.693 0 0 1 0 1.385h-1.542a.08.08 0 0 0-.073.074v3.083a.084.084 0 0 0 .073.073m6.831.156a.692.692 0 0 1-.443 1.228.72.72 0 0 1-.443-.157l-1.634-1.366v.83a.692.692 0 0 1-1.384 0v-4.614a.7.7 0 0 1 .692-.693h1.394a1.955 1.955 0 0 1 2.067 1.846 1.9 1.9 0 0 1-1.606 1.847zm5.539.536a.692.692 0 0 1-1.367 0v-2.419l-.36.508a.71.71 0 0 1-1.126 0l-.36-.508v2.419a.692.692 0 1 1-1.384 0v-4.615a.683.683 0 0 1 1.255-.398l1.052 1.496 1.053-1.495a.683.683 0 0 1 1.255.396zM22.23 19.47c0 .212-.277.452-.683.452h-.702V19h.702c.452 0 .683.23.683.47"/></svg>
-                                <span class="phase">OPS</span>
+                                <span class="phase">GROWTH</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>iGaming CRM Platforms</h3>
-                                <p>Bonus campaigns, player journeys, VIP management, email/SMS/push messaging, player segmentation.</p>
+                                <p>Player segmentation, lifecycle campaigns, bonus automation, VIP management, engagement analytics.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
@@ -1343,11 +1344,11 @@
                         <div class="category-head">
                             <div class="head-top">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" fill-rule="evenodd" d="m19.172 27.26 1.74 2.347a.53.53 0 0 1-.062.695l-.598.564a.47.47 0 0 1-.38.132.48.48 0 0 1-.35-.2l-1.928-2.592zm9.544-6.024h1.772c.283 0 .513-.24.512-.534a.525.525 0 0 0-.515-.532h-1.772a.524.524 0 0 0-.512.534c0 .294.232.532.515.532m-2.103-4.843.886-1.592a.545.545 0 0 0-.187-.729.503.503 0 0 0-.702.193l-.886 1.593a.545.545 0 0 0 .187.729c.245.147.56.061.702-.194m2.05 1.909 1.454-.872a.547.547 0 0 0 .19-.732.506.506 0 0 0-.706-.197l-1.455.872a.547.547 0 0 0-.189.732.506.506 0 0 0 .706.197M26.375 20.7l1.716 3.085c.322.58.129 1.327-.43 1.661a1.15 1.15 0 0 1-1.53-.334c-1.899-.3-4.373.022-6.833 1.018l-2.365-4.252c2.061-1.712 3.572-3.764 4.271-5.621-.246-.562-.044-1.242.481-1.556a1.15 1.15 0 0 1 1.6.445l1.716 3.085q.073-.06.156-.109c.663-.397 1.51-.161 1.893.527s.156 1.568-.507 1.965a1.4 1.4 0 0 1-.168.086m-7.672 5.88-2.478-4.456-1.97 1.18c-1.197.718-1.611 2.322-.92 3.565s2.236 1.672 3.433.954l1.97-1.18z" clip-rule="evenodd"/></svg>
-                                <span class="phase">OPS</span>
+                                <span class="phase">GROWTH</span>
                             </div>
                             <div class="head-bottom">
                                 <h3>Marketing Automation Software</h3>
-                                <p>Bonus campaigns, player journeys, VIP management, email/SMS/push messaging, player segmentation.</p>
+                                <p>Campaign orchestration, email/SMS/push automation, customer journeys, segmentation, marketing analytics.</p>
                             </div>
                         </div>
                         <div class="neobank-provider-review">
