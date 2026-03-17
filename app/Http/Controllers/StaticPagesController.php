@@ -120,13 +120,21 @@ class StaticPagesController extends Controller
         return view('static-pages.scheduling-thank-you');
     }
 
-    public function neobank($solutionSlug)
+    public function solutions($solutionSlug)
     {
-        return view('static-pages.neobank');
-    }
+       $views = [
+            'neobank-development' => 'static-pages.neobank',
+            'igaming-casino-platforms' => 'static-pages.gaming'
+        ];
 
-    public function gaming()
-    {
-        return view('static-pages.gaming');
+        if (!isset($views[$solutionSlug])) {
+            abort(404);
+        }
+
+        $meta = __('meta.StaticPagesController.solutions.' . $solutionSlug);
+        $this->set('metaTitle',$meta['title']);
+        $this->set('metaDescription',$meta['description']);
+        return view($views[$solutionSlug]);
+        
     }
 }

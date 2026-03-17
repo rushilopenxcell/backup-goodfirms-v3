@@ -23,6 +23,7 @@
             if(!empty($faqQuestions) && !empty($faqAnswers))
                 $isFaqs = true;
         }
+        $isBuyersGuide = false;
     @endphp
 
     @if(!empty( $menu['description'] ) && (isset($listingType) && $listingType !== 'industryListing'))

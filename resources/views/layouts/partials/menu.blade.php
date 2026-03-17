@@ -14,14 +14,14 @@
                         @endif
                         @if(isset($isEnableServiceCategoryMenu) && $isEnableServiceCategoryMenu === true)
                             <li class="navbar-nav-li">
-                                <button type="button" class="navbar-nav-button">Find Services</button>
+                                <button type="button" class="navbar-nav-button">Find By Services</button>
                                 <div class="allMenu fullWidthMenu">
                                     @include('layouts.partials.service-menu')
                                 </div>
                             </li>
                         @else
                             <li class="navbar-nav-li" data-list="menu_list">
-                                <button type="button" class="menu-request navbar-nav-button" data-request="/menu?v=main&t=service">Find Services</button>
+                                <button type="button" class="menu-request navbar-nav-button" data-request="/menu?v=main&t=service">Find By Services</button>
                                 <div class="allMenu fullWidthMenu"></div>
                             </li>
                         @endif
@@ -38,6 +38,13 @@
 {{--                                <div class="allMenu softwareMenu"></div>--}}
 {{--                            </li>--}}
 {{--                        @endif--}}
+
+                            <li class="navbar-nav-li">
+                                <button type="button" class="navbar-nav-button">Find By Solutions</button>
+                                <div class="allMenu fullWidthMenu">
+                                    @include('layouts.partials.solutions-menu')
+                                </div>
+                            </li>
                             <li class="navbar-nav-li">
                                 <button type="button" class="navbar-nav-button">Resources</button>
                                 <div class="allMenu otherMenu">
