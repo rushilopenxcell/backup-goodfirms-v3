@@ -7,7 +7,7 @@
                 <div class="headline-wrapper">
                     <div class="headline-overview">
                         <div class="headline-head">
-                            <h1 class="header-main-title">Neobank Development <span>Complete Vendor Recipe</span></h1>
+                            <h1 class="header-main-title" title="Neobank">Neobank Development <span>Complete Vendor Recipe</span></h1>
                             <div class="sponsorship-information">
                                 <p>Bring structure and clarity to your neobank development decisions. Explore organized vendor categories, credible market insights, and real-world evaluations on Goodfirms. We help your businesses navigate complexity, assess options objectively, and move forward with the right development partners.</p>
                             </div>
@@ -94,7 +94,7 @@
                                             <img src="https://assets.goodfirms.co/static/img/mbanq.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                         </div>
                                         <div class="provider-details">
-                                            <a href="https://www.mbanq.com/regulatory-as-a-service/" target="_blank" rel="nofollow" title="Metricstream" class="company-name">Mbanq</a>
+                                            <a href="https://www.mbanq.com/regulatory-as-a-service/" target="_blank" rel="nofollow" title="Mbanq" class="company-name">Mbanq</a>
                                             <div class="rating">
                                                 <span>4.0</span>
                                                 <span class="count">(4)</span>
@@ -335,7 +335,7 @@
                                             <img src="https://assets.goodfirms.co/static/img/worldpay.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                         </div>
                                         <div class="provider-details">
-                                            <a href="https://www.worldpay.com/en" class="company-name" target="_blank" rel="nofollow" title="Stripe">WorldPay</a>
+                                            <a href="https://www.worldpay.com/en" class="company-name" target="_blank" rel="nofollow" title="WorldPay">WorldPay</a>
                                             <div class="rating">
                                                 <span>4.3</span>
                                                 <span class="count">(5)</span>
@@ -520,7 +520,7 @@
                                             <img src="https://assets.goodfirms.co/static/img/sardine.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                         </div>
                                         <div class="provider-details">
-                                            <a href="https://www.sardine.ai/" class="company-name" target="_blank" rel="nofollow" title="Nice Actimize">Sardine</a>
+                                            <a href="https://www.sardine.ai/" class="company-name" target="_blank" rel="nofollow" title="Sardine">Sardine</a>
                                             <div class="rating">
                                                 <span>4.4</span>
                                                 <span class="count">(27)</span>
@@ -532,7 +532,7 @@
                                             <img src="https://assets.goodfirms.co/static/img/feedzai.jpg" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                         </div>
                                         <div class="provider-details">
-                                            <a href="https://www.feedzai.com/" class="company-name" target="_blank" rel="nofollow" title="Unit21">Feedzai</a>
+                                            <a href="https://www.feedzai.com/" class="company-name" target="_blank" rel="nofollow" title="Feedzai">Feedzai</a>
                                             <div class="rating">
                                                 <span>4.7</span>
                                                 <span class="count">(3)</span>

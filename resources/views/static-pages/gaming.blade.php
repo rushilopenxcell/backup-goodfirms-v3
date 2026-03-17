@@ -6,14 +6,14 @@
             <div class="headline-wrapper">
                 <div class="headline-overview">
                     <div class="headline-head">
-                        <h1 class="header-main-title">iGaming & Casino Platform Recipe<span>(Fiat + Crypto)</span></h1>
+                        <h1 class="header-main-title" title="iGaming & Casino">iGaming & Casino Platform Recipe<span>(Fiat + Crypto)</span></h1>
                         <div class="sponsorship-information">
                             <p>Choose your modules, shortlist vendors, and launch your iGaming and Casino platform with our curated tech stack guide.</p>
                         </div>
                     </div>
                     <div class="banner-button">
                         {{-- <a id="types-of-profiles" href="javascript:;" class="link-button primary-link ">Browse Recipe Categories</a> --}}
-                        <a data-event="schedule_call_sponsors_page" href="{{route('help-center')}}" target="_blank" title="Get Personalized Stack" class="link-button white-link trackProClick">Get Vendor Shortlist</a>
+                        <a data-event="schedule_call_sponsors_page" href="{{route('help-center')}}" target="_blank" title="Get Vendor Stack" class="link-button white-link trackProClick get-personalized-tracking">Get Vendor Shortlist</a>
                     </div>
                 </div>
                 <div class="headline-brand">
@@ -250,7 +250,7 @@
                             <div class="provider-neobank-category"><span> 23 Providers</span></div>
                             <div class="review-neobank-category"><span>Avg 4.4</span></div>
                         </div>
-                        <a href="{{url('/aml-software/'). '/'}}" target="_blank" title="AML Screening & Transaction Monitoring" class="neobank-brs-provider">Browse Providers</a>
+                        <a href="{{url('/aml-software/'). '/'}}" target="_blank" title="AML Software" class="neobank-brs-provider">Browse Providers</a>
                         <div class="neobank-provider-list">
                             <h4>Top Providers</h4>
                             <div class="provider-main-list">
@@ -388,7 +388,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/vixio.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://www.vixio.com/gambling-industry" class="company-name" target="_blank" rel="nofollow" title="Adyen">Vixio</a>
+                                        <a href="https://www.vixio.com/gambling-industry" class="company-name" target="_blank" rel="nofollow" title="Vixio">Vixio</a>
                                         <div class="rating">
                                             <span>5.0</span>
                                             <span class="count">(3)</span>
@@ -483,7 +483,7 @@
                             <div class="provider-neobank-category"><span>20 Providers</span></div>
                             <div class="review-neobank-category"><span>Avg 5.0</span></div>
                         </div>
-                        <a href="{{url('/player-account-management-software').'/'}}" target="_blank" title="KYC/ KYB Platforms" class="neobank-brs-provider">Browse Providers</a>
+                        <a href="{{url('/player-account-management-software').'/'}}" target="_blank" title="Player Account Management" class="neobank-brs-provider">Browse Providers</a>
                         <div class="neobank-provider-list">
                             <h4>Top Providers</h4>
                             <div class="provider-main-list">
@@ -621,7 +621,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/fazi.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://fazicompany.com/" class="company-name" target="_blank" rel="nofollow" title="Netguru">Fazi</a>
+                                        <a href="https://fazicompany.com/" class="company-name" target="_blank" rel="nofollow" title="Fazi">Fazi</a>
                                         <div class="rating">
                                             <span>4.7</span>
                                             <span class="count">(58)</span>
@@ -633,7 +633,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/dashdevs-llc.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://evoplay.games/" class="company-name" target="_blank" rel="nofollow" title="Dashdevs LLC">Evoplay</a>
+                                        <a href="https://evoplay.games/" class="company-name" target="_blank" rel="nofollow" title="Evoplay">Evoplay</a>
                                         <div class="rating">
                                             <span>4.5</span>
                                             <span class="count">(8)</span>
@@ -643,64 +643,6 @@
                             </div>
                         </div>
                     </div>
-                    {{-- <div class="neobank-category">
-                        <div class="category-head">
-                            <div class="head-top">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="none"><rect width="44" height="44" fill="#444B55" rx="6"/><path fill="#fff" d="M31.162 25.706h-.353v-8.47a2.473 2.473 0 0 0-2.47-2.47H16.692a2.473 2.473 0 0 0-2.47 2.47v8.47h-.353a.353.353 0 0 0-.316.51l1.12 2.239c.24.481.724.78 1.262.78h13.161c.538 0 1.022-.299 1.263-.78l1.119-2.238a.353.353 0 0 0-.316-.511m-6.1 0a.35.35 0 0 0-.307.178l-.503.88h-3.473l-.503-.88a.35.35 0 0 0-.306-.178h-3.63v-8.117c0-.39.316-.706.705-.706h10.941c.39 0 .706.316.706.706v8.117zm4.666 2.433a.7.7 0 0 1-.632.39H15.935a.7.7 0 0 1-.631-.39l-.864-1.727h5.325l.503.88c.063.11.18.178.306.178h3.883a.35.35 0 0 0 .306-.177l.503-.881h5.325z"/><path fill="#fff" d="M25.258 18.726a3.887 3.887 0 0 0-5.49 0 3.887 3.887 0 0 0 0 5.49 3.887 3.887 0 0 0 5.49 0 3.887 3.887 0 0 0 0-5.49m-.264 4.727-.755-.755c.188-.266.309-.565.36-.874h1.069a3.16 3.16 0 0 1-.674 1.63m-5.636-1.63h1.068c.052.31.172.61.361.875l-.755.755a3.16 3.16 0 0 1-.674-1.63m.674-2.334.755.755a2.1 2.1 0 0 0-.36.874h-1.069a3.16 3.16 0 0 1 .674-1.63m1.483 2.98a1.413 1.413 0 0 1 0-1.996c.55-.55 1.446-.55 1.996 0s.55 1.446 0 1.996-1.446.55-1.996 0m2.224-2.724a2.1 2.1 0 0 0-.873-.36v-1.069a3.16 3.16 0 0 1 1.63.674zm-1.579-.36a2.1 2.1 0 0 0-.874.36l-.755-.756a3.16 3.16 0 0 1 1.63-.673zm-.874 3.812c.266.189.565.309.874.36v1.069a3.16 3.16 0 0 1-1.63-.674zm1.58.36c.309-.051.608-.171.874-.36l.755.755a3.16 3.16 0 0 1-1.63.673zm1.734-2.439a2.1 2.1 0 0 0-.361-.874l.755-.755a3.16 3.16 0 0 1 .674 1.629z"/></svg>
-                                <span class="phase">CONTENT</span>
-                            </div>
-                            <div class="head-bottom">
-                                <h3>Live Dealer Provider Integration</h3>
-                                <p>Live dealers, video streaming, bet settlement, table limits, multi-language support.</p>
-                            </div>
-                        </div>
-                        <div class="neobank-provider-review">
-                            <div class="provider-neobank-category"><span> 1153 Providers</span></div>
-                            <div class="review-neobank-category"><span>Avg 3.6</span></div>
-                        </div>
-                        <a href="{{url('/directory/focus/top-software-development-companies/api')}}" target="_blank" title="Backend/API + Integrations" class="neobank-brs-provider">Browse Providers</a>
-                        <div class="neobank-provider-list">
-                            <h4>Top Providers</h4>
-                            <div class="provider-main-list">
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/virtusa.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://www.virtusa.com/services/engineer-automate/application-engineering/api-microservices" class="company-name" target="_blank" rel="nofollow" title="Virtusa">Virtusa</a>
-                                        <div class="rating">
-                                            <span>3.6</span>
-                                            <span class="count">(9)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/aspire-systems.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://www.aspiresys.com/banking-financial-services/digital-solutions" class="company-name" target="_blank" rel="nofollow" title="Aspire Systems">Aspire Systems</a>
-                                        <div class="rating">
-                                            <span>4.2</span>
-                                            <span class="count">(633)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/praxent.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://info.praxent.com/fintech" class="company-name" target="_blank" rel="nofollow" title="Praxent">Praxent</a>
-                                        <div class="rating">
-                                            <span>5.0</span>
-                                            <span class="count">(5)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
                     <div class="neobank-category">
                         <div class="category-head">
                             <div class="head-top">
@@ -911,7 +853,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/solulab.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://www.solulab.com" class="company-name" target="_blank" rel="nofollow" title="NoGood">Solulab</a>
+                                        <a href="https://www.solulab.com" class="company-name" target="_blank" rel="nofollow" title="Solulab">Solulab</a>
                                         <div class="rating">
                                             <span>3.9</span>
                                             <span class="count">(94)</span>
@@ -923,7 +865,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/appwrk.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://appwrk.com/" class="company-name" target="_blank" rel="nofollow" title="Growth Gorilla">Appwrk</a>
+                                        <a href="https://appwrk.com/" class="company-name" target="_blank" rel="nofollow" title="Appwrk">Appwrk</a>
                                         <div class="rating">
                                             <span>4.3</span>
                                             <span class="count">(86)</span>
@@ -1015,7 +957,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/sardine.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://www.sardine.ai/" class="company-name" target="_blank" rel="nofollow" title="Nice Actimize">Sardine</a>
+                                        <a href="https://www.sardine.ai/" class="company-name" target="_blank" rel="nofollow" title="Sardine">Sardine</a>
                                         <div class="rating">
                                             <span>4.4</span>
                                             <span class="count">(27)</span>
@@ -1027,7 +969,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/feedzai.jpg" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://www.feedzai.com/" class="company-name" target="_blank" rel="nofollow" title="Unit21">Feedzai</a>
+                                        <a href="https://www.feedzai.com/" class="company-name" target="_blank" rel="nofollow" title="Feedzai">Feedzai</a>
                                         <div class="rating">
                                             <span>4.7</span>
                                             <span class="count">(3)</span>
@@ -1181,7 +1123,7 @@
                             <div class="provider-neobank-category"><span> 68 Providers</span></div>
                             <div class="review-neobank-category"><span>Avg 5.0</span></div>
                         </div>
-                        <a href="{{url('/customer-service-software').'/'}}" target="_blank" title="Fintech CyberSecurity" class="neobank-brs-provider">Browse Providers</a>
+                        <a href="{{url('/customer-service-software').'/'}}" target="_blank" title="Customer Service Software" class="neobank-brs-provider">Browse Providers</a>
                         <div class="neobank-provider-list">
                             <h4>Top Providers</h4>
                             <div class="provider-main-list">
@@ -1202,7 +1144,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/kapture-crm.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://www.kapture.cx/" class="company-name" target="_blank" rel="nofollow" title="Crowdstrike">Kapture CRM</a>
+                                        <a href="https://www.kapture.cx/" class="company-name" target="_blank" rel="nofollow" title="Kapture CRM">Kapture CRM</a>
                                         <div class="rating">
                                             <span>5.0</span>
                                             <span class="count">(6)</span>
@@ -1248,7 +1190,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/reditus.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://www.getreditus.com/" class="company-name" target="_blank" rel="nofollow" title="Fintech Digital">Reditus</a>
+                                        <a href="https://www.getreditus.com/" class="company-name" target="_blank" rel="nofollow" title="Reditus">Reditus</a>
                                         <div class="rating">
                                             <span>5.0</span>
                                             <span class="count">(1)</span>
@@ -1260,7 +1202,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/post-affiliate-pro.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://www.postaffiliatepro.com/" class="company-name" target="_blank" rel="nofollow" title="NoGood">Post Affiliate Pro</a>
+                                        <a href="https://www.postaffiliatepro.com/" class="company-name" target="_blank" rel="nofollow" title="Post Affiliate Pro">Post Affiliate Pro</a>
                                         <div class="rating">
                                             <span>4.8</span>
                                             <span class="count">(14)</span>
@@ -1330,7 +1272,7 @@
                                         <img src="https://assets.goodfirms.co/static/img/smartico.ai.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
-                                        <a href="https://www.smartico.ai/" class="company-name" target="_blank" rel="nofollow" title="Payreto">Smartico.ai</a>
+                                        <a href="https://www.smartico.ai/" class="company-name" target="_blank" rel="nofollow" title="Smartico.ai">Smartico.ai</a>
                                         <div class="rating">
                                             <span>5.0</span>
                                             <span class="count">(5)</span>
@@ -1404,7 +1346,7 @@
                         <h3>Need a Personalized Vendor Shortlist?</h3>
                         <p>Get matched with verified vendors based on your specific requirements: Platforms type (casion/sportsbook), payment model (fiat/crypto/hybrid), target jurisdictions, and budget.</p>
                     </div>
-                    <a class="link-button" href="{{route('help-center')}}" target="_blank" title="Get Personalized Stack" >Get Personalized Stack</a>
+                    <a class="link-button footer-get-personalized-tracking" href="{{route('help-center')}}" target="_blank" title="Get Personalized Stack" >Get Personalized Stack</a>
                 </div>
             </div>
         </div>
