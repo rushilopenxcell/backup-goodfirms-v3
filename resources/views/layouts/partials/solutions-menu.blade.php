@@ -3,7 +3,7 @@
         <div class="category-solution">
             <a href="{{url('/solutions/neobank-development')}}" class="solution-menu">
                 <div class="title-desc">
-                    <h4>Neobank Development Recipe</h4>
+                    <h4>Neobank Development</h4>
                     <p>14 Tech Stack Categories with Leading Vendors</p>
                 </div>
             </a>
@@ -13,7 +13,7 @@
         <div class="category-solution">
             <a href="{{url('/solutions/igaming-casino-platforms')}}" class="solution-menu">
                 <div class="title-desc">
-                    <h4>iGaming & Casino Platform Recipe</h4>
+                    <h4>iGaming & Casino Platform</h4>
                     <p>21 Tech Stack Categories with Leading Vendors</p>
                 </div>
             </a>
