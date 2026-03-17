@@ -11,16 +11,6 @@
     </li>
     <li class="category-menu">
         <div class="category-solution">
-            <a href="javascript:void(0);" class="solution-menu">
-                <div class="title-desc">
-                    <h4>eCommerce Marketplace</h4>
-                    <span class="coming-soon">Coming soon</span>
-                </div>
-            </a>
-        </div>
-    </li>
-    <li class="category-menu">
-        <div class="category-solution">
             <a href="{{url('/solutions/igaming-casino-platforms')}}" class="solution-menu">
                 <div class="title-desc">
                     <h4>iGaming & Casino Platform Recipe</h4>
@@ -29,9 +19,20 @@
             </a>
         </div>
     </li>
-    <li class="category-menu">
+    <li class="category-menu disabled">
         <div class="category-solution">
-            <a href="javascript:void(0);" class="solution-menu">
+            <a href="javascript:void(0);" class="solution-menu disabled">
+                <div class="title-desc">
+                    <h4>eCommerce Marketplace</h4>
+                    <span class="coming-soon">Coming soon</span>
+                </div>
+            </a>
+        </div>
+    </li>
+    
+    <li class="category-menu disabled">
+        <div class="category-solution">
+            <a href="javascript:void(0);" class="solution-menu disabled">
                 <div class="title-desc">
                     <h4>Prediction Marketplace</h4>
                    <span class="coming-soon">Coming soon</span>
@@ -39,7 +40,7 @@
             </a>
         </div>
     </li>
-    <li class="category-menu">
+    <li class="category-menu disabled">
         <div class="category-solution">
             <a href="javascript:void(0);" class="solution-menu">
                 <div class="title-desc">

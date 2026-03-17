@@ -86,8 +86,8 @@
                         <div class="list-title">For User</div>
                         <ul class="no-padding">
                             <li><a href="{{ route('static.research-methodology') }}">Research Methodology</a></li>
-                            <li><a href="{{ route('serviceDirectory') }}">Find Services</a></li>
-                            <li><a href="{{ route('softwareDirectory') }}">Find Software</a></li>
+                            <li><a href="{{ route('serviceDirectory') }}">Find By Services</a></li>
+                            <li><a href="{{ route('softwareDirectory') }}">Find By Software</a></li>
                             <li><a href="{{ route('research') }}">Insights</a></li>
                             @if(isGuestOrUserLoggedIn())
                                 <li><a class="footer-write-review" href="{{ route('writeReview') }}">Write a Review</a></li>

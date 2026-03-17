@@ -1173,7 +1173,7 @@
                                 <span class="phase">GROWTH</span>
                             </div>
                             <div class="head-bottom">
-                                <h3>Customer service software</h3>
+                                <h3>Customer Service Software</h3>
                                 <p>24/7 ticket management, dispute handling, verification workflows, live chat tools, multilingual support.</p>
                             </div>
                         </div>

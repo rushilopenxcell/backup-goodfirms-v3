@@ -28,6 +28,7 @@
             if(!empty($faqQuestions) && !empty($faqAnswers))
                 $isFaqs = true;
         }
+        $isBuyersGuide = false;
     @endphp
 
     @if($isBuyersGuide === true)
