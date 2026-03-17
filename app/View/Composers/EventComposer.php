@@ -1057,30 +1057,33 @@ class EventComposer
                         });
                     });";
             }
-            else if ($controller === 'StaticPagesController' && $action === 'neobank') {
+            else if ($controller === 'StaticPagesController' && $action === 'solutions') {
                 $pageViseEvent = "
                     $(document).on('click', 'a.get-personalized-tracking', function () {
-                        gtag('event', 'Neobank - Get Personalized Stack', {
-                            'event_category': 'Neobank - Get Personalized Stack',
-                            'event_label': 'Neobank - Get Personalized Stack',
+                        gtag('event', $('.header-main-title').attr('title') + ' - ' + $(this).attr('title'), {
+                            'event_category': $('.header-main-title').attr('title') + ' - ' + $(this).attr('title'),
+                            'event_label': $('.header-main-title').attr('title') + ' - ' + $(this).attr('title')
                         });
                     });
+
                     $(document).on('click', 'a.neobank-brs-provider', function () {
-                        gtag('event', 'Neobank - Categories', {
-                            'event_category': 'Neobank - Categories',
-                            'event_label': $(this).attr('title'),
+                        gtag('event', $('.header-main-title').attr('title') + ' - Categories', {
+                            'event_category': $('.header-main-title').attr('title') + ' - Categories',
+                            'event_label': $(this).attr('title')
                         });
                     });
+
                     $(document).on('click', 'a.company-name', function () {
-                        gtag('event', 'Neobank - Company Name', {
-                            'event_category': 'Neobank - Company Name',
-                            'event_label': $(this).attr('title'),
+                        gtag('event', $('.header-main-title').attr('title') + ' - Company Name', {
+                            'event_category': $('.header-main-title').attr('title') + ' - Company Name',
+                            'event_label': $(this).attr('title')
                         });
                     });
+
                     $(document).on('click', 'a.footer-get-personalized-tracking', function () {
-                        gtag('event', 'Neobank Footer - Get Personalized Stack', {
-                            'event_category': 'Neobank Footer - Get Personalized Stack',
-                            'event_label': 'Neobank Footer - Get Personalized Stack',
+                        gtag('event', $('.header-main-title').attr('title') + ' Footer - Get Personalized Stack', {
+                            'event_category': $('.header-main-title').attr('title') + ' Footer - Get Personalized Stack',
+                            'event_label': $('.header-main-title').attr('title') + ' Footer - Get Personalized Stack'
                         });
                     });";
             }
