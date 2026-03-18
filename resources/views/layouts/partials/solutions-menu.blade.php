@@ -3,8 +3,8 @@
         <div class="category-solution">
             <a href="{{url('/solutions/neobank-development')}}" class="solution-menu">
                 <div class="title-desc">
-                    <h4>Neobank Development</h4>
-                    <p>14 Tech Stack Categories with Leading Vendors</p>
+                    <span class="title-text">Neobank Development</span>
+                    <span>14 Tech Stack Categories with Leading Vendors</span>
                 </div>
             </a>
         </div>
@@ -13,17 +13,17 @@
         <div class="category-solution">
             <a href="{{url('/solutions/igaming-casino-platforms')}}" class="solution-menu">
                 <div class="title-desc">
-                    <h4>iGaming & Casino Platform</h4>
-                    <p>21 Tech Stack Categories with Leading Vendors</p>
+                    <span class="title-text">iGaming & Casino Platform</span>
+                    <span>21 Tech Stack Categories with Leading Vendors</span>
                 </div>
             </a>
         </div>
     </li>
     <li class="category-menu disabled">
         <div class="category-solution">
-            <a href="javascript:void(0);" class="solution-menu disabled">
+            <a href="#" class="solution-menu disabled" onclick="return false;">
                 <div class="title-desc">
-                    <h4>eCommerce Marketplace</h4>
+                    <span class="title-text">eCommerce Marketplace</span>
                     <span class="coming-soon">Coming soon</span>
                 </div>
             </a>
@@ -32,9 +32,9 @@
     
     <li class="category-menu disabled">
         <div class="category-solution">
-            <a href="javascript:void(0);" class="solution-menu disabled">
+            <a href="#" class="solution-menu disabled" onclick="return false;">
                 <div class="title-desc">
-                    <h4>Prediction Marketplace</h4>
+                    <span class="title-text">Prediction Marketplace</span>
                    <span class="coming-soon">Coming soon</span>
                 </div>
             </a>
@@ -42,9 +42,9 @@
     </li>
     <li class="category-menu disabled">
         <div class="category-solution">
-            <a href="javascript:void(0);" class="solution-menu">
+            <a href="#" class="solution-menu" onclick="return false;">
                 <div class="title-desc">
-                    <h4>Cryptocurrency Exchange Recipe</h4>
+                    <span class="title-text">Cryptocurrency Exchange Recipe</span>
                     <span class="coming-soon">Coming soon</span>
                 </div>
             </a>
