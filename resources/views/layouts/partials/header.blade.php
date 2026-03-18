@@ -35,7 +35,7 @@
                 <div class="search-signIn-wrapper align-center flex {{$shortSearch}}">
                     <div class="signIn-wrapper">
                         <a class="singIn-link review-link" href="{{ route('writeReview') }}">Write a Review</a>
-                        <a class="singIn-link post-link" href="{{ route('companyRecommendation') }}">Post a Project</a>
+                        {{-- <a class="singIn-link post-link" href="{{ route('companyRecommendation') }}">Post a Project</a> --}}
                         @if(!CheckSSO::checkAnyGuardLogin())
                             <a class="singIn-link" href="{{ config('global.USER_LOGIN_URL', 'http://account.goodfirms.local/users/login')}}">Sign In</a>
                             <a class="link-button get-stared-link" href="{{ route('static.get-listed') }}">Get Listed</a>
