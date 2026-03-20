@@ -59,6 +59,10 @@
                                             value="$200000+" {{ old('cost', $review->cost ?? "") == "$200000+" ? 'selected' : ''}}>
                                             $200000+
                                         </option>
+                                        <option
+                                            value="confidential" {{ old('cost', $review->cost ?? "") == "confidential" ? 'selected' : ''}}>
+                                            Confidential
+                                        </option>
                                     </select>
                                     @error('cost')
                                     <label for="cost" class="error">{{ $message }}</label>
