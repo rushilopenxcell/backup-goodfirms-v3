@@ -1059,7 +1059,7 @@
                             <div class="main-overview-step">
                                 <div class="overview-step">
                                     <div class="step-number">
-                                        <span class="step">3</span>
+                                        <span class="step">4</span>
                                     </div>
                                     <div class="step-details">
                                         <div class="step-intro">
