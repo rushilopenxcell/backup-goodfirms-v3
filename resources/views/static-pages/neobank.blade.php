@@ -1796,6 +1796,217 @@
                 </div>
             </div>
         </section>
+        <section class="faq-section-main">
+            <div class="container">
+                <div class="faq-wrapper">
+                   <div class="faq-head">
+                        <h2 class="section-title">Frequently asked questions</h2>
+                    </div>
+                    <div class="faq-questions-group">
+                        <div class="faq-question">
+                            <details class="faq-expandable-details" open>
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">What is neobank development?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">Neobank development is to create a digital-only banking platform that operates fully online via mobile apps and web platforms. Businesses partner with neobank development companies to build secure, scalable mobile and web apps that support a range of banking functions, including payment processing, customer onboarding, card management, and financial service integrations.</div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">How do companies build a neobank platform?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">Companies build a neobank platform using a structured approach that includes target identification, licensing decision, core banking integration, UI/UX design, app and web development, testing, and deployment. Many fintech startups partner with neobank platform development companies to avail complete neobank development services and digital banking platform solutions.</div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">How can a startup launch a digital bank?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">To launch a digital bank, a fintech startup must first have a clear understanding of its business model. As in whether they’ll deliver financial services through an app/web, the required licensing model, APIs, and the revenue model. Plus, they need to obtain regulatory approvals and partner with licensed banks or Banking-as-a-Service providers to offer banking solutions. Many fintech startups rely on neobank solution providers or digital bank development services to build scalable and compliant digital banking platforms.</div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">What technologies are used in the neobank technology stack?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">A neobank technology stack comprises 14 different vendor categories, starting with Licensing & Regulatory Advisory, BIN Sponsor Partners, BaaS Platform Providers, Card Issuing Platforms, Card Processing Partners, KYC/ KYB Platforms, AML Screening & Transaction Monitoring, Fraud & Risk Management, Neobank App Development, Backend/API + Integrations, UI/UX Design, and CyberSecurity. Businesses partner with neobank development service providers or white-label neobank solution providers who will bundle all 14 services into a single integrated stack to help you develop and deploy a fail-safe digital banking infrastructure. </div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">What features should a modern neobank platform include?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">Modern neobanks help users open accounts quickly and make payments instantly. They provide tools for card management and money tracking, and even set up alerts for every transaction. Features like two-factor authentication and secure logins are requisite. Backed by AI, many neobanks also offer personalized financial insights, giving users budgeting suggestions based on their spending habits.</div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">How long does it take to build a neobank platform?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">If you are planning to launch an MVP, it can take 7-14 months of development, provided you are working with experienced neobank platform development vendors or end-to-end neobank development service providers. The timeline mainly depends on three key factors: product complexity, compliance requirements, and integrations. The more complex they are, the more time will be required to build. </div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">What compliance requirements must a neobank meet?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">Neonbanks must comply with a range of financial regulations, from KYC (Know Your Customer), AML (Anti-Money Laundering), payment security standards, to data protection laws. Licensed banks and experienced neobank solution providers help fintech startups ensure regulatory compliance across markets.</div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">What are the key challenges in building a neobank?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">Key challenges in building a neobank include regulatory compliance, fraud prevention, API integrations, and scalability. Businesses rely on experienced neobank development companies and digital banking solution providers to mitigate these challenges and deliver secure neobanks.</div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">What services do neobank development companies provide?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">Neobank development companies offer a range of digital bank development services, including fintech consulting,  licensing, compliance implementation, UI/UX design, app development, core banking integration, API development, and post-launch support. Digital bank providers also offer white label neobank solutions, helping businesses launch faster.</div>
+                                </div>
+                            </details>
+                        </div>
+                        <div class="faq-question">
+                            <details class="faq-expandable-details">
+                                <summary class="pointer">
+                                    <div class="faq-questions-header">
+                                        <h3 class="faq-questions-title">How can businesses find the best neobank development companies?</h3>
+                                        <div class="faq-chevron-container">
+                                            <svg class="faq-chevron" viewBox="0 0 100 100">
+                                                <g class="faq-chevron-lines">
+                                                    <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                    <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                                </g>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </summary>
+                                <div class="faq-questions-description">
+                                    <div class="faq-answer">Businesses can narrow down the best neobank development company by thoroughly evaluating these four parameters: fintech expertise, technology capabilities, digital banking experience, and, more than anything, verified client reviews on Goodfirms. Goodfirms can help you zero in on trusted neobank platform development vendor and digital banking solution providers based on their experience, hourly rates, industry, and location.</div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 @endsection
 
@@ -1861,7 +2072,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
     });
-
+    // document.querySelectorAll('.faq-expandable-details').forEach((item) => {
+    //     item.addEventListener('toggle', function () {
+    //         if (this.open) {
+    //             document.querySelectorAll('.faq-expandable-details').forEach((el) => {
+    //                 if (el !== this) {
+    //                     el.removeAttribute('open');
+    //                 }
+    //             });
+    //         }
+    //     });
+    // });
+    
 });
 
 </script>
