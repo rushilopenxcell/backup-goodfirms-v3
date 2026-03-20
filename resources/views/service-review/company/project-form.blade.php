@@ -60,7 +60,7 @@
                                             $200000+
                                         </option>
                                         <option
-                                            value="confidential" {{ old('cost', $review->cost ?? "") == "confidential" ? 'selected' : ''}}>
+                                            value="Confidential" {{ old('cost', $review->cost ?? "") == "Confidential" ? 'selected' : ''}}>
                                             Confidential
                                         </option>
                                     </select>
