@@ -514,6 +514,105 @@ class Analytics
         ]);
     }
 
+    public static function getMultiDimensionFilter(string $slug, array $ids): FilterExpression
+    {
+        // 1. Category Filter (Exactly like your single logic)
+        $categoryFilter = match($slug) {
+            'impressions' => ['Service - Listing', 'Impression'],
+            'website-visits' => ['Website_Visits'],
+            'profile-views' => ['Profile_Visits'],
+            default => []
+        };
+
+        $filters = [
+            // Filter by Category
+            new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'customEvent:event_category',
+                    'in_list_filter' => new InListFilter(['values' => $categoryFilter])
+                ])
+            ]),
+            // Filter by Multiple IDs
+            new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'customEvent:event_id',
+                    'in_list_filter' => new InListFilter(['values' => $ids])
+                ])
+            ])
+        ];
+
+        // 2. ADD THE MISSING COUNTRY FILTER (This is why your numbers were high)
+        if (!empty($country = request()?->get('country', ''))) {
+            $filters[] = new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'countryId',
+                    'string_filter' => new Filter\StringFilter([
+                        'match_type' => Filter\StringFilter\MatchType::EXACT,
+                        'value' => Str::upper($country)
+                    ])
+                ])
+            ]);
+        }
+
+        // 3. ADD DEVICE FILTER (Optional, for consistency)
+        if (!empty($device = request()?->get('device', '')) && Str::lower($device) !== 'all') {
+            $filters[] = new FilterExpression([
+                'filter' => new Filter([
+                    'field_name' => 'deviceCategory',
+                    'string_filter' => new Filter\StringFilter([
+                        'match_type' => Filter\StringFilter\MatchType::EXACT,
+                        'value' => Str::lower($device)
+                    ])
+                ])
+            ]);
+        }
+
+        return new FilterExpression([
+            'and_group' => new FilterExpressionList([
+                'expressions' => $filters
+            ])
+        ]);
+    }
+
+    public static function processMultiResults(Collection $analyticsData): Collection
+    {
+        $results = collect();
+        $items = $analyticsData->get('item', collect());
+
+        $items->each(function ($item) use ($results) {
+            $id = $item['customEvent:event_id'] ?? 'unknown';
+
+            if (!$results->has($id)) {
+                $results->put($id, ['total' => 0, 'data' => []]);
+            }
+
+            $timestamp = 0;
+
+            // MIRROR SINGLE ID DATE LOGIC
+            if (array_key_exists('date', $item)) {
+                $timestamp = $item['date']->getTimestampMs();
+            } elseif (array_key_exists('isoYearIsoWeek', $item)) {
+                $year = (int) substr($item['isoYearIsoWeek'], 0, 4);
+                $week = (int) substr($item['isoYearIsoWeek'], 4, 2);
+                $timestamp = \Illuminate\Support\Carbon::now()->setISODate($year, $week)->startOfWeek()->getTimestampMs();
+            } elseif (array_key_exists('yearMonth', $item)) {
+                $year = (int) substr($item['yearMonth'], 0, 4);
+                $month = (int) substr($item['yearMonth'], 4, 2);
+                $timestamp = \Illuminate\Support\Carbon::now()->setMonth($month)->setYear($year)->startOfMonth()->getTimestampMs();
+            }
+
+            $count = (int)$item['eventCount'];
+
+            // Update the specific ID group
+            $group = $results->get($id);
+            $group['total'] += $count;
+            $group['data'][] = [$timestamp, $count];
+            $results->put($id, $group);
+        });
+
+        return $results;
+    }
+
     public static function get(
         Period $period,
         array                    $metrics,
