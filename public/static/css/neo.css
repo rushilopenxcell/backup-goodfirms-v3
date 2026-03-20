@@ -112,7 +112,7 @@
 .head-title-step{display:flex;flex-direction: column;gap:40px;}
 .head-title-step .gl-header h2{font-weight: 700;font-size: 36px;text-align: center;color: var(--primary);}
 .head-title-step .gl-header p{font-weight: 400;font-size: 20px; text-align: center;color: var(--gray);}
-.recipe-work-overview-grid{display: grid;grid-template-columns: repeat(3, 1fr);gap: 20px;}
+.recipe-work-overview-grid{display: grid;grid-template-columns: repeat(2, 1fr);gap: 20px;}
 .recipe-work-overview-grid .main-overview-step{border-radius: 6px;border:1px solid var(--border-color);padding: 30px;background-color: var(--white);}
 .main-overview-step .overview-step{display: flex;flex-direction: column;gap:40px;}
 .overview-step .step-number{max-height: 44px;max-width: 44px;border-radius: 6px;padding: 20px;display: flex;gap:10px;align-items: center;justify-content: center;background-color: #ECECEC;}

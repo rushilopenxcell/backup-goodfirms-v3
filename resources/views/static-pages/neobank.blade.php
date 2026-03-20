@@ -952,7 +952,7 @@
                                         <ul class="check-list">
                                             <li>
                                                 <div class="text">
-                                                    <strong>Licensing & Regulatory</strong>
+                                                    <strong>Licensing & Regulatory Strategy</strong>
                                                     <p>Determine your path (bank charter vs sponsorship).</p>
                                                 </div>
                                             </li>
@@ -979,26 +979,38 @@
                                     </div>
                                     <div class="step-details">
                                         <div class="step-intro">
-                                            <h3>Compliance & Risk</h3>
+                                            <h3>Compliance & Risk Infrastructure</h3>
                                             <p>Establish compliance and risk controls before launch to meet regulatory expectations and protect users from fraud.</p>
                                         </div>
                                         <ul class="check-list">
                                             <li>
                                                 <div class="text">
-                                                    <strong>KYC/KYB Implementation</strong>
-                                                    <p>Identity verification for all users.</p>
+                                                    <strong>Card Issuing / BIN Sponsor</strong>
+                                                    <p>Enable licensed debit & credit card issuance.</p>
                                                 </div>
                                             </li>
                                             <li>
                                                 <div class="text">
-                                                    <strong>AML Transaction Monitoring</strong>
-                                                    <p>Continuous screening and reporting.</p>
+                                                    <strong>Card Processor</strong>
+                                                    <p>Handle authorization & settlement flows.</p>
                                                 </div>
                                             </li>
                                             <li>
                                                 <div class="text">
-                                                    <strong>Fraud Detection Systems</strong>
-                                                    <p>Real-time fraud prevention & account security.</p>
+                                                    <strong>KYC / KYB Verification</strong>
+                                                    <p>Verify customer & business identity.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="text">
+                                                    <strong>AML Screening</strong>
+                                                    <p>Monitor transactions for compliance risk.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="text">
+                                                    <strong>Fraud & Risk Management</strong>
+                                                    <p>Detect fraud across accounts & cards.</p>
                                                 </div>
                                             </li>
                                         </ul>
@@ -1012,8 +1024,8 @@
                                     </div>
                                     <div class="step-details">
                                         <div class="step-intro">
-                                            <h3>Product & Launch</h3>
-                                            <p>Build customer-facing products and establish scalable operational capabilities for growth and support.</p>
+                                            <h3>Product & Technical Build</h3>
+                                            <p>Build customer-facing products & core systems that align with your selected infrastructure, compliance requirements, and operational model.</p>
                                         </div>
                                         <ul class="check-list">
                                             <li>
@@ -1024,14 +1036,47 @@
                                             </li>
                                             <li>
                                                 <div class="text">
-                                                    <strong>Card Issuing Setup</strong>
-                                                    <p>Enable physical and virtual card programs.</p>
+                                                    <strong>Backend / API Integrations</strong>
+                                                    <p>Develop core systems & integrations.</p>
                                                 </div>
                                             </li>
                                             <li>
                                                 <div class="text">
-                                                    <strong>Growth & Operations</strong>
-                                                    <p>Marketing, support, and scaling infrastructure.</p>
+                                                    <strong>UI / UX & Product Design</strong>
+                                                    <p>Design compliant banking experiences.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="text">
+                                                    <strong>QA & Security Testing</strong>
+                                                    <p>Test systems & validate security.</p>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="main-overview-step">
+                                <div class="overview-step">
+                                    <div class="step-number">
+                                        <span class="step">3</span>
+                                    </div>
+                                    <div class="step-details">
+                                        <div class="step-intro">
+                                            <h3>Launch, Growth & Operations</h3>
+                                            <p>Stabilize and scale the business through disciplined marketing execution and structured customer support operations.</p>
+                                        </div>
+                                        <ul class="check-list">
+                                            <li>
+                                                <div class="text">
+                                                    <strong>Digital Marketing</strong>
+                                                    <p>Drive growth and user acquisition.</p>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="text">
+                                                    <strong>Customer Support / BPO</strong>
+                                                    <p>Provide support and back-office ops.</p>
                                                 </div>
                                             </li>
                                         </ul>
@@ -1128,34 +1173,28 @@
                                     <div class="timeline-wrapper">
                                         <div class="timeline-head-desc">
                                             <div class="title">
-                                                <h4>Phase 1: Pre-Launch</h4>
+                                                <h4>Phase 1: Foundation</h4>
                                                 <span>3-6 months</span>
                                             </div>
-                                            <p class="timeline-card-desc">Regulatory groundwork and partnership establishment</p>
+                                            <p class="timeline-card-desc">Set up the compliance framework and core banking structure.</p>
                                         </div>
                                         <div class="timeline-steps-desc">
                                             <div class="step-describe">
                                                 <div class="paragraph-title-timeline">
-                                                    <strong>Regulatory Strategy (Month 1-2)</strong>
-                                                    <p class="sub-menu-desc">Work with regulatory advisors to define the licensing approach. Apply for required licenses or identify sponsor bank requirements.</p>
+                                                    <strong>Regulatory Alignment (Month 1-2)</strong>
+                                                    <p class="sub-menu-desc">Define your operating model and confirm compliance requirements with your sponsor bank.</p>
                                                 </div>
                                             </div>
                                             <div class="step-describe">
                                                  <div class="paragraph-title-timeline">
-                                                    <strong>️Sponsor Bank Partnership (Month 2-4)</strong>
-                                                    <p class="sub-menu-desc">Finalize sponsor bank relationships, complete due diligence, and establish program agreements.</p>
+                                                    <strong>Sponsor Bank Onboarding (Month 2-4)</strong>
+                                                    <p class="sub-menu-desc">Complete due diligence, negotiate terms, and finalize sponsor bank agreements.</p>
                                                 </div>
                                             </div>
                                             <div class="step-describe">
                                                 <div class="paragraph-title-timeline">
-                                                    <strong>️BaaS/Infrastructure Selection (Month 3-5)</strong>
-                                                    <p class="sub-menu-desc">Choose between an integrated BaaS platform or best-of-breed vendors and begin technical integration planning.</p>
-                                                </div>
-                                            </div>
-                                            <div class="step-describe">
-                                                <div class="paragraph-title-timeline">
-                                                    <strong>️Compliance Framework (Month 4-6)</strong>
-                                                    <p class="sub-menu-desc">Select and integrate KYC, KYB, and AML vendors from the sponsor bank’s approved list. Establish a baseline fraud prevention setup.</p>
+                                                    <strong>Infrastructure Finalization (Month 3-5)</strong>
+                                                    <p class="sub-menu-desc">Evaluate BaaS providers or modular vendors and confirm the infrastructure model.</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1198,6 +1237,89 @@
                         </div>
                         <div class="timelie-overview">
                             <div class="timeline-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" fill="none"><rect width="53" height="53" fill="#1F2335" rx="26.5"/><path fill="#fff" d="M24.608 27.476c0-.938.508-1.778 1.33-2.192L28.1 24.17a2.45 2.45 0 0 1 1.103-.262h2.973V19c0-1.658-1.33-3-2.973-3h-9.73c-1.643 0-2.973 1.342-2.973 3v14.182c0 1.658 1.33 3 2.973 3h7.416a8.65 8.65 0 0 1-2.28-5.858zm-5.135-8.203h7.568c.447 0 .81.366.81.818a.815.815 0 0 1-.81.818h-7.568a.815.815 0 0 1-.81-.818c0-.452.362-.818.81-.818m3.243 8.182h-3.243a.815.815 0 0 1-.81-.819c0-.451.362-.818.81-.818h3.243c.448 0 .811.367.811.818a.815.815 0 0 1-.81.819m1.081-3.273h-4.324a.815.815 0 0 1-.81-.818c0-.452.362-.819.81-.819h4.324c.448 0 .811.367.811.819a.815.815 0 0 1-.81.818m12.26 2.56-2.162-1.108a.8.8 0 0 0-.368-.088h-4.324a.8.8 0 0 0-.368.088l-2.162 1.107a.82.82 0 0 0-.443.73v2.856c0 2.898 1.794 5.53 4.469 6.55a1.86 1.86 0 0 0 1.335 0c2.671-1.02 4.466-3.652 4.466-6.55V27.47a.82.82 0 0 0-.443-.73m-2.465 3.427-1.946 2.198a.81.81 0 0 1-1.21 0L29.137 30.9a.824.824 0 0 1 .065-1.155.807.807 0 0 1 1.146.065l.693.782 1.34-1.515a.81.81 0 0 1 1.146-.066.824.824 0 0 1 .065 1.156z"/></svg>
+                            </div>
+                            <div class="timeline-sect">
+                                <div class="timeline">
+                                    <div class="timeline-wrapper">
+                                        <div class="timeline-head-desc">
+                                            <div class="title">
+                                                <h4>Phase 2: Compliance & Risk Setup</h4>
+                                                <span>4-8 months</span>
+                                            </div>
+                                            <p class="timeline-card-desc">Implement onboarding, monitoring, and fraud control systems.</p>
+                                        </div>
+                                        <div class="timeline-steps-desc">
+                                            <div class="step-describe">
+                                                <div class="paragraph-title-timeline">
+                                                    <strong>Card Program Structuring (Month 1-3)</strong>
+                                                    <p class="sub-menu-desc">Finalize BIN sponsorship and configure debit & credit card issuance.</p>
+                                                </div>
+                                            </div>
+                                            <div class="step-describe">
+                                                 <div class="paragraph-title-timeline">
+                                                    <strong>Processing Integration (Month 2-4)</strong>
+                                                    <p class="sub-menu-desc">Integrate authorization, clearing, and settlement systems for card transactions.</p>
+                                                </div>
+                                            </div>
+                                            <div class="step-describe">
+                                                <div class="paragraph-title-timeline">
+                                                    <strong>Identity Verification Implementation (Month 1-3)</strong>
+                                                    <p class="sub-menu-desc">Deploy customer and business identity verification workflows.</p>
+                                                </div>
+                                            </div>
+                                            <div class="step-describe">
+                                                <div class="paragraph-title-timeline">
+                                                    <strong>Transaction Monitoring Setup (Month 2-4)</strong>
+                                                    <p class="sub-menu-desc">Implement AML screening and regulatory reporting systems.</p>
+                                                </div>
+                                            </div>
+                                            <div class="step-describe">
+                                                <div class="paragraph-title-timeline">
+                                                    <strong>Fraud Control Deployment (Month 2-4)</strong>
+                                                    <p class="sub-menu-desc">Configure real-time fraud detection for accounts, cards, and payments.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="milestone">
+                                    <div class="milestone-wrapper">
+                                        <div class="header-title">
+                                            <h4>Key Milestones</h4>
+                                        </div>
+                                        <ul class="milstone-list">
+                                            <li class="milestone-item">
+                                                <span class="list-title">Card program configured</span>
+                                            </li>
+                                            <li class="milestone-item">
+                                                <span class="list-title">Processing integration completed</span>
+                                            </li>
+                                            <li class="milestone-item">
+                                                <span class="list-title">KYC and AML systems live</span>
+                                            </li>
+                                            <li class="milestone-item">
+                                                <span class="list-title">Fraud monitoring active</span>
+                                            </li>
+                                        </ul>
+                                        <div class="delay-box-milestone">
+                                            <div class="vector-icon-title">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="20" viewBox="0 0 22 20" fill="none"><path d="M21.6857 16.4089L13.0973 1.22205C12.8826 0.849982 12.5763 0.541479 12.2085 0.327123C11.8407 0.112767 11.4243 0 11.0005 0C10.5767 0 10.1603 0.112767 9.79251 0.327123C9.42472 0.541479 9.11834 0.849982 8.90372 1.22205L0.315323 16.4089C0.108824 16.7688 0 17.1781 0 17.5949C0 18.0117 0.108824 18.421 0.315323 18.7809C0.52719 19.1552 0.833053 19.4654 1.20153 19.6796C1.57 19.8938 1.98781 20.0044 2.41209 19.9999H19.5889C20.0128 20.004 20.4302 19.8933 20.7983 19.6791C21.1664 19.4649 21.472 19.1549 21.6837 18.7809C21.8905 18.4212 21.9997 18.012 22 17.5952C22.0003 17.1784 21.8919 16.769 21.6857 16.4089ZM10.2148 7.99999C10.2148 7.78782 10.2976 7.58433 10.4449 7.43431C10.5923 7.28428 10.7921 7.2 11.0005 7.2C11.2089 7.2 11.4087 7.28428 11.556 7.43431C11.7034 7.58433 11.7862 7.78782 11.7862 7.99999V11.9999C11.7862 12.2121 11.7034 12.4156 11.556 12.5656C11.4087 12.7157 11.2089 12.7999 11.0005 12.7999C10.7921 12.7999 10.5923 12.7157 10.4449 12.5656C10.2976 12.4156 10.2148 12.2121 10.2148 11.9999V7.99999ZM11.0005 16.7999C10.7674 16.7999 10.5395 16.7295 10.3457 16.5977C10.1519 16.4658 10.0009 16.2784 9.91169 16.0591C9.82249 15.8399 9.79915 15.5986 9.84462 15.3658C9.8901 15.133 10.0023 14.9192 10.1672 14.7514C10.332 14.5836 10.542 14.4693 10.7706 14.423C10.9992 14.3767 11.2361 14.4004 11.4515 14.4913C11.6668 14.5821 11.8509 14.7359 11.9804 14.9332C12.1099 15.1306 12.179 15.3626 12.179 15.5999C12.179 15.9182 12.0548 16.2234 11.8338 16.4484C11.6128 16.6735 11.3131 16.7999 11.0005 16.7999Z" fill="#E7E8EF"/></svg>
+                                                <strong>Common Delays</strong>
+                                            </div>
+                                            <ul>
+                                                <li>Processor and BIN approval timelines</li>
+                                                <li>Integration complexity between vendors</li>
+                                                <li>High false positives during testing</li>
+                                                <li>Compliance review iterations</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timelie-overview">
+                            <div class="timeline-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="53" height="53" viewBox="0 0 53 53" fill="none">
                                     <rect width="53" height="53" rx="26.5" fill="#1F2335"/>
                                     <path d="M21.2199 23.6146L17.7568 26.5002L21.2199 29.3859C21.3348 29.48 21.4299 29.5959 21.4997 29.727C21.5695 29.858 21.6127 30.0016 21.6268 30.1494C21.6409 30.2973 21.6255 30.4464 21.5817 30.5883C21.5378 30.7301 21.4663 30.8619 21.3713 30.976C21.2762 31.0901 21.1595 31.1843 21.0279 31.253C20.8963 31.3218 20.7524 31.3639 20.6045 31.3768C20.4565 31.3896 20.3075 31.3731 20.166 31.3281C20.0245 31.2831 19.8933 31.2106 19.7799 31.1146L15.2799 27.3646C15.1532 27.259 15.0512 27.1269 14.9813 26.9775C14.9113 26.8281 14.875 26.6652 14.875 26.5002C14.875 26.3353 14.9113 26.1724 14.9813 26.023C15.0512 25.8736 15.1532 25.7414 15.2799 25.6359L19.7799 21.8859C20.0095 21.6977 20.3041 21.6079 20.5996 21.6361C20.8951 21.6642 21.1675 21.8079 21.3574 22.036C21.5474 22.264 21.6395 22.5579 21.6138 22.8536C21.588 23.1493 21.4465 23.4228 21.2199 23.6146ZM37.7199 25.6359L33.2199 21.8859C33.1066 21.7899 32.9754 21.7174 32.8339 21.6724C32.6924 21.6274 32.5434 21.6108 32.3954 21.6237C32.2475 21.6366 32.1036 21.6787 31.972 21.7474C31.8404 21.8162 31.7237 21.9104 31.6286 22.0245C31.5336 22.1386 31.4621 22.2703 31.4182 22.4122C31.3744 22.5541 31.359 22.7032 31.3731 22.8511C31.3872 22.9989 31.4304 23.1425 31.5002 23.2735C31.57 23.4046 31.6651 23.5205 31.7799 23.6146L35.2431 26.5002L31.7799 29.3859C31.6651 29.48 31.57 29.5959 31.5002 29.727C31.4304 29.858 31.3872 30.0016 31.3731 30.1494C31.359 30.2973 31.3744 30.4464 31.4182 30.5883C31.4621 30.7301 31.5336 30.8619 31.6286 30.976C31.7237 31.0901 31.8404 31.1843 31.972 31.253C32.1036 31.3218 32.2475 31.3639 32.3954 31.3768C32.5434 31.3896 32.6924 31.3731 32.8339 31.3281C32.9754 31.2831 33.1066 31.2106 33.2199 31.1146L37.7199 27.3646C37.8467 27.259 37.9487 27.1269 38.0186 26.9775C38.0886 26.8281 38.1249 26.6652 38.1249 26.5002C38.1249 26.3353 38.0886 26.1724 38.0186 26.023C37.9487 25.8736 37.8467 25.7414 37.7199 25.6359ZM29.8843 17.1927C29.7455 17.1422 29.598 17.1196 29.4504 17.1261C29.3027 17.1326 29.1578 17.1681 29.0239 17.2306C28.89 17.2931 28.7698 17.3814 28.67 17.4904C28.5702 17.5994 28.4929 17.727 28.4424 17.8659L22.4424 34.3659C22.3407 34.6462 22.3545 34.9555 22.4807 35.2257C22.607 35.4959 22.8353 35.7049 23.1156 35.8068C23.2386 35.8522 23.3688 35.8754 23.4999 35.8752C23.7309 35.8753 23.9563 35.8042 24.1455 35.6717C24.3347 35.5392 24.4785 35.3517 24.5574 35.1346L30.5574 18.6346C30.6079 18.4957 30.6306 18.3483 30.6241 18.2007C30.6176 18.053 30.5821 17.9081 30.5196 17.7742C30.4571 17.6403 30.3688 17.5201 30.2598 17.4203C30.1508 17.3205 30.0232 17.2432 29.8843 17.1927Z" fill="#E7E8EF"/>
@@ -1208,34 +1330,34 @@
                                     <div class="timeline-wrapper">
                                         <div class="timeline-head-desc">
                                             <div class="title">
-                                                <h4>Phase 2: Build </h4>
+                                                <h4>Phase 3: Product & Technical Build</h4>
                                                 <span>4-8 months</span>
                                             </div>
-                                            <p class="timeline-card-desc">Product development and system integration</p>
+                                            <p class="timeline-card-desc">Develop customer-facing applications and core systems.</p>
                                         </div>
                                         <div class="timeline-steps-desc">
                                             <div class="step-describe">
                                                 <div class="paragraph-title-timeline">
                                                     <strong>Backend Development (Month 1-5)</strong>
-                                                    <p class="sub-menu-desc">Build the core banking backend, integrate BaaS APIs, implement the ledger system, and establish data architecture.</p>
+                                                    <p class="sub-menu-desc">Build core banking systems, integrate BaaS APIs, and establish ledger infrastructure.</p>
                                                 </div>
                                             </div>
                                             <div class="step-describe">
                                                  <div class="paragraph-title-timeline">
                                                     <strong>Mobile App Development (Month 2-6)</strong>
-                                                    <p class="sub-menu-desc">Build iOS & Android applications, implement biometric authentication, and security features with UI/UX specialists.</p>
+                                                    <p class="sub-menu-desc">Develop iOS & Android applications with secure authentication and UX design.</p>
                                                 </div>
                                             </div>
                                             <div class="step-describe">
                                                 <div class="paragraph-title-timeline">
-                                                    <strong>Card Program Setup (Month 3-6)</strong>
-                                                    <p class="sub-menu-desc">Integrate card issuing and processing partners. Design physical and virtual cards and complete BIN sponsorship setup.</p>
+                                                    <strong>Product & Experience Design (Month 1-4)</strong>
+                                                    <p class="sub-menu-desc">Define user journeys and finalize compliant product workflows.</p>
                                                 </div>
                                             </div>
                                             <div class="step-describe">
                                                 <div class="paragraph-title-timeline">
-                                                    <strong>Security & Testing (Month 5-8)</strong>
-                                                    <p class="sub-menu-desc">Conduct compliance testing, penetration testing, security audits, and end-to-end QA across all systems.</p>
+                                                    <strong>Security & QA Testing (Month 5-8)</strong>
+                                                    <p class="sub-menu-desc">Conduct penetration testing, compliance validation, and end-to-end system testing.</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1251,13 +1373,13 @@
                                                 <span class="list-title">API integrations completed</span>
                                             </li>
                                             <li class="milestone-item">
-                                                <span class="list-title">Mobile apps submitted to app stores</span>
-                                            </li>
-                                            <li class="milestone-item">
-                                                <span class="list-title">Card designs approved</span>
+                                                <span class="list-title">Mobile apps submitted to stores</span>
                                             </li>
                                             <li class="milestone-item">
                                                 <span class="list-title">Security audits passed</span>
+                                            </li>
+                                            <li class="milestone-item">
+                                                <span class="list-title">Production-ready build finalized</span>
                                             </li>
                                         </ul>
                                         <div class="delay-box-milestone">
@@ -1266,10 +1388,10 @@
                                                 <strong>Common Delays</strong>
                                             </div>
                                             <ul>
-                                                <li>API integration complexity (2-3 months)</li>
-                                                <li>App store review timeline (2-4 weeks)</li>
-                                                <li>Card manufacturing lead times (6-8 weeks)</li>
-                                                <li>Security testing iterations</li>
+                                                <li>Processor and BIN approval timelines</li>
+                                                <li>Integration complexity between vendors</li>
+                                                <li>High false positives during testing</li>
+                                                <li>Compliance review iterations</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -1288,34 +1410,28 @@
                                     <div class="timeline-wrapper">
                                         <div class="timeline-head-desc">
                                             <div class="title">
-                                                <h4>Phase 3: Launch & Growth</h4>
+                                                <h4> Phase 4: Growth & Operations</h4>
                                                 <span>Ongoing</span>
                                             </div>
-                                            <p class="timeline-card-desc">Market entry and scaling operations</p>
+                                            <p class="timeline-card-desc">Scale marketing efforts and strengthen customer support operations.</p>
                                         </div>
                                         <div class="timeline-steps-desc">
                                             <div class="step-describe">
                                                 <div class="paragraph-title-timeline">
-                                                    <strong>Soft Launch (Month 1-2)</strong>
-                                                    <p class="sub-menu-desc">Run a limited beta with selected users. Monitor system performance, collect feedback, and iterate on UX issues.</p>
+                                                    <strong>Marketing Execution (Month 1 onward)</strong>
+                                                    <p class="sub-menu-desc">Launch acquisition campaigns and optimize performance marketing initiatives.</p>
                                                 </div>
                                             </div>
                                             <div class="step-describe">
                                                  <div class="paragraph-title-timeline">
-                                                    <strong>Customer Support Setup (Month 1-3)</strong>
-                                                    <p class="sub-menu-desc">Establish support operations with a BPO partner. Implement chat, phone, and email support channels.</p>
+                                                    <strong>Customer Support Activation (Month 1 onward)</strong>
+                                                    <p class="sub-menu-desc">Establish support operations and enable chat, phone, and email channels.</p>
                                                 </div>
                                             </div>
                                             <div class="step-describe">
                                                 <div class="paragraph-title-timeline">
-                                                    <strong>Marketing Launch (Month 2-4)</strong>
-                                                    <p class="sub-menu-desc">Execute the go-to-market strategy and begin user acquisition campaigns with digital marketing partners.</p>
-                                                </div>
-                                            </div>
-                                            <div class="step-describe">
-                                                <div class="paragraph-title-timeline">
-                                                    <strong>Scale Operations (Month 4+)</strong>
-                                                    <p class="sub-menu-desc">Monitor fraud patterns, optimize compliance workflows, expand support capacity, and iterate on product features.</p>
+                                                    <strong>Operational Scaling (Month 3 onward)</strong>
+                                                    <p class="sub-menu-desc">Expand support capacity and refine fraud & compliance workflows.</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -1328,28 +1444,28 @@
                                         </div>
                                         <ul class="milstone-list">
                                             <li class="milestone-item">
-                                                <span class="list-title">Beta launch successful</span>
-                                            </li>
-                                            <li class="milestone-item">
-                                                <span class="list-title">Support team fully operational</span>
-                                            </li>
-                                            <li class="milestone-item">
-                                                <span class="list-title">Public launch announced</span>
+                                                <span class="list-title">Public launch completed</span>
                                             </li>
                                             <li class="milestone-item">
                                                 <span class="list-title">First 1,000 customers acquired</span>
                                             </li>
+                                            <li class="milestone-item">
+                                                <span class="list-title">Support operations fully active</span>
+                                            </li>
+                                            <li class="milestone-item">
+                                                <span class="list-title">Stable growth metrics established</span>
+                                            </li>
                                         </ul>
                                         <div class="delay-box-milestone">
                                             <div class="vector-icon-title">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="20" viewBox="0 0 23 20" fill="none"><path d="M23 18.6957C23 19.0416 22.8654 19.3734 22.6257 19.618C22.3861 19.8626 22.0611 20 21.7222 20H1.27778C0.93889 20 0.613882 19.8626 0.374252 19.618C0.134623 19.3734 0 19.0416 0 18.6957V1.30435C0 0.958413 0.134623 0.626647 0.374252 0.382034C0.613882 0.137422 0.93889 0 1.27778 0C1.61667 0 1.94167 0.137422 2.1813 0.382034C2.42093 0.626647 2.55556 0.958413 2.55556 1.30435V12.0652L7.18857 7.33478C7.30728 7.21318 7.44833 7.1167 7.60365 7.05087C7.75897 6.98503 7.92548 6.95115 8.09366 6.95115C8.26183 6.95115 8.42835 6.98503 8.58367 7.05087C8.73898 7.1167 8.88004 7.21318 8.99875 7.33478L11.5 9.8913L16.0787 5.21739H14.9074C14.5685 5.21739 14.2435 5.07997 14.0039 4.83536C13.7643 4.59074 13.6296 4.25898 13.6296 3.91304C13.6296 3.56711 13.7643 3.23534 14.0039 2.99073C14.2435 2.74612 14.5685 2.6087 14.9074 2.6087H19.1667C19.5056 2.6087 19.8306 2.74612 20.0702 2.99073C20.3098 3.23534 20.4444 3.56711 20.4444 3.91304V8.26087C20.4444 8.6068 20.3098 8.93857 20.0702 9.18318C19.8306 9.4278 19.5056 9.56522 19.1667 9.56522C18.8278 9.56522 18.5028 9.4278 18.2631 9.18318C18.0235 8.93857 17.8889 8.6068 17.8889 8.26087V7.06522L12.404 12.6652C12.2853 12.7868 12.1443 12.8833 11.9889 12.9491C11.8336 13.015 11.6671 13.0489 11.4989 13.0489C11.3308 13.0489 11.1642 13.015 11.0089 12.9491C10.8536 12.8833 10.7126 12.7868 10.5938 12.6652L8.09259 10.1087L2.55556 15.7609V17.3913H21.7222C22.0611 17.3913 22.3861 17.5287 22.6257 17.7733C22.8654 18.018 23 18.3497 23 18.6957Z" fill="#E7E8EF"/></svg>
-                                                <strong>Growth Metrics to Track</strong>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="20" viewBox="0 0 22 20" fill="none"><path d="M21.6857 16.4089L13.0973 1.22205C12.8826 0.849982 12.5763 0.541479 12.2085 0.327123C11.8407 0.112767 11.4243 0 11.0005 0C10.5767 0 10.1603 0.112767 9.79251 0.327123C9.42472 0.541479 9.11834 0.849982 8.90372 1.22205L0.315323 16.4089C0.108824 16.7688 0 17.1781 0 17.5949C0 18.0117 0.108824 18.421 0.315323 18.7809C0.52719 19.1552 0.833053 19.4654 1.20153 19.6796C1.57 19.8938 1.98781 20.0044 2.41209 19.9999H19.5889C20.0128 20.004 20.4302 19.8933 20.7983 19.6791C21.1664 19.4649 21.472 19.1549 21.6837 18.7809C21.8905 18.4212 21.9997 18.012 22 17.5952C22.0003 17.1784 21.8919 16.769 21.6857 16.4089ZM10.2148 7.99999C10.2148 7.78782 10.2976 7.58433 10.4449 7.43431C10.5923 7.28428 10.7921 7.2 11.0005 7.2C11.2089 7.2 11.4087 7.28428 11.556 7.43431C11.7034 7.58433 11.7862 7.78782 11.7862 7.99999V11.9999C11.7862 12.2121 11.7034 12.4156 11.556 12.5656C11.4087 12.7157 11.2089 12.7999 11.0005 12.7999C10.7921 12.7999 10.5923 12.7157 10.4449 12.5656C10.2976 12.4156 10.2148 12.2121 10.2148 11.9999V7.99999ZM11.0005 16.7999C10.7674 16.7999 10.5395 16.7295 10.3457 16.5977C10.1519 16.4658 10.0009 16.2784 9.91169 16.0591C9.82249 15.8399 9.79915 15.5986 9.84462 15.3658C9.8901 15.133 10.0023 14.9192 10.1672 14.7514C10.332 14.5836 10.542 14.4693 10.7706 14.423C10.9992 14.3767 11.2361 14.4004 11.4515 14.4913C11.6668 14.5821 11.8509 14.7359 11.9804 14.9332C12.1099 15.1306 12.179 15.3626 12.179 15.5999C12.179 15.9182 12.0548 16.2234 11.8338 16.4484C11.6128 16.6735 11.3131 16.7999 11.0005 16.7999Z" fill="#E7E8EF"/></svg>
+                                                <strong>Common Delays</strong>
                                             </div>
                                             <ul>
-                                                <li>Customer acquisition cost (CAC)</li>
-                                                <li>Fraud rate and false positives</li>
-                                                <li>Customer support ticket volume</li>
-                                                <li>App store ratings and reviews</li>
+                                                <li>Marketing ramp-up slower than forecast</li>
+                                                <li>Customer support backlog</li>
+                                                <li>Fraud spikes post-launch</li>
+                                                <li>Operational bottlenecks during scaling</li>
                                             </ul>
                                         </div>
                                     </div>
@@ -1359,7 +1475,7 @@
                     </div>
                     <div class="timeline-footer">
                         <strong>Total Time to Launch: 7-14 Months</strong>
-                        <p>Timelines vary based on regulatory complexity, technical scope, and available resources. Using a BaaS platform can reduce launch time by 2–4 months compared to building from scratch.</p>
+                        <p>Timelines vary based on regulatory complexity, technical scope, and available resources. Using a BaaS platform can reduce launch time by 2-4 months compared to building from scratch.</p>
                     </div>
                 </div>
             </div>
