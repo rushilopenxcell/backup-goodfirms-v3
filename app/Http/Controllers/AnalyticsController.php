@@ -273,4 +273,37 @@ class AnalyticsController extends Controller
             return $item;
         });
     }
+
+    public function multiIndex(string $slug = ''): JsonResponse
+    {
+        // ... validation ...
+        $ids = explode(',', request('id'));
+        $period = Analytics::getPeriod();
+
+        // DYNAMIC DIMENSIONS: This gets ['date'], ['isoYearIsoWeek'], or ['yearMonth']
+        $dimensions = Analytics::getSummaryDimensions();
+
+        // Always add event_id to separate the data for multiple IDs
+        $dimensions[] = 'customEvent:event_id';
+
+        // DYNAMIC ORDER BY: This ensures the data is sorted by week/month/date correctly
+        $orderBy = Analytics::getSummaryOrderBy();
+
+        try {
+            $analyticsData = Analytics::get(
+                $period,
+                ['eventCount'],
+                $dimensions,
+                Analytics::getMultiDimensionFilter($slug, $ids),
+                $orderBy
+            );
+
+            // Process using the existing helper which handles week/month timestamps
+            $processed = Analytics::processMultiResults($analyticsData);
+
+            return response()->json($processed);
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
 }
