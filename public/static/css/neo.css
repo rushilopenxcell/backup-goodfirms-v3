@@ -346,6 +346,28 @@ ul.key-dependencies-list li{display: flex;gap:15px;}
 .time-launch-wrapper .time-launch p{font-size: 16px;font-weight: 400;text-align: center;color:var(--primary);}
 .border-none{border-bottom: none !important;}
 
+.faq-section-main{padding: 50px 0px;background-color: #FFFFFF;}
+.faq-section-main .faq-wrapper{display: flex;flex-direction:column;gap: 40px;}
+.faq-section-main .faq-wrapper .faq-head h2{text-align: center;font-size: 24px;font-weight: 700;color: var(--primary);}
+.faq-section-main .faq-wrapper .faq-questions-group{display: grid;gap: 10px;width: 100%;}
+.faq-question .faq-expandable-details{display: flex;flex-direction: column;border: 1px solid var(--border-color);border-radius: 16px;padding: 20px;}
+.faq-question .faq-expandable-details[open]{gap: 20px;}
+.faq-question .faq-expandable-details summary{list-style-type: none;}
+.faq-question .faq-expandable-details > summary::-webkit-details-marker, details>summary::marker {content: "";display: none;}
+.faq-questions-header{cursor: pointer;display: flex;justify-content: space-between;width: 100%;}
+.faq-questions-header .faq-questions-title{margin: 0;padding-right: 20px;font-size: 20px;font-weight: 600;color: var(--primary);}
+.faq-questions-header .faq-chevron {height: 16px;margin-top: 8px;width: 16px;}
+.faq-questions-header .faq-chevron-lines {transition: transform .4s;transform: translateY(24px);}
+.faq-chevron-line {stroke: #C5A063;stroke-width: 16px;stroke-linecap: square;transform-origin: 50%;transform: rotate(42deg);transition: transform .3s,stroke .3s;}
+.faq-chevron-line.faq-chevron-line-right, .faq-expandable-details[open] .faq-chevron-line-left {transform: rotate(-42deg);}
+.faq-expandable-details[open] .faq-chevron-line-right {transform: rotate(42deg);}
+.faq-expandable-details[open] .faq-chevron-lines {transform: translateY(calc(16px * -1));}
+.faq-questions-description{border-top: 2px dashed var(--border-color);padding-top: 20px;}
+.faq-questions-description .faq-answer{font-weight: 400;font-size: 16px;color: var(--gray);}
+
+
+
+
 @media (min-width:1025px){
     .vendor-checklist .tab-content .content{display:none;}
     .vendor-checklist .tab-content .content .accordion-header{display: none;}
@@ -422,4 +444,5 @@ ul.key-dependencies-list li{display: flex;gap:15px;}
     .build-decision-title p{font-size: 16px;}
     .time-launch-wrapper .time-launch h2{font-size: 22px;}
     .time-launch-wrapper .time-launch p{font-size: 16px;}
+    .faq-section-main .faq-wrapper .faq-head h2{font-size: 22px;}
 }
