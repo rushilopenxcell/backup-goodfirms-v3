@@ -50,8 +50,8 @@
                                 </li>
                             </ul>
                         </div>
-                        
-                        
+
+
                         <div class="banner-tag">
                             <span>100+ Verified Vendors</span>
                             <span>10+ Categories</span>
@@ -2008,6 +2008,13 @@
             </div>
         </section>
     </main>
+    <script data-cfasync="false" async type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "swnytijz0j");
+    </script>
 @endsection
 
 @section('css')
@@ -2083,7 +2090,7 @@ document.addEventListener("DOMContentLoaded", function () {
     //         }
     //     });
     // });
-    
+
 });
 
 </script>
