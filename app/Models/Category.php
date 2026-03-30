@@ -45,7 +45,7 @@ class Category extends App
                 'is_active' => 1,
                 'is_hide' => 0
             ])
-            ->whereNotIn('id',[4,15,38])
+            ->whereNotIn('id',[4,15,38,51])
             ->pluck('name','id')
             ->toArray();
     }
