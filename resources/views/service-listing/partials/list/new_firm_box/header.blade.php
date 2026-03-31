@@ -79,7 +79,7 @@
             @foreach($visibleTools as $aiTool)
                 <li class="ai-tool-box">
                     <div class="ai-tool-inner-box">
-                        <img  src="http://assets.goodfirms.co/{{ !empty($aitoolIcon[$aiTool['company_ai_tool_name']]) ? $aitoolIcon[$aiTool['company_ai_tool_name']] : $aitoolIcon['Other'] }}" alt="Ai Tool Icon"  height="15" width="15"/>
+                        <img src="http://assets.goodfirms.co/{{ !empty($aitoolIcon[$aiTool['company_ai_tool_name']]) ? $aitoolIcon[$aiTool['company_ai_tool_name']] : $aitoolIcon['Other'] }}" alt="{{ $aiTool['company_ai_tool_name'] }}" loading="lazy"  height="15" width="15"/>
                         <span class="aitool-box-title">{{ $aiTool['company_ai_tool_name'] }}</span>
                     </div>
                 </li>
