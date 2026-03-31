@@ -303,7 +303,7 @@ class ServiceListingController extends Controller
             } else {
                 $companiesList = Listing::childListSearch($menu, $sectionSlug, $slug, $childSlug);
             }
-
+            
             if (empty($companiesList['data'])) {
 
                 $isRedirect = $this->_emptyPageRedirect(!($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city'));
@@ -331,13 +331,13 @@ class ServiceListingController extends Controller
 
         try {
 
-            if( is_cacheable_url() ) {
-                $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($menu, $sectionSlug, $slug) {
-                    return Listing::regularListSearch($menu, $sectionSlug, $slug);
-                });
-            } else {
+            // if( is_cacheable_url() ) {
+            //     $companiesList = Cache::store(config('global.listing_cache_driver', 'memcached'))->remember(get_cache_key(), 3600, function () use($menu, $sectionSlug, $slug) {
+            //         return Listing::regularListSearch($menu, $sectionSlug, $slug);
+            //     });
+            // } else {
                 $companiesList = Listing::regularListSearch($menu, $sectionSlug, $slug);
-            }
+            // }
 
             if (empty($companiesList['data'])) {
 
