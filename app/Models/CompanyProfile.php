@@ -106,6 +106,11 @@ class CompanyProfile extends App
         return $this->hasOne(AverageReview::class);
     }
 
+    public function companyAiTool()
+    {
+        return $this->hasMany(CompanyAiTool::class,'company_profile_id');
+    }
+
     public function locations(): HasMany
     {
         return $this->hasMany(Location::class)

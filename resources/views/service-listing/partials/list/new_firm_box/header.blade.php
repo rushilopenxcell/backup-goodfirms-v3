@@ -52,3 +52,45 @@
         @endif
     </div>
 </div>
+@if(!empty($company->company_ai_tool) && count($company->company_ai_tool) > 0)
+    <div class="firm-ai-tool-wrapper">
+        <h4 class="ai-tools-label">AI Tools</h4>
+        @php
+            $aitoolIcon = [
+                'Chatgpt' => 'static/img/ai-tools/chatgpt.svg',
+                'Perplexity' => 'static/img/ai-tools/perplexity.svg',
+                'Claude' => 'static/img/ai-tools/claude.svg',
+                'Canva' => 'static/img/ai-tools/canva.svg',
+                'Gemini' => 'static/img/ai-tools/gemini.svg',
+                'GitHub Copilot' => 'static/img/ai-tools/github-copilot.svg',
+                'Cursor' => 'static/img/ai-tools/cursor.svg',
+                'Lovable' => 'static/img/ai-tools/lovable.svg',
+                'Grammarly' => 'static/img/ai-tools/grammarly.svg',
+                'Replit' => 'static/img/ai-tools/replit.svg',
+                'Other' => 'static/img/ai-tools/default-ai.svg',
+            ];
+            $allTools = $company->company_ai_tool;
+            $visibleTools = array_slice($allTools, 0, 5);
+            $remainingTools = array_slice($allTools, 5);
+            $tooltipAiTool = implode(", ", array_column($remainingTools, 'company_ai_tool_name'));
+            $showingAitool = count($remainingTools);
+        @endphp
+        <ul class="firm-ai-tool-lable">
+            @foreach($visibleTools as $aiTool)
+                <li class="ai-tool-box">
+                    <div class="ai-tool-inner-box">
+                        <img  src="http://assets.goodfirms.co/{{ !empty($aitoolIcon[$aiTool['company_ai_tool_name']]) ? $aitoolIcon[$aiTool['company_ai_tool_name']] : $aitoolIcon['Other'] }}" alt="Ai Tool Icon"  height="15" width="15"/>
+                        <span class="aitool-box-title">{{ $aiTool['company_ai_tool_name'] }}</span>
+                    </div>
+                </li>
+            @endforeach
+            @if($showingAitool > 0)
+                <li class="ai-tool-box more-tool custom_tooltip" data-content="{{$tooltipAiTool}}" data-tooltip-position=".aitool-box-title">
+                    <div class="ai-tool-inner-box">
+                        <span class="aitool-box-title" >+ {{ $showingAitool }} More</span>
+                    </div>
+                </li>
+            @endif
+        </ul>
+    </div>
+@endif

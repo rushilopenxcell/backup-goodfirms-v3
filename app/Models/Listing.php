@@ -687,7 +687,8 @@ class Listing extends App
                     'review_summary' => !empty($reviewSummaries[$company['id']]) ? $reviewSummaries[$company['id']] : '',
                     'location' => $location,
                     'address' => !empty($companiesLocations[$company['id']]) ? $companiesLocations[$company['id']] : [],
-                    'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : []
+                    'service_focus' => !empty($serviceAndFocusPercentage[$company['id']]) ? $serviceAndFocusPercentage[$company['id']] : [],
+                    'company_ai_tool' => !empty($company['company_ai_tool']) ? $company['company_ai_tool']:[]
                 ];
 
                 if(!empty($tabs) && ($company['sponsor_type'] > 0)) {
@@ -742,7 +743,7 @@ class Listing extends App
             $companyIds = ArrayUtility::extract($companiesList['data'], '{n}.company_profile_id');
 
             if (!empty($companyIds)) {
-                $companies = CompanyProfile::select([
+                $companies = CompanyProfile::with(['companyAiTool','companyAiTool.aitool'])->select([
                     'id',
                     'is_sponsered',
                     'total_reviews',
@@ -772,7 +773,24 @@ class Listing extends App
                     ->whereIn('id', $companyIds)
                     ->get()
                     ->map(function ($model) {
-                        return $model->getRawOriginal();
+                        return array_merge(
+                            $model->getRawOriginal(), // raw DB fields
+                            [
+                                'company_ai_tool' => $model->companyAiTool->map(function ($item) {
+                                    if(!empty($item->ai_tool_id) && $item->ai_tool_id > 0){
+                                        return[
+                                            'id' => $item->id,
+                                            'company_ai_tool_name' => !empty($item->aitool->name) ? $item->aitool->name:null
+                                        ];
+                                    } else {
+                                        return[
+                                            'id' => $item->id,
+                                            'company_ai_tool_name' => !empty($item->custom_ai) ? $item->custom_ai:null
+                                        ];
+                                    }
+                                })->toArray()
+                            ]
+                        );
                     })
                     ->toArray();
 
