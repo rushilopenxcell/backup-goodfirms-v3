@@ -54,7 +54,7 @@
 </div>
 @if(!empty($company->company_ai_tool) && count($company->company_ai_tool) > 0)
     <div class="firm-ai-tool-wrapper">
-        <h4 class="ai-tools-label">AI Tools</h4>
+        <h4 class="ai-tools-label">Using AI Tools</h4>
         @php
             $aitoolIcon = [
                 'ChatGPT' => 'static/img/ai-tools/chatgpt.svg',
