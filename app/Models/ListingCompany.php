@@ -35,7 +35,8 @@ class ListingCompany extends App
         'tabs',
         'choice_reason_1',
         'choice_reason_2',
-        'choice_reason_3'
+        'choice_reason_3',
+        'company_ai_tool'
     ];
 
     public static function getNonSponsorCompaniesServiceAndFocusPercentage(array $companiesListIds = [], array|Menu|IndustryMenu $menu = [], bool $isOnlyParent = false): array

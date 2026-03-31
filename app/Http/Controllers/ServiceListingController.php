@@ -303,7 +303,7 @@ class ServiceListingController extends Controller
             } else {
                 $companiesList = Listing::childListSearch($menu, $sectionSlug, $slug, $childSlug);
             }
-
+            
             if (empty($companiesList['data'])) {
 
                 $isRedirect = $this->_emptyPageRedirect(!($sectionSlug === 'country' || $sectionSlug === 'state' || $sectionSlug === 'city'));
