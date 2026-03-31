@@ -57,7 +57,7 @@
         <h4 class="ai-tools-label">AI Tools</h4>
         @php
             $aitoolIcon = [
-                'Chatgpt' => 'static/img/ai-tools/chatgpt.svg',
+                'ChatGPT' => 'static/img/ai-tools/chatgpt.svg',
                 'Perplexity' => 'static/img/ai-tools/perplexity.svg',
                 'Claude' => 'static/img/ai-tools/claude.svg',
                 'Canva' => 'static/img/ai-tools/canva.svg',
