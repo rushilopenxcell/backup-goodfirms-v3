@@ -22,6 +22,10 @@
 
     @yield('profile-sections-service-focus')
 
+    @if(!empty($companyAiTools) && count($companyAiTools) > 0)
+        @include('company-profile.partials.sections.company-aitools')
+        @yield('profile-sections-company-aitools')
+    @endif
     @if($company->is_review_tab_enable)
         @include('company-profile.partials.sections.review-analytics')
         @yield('profile-sections-review-analytics')

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Middleware\CheckSSO;
+use App\Models\CompanyAiTool;
 use App\Models\Menu;
 use App\Models\ProfileFeaturedCompany;
 use Illuminate\Contracts\View\View;
@@ -49,6 +50,7 @@ class CompanyProfileController extends Controller
                 return redirect(route('home'));
             }
         }
+        $companyAiTools = CompanyAiTool::with(['aitool:id,name'])->where('company_profile_id',$company->id)->get()->toArray();
 
         $featuredReview = $mainCategoryMenuURL = $featuredCompany = null;
         if(!request()?->ajax()) {
@@ -76,7 +78,7 @@ class CompanyProfileController extends Controller
         }
 
         ['metaTitle' => $metaTitle, 'metaDescription' => $metaDescription] = $this->getCompanyMetaDetails($company);
-        return view('company-profile.index', compact('company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'metaTitle', 'metaDescription','mainCategoryMenuURL','featuredCompany'));
+        return view('company-profile.index', compact('companyAiTools', 'company', 'featuredReview', 'nonFeaturedReviews', 'reviewsCategoryIds', 'metaTitle', 'metaDescription','mainCategoryMenuURL','featuredCompany'));
     }
 
     protected function getReviews(CompanyDetailProfile $company): array
