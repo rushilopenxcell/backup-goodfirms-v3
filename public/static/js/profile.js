@@ -1,5 +1,5 @@
 class ProfilePageInteractions {
-    constructor(OverviewInteractions, ChartInteractions, ReviewInteractions, PortfolioInteractions, InterviewInteractions, ResourcesInteractions, ClaimProfileInteractions,YouTubeEmbedInteractions) {
+    constructor(OverviewInteractions, ChartInteractions, ReviewInteractions, PortfolioInteractions, InterviewInteractions, ResourcesInteractions, ClaimProfileInteractions,YouTubeEmbedInteractions, CompanyAiToolsInteractions) {
         this.stickyThreshold = this.calculateStickyThreshold();
         this.lastId = null;
         this.topMenu = $('.profile-navigation-section');
@@ -21,6 +21,7 @@ class ProfilePageInteractions {
         this.resourcesInteractions = ResourcesInteractions; // Child class for resources-related functionality
         this.claimProfileInteractions = ClaimProfileInteractions; // Child class for resources-related functionality
         this.YouTubeEmbedInteractions = YouTubeEmbedInteractions; // Child class for YouTube player in review functionality
+        this.CompanyAiToolsInteractions = CompanyAiToolsInteractions // Child class for Company AI Tools in  ai tool functionality
         this.init();
     }
 
@@ -946,7 +947,37 @@ class YouTubeEmbedInteractions  {
     }
 }
 
+class CompanyAiToolsInteractions {
+
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        this.setupShowMoreToggle();
+    }
+    setupShowMoreToggle() {
+        $(document).on("click", ".company-ai-show-more-btn", function () {
+            const section = $(this).closest(".profile-company-aitools-section");
+            const items = section.find(".item-company-ai-tool");
+            const btn = $(this);
+
+            items.each(function (index) {
+                if (index > 5) {
+                    $(this).toggleClass("company-tool-none");
+
+                    const img = $(this).find("img");
+                    if (img.length && img.data("src") && !img.attr("src")?.includes(img.data("src"))) {
+                        img.attr("src", img.data("src"));
+                    }
+                }
+            });
+
+            btn.toggleClass("expanded");
+        });
+    }
+}
 // Initialize the main profile page interactions
 $(document).ready(() => {
-    new ProfilePageInteractions(new OverviewInteractions, new ChartInteractions, new ReviewInteractions, new PortfolioInteractions, new InterviewInteractions, new ResourcesInteractions, new ClaimProfileInteractions,new YouTubeEmbedInteractions('.youtube-player'));
+    new ProfilePageInteractions(new OverviewInteractions, new ChartInteractions, new ReviewInteractions, new PortfolioInteractions, new InterviewInteractions, new ResourcesInteractions, new ClaimProfileInteractions,new YouTubeEmbedInteractions('.youtube-player'), new CompanyAiToolsInteractions);
 });
