@@ -38,7 +38,6 @@ class CompanyProfileController extends Controller
             ->where('is_active', 1)
             ->first();
 
-        
         if(empty($company)) {
             if(!is_null($user = CheckSSO::user())) {
                 $company = CompanyDetailProfile::where('slug', $slug)->first();

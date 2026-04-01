@@ -41,32 +41,3 @@
         </div>
     </section>
 @endsection
-{{-- @section('js')
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll(".profile-company-aitools-section").forEach(section => {
-        const btn = section.querySelector(".company-ai-show-more-btn");
-        const items = section.querySelectorAll(".item-company-ai-tool");
-        let isExpanded = false;
-        if (btn) {
-            btn.addEventListener("click", function () {
-                items.forEach((item, index) => {
-                    if (index > 5) {
-                        item.classList.toggle("company-tool-none");
-                        const img = item.querySelector("img");
-                        if (img && img.dataset.src && !img.src.includes(img.dataset.src)) {
-                            img.src = img.dataset.src;
-                        }
-                    }
-                });
-
-                btn.classList.toggle("expanded");
-                isExpanded = !isExpanded;
-            });
-        }
-
-    });
-
-});
-</script>
-@endsection --}}
