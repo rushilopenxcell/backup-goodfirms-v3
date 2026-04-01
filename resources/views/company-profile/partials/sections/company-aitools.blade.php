@@ -34,9 +34,11 @@
                             </div> 
                         @endforeach
                     </div>
+                    @if(count($companyAiTools) > 6)
                     <div class="show-more-button">
                         <button class="company-ai-show-more-btn d-flex flex-center gap-10" aria-label="Show more"></button>
                     </div>
+                    @endif
             </div>
         </div>
     </section>
