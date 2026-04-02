@@ -4,7 +4,7 @@
 @section('profile-sections')
     @yield('profile-sections-overview')
 
-    
+
     @if($company->choice_reason_1 || $company->choice_reason_2  || $company->choice_reason_3)
         @include('company-profile.partials.sections.why')
         @yield('profile-sections-why')
@@ -42,11 +42,6 @@
     @if(!empty($company->interview))
         @include('company-profile.partials.sections.interview')
         @yield('profile-sections-interview')
-    @endif
-
-    @if($company->resources->isNotEmpty())
-        @include('company-profile.partials.sections.resources')
-        @yield('profile-sections-resources')
     @endif
 
     @if(!$company->is_claimed)

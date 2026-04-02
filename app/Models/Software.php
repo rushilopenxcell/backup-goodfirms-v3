@@ -66,15 +66,6 @@ class Software extends MongoApp
         )->shouldCache();
     }
 
-    protected function resources(): Attribute
-    {
-        return Attribute::make(
-            get: static function ($model, $attributes) {
-                return self::getResources($attributes['id']);
-            }
-        )->shouldCache();
-    }
-
     protected function writeReview(): Attribute
     {
         return Attribute::make(
@@ -307,14 +298,6 @@ class Software extends MongoApp
         return SoftwareInterview::where('software_id', $softwareId)
             ->where('is_active', 1)
             ->first();
-    }
-
-    public static function getResources(string $softwareId = ''): \Illuminate\Database\Eloquent\Collection
-    {
-        return Resource::where('software_id', $softwareId)
-            ->where('platform', 2)
-            ->where('is_published', true)
-            ->get();
     }
 
     protected function latestReviewCount(): Attribute
