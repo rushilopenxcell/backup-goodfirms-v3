@@ -270,16 +270,6 @@ class CompanyDetailProfile extends App
             }
         )->shouldCache();
     }
-
-    protected function resources(): Attribute
-    {
-        return Attribute::make(
-            get: static function ($model, $attributes) {
-                return self::getResources($attributes['id']);
-            }
-        )->shouldCache();
-    }
-
     protected function latestReviewCount(): Attribute
     {
         return Attribute::make(
@@ -380,15 +370,6 @@ class CompanyDetailProfile extends App
             ->where('is_active', 1)
             ->first();
     }
-
-    public static function getResources(int $companyId = 0): \Illuminate\Database\Eloquent\Collection
-    {
-        return Resource::where('company_id', $companyId)
-            ->where('platform', 1)
-            ->where('is_published', true)
-            ->get();
-    }
-
     public static function getCompanyPortfolioAndAnalytics(int $companyId = 0): Collection
     {
         $response = collect();

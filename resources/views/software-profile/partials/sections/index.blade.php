@@ -32,11 +32,6 @@
         @yield('profile-sections-integration')
     @endif
 
-    @if($software->resources->isNotEmpty())
-        @include('software-profile.partials.sections.resources')
-        @yield('profile-sections-resources')
-    @endif
-
     @if( !isset($software['is_claimed']) || $software['is_claimed'] !== 1 )
         @include('software-profile.partials.sections.not-claimed-profile')
         @yield('software-profile.partials.sections.not-claimed-profile')
