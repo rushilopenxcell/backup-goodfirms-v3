@@ -166,7 +166,7 @@
 @endsection
 
 @section('js')
-    <script type="text/javascript" src="{{ asset_url('/static/js/profile.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset_url('/static/js/profile.min.js')}}?v={{filemtime('static/js/profile.min.js')}}"></script>
     @if(!$company->is_claimed)
         <script type="text/javascript" src="{{ asset_url('static/js/jquery.validate.min.js', true) }}"></script>
     @endif
