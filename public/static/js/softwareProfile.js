@@ -459,9 +459,9 @@ class ReviewInteractions {
             const encodedTitle = encodeURIComponent(title);
 
             const socialUrls = {
-                linkedin: `https://linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle} | Goodfirms.co`,
-                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&description=${encodedTitle} | Goodfirms.co`,
-                twitter: `https://twitter.com/intent/tweet?text=${encodedTitle} | Goodfirms.co&url=${encodedUrl}`,
+                linkedin: `https://linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}%20%7C%20Goodfirms.co`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&description=${encodedTitle}%20%7C%20Goodfirms.co`,
+                twitter: `https://twitter.com/intent/tweet?text=${encodedTitle}%20%7C%20Goodfirms.co&url=${encodedUrl}`,
                 email: `mailto:?subject=${encodedTitle} | Goodfirms.co&body=${encodedUrl}`
             };
 
@@ -479,7 +479,7 @@ class ReviewInteractions {
                             <div class="sharing-modal-social-buttons d-flex gap-20">
                                 <a href="${socialUrls.linkedin}" target="_blank" class="sharing-linkedin" title="Share on LinkedIn"></a>
                                 <a href="${socialUrls.facebook}" target="_blank" class="sharing-facebook" title="Share on Facebook"></a>
-                                <a href="${socialUrls.twitter}" target="_blank" class="sharing-twitter" title="Share on Twitter"></a>
+                                <a href="${socialUrls.twitter}" target="_blank" class="sharing-twitter" title="Share on X"></a>
                                 <a href="${socialUrls.email}" class="sharing-mail" title="Share via Email"></a>
                             </div>
                         </div>
