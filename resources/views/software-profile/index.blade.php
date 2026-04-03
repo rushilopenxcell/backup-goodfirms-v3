@@ -20,7 +20,7 @@
 @endsection
 
 @section('js')
-    <script type="text/javascript" src="{{ asset_url('/static/js/softwareProfileMin.js') }}"></script>
+    <script type="text/javascript" src="{{ asset_url('/static/js/softwareProfileMin.js') }}?v={{filemtime('static/js/softwareProfileMin.js')}}"></script>
     @if(!$software->is_claimed)
         <script type="text/javascript" src="{{ asset_url('static/js/jquery.validate.min.js', true) }}"></script>
     @endif
