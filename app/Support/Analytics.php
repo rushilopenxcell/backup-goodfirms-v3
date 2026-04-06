@@ -516,23 +516,28 @@ class Analytics
 
     public static function getMultiDimensionFilter(string $slug, array $ids): FilterExpression
     {
-        // 1. Category Filter (Exactly like your single logic)
-        $categoryFilter = match($slug) {
-            'impressions' => ['Service - Listing', 'Impression'],
-            'website-visits' => ['Website_Visits'],
-            'profile-views' => ['Profile_Visits'],
-            default => []
-        };
+//        // 1. Category Filter (Exactly like your single logic)
+//        $categoryFilter = match($slug) {
+//            'impressions' => ['Service - Listing', 'Impression'],
+//            'website-visits' => ['Website_Visits', 'Profile_Visits'],
+//            'profile-views' => ['Profile_Visits'],
+//            default => []
+//        };
 
         $filters = [
-            // Filter by Category
+            // 1. Filter by Category (EXCLUDING Impressions)
             new FilterExpression([
-                'filter' => new Filter([
-                    'field_name' => 'customEvent:event_category',
-                    'in_list_filter' => new InListFilter(['values' => $categoryFilter])
+                'not_expression' => new FilterExpression([
+                    'filter' => new Filter([
+                        'field_name' => 'customEvent:event_category',
+                        'in_list_filter' => new InListFilter([
+                            'values' => ['Impression'] // Excludes both common impression names
+                        ])
+                    ])
                 ])
             ]),
-            // Filter by Multiple IDs
+
+            // 2. Filter by Multiple IDs (INCLUDING these IDs)
             new FilterExpression([
                 'filter' => new Filter([
                     'field_name' => 'customEvent:event_id',
@@ -601,7 +606,7 @@ class Analytics
                 $timestamp = \Illuminate\Support\Carbon::now()->setMonth($month)->setYear($year)->startOfMonth()->getTimestampMs();
             }
 
-            $count = (int)$item['eventCount'];
+            $count = (int)$item['totalUsers'];
 
             // Update the specific ID group
             $group = $results->get($id);

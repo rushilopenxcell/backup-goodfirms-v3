@@ -128,7 +128,7 @@
                                 <h3>Be more visible to your potential customers</h3>
                                 <p>Become a Featured Partner and gain access to our essential Goodfirms badge. Featured Partners also get ranked above companies registered under our free plan across all directories. </p>
                                 <p>Getting featured is absolutely free and helps your profile stand out; Click below, and drop us a request to get started. </p>
-                                <a href="mailto:jin@goodfirms.co" class="link-button getlisted-link">Get Featured</a>
+                                <a href="mailto:profile@goodfirms.com" class="link-button getlisted-link">Get Featured</a>
                             </div>
 
                             <div id="Portfolios" class="tabContent hide">
