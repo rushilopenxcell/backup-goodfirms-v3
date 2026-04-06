@@ -292,7 +292,7 @@ class AnalyticsController extends Controller
         try {
             $analyticsData = Analytics::get(
                 $period,
-                ['eventCount'],
+                ['totalUsers'],
                 $dimensions,
                 Analytics::getMultiDimensionFilter($slug, $ids),
                 $orderBy
