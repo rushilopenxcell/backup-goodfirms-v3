@@ -19,6 +19,16 @@
             </a>
         </div>
     </li>
+    <li class="category-menu">
+        <div class="category-solution">
+            <a href="{{url('/solutions/cryptocurrency-exchange-platform')}}" class="solution-menu" onclick="return false;">
+                <div class="title-desc">
+                    <span class="title-text">Cryptocurrency Exchange Recipe</span>
+                    <span>30+ Tech Stack Categories with Leading Vendors</span>
+                </div>
+            </a>
+        </div>
+    </li> 
     <li class="category-menu disabled">
         <div class="category-solution">
             <a href="#" class="solution-menu disabled" onclick="return false;">
@@ -40,14 +50,5 @@
             </a>
         </div>
     </li>
-    <li class="category-menu disabled">
-        <div class="category-solution">
-            <a href="#" class="solution-menu" onclick="return false;">
-                <div class="title-desc">
-                    <span class="title-text">Cryptocurrency Exchange Recipe</span>
-                    <span class="coming-soon">Coming soon</span>
-                </div>
-            </a>
-        </div>
-    </li>   
+      
 </ul>
