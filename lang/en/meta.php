@@ -82,7 +82,7 @@ return [
             ],
             'cryptocurrency-exchange-platform' => [
                 'title' => 'Top Cryptocurrency Exchange Platform Providers & Technology Stack | Goodfirms',
-                'description' => 'Find the top cryptocurrency exchange platform providers. Compare vendors for trading engines, wallet infrastructure, security, compliance, and exchange   development. Launching a cryptocurrency exchange requires multiple technologies including trading engines, crypto wallets, liquidity providers, compliance tools, and security infrastructure. This page helps businesses discover and compare verified cryptocurrency exchange platform providers and supporting technology vendors to build and scale a secure trading platform.'
+                'description' => 'Find the top cryptocurrency exchange platform providers. Compare vendors for trading engines, wallet infrastructure, security, compliance, and exchange development.'
             ],
         ],
         'proThankYou' => [
