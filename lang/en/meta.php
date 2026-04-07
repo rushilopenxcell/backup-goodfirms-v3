@@ -80,6 +80,10 @@ return [
                 'title' => 'Top iGaming & Casino Platform Providers | Goodfirms',
                 'description' => 'Find the top iGaming and casino platform providers. Compare solutions for licensing, games, payments, compliance, and operations to launch your casino faster.'
             ],
+            'cryptocurrency-exchange-platform' => [
+                'title' => 'Top Cryptocurrency Exchange Platform Providers & Technology Stack | Goodfirms',
+                'description' => 'Find the top cryptocurrency exchange platform providers. Compare vendors for trading engines, wallet infrastructure, security, compliance, and exchange   development. Launching a cryptocurrency exchange requires multiple technologies including trading engines, crypto wallets, liquidity providers, compliance tools, and security infrastructure. This page helps businesses discover and compare verified cryptocurrency exchange platform providers and supporting technology vendors to build and scale a secure trading platform.'
+            ],
         ],
         'proThankYou' => [
             'title' => 'Thanks for choosing Goodfirms - We’ve got your message.',

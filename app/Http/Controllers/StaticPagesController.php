@@ -124,7 +124,8 @@ class StaticPagesController extends Controller
     {
        $views = [
             'neobank-development' => 'static-pages.neobank',
-            'igaming-casino-platforms' => 'static-pages.gaming'
+            'igaming-casino-platforms' => 'static-pages.gaming',
+            'cryptocurrency-exchange-platform' => 'static-pages.crypto',
         ];
 
         if (!isset($views[$solutionSlug])) {
@@ -132,8 +133,8 @@ class StaticPagesController extends Controller
         }
 
         $meta = __('meta.StaticPagesController.solutions.' . $solutionSlug);
-        $this->set('metaTitle',$meta['title']);
-        $this->set('metaDescription',$meta['description']);
+        $this->set('metaTitle',!empty($meta['title']) ? $meta['title']:"");
+        $this->set('metaDescription',!empty($meta['description']) ? $meta['description']:"");
         return view($views[$solutionSlug]);
         
     }

@@ -45,6 +45,7 @@ class SitemapController extends Controller
             ['url' => 'sponsors', 'name' => 'static.sponsors'],
             ['url' => 'solutions/neobank-development', 'name' => 'static.solutions', 'slug' => 'neobank-development'],
             ['url' => 'solutions/igaming-casino-platforms', 'name' => 'static.solutions', 'slug' => 'igaming-casino-platforms'],
+            ['url' => 'solutions/cryptocurrency-exchange-platform', 'name' => 'static.solutions', 'slug' => 'cryptocurrency-exchange-platform'],
         ];
     }
 
