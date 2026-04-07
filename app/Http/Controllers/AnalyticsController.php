@@ -276,18 +276,22 @@ class AnalyticsController extends Controller
 
     public function multiIndex(string $slug = ''): JsonResponse
     {
-        // ... validation ...
         $ids = explode(',', request('id'));
-        $period = Analytics::getPeriod();
+        $period = Analytics::getLAPeriod();
+        $format = request()?->query('period', '');
 
-        // DYNAMIC DIMENSIONS: This gets ['date'], ['isoYearIsoWeek'], or ['yearMonth']
-        $dimensions = Analytics::getSummaryDimensions();
+        // For week: use 'date' so we can group into Sunday-start weeks manually
+        // For month: use 'yearMonth'
+        // For default (day): use 'date'
+        if ($format === 'month') {
+            $dimensions = ['yearMonth'];
+            $orderBy = [OrderBy::dimension('yearMonth')];
+        } else {
+            $dimensions = ['date'];
+            $orderBy = [OrderBy::dimension('date')];
+        }
 
-        // Always add event_id to separate the data for multiple IDs
         $dimensions[] = 'customEvent:event_id';
-
-        // DYNAMIC ORDER BY: This ensures the data is sorted by week/month/date correctly
-        $orderBy = Analytics::getSummaryOrderBy();
 
         try {
             $analyticsData = Analytics::get(
@@ -298,7 +302,6 @@ class AnalyticsController extends Controller
                 $orderBy
             );
 
-            // Process using the existing helper which handles week/month timestamps
             $processed = Analytics::processMultiResults($analyticsData);
 
             return response()->json($processed);

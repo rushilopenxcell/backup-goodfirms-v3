@@ -581,10 +581,13 @@ class Analytics
 
     public static function processMultiResults(Collection $analyticsData): Collection
     {
+        $tz     = 'America/Los_Angeles';
+        $format = request()?->query('period', '');
         $results = collect();
-        $items = $analyticsData->get('item', collect());
+        $items  = $analyticsData->get('item', collect());
 
-        $items->each(function ($item) use ($results) {
+        $items->each(function ($item) use ($results, $tz, $format) {
+
             $id = $item['customEvent:event_id'] ?? 'unknown';
 
             if (!$results->has($id)) {
@@ -593,30 +596,75 @@ class Analytics
 
             $timestamp = 0;
 
-            // MIRROR SINGLE ID DATE LOGIC
             if (array_key_exists('date', $item)) {
-                $timestamp = $item['date']->getTimestampMs();
-            } elseif (array_key_exists('isoYearIsoWeek', $item)) {
-                $year = (int) substr($item['isoYearIsoWeek'], 0, 4);
-                $week = (int) substr($item['isoYearIsoWeek'], 4, 2);
-                $timestamp = \Illuminate\Support\Carbon::now()->setISODate($year, $week)->startOfWeek()->getTimestampMs();
+
+                $date = $item['date']->setTimezone($tz);
+
+                if ($format === 'week') {
+                    // $date->format('w') = 0 (Sun) to 6 (Sat)
+                    // subDays() brings any day back to its Sunday
+                    $dayOfWeek = (int) $date->format('w');
+                    $sunday    = $date->copy()->subDays($dayOfWeek)->startOfDay();
+                    $timestamp = $sunday->getTimestampMs();
+                } else {
+                    $timestamp = $date->startOfDay()->getTimestampMs();
+                }
+
             } elseif (array_key_exists('yearMonth', $item)) {
-                $year = (int) substr($item['yearMonth'], 0, 4);
+
+                $year  = (int) substr($item['yearMonth'], 0, 4);
                 $month = (int) substr($item['yearMonth'], 4, 2);
-                $timestamp = \Illuminate\Support\Carbon::now()->setMonth($month)->setYear($year)->startOfMonth()->getTimestampMs();
+                $timestamp = Carbon::now($tz)
+                    ->setYear($year)
+                    ->setMonth($month)
+                    ->startOfMonth()
+                    ->getTimestampMs();
             }
 
-            $count = (int)$item['totalUsers'];
-
-            // Update the specific ID group
+            $count = (int) $item['totalUsers'];
             $group = $results->get($id);
             $group['total'] += $count;
-            $group['data'][] = [$timestamp, $count];
+
+            // Merge rows that fall in the same Sunday week
+            $existingIndex = null;
+            foreach ($group['data'] as $i => $row) {
+                if ($row[0] === $timestamp) {
+                    $existingIndex = $i;
+                    break;
+                }
+            }
+
+            if ($existingIndex !== null) {
+                $group['data'][$existingIndex][1] += $count;
+            } else {
+                $group['data'][] = [$timestamp, $count];
+            }
+
             $results->put($id, $group);
         });
 
         return $results;
     }
+
+    public static function getLAPeriod(): Period
+    {
+        $tz = 'America/Los_Angeles';
+        $numberOfDays = 29;
+
+        $end = Carbon::today($tz)->subDays(2)->endOfDay();
+        $start = $end->copy()->subDays($numberOfDays)->startOfDay();
+
+        if (!empty($startDate = request()?->query('from_date', $start)) && !empty($endDate = request()?->query('to_date', $end))) {
+            $start = Carbon::parse($startDate, $tz)->startOfDay();
+            $end = Carbon::parse($endDate, $tz)->endOfDay();
+        } else {
+            $end = Carbon::today($tz)->subDays(2)->endOfDay();
+            $start = $end->copy()->subDays($numberOfDays)->startOfDay();
+        }
+
+        return new Period($start, $end);
+    }
+
 
     public static function get(
         Period $period,
