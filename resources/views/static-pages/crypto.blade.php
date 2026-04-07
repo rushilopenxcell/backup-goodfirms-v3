@@ -1761,7 +1761,7 @@
                             <div class="provider-neobank-category"><span> 15 Providers</span></div>
                             <div class="review-neobank-category"><span>Avg 4.8</span></div>
                         </div>
-                        <a href="{{url('/business-services/smart-contract-auditing')}}" target="_blank" title="Smart Contract Audit Companies" class="neobank-brs-provider">Browse Providers</a>
+                        <a href="{{url('/it-services/smart-contract-auditing')}}" target="_blank" title="Smart Contract Audit Companies" class="neobank-brs-provider">Browse Providers</a>
                         <div class="neobank-provider-list">
                             <h4>Top Providers</h4>
                             <div class="provider-main-list">
