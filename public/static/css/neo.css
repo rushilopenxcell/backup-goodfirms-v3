@@ -365,7 +365,17 @@ ul.key-dependencies-list li{display: flex;gap:15px;}
 .faq-questions-description{border-top: 2px dashed var(--border-color);padding-top: 20px;}
 .faq-questions-description .faq-answer{font-weight: 400;font-size: 16px;color: var(--gray);}
 
-
+.cexrecipe-work-grid .recipe-work-grid {display: flex;gap: 20px;}
+.cexrecipe-work-grid .recipe-work-grid .recipe-overview-step {flex: 1;}
+.cexrecipe-work-grid .recipe-step {border: 1px solid var(--border-color);border-radius: var(--border-radius);padding: 30px;background-color: white;width: 100%;}
+.cexrecipe-work-grid .recipe-work-grid .recipe-overview-step:only-child {flex: 0 0 100%;}
+.goodfirms-crypto .recipe-work .cexrecipe-work-grid{display:flex;flex-direction: column;gap: 20px;}
+.recipe-work .cexrecipe-work-grid .recipe-work-grid .recipe-overview-step{display: flex;gap: 20px;}
+.recipe-work .cexrecipe-work-grid .recipe-work-grid .recipe-overview-step .recipe-step .overview-step{display: flex;flex-direction: column;gap: 20px;}
+.recipe-overview-step .recipe-step .overview-step .step-number-title{display: flex;gap: 20px;align-items: center;}
+.recipe-overview-step .recipe-step .overview-step .step-number-title span{max-height: 44px;max-width: 44px;border-radius: 6px;padding: 20px;display: flex;gap: 10px;align-items: center;justify-content: center;background-color: #ECECEC;color: var(--primary);font-weight: 700;font-size: 20px;}
+.recipe-overview-step .recipe-step .overview-step .step-number-title h3{font-weight: 700;font-size: 20px;color: var(--primary);}
+.recipe-overview-step .recipe-step .overview-step .card-desc{font-weight: 400;font-size: 16px;color: var(--gray);}
 
 
 @media (min-width:1025px){
@@ -445,4 +455,5 @@ ul.key-dependencies-list li{display: flex;gap:15px;}
     .time-launch-wrapper .time-launch h2{font-size: 22px;}
     .time-launch-wrapper .time-launch p{font-size: 16px;}
     .faq-section-main .faq-wrapper .faq-head h2{font-size: 22px;}
+    .cexrecipe-work-grid .recipe-work-grid{flex-direction: column;}
 }

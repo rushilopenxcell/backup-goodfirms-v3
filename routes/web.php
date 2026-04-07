@@ -252,7 +252,7 @@ Route::get('export-menu', [ExportController::class, 'menu']);
 Route::get('get-listed', [StaticPagesController::class, 'getListed'])->name('static.get-listed');
 Route::get('sponsors/goodfirms-pro', [StaticPagesController::class, 'goodfirmsPro'])->name('static.goodfirms-pro');
 Route::get('sponsors', [StaticPagesController::class, 'sponsors'])->name('static.sponsors');
-Route::get('/solutions/{slug}', [StaticPagesController::class, 'solutions'])->where('slug', 'neobank-development|igaming-casino-platforms')->name('static.solutions');
+Route::get('/solutions/{slug}', [StaticPagesController::class, 'solutions'])->where('slug', 'neobank-development|igaming-casino-platforms|cryptocurrency-exchange-platform')->name('static.solutions');
 Route::get('/solutions',function(){
         return redirect('/');
 });
