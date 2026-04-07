@@ -23,7 +23,7 @@
         <div class="category-solution">
             <a href="{{url('/solutions/cryptocurrency-exchange-platform')}}" class="solution-menu" >
                 <div class="title-desc">
-                    <span class="title-text">Cryptocurrency Exchange Recipe</span>
+                    <span class="title-text">Cryptocurrency Exchange</span>
                     <span>30+ Tech Stack Categories with Leading Vendors</span>
                 </div>
             </a>
