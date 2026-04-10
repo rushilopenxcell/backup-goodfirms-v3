@@ -604,6 +604,18 @@
                             <div class="provider-main-list">
                                 <div class="provider">
                                     <div class="logo-details">
+                                        <img src="https://assets.goodfirms.co/static/img/speed.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                    </div>
+                                    <div class="provider-details">
+                                        <a href="https://www.tryspeed.com/" class="company-name" target="_blank" rel="nofollow" title="Speed">Speed</a>
+                                        <div class="rating">
+                                            <span>4.8</span>
+                                            <span class="count">(2)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="provider">
+                                    <div class="logo-details">
                                         <img src="https://assets.goodfirms.co/static/img/bitPay.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                     </div>
                                     <div class="provider-details">
@@ -623,18 +635,6 @@
                                         <div class="rating">
                                             <span>5.0</span>
                                             <span class="count">(12)</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="provider">
-                                    <div class="logo-details">
-                                        <img src="https://assets.goodfirms.co/static/img/speed.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                    </div>
-                                    <div class="provider-details">
-                                        <a href="https://www.tryspeed.com/" class="company-name" target="_blank" rel="nofollow" title="Speed">Speed</a>
-                                        <div class="rating">
-                                            <span>4.8</span>
-                                            <span class="count">(2)</span>
                                         </div>
                                     </div>
                                 </div>
