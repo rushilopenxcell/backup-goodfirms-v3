@@ -15,7 +15,7 @@
 .headline-wrapper .white-link:hover {background: #353742 !important;}
 .headline-brand{display: flex;flex-direction: column;gap:40px;}
 .brand-logos{display: flex;flex-direction: column;gap:30px;align-items: center;}
-.brand-logos p {max-width: 351px;border-radius: 8px;padding: 5px 15px;border:1px solid #2A2D3D; background-color:#2A2D3D;}
+.brand-logos p {max-width: 351px;border-radius: 8px;padding: 5px 15px;border:1px solid #2A2D3D; background-color:#2A2D3D;line-height: 100%;}
 /* =========================LOGOS ROW========================= */
 .headline-brand ul {display: flex;justify-content: center;align-items: center;list-style: none;padding: 0;flex-wrap: wrap;gap:90px}
 .headline-brand li svg {transition: opacity 0.25s ease;}
@@ -160,7 +160,7 @@ ul.key-dependencies-list li{display: flex;gap:15px;}
 .timeline-wrapper .timeline-head-desc{display: flex;flex-direction: column;gap:15px;}
 .timeline-wrapper .timeline-head-desc .title{display: flex;justify-content: space-between;gap:40px;}
 .timeline-wrapper .timeline-head-desc .title h4{font-size: 20px;font-weight: 700;color:var(--white);}
-.timeline-wrapper .timeline-head-desc .title span{border-radius: 6px;background-color: var(--primary);padding: 4px 6px;display: flex;gap:10px;font-size: 16px;font-weight: 400;color:var(--white);min-width: 93px;max-height: 32px;justify-content: center;}
+.timeline-wrapper .timeline-head-desc .title span{border-radius: 6px;background-color: var(--primary);padding: 4px 8px;display: flex;gap:10px;font-size: 14px;font-weight: 400;color:var(--white);min-width: 93px;max-height: 32px;justify-content: center;}
 .timeline-card-desc{font-size: 14px;font-weight: 400;color:var(--white);}
 .timeline-steps-desc{display: flex;flex-direction: column;gap:15px;}
 .step-describe{display: flex;gap:5px;} 
@@ -426,7 +426,7 @@ ul.key-dependencies-list li{display: flex;gap:15px;}
     .banner-button{flex-direction: column;gap: 10px;align-items: center;}
     /* .headline-wrapper .link-button{width: 100%;} */
     /* .brand-logos p{max-width: 300px;font-weight: 400;font-size: 16px;text-align: center;padding: 5px 0 5px 0;} */
-    .brand-logos p{font-weight: 400;font-size: 16px;text-align: center;padding: 5px 10px 5px 10px;}
+    .brand-logos p{font-weight: 400;font-size: 16px;text-align: center;padding: 5px 10px 5px 10px; line-height: 100%;}
     .headline-head p{font-size: 16px;}
     .banner-tag{display: block;}
     .neobank-categories{padding: 30px 0;}
