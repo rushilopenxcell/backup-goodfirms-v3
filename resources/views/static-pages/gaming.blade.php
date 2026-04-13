@@ -1567,15 +1567,310 @@
                         </div>
                     </div>
                 </div>
+                <div class="timeline-footer">
+                    <strong>Total Time to Launch: 7-14 Months</strong>
+                    <p>Timelines vary based on regulatory complexity, technical scope, and available resources.</p>
+                </div>
             </div>
         </div>
     </section>
-    <section class="time-launch-sec">
+    {{-- <section class="time-launch-sec">
         <div class="container">
             <div class="time-launch-wrapper">
                 <div class="time-launch gl-header">
                     <h2>Total Time to Launch: 7-14 Months</h2>
                     <p>Timelines vary based on regulatory complexity, technical scope, and available resources.</p>
+                </div>
+            </div>
+        </div>
+    </section> --}}
+    <section class="faq-section-main">
+        <div class="container">
+            <div class="faq-wrapper">
+                <div class="faq-head">
+                    <h2 class="section-title">Frequently asked questions</h2>
+                </div>
+                <div class="faq-questions-group">
+                    <div class="faq-question">
+                        <details class="faq-expandable-details" open>
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What is an iGaming platform?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">An iGaming platform is the core software system that powers online gambling businesses such as online casinos, sportsbooks, poker rooms, and lottery sites. It manages essential backend functions, including player accounts, game integrations, payments, security, and regulatory compliance. This centralized infrastructure allows operators to launch and scale gaming products without building complex systems from scratch.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What is the difference between an iGaming platform and an online casino?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">An iGaming platform is the backend technology that runs gambling operations, while an online casino is the front-end website or app that players interact with. The platform handles critical functions such as payments, game engines, and user management, whereas the casino focuses on user experience, branding, and player engagement built on top of it.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What features should an iGaming platform include?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">A reliable iGaming platform should include Player Account Management (PAM), game aggregation, payment gateway integration, bonus and loyalty systems, fraud detection tools, and regulatory compliance modules. It should also offer real-time analytics, back-office dashboards, and responsible gaming tools to ensure smooth operations, scalability, and a secure player experience across markets.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What is Player Account Management (PAM) in iGaming?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">Player Account Management (PAM) is the central system of an iGaming platform that manages all player-related activities, including registration, login, wallets, deposits, withdrawals, betting history, and bonus tracking. PAM connects all platform components such as games, payments, and analytics, ensuring a seamless and unified experience for both operators and players.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What is game aggregation in iGaming?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">Game aggregation is a system that connects multiple game providers through a single integration. Instead of integrating each game studio individually, operators can access thousands of games such as slots, table games, and live casino content through a single API. This reduces development time, simplifies operations, and expands the variety of games for players.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What is RNG certification in online casinos?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">RNG (Random Number Generator) certification ensures that casino games produce fair, random, and unbiased results. Independent testing agencies audit RNG systems to verify that outcomes cannot be manipulated by operators or players. This certification is essential for licensing compliance and helps build trust between casinos and users.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">How do payment gateways work in iGaming platforms?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">Payment gateways in iGaming platforms process financial transactions between players and operators. They securely handle deposits and withdrawals via credit cards, e-wallets, bank transfers, and cryptocurrencies. These systems also ensure fraud prevention, encryption, and compliance with financial regulations, enabling secure, seamless transactions.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What payment methods do iGaming platforms support?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">iGaming platforms typically support multiple payment methods, including credit and debit cards, bank transfers, e-wallets, and cryptocurrencies. Many platforms also integrate regional payment solutions to improve accessibility across different markets. Offering diverse payment options increases conversion rates and enhances the overall player experience.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What licenses are required to start an online casino?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">To operate legally, online casinos must obtain a gambling license from recognized authorities such as the Malta Gaming Authority (MGA), UK Gambling Commission (UKGC), Curaçao eGaming, or Gibraltar Regulatory Authority. These licenses ensure the platform meets strict standards for fairness, security, responsible gaming, and anti-money laundering compliance.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What are the legal requirements for starting an online casino?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">Starting an online casino requires obtaining a valid gambling license, implementing KYC (Know Your Customer) and AML (Anti-Money Laundering) systems, and ensuring secure payment processing. Operators must also follow responsible gaming regulations and maintain compliance with jurisdiction-specific laws to legally offer services in target markets.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">How much does it cost to build an iGaming platform?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">The cost of building an iGaming platform typically ranges from $50,000 to $500,000 or more, depending on complexity. Pricing is influenced by factors such as custom development, number of integrated game providers, payment systems, licensing requirements, and scalability features. White-label solutions are generally more cost-effective than fully custom builds.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">How long does it take to launch an iGaming platform?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">Launching an iGaming platform usually takes between 3 and 12 months. White-label solutions can go live faster, while custom-built platforms take longer due to development, testing, licensing approvals, and third-party integrations. The timeline also depends on payment provider setup and regulatory compliance requirements.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">What is a white-label iGaming platform?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">A white-label iGaming platform is a ready-made solution that allows operators to launch an online casino or betting site under their own brand. The platform provider manages the backend infrastructure, game integrations, and compliance systems. This significantly reduces development time and cost while enabling faster market entry.</div>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="faq-question">
+                        <details class="faq-expandable-details">
+                            <summary class="pointer">
+                                <div class="faq-questions-header">
+                                    <h3 class="faq-questions-title">How do iGaming platforms make money?</h3>
+                                    <div class="faq-chevron-container">
+                                        <svg class="faq-chevron" viewBox="0 0 100 100">
+                                            <g class="faq-chevron-lines">
+                                                <path class="faq-chevron-line faq-chevron-line-left" d="M10 50h40"></path>
+                                                <path class="faq-chevron-line faq-chevron-line-right"d="M90 50H50"></path>
+                                            </g>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </summary>
+                            <div class="faq-questions-description">
+                                <div class="faq-answer">iGaming platforms generate revenue through multiple streams, including licensing fees, revenue-sharing agreements with operators, transaction fees from payments, and commissions from game providers. Some platforms also charge setup fees, maintenance fees, or subscription-based pricing depending on the business model.</div>
+                            </div>
+                        </details>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1588,6 +1883,85 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "swnytijz0j");
 </script>
+<script type="application/ld+json">
+        @php
+            $faqArray = [];
+            $faqs = [
+                [
+                    "question" => "What is an iGaming platform?",
+                    "answer" => "An iGaming platform is the core software system that powers online gambling businesses such as online casinos, sportsbooks, poker rooms, and lottery sites. It manages essential backend functions, including player accounts, game integrations, payments, security, and regulatory compliance. This centralized infrastructure allows operators to launch and scale gaming products without building complex systems from scratch."
+                ],
+                [
+                    "question" => "What is the difference between an iGaming platform and an online casino?",
+                    "answer" => "An iGaming platform is the backend technology that runs gambling operations, while an online casino is the front-end website or app that players interact with. The platform handles critical functions such as payments, game engines, and user management, whereas the casino focuses on user experience, branding, and player engagement built on top of it."
+                ],
+                [
+                    "question" => "What features should an iGaming platform include?",
+                    "answer" => "A reliable iGaming platform should include Player Account Management (PAM), game aggregation, payment gateway integration, bonus and loyalty systems, fraud detection tools, and regulatory compliance modules. It should also offer real-time analytics, back-office dashboards, and responsible gaming tools to ensure smooth operations, scalability, and a secure player experience across markets."
+                ],
+                [
+                    "question" => "What is Player Account Management (PAM) in iGaming?",
+                    "answer" => "Player Account Management (PAM) is the central system of an iGaming platform that manages all player-related activities, including registration, login, wallets, deposits, withdrawals, betting history, and bonus tracking. PAM connects all platform components such as games, payments, and analytics, ensuring a seamless and unified experience for both operators and players."
+                ],
+                [
+                    "question" => "What is game aggregation in iGaming?",
+                    "answer" => "Game aggregation is a system that connects multiple game providers through a single integration. Instead of integrating each game studio individually, operators can access thousands of games such as slots, table games, and live casino content through a single API. This reduces development time, simplifies operations, and expands the variety of games for players."
+                ],
+                [
+                    "question" => "What is RNG certification in online casinos?",
+                    "answer" => "RNG (Random Number Generator) certification ensures that casino games produce fair, random, and unbiased results. Independent testing agencies audit RNG systems to verify that outcomes cannot be manipulated by operators or players. This certification is essential for licensing compliance and helps build trust between casinos and users."
+                ],
+                [
+                    "question" => "How do payment gateways work in iGaming platforms?",
+                    "answer" => "Payment gateways in iGaming platforms process financial transactions between players and operators. They securely handle deposits and withdrawals via credit cards, e-wallets, bank transfers, and cryptocurrencies. These systems also ensure fraud prevention, encryption, and compliance with financial regulations, enabling secure, seamless transactions."
+                ],
+                [
+                    "question" => "What payment methods do iGaming platforms support?",
+                    "answer" => "iGaming platforms typically support multiple payment methods, including credit and debit cards, bank transfers, e-wallets, and cryptocurrencies. Many platforms also integrate regional payment solutions to improve accessibility across different markets. Offering diverse payment options increases conversion rates and enhances the overall player experience."
+                ],
+                [
+                    "question" => "What licenses are required to start an online casino?",
+                    "answer" => "To operate legally, online casinos must obtain a gambling license from recognized authorities such as the Malta Gaming Authority (MGA), UK Gambling Commission (UKGC), Curaçao eGaming, or Gibraltar Regulatory Authority. These licenses ensure the platform meets strict standards for fairness, security, responsible gaming, and anti-money laundering compliance."
+                ],
+                [
+                    "question" => "What are the legal requirements for starting an online casino?",
+                    "answer" => "Starting an online casino requires obtaining a valid gambling license, implementing KYC (Know Your Customer) and AML (Anti-Money Laundering) systems, and ensuring secure payment processing. Operators must also follow responsible gaming regulations and maintain compliance with jurisdiction-specific laws to legally offer services in target markets."
+                ],
+                [
+                    "question" => "How much does it cost to build an iGaming platform?",
+                    "answer" => "The cost of building an iGaming platform typically ranges from $50,000 to $500,000 or more, depending on complexity. Pricing is influenced by factors such as custom development, number of integrated game providers, payment systems, licensing requirements, and scalability features. White-label solutions are generally more cost-effective than fully custom builds."
+                ],
+                [
+                    "question" => "How long does it take to launch an iGaming platform?",
+                    "answer" => "Launching an iGaming platform usually takes between 3 and 12 months. White-label solutions can go live faster, while custom-built platforms take longer due to development, testing, licensing approvals, and third-party integrations. The timeline also depends on payment provider setup and regulatory compliance requirements."
+                ],
+                [
+                    "question" => "What is a white-label iGaming platform?",
+                    "answer" => "A white-label iGaming platform is a ready-made solution that allows operators to launch an online casino or betting site under their own brand. The platform provider manages the backend infrastructure, game integrations, and compliance systems. This significantly reduces development time and cost while enabling faster market entry."
+                ],
+                [
+                    "question" => "How do iGaming platforms make money?",
+                    "answer" => "iGaming platforms generate revenue through multiple streams, including licensing fees, revenue-sharing agreements with operators, transaction fees from payments, and commissions from game providers. Some platforms also charge setup fees, maintenance fees, or subscription-based pricing depending on the business model."
+                ]
+            ];
+            foreach ($faqs as $faq) {
+                $faqArray[] = [
+                    "@type" => "Question",
+                    "name" => $faq["question"],
+                    "acceptedAnswer" => [
+                        "@type" => "Answer",
+                        "text" => strip_tags($faq["answer"])
+                    ]
+                ];
+            }
+            $jsonLd = [
+                "@context" => "https://schema.org",
+                "@type" => "FAQPage",
+                "mainEntity" => $faqArray
+            ];
+        @endphp
+        {!! json_encode($jsonLd, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) !!}
+    </script>
 @endsection
 @section('css')
     <link rel="stylesheet" href="{{ url('static/css/neo.css') }}?v={{filemtime('static/css/neo.css')}}">

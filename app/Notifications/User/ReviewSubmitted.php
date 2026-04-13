@@ -47,7 +47,7 @@ class ReviewSubmitted extends Notification
         if ($this->review instanceof SoftwareReview)
         {
             $slug = url('/software/' . $this->review->software_slug);
-            $adminEmail = config('global.mail_addresses.ReviewSubmission.software', 'pooja@goodfirms.com');
+            $adminEmail = config('global.mail_addresses.ReviewSubmission.software', 'reviews@goodfirms.com');
             $organization = $this->review->software_name ?? '';
         }
         else
