@@ -38,16 +38,17 @@
                                     </div>
                                     <div class="sign_in_sign_up_btn">
                                         @if(Auth::check())
-                                            @php $endpointUrl = "users/verifyemail?next=".urlencode($next) @endphp
+                                            @php $endpointUrl = "users/verifyemail?next=".urlencode($next); $buttonText = 'Email verify first';@endphp
+
                                         @else
-                                            @php $endpointUrl = "users/login?next=".urlencode($next) @endphp
+                                            @php $endpointUrl = "users/login?next=".urlencode($next);$buttonText = 'Sign in with Email'; @endphp
                                         @endif
                                         <a href="{{ env('ACCOUNT_DOMAIN_URL', 'http://account.goodfirms.local/') . $endpointUrl }}">
                                             <div class="icon">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"><path fill="#fff" fill-rule="evenodd" d="m1.606 3.363 6.011 5.826c1.311 1.268 3.454 1.27 4.766 0l6.01-5.826a.13.13 0 0 0-.018-.203 3.86 3.86 0 0 0-2.162-.66H3.787c-.803 0-1.55.246-2.162.66a.13.13 0 0 0-.019.203M0 6.17c0-.613.157-1.191.433-1.7a.14.14 0 0 1 .218-.032l5.934 5.75c1.88 1.824 4.95 1.826 6.83 0l5.934-5.75a.14.14 0 0 1 .218.033c.276.508.433 1.086.433 1.699v7.66c0 2.025-1.7 3.67-3.787 3.67H3.787C1.7 17.5 0 15.855 0 13.83z" clip-rule="evenodd"/></svg>
                                             </div>
                                             <div class="txt">
-                                                Email verify first
+                                                {{$buttonText}}
                                             </div>
                                         </a>
                                     </div>
