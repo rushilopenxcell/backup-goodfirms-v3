@@ -347,9 +347,9 @@ class ServiceReviewController extends Controller
             $adminEmail = 'info@goodfirms.co';
             if (isset($company->slug)) {
                 $slug = url('/company/' . $company->slug);
-                $adminEmail = config('global.mail_addresses.ReviewSubmission.service', 'reviews@goodfirms.com'); //eric@goodfirms.com
+                $adminEmail = config('global.mail_addresses.ReviewSubmission.service', 'reviews@goodfirms.com');
             } elseif ($software->slug) {
-                $adminEmail = config('global.mail_addresses.ReviewSubmission.software', 'pooja@goodfirms.com');
+                $adminEmail = config('global.mail_addresses.ReviewSubmission.software', 'reviews@goodfirms.com');
             }
 
             $user->notify(new UserReviewNotification($review));
