@@ -47,6 +47,10 @@ input.live-firm-input {border-radius: var(--border-radius);border: 1px solid var
 .linkedin_btn a:hover { color: var(--white); background-color: #00659c; }
 .linkedin_btn a:after {  background-color: #02669B;  }
 
+.sign_in_sign_up_btn{margin-top:30px;max-width: 300px;}
+.sign_in_sign_up_btn a{background-color: #171923;}
+.sign_in_sign_up_btn a:after{background-color: #404040;}
+.sign_in_sign_up_btn a:hover{background-color: #282b39}
 .signin_bottom_txt{margin-top:20px;font-size: 13px;}
 .write-review-link-box{text-align: center}
 .write-review-link-box .go-to-review{margin: 25px auto;cursor: pointer;color: var(--primary);;height:50px;border: 1px solid var(--primary);font-size:14px;font-weight:600;width:100%;max-width:300px;display: flex;justify-content: center;align-items: center;border-radius:4px}

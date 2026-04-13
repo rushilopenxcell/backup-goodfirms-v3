@@ -1,5 +1,7 @@
 @extends('layouts.default')
-
+@section('css')
+    <link rel="stylesheet" href="{{ url('static/css/neo.css') }}?v={{filemtime('static/css/neo.css')}}">
+@endsection
 @section('content')
     <main class="goodfirms-sponsorship">
         <section class="banner">
@@ -2079,11 +2081,664 @@
         @endphp
         {!! json_encode($jsonLd, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) !!}
     </script>
-    
-@endsection
-
-@section('css')
-    <link rel="stylesheet" href="{{ url('static/css/neo.css') }}?v={{filemtime('static/css/neo.css')}}">
+    <script type="application/ld+json">
+        @php
+            $webPageArr = [
+                "@context" => "https://schema.org",
+                "@type"=>"WebPage",
+                "name"=>"Neobank Development: Vendors Directory & Tech Stack Guide",
+                "description"=> "Find trusted neobank development vendors by phase—licensing, BaaS, KYC, card issuing, apps, and compliance. Build your fintech stack with confidence.",
+                "url"=> "https://www.goodfirms.co/solutions/neobank-development",
+                "inLanguage" => "en-US",
+                "isPartOf" => [
+                    "@type" => "WebSite",
+                    "name" => "GoodFirms",
+                    "url" => "https://www.goodfirms.co"
+                ],
+                "publisher" => [
+                    "@type" => "Organization",
+                    "name" => "GoodFirms",
+                    "url" => "https://www.goodfirms.co",
+                    "logo" => [
+                        "@type" => "ImageObject",
+                        "url" =>"https://assets.goodfirms.co/static/goodfirms.svg"
+                    ]
+                ]
+            ];
+        @endphp
+        {!! json_encode($webPageArr, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) !!}
+    </script>
+    <script type="application/ld+json">
+        @php
+            $categoryArr = [
+                "@context" => "https://schema.org",
+                "@type" => "ItemList",
+                "name" => "Neobank Tech Stack Categories",
+                "description" => "14 essential neobank tech stack categories with top-rated vendors curated by GoodFirms.",
+                "url" => "https://www.goodfirms.co/solutions/neobank-development",
+                "numberOfItems" => 14,
+                "itemListElement" => [
+                    [
+                        "@type" => "ListItem",
+                        "position" => 1,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Licensing & Regulatory Advisory",
+                            "description" => "Connect with companies to get licensed & meet banking regulations across your target markets.",
+                            "url" => "https://www.goodfirms.co/business-services/regulatory-compliance",
+                            "provider" => [
+                                 [
+                                    "@type" => "Organization",
+                                    "name" => "Mbanq",
+                                    "url" => "https://www.mbanq.com/regulatory-as-a-service/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.0",
+                                        "reviewCount" => "4"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Deloitte",
+                                    "url" => "https://www.deloitte.com/global/en/services/consulting-risk/services/financial-risk.html",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "3.4",
+                                        "reviewCount" => "80"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Kroll",
+                                    "url" => "https://www.kroll.com/en/services/financial-services-compliance-and-regulation",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "2.8",
+                                        "reviewCount" => "29"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 2,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "BIN Sponsor Partners",
+                            "description" => "Partner with established banks to enable FDIC insurance and banking infrastructure.",
+                            "url" => "https://www.goodfirms.co/business-services/bin-sponsors",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Leadbank",
+                                    "url" => "https://www.lead.bank/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.2",
+                                        "reviewCount" => "75"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Cross River Bank",
+                                    "url" => "https://www.crossriver.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "2.8",
+                                        "reviewCount" => "93"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Pathward",
+                                    "url" => "https://www.pathward.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "1.6",
+                                        "reviewCount" => "21"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 3,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "BaaS Platform Providers",
+                            "description" => "Find an all-in-one banking infrastructure platform offering compliance, ledger, and API layers.",
+                            "url" => "https://www.goodfirms.co/it-services/banking-as-a-service",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Mambu",
+                                    "url" => "https://mambu.com/en",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.9",
+                                        "reviewCount" => "12"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Marqeta",
+                                    "url" => "https://www.marqeta.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.5",
+                                        "reviewCount" => "2"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Solaris SE",
+                                    "url" => "https://www.solarisgroup.com/en/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "2.0",
+                                        "reviewCount" => "191"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 4,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Card Issuing Platforms",
+                            "description" => "Find the right partner that supports debit and credit cards issuance through licensed BIN sponsorship programs.",
+                            "url" => "https://www.goodfirms.co/card-issuing-platforms",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Galileo",
+                                    "url" => "https://www.galileo-ft.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.6",
+                                        "reviewCount" => "15"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Marqeta",
+                                    "url" => "https://www.marqeta.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.5",
+                                        "reviewCount" => "2"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Paymentology",
+                                    "url" => "https://www.paymentology.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.0",
+                                        "reviewCount" => "4"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 5,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Card Processing Partners",
+                            "description" => "Browse providers to handle transaction authorization, clearing, and settlement for card programs.",
+                            "url" => "https://www.goodfirms.co/business-services/card-processing-companies",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "WorldPay",
+                                    "url" => "https://www.worldpay.com/en",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.3",
+                                        "reviewCount" => "5"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Adyen",
+                                    "url" => "https://www.adyen.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "3.2",
+                                        "reviewCount" => "71"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Fiserv",
+                                    "url" => "https://www.fiserv.com/en-in/who-we-serve/financial-institutions.html",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "2.1",
+                                        "reviewCount" => "68"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 6,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "KYC/KYB Platforms",
+                            "description" => "Discover providers offering KYC and KYB verification for customers and businesses.",
+                            "url" => "https://www.goodfirms.co/kyc-software/",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Jumio",
+                                    "url" => "https://www.jumio.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.3",
+                                        "reviewCount" => "10"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Trulioo",
+                                    "url" => "https://www.trulioo.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.3",
+                                        "reviewCount" => "16"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Sumsub",
+                                    "url" => "https://sumsub.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "3.4",
+                                        "reviewCount" => "10"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 7,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "AML Screening & Transaction Monitoring",
+                            "description" => "Find companies delivering AML screening and transaction monitoring solutions.",
+                            "url" => "https://www.goodfirms.co/aml-software/",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Nice Actimize",
+                                    "url" => "https://www.niceactimize.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.4",
+                                        "reviewCount" => "27"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Unit21",
+                                    "url" => "https://www.unit21.ai/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.3",
+                                        "reviewCount" => "6"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Seon",
+                                    "url" => "https://seon.io/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.0",
+                                        "reviewCount" => "9"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 8,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Fraud & Risk Management",
+                            "description" => "Connect with providers offering fraud detection for account takeover, card fraud, and payment risks.",
+                            "url" => "https://www.goodfirms.co/fraud-detection-software/",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Sardine",
+                                    "url" => "https://www.sardine.ai/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.4",
+                                        "reviewCount" => "27"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Feedzai",
+                                    "url" => "https://www.feedzai.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.7",
+                                        "reviewCount" => "3"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Seon",
+                                    "url" => "https://seon.io/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.0",
+                                        "reviewCount" => "9"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 9,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Neobank/Fintech App Development",
+                            "description" => "Find fintech app development companies specializing in financial services and banking UX.",
+                            "url" => "https://www.goodfirms.co/app-development/neobank",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Appinventiv Technologies",
+                                    "url" => "https://appinventiv.com/mobile-app-development-services/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.2",
+                                        "reviewCount" => "813"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Netguru",
+                                    "url" => "https://www.netguru.com/clients/user-research-fundid",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.8",
+                                        "reviewCount" => "58"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Dashdevs LLC",
+                                    "url" => "https://www.dashdevs.com",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "5.0",
+                                        "reviewCount" => "11"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 10,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Backend/API + Integrations",
+                            "description" => "Explore providers building core banking backends, APIs, and integrations.",
+                            "url" => "https://www.goodfirms.co/directory/focus/top-software-development-companies/api",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Virtusa",
+                                    "url" => "https://www.virtusa.com/services/engineer-automate/application-engineering/api-microservices",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "3.6",
+                                        "reviewCount" => "9"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Aspire Systems",
+                                    "url" => "https://www.aspiresys.com/banking-financial-services/digital-solutions",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.2",
+                                        "reviewCount" => "633"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Praxent",
+                                    "url" => "https://info.praxent.com/fintech",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "5.0",
+                                        "reviewCount" => "5"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 11,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Fintech UI/UX Design",
+                            "description" => "Find teams offering UI/UX design and product strategy for banking applications.",
+                            "url" => "https://www.goodfirms.co/top-web-design-companies/fintech",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "UXDA",
+                                    "url" => "https://www.theuxda.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "5.0",
+                                        "reviewCount" => "20"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Qubstudio",
+                                    "url" => "https://qubstudio.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.9",
+                                        "reviewCount" => "40"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Clay",
+                                    "url" => "https://clay.global/fintech",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.8",
+                                        "reviewCount" => "23"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 12,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Fintech CyberSecurity",
+                            "description" => "Browse providers offering end-to-end testing and security audits for banking applications.",
+                            "url" => "https://www.goodfirms.co/it-services/fintech",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Palo Alto Networks",
+                                    "url" => "https://www.paloaltonetworks.com/industry/financial-services",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.6",
+                                        "reviewCount" => "78"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Crowdstrike",
+                                    "url" => "https://www.crowdstrike.com/en-us/solutions/financial-services/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.0",
+                                        "reviewCount" => "4"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Fortinet",
+                                    "url" => "https://www.fortinet.com/uk/solutions/industries/financial-services",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.3",
+                                        "reviewCount" => "27"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 13,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Digital Marketing + Advertising",
+                            "description" => "Explore agencies offering growth marketing and advertising for fintech brands.",
+                            "url" => "https://www.goodfirms.co/digital-marketing-companies/fintech",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Fintech Digital",
+                                    "url" => "https://www.fintechdigital.com/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "5.0",
+                                        "reviewCount" => "12"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "NoGood",
+                                    "url" => "https://nogood.io/fintech-marketing-agency/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.6",
+                                        "reviewCount" => "9"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Growth Gorilla",
+                                    "url" => "https://www.growthgorilla.co.uk/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.5",
+                                        "reviewCount" => "8"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ],
+                    [
+                        "@type" => "ListItem",
+                        "position" => 14,
+                        "item" => [
+                            "@type" => "Service",
+                            "name" => "Customer Support",
+                            "description" => "Find providers delivering customer support and BPO services for digital banking.",
+                            "url" => "https://www.goodfirms.co/bpo-services/fintech",
+                            "provider" => [
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "FirstSource",
+                                    "url" => "https://www.firstsource.com/industries/bfs",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "3.9",
+                                        "reviewCount" => "949"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "WNS",
+                                    "url" => "https://www.wns.com/industries/banking-and-financial-services/fintech-services",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "3.9",
+                                        "reviewCount" => "1110"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Payreto",
+                                    "url" => "https://www.payreto.com/industries/neobanks/",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "5.0",
+                                        "reviewCount" => "11"
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ];
+        @endphp
+        {!! json_encode($categoryArr, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) !!}
+    </script>
+    <script type="application/ld+json">
+        @php
+            $organizationArr = [
+                "@context" => "https://schema.org",
+                "@type" => "Organization",
+                "name" => "Goodfirms",
+                "legalName" => "ALPHAZERO TECHNOLOGIES INC",
+                "url" => "https://www.goodfirms.co",
+                "logo" => "https://assets.goodfirms.co/static/goodfirms.svg",
+                "address" => [
+                    "@type" => "PostalAddress",
+                    "streetAddress" => "205 E Harmon Ave APT 904",
+                    "addressLocality" => "Las Vegas",
+                    "addressRegion" => "NV",
+                    "postalCode" => "89169",
+                    "addressCountry" => "US"
+                ],
+                "sameAs" => [
+                        "https://www.linkedin.com/company/goodfirms",
+                        "https://www.facebook.com/goodfirms",
+                        "https://x.com/Goodfirms",
+                        "https://www.instagram.com/goodfirms_/",
+                        "https://www.youtube.com/@Goodfirms"
+                ]
+            ];
+        @endphp
+        {!! json_encode($organizationArr, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) !!}
+    </script>
 @endsection
 @section('js')
 <script>
@@ -2092,10 +2747,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const tabs = document.querySelectorAll(".vendor-tabing .tab");
     const contents = document.querySelectorAll(".vendor-tabing-content .content");
     const headers = document.querySelectorAll(".accordion-header");
-
-    /* ========================= */
-    /* DESKTOP TAB SWITCHING */
-    /* ========================= */
     tabs.forEach(tab => {
         tab.addEventListener("click", function () {
 
@@ -2112,11 +2763,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
     });
-
-
-    /* ========================= */
-    /* MOBILE ACCORDION */
-    /* ========================= */
     headers.forEach(header => {
         header.addEventListener("click", function () {
 
@@ -2139,24 +2785,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     cards.classList.add("active");
                     this.classList.add("active");
                 }
-
             }
-
         });
     });
-    // document.querySelectorAll('.faq-expandable-details').forEach((item) => {
-    //     item.addEventListener('toggle', function () {
-    //         if (this.open) {
-    //             document.querySelectorAll('.faq-expandable-details').forEach((el) => {
-    //                 if (el !== this) {
-    //                     el.removeAttribute('open');
-    //                 }
-    //             });
-    //         }
-    //     });
-    // });
-
 });
-
 </script>
 @endsection
