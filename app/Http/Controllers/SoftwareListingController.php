@@ -57,6 +57,8 @@ class SoftwareListingController extends Controller
         }
 
         $last_update = Software::getLatestUpdatedRecord($softwareCategory);
+        $last_update = strtotime(date("Y-m-d H:i:s"));
+
         $this->set('softwareCategory', $softwareCategory);
         $this->set('relatedCategories', $relatedCategories);
         $this->set('softwares', $softwares);
