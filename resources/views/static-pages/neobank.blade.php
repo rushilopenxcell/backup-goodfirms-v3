@@ -577,37 +577,37 @@
                                 <div class="provider-main-list">
                                     <div class="provider">
                                         <div class="logo-details">
-                                            <img src="https://assets.goodfirms.co/static/img/appinventiv-technologies.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                            <img src="https://assets.goodfirms.co/static/img/appmakers-usa.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
                                         </div>
                                         <div class="provider-details">
-                                            <a href="https://appinventiv.com/mobile-app-development-services/" class="company-name" target="_blank" rel="nofollow" title="Appinventiv Technologies">Appinventiv Technologies</a>
-                                            <div class="rating">
-                                                <span>4.2</span>
-                                                <span class="count">(813)</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="provider">
-                                        <div class="logo-details">
-                                            <img src="https://assets.goodfirms.co/static/img/netguru.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                        </div>
-                                        <div class="provider-details">
-                                            <a href="https://www.netguru.com/clients/user-research-fundid" class="company-name" target="_blank" rel="nofollow" title="Netguru">Netguru</a>
-                                            <div class="rating">
-                                                <span>4.8</span>
-                                                <span class="count">(58)</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="provider">
-                                        <div class="logo-details">
-                                            <img src="https://assets.goodfirms.co/static/img/dashdevs-llc.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
-                                        </div>
-                                        <div class="provider-details">
-                                            <a href="https://www.dashdevs.com" class="company-name" target="_blank" rel="nofollow" title="Dashdevs LLC">Dashdevs LLC</a>
+                                            <a href="https://appmakersla.com/contact-us/?utmsource=Goodfirms&utmmedium=referral" class="company-name" target="_blank" rel="nofollow" title="AppMakers USA">AppMakers USA</a>
                                             <div class="rating">
                                                 <span>5.0</span>
-                                                <span class="count">(11)</span>
+                                                <span class="count">(75)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="provider">
+                                        <div class="logo-details">
+                                            <img src="https://assets.goodfirms.co/static/img/utility.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                        </div>
+                                        <div class="provider-details">
+                                            <a href="https://utility.agency/?utm_source=gf&utm_medium=lst&utm_campaign=dev" class="company-name" target="_blank" rel="nofollow" title="Utility">Utility</a>
+                                            <div class="rating">
+                                                <span>4.6</span>
+                                                <span class="count">(10)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="provider">
+                                        <div class="logo-details">
+                                            <img src="https://assets.goodfirms.co/static/img/sdlc-corp.png" class="logo" alt="Join Goodfirms sponsor" loading="lazy" width="52" height="52"/>
+                                        </div>
+                                        <div class="provider-details">
+                                            <a href="https://sdlccorp.com/?utm_source=good-firms&utm_medium=listing&utm_campaign=software-development" class="company-name" target="_blank" rel="nofollow" title="SDLC Corp">SDLC Corp</a>
+                                            <div class="rating">
+                                                <span>4.8</span>
+                                                <span class="count">(40)</span>
                                             </div>
                                         </div>
                                     </div>
@@ -2465,32 +2465,32 @@
                             "provider" => [
                                 [
                                     "@type" => "Organization",
-                                    "name" => "Appinventiv Technologies",
-                                    "url" => "https://appinventiv.com/mobile-app-development-services/",
-                                    "aggregateRating" => [
-                                        "@type" => "AggregateRating",
-                                        "ratingValue" => "4.2",
-                                        "reviewCount" => "813"
-                                    ]
-                                ],
-                                [
-                                    "@type" => "Organization",
-                                    "name" => "Netguru",
-                                    "url" => "https://www.netguru.com/clients/user-research-fundid",
-                                    "aggregateRating" => [
-                                        "@type" => "AggregateRating",
-                                        "ratingValue" => "4.8",
-                                        "reviewCount" => "58"
-                                    ]
-                                ],
-                                [
-                                    "@type" => "Organization",
-                                    "name" => "Dashdevs LLC",
-                                    "url" => "https://www.dashdevs.com",
+                                    "name" => "AppMakers USA",
+                                    "url" => "https://appmakersla.com/contact-us/?utmsource=Goodfirms&utmmedium=referral",
                                     "aggregateRating" => [
                                         "@type" => "AggregateRating",
                                         "ratingValue" => "5.0",
-                                        "reviewCount" => "11"
+                                        "reviewCount" => "75"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "Utility",
+                                    "url" => "https://utility.agency/?utm_source=gf&utm_medium=lst&utm_campaign=dev",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.6",
+                                        "reviewCount" => "10"
+                                    ]
+                                ],
+                                [
+                                    "@type" => "Organization",
+                                    "name" => "SDLC Corp",
+                                    "url" => "https://sdlccorp.com/?utm_source=good-firms&utm_medium=listing&utm_campaign=software-development",
+                                    "aggregateRating" => [
+                                        "@type" => "AggregateRating",
+                                        "ratingValue" => "4.8",
+                                        "reviewCount" => "40"
                                     ]
                                 ]
                             ]
