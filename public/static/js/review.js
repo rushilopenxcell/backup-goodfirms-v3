@@ -118,6 +118,9 @@ $(document).on('keyup', '.live-firm-input', function (e) {
             }
             ajaxRevReq = $.ajax({
                 url: "/review/find/business",
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
                 type: 'GET',
                 data: {search: term},
                 dataType: 'JSON',
