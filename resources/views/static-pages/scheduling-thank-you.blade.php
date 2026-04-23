@@ -70,7 +70,7 @@
             Brevo.push([
                 "init",
                 {
-                    client_key: "uph3vgyxj1vpp160tji16duv",
+                    client_key: "{{ env('BREVO_CLIENT_KEY') }}",
                     // Optional: Add other initialization options, see documentation
                 }
             ]);
